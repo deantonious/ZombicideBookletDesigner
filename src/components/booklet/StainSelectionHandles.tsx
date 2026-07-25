@@ -1,0 +1,92 @@
+import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
+import { useCampaignStore } from '../../store/campaignStore';
+import type { BloodStain } from '../../data/types';
+
+const MIN_SIZE = 16;
+const MAX_SIZE = 220;
+
+/**
+ * Rotate + resize handles for the currently-selected blood stain, drawn as a
+ * dashed bounding box around the glyph. Positioned with the same
+ * translate(-50%,-50%)-then-rotate transform as BloodStainOverlay itself
+ * (see that component) so the box always exactly frames the glyph.
+ */
+export function StainSelectionHandles({
+  missionId,
+  stain,
+  pageRef,
+}: {
+  missionId: string;
+  stain: BloodStain;
+  pageRef: RefObject<HTMLDivElement | null>;
+}) {
+  const updateBloodStain = useCampaignStore((s) => s.updateBloodStain);
+
+  function getCenter() {
+    const rect = pageRef.current?.getBoundingClientRect();
+    if (!rect) return { x: 0, y: 0 };
+    return { x: rect.left + stain.offsetX, y: rect.top + stain.offsetY };
+  }
+
+  function handleRotatePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const target = e.currentTarget;
+    target.setPointerCapture(e.pointerId);
+    const center = getCenter();
+
+    function handleMove(moveEvent: PointerEvent) {
+      const angle = (Math.atan2(moveEvent.clientY - center.y, moveEvent.clientX - center.x) * 180) / Math.PI;
+      const rotation = Math.round(((angle + 90) % 360 + 360) % 360);
+      updateBloodStain(missionId, stain.id, { rotation });
+    }
+    function handleUp() {
+      target.removeEventListener('pointermove', handleMove);
+      target.removeEventListener('pointerup', handleUp);
+      target.releasePointerCapture(e.pointerId);
+    }
+    target.addEventListener('pointermove', handleMove);
+    target.addEventListener('pointerup', handleUp);
+  }
+
+  function handleResizePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const target = e.currentTarget;
+    target.setPointerCapture(e.pointerId);
+    const center = getCenter();
+    const startDist = Math.hypot(e.clientX - center.x, e.clientY - center.y) || 1;
+    const startSize = stain.size;
+
+    function handleMove(moveEvent: PointerEvent) {
+      const dist = Math.hypot(moveEvent.clientX - center.x, moveEvent.clientY - center.y);
+      const nextSize = Math.round(Math.min(MAX_SIZE, Math.max(MIN_SIZE, startSize * (dist / startDist))));
+      updateBloodStain(missionId, stain.id, { size: nextSize });
+    }
+    function handleUp() {
+      target.removeEventListener('pointermove', handleMove);
+      target.removeEventListener('pointerup', handleUp);
+      target.releasePointerCapture(e.pointerId);
+    }
+    target.addEventListener('pointermove', handleMove);
+    target.addEventListener('pointerup', handleUp);
+  }
+
+  return (
+    <div
+      className="stain-handles no-print"
+      style={{
+        left: stain.offsetX,
+        top: stain.offsetY,
+        width: stain.size,
+        height: stain.size,
+        transform: `translate(-50%, -50%) rotate(${stain.rotation}deg)`,
+      }}
+    >
+      <span className="stain-handle stain-handle-rotate" onPointerDown={handleRotatePointerDown} />
+      <span className="stain-handle stain-handle-resize" onPointerDown={handleResizePointerDown} />
+    </div>
+  );
+}

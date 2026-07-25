@@ -1,0 +1,449 @@
+.page {
+    background: url(/images/bio.svg), url(/images/dust_page.jpg);
+    background-size: cover;
+    background-position: top -100px left -150px, center center;
+    background-repeat: no-repeat;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.page[data-page-size="A4"] {
+    width: 21cm;
+    height: 29.7cm;
+    position: relative;
+}
+
+.page[data-page-size="Zombicide"] {
+    width: 23.09cm;
+    height: 27.94cm;
+    position: relative;
+}
+
+.page.stain-add-mode {
+    cursor: crosshair;
+}
+
+.page main {
+    display: flex;
+    flex-direction: column;
+    padding: 120px 90px 40px 60px;
+    outline: none;
+    border: none;
+    /* Stacked above .background-stain (z-index 1) so mission text is never
+       hidden behind a stain that happens to land under it. pointer-events
+       is turned off so this (mostly-empty, purely visual) box doesn't also
+       swallow clicks meant for a stain underneath - only the map diagram
+       below actually needs to be clickable, so it opts back in. */
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.page main .map-diagram.clickable {
+    pointer-events: auto;
+}
+
+.mission-columns {
+    display: flex;
+}
+
+.page .column {
+    flex: 50%;
+    padding: 10px;
+}
+
+.mission-map-section {
+    padding: 10px;
+}
+
+.page .features {
+    font-variation-settings: 'wght' 900;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+.page .features.difficulty-easy {
+    color: #4590b0;
+}
+
+.page .features.difficulty-medium {
+    color: #f5821f;
+}
+
+.page .features.difficulty-hard {
+    color: #ed1c24;
+}
+
+.page .mission-description {
+    font-size: 8.5pt;
+    font-family: GorriSans;
+    border: #be1e2d solid;
+    border-width: 0 0 0 2px;
+    padding: 0 10px;
+    margin: 10px 0;
+    white-space: pre-wrap;
+}
+
+.page .required-materials {
+    font-weight: bold;
+}
+
+.page .required-tiles {
+    font-weight: bold;
+}
+
+.page h1 {
+    color: #646363;
+    font-size: 16pt;
+    font-family: Overpass;
+    font-style: italic;
+    font-variation-settings: 'wght' 700;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.page h2 {
+    font-family: Overpass;
+    font-variation-settings: 'wght' 700;
+    font-size: 11pt;
+    text-transform: uppercase;
+    margin: 1em 0 0 1em;
+    list-style: none;
+}
+
+.page h2::before {
+    content: "-";
+    font-family: WC_Rhesus_B_Bta;
+    color: #CD3E20;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.page ul {
+    margin: 0;
+    padding: 0 0 0 1.5em;
+}
+
+.tile-diagram {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    margin: 10px auto;
+    user-select: none;
+}
+
+.tile-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.tile {
+    font-size: 12pt;
+    font-variation-settings: 'wght' 900;
+    width: 26pt;
+    height: 26pt;
+    color: #000;
+    background: #BBBDC0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1px;
+}
+
+.tile.empty {
+    background: transparent;
+}
+
+.side-strip {
+    position: absolute;
+    top: -100px;
+    right: 16pt;
+    background: url(/images/side_strip.svg) no-repeat;
+    background-size: 100% 100%;
+    width: 46pt;
+    height: 100%;
+}
+
+.side-strip .strip-title {
+    position: absolute;
+    /* MISSIONS / the bullet / the edition text are three different
+       font-sizes and weights on one line, so the line box's true height
+       isn't just one span's font-size - don't hardcode it. Pivoting the
+       rotation on the box's own left-center (transform-origin below)
+       instead of a corner sidesteps that entirely: rotating a box -90deg
+       about a point level with its own vertical middle leaves that point
+       exactly level with the *rotated* column's horizontal middle too, so
+       `left: 50%` centers the column in the ribbon regardless of which
+       inline span ends up tallest. */
+    left: 50%;
+    bottom: 60px;
+    white-space: nowrap;
+    line-height: 1;
+    transform-origin: 0% 50%;
+    transform: rotate(-90deg);
+}
+
+.stain {
+    font-family: WC_Rhesus_B_Bta;
+}
+
+.bullet {
+    color: #CD3E20;
+    font-size: 16pt;
+    line-height: 1em;
+    margin: 10px;
+}
+
+.background-stain {
+    position: absolute;
+    z-index: 1;
+    color: #CD3E20;
+    user-select: none;
+    cursor: pointer;
+}
+
+.doc-type {
+    font-size: 28pt;
+    font-variation-settings: 'wght' 900;
+}
+
+.doc-edition {
+    font-size: 18pt;
+    font-variation-settings: 'wght' 900;
+}
+
+.map-diagram {
+    text-align: center;
+    position: relative;
+}
+
+.map-diagram.clickable {
+    cursor: pointer;
+}
+
+.map-diagram.clickable:hover .map-diagram-canvas {
+    outline: 2px dashed #4590b0;
+    outline-offset: 2px;
+}
+
+.map-diagram img {
+    max-width: 100%;
+}
+
+.map-diagram .map-diagram-canvas {
+    position: relative;
+    margin: 0 auto;
+    border: 2px solid #000;
+    box-sizing: content-box;
+}
+
+.map-diagram .placed-tile,
+.map-diagram .placed-token {
+    position: absolute;
+}
+
+.map-diagram .placed-tile img,
+.map-diagram .placed-token img {
+    display: block;
+    max-width: none;
+}
+
+.map-and-legend {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 10px auto;
+    width: fit-content;
+}
+
+.map-and-legend.pos-right {
+    flex-direction: row;
+}
+
+.map-and-legend.pos-left {
+    flex-direction: row-reverse;
+}
+
+.map-and-legend.pos-bottom {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.map-and-legend.pos-top {
+    flex-direction: column-reverse;
+    align-items: stretch;
+}
+
+/* align-items:stretch above only takes effect on a child whose cross-size
+   (width, in column mode) is auto - .token-legend's own width:fit-content
+   below would otherwise block it from stretching to the map's width. */
+.map-and-legend.pos-bottom .token-legend,
+.map-and-legend.pos-top .token-legend {
+    width: auto;
+}
+
+.token-legend {
+    display: flex;
+    align-items: stretch;
+    border: #000 2px solid;
+    width: fit-content;
+    background: #fff;
+}
+
+/* Same left-to-right / top-to-bottom-reversal scheme as .map-and-legend
+   above, applied to the strip+grid pair inside the legend itself, so the
+   black/yellow strip always ends up on whichever edge faces the map. */
+.token-legend.pos-right {
+    flex-direction: row;
+}
+
+.token-legend.pos-left {
+    flex-direction: row-reverse;
+}
+
+.token-legend.pos-bottom {
+    flex-direction: column;
+}
+
+.token-legend.pos-top {
+    flex-direction: column-reverse;
+}
+
+/* The strip's yellow triangles are a tiled SVG background, not discrete
+   elements, so they naturally repeat to fill however long the strip
+   renders (a taller/wider legend just gets more triangles, never bigger
+   ones) without any JS measuring the strip's length. Each SVG viewBox unit
+   below equals 1px (not an abstract 0-100 scale), so the numbers are exact:
+   a 60x48 (or 48x60) tile holds one 32px-wide equilateral triangle with
+   exactly 16px between its tip/base and the strip's outer/inner border,
+   and exactly 16px between one tile's triangle and the next repeat. */
+.token-legend-strip {
+    flex: none;
+    background-color: #000;
+    overflow: hidden;
+}
+
+.token-legend.pos-right .token-legend-strip {
+    width: 29.86px; /* 8px margin + 13.86px triangle height + 8px margin */
+    align-self: stretch;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29.86 32"><polygon points="8,16 21.86,8 21.86,24" fill="%23FFCC00"/></svg>');
+    background-repeat: repeat-y;
+    background-size: 29.86px 32px;
+}
+
+.token-legend.pos-left .token-legend-strip {
+    width: 29.86px; /* 8px margin + 13.86px triangle height + 8px margin */
+    align-self: stretch;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29.86 32"><polygon points="21.86,16 8,8 8,24" fill="%23FFCC00"/></svg>');
+    background-repeat: repeat-y;
+    background-size: 29.86px 32px;
+}
+
+.token-legend.pos-bottom .token-legend-strip {
+    height: 29.86px; /* 8px margin + 13.86px triangle height + 8px margin */
+    align-self: stretch;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29.86"><polygon points="16,8 8,21.86 24,21.86" fill="%23FFCC00"/></svg>');
+    background-repeat: repeat-x;
+    background-size: 32px 29.86px;
+}
+
+.token-legend.pos-top .token-legend-strip {
+    height: 29.86px; /* 8px margin + 13.86px triangle height + 8px margin */
+    align-self: stretch;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29.86"><polygon points="16,21.86 8,8 24,8" fill="%23FFCC00"/></svg>');
+    background-repeat: repeat-x;
+    background-size: 32px 29.86px;
+}
+
+.token-legend-grid {
+    display: grid;
+    grid-auto-rows: min-content;
+    gap: 10px 14px;
+    padding: 10px 14px;
+}
+
+.token-legend-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 70px;
+}
+
+.token-legend-icon-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 32px;
+}
+
+.token-legend-icon-row img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+.token-legend-count {
+    font-family: Overpass;
+    font-variation-settings: 'wght' 900;
+    font-weight: 900;
+    color: #000;
+    font-size: 9pt;
+}
+
+.token-legend-label {
+    font-family: Overpass;
+    font-variation-settings: 'wght' 900;
+    font-weight: 900;
+    color: #000;
+    font-size: 9pt;
+    text-align: center;
+    line-height: 1.05;
+    margin-top: 2px;
+    text-transform: capitalize;
+}
+
+.rules .rule {
+    margin: 10px 0;
+}
+
+.rules .rule .title:before {
+    content: '\2022 ';
+}
+
+.rules .rule .title {
+    font-weight: bold;
+}
+
+.rules .rule .description {
+    font-weight: 400;
+    display: block;
+}
+
+@media print {
+    body {
+        margin: 0;
+    }
+
+    .page {
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .app-shell,
+    .app-main {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .app-sidebar,
+    .modal-overlay,
+    .no-print {
+        display: none !important;
+    }
+}

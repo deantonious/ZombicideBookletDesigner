@@ -1,0 +1,72 @@
+import { TILE_NAMES, TOKEN_NAMES, tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
+import { useCampaignStore } from '../../store/campaignStore';
+import { MAP_CANVAS_SIZE, MAP_GRID_CELLS, GRID_SIZE } from '../../data/mapGeometry';
+import { getTileBounds } from './tileDiagram';
+
+const TOKEN_CASCADE_STEP = 28;
+const TOKEN_CASCADE_SPAN = 8;
+
+function findFreeGridCell(occupied: Set<string>): { gridX: number; gridY: number } {
+  for (let gridY = 0; gridY < MAP_GRID_CELLS; gridY++) {
+    for (let gridX = 0; gridX < MAP_GRID_CELLS; gridX++) {
+      if (!occupied.has(`${gridX},${gridY}`)) return { gridX, gridY };
+    }
+  }
+  return { gridX: 0, gridY: 0 };
+}
+
+export function TilePicker({ missionId }: { missionId: string }) {
+  const mission = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId));
+  const addTile = useCampaignStore((s) => s.addTile);
+  const addToken = useCampaignStore((s) => s.addToken);
+
+  if (!mission) return null;
+
+  function handleAddTile(tileName: string) {
+    const occupied = new Set(mission!.map.tiles.map((t) => `${t.gridX},${t.gridY}`));
+    const { gridX, gridY } = findFreeGridCell(occupied);
+    addTile(missionId, tileName, gridX, gridY);
+  }
+
+  function handleAddToken(tokenName: string) {
+    // Cascade new tokens diagonally starting from the placed tiles' own
+    // bounding box (not the whole canvas) so they land over an actual
+    // tile instead of the empty area outside the map - matches the
+    // drag-clamp in useFabricCanvas, which keeps tokens within these same
+    // bounds once placed.
+    const bounds = getTileBounds(mission!.map.tiles);
+    const originX = bounds ? bounds.minX * GRID_SIZE : 0;
+    const originY = bounds ? bounds.minY * GRID_SIZE : 0;
+    const maxX = bounds ? (bounds.maxX + 1) * GRID_SIZE - GRID_SIZE / 2 : MAP_CANVAS_SIZE - GRID_SIZE / 2;
+    const maxY = bounds ? (bounds.maxY + 1) * GRID_SIZE - GRID_SIZE / 2 : MAP_CANVAS_SIZE - GRID_SIZE / 2;
+    const step = (mission!.map.tokens.length % TOKEN_CASCADE_SPAN) * TOKEN_CASCADE_STEP;
+    const x = Math.min(originX + GRID_SIZE / 2 + step, maxX);
+    const y = Math.min(originY + GRID_SIZE / 2 + step, maxY);
+    addToken(missionId, tokenName, x, y);
+  }
+
+  return (
+    <div className="tile-selector">
+      {TILE_NAMES.map((tileName) => (
+        <img
+          key={tileName}
+          className="selectable-tile"
+          src={tileImageUrl(tileName)}
+          alt={tileName}
+          title={tileName}
+          onClick={() => handleAddTile(tileName)}
+        />
+      ))}
+      {TOKEN_NAMES.map((tokenName) => (
+        <img
+          key={tokenName}
+          className="selectable-tile"
+          src={tokenImageUrl(tokenName)}
+          alt={tokenName}
+          title={tokenName}
+          onClick={() => handleAddToken(tokenName)}
+        />
+      ))}
+    </div>
+  );
+}
