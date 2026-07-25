@@ -477,21 +477,6 @@
     text-align: center;
 }
 
-.cover-burst {
-    width: 70px;
-    height: 70px;
-    margin: 0 auto -18px;
-    background: radial-gradient(circle, #fff 0% 34%, transparent 35%),
-        repeating-conic-gradient(#ed1c24 0deg 15deg, transparent 15deg 30deg);
-    clip-path: polygon(
-        50% 0%, 61% 32%, 93% 20%, 76% 48%,
-        100% 65%, 68% 65%, 71% 100%, 50% 76%,
-        29% 100%, 32% 65%, 0% 65%, 24% 48%,
-        7% 20%, 39% 32%
-    );
-    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5));
-}
-
 .cover-title {
     position: relative;
     margin: 0;
@@ -499,7 +484,7 @@
     font-variation-settings: 'wght' 900;
     font-style: italic;
     text-transform: uppercase;
-    font-size: 44pt;
+    font-size: 64pt;
     line-height: 1.05;
     color: #fff;
     -webkit-text-stroke: 3px #000;
@@ -532,25 +517,17 @@
     z-index: 2;
 }
 
-.cover-flags {
-    text-align: center;
-    font-size: 26pt;
-    line-height: 1;
-    margin-bottom: 10px;
-}
-
 .cover-hazard-stripe {
     position: relative;
-    height: 56px;
+    height: 150px;
     background: repeating-linear-gradient(-45deg, #fecc00 0 24px, #111 24px 48px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    clip-path: polygon(0% 35%, 100% 0%, 100% 100%, 0% 100%);
 }
 
 .cover-caption {
     position: absolute;
-    left: 42%;
+    left: 50%;
+    bottom: 18px;
     transform: translateX(-50%);
     background: #fff;
     border: 3px solid #000;
@@ -564,6 +541,16 @@
 }
 
 @media print {
+    /* Without this, the browser applies its own default page margin (often
+       ~1-2cm) on top of everything below, which is what actually pushes
+       print output down/right relative to the on-screen preview - .page's
+       own cm-exact width/height only matches a physical sheet 1:1 if the
+       printable area isn't already shrunk by a margin neither the preview
+       nor the PDF export path apply. */
+    @page {
+        margin: 0;
+    }
+
     body {
         margin: 0;
     }
@@ -571,6 +558,21 @@
     .page {
         margin: 0;
         box-shadow: none;
+        /* Force exactly one physical sheet per .page and never let the
+           browser's paginator slice one in half mid-content (which is what
+           produced the "legend breaks with a large blank gap" bug - the
+           remainder of a .page that didn't fit above a break was rendering
+           on the next sheet instead of being clipped like the on-screen
+           preview's overflow:hidden already does). */
+        break-inside: avoid;
+        page-break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .booklet-pages > :last-child .page {
+        break-after: auto;
+        page-break-after: auto;
     }
 
     .app-shell,

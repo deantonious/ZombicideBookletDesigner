@@ -50,17 +50,6 @@ export function CoverPageForm() {
       </div>
 
       <div className="input-group">
-        <label htmlFor="cover-flags">Language Flags</label>
-        <input
-          id="cover-flags"
-          type="text"
-          value={cover.flags}
-          placeholder="🇬🇧🇺🇸"
-          onChange={(e) => updateCoverPage({ flags: e.target.value })}
-        />
-      </div>
-
-      <div className="input-group">
         <label>Illustration</label>
         <div className="cover-illustration-controls">
           {cover.illustrationDataUrl && (

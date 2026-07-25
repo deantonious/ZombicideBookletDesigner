@@ -27,13 +27,11 @@ export function CoverPage({ campaign }: { campaign: Campaign }) {
         </div>
 
         <div className="cover-title-block">
-          <div className="cover-burst" aria-hidden="true" />
           <h1 className="cover-title">{campaign.title}</h1>
           {campaign.edition && <div className="cover-edition-banner">{campaign.edition}</div>}
         </div>
 
         <div className="cover-footer">
-          {cover.flags && <div className="cover-flags">{cover.flags}</div>}
           <div className="cover-hazard-stripe">
             {cover.caption && <div className="cover-caption">{cover.caption}</div>}
           </div>

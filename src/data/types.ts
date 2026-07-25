@@ -69,10 +69,6 @@ export interface CoverPage {
   // image slot the user fills with their own art.
   illustrationDataUrl: string | null;
   caption: string;
-  // Freeform text/emoji (e.g. "🇬🇧🇺🇸") rather than a fixed country-code
-  // list - simplest way to let the user show whatever language flags are
-  // relevant without building a picker for every locale.
-  flags: string;
 }
 
 export const CAMPAIGN_SCHEMA_VERSION = 1 as const;

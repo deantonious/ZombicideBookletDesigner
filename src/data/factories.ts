@@ -14,7 +14,6 @@ export function createCoverPage(overrides: Partial<CoverPage> = {}): CoverPage {
     enabled: false,
     illustrationDataUrl: null,
     caption: 'RULES & MISSIONS',
-    flags: '🇬🇧🇺🇸',
     ...overrides,
   };
 }
