@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MissionPage } from './MissionPage';
+import { CoverPage } from './CoverPage';
 
 export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) => void }) {
   const campaign = useCampaignStore((s) => s.campaign);
@@ -37,7 +38,9 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
     return () => observer.disconnect();
   }, [missionIds, setActiveMissionId]);
 
-  if (campaign.missions.length === 0) {
+  const coverEnabled = campaign.coverPage?.enabled ?? false;
+
+  if (campaign.missions.length === 0 && !coverEnabled) {
     return (
       <div className="booklet-empty-hint">
         <p>Add a mission from the sidebar to start building your campaign booklet.</p>
@@ -47,11 +50,13 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
 
   return (
     <div className="booklet-pages" ref={containerRef}>
+      {coverEnabled && <CoverPage campaign={campaign} />}
       {campaign.missions.map((mission) => (
         <MissionPage
           key={mission.id}
           mission={mission}
           pageSize={campaign.pageSize}
+          docType={campaign.docType ?? 'MISSIONS'}
           edition={campaign.edition}
           onEditMap={onEditMap}
         />

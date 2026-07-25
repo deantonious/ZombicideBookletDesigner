@@ -3,10 +3,21 @@ import {
   CAMPAIGN_SCHEMA_VERSION,
   type BloodStain,
   type Campaign,
+  type CoverPage,
   type Mission,
   type Objective,
   type SpecialRule,
 } from './types';
+
+export function createCoverPage(overrides: Partial<CoverPage> = {}): CoverPage {
+  return {
+    enabled: false,
+    illustrationDataUrl: null,
+    caption: 'RULES & MISSIONS',
+    flags: '🇬🇧🇺🇸',
+    ...overrides,
+  };
+}
 
 export function createCampaign(overrides: Partial<Campaign> = {}): Campaign {
   return {
@@ -14,6 +25,8 @@ export function createCampaign(overrides: Partial<Campaign> = {}): Campaign {
     id: nanoid(),
     title: 'New Campaign',
     edition: 'Zombicide: 2nd Edition',
+    docType: 'MISSIONS',
+    coverPage: createCoverPage(),
     pageSize: 'A4',
     missions: [],
     ...overrides,

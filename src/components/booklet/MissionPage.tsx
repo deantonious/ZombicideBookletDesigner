@@ -23,11 +23,13 @@ const STAIN_EDGE_MARGIN = 40;
 export function MissionPage({
   mission,
   pageSize,
+  docType,
   edition,
   onEditMap,
 }: {
   mission: Mission;
   pageSize: PageSize;
+  docType: string;
   edition: string;
   onEditMap: (missionId: string) => void;
 }) {
@@ -223,7 +225,7 @@ export function MissionPage({
           <StainSelectionHandles missionId={missionId} stain={selectedStain} pageRef={pageRef} />
         )}
 
-        <SideStrip edition={edition} />
+        <SideStrip docType={docType} edition={edition} />
       </Page>
 
       <div className="stain-toolbar no-print">

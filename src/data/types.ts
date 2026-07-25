@@ -60,6 +60,21 @@ export interface Mission {
   legendPosition: LegendPosition;
 }
 
+export interface CoverPage {
+  enabled: boolean;
+  // A user-supplied image, persisted inline as a data URL (this app has no
+  // backend to upload to - same reasoning as everything else being one
+  // client-side JSON blob). Deliberately not a redrawing of any specific
+  // copyrighted box-art illustration or logo treatment - just a full-bleed
+  // image slot the user fills with their own art.
+  illustrationDataUrl: string | null;
+  caption: string;
+  // Freeform text/emoji (e.g. "🇬🇧🇺🇸") rather than a fixed country-code
+  // list - simplest way to let the user show whatever language flags are
+  // relevant without building a picker for every locale.
+  flags: string;
+}
+
 export const CAMPAIGN_SCHEMA_VERSION = 1 as const;
 
 export interface Campaign {
@@ -67,6 +82,14 @@ export interface Campaign {
   id: string;
   title: string;
   edition: string;
+  // The big word on the side-strip ribbon (default "MISSIONS") - see
+  // SideStrip.tsx. Added after the initial release, so - like
+  // legendPosition - treat as possibly undefined at runtime for a
+  // campaign imported/autosaved before this field existed.
+  docType: string;
+  // Added after the initial release - same undefined-at-runtime caveat as
+  // docType above applies to campaigns predating this field.
+  coverPage: CoverPage;
   pageSize: PageSize;
   missions: Mission[];
 }

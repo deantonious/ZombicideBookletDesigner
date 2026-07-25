@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { CampaignSettingsForm } from '../campaign/CampaignSettingsForm';
+import { CoverPageForm } from '../campaign/CoverPageForm';
 import { MissionList } from '../campaign/MissionList';
 import { MissionEditModal } from '../mission/MissionEditModal';
 import { MapEditModal } from '../mission/MapEditModal';
@@ -30,6 +31,8 @@ export function AppShell() {
           <div className="title">Zombicide Campaign Builder</div>
           <div className="sidebar-body">
             <CampaignSettingsForm />
+            <hr />
+            <CoverPageForm />
             <hr />
             <MissionList onEditMission={handleEditMission} onEditMap={handleEditMap} />
             <hr />

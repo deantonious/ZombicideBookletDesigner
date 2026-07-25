@@ -30,6 +30,16 @@ export function CampaignSettingsForm() {
       </div>
 
       <div className="input-group">
+        <label htmlFor="campaign-doc-type">Ribbon Title</label>
+        <input
+          id="campaign-doc-type"
+          type="text"
+          value={campaign.docType ?? 'MISSIONS'}
+          onChange={(e) => updateCampaignMeta({ docType: e.target.value })}
+        />
+      </div>
+
+      <div className="input-group">
         <label>Page Size</label>
         <div className="input-row">
           <fieldset className="page-size-selector">

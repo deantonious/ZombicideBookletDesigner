@@ -3,6 +3,7 @@ import { immer } from 'zustand/middleware/immer';
 import type {
   BloodStain,
   Campaign,
+  CoverPage,
   Difficulty,
   Mission,
   Objective,
@@ -12,7 +13,7 @@ import type {
   SpecialRule,
   TileRotation,
 } from '../data/types';
-import { createBloodStain, createCampaign, createMission, createObjective, createSpecialRule } from '../data/factories';
+import { createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from '../data/factories';
 import { defaultTokenScale } from '../data/assetManifest';
 import { nanoid } from 'nanoid';
 
@@ -28,7 +29,8 @@ interface CampaignStoreState {
   loadCampaign: (campaign: Campaign) => void;
   resetCampaign: () => void;
 
-  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize'>>) => void;
+  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType'>>) => void;
+  updateCoverPage: (patch: Partial<CoverPage>) => void;
 
   addMission: () => string;
   removeMission: (missionId: string) => void;
@@ -92,6 +94,14 @@ export const useCampaignStore = create<CampaignStoreState>()(
     updateCampaignMeta: (patch) =>
       set((state) => {
         Object.assign(state.campaign, patch);
+      }),
+
+    // A campaign autosaved/imported before coverPage existed won't have it
+    // (see the CoverPage type's undefined-at-runtime caveat) - fall back to
+    // the default before merging so the patch always lands on a real object.
+    updateCoverPage: (patch) =>
+      set((state) => {
+        state.campaign.coverPage = { ...createCoverPage(), ...state.campaign.coverPage, ...patch };
       }),
 
     addMission: () => {
