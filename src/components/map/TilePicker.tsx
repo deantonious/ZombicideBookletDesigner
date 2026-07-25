@@ -1,10 +1,13 @@
-import { TILE_NAMES, TOKEN_NAMES, tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
+import { useState } from 'react';
+import { TILE_NAMES, TOKEN_CATEGORIES, tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MAP_CANVAS_SIZE, MAP_GRID_CELLS, GRID_SIZE } from '../../data/mapGeometry';
 import { getTileBounds } from './tileDiagram';
 
 const TOKEN_CASCADE_STEP = 28;
 const TOKEN_CASCADE_SPAN = 8;
+
+const TABS = [{ id: 'tiles', label: 'Tiles', names: TILE_NAMES, isTile: true }, ...TOKEN_CATEGORIES.map((c) => ({ ...c, isTile: false }))];
 
 function findFreeGridCell(occupied: Set<string>): { gridX: number; gridY: number } {
   for (let gridY = 0; gridY < MAP_GRID_CELLS; gridY++) {
@@ -19,8 +22,11 @@ export function TilePicker({ missionId }: { missionId: string }) {
   const mission = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId));
   const addTile = useCampaignStore((s) => s.addTile);
   const addToken = useCampaignStore((s) => s.addToken);
+  const [activeTabId, setActiveTabId] = useState(TABS[0].id);
 
   if (!mission) return null;
+
+  const activeTab = TABS.find((t) => t.id === activeTabId) ?? TABS[0];
 
   function handleAddTile(tileName: string) {
     const occupied = new Set(mission!.map.tiles.map((t) => `${t.gridX},${t.gridY}`));
@@ -46,27 +52,42 @@ export function TilePicker({ missionId }: { missionId: string }) {
   }
 
   return (
-    <div className="tile-selector">
-      {TILE_NAMES.map((tileName) => (
-        <img
-          key={tileName}
-          className="selectable-tile"
-          src={tileImageUrl(tileName)}
-          alt={tileName}
-          title={tileName}
-          onClick={() => handleAddTile(tileName)}
-        />
-      ))}
-      {TOKEN_NAMES.map((tokenName) => (
-        <img
-          key={tokenName}
-          className="selectable-tile"
-          src={tokenImageUrl(tokenName)}
-          alt={tokenName}
-          title={tokenName}
-          onClick={() => handleAddToken(tokenName)}
-        />
-      ))}
+    <div className="tile-picker">
+      <div className="tile-picker-tabs">
+        {TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={`tile-picker-tab${tab.id === activeTabId ? ' active' : ''}`}
+            onClick={() => setActiveTabId(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+      <div className="tile-selector">
+        {activeTab.isTile
+          ? activeTab.names.map((tileName) => (
+              <img
+                key={tileName}
+                className="selectable-tile"
+                src={tileImageUrl(tileName)}
+                alt={tileName}
+                title={tileName}
+                onClick={() => handleAddTile(tileName)}
+              />
+            ))
+          : activeTab.names.map((tokenName) => (
+              <img
+                key={tokenName}
+                className="selectable-tile"
+                src={tokenImageUrl(tokenName)}
+                alt={tokenName}
+                title={tokenName}
+                onClick={() => handleAddToken(tokenName)}
+              />
+            ))}
+      </div>
     </div>
   );
 }

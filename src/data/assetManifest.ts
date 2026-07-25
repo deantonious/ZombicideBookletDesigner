@@ -15,42 +15,97 @@ export function tileImageUrl(tileName: string): string {
   return assetUrl(`images/tiles/${tileName}.png`);
 }
 
-export const TOKEN_NAMES: string[] = [
-  'Car-Humvee',
-  'Car-PimpMobile',
-  'Car-PoliceCar',
-  'Door-Closed-Blue',
-  'Door-Closed-Green',
-  'Door-Closed-Red',
-  'Door-Open-Blue',
-  'Door-Open-Red',
-  'Door-Open_Green',
-  'Exit',
-  'Noise Token',
-  'Objective-Blue',
-  'Objective-Green',
-  'Objective-Red',
-  'Pimweapon Crate',
-  'Spawn-Blue',
-  'Spawn-Green',
-  'Spawn-Red',
-  'Spawn-StartingSpawn',
-  'Survivor Starting Zone',
-  'Token-LightBeam',
-];
-
-export function tokenImageUrl(tokenName: string): string {
-  return assetUrl(`images/tokens/${encodeURIComponent(tokenName)}.png`);
+// Mirrors the category folders in the original G-Zombicide-* asset packs
+// (each pack's own `cfg` file names them "Tiles"/"Doors"/"Other
+// Tokens"/"Objectives"/"Survivors"/"Zombies") - this is also the grouping
+// the map editor's tabs use, so a token's category and its image folder
+// are always the same lookup.
+export interface TokenCategory {
+  id: string;
+  label: string;
+  folder: string;
+  names: string[];
 }
 
-// Car token art is a tall rectangular card (~59x104px) while every other
-// token's art is a small square-ish chit (~25-50px per side), so the same
-// flat scale multiplier that looks right for a normal token renders a car
-// far larger on the map. 0.35 brings a car's long edge in line with the
-// widest normal token's long edge at the default 0.7 scale, without
-// touching the (correctly authored) source art itself.
+export const TOKEN_CATEGORIES: TokenCategory[] = [
+  {
+    id: 'doors',
+    label: 'Doors',
+    folder: 'tokens',
+    names: [
+      'Door-Closed-Blue',
+      'Door-Closed-Green',
+      'Door-Closed-Red',
+      'Door-Open-Blue',
+      'Door-Open-Red',
+      'Door-Open_Green',
+    ],
+  },
+  {
+    id: 'other',
+    label: 'Other Tokens',
+    folder: 'tokens',
+    names: [
+      'Car-Humvee',
+      'Car-PimpMobile',
+      'Car-PoliceCar',
+      'Exit',
+      'Noise Token',
+      'Objective-Blue',
+      'Objective-Green',
+      'Objective-Red',
+      'Pimweapon Crate',
+      'Spawn-Blue',
+      'Spawn-Green',
+      'Spawn-Red',
+      'Spawn-StartingSpawn',
+      'Survivor Starting Zone',
+      'Token-LightBeam',
+    ],
+  },
+  {
+    id: 'objectives',
+    label: 'Objective Cards',
+    folder: 'objectives',
+    names: Array.from({ length: 21 }, (_, i) => `ObjectiveCard${i + 1}`),
+  },
+  {
+    id: 'survivors',
+    label: 'Survivors',
+    folder: 'survivors',
+    names: ['Survivor-Penny', 'Survivor-Taylor', 'Survivor-TheSuit'],
+  },
+  {
+    id: 'zombies',
+    label: 'Zombies',
+    folder: 'zombies',
+    names: ['Zombie-Abomination', 'Zombie-Fatty', 'Zombie-Runner', 'Zombie-Shooter', 'Zombie-Walker'],
+  },
+];
+
+export const TOKEN_NAMES: string[] = TOKEN_CATEGORIES.flatMap((c) => c.names);
+
+const TOKEN_FOLDER: Record<string, string> = Object.fromEntries(
+  TOKEN_CATEGORIES.flatMap((c) => c.names.map((name) => [name, c.folder])),
+);
+
+export function tokenImageUrl(tokenName: string): string {
+  const folder = TOKEN_FOLDER[tokenName] ?? 'tokens';
+  return assetUrl(`images/${folder}/${encodeURIComponent(tokenName)}.png`);
+}
+
+// Every category's art is natively a different size class (tall car
+// cards, playing-card-sized objective cards, standee-shaped survivors and
+// zombies, small square chits for everything else) - the scale below
+// brings each category's largest member in line with a normal chit's
+// rendered size at the default 0.7 scale, without touching the source
+// art. See useFabricCanvas's car-token comment for the same reasoning
+// applied first.
 export function defaultTokenScale(tokenName: string): number {
-  return tokenName.startsWith('Car-') ? 0.35 : 0.7;
+  if (tokenName.startsWith('Car-')) return 0.35;
+  if (tokenName.startsWith('ObjectiveCard')) return 0.4;
+  if (tokenName.startsWith('Zombie-')) return 0.55;
+  return 0.7;
 }
 
 // Glyphs available in the WC_Rhesus_B_Bta blood-stain font, ported from the

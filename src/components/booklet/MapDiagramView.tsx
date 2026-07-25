@@ -46,8 +46,16 @@ export function MapDiagramView({
             style={{
               left: token.x - originX,
               top: token.y - originY,
-              transform: `rotate(${token.rotation}deg) scale(${token.scale})`,
-              transformOrigin: 'center',
+              // token.x/y are the token's *center* (Fabric.js v7 defaults
+              // every object's originX/originY to 'center', and the map
+              // editor in useFabricCanvas.ts never overrides that for
+              // tokens) - translate(-50%,-50%) re-centers this div's
+              // top-left-anchored box on that point before rotating, the
+              // same convention BloodStainOverlay uses for stain
+              // offsetX/offsetY. Without it, every token here renders
+              // shifted down-right by roughly half its own image size
+              // relative to where it actually sits in the map editor.
+              transform: `translate(-50%, -50%) rotate(${token.rotation}deg) scale(${token.scale})`,
             }}
           >
             <img src={tokenImageUrl(token.tokenName)} alt={token.tokenName} />
