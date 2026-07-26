@@ -141,15 +141,19 @@ textarea::placeholder {
     /* Horizontal padding reserves room for the floating Artwork/Stains
        toolbars, which sit in the gutter to the left of the centered page
        (see .floating-toolbars-left) - without it, on any viewport not wide
-       enough to leave ~250px clear on each side of the page, the toolbars'
-       negative-relative-to-scrollport position got clipped by this
-       element's overflow (setting overflow-y also forces overflow-x to
-       auto per spec, and content extending past a scrollport's start edge
-       at scrollLeft 0 is unreachable - there's no negative scroll in LTR).
-       Padding keeps that space inside the normal scrollable flow instead,
-       so a too-narrow window scrolls to reveal the toolbars rather than
-       permanently hiding part of them. Zeroed out for print (print.css). */
-    padding: 2em 260px;
+       enough to leave the toolbars' full width clear on each side of the
+       page, they'd get clipped by this element's overflow (setting
+       overflow-y also forces overflow-x to auto per spec, and content
+       extending past a scrollport's start edge at scrollLeft 0 is
+       unreachable - there's no negative scroll in LTR). Padding keeps that
+       space inside the normal scrollable flow instead, so a too-narrow
+       window scrolls to reveal the toolbars rather than permanently hiding
+       part of them. Needs to clear the wider panel (artwork, currently
+       --artwork-toolbar-width in .floating-toolbars-left, 291px) plus its
+       24px margin-right, with a little slack - recheck this if that width
+       ever changes (e.g. another column added). Zeroed out for print
+       (print.css). */
+    padding: 2em 340px;
 }
 
 .sidebar-actions {
@@ -810,13 +814,23 @@ textarea::placeholder {
     position: absolute;
     top: 0;
     right: 100%;
-    margin-right: 1em;
-    width: 216px;
+    margin-right: 24px;
+    /* Shared with .artwork-toolbar below via this custom property so the
+       two widths can't drift apart - this wrapper's own width has to match
+       the wider panel (artwork) for `right: 100%` to pin the same gutter
+       position its children actually occupy. */
+    --artwork-toolbar-width: calc(5 * 51px + 4 * 4px + 1.5em + 2px);
+    width: var(--artwork-toolbar-width);
 }
 
 .stain-toolbar {
     position: absolute;
     left: 0;
+    /* Without this, `width` below sets only the content box and the
+       panel's own padding/border add ~20px on top of it - which silently
+       ate into .floating-toolbars-left's margin-right gap (the panel's
+       true rendered right edge landed well past where `width` implied). */
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -828,17 +842,23 @@ textarea::placeholder {
 }
 
 /* Each panel's width is sized to its own grid content - snug against
-   exactly one more column than its thumbnail size and gap would otherwise
-   fit at the shared base width, not shared between the two panels, since
-   the artwork (51px) and stain (30px) thumbnails are different sizes and a
-   one-size-fits-all width left one of them with wasted trailing space. */
+   exactly the target column count for its own thumbnail size and gap, not
+   shared between the two panels, since the artwork (51px) and stain (30px)
+   thumbnails are different sizes and a one-size-fits-all width left one of
+   them with wasted trailing space. Expressed as calc() off the grid math
+   (n * item + (n-1) * gap, plus this box's own padding/border since it's
+   border-box - see .stain-toolbar above) rather than a hand-measured
+   pixel constant, so it stays exact if the item size, gap, or padding ever
+   change instead of silently drifting back out of sync with the grid. */
 .artwork-toolbar {
-    width: 216px;
+    /* 5 columns @ 51px + 4px gaps - see --artwork-toolbar-width above */
+    width: var(--artwork-toolbar-width);
     top: 0;
 }
 
 .stains-toolbar {
-    width: 200px;
+    /* 6 columns @ 30px + 4px gaps */
+    width: calc(6 * 30px + 5 * 4px + 1.5em + 2px);
 }
 
 /* Applied once a panel has been dragged at least once - takes it out of

@@ -32,7 +32,14 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
         for (const page of pages) {
           if (intersecting.get(page)) current = page.dataset.missionId ?? null;
         }
-        if (current) setActiveMissionId(current);
+        // Must set null too, not just skip the update when nothing
+        // intersects (e.g. the cover page is still in view, before any
+        // mission page has scrolled into the band) - otherwise
+        // activeMissionId is left stuck at whatever it was previously (the
+        // first mission, per loadCampaign's initial default), and
+        // FloatingToolbars keeps rendering on top of the cover instead of
+        // hiding like it's supposed to with no mission in view.
+        setActiveMissionId(current);
       },
       { root: null, rootMargin: '0px 0px -70% 0px', threshold: 0 },
     );

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { StainTypePicker } from '../mission/StainTypePicker';
 import { ArtworkPicker } from '../mission/ArtworkPicker';
@@ -8,10 +8,11 @@ import { useTranslation } from '../../i18n/LocaleContext';
 import type { PageSize } from '../../data/types';
 
 const STAIN_EDGE_MARGIN = 40;
-// Matches the old flex column's `gap: 1em` at this sidebar-adjacent area's
-// 9pt base font-size (see body's font-size in editor.css) - kept as a
-// literal now that the gap is computed in JS instead of by a flex parent.
-const PANEL_GAP = 12;
+// Minimum on-screen distance kept between the two panels, both for their
+// default stacked position and while either is being dragged (see
+// useDraggablePanel's `keepMinGap` below) - the two numbers are the same
+// requirement (never closer than this), so they share one constant.
+const PANEL_GAP = 25;
 
 /**
  * Makes a panel free-draggable within `.app-main` (the work panel to the
@@ -22,15 +23,26 @@ const PANEL_GAP = 12;
  * dragging switches it to `position: fixed` at an explicit left/top that's
  * then clamped to `.app-main`'s bounding rect on every move, so it can't be
  * dropped behind the sidebar or off the bottom of the viewport. Each panel's
- * position is intentionally never derived from the other's *current* drag
- * state (no shared flex parent) - dragging one away must not shift the
- * other. Fixed positioning (not absolute) while dragging is deliberate: it
- * keeps the panel exactly where the user left it on screen as `.app-main`
- * scrolls, matching the "floating" behavior the sticky anchor gave every
- * panel before it had ever been dragged.
+ * *default* position is intentionally never derived from the other's
+ * *current* drag state (no shared flex parent) - dragging one away must not
+ * shift the other. Fixed positioning (not absolute) while dragging is
+ * deliberate: it keeps the panel exactly where the user left it on screen as
+ * `.app-main` scrolls, matching the "floating" behavior the sticky anchor
+ * gave every panel before it had ever been dragged.
+ *
+ * `otherPanelRef` is the sibling panel currently NOT being dragged - on
+ * every move, after clamping to `.app-main`, the candidate position is also
+ * pushed out of a `PANEL_GAP`-px keep-out zone around the other panel's
+ * *live* rect (wherever it currently is, default or itself dragged), so the
+ * two panels can never be dragged into overlapping or closer than that gap.
+ * The push-out resolves along whichever single axis needs the smallest
+ * correction (standard AABB collision resolution), so a drag that grazes
+ * the other panel deflects around it rather than snapping to a corner.
  */
-function useDraggablePanel() {
-  const panelRef = useRef<HTMLDivElement>(null);
+function useDraggablePanel(
+  panelRef: RefObject<HTMLDivElement | null>,
+  otherPanelRef: RefObject<HTMLDivElement | null>,
+) {
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
 
   function onDragHandlePointerDown(e: ReactPointerEvent<HTMLElement>) {
@@ -44,7 +56,7 @@ function useDraggablePanel() {
     const handle = e.currentTarget;
     handle.setPointerCapture(e.pointerId);
 
-    function clamp(left: number, top: number) {
+    function clampToWorkArea(left: number, top: number) {
       const workRect = document.querySelector('.app-main')?.getBoundingClientRect();
       if (!workRect) return { left, top };
       const w = panel!.offsetWidth;
@@ -55,8 +67,42 @@ function useDraggablePanel() {
       };
     }
 
+    function keepMinGap(left: number, top: number) {
+      const other = otherPanelRef.current?.getBoundingClientRect();
+      if (!other) return { left, top };
+      const w = panel!.offsetWidth;
+      const h = panel!.offsetHeight;
+      const right = left + w;
+      const bottom = top + h;
+      const keepOutLeft = other.left - PANEL_GAP;
+      const keepOutTop = other.top - PANEL_GAP;
+      const keepOutRight = other.right + PANEL_GAP;
+      const keepOutBottom = other.bottom + PANEL_GAP;
+
+      const overlapsX = left < keepOutRight && right > keepOutLeft;
+      const overlapsY = top < keepOutBottom && bottom > keepOutTop;
+      if (!(overlapsX && overlapsY)) return { left, top };
+
+      // How far to push in each of the four directions to clear the
+      // keep-out zone; the smallest-magnitude option is the least
+      // disruptive correction, so that's the one applied.
+      const corrections = [
+        { axis: 'x' as const, delta: keepOutLeft - right }, // push left (negative)
+        { axis: 'x' as const, delta: keepOutRight - left }, // push right (positive)
+        { axis: 'y' as const, delta: keepOutTop - bottom }, // push up (negative)
+        { axis: 'y' as const, delta: keepOutBottom - top }, // push down (positive)
+      ];
+      const best = corrections.reduce((a, b) => (Math.abs(b.delta) < Math.abs(a.delta) ? b : a));
+
+      return best.axis === 'x' ? { left: left + best.delta, top } : { left, top: top + best.delta };
+    }
+
     function handleMove(moveEvent: PointerEvent) {
-      setPos(clamp(moveEvent.clientX - grabOffsetX, moveEvent.clientY - grabOffsetY));
+      const clamped = clampToWorkArea(moveEvent.clientX - grabOffsetX, moveEvent.clientY - grabOffsetY);
+      const spaced = keepMinGap(clamped.left, clamped.top);
+      // Re-clamp after the push-out in case it moved the panel back out of
+      // .app-main's bounds (e.g. the other panel sits flush against an edge).
+      setPos(clampToWorkArea(spaced.left, spaced.top));
     }
     function handleUp() {
       handle.removeEventListener('pointermove', handleMove);
@@ -108,8 +154,13 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
   const removeCustomArtwork = useCampaignStore((s) => s.removeCustomArtwork);
 
   const [stainCount, setStainCount] = useState(5);
-  const artworkPanel = useDraggablePanel();
-  const stainPanel = useDraggablePanel();
+  // Created outside the hook (rather than inside it) and cross-wired so
+  // each panel's drag handler can read the other's live rect for the
+  // minimum-gap check - see useDraggablePanel's otherPanelRef param.
+  const artworkPanelRef = useRef<HTMLDivElement>(null);
+  const stainPanelRef = useRef<HTMLDivElement>(null);
+  const artworkPanel = useDraggablePanel(artworkPanelRef, stainPanelRef);
+  const stainPanel = useDraggablePanel(stainPanelRef, artworkPanelRef);
   const artworkFileInputRef = useRef<HTMLInputElement>(null);
 
   // The stains panel's default (undragged) top offset is measured off the
@@ -122,9 +173,14 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
   useEffect(() => {
     const el = artworkPanel.panelRef.current;
     if (!el) return;
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (entry) setArtworkHeight(entry.contentRect.height);
+    const observer = new ResizeObserver(() => {
+      // Not entry.contentRect.height - that's always the content box
+      // (excludes padding/border regardless of box-sizing), but the panel
+      // is border-box (see .stain-toolbar in editor.css) and gets
+      // positioned by its full rendered height - using contentRect here
+      // silently ate ~20px (this panel's padding+border) off the gap below
+      // it, e.g. turning an intended 25px PANEL_GAP into ~5px on screen.
+      setArtworkHeight(el.getBoundingClientRect().height);
     });
     observer.observe(el);
     return () => observer.disconnect();
