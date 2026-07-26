@@ -116,5 +116,45 @@
   },
   "changelog": {
     "title": "Historial de Cambios"
+  },
+  "tokens": {
+    "categoryTiles": "Losetas",
+    "categoryDoors": "Puertas",
+    "categoryOther": "Otras Fichas",
+    "categoryObjectives": "Cartas de Objetivo",
+    "categorySurvivors": "Supervivientes",
+    "categoryZombies": "Zombis",
+    "objectiveCard": "Carta de Objetivo {n}",
+    "names": {
+      "Door-Closed-Blue": "Puerta Cerrada (Azul)",
+      "Door-Closed-Green": "Puerta Cerrada (Verde)",
+      "Door-Closed-Red": "Puerta Cerrada (Roja)",
+      "Door-Open-Blue": "Puerta Abierta (Azul)",
+      "Door-Open-Red": "Puerta Abierta (Roja)",
+      "Door-Open_Green": "Puerta Abierta (Verde)",
+      "Car-Humvee": "Humvee",
+      "Car-PimpMobile": "Pimpmóvil",
+      "Car-PoliceCar": "Coche de Policía",
+      "Exit": "Salida",
+      "Noise Token": "Ficha de Ruido",
+      "Objective-Blue": "Objetivo (Azul)",
+      "Objective-Green": "Objetivo (Verde)",
+      "Objective-Red": "Objetivo (Rojo)",
+      "Pimweapon Crate": "Caja de Armas Pimp",
+      "Spawn-Blue": "Zona de Aparición (Azul)",
+      "Spawn-Green": "Zona de Aparición (Verde)",
+      "Spawn-Red": "Zona de Aparición (Roja)",
+      "Spawn-StartingSpawn": "Zona de Aparición Inicial",
+      "Survivor Starting Zone": "Zona Inicial de Supervivientes",
+      "Token-LightBeam": "Haz de Luz",
+      "Survivor-Penny": "Penny",
+      "Survivor-Taylor": "Taylor",
+      "Survivor-TheSuit": "El Traje",
+      "Zombie-Abomination": "Abominación",
+      "Zombie-Fatty": "Gordo",
+      "Zombie-Runner": "Corredor",
+      "Zombie-Shooter": "Tirador",
+      "Zombie-Walker": "Caminante"
+    }
   }
 }

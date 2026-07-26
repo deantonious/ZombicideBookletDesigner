@@ -166,6 +166,21 @@
     background: transparent;
 }
 
+/* Houses the required-tiles diagram inside an irregular map's own empty
+   cells (see getInlineTileDiagramRect) instead of stacking it above the
+   map as its own block - only used when it actually fits there. */
+.map-diagram-inline-tiles {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.map-diagram-inline-tiles .tile-diagram {
+    margin: 0;
+}
+
 .side-strip {
     position: absolute;
     top: -100px;
@@ -297,13 +312,31 @@
 .map-diagram .map-diagram-canvas {
     position: relative;
     margin: 0 auto;
-    border: 2px solid #000;
     box-sizing: content-box;
 }
 
 .map-diagram .placed-tile,
 .map-diagram .placed-token {
     position: absolute;
+}
+
+/* Traces the tiles' own footprint (see getMapOutlineSegments) instead of
+   a rectangle border around the whole canvas, so an L-shaped or staircase
+   layout gets an outline that follows its actual silhouette. overflow:
+   visible keeps the stroke's outer half from clipping at the svg's own
+   edge, since each line is centered on the tile boundary it traces. */
+.map-diagram-outline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.map-diagram-outline line {
+    stroke: #000;
+    stroke-width: 1.5px;
+    stroke-linecap: square;
 }
 
 .map-diagram .placed-tile img,

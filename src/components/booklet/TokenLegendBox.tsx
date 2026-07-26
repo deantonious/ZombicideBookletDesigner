@@ -1,5 +1,7 @@
 import { tokenImageUrl } from '../../data/assetManifest';
 import type { LegendPosition, PlacedToken } from '../../data/types';
+import { useTranslation } from '../../i18n/LocaleContext';
+import { tokenDisplayName } from '../../i18n/tokenNames';
 
 // Icon row (32px) + ~2-line label + row gap (10px) - see .token-legend-grid/
 // .token-legend-item in print.css. A tuned constant rather than a live DOM
@@ -18,6 +20,7 @@ export function TokenLegendBox({
   position: Exclude<LegendPosition, 'auto'>;
   mapHeight: number;
 }) {
+  const { t } = useTranslation();
   const counts = new Map<string, number>();
   for (const token of tokens) {
     counts.set(token.tokenName, (counts.get(token.tokenName) ?? 0) + 1);
@@ -43,15 +46,18 @@ export function TokenLegendBox({
           gridTemplateColumns: isHorizontal ? 'repeat(auto-fill, minmax(70px, 1fr))' : `repeat(${columns}, auto)`,
         }}
       >
-        {entries.map(([tokenName, count]) => (
-          <div className="token-legend-item" key={tokenName}>
-            <div className="token-legend-icon-row">
-              {count > 1 && <span className="token-legend-count">{count}x</span>}
-              <img src={tokenImageUrl(tokenName)} alt={tokenName} />
+        {entries.map(([tokenName, count]) => {
+          const label = tokenDisplayName(tokenName, t);
+          return (
+            <div className="token-legend-item" key={tokenName}>
+              <div className="token-legend-icon-row">
+                {count > 1 && <span className="token-legend-count">{count}x</span>}
+                <img src={tokenImageUrl(tokenName)} alt={label} />
+              </div>
+              <span className="token-legend-label">{label}</span>
             </div>
-            <span className="token-legend-label">{tokenName.replace(/[-_]+/g, ' ')}</span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

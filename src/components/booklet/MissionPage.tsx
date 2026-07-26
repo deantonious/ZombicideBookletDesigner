@@ -8,7 +8,7 @@ import { BloodStainOverlay } from './BloodStainOverlay';
 import { StainSelectionHandles } from './StainSelectionHandles';
 import { ArtworkOverlay } from './ArtworkOverlay';
 import { ArtworkSelectionHandles } from './ArtworkSelectionHandles';
-import { getMapPixelSize, requiredTileNames, resolveLegendPosition } from '../map/tileDiagram';
+import { getInlineTileDiagramRect, getMapPixelSize, requiredTileNames, resolveLegendPosition } from '../map/tileDiagram';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import type { Difficulty, Mission, PageSize } from '../../data/types';
@@ -38,6 +38,11 @@ export function MissionPage({
   const requiredTiles = requiredTileNames(mission.map.tiles);
   const legendPosition = resolveLegendPosition(mission.legendPosition, mission.map.tiles);
   const mapSize = getMapPixelSize(mission.map.tiles);
+  // When the map itself has enough unused space (an L-shape, a staircase,
+  // ...) the required-tiles diagram is drawn inside that empty area
+  // instead of as its own block above the map - see
+  // getInlineTileDiagramRect for why this is usually possible.
+  const inlineTileDiagramRect = getInlineTileDiagramRect(mission.map.tiles);
   // artworks was added after the initial release - see Mission's comment in
   // types.ts - a mission loaded before this field existed won't have it.
   const artworks = mission.artworks ?? [];
@@ -169,9 +174,9 @@ export function MissionPage({
           </div>
 
           <div className="mission-map-section">
-            <TileDiagramView tiles={mission.map.tiles} />
+            {!inlineTileDiagramRect && <TileDiagramView tiles={mission.map.tiles} />}
             <div className={`map-and-legend pos-${legendPosition}`}>
-              <MapDiagramView map={mission.map} onClick={handleMapClick} />
+              <MapDiagramView map={mission.map} onClick={handleMapClick} inlineTileDiagramRect={inlineTileDiagramRect} />
               <TokenLegendBox
                 tokens={mission.map.tokens}
                 position={legendPosition}

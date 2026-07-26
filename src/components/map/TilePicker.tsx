@@ -3,11 +3,25 @@ import { TILE_NAMES, TOKEN_CATEGORIES, tileImageUrl, tokenImageUrl } from '../..
 import { useCampaignStore } from '../../store/campaignStore';
 import { MAP_CANVAS_SIZE, MAP_GRID_CELLS, GRID_SIZE } from '../../data/mapGeometry';
 import { getTileBounds } from './tileDiagram';
+import { useTranslation } from '../../i18n/LocaleContext';
+import { tokenDisplayName } from '../../i18n/tokenNames';
 
 const TOKEN_CASCADE_STEP = 28;
 const TOKEN_CASCADE_SPAN = 8;
 
-const TABS = [{ id: 'tiles', label: 'Tiles', names: TILE_NAMES, isTile: true }, ...TOKEN_CATEGORIES.map((c) => ({ ...c, isTile: false }))];
+// Maps each tab id (the synthetic 'tiles' tab plus every TOKEN_CATEGORIES
+// id) to its `tokens.category*` locale key - see the TokenCategory comment
+// in assetManifest.ts.
+const TAB_LABEL_KEYS: Record<string, string> = {
+  tiles: 'tokens.categoryTiles',
+  doors: 'tokens.categoryDoors',
+  other: 'tokens.categoryOther',
+  objectives: 'tokens.categoryObjectives',
+  survivors: 'tokens.categorySurvivors',
+  zombies: 'tokens.categoryZombies',
+};
+
+const TABS = [{ id: 'tiles', names: TILE_NAMES, isTile: true }, ...TOKEN_CATEGORIES.map((c) => ({ ...c, isTile: false }))];
 
 function findFreeGridCell(occupied: Set<string>): { gridX: number; gridY: number } {
   for (let gridY = 0; gridY < MAP_GRID_CELLS; gridY++) {
@@ -19,6 +33,7 @@ function findFreeGridCell(occupied: Set<string>): { gridX: number; gridY: number
 }
 
 export function TilePicker({ missionId }: { missionId: string }) {
+  const { t } = useTranslation();
   const mission = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId));
   const addTile = useCampaignStore((s) => s.addTile);
   const addToken = useCampaignStore((s) => s.addToken);
@@ -26,7 +41,7 @@ export function TilePicker({ missionId }: { missionId: string }) {
 
   if (!mission) return null;
 
-  const activeTab = TABS.find((t) => t.id === activeTabId) ?? TABS[0];
+  const activeTab = TABS.find((tab) => tab.id === activeTabId) ?? TABS[0];
 
   function handleAddTile(tileName: string) {
     const occupied = new Set(mission!.map.tiles.map((t) => `${t.gridX},${t.gridY}`));
@@ -61,7 +76,7 @@ export function TilePicker({ missionId }: { missionId: string }) {
             className={`tile-picker-tab${tab.id === activeTabId ? ' active' : ''}`}
             onClick={() => setActiveTabId(tab.id)}
           >
-            {tab.label}
+            {t(TAB_LABEL_KEYS[tab.id])}
           </button>
         ))}
       </div>
@@ -82,8 +97,8 @@ export function TilePicker({ missionId }: { missionId: string }) {
                 key={tokenName}
                 className="selectable-tile"
                 src={tokenImageUrl(tokenName)}
-                alt={tokenName}
-                title={tokenName}
+                alt={tokenDisplayName(tokenName, t)}
+                title={tokenDisplayName(tokenName, t)}
                 onClick={() => handleAddToken(tokenName)}
               />
             ))}

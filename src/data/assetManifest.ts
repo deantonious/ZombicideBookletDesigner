@@ -19,10 +19,11 @@ export function tileImageUrl(tileName: string): string {
 // (each pack's own `cfg` file names them "Tiles"/"Doors"/"Other
 // Tokens"/"Objectives"/"Survivors"/"Zombies") - this is also the grouping
 // the map editor's tabs use, so a token's category and its image folder
-// are always the same lookup.
+// are always the same lookup. `id` doubles as the i18n key suffix for the
+// tab label (`tokens.category<Id>`, capitalized - see TilePicker) so
+// adding a category means adding both here and to every locale file.
 export interface TokenCategory {
   id: string;
-  label: string;
   folder: string;
   names: string[];
 }
@@ -30,7 +31,6 @@ export interface TokenCategory {
 export const TOKEN_CATEGORIES: TokenCategory[] = [
   {
     id: 'doors',
-    label: 'Doors',
     folder: 'tokens',
     names: [
       'Door-Closed-Blue',
@@ -43,7 +43,6 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
   },
   {
     id: 'other',
-    label: 'Other Tokens',
     folder: 'tokens',
     names: [
       'Car-Humvee',
@@ -65,19 +64,16 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
   },
   {
     id: 'objectives',
-    label: 'Objective Cards',
     folder: 'objectives',
     names: Array.from({ length: 21 }, (_, i) => `ObjectiveCard${i + 1}`),
   },
   {
     id: 'survivors',
-    label: 'Survivors',
     folder: 'survivors',
     names: ['Survivor-Penny', 'Survivor-Taylor', 'Survivor-TheSuit'],
   },
   {
     id: 'zombies',
-    label: 'Zombies',
     folder: 'zombies',
     names: ['Zombie-Abomination', 'Zombie-Fatty', 'Zombie-Runner', 'Zombie-Shooter', 'Zombie-Walker'],
   },
@@ -92,6 +88,15 @@ const TOKEN_FOLDER: Record<string, string> = Object.fromEntries(
 export function tokenImageUrl(tokenName: string): string {
   const folder = TOKEN_FOLDER[tokenName] ?? 'tokens';
   return assetUrl(`images/${folder}/${encodeURIComponent(tokenName)}.png`);
+}
+
+// Objective cards are numbered 1-21 (see the 'objectives' category above) -
+// rather than 21 near-identical locale keys, callers displaying a token's
+// name interpolate this number into a single `tokens.objectiveCard` string.
+// Returns null for every other token, which has its own `tokens.names.*` key.
+export function objectiveCardIndex(tokenName: string): number | null {
+  const match = /^ObjectiveCard(\d+)$/.exec(tokenName);
+  return match ? Number(match[1]) : null;
 }
 
 // Every category's art is natively a different size class (tall car

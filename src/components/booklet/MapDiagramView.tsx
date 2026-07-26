@@ -1,15 +1,21 @@
 import type { MouseEvent } from 'react';
-import { getMapPixelSize, getTileBounds } from '../map/tileDiagram';
+import { getMapOutlineSegments, getMapPixelSize, getTileBounds, type EmptyRect } from '../map/tileDiagram';
 import { GRID_SIZE } from '../../data/mapGeometry';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import type { MapState } from '../../data/types';
+import { TileDiagramView } from './TileDiagramView';
 
 export function MapDiagramView({
   map,
   onClick,
+  inlineTileDiagramRect,
 }: {
   map: MapState;
   onClick?: (e: MouseEvent<HTMLDivElement>) => void;
+  /** Renders the required-tiles diagram inside this rect of the map's own
+   * empty space instead of MissionPage rendering it as a separate block
+   * above - see getInlineTileDiagramRect. */
+  inlineTileDiagramRect?: EmptyRect | null;
 }) {
   const bounds = getTileBounds(map.tiles);
   if (!bounds && map.tokens.length === 0) return null;
@@ -17,6 +23,7 @@ export function MapDiagramView({
   const originX = bounds ? bounds.minX * GRID_SIZE : 0;
   const originY = bounds ? bounds.minY * GRID_SIZE : 0;
   const { width, height } = getMapPixelSize(map.tiles);
+  const outlineSegments = getMapOutlineSegments(map.tiles);
 
   const sortedTokens = [...map.tokens].sort((a, b) => a.order - b.order);
 
@@ -60,6 +67,26 @@ export function MapDiagramView({
             <img src={tokenImageUrl(token.tokenName)} alt={token.tokenName} />
           </div>
         ))}
+        {outlineSegments.length > 0 && (
+          <svg className="map-diagram-outline" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+            {outlineSegments.map((seg, i) => (
+              <line key={i} x1={seg.x1} y1={seg.y1} x2={seg.x2} y2={seg.y2} />
+            ))}
+          </svg>
+        )}
+        {inlineTileDiagramRect && (
+          <div
+            className="map-diagram-inline-tiles"
+            style={{
+              left: inlineTileDiagramRect.left,
+              top: inlineTileDiagramRect.top,
+              width: inlineTileDiagramRect.width,
+              height: inlineTileDiagramRect.height,
+            }}
+          >
+            <TileDiagramView tiles={map.tiles} />
+          </div>
+        )}
       </div>
     </div>
   );

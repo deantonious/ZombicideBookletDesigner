@@ -116,5 +116,45 @@
   },
   "changelog": {
     "title": "Journal des modifications"
+  },
+  "tokens": {
+    "categoryTiles": "Tuiles",
+    "categoryDoors": "Portes",
+    "categoryOther": "Autres Jetons",
+    "categoryObjectives": "Cartes Objectif",
+    "categorySurvivors": "Survivants",
+    "categoryZombies": "Zombies",
+    "objectiveCard": "Carte Objectif {n}",
+    "names": {
+      "Door-Closed-Blue": "Porte Fermée (Bleue)",
+      "Door-Closed-Green": "Porte Fermée (Verte)",
+      "Door-Closed-Red": "Porte Fermée (Rouge)",
+      "Door-Open-Blue": "Porte Ouverte (Bleue)",
+      "Door-Open-Red": "Porte Ouverte (Rouge)",
+      "Door-Open_Green": "Porte Ouverte (Verte)",
+      "Car-Humvee": "Humvee",
+      "Car-PimpMobile": "Pimpmobile",
+      "Car-PoliceCar": "Voiture de Police",
+      "Exit": "Sortie",
+      "Noise Token": "Jeton de Bruit",
+      "Objective-Blue": "Objectif (Bleu)",
+      "Objective-Green": "Objectif (Vert)",
+      "Objective-Red": "Objectif (Rouge)",
+      "Pimweapon Crate": "Caisse d'Armes Pimp",
+      "Spawn-Blue": "Zone d'Apparition (Bleue)",
+      "Spawn-Green": "Zone d'Apparition (Verte)",
+      "Spawn-Red": "Zone d'Apparition (Rouge)",
+      "Spawn-StartingSpawn": "Zone d'Apparition Initiale",
+      "Survivor Starting Zone": "Zone de Départ des Survivants",
+      "Token-LightBeam": "Faisceau Lumineux",
+      "Survivor-Penny": "Penny",
+      "Survivor-Taylor": "Taylor",
+      "Survivor-TheSuit": "Le Costard",
+      "Zombie-Abomination": "Abomination",
+      "Zombie-Fatty": "Gros",
+      "Zombie-Runner": "Coureur",
+      "Zombie-Shooter": "Tireur",
+      "Zombie-Walker": "Marcheur"
+    }
   }
 }

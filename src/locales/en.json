@@ -116,5 +116,45 @@
   },
   "changelog": {
     "title": "Changelog"
+  },
+  "tokens": {
+    "categoryTiles": "Tiles",
+    "categoryDoors": "Doors",
+    "categoryOther": "Other Tokens",
+    "categoryObjectives": "Objective Cards",
+    "categorySurvivors": "Survivors",
+    "categoryZombies": "Zombies",
+    "objectiveCard": "Objective Card {n}",
+    "names": {
+      "Door-Closed-Blue": "Closed Door (Blue)",
+      "Door-Closed-Green": "Closed Door (Green)",
+      "Door-Closed-Red": "Closed Door (Red)",
+      "Door-Open-Blue": "Open Door (Blue)",
+      "Door-Open-Red": "Open Door (Red)",
+      "Door-Open_Green": "Open Door (Green)",
+      "Car-Humvee": "Humvee",
+      "Car-PimpMobile": "Pimp Mobile",
+      "Car-PoliceCar": "Police Car",
+      "Exit": "Exit",
+      "Noise Token": "Noise Token",
+      "Objective-Blue": "Objective (Blue)",
+      "Objective-Green": "Objective (Green)",
+      "Objective-Red": "Objective (Red)",
+      "Pimweapon Crate": "Pimp Weapon Crate",
+      "Spawn-Blue": "Spawn Zone (Blue)",
+      "Spawn-Green": "Spawn Zone (Green)",
+      "Spawn-Red": "Spawn Zone (Red)",
+      "Spawn-StartingSpawn": "Starting Spawn Zone",
+      "Survivor Starting Zone": "Survivor Starting Zone",
+      "Token-LightBeam": "Light Beam",
+      "Survivor-Penny": "Penny",
+      "Survivor-Taylor": "Taylor",
+      "Survivor-TheSuit": "The Suit",
+      "Zombie-Abomination": "Abomination",
+      "Zombie-Fatty": "Fatty",
+      "Zombie-Runner": "Runner",
+      "Zombie-Shooter": "Shooter",
+      "Zombie-Walker": "Walker"
+    }
   }
 }

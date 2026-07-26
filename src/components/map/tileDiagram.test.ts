@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { buildTileDiagram, getTileBounds, requiredTileNames, resolveLegendPosition } from './tileDiagram';
+import {
+  buildTileDiagram,
+  getInlineTileDiagramRect,
+  getLargestEmptyRect,
+  getMapOutlineSegments,
+  getTileBounds,
+  requiredTileNames,
+  resolveLegendPosition,
+} from './tileDiagram';
 import type { PlacedTile } from '../../data/types';
 
 function tile(id: string, tileName: string, gridX: number, gridY: number): PlacedTile {
@@ -66,5 +74,128 @@ describe('tileDiagram', () => {
     expect(resolveLegendPosition('auto', square)).toBe('right');
     expect(resolveLegendPosition('auto', [])).toBe('right');
     expect(resolveLegendPosition(undefined, [])).toBe('right');
+  });
+
+  it('prefers left/right over top/bottom when a staircase layout ties row and column runs', () => {
+    // 3x3 bounding box (neither wider nor taller), but the top row and
+    // left column are both fully-populated (tied longest runs) - left/right
+    // is preferred on a tie, same as the solid-rectangle default:
+    //   XXX
+    //   XX.
+    //   X..
+    const staircase = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 1, 0),
+      tile('c', '3R', 2, 0),
+      tile('d', '4R', 0, 1),
+      tile('e', '5R', 1, 1),
+      tile('f', '6R', 0, 2),
+    ];
+    expect(resolveLegendPosition('auto', staircase)).toBe('left');
+
+    // Mirrored vertically - bottom row and left column are full instead,
+    // still tied, still left/right:
+    //   X..
+    //   XX.
+    //   XXX
+    const mirrored = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 0, 1),
+      tile('c', '3R', 1, 1),
+      tile('d', '4R', 0, 2),
+      tile('e', '5R', 1, 2),
+      tile('f', '6R', 2, 2),
+    ];
+    expect(resolveLegendPosition('auto', mirrored)).toBe('left');
+  });
+
+  it('only falls back to top/bottom when the longest run is unambiguously a row, not a column', () => {
+    // 4 wide x 2 tall - top row is fully populated (run 4), but no column
+    // is fully populated the whole height the row is wide, so the row run
+    // strictly wins and the legend goes on top:
+    //   XXXX
+    //   X...
+    const topHeavy = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 1, 0),
+      tile('c', '3R', 2, 0),
+      tile('d', '4R', 3, 0),
+      tile('e', '5R', 0, 1),
+    ];
+    expect(resolveLegendPosition('auto', topHeavy)).toBe('top');
+
+    // Mirrored - bottom row is the full one instead:
+    //   X...
+    //   XXXX
+    const bottomHeavy = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 0, 1),
+      tile('c', '3R', 1, 1),
+      tile('d', '4R', 2, 1),
+      tile('e', '5R', 3, 1),
+    ];
+    expect(resolveLegendPosition('auto', bottomHeavy)).toBe('bottom');
+  });
+
+  it('traces the outline around an L-shaped layout instead of its bounding rectangle', () => {
+    const tiles = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 0, 1),
+      tile('c', '3R', 1, 1),
+    ];
+    const segments = getMapOutlineSegments(tiles, 100);
+    // No segment should cross the empty cell at grid (1,0) - i.e. nothing
+    // should trace the boundary between the two occupied cells (0,0)/(0,1)
+    // and (1,1) as if it were open along x=100..200,y=0..100.
+    const crossesEmptyCell = segments.some(
+      (s) => Math.min(s.y1, s.y2) === 0 && Math.max(s.y1, s.y2) === 0 && Math.min(s.x1, s.x2) >= 100,
+    );
+    expect(crossesEmptyCell).toBe(false);
+    // The outline should include the exposed top edge of tile (1,1) at
+    // y=100 (since the cell above it, (1,0), is empty).
+    expect(segments).toContainEqual({ x1: 100, y1: 100, x2: 200, y2: 100 });
+  });
+
+  it('finds the largest empty rectangle within a staircase layout, in pixel space', () => {
+    //   XXX
+    //   XX.
+    //   X..
+    const staircase = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 1, 0),
+      tile('c', '3R', 2, 0),
+      tile('d', '4R', 0, 1),
+      tile('e', '5R', 1, 1),
+      tile('f', '6R', 0, 2),
+    ];
+    // Empty cells are (2,1), (1,2), (2,2) - an L, whose largest rectangle
+    // is 2 cells (either the bottom row's two, or the right column's two).
+    const rect = getLargestEmptyRect(staircase, 100);
+    expect(rect).not.toBeNull();
+    expect(rect!.width * rect!.height).toBe(2 * 100 * 100);
+  });
+
+  it('returns null from getLargestEmptyRect for a solid rectangle and for no tiles', () => {
+    const solid = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 0, 1), tile('d', '4R', 1, 1)];
+    expect(getLargestEmptyRect(solid)).toBeNull();
+    expect(getLargestEmptyRect([])).toBeNull();
+  });
+
+  it('only offers an inline tile-diagram rect when the diagram actually fits in the empty space', () => {
+    // Small staircase: the empty L (2 cells, one row of it 2 cells wide)
+    // comfortably fits the tiny required-tiles diagram.
+    const staircase = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 1, 0),
+      tile('c', '3R', 2, 0),
+      tile('d', '4R', 0, 1),
+      tile('e', '5R', 1, 1),
+      tile('f', '6R', 0, 2),
+    ];
+    expect(getInlineTileDiagramRect(staircase)).not.toBeNull();
+
+    // A solid rectangle has no empty space at all.
+    const solid = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 0, 1), tile('d', '4R', 1, 1)];
+    expect(getInlineTileDiagramRect(solid)).toBeNull();
   });
 });
