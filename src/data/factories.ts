@@ -15,6 +15,8 @@ export function createCoverPage(overrides: Partial<CoverPage> = {}): CoverPage {
     enabled: false,
     illustrationDataUrl: null,
     caption: 'CUSTOM CAMPAIGN',
+    titleOffsetX: 0,
+    titleOffsetY: 0,
     ...overrides,
   };
 }

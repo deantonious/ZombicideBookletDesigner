@@ -1,14 +1,15 @@
 {
   "name": "zombicide-campaign-builder",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build --logLevel error",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "verify": "tsc -b && oxlint --quiet -f agent && vitest run --reporter=agent"
   },
   "dependencies": {
     "fabric": "^7.4.0",

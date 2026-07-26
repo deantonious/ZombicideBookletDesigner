@@ -1,5 +1,7 @@
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Page } from './Page';
 import { createCoverPage } from '../../data/factories';
+import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import type { Campaign } from '../../data/types';
 
@@ -11,9 +13,47 @@ import type { Campaign } from '../../data/types';
  */
 export function CoverPage({ campaign }: { campaign: Campaign }) {
   const { t } = useTranslation();
+  const updateCoverPage = useCampaignStore((s) => s.updateCoverPage);
   // A campaign autosaved/imported before coverPage existed won't have it -
-  // same undefined-at-runtime caveat as elsewhere in this codebase.
+  // same undefined-at-runtime caveat as elsewhere in this codebase. Same
+  // caveat applies to titleOffsetX/Y specifically, added later still.
   const cover = campaign.coverPage ?? createCoverPage();
+  const titleOffsetX = cover.titleOffsetX ?? 0;
+  const titleOffsetY = cover.titleOffsetY ?? 0;
+
+  // Drag-to-reposition the title: writes continuously on every pointermove
+  // (like StainSelectionHandles/ArtworkSelectionHandles do for their own
+  // drag handles), not just on pointerup, so the title visibly tracks the
+  // pointer. The stored offset is a plain pixel delta from the title's
+  // default centered position (see .cover-title-block in print.css) - it's
+  // applied as an inline-style translate on top of that CSS default, so it
+  // travels with the rest of the campaign data (autosave, JSON export, and
+  // the print output, which renders from this same component) with no
+  // separate plumbing.
+  function handleTitlePointerDown(e: ReactPointerEvent<HTMLDivElement>) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const target = e.currentTarget;
+    target.setPointerCapture(e.pointerId);
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const baseX = titleOffsetX;
+    const baseY = titleOffsetY;
+
+    function handleMove(moveEvent: PointerEvent) {
+      updateCoverPage({
+        titleOffsetX: baseX + (moveEvent.clientX - startX),
+        titleOffsetY: baseY + (moveEvent.clientY - startY),
+      });
+    }
+    function handleUp() {
+      target.removeEventListener('pointermove', handleMove);
+      target.removeEventListener('pointerup', handleUp);
+      target.releasePointerCapture(e.pointerId);
+    }
+    target.addEventListener('pointermove', handleMove);
+    target.addEventListener('pointerup', handleUp);
+  }
 
   return (
     <div className="mission-page-row">
@@ -26,7 +66,11 @@ export function CoverPage({ campaign }: { campaign: Campaign }) {
           )}
         </div>
 
-        <div className="cover-title-block">
+        <div
+          className="cover-title-block"
+          style={{ transform: `translateX(-50%) translate(${titleOffsetX}px, ${titleOffsetY}px)` }}
+          onPointerDown={handleTitlePointerDown}
+        >
           <h1 className="cover-title">{campaign.title}</h1>
         </div>
 

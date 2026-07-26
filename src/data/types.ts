@@ -87,6 +87,16 @@ export interface CoverPage {
   // image slot the user fills with their own art.
   illustrationDataUrl: string | null;
   caption: string;
+  // Manual drag offset (in px) from the title's default centered position
+  // (see .cover-title-block in print.css) - added after the initial
+  // release, same undefined-at-runtime caveat as everywhere else in this
+  // file applies to a campaign imported/autosaved before this existed.
+  // Persisted with the rest of the campaign, so a dragged title stays put
+  // across reloads and is reflected in JSON export/import and print alike -
+  // CoverPage.tsx applies it as a plain inline-style offset on top of the
+  // CSS default, no separate print-only handling needed.
+  titleOffsetX: number;
+  titleOffsetY: number;
 }
 
 // A user-uploaded artwork image, kept campaign-wide (not per-mission) so it

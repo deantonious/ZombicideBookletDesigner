@@ -8,18 +8,26 @@ import { useTranslation } from '../../i18n/LocaleContext';
 import type { PageSize } from '../../data/types';
 
 const STAIN_EDGE_MARGIN = 40;
+// Matches the old flex column's `gap: 1em` at this sidebar-adjacent area's
+// 9pt base font-size (see body's font-size in editor.css) - kept as a
+// literal now that the gap is computed in JS instead of by a flex parent.
+const PANEL_GAP = 12;
 
 /**
  * Makes a panel free-draggable within `.app-main` (the work panel to the
- * right of the sidebar), starting from wherever CSS placed it by default.
- * Before the first drag, `pos` is null and the panel just renders in its
- * normal (sticky-anchored) flow position; dragging switches it to
- * `position: fixed` at an explicit left/top that's then clamped to
- * `.app-main`'s bounding rect on every move, so it can't be dropped behind
- * the sidebar or off the bottom of the viewport. Fixed positioning (not
- * absolute) is deliberate: it keeps the panel exactly where the user left
- * it on screen as `.app-main` scrolls, matching the "floating" behavior the
- * sticky anchor gave every panel before it had ever been dragged.
+ * right of the sidebar), starting from wherever CSS (or, for the stains
+ * panel, a sibling-height measurement - see FloatingToolbars' `artworkHeight`
+ * state) placed it by default. Before the first drag, `pos` is null and the
+ * panel renders at its own independent default `position: absolute` spot;
+ * dragging switches it to `position: fixed` at an explicit left/top that's
+ * then clamped to `.app-main`'s bounding rect on every move, so it can't be
+ * dropped behind the sidebar or off the bottom of the viewport. Each panel's
+ * position is intentionally never derived from the other's *current* drag
+ * state (no shared flex parent) - dragging one away must not shift the
+ * other. Fixed positioning (not absolute) while dragging is deliberate: it
+ * keeps the panel exactly where the user left it on screen as `.app-main`
+ * scrolls, matching the "floating" behavior the sticky anchor gave every
+ * panel before it had ever been dragged.
  */
 function useDraggablePanel() {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -103,6 +111,25 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
   const artworkPanel = useDraggablePanel();
   const stainPanel = useDraggablePanel();
   const artworkFileInputRef = useRef<HTMLInputElement>(null);
+
+  // The stains panel's default (undragged) top offset is measured off the
+  // artwork panel's actual rendered height, not assumed from a flex parent -
+  // see the .floating-toolbars-left comment in editor.css for why a flex
+  // column can't be used here. Re-observes whenever the panel element itself
+  // changes (mission switch re-renders this component) and tracks live
+  // height changes (e.g. the artwork library grid growing after an upload).
+  const [artworkHeight, setArtworkHeight] = useState(0);
+  useEffect(() => {
+    const el = artworkPanel.panelRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) setArtworkHeight(entry.contentRect.height);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [activeMissionId]);
+  const stainsDefaultStyle = { left: 0, top: artworkHeight + PANEL_GAP };
 
   const activeMission = campaign.missions.find((m) => m.id === activeMissionId) ?? null;
   // customArtworks was added after the initial release - see Campaign's
@@ -236,6 +263,7 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
           style={artworkPanel.style}
         >
           <span className="stain-toolbar-label" onPointerDown={artworkPanel.onDragHandlePointerDown}>
+            <span className="drag-handle-icon" aria-hidden="true" />
             {t('floatingToolbars.artwork')}
           </span>
           <ArtworkPicker
@@ -268,9 +296,10 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
         <div
           ref={stainPanel.panelRef}
           className={['stain-toolbar', 'stains-toolbar', stainPanel.className, 'no-print'].filter(Boolean).join(' ')}
-          style={stainPanel.style}
+          style={stainPanel.style ?? stainsDefaultStyle}
         >
           <span className="stain-toolbar-label" onPointerDown={stainPanel.onDragHandlePointerDown}>
+            <span className="drag-handle-icon" aria-hidden="true" />
             {t('floatingToolbars.stains')}
           </span>
           <StainTypePicker value={stainPickerValue} onChange={handleStainTypeChange} />

@@ -113,5 +113,8 @@
   },
   "bookletPreview": {
     "emptyHint": "Ajoutez une mission depuis la barre latérale pour commencer à créer votre livret de campagne."
+  },
+  "changelog": {
+    "title": "Journal des modifications"
   }
 }

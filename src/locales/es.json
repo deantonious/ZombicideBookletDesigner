@@ -113,5 +113,8 @@
   },
   "bookletPreview": {
     "emptyHint": "Añade una misión desde la barra lateral para empezar a construir tu folleto de campaña."
+  },
+  "changelog": {
+    "title": "Historial de Cambios"
   }
 }

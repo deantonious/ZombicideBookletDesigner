@@ -520,10 +520,15 @@
     position: absolute;
     top: 7%;
     left: 50%;
+    /* transform is overridden inline (CoverPage.tsx) to layer the saved
+       drag offset on top of this centering translate - kept here too as
+       the pre-drag default for anything not going through that component. */
     transform: translateX(-50%);
     z-index: 2;
     width: 88%;
     text-align: center;
+    cursor: move;
+    user-select: none;
 }
 
 /* .page .cover-title (not just .cover-title) is required to out-specify
@@ -558,15 +563,20 @@
 .cover-hazard-stripe {
     position: relative;
     height: 150px;
-    background: repeating-linear-gradient(-45deg, #fecc00 0 24px, #111 24px 48px);
+    /* The source SVG is composed with generous margin around its art on
+       purpose, so scaling it up beyond exact cover (rather than 100% 100%)
+       gives it real bleed past this box's edges - the excess is clipped by
+       the polygon/page below, not left to hairline-gap at the crop edge. */
+    background: url(/images/cover_warning_strip.svg) no-repeat center;
+    background-size: 125%;
     clip-path: polygon(0% 35%, 100% 0%, 100% 100%, 0% 100%);
 }
 
 .cover-caption {
     position: absolute;
     left: 50%;
-    bottom: 18px;
-    transform: translateX(-50%);
+    bottom: 35px;
+    transform: translateX(-50%) rotate(-2deg);
     background: #fff;
     border: 3px solid #000;
     padding: 6px 20px;
@@ -576,6 +586,7 @@
     font-size: 11pt;
     color: #000;
     white-space: nowrap;
+    box-shadow: -5px 5px 0 0 rgba(0, 0, 0, 0.85);
 }
 
 @media print {

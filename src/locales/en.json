@@ -113,5 +113,8 @@
   },
   "bookletPreview": {
     "emptyHint": "Add a mission from the sidebar to start building your campaign booklet."
+  },
+  "changelog": {
+    "title": "Changelog"
   }
 }

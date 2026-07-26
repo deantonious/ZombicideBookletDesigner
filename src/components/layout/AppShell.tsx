@@ -8,6 +8,7 @@ import { MapEditModal } from '../mission/MapEditModal';
 import { BookletPreview } from '../booklet/BookletPreview';
 import { Toolbar } from './Toolbar';
 import { LanguageSelect } from './LanguageSelect';
+import { ChangelogModal } from './ChangelogModal';
 import { APP_VERSION } from '../../version';
 import { useTranslation } from '../../i18n/LocaleContext';
 
@@ -17,6 +18,7 @@ export function AppShell() {
   const selectMission = useCampaignStore((s) => s.selectMission);
   const [modalOpen, setModalOpen] = useState(false);
   const [mapModalOpen, setMapModalOpen] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(false);
 
   function handleEditMission(missionId: string) {
     selectMission(missionId);
@@ -37,7 +39,14 @@ export function AppShell() {
         <aside className="app-sidebar titled-container">
           <div className="title">{t('sidebar.title')}</div>
           <div className="sidebar-meta">
-            <span className="app-version">v{APP_VERSION}</span>
+            <button
+              type="button"
+              className="app-version"
+              onClick={() => setChangelogOpen(true)}
+              title={t('changelog.title')}
+            >
+              v{APP_VERSION}
+            </button>
             <span>{t('sidebar.autosaveNotice')}</span>
           </div>
           <div className="sidebar-body">
@@ -65,6 +74,7 @@ export function AppShell() {
       {mapModalOpen && selectedMissionId && (
         <MapEditModal missionId={selectedMissionId} onClose={() => setMapModalOpen(false)} />
       )}
+      {changelogOpen && <ChangelogModal onClose={() => setChangelogOpen(false)} />}
     </>
   );
 }
