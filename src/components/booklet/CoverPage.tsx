@@ -1,5 +1,6 @@
 import { Page } from './Page';
 import { createCoverPage } from '../../data/factories';
+import { useTranslation } from '../../i18n/LocaleContext';
 import type { Campaign } from '../../data/types';
 
 /**
@@ -9,6 +10,7 @@ import type { Campaign } from '../../data/types';
  * (see CoverPageForm); everything else here is generic layout/styling.
  */
 export function CoverPage({ campaign }: { campaign: Campaign }) {
+  const { t } = useTranslation();
   // A campaign autosaved/imported before coverPage existed won't have it -
   // same undefined-at-runtime caveat as elsewhere in this codebase.
   const cover = campaign.coverPage ?? createCoverPage();
@@ -18,11 +20,9 @@ export function CoverPage({ campaign }: { campaign: Campaign }) {
       <Page size={campaign.pageSize} className="cover-page">
         <div className="cover-illustration">
           {cover.illustrationDataUrl ? (
-            <img src={cover.illustrationDataUrl} alt="Cover illustration" />
+            <img src={cover.illustrationDataUrl} alt={t('coverPage.illustrationAlt')} />
           ) : (
-            <div className="cover-illustration-placeholder">
-              Add a cover illustration in Campaign Settings
-            </div>
+            <div className="cover-illustration-placeholder">{t('coverPage.placeholderHint')}</div>
           )}
         </div>
 

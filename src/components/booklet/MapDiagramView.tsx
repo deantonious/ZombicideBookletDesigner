@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { getTileBounds } from '../map/tileDiagram';
+import { getMapPixelSize, getTileBounds } from '../map/tileDiagram';
 import { GRID_SIZE } from '../../data/mapGeometry';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import type { MapState } from '../../data/types';
@@ -16,8 +16,7 @@ export function MapDiagramView({
 
   const originX = bounds ? bounds.minX * GRID_SIZE : 0;
   const originY = bounds ? bounds.minY * GRID_SIZE : 0;
-  const width = bounds ? (bounds.maxX - bounds.minX + 1) * GRID_SIZE : GRID_SIZE;
-  const height = bounds ? (bounds.maxY - bounds.minY + 1) * GRID_SIZE : GRID_SIZE;
+  const { width, height } = getMapPixelSize(map.tiles);
 
   const sortedTokens = [...map.tokens].sort((a, b) => a.order - b.order);
 

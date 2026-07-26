@@ -1,4 +1,5 @@
 import { useCampaignStore } from '../../store/campaignStore';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 export function MissionList({
   onEditMission,
@@ -7,6 +8,7 @@ export function MissionList({
   onEditMission: (missionId: string) => void;
   onEditMap: (missionId: string) => void;
 }) {
+  const { t } = useTranslation();
   const missions = useCampaignStore((s) => s.campaign.missions);
   const activeMissionId = useCampaignStore((s) => s.activeMissionId);
   const addMission = useCampaignStore((s) => s.addMission);
@@ -15,7 +17,19 @@ export function MissionList({
 
   return (
     <div>
-      <span className="section-title">Missions</span>
+      <div className="section-title-row">
+        <span className="section-title">{t('missionList.title')}</span>
+        <button
+          type="button"
+          className="btn btn-compact"
+          onClick={() => {
+            const id = addMission();
+            onEditMission(id);
+          }}
+        >
+          {t('missionList.addMission')}
+        </button>
+      </div>
 
       <ul className="mission-list">
         {missions.map((mission, index) => (
@@ -24,11 +38,11 @@ export function MissionList({
             className={mission.id === activeMissionId ? 'active' : ''}
             onClick={() => onEditMission(mission.id)}
           >
-            <span className="mission-name">{mission.name || 'Untitled mission'}</span>
+            <span className="mission-name">{mission.name || t('missionList.untitled')}</span>
             <button
               type="button"
               className="icon-btn"
-              title="Edit map"
+              title={t('missionList.editMap')}
               onClick={(e) => {
                 e.stopPropagation();
                 onEditMap(mission.id);
@@ -39,7 +53,7 @@ export function MissionList({
             <button
               type="button"
               className="icon-btn"
-              title="Move up"
+              title={t('missionList.moveUp')}
               disabled={index === 0}
               onClick={(e) => {
                 e.stopPropagation();
@@ -51,7 +65,7 @@ export function MissionList({
             <button
               type="button"
               className="icon-btn"
-              title="Move down"
+              title={t('missionList.moveDown')}
               disabled={index === missions.length - 1}
               onClick={(e) => {
                 e.stopPropagation();
@@ -63,10 +77,10 @@ export function MissionList({
             <button
               type="button"
               className="icon-btn icon-btn-danger"
-              title="Delete mission"
+              title={t('missionList.deleteMission')}
               onClick={(e) => {
                 e.stopPropagation();
-                if (confirm(`Delete "${mission.name}"? This cannot be undone.`)) {
+                if (confirm(t('missionList.confirmDelete', { name: mission.name }))) {
                   removeMission(mission.id);
                 }
               }}
@@ -76,19 +90,6 @@ export function MissionList({
           </li>
         ))}
       </ul>
-
-      <div className="control-buttons">
-        <button
-          type="button"
-          className="btn"
-          onClick={() => {
-            const id = addMission();
-            onEditMission(id);
-          }}
-        >
-          Add Mission
-        </button>
-      </div>
     </div>
   );
 }

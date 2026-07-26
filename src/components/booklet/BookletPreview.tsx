@@ -3,8 +3,10 @@ import { useCampaignStore } from '../../store/campaignStore';
 import { MissionPage } from './MissionPage';
 import { CoverPage } from './CoverPage';
 import { FloatingToolbars } from './FloatingToolbars';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) => void }) {
+  const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const setActiveMissionId = useCampaignStore((s) => s.setActiveMissionId);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -44,7 +46,7 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
   if (campaign.missions.length === 0 && !coverEnabled) {
     return (
       <div className="booklet-empty-hint">
-        <p>Add a mission from the sidebar to start building your campaign booklet.</p>
+        <p>{t('bookletPreview.emptyHint')}</p>
       </div>
     );
   }

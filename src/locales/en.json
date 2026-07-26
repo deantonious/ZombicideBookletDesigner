@@ -1,0 +1,117 @@
+{
+  "app": {
+    "loading": "Loading…"
+  },
+  "common": {
+    "done": "Done",
+    "remove": "Remove"
+  },
+  "sidebar": {
+    "title": "Zombicide Campaign Builder",
+    "autosaveNotice": "Changes are autosaved in this browser",
+    "footer": "Created with <3 by deantonious",
+    "language": "Language"
+  },
+  "toolbar": {
+    "print": "Print",
+    "preparingPrint": "Preparing…",
+    "loadExample": "Load Example",
+    "resetCampaign": "Reset Campaign",
+    "exportJson": "Export JSON",
+    "importJson": "Import JSON",
+    "confirmImport": "Importing will replace the currently loaded campaign. Continue?",
+    "confirmLoadExample": "Loading the example campaign will replace the currently loaded campaign. Continue?",
+    "confirmReset": "This will remove everything and reset the campaign to a blank default. Continue?",
+    "importFailed": "Failed to import campaign file."
+  },
+  "campaign": {
+    "settingsTitle": "Campaign Settings",
+    "title": "Campaign Title",
+    "edition": "Game Edition",
+    "ribbonTitle": "Ribbon Title",
+    "pageSize": "Page Size"
+  },
+  "cover": {
+    "title": "Cover Page",
+    "includeTooltip": "Include a cover page",
+    "caption": "Caption",
+    "illustration": "Illustration",
+    "illustrationAlt": "Cover illustration preview",
+    "replaceImage": "Replace Image",
+    "uploadImage": "Upload Image"
+  },
+  "missionList": {
+    "title": "Missions",
+    "untitled": "Untitled mission",
+    "editMap": "Edit map",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "deleteMission": "Delete mission",
+    "confirmDelete": "Delete \"{name}\"? This cannot be undone.",
+    "addMission": "Add Mission"
+  },
+  "mission": {
+    "settingsTitle": "Mission Settings",
+    "name": "Mission Name",
+    "difficulty": "Difficulty",
+    "difficultyEasy": "Easy",
+    "difficultyMedium": "Medium",
+    "difficultyHard": "Hard",
+    "survivors": "Survivors",
+    "duration": "Duration",
+    "description": "Mission Description",
+    "legendPosition": "Legend Position",
+    "legendPositionAuto": "Auto",
+    "legendPositionTop": "Top",
+    "legendPositionRight": "Right",
+    "legendPositionBottom": "Bottom",
+    "legendPositionLeft": "Left"
+  },
+  "objectives": {
+    "title": "Objectives",
+    "addLabel": "Add Objective",
+    "emptyHint": "No objectives yet.",
+    "placeholder": "Describe the objective...",
+    "intro": "Accomplish the Objectives in any order to win the game:"
+  },
+  "specialRules": {
+    "title": "Special Rules",
+    "addLabel": "Add Special Rule",
+    "emptyHint": "No special rules yet.",
+    "namePlaceholder": "Rule name",
+    "descriptionPlaceholder": "Rule description"
+  },
+  "missionModal": {
+    "title": "Edit Mission"
+  },
+  "mapModal": {
+    "title": "Edit Map",
+    "clear": "Clear",
+    "deleteSelected": "Delete Selected"
+  },
+  "missionPage": {
+    "survivor": "Survivor",
+    "survivors": "Survivors",
+    "minutes": "minutes",
+    "materialNeeded": "Material needed:",
+    "tilesNeeded": "Tiles needed:"
+  },
+  "coverPage": {
+    "illustrationAlt": "Cover illustration",
+    "placeholderHint": "Add a cover illustration in Campaign Settings"
+  },
+  "artwork": {
+    "customTitle": "Custom artwork",
+    "removeFromLibrary": "Remove from library"
+  },
+  "floatingToolbars": {
+    "artwork": "Artwork",
+    "stains": "Stains",
+    "upload": "Upload",
+    "delete": "Delete",
+    "randomize": "Randomize"
+  },
+  "bookletPreview": {
+    "emptyHint": "Add a mission from the sidebar to start building your campaign booklet."
+  }
+}

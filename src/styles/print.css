@@ -471,8 +471,8 @@
     margin: 10px 0;
 }
 
-.rules .rule .title:before {
-    content: '\2022 ';
+.rules .rule .title:after {
+    content: '. ';
 }
 
 .rules .rule .title {
@@ -481,7 +481,6 @@
 
 .rules .rule .description {
     font-weight: 400;
-    display: block;
 }
 
 /* Cover page - a generic, user-customizable layout (title/banner/flags/

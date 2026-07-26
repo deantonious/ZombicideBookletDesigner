@@ -3,8 +3,10 @@ import { useCampaignStore } from '../../store/campaignStore';
 import { downloadCampaignJson, readCampaignFromFile, CampaignImportError } from '../../store/importExport';
 import { createExampleCampaign } from '../../data/exampleCampaign';
 import { waitForImages } from '../../pdf/waitForRender';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 export function Toolbar() {
+  const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
   const resetCampaign = useCampaignStore((s) => s.resetCampaign);
@@ -14,21 +16,21 @@ export function Toolbar() {
   async function handleImportFile(file: File) {
     try {
       const imported = await readCampaignFromFile(file);
-      if (!confirm('Importing will replace the currently loaded campaign. Continue?')) return;
+      if (!confirm(t('toolbar.confirmImport'))) return;
       loadCampaign(imported);
     } catch (err) {
-      const message = err instanceof CampaignImportError ? err.message : 'Failed to import campaign file.';
+      const message = err instanceof CampaignImportError ? err.message : t('toolbar.importFailed');
       alert(message);
     }
   }
 
   function handleLoadExample() {
-    if (!confirm('Loading the example campaign will replace the currently loaded campaign. Continue?')) return;
+    if (!confirm(t('toolbar.confirmLoadExample'))) return;
     loadCampaign(createExampleCampaign());
   }
 
   function handleReset() {
-    if (!confirm('This will remove everything and reset the campaign to a blank default. Continue?')) return;
+    if (!confirm(t('toolbar.confirmReset'))) return;
     resetCampaign();
   }
 
@@ -51,22 +53,22 @@ export function Toolbar() {
   return (
     <div className="sidebar-actions">
       <button type="button" className="btn" onClick={handlePrint} disabled={preparingPrint}>
-        {preparingPrint ? 'Preparing…' : 'Print'}
+        {preparingPrint ? t('toolbar.preparingPrint') : t('toolbar.print')}
       </button>
       <div className="btn-row">
         <button type="button" className="btn" onClick={handleLoadExample}>
-          Load Example
+          {t('toolbar.loadExample')}
         </button>
         <button type="button" className="btn btn-danger" onClick={handleReset}>
-          Reset Campaign
+          {t('toolbar.resetCampaign')}
         </button>
       </div>
       <div className="btn-row">
         <button type="button" className="btn" onClick={() => downloadCampaignJson(campaign)}>
-          Export JSON
+          {t('toolbar.exportJson')}
         </button>
         <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
-          Import JSON
+          {t('toolbar.importJson')}
         </button>
       </div>
       <input

@@ -2,8 +2,10 @@ import { useRef } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { createCoverPage } from '../../data/factories';
 import { readFileAsDataUrl } from '../../utils/readFileAsDataUrl';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 export function CoverPageForm() {
+  const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const updateCoverPage = useCampaignStore((s) => s.updateCoverPage);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -19,8 +21,8 @@ export function CoverPageForm() {
   return (
     <div>
       <div className="section-title-row">
-        <span className="section-title">Cover Page</span>
-        <label className="toggle-switch" title="Include a cover page">
+        <span className="section-title">{t('cover.title')}</span>
+        <label className="toggle-switch" title={t('cover.includeTooltip')}>
           <input
             type="checkbox"
             checked={cover.enabled}
@@ -31,7 +33,7 @@ export function CoverPageForm() {
       </div>
 
       <div className="input-group">
-        <label htmlFor="cover-caption">Caption</label>
+        <label htmlFor="cover-caption">{t('cover.caption')}</label>
         <input
           id="cover-caption"
           type="text"
@@ -41,21 +43,29 @@ export function CoverPageForm() {
       </div>
 
       <div className="input-group">
-        <label>Illustration</label>
+        <label>{t('cover.illustration')}</label>
         <div className="cover-illustration-controls">
-          {cover.illustrationDataUrl && (
-            <img className="cover-illustration-thumb" src={cover.illustrationDataUrl} alt="Cover illustration preview" />
-          )}
-          <div className="control-buttons">
+          {cover.illustrationDataUrl ? (
+            <div className="cover-illustration-preview">
+              <img
+                className="cover-illustration-thumb"
+                src={cover.illustrationDataUrl}
+                alt={t('cover.illustrationAlt')}
+              />
+              <div className="cover-illustration-overlay">
+                <button type="button" onClick={() => fileInputRef.current?.click()}>
+                  {t('cover.replaceImage')}
+                </button>
+                <button type="button" onClick={() => updateCoverPage({ illustrationDataUrl: null })}>
+                  {t('common.remove')}
+                </button>
+              </div>
+            </div>
+          ) : (
             <button type="button" className="btn" onClick={() => fileInputRef.current?.click()}>
-              {cover.illustrationDataUrl ? 'Replace Image' : 'Upload Image'}
+              {t('cover.uploadImage')}
             </button>
-            {cover.illustrationDataUrl && (
-              <button type="button" className="btn" onClick={() => updateCoverPage({ illustrationDataUrl: null })}>
-                Remove
-              </button>
-            )}
-          </div>
+          )}
           <input
             ref={fileInputRef}
             type="file"

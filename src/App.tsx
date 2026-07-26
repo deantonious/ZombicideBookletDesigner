@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { useCampaignStore } from './store/campaignStore';
 import { loadPersistedCampaign, startAutosave } from './store/persistence';
 import { AppShell } from './components/layout/AppShell';
+import { useTranslation } from './i18n/LocaleContext';
 
 function App() {
+  const { t } = useTranslation();
   const [ready, setReady] = useState(false);
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
 
@@ -20,7 +22,7 @@ function App() {
     };
   }, [loadCampaign]);
 
-  if (!ready) return <p>Loading…</p>;
+  if (!ready) return <p>{t('app.loading')}</p>;
 
   return <AppShell />;
 }

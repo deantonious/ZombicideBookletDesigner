@@ -6,6 +6,38 @@ body {
     margin: 0;
 }
 
+/* Base form-control look, replacing browser defaults. Bare element
+   selectors (not classes) so more specific per-context rules elsewhere
+   (.repeatable-input, .language-select, etc.) can still override
+   individual properties like padding/font-size without fighting this. */
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 10pt;
+    padding: 6px 8px;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    box-sizing: border-box;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #fecc00;
+    outline-offset: -1px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #999;
+}
+
 .titled-container {
     width: fit-content;
     max-width: 640px;
@@ -33,6 +65,17 @@ body {
     font-variation-settings: 'wght' 900;
     font-style: italic;
     padding: 10px;
+    white-space: nowrap;
+}
+
+.language-select {
+    font-size: 8pt;
+    background: #fff;
+    color: #000;
+    border: 1px solid #999;
+    padding: 1px 3px;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
 .app-shell {
@@ -42,7 +85,7 @@ body {
 }
 
 .app-sidebar {
-    width: 340px;
+    width: 440px;
     flex-shrink: 0;
     border-right: 3px solid #000;
     overflow-y: auto;
@@ -72,7 +115,10 @@ body {
 .sidebar-footer {
     margin-top: auto;
     padding: 0.75em 1em;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
     font-size: 8pt;
     color: #666;
 }
@@ -221,6 +267,12 @@ body {
     font-weight: bold;
 }
 
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+}
+
 .section-title-row {
     display: flex;
     align-items: center;
@@ -303,11 +355,47 @@ body {
     gap: 8px;
 }
 
+.cover-illustration-preview {
+    position: relative;
+    width: 100%;
+}
+
 .cover-illustration-thumb {
+    display: block;
     width: 100%;
     max-height: 160px;
     object-fit: cover;
     border: 1px solid #000;
+}
+
+.cover-illustration-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+}
+
+.cover-illustration-overlay button {
+    flex: 1 1 50%;
+    border: none;
+    padding: 8px 4px;
+    font-family: 'Overpass';
+    font-size: 8pt;
+    text-transform: uppercase;
+    font-variation-settings: 'wght' 900;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fecc00;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.cover-illustration-overlay button:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.cover-illustration-overlay button + button {
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .btn {

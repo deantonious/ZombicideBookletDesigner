@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 interface RepeatableListEditorProps<T> {
   title: string;
@@ -23,6 +24,7 @@ export function RepeatableListEditor<T>({
   extraControls,
   emptyHint,
 }: RepeatableListEditorProps<T>) {
+  const { t } = useTranslation();
   return (
     <div>
       <span className="section-title">{title}</span>
@@ -36,7 +38,7 @@ export function RepeatableListEditor<T>({
             <button
               type="button"
               className="icon-btn"
-              title="Remove"
+              title={t('common.remove')}
               onClick={() => onRemove(getId(item))}
             >
               ✕

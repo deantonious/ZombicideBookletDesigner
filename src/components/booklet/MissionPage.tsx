@@ -8,14 +8,15 @@ import { BloodStainOverlay } from './BloodStainOverlay';
 import { StainSelectionHandles } from './StainSelectionHandles';
 import { ArtworkOverlay } from './ArtworkOverlay';
 import { ArtworkSelectionHandles } from './ArtworkSelectionHandles';
-import { requiredTileNames, resolveLegendPosition } from '../map/tileDiagram';
+import { getMapPixelSize, requiredTileNames, resolveLegendPosition } from '../map/tileDiagram';
 import { useCampaignStore } from '../../store/campaignStore';
+import { useTranslation } from '../../i18n/LocaleContext';
 import type { Difficulty, Mission, PageSize } from '../../data/types';
 
-const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
+const DIFFICULTY_KEY: Record<Difficulty, string> = {
+  easy: 'mission.difficultyEasy',
+  medium: 'mission.difficultyMedium',
+  hard: 'mission.difficultyHard',
 };
 
 export function MissionPage({
@@ -31,10 +32,12 @@ export function MissionPage({
   edition: string;
   onEditMap: (missionId: string) => void;
 }) {
+  const { t } = useTranslation();
   const missionId = mission.id;
-  const survivorWord = mission.survivors > 1 ? 'Survivors' : 'Survivor';
+  const survivorKey = mission.survivors > 1 ? 'missionPage.survivors' : 'missionPage.survivor';
   const requiredTiles = requiredTileNames(mission.map.tiles);
   const legendPosition = resolveLegendPosition(mission.legendPosition, mission.map.tiles);
+  const mapSize = getMapPixelSize(mission.map.tiles);
   // artworks was added after the initial release - see Mission's comment in
   // types.ts - a mission loaded before this field existed won't have it.
   const artworks = mission.artworks ?? [];
@@ -121,23 +124,23 @@ export function MissionPage({
             <section className="column">
               <h1>{mission.name}</h1>
               <div className={`features difficulty-${mission.difficulty}`}>
-                {DIFFICULTY_LABEL[mission.difficulty]} / {mission.survivors} {survivorWord} / {mission.duration}{' '}
-                minutes
+                {t(DIFFICULTY_KEY[mission.difficulty])} / {mission.survivors} {t(survivorKey)} / {mission.duration}{' '}
+                {t('missionPage.minutes')}
               </div>
               {mission.description && <div className="mission-description">{mission.description}</div>}
               <div>
-                Material needed: <span className="required-materials">{edition}</span>.
+                {t('missionPage.materialNeeded')} <span className="required-materials">{edition}</span>.
               </div>
               <div>
-                Tiles needed:{' '}
+                {t('missionPage.tilesNeeded')}{' '}
                 <span className="required-tiles">{requiredTiles.length > 0 ? requiredTiles.join(', ') : '-'}</span>.
               </div>
 
               {mission.objectives.length > 0 && (
                 <>
-                  <h2>Objectives</h2>
+                  <h2>{t('objectives.title')}</h2>
                   <div className="objectives">
-                    Accomplish the Objectives in any order to win the game:
+                    {t('objectives.intro')}
                     <ul>
                       {mission.objectives.map((objective) => (
                         <li key={objective.id}>{objective.text}</li>
@@ -151,7 +154,7 @@ export function MissionPage({
             <section className="column">
               {mission.specialRules.length > 0 && (
                 <>
-                  <h2>Special Rules</h2>
+                  <h2>{t('specialRules.title')}</h2>
                   <div className="rules">
                     {mission.specialRules.map((rule) => (
                       <div className="rule" key={rule.id}>
@@ -169,7 +172,11 @@ export function MissionPage({
             <TileDiagramView tiles={mission.map.tiles} />
             <div className={`map-and-legend pos-${legendPosition}`}>
               <MapDiagramView map={mission.map} onClick={handleMapClick} />
-              <TokenLegendBox tokens={mission.map.tokens} position={legendPosition} />
+              <TokenLegendBox
+                tokens={mission.map.tokens}
+                position={legendPosition}
+                mapHeight={mapSize.height}
+              />
             </div>
           </div>
         </main>

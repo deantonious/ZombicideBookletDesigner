@@ -1,4 +1,5 @@
 import { ITEM_NAMES, itemImageUrl } from '../../data/assetManifest';
+import { useTranslation } from '../../i18n/LocaleContext';
 import type { CustomArtwork } from '../../data/types';
 
 export function ArtworkPicker({
@@ -12,6 +13,7 @@ export function ArtworkPicker({
   customArtworks: CustomArtwork[];
   onRemoveCustom: (id: string) => void;
 }) {
+  const { t } = useTranslation();
   return (
     <div className="artwork-picker">
       <div className="artwork-picker-grid">
@@ -20,15 +22,15 @@ export function ArtworkPicker({
             <button
               type="button"
               className={`artwork-picker-option${custom.source === value ? ' active' : ''}`}
-              title="Custom artwork"
+              title={t('artwork.customTitle')}
               onClick={() => onChange(custom.source)}
             >
-              <img src={custom.source} alt="Custom artwork" />
+              <img src={custom.source} alt={t('artwork.customTitle')} />
             </button>
             <button
               type="button"
               className="artwork-picker-remove"
-              title="Remove from library"
+              title={t('artwork.removeFromLibrary')}
               onClick={() => onRemoveCustom(custom.id)}
             >
               &times;

@@ -7,9 +7,12 @@ import { MissionEditModal } from '../mission/MissionEditModal';
 import { MapEditModal } from '../mission/MapEditModal';
 import { BookletPreview } from '../booklet/BookletPreview';
 import { Toolbar } from './Toolbar';
+import { LanguageSelect } from './LanguageSelect';
 import { APP_VERSION } from '../../version';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 export function AppShell() {
+  const { t } = useTranslation();
   const selectedMissionId = useCampaignStore((s) => s.selectedMissionId);
   const selectMission = useCampaignStore((s) => s.selectMission);
   const [modalOpen, setModalOpen] = useState(false);
@@ -18,6 +21,9 @@ export function AppShell() {
   function handleEditMission(missionId: string) {
     selectMission(missionId);
     setModalOpen(true);
+    document
+      .querySelector<HTMLElement>(`[data-mission-id="${missionId}"]`)
+      ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
   function handleEditMap(missionId: string) {
@@ -29,10 +35,10 @@ export function AppShell() {
     <>
       <div className="app-shell">
         <aside className="app-sidebar titled-container">
-          <div className="title">Zombicide Campaign Builder</div>
+          <div className="title">{t('sidebar.title')}</div>
           <div className="sidebar-meta">
             <span className="app-version">v{APP_VERSION}</span>
-            <span>Changes are autosaved in this browser</span>
+            <span>{t('sidebar.autosaveNotice')}</span>
           </div>
           <div className="sidebar-body">
             <CampaignSettingsForm />
@@ -43,7 +49,10 @@ export function AppShell() {
             <hr />
             <Toolbar />
           </div>
-          <div className="sidebar-footer">Created with &lt;3 by deantonious</div>
+          <div className="sidebar-footer">
+            <span>{t('sidebar.footer')}</span>
+            <LanguageSelect />
+          </div>
         </aside>
         <main className="app-main">
           <BookletPreview onEditMap={handleEditMap} />

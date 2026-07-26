@@ -1,16 +1,18 @@
 import { useCampaignStore } from '../../store/campaignStore';
+import { useTranslation } from '../../i18n/LocaleContext';
 import type { PageSize } from '../../data/types';
 
 export function CampaignSettingsForm() {
+  const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const updateCampaignMeta = useCampaignStore((s) => s.updateCampaignMeta);
 
   return (
     <div>
-      <span className="section-title">Campaign Settings</span>
+      <span className="section-title">{t('campaign.settingsTitle')}</span>
 
       <div className="input-group">
-        <label htmlFor="campaign-title">Campaign Title</label>
+        <label htmlFor="campaign-title">{t('campaign.title')}</label>
         <input
           id="campaign-title"
           type="text"
@@ -20,7 +22,7 @@ export function CampaignSettingsForm() {
       </div>
 
       <div className="input-group">
-        <label htmlFor="campaign-edition">Game Edition</label>
+        <label htmlFor="campaign-edition">{t('campaign.edition')}</label>
         <input
           id="campaign-edition"
           type="text"
@@ -30,7 +32,7 @@ export function CampaignSettingsForm() {
       </div>
 
       <div className="input-group">
-        <label htmlFor="campaign-doc-type">Ribbon Title</label>
+        <label htmlFor="campaign-doc-type">{t('campaign.ribbonTitle')}</label>
         <input
           id="campaign-doc-type"
           type="text"
@@ -40,7 +42,7 @@ export function CampaignSettingsForm() {
       </div>
 
       <div className="input-group">
-        <label>Page Size</label>
+        <label>{t('campaign.pageSize')}</label>
         <label className="toggle-switch page-size-toggle">
           <span className={campaign.pageSize === 'A4' ? 'toggle-option active' : 'toggle-option'}>A4</span>
           <input

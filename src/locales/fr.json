@@ -1,0 +1,117 @@
+{
+  "app": {
+    "loading": "Chargement…"
+  },
+  "common": {
+    "done": "Terminé",
+    "remove": "Supprimer"
+  },
+  "sidebar": {
+    "title": "Créateur de Campagnes Zombicide",
+    "autosaveNotice": "Les modifications sont enregistrées automatiquement dans ce navigateur",
+    "footer": "Créé avec <3 par deantonious",
+    "language": "Langue"
+  },
+  "toolbar": {
+    "print": "Imprimer",
+    "preparingPrint": "Préparation…",
+    "loadExample": "Charger l'Exemple",
+    "resetCampaign": "Réinitialiser la Campagne",
+    "exportJson": "Exporter en JSON",
+    "importJson": "Importer un JSON",
+    "confirmImport": "L'importation remplacera la campagne actuellement chargée. Continuer ?",
+    "confirmLoadExample": "Charger la campagne d'exemple remplacera la campagne actuelle. Continuer ?",
+    "confirmReset": "Cela supprimera tout et réinitialisera la campagne à un état vierge. Continuer ?",
+    "importFailed": "Échec de l'importation du fichier de campagne."
+  },
+  "campaign": {
+    "settingsTitle": "Paramètres de la Campagne",
+    "title": "Titre de la Campagne",
+    "edition": "Édition du Jeu",
+    "ribbonTitle": "Titre du Ruban",
+    "pageSize": "Format de Page"
+  },
+  "cover": {
+    "title": "Page de Couverture",
+    "includeTooltip": "Inclure une page de couverture",
+    "caption": "Légende",
+    "illustration": "Illustration",
+    "illustrationAlt": "Aperçu de l'illustration de couverture",
+    "replaceImage": "Remplacer l'Image",
+    "uploadImage": "Téléverser une Image"
+  },
+  "missionList": {
+    "title": "Missions",
+    "untitled": "Mission sans titre",
+    "editMap": "Modifier la carte",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "deleteMission": "Supprimer la mission",
+    "confirmDelete": "Supprimer « {name} » ? Cette action est irréversible.",
+    "addMission": "Ajouter une Mission"
+  },
+  "mission": {
+    "settingsTitle": "Paramètres de la Mission",
+    "name": "Nom de la Mission",
+    "difficulty": "Difficulté",
+    "difficultyEasy": "Facile",
+    "difficultyMedium": "Moyenne",
+    "difficultyHard": "Difficile",
+    "survivors": "Survivants",
+    "duration": "Durée",
+    "description": "Description de la Mission",
+    "legendPosition": "Position de la Légende",
+    "legendPositionAuto": "Automatique",
+    "legendPositionTop": "Haut",
+    "legendPositionRight": "Droite",
+    "legendPositionBottom": "Bas",
+    "legendPositionLeft": "Gauche"
+  },
+  "objectives": {
+    "title": "Objectifs",
+    "addLabel": "Ajouter un Objectif",
+    "emptyHint": "Aucun objectif pour l'instant.",
+    "placeholder": "Décrivez l'objectif...",
+    "intro": "Accomplissez les Objectifs dans n'importe quel ordre pour gagner la partie :"
+  },
+  "specialRules": {
+    "title": "Règles Spéciales",
+    "addLabel": "Ajouter une Règle Spéciale",
+    "emptyHint": "Aucune règle spéciale pour l'instant.",
+    "namePlaceholder": "Nom de la règle",
+    "descriptionPlaceholder": "Description de la règle"
+  },
+  "missionModal": {
+    "title": "Modifier la Mission"
+  },
+  "mapModal": {
+    "title": "Modifier la Carte",
+    "clear": "Vider",
+    "deleteSelected": "Supprimer la Sélection"
+  },
+  "missionPage": {
+    "survivor": "Survivant",
+    "survivors": "Survivants",
+    "minutes": "minutes",
+    "materialNeeded": "Matériel nécessaire :",
+    "tilesNeeded": "Tuiles nécessaires :"
+  },
+  "coverPage": {
+    "illustrationAlt": "Illustration de couverture",
+    "placeholderHint": "Ajoutez une illustration de couverture dans les Paramètres de la Campagne"
+  },
+  "artwork": {
+    "customTitle": "Illustration personnalisée",
+    "removeFromLibrary": "Retirer de la bibliothèque"
+  },
+  "floatingToolbars": {
+    "artwork": "Illustration",
+    "stains": "Taches",
+    "upload": "Téléverser",
+    "delete": "Supprimer",
+    "randomize": "Aléatoire"
+  },
+  "bookletPreview": {
+    "emptyHint": "Ajoutez une mission depuis la barre latérale pour commencer à créer votre livret de campagne."
+  }
+}

@@ -5,6 +5,7 @@ import './styles/editor.css'
 import './styles/print.css'
 import App from './App.tsx'
 import { useCampaignStore } from './store/campaignStore'
+import { LocaleProvider } from './i18n/LocaleContext'
 
 if (import.meta.env.DEV) {
   // Dev-only debug hook, tree-shaken out of production builds.
@@ -13,6 +14,8 @@ if (import.meta.env.DEV) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LocaleProvider>
+      <App />
+    </LocaleProvider>
   </StrictMode>,
 )

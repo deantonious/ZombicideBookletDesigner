@@ -4,6 +4,7 @@ import { StainTypePicker } from '../mission/StainTypePicker';
 import { ArtworkPicker } from '../mission/ArtworkPicker';
 import { BLOOD_STAIN_GLYPHS } from '../../data/assetManifest';
 import { readFileAsDataUrl } from '../../utils/readFileAsDataUrl';
+import { useTranslation } from '../../i18n/LocaleContext';
 import type { PageSize } from '../../data/types';
 
 const STAIN_EDGE_MARGIN = 40;
@@ -79,6 +80,7 @@ function useDraggablePanel() {
  * pickers, Regenerate, Delete Selected, the artwork upload library).
  */
 export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
+  const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const activeMissionId = useCampaignStore((s) => s.activeMissionId);
   const addMode = useCampaignStore((s) => s.addMode);
@@ -234,7 +236,7 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
           style={artworkPanel.style}
         >
           <span className="stain-toolbar-label" onPointerDown={artworkPanel.onDragHandlePointerDown}>
-            Artwork
+            {t('floatingToolbars.artwork')}
           </span>
           <ArtworkPicker
             value={artworkPickerValue}
@@ -244,10 +246,10 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
           />
           <div className="toolbar-actions-row">
             <button type="button" className="btn btn-compact" onClick={() => artworkFileInputRef.current?.click()}>
-              Upload
+              {t('floatingToolbars.upload')}
             </button>
             <button type="button" className="btn btn-compact" disabled={!selectedArtwork} onClick={handleDeleteSelectedArtwork}>
-              Delete
+              {t('floatingToolbars.delete')}
             </button>
           </div>
           <input
@@ -269,7 +271,7 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
           style={stainPanel.style}
         >
           <span className="stain-toolbar-label" onPointerDown={stainPanel.onDragHandlePointerDown}>
-            Stains
+            {t('floatingToolbars.stains')}
           </span>
           <StainTypePicker value={stainPickerValue} onChange={handleStainTypeChange} />
           <label className="stain-count-label">
@@ -284,10 +286,10 @@ export function FloatingToolbars({ pageSize }: { pageSize: PageSize }) {
           </label>
           <div className="toolbar-actions-row">
             <button type="button" className="btn btn-compact" onClick={handleRegenerate}>
-              Randomize
+              {t('floatingToolbars.randomize')}
             </button>
             <button type="button" className="btn btn-compact" disabled={!selectedStain} onClick={handleDeleteSelectedStain}>
-              Delete
+              {t('floatingToolbars.delete')}
             </button>
           </div>
         </div>

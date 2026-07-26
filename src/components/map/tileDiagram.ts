@@ -1,5 +1,5 @@
 import type { LegendPosition, PlacedTile } from '../../data/types';
-import { MAP_GRID_CELLS } from '../../data/mapGeometry';
+import { GRID_SIZE, MAP_GRID_CELLS } from '../../data/mapGeometry';
 
 export const MAP_GRID_SIZE = MAP_GRID_CELLS;
 
@@ -23,6 +23,16 @@ export function getTileBounds(tiles: PlacedTile[]): TileBounds | null {
     maxY = Math.max(maxY, tile.gridY);
   }
   return { minX, minY, maxX, maxY };
+}
+
+/** Map's rendered pixel size, matching the same bounds->pixels conversion MapDiagramView draws with. */
+export function getMapPixelSize(tiles: PlacedTile[]): { width: number; height: number } {
+  const bounds = getTileBounds(tiles);
+  if (!bounds) return { width: GRID_SIZE, height: GRID_SIZE };
+  return {
+    width: (bounds.maxX - bounds.minX + 1) * GRID_SIZE,
+    height: (bounds.maxY - bounds.minY + 1) * GRID_SIZE,
+  };
 }
 
 /**

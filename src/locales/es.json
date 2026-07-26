@@ -1,0 +1,117 @@
+{
+  "app": {
+    "loading": "Cargando…"
+  },
+  "common": {
+    "done": "Listo",
+    "remove": "Eliminar"
+  },
+  "sidebar": {
+    "title": "Constructor de Campañas Zombicide",
+    "autosaveNotice": "Los cambios se guardan automáticamente en este navegador",
+    "footer": "Creado con <3 por deantonious",
+    "language": "Idioma"
+  },
+  "toolbar": {
+    "print": "Imprimir",
+    "preparingPrint": "Preparando…",
+    "loadExample": "Cargar Ejemplo",
+    "resetCampaign": "Reiniciar Campaña",
+    "exportJson": "Exportar JSON",
+    "importJson": "Importar JSON",
+    "confirmImport": "Importar reemplazará la campaña cargada actualmente. ¿Continuar?",
+    "confirmLoadExample": "Cargar la campaña de ejemplo reemplazará la campaña actual. ¿Continuar?",
+    "confirmReset": "Esto eliminará todo y restablecerá la campaña a un estado en blanco. ¿Continuar?",
+    "importFailed": "No se pudo importar el archivo de campaña."
+  },
+  "campaign": {
+    "settingsTitle": "Configuración de la Campaña",
+    "title": "Título de la Campaña",
+    "edition": "Edición del Juego",
+    "ribbonTitle": "Título de la Cinta",
+    "pageSize": "Tamaño de Página"
+  },
+  "cover": {
+    "title": "Página de Portada",
+    "includeTooltip": "Incluir una página de portada",
+    "caption": "Leyenda",
+    "illustration": "Ilustración",
+    "illustrationAlt": "Vista previa de la ilustración de portada",
+    "replaceImage": "Reemplazar Imagen",
+    "uploadImage": "Subir Imagen"
+  },
+  "missionList": {
+    "title": "Misiones",
+    "untitled": "Misión sin título",
+    "editMap": "Editar mapa",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "deleteMission": "Eliminar misión",
+    "confirmDelete": "¿Eliminar \"{name}\"? Esto no se puede deshacer.",
+    "addMission": "Añadir Misión"
+  },
+  "mission": {
+    "settingsTitle": "Configuración de la Misión",
+    "name": "Nombre de la Misión",
+    "difficulty": "Dificultad",
+    "difficultyEasy": "Fácil",
+    "difficultyMedium": "Media",
+    "difficultyHard": "Difícil",
+    "survivors": "Supervivientes",
+    "duration": "Duración",
+    "description": "Descripción de la Misión",
+    "legendPosition": "Posición de la Leyenda",
+    "legendPositionAuto": "Automática",
+    "legendPositionTop": "Arriba",
+    "legendPositionRight": "Derecha",
+    "legendPositionBottom": "Abajo",
+    "legendPositionLeft": "Izquierda"
+  },
+  "objectives": {
+    "title": "Objetivos",
+    "addLabel": "Añadir Objetivo",
+    "emptyHint": "Aún no hay objetivos.",
+    "placeholder": "Describe el objetivo...",
+    "intro": "Cumple los Objetivos en cualquier orden para ganar la partida:"
+  },
+  "specialRules": {
+    "title": "Reglas Especiales",
+    "addLabel": "Añadir Regla Especial",
+    "emptyHint": "Aún no hay reglas especiales.",
+    "namePlaceholder": "Nombre de la regla",
+    "descriptionPlaceholder": "Descripción de la regla"
+  },
+  "missionModal": {
+    "title": "Editar Misión"
+  },
+  "mapModal": {
+    "title": "Editar Mapa",
+    "clear": "Vaciar",
+    "deleteSelected": "Eliminar Selección"
+  },
+  "missionPage": {
+    "survivor": "Superviviente",
+    "survivors": "Supervivientes",
+    "minutes": "minutos",
+    "materialNeeded": "Material necesario:",
+    "tilesNeeded": "Losetas necesarias:"
+  },
+  "coverPage": {
+    "illustrationAlt": "Ilustración de portada",
+    "placeholderHint": "Añade una ilustración de portada en Configuración de la Campaña"
+  },
+  "artwork": {
+    "customTitle": "Ilustración personalizada",
+    "removeFromLibrary": "Eliminar de la biblioteca"
+  },
+  "floatingToolbars": {
+    "artwork": "Ilustración",
+    "stains": "Manchas",
+    "upload": "Subir",
+    "delete": "Eliminar",
+    "randomize": "Aleatorizar"
+  },
+  "bookletPreview": {
+    "emptyHint": "Añade una misión desde la barra lateral para empezar a construir tu folleto de campaña."
+  }
+}

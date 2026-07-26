@@ -1,9 +1,18 @@
 import type { LegendPosition } from '../../data/types';
 import { useCampaignStore } from '../../store/campaignStore';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 const LEGEND_POSITIONS: LegendPosition[] = ['auto', 'top', 'right', 'bottom', 'left'];
+const LEGEND_POSITION_KEY: Record<LegendPosition, string> = {
+  auto: 'mission.legendPositionAuto',
+  top: 'mission.legendPositionTop',
+  right: 'mission.legendPositionRight',
+  bottom: 'mission.legendPositionBottom',
+  left: 'mission.legendPositionLeft',
+};
 
 export function LegendPositionSelect({ missionId }: { missionId: string }) {
+  const { t } = useTranslation();
   // Selects the whole mission (not just legendPosition) so existence can be
   // checked separately from the field itself - campaigns saved before this
   // field existed have missions with legendPosition === undefined, and that
@@ -15,7 +24,7 @@ export function LegendPositionSelect({ missionId }: { missionId: string }) {
 
   return (
     <div className="input-group">
-      <label htmlFor={`legend-position-${missionId}`}>Legend Position</label>
+      <label htmlFor={`legend-position-${missionId}`}>{t('mission.legendPosition')}</label>
       <select
         id={`legend-position-${missionId}`}
         value={mission.legendPosition ?? 'auto'}
@@ -23,7 +32,7 @@ export function LegendPositionSelect({ missionId }: { missionId: string }) {
       >
         {LEGEND_POSITIONS.map((p) => (
           <option key={p} value={p}>
-            {p[0].toUpperCase() + p.slice(1)}
+            {t(LEGEND_POSITION_KEY[p])}
           </option>
         ))}
       </select>

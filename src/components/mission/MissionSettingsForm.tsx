@@ -1,10 +1,17 @@
 import type { Difficulty } from '../../data/types';
 import { useCampaignStore } from '../../store/campaignStore';
+import { useTranslation } from '../../i18n/LocaleContext';
 import { LegendPositionSelect } from './LegendPositionSelect';
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
+const DIFFICULTY_KEY: Record<Difficulty, string> = {
+  easy: 'mission.difficultyEasy',
+  medium: 'mission.difficultyMedium',
+  hard: 'mission.difficultyHard',
+};
 
 export function MissionSettingsForm({ missionId }: { missionId: string }) {
+  const { t } = useTranslation();
   const mission = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId));
   const updateMissionMeta = useCampaignStore((s) => s.updateMissionMeta);
 
@@ -12,10 +19,10 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
 
   return (
     <div>
-      <span className="section-title">Mission Settings</span>
+      <span className="section-title">{t('mission.settingsTitle')}</span>
 
       <div className="input-group">
-        <label htmlFor="mission-name">Mission Name</label>
+        <label htmlFor="mission-name">{t('mission.name')}</label>
         <input
           id="mission-name"
           type="text"
@@ -26,7 +33,7 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
 
       <div className="input-row">
         <div className="input-group col-4">
-          <label htmlFor="mission-difficulty">Difficulty</label>
+          <label htmlFor="mission-difficulty">{t('mission.difficulty')}</label>
           <select
             id="mission-difficulty"
             value={mission.difficulty}
@@ -34,14 +41,14 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
           >
             {DIFFICULTIES.map((d) => (
               <option key={d} value={d}>
-                {d[0].toUpperCase() + d.slice(1)}
+                {t(DIFFICULTY_KEY[d])}
               </option>
             ))}
           </select>
         </div>
 
         <div className="input-group col-4">
-          <label htmlFor="mission-survivors">Survivors</label>
+          <label htmlFor="mission-survivors">{t('mission.survivors')}</label>
           <input
             id="mission-survivors"
             type="number"
@@ -54,7 +61,7 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
         </div>
 
         <div className="input-group col-4">
-          <label htmlFor="mission-duration">Duration</label>
+          <label htmlFor="mission-duration">{t('mission.duration')}</label>
           <input
             id="mission-duration"
             type="number"
@@ -70,7 +77,7 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
       <LegendPositionSelect missionId={missionId} />
 
       <div className="input-group">
-        <label htmlFor="mission-description">Mission Description</label>
+        <label htmlFor="mission-description">{t('mission.description')}</label>
         <textarea
           id="mission-description"
           value={mission.description}
