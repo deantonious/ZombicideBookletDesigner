@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildTileDiagram,
+  clampPointToTiles,
   getInlineTileDiagramRect,
   getLargestEmptyRect,
   getMapOutlineSegments,
@@ -197,5 +198,26 @@ describe('tileDiagram', () => {
     // A solid rectangle has no empty space at all.
     const solid = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 0, 1), tile('d', '4R', 1, 1)];
     expect(getInlineTileDiagramRect(solid)).toBeNull();
+  });
+
+  describe('clampPointToTiles', () => {
+    it('leaves a point unchanged when it already falls within an occupied cell', () => {
+      const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0, 1), tile('c', '3R', 1, 1)];
+      expect(clampPointToTiles(tiles, 150, 150, 100)).toEqual({ x: 150, y: 150 });
+    });
+
+    it("pulls a point out of an L-shape's unoccupied notch into the nearest occupied cell's bounds", () => {
+      //   X.
+      //   XX
+      // Notch at grid (1,0) is unoccupied - a point there must be clamped
+      // into whichever occupied cell is nearest, not left floating outside
+      // the map's actual footprint (the old bounding-box clamp allowed it).
+      const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0, 1), tile('c', '3R', 1, 1)];
+      expect(clampPointToTiles(tiles, 150, 50, 100)).toEqual({ x: 100, y: 50 });
+    });
+
+    it('passes a point through unchanged when there are no tiles', () => {
+      expect(clampPointToTiles([], 500, 500)).toEqual({ x: 500, y: 500 });
+    });
   });
 });

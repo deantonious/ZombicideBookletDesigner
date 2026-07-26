@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { TILE_NAMES, TOKEN_CATEGORIES, tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MAP_CANVAS_SIZE, MAP_GRID_CELLS, GRID_SIZE } from '../../data/mapGeometry';
-import { getTileBounds } from './tileDiagram';
+import { clampPointToTiles, getTileBounds } from './tileDiagram';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { tokenDisplayName } from '../../i18n/tokenNames';
 
@@ -61,8 +61,13 @@ export function TilePicker({ missionId }: { missionId: string }) {
     const maxX = bounds ? (bounds.maxX + 1) * GRID_SIZE - GRID_SIZE / 2 : MAP_CANVAS_SIZE - GRID_SIZE / 2;
     const maxY = bounds ? (bounds.maxY + 1) * GRID_SIZE - GRID_SIZE / 2 : MAP_CANVAS_SIZE - GRID_SIZE / 2;
     const step = (mission!.map.tokens.length % TOKEN_CASCADE_SPAN) * TOKEN_CASCADE_STEP;
-    const x = Math.min(originX + GRID_SIZE / 2 + step, maxX);
-    const y = Math.min(originY + GRID_SIZE / 2 + step, maxY);
+    const cascadeX = Math.min(originX + GRID_SIZE / 2 + step, maxX);
+    const cascadeY = Math.min(originY + GRID_SIZE / 2 + step, maxY);
+    // The cascade above only respects the tiles' bounding box; for an
+    // irregular (non-rectangular) layout that box can include unoccupied
+    // notches, so pull the point onto an actual tile the same way the
+    // drag-clamp in useFabricCanvas does.
+    const { x, y } = clampPointToTiles(mission!.map.tiles, cascadeX, cascadeY);
     addToken(missionId, tokenName, x, y);
   }
 

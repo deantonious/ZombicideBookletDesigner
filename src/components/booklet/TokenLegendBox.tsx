@@ -20,25 +20,24 @@ export function TokenLegendBox({
    * rendered map and gap) - caps the column count so the legend never
    * pushes the map past the page margin. */
   maxWidth?: number;
-  /** Explicit width from a user drag (see missionLayout.ts's
-   * legendWidthOverride) - set as an inline style, which beats both the
-   * default fit-content width and the pos-top/bottom `width:auto` rule.
-   * Undefined in auto mode for *both* orientations: a side legend falls
-   * back to the mapHeight/maxWidth-derived column formula below (starting
-   * at one column, growing only if that column would render taller than
-   * the map - see missionLayout.ts's sideLegendSize), and a top/bottom
-   * legend relies on CSS to stretch it to the map's own rendered width
-   * (`.map-and-legend.pos-top/.pos-bottom`'s align-items:stretch +
-   * `.token-legend`'s width:auto override in print.css) - the legend must
-   * never render wider than the map (see missionLayout.ts's evaluate()),
-   * and that CSS mechanism already guarantees it without any JS-computed
-   * width. When populated (either orientation), columns derive from this
-   * width alone (skipping the MAX_AUTO_COLUMNS/map-height terms below) -
-   * an explicit choice shouldn't be silently re-capped. A top/bottom
-   * legend's auto-fill grid reflows on its own from the resulting box
-   * width, no extra math needed. This is also the path a legend takes
-   * right after being moved to a new side while it still carries a stale
-   * override (see AutosizeLegendButton for clearing it back to auto). */
+  /** Explicit width from either a user drag or the solver's own auto
+   * content-fit sizing (see missionLayout.ts's legendWidthOverride) - set
+   * as an inline style, which beats both the default fit-content width and
+   * the pos-top/bottom `width:auto` rule. Undefined only when there's no
+   * legend at all. A side legend's width is still derived here from the
+   * mapHeight/maxWidth column formula below when no explicit override is
+   * present (starting at one column, growing only if that column would
+   * render taller than the map - see missionLayout.ts's sideLegendSize);
+   * a top/bottom legend's width is always solver-computed (see
+   * horizontalLegendSize) so it renders sized to its actual content
+   * instead of stretching to the map's full width. When populated (either
+   * orientation), columns derive from this width alone (skipping the
+   * MAX_AUTO_COLUMNS/map-height terms below) - an explicit choice
+   * shouldn't be silently re-capped. A top/bottom legend's auto-fill grid
+   * reflows on its own from the resulting box width, no extra math needed.
+   * This is also the path a legend takes right after being moved to a new
+   * side while it still carries a stale override (see AutosizeLegendButton
+   * for clearing it back to auto). */
   widthOverride?: number;
   /** Layout-editor drag handles (MissionLayoutEditor) - rendered last so
    * they overlay the legend regardless of its pos-* flex direction. */

@@ -173,6 +173,41 @@ export function resolveLegendPosition(
   return rowRun[0] === maxRowRun ? 'top' : 'bottom';
 }
 
+/**
+ * Clamps a point to the union of placed tiles' own grid cells, not just
+ * their rectangular bounding box - so a token can't rest in an unoccupied
+ * notch of an irregular (L-shaped/staircase) layout, which the old
+ * bounding-box-only clamp allowed (see useFabricCanvas.ts). If the point
+ * already falls within an occupied cell it's returned unchanged; otherwise
+ * it's pulled into whichever occupied cell is nearest (by grid distance)
+ * and clamped to that cell's own pixel bounds.
+ */
+export function clampPointToTiles(tiles: PlacedTile[], x: number, y: number, gridSize = GRID_SIZE): { x: number; y: number } {
+  if (tiles.length === 0) return { x, y };
+  const gx = Math.floor(x / gridSize);
+  const gy = Math.floor(y / gridSize);
+  const cells = new Set(tiles.map((t) => `${t.gridX},${t.gridY}`));
+  if (cells.has(`${gx},${gy}`)) return { x, y };
+
+  let nearest = tiles[0];
+  let bestDist = Infinity;
+  for (const tile of tiles) {
+    const dx = tile.gridX - gx;
+    const dy = tile.gridY - gy;
+    const dist = dx * dx + dy * dy;
+    if (dist < bestDist) {
+      bestDist = dist;
+      nearest = tile;
+    }
+  }
+  const minX = nearest.gridX * gridSize;
+  const minY = nearest.gridY * gridSize;
+  return {
+    x: Math.min(Math.max(x, minX), minX + gridSize),
+    y: Math.min(Math.max(y, minY), minY + gridSize),
+  };
+}
+
 export interface EmptyRect {
   left: number;
   top: number;

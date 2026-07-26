@@ -224,6 +224,26 @@ than shrinking icons/text to force a fit (icons/text staying full size
 was an explicit earlier decision - see "Resize width, reflow" above) -
 this should be rare with realistic token counts.
 
+**Top/bottom legends default to content-fit width, not a map-width
+stretch** (`horizontalLegendSize` in `missionLayout.ts`, mirroring
+`sideLegendSize`'s "reduced to minimum content" philosophy for the
+perpendicular axis): auto mode picks enough columns to hold every entry in
+a single row, only wrapping into more rows if a single row would exceed
+the map's own width, and `legendWidthOverride` is now *always* an explicit
+solver-computed value for a top/bottom legend (previously left `undefined`
+in auto mode, relying on `align-items: stretch` + `.token-legend`'s
+`width: auto` CSS override in `print.css` to stretch it to the map's width
+- that CSS rule is now a dead fallback, since an inline width always wins
+over it). This was a deliberate behavior change from the original
+"stretch to map width" design: a bug report showed a 4x1 map with only 3
+token types rendering a legend stretched across the map's entire width,
+with the 3 items spread far apart by the `auto-fill, minmax(70px, 1fr)`
+grid track's leftover `1fr` space, instead of a small box hugging the 3
+items. The map-width cap (previous paragraph) still applies identically -
+content-fit sizing only ever shrinks the *default*, it doesn't change the
+ceiling a manual `legendWidth` override or the diagram-`'beside'` case
+clamps against.
+
 **Per-mission manual overrides** (`Mission.layout: MissionLayoutOverrides`
 — post-release field, read as `mission.layout ?? {}` everywhere):
 `mapScale`, `legendWidth`, `diagramPlacement`, `diagramPosition`, all

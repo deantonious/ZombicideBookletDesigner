@@ -3,7 +3,7 @@ import { Canvas, FabricImage, type FabricObject } from 'fabric';
 import { useCampaignStore } from '../../store/campaignStore';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS } from '../../data/mapGeometry';
-import { getTileBounds } from './tileDiagram';
+import { clampPointToTiles } from './tileDiagram';
 import type { PlacedTile, TileRotation } from '../../data/types';
 
 export { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS };
@@ -82,23 +82,13 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
       }
 
       // Tokens don't snap to the grid (they're placed freely, e.g. on a
-      // street edge), but they must still stay over the placed tiles -
-      // clamp to the bounding box of all placed tiles rather than letting
-      // a drag carry them into the empty canvas outside the map. This is
-      // a bounding-box approximation, not exact per-cell containment, so
-      // an irregular (non-rectangular) tile layout's concave notches are
-      // still technically reachable - acceptable since the goal is
-      // keeping tokens off the empty canvas, not exact polygon clipping.
-      const bounds = getTileBounds(tilesRef.current);
-      if (!bounds) return;
-      const minLeft = bounds.minX * GRID_SIZE;
-      const maxLeft = (bounds.maxX + 1) * GRID_SIZE;
-      const minTop = bounds.minY * GRID_SIZE;
-      const maxTop = (bounds.maxY + 1) * GRID_SIZE;
-      obj.set({
-        left: Math.min(Math.max(obj.left ?? 0, minLeft), maxLeft),
-        top: Math.min(Math.max(obj.top ?? 0, minTop), maxTop),
-      });
+      // street edge), but they must still stay over an actual placed tile -
+      // clamp to the union of tiles' own occupied cells rather than their
+      // rectangular bounding box, so an irregular (non-rectangular) layout's
+      // unoccupied notches aren't reachable either.
+      if (tilesRef.current.length === 0) return;
+      const clamped = clampPointToTiles(tilesRef.current, obj.left ?? 0, obj.top ?? 0);
+      obj.set({ left: clamped.x, top: clamped.y });
     });
 
     canvas.on('mouse:down', (opt) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { horizontalLegendHeight, sideLegendSize, solveMissionLayout, type LayoutInput } from './missionLayout';
+import { horizontalLegendSize, sideLegendSize, solveMissionLayout, type LayoutInput } from './missionLayout';
 
 function baseInput(overrides: Partial<LayoutInput> = {}): LayoutInput {
   return {
@@ -40,19 +40,20 @@ describe('sideLegendSize', () => {
   });
 });
 
-describe('horizontalLegendHeight', () => {
-  it('is a single row when all entries already fit within the width budget', () => {
-    // (600 - 20) / 78 = 7.4 -> 7 columns, enough for all 7 entries in one row.
-    expect(horizontalLegendHeight(7, 600)).toBe(1 * 76 + 46);
+describe('horizontalLegendSize', () => {
+  it('sizes to exactly its content in a single row when all entries fit within the width budget', () => {
+    // (600 - 20) / 78 = 7.4 -> 7 columns fit, but only 7 entries are needed,
+    // so the box is sized to those 7 columns, not the full 600px budget.
+    expect(horizontalLegendSize(7, 600)).toEqual({ columns: 7, width: 7 * 78 + 20, height: 1 * 76 + 46 });
   });
 
-  it('estimates rows from the auto-fill column count a given width would pack', () => {
+  it('wraps into more rows (capped at the width-fit column count) when entries exceed a single row', () => {
     // (300 - 20) / 78 = 3.59 -> 3 columns; 7 entries -> 3 rows.
-    expect(horizontalLegendHeight(7, 300)).toBe(3 * 76 + 46);
+    expect(horizontalLegendSize(7, 300)).toEqual({ columns: 3, width: 3 * 78 + 20, height: 3 * 76 + 46 });
   });
 
-  it('is zero with no entries', () => {
-    expect(horizontalLegendHeight(0, 300)).toBe(0);
+  it('returns a zero-size legend for no entries', () => {
+    expect(horizontalLegendSize(0, 300)).toEqual({ columns: 0, width: 0, height: 0 });
   });
 });
 
@@ -206,7 +207,7 @@ describe('solveMissionLayout', () => {
     expect(legend.height).toBeLessThanOrEqual(result.mapHeight + 1);
   });
 
-  it('defaults a top/bottom legend to a single row when that already fits, not the widest formula that fits', () => {
+  it('defaults a top/bottom legend to a single row sized to its own content, not stretched to the map width', () => {
     const input = baseInput({
       contentWidth: 700,
       availableHeight: 900,
@@ -217,8 +218,13 @@ describe('solveMissionLayout', () => {
     });
     const result = solveMissionLayout(input);
 
-    expect(result.legendWidthOverride).toBeUndefined();
-    expect(horizontalLegendHeight(6, result.legendMaxWidth!)).toBe(1 * 76 + 46);
+    // 6 entries fit comfortably in one row well short of the 640px map
+    // width - the legend must render at its own content width, not
+    // stretched out to match the much wider map (the reported bug: a 4x1
+    // map with 3 token types rendered a legend spanning the full map width).
+    expect(result.legendWidthOverride).toBeDefined();
+    expect(result.legendWidthOverride!).toBeLessThan(result.mapWidth);
+    expect(horizontalLegendSize(6, result.legendMaxWidth!).height).toBe(1 * 76 + 46);
   });
 
   it("keeps a top/bottom legend within the map's own width and height in auto mode by wrapping rows as needed (never bigger than the map)", () => {
@@ -232,15 +238,13 @@ describe('solveMissionLayout', () => {
     });
     const result = solveMissionLayout(input);
 
-    // Auto mode leaves legendWidthOverride undefined (no diagram sits
-    // 'beside' the map here) - CSS stretches .token-legend to the map's
-    // own width instead (see that field's comment) - legendMaxWidth (the
-    // map-capped ceiling, mapW alone) is what it actually renders at.
-    expect(result.legendWidthOverride).toBeUndefined();
+    // legendMaxWidth (the map-capped ceiling, mapW alone) bounds how wide
+    // the content-fit calculation is allowed to grow.
     expect(result.legendMaxWidth).toBeLessThanOrEqual(result.mapWidth + 1);
-    const legendHeight = horizontalLegendHeight(12, result.legendMaxWidth!);
-    expect(legendHeight).toBeGreaterThan(1 * 76 + 46); // more than a single row
-    expect(legendHeight).toBeLessThanOrEqual(result.mapHeight + 1);
+    const legend = horizontalLegendSize(12, result.legendMaxWidth!);
+    expect(legend.height).toBeGreaterThan(1 * 76 + 46); // more than a single row
+    expect(legend.height).toBeLessThanOrEqual(result.mapHeight + 1);
+    expect(result.legendWidthOverride).toBeCloseTo(legend.width, 0);
   });
 
   it("keeps a top/bottom legend within the map's own width even when the required-tiles diagram sits 'beside' the map", () => {
@@ -263,7 +267,7 @@ describe('solveMissionLayout', () => {
     const result = solveMissionLayout(input);
     expect(result.diagramPlacement).toBe('beside');
 
-    // The legend is forced to an explicit width in this case (see the
+    // The legend always renders at an explicit content-fit width (see the
     // solver's comment) precisely so it doesn't stretch across the row.
     expect(result.legendWidthOverride).toBeDefined();
     expect(result.legendWidthOverride!).toBeLessThanOrEqual(result.mapWidth + 1);

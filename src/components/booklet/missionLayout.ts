@@ -103,20 +103,30 @@ export function sideLegendSize(entryCount: number, mapHeightPx: number, maxWidth
   return { columns, width: columns * COLUMN_WIDTH + LEGEND_CHROME_WIDTH, height: rows * ITEM_ROW_HEIGHT };
 }
 
+export interface HorizontalLegendSize {
+  columns: number;
+  width: number;
+  height: number;
+}
+
 /**
- * Estimated rendered height of a top/bottom legend at a given width budget -
- * the top/bottom equivalent of sideLegendSize's growth: it starts at a
- * single row and only wraps into more rows if a single row wouldn't fit
- * within widthPx (typically the map's own width - see evaluate()). CSS
- * packs it with `repeat(auto-fill, minmax(70px,1fr))`, so column count is
- * derived from the width the same way that would pack it - this just
- * mirrors that packing to estimate the resulting height.
+ * Auto (non-override) size of a top/bottom legend - the top/bottom
+ * equivalent of sideLegendSize's "reduced to the minimum content" growth:
+ * it starts with enough columns to hold every entry in a single row and
+ * only wraps into more rows (fewer columns) if that single row would
+ * render wider than widthPx (typically the map's own width - see
+ * evaluate()). Sizing `width` to the columns actually needed - not to
+ * whatever widthPx allows - is what keeps a handful of entries on a wide
+ * map rendering as a small content-sized box instead of stretching (and
+ * spreading out via a full-width auto-fill grid) across the map's full
+ * width.
  */
-export function horizontalLegendHeight(entryCount: number, widthPx: number): number {
-  if (entryCount === 0) return 0;
-  const columns = Math.max(1, Math.floor((widthPx - H_LEGEND_PADDING) / H_LEGEND_ITEM));
+export function horizontalLegendSize(entryCount: number, widthPx: number): HorizontalLegendSize {
+  if (entryCount === 0) return { columns: 0, width: 0, height: 0 };
+  const maxColumns = Math.max(1, Math.floor((widthPx - H_LEGEND_PADDING) / H_LEGEND_ITEM));
+  const columns = Math.min(maxColumns, entryCount);
   const rows = Math.ceil(entryCount / columns);
-  return rows * ITEM_ROW_HEIGHT + LEGEND_CHROME_HEIGHT;
+  return { columns, width: columns * H_LEGEND_ITEM + H_LEGEND_PADDING, height: rows * ITEM_ROW_HEIGHT + LEGEND_CHROME_HEIGHT };
 }
 
 // 'free' = dragged off the flow entirely (overrides.diagramPosition set) -
@@ -287,7 +297,7 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
         // belongs in `width` below (the row/page-fit check against W), just
         // not in the legend's own width bound.
         width = mapW + besideExtra;
-        height = mapH + MAP_LEGEND_GAP + horizontalLegendHeight(entryCount, mapW);
+        height = mapH + MAP_LEGEND_GAP + horizontalLegendSize(entryCount, mapW).height;
       }
     }
 
@@ -404,24 +414,20 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
       const colsNeeded = Math.ceil(entryCount / rowsAllowed);
       const requiredWidth = H_LEGEND_PADDING + colsNeeded * H_LEGEND_ITEM;
       legendMinWidth = Math.min(Math.max(MIN_H_LEGEND_WIDTH, requiredWidth), legendMaxWidthBound);
-      // Auto mode normally leaves this undefined - CSS stretches
-      // .token-legend to match its sibling's width (.map-and-legend's
-      // align-items:stretch + .token-legend's width:auto override in
-      // print.css), and ordinarily that sibling IS the map itself (mapW),
-      // so no JS-computed width is needed. BUT when the required-tiles
-      // diagram sits 'beside' the map, that sibling is `.map-row`
-      // (map+gap+diagram), wider than the map alone - CSS would stretch
-      // the legend to match `.map-row` instead, silently reintroducing
-      // "legend > map" (the exact bug this fixes: mission 2's diagram
-      // 'beside' its map stretched the legend across the whole row). An
-      // explicit inline width (mapW) is required in that one case to win
-      // over the stretch.
-      legendWidthOverride =
-        overrides.legendWidth != null
-          ? clamp(overrides.legendWidth, legendMinWidth, legendMaxWidthBound)
-          : finalPlacement === 'beside'
-            ? mapW
-            : undefined;
+      // Auto mode sizes to the minimum content needed (horizontalLegendSize)
+      // rather than leaving this undefined and letting CSS stretch
+      // .token-legend to match its sibling's width - a handful of entries on
+      // a wide map would otherwise stretch (and spread out via a full-width
+      // auto-fill grid) across the map's entire width instead of rendering
+      // as a small content-sized box. This also subsumes the old
+      // diagram-'beside' special case (forcing mapW to stop the legend from
+      // stretching across `.map-row` instead of just the map) - an always-
+      // explicit width wins over CSS stretch regardless of placement.
+      legendWidthOverride = clamp(
+        overrides.legendWidth ?? horizontalLegendSize(entryCount, legendMaxWidthBound).width,
+        legendMinWidth,
+        legendMaxWidthBound,
+      );
     }
   }
 
