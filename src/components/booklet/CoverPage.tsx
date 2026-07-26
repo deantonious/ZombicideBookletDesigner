@@ -28,7 +28,6 @@ export function CoverPage({ campaign }: { campaign: Campaign }) {
 
         <div className="cover-title-block">
           <h1 className="cover-title">{campaign.title}</h1>
-          {campaign.edition && <div className="cover-edition-banner">{campaign.edition}</div>}
         </div>
 
         <div className="cover-footer">

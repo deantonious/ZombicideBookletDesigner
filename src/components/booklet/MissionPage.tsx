@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { useRef, useState, type MouseEvent } from 'react';
 import { Page } from './Page';
 import { SideStrip } from './SideStrip';
 import { TileDiagramView } from './TileDiagramView';
@@ -6,9 +6,9 @@ import { MapDiagramView } from './MapDiagramView';
 import { TokenLegendBox } from './TokenLegendBox';
 import { BloodStainOverlay } from './BloodStainOverlay';
 import { StainSelectionHandles } from './StainSelectionHandles';
-import { StainTypePicker } from '../mission/StainTypePicker';
+import { ArtworkOverlay } from './ArtworkOverlay';
+import { ArtworkSelectionHandles } from './ArtworkSelectionHandles';
 import { requiredTileNames, resolveLegendPosition } from '../map/tileDiagram';
-import { BLOOD_STAIN_GLYPHS } from '../../data/assetManifest';
 import { useCampaignStore } from '../../store/campaignStore';
 import type { Difficulty, Mission, PageSize } from '../../data/types';
 
@@ -17,8 +17,6 @@ const DIFFICULTY_LABEL: Record<Difficulty, string> = {
   medium: 'Medium',
   hard: 'Hard',
 };
-
-const STAIN_EDGE_MARGIN = 40;
 
 export function MissionPage({
   mission,
@@ -37,48 +35,64 @@ export function MissionPage({
   const survivorWord = mission.survivors > 1 ? 'Survivors' : 'Survivor';
   const requiredTiles = requiredTileNames(mission.map.tiles);
   const legendPosition = resolveLegendPosition(mission.legendPosition, mission.map.tiles);
+  // artworks was added after the initial release - see Mission's comment in
+  // types.ts - a mission loaded before this field existed won't have it.
+  const artworks = mission.artworks ?? [];
 
+  // Add-mode/selection is shared app-wide (one floating toolbar, not one
+  // per mission page) - see FloatingToolbars.tsx.
+  const addMode = useCampaignStore((s) => s.addMode);
+  const setAddMode = useCampaignStore((s) => s.setAddMode);
+  const stainType = useCampaignStore((s) => s.stainType);
+  const artworkSource = useCampaignStore((s) => s.artworkSource);
+  const selectedStain = useCampaignStore((s) => s.selectedStain);
+  const selectedArtwork = useCampaignStore((s) => s.selectedArtwork);
+  const selectStain = useCampaignStore((s) => s.selectStain);
+  const selectArtwork = useCampaignStore((s) => s.selectArtwork);
+  const clearSelection = useCampaignStore((s) => s.clearSelection);
+  const setStainType = useCampaignStore((s) => s.setStainType);
+  const setArtworkSource = useCampaignStore((s) => s.setArtworkSource);
   const addBloodStain = useCampaignStore((s) => s.addBloodStain);
-  const removeBloodStain = useCampaignStore((s) => s.removeBloodStain);
-  const updateBloodStain = useCampaignStore((s) => s.updateBloodStain);
-  const regenerateRandomBloodStains = useCampaignStore((s) => s.regenerateRandomBloodStains);
+  const addArtwork = useCampaignStore((s) => s.addArtwork);
 
   const pageRef = useRef<HTMLDivElement>(null);
-  const contentAreaRef = useRef<HTMLDivElement>(null);
-  const [addMode, setAddMode] = useState(false);
-  const [stainType, setStainType] = useState(BLOOD_STAIN_GLYPHS[0]);
-  const [stainCount, setStainCount] = useState(5);
-  const [selectedStainId, setSelectedStainId] = useState<string | null>(null);
+  const [artworkAspects, setArtworkAspects] = useState<Record<string, number>>({});
 
+  // A picker click "arms" addMode (see FloatingToolbars) instead of a
+  // persistent toggle - placing one item here disarms it again, so the
+  // next plain page click doesn't drop a second, unwanted item.
   function handlePageClick(e: MouseEvent<HTMLDivElement>) {
-    if (addMode) {
+    if (addMode === 'stain') {
       const rect = e.currentTarget.getBoundingClientRect();
       addBloodStain(missionId, {
         type: stainType,
         offsetX: Math.round(e.clientX - rect.left),
         offsetY: Math.round(e.clientY - rect.top),
       });
+      setAddMode(null);
       return;
     }
-    setSelectedStainId(null);
-  }
-
-  function handleDeleteSelectedStain() {
-    if (!selectedStainId) return;
-    removeBloodStain(missionId, selectedStainId);
-    setSelectedStainId(null);
+    if (addMode === 'artwork') {
+      const rect = e.currentTarget.getBoundingClientRect();
+      addArtwork(missionId, {
+        source: artworkSource,
+        offsetX: Math.round(e.clientX - rect.left),
+        offsetY: Math.round(e.clientY - rect.top),
+      });
+      setAddMode(null);
+      return;
+    }
+    clearSelection();
   }
 
   function handleSelectStain(stain: { id: string; type: string }) {
-    setSelectedStainId(stain.id);
+    selectStain(missionId, stain.id);
     setStainType(stain.type);
   }
 
-  function handleStainTypeChange(type: string) {
-    setStainType(type);
-    if (selectedStainId) {
-      updateBloodStain(missionId, selectedStainId, { type });
-    }
+  function handleSelectArtwork(artwork: { id: string; source: string }) {
+    selectArtwork(missionId, artwork.id);
+    setArtworkSource(artwork.source);
   }
 
   function handleMapClick(e: MouseEvent<HTMLDivElement>) {
@@ -87,63 +101,12 @@ export function MissionPage({
     onEditMap(missionId);
   }
 
-  useEffect(() => {
-    if (!selectedStainId) return;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key !== 'Delete') return;
-      const target = e.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-      removeBloodStain(missionId, selectedStainId!);
-      setSelectedStainId(null);
-    }
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedStainId, missionId, removeBloodStain]);
-
-  function handleRegenerate() {
-    const rect = pageRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const { left: pageLeft, top: pageTop } = rect;
-    const contentRect = contentAreaRef.current?.getBoundingClientRect() ?? null;
-    const spanX = Math.max(0, rect.width - STAIN_EDGE_MARGIN * 2);
-    const spanY = Math.max(0, rect.height - STAIN_EDGE_MARGIN * 2);
-
-    function pickOffset(): { offsetX: number; offsetY: number } {
-      // Reject-and-resample so random stains land outside the actual
-      // mission text/map content, not just anywhere on the page - text
-      // must never need to compete with a stain for legibility. Falls back
-      // to whatever the last attempt produced if the content area happens
-      // to cover nearly the whole page.
-      let offsetX = 0;
-      let offsetY = 0;
-      for (let attempt = 0; attempt < 20; attempt++) {
-        offsetX = Math.round(STAIN_EDGE_MARGIN + Math.random() * spanX);
-        offsetY = Math.round(STAIN_EDGE_MARGIN + Math.random() * spanY);
-        if (!contentRect) break;
-        const pageX = pageLeft + offsetX;
-        const pageY = pageTop + offsetY;
-        const insideContent =
-          pageX >= contentRect.left &&
-          pageX <= contentRect.right &&
-          pageY >= contentRect.top &&
-          pageY <= contentRect.bottom;
-        if (!insideContent) break;
-      }
-      return { offsetX, offsetY };
-    }
-
-    const stains = Array.from({ length: stainCount }, () => ({
-      type: BLOOD_STAIN_GLYPHS[Math.floor(Math.random() * BLOOD_STAIN_GLYPHS.length)],
-      ...pickOffset(),
-      rotation: Math.round(Math.random() * 24) * 15,
-      size: 48 + Math.round(Math.random() * 32),
-    }));
-    regenerateRandomBloodStains(missionId, stains);
-  }
-
-  const selectedStain = mission.bloodStains.find((s) => s.id === selectedStainId) ?? null;
+  const activeStain =
+    selectedStain?.missionId === missionId
+      ? (mission.bloodStains.find((s) => s.id === selectedStain.stainId) ?? null)
+      : null;
+  const activeArtwork =
+    selectedArtwork?.missionId === missionId ? (artworks.find((a) => a.id === selectedArtwork.artworkId) ?? null) : null;
 
   return (
     <div className="mission-page-row" data-mission-id={missionId}>
@@ -153,7 +116,7 @@ export function MissionPage({
         className={addMode ? 'stain-add-mode' : undefined}
         onClick={handlePageClick}
       >
-        <main ref={contentAreaRef}>
+        <main>
           <div className="mission-columns">
             <section className="column">
               <h1>{mission.name}</h1>
@@ -216,45 +179,35 @@ export function MissionPage({
             key={stain.id}
             missionId={missionId}
             stain={stain}
-            selected={selectedStainId === stain.id}
+            selected={activeStain?.id === stain.id}
             onSelect={() => handleSelectStain(stain)}
           />
         ))}
 
-        {selectedStain && (
-          <StainSelectionHandles missionId={missionId} stain={selectedStain} pageRef={pageRef} />
+        {activeStain && <StainSelectionHandles missionId={missionId} stain={activeStain} pageRef={pageRef} />}
+
+        {artworks.map((artwork) => (
+          <ArtworkOverlay
+            key={artwork.id}
+            missionId={missionId}
+            artwork={artwork}
+            selected={activeArtwork?.id === artwork.id}
+            onSelect={() => handleSelectArtwork(artwork)}
+            onAspectRatio={(ratio) => setArtworkAspects((prev) => ({ ...prev, [artwork.id]: ratio }))}
+          />
+        ))}
+
+        {activeArtwork && (
+          <ArtworkSelectionHandles
+            missionId={missionId}
+            artwork={activeArtwork}
+            aspectRatio={artworkAspects[activeArtwork.id] ?? 1}
+            pageRef={pageRef}
+          />
         )}
 
         <SideStrip docType={docType} edition={edition} />
       </Page>
-
-      <div className="stain-toolbar no-print">
-        <span className="stain-toolbar-label">Blood Stains</span>
-        <StainTypePicker value={stainType} onChange={handleStainTypeChange} />
-        <button
-          type="button"
-          className={`btn${addMode ? ' active' : ''}`}
-          onClick={() => setAddMode((v) => !v)}
-        >
-          {addMode ? 'Click page to add stain (on)' : 'Add Stain Mode'}
-        </button>
-        <label className="stain-count-label">
-          Count
-          <input
-            type="number"
-            min={1}
-            max={50}
-            value={stainCount}
-            onChange={(e) => setStainCount(Math.max(1, Math.min(50, Number(e.target.value) || 1)))}
-          />
-        </label>
-        <button type="button" className="btn" onClick={handleRegenerate}>
-          Regenerate
-        </button>
-        <button type="button" className="btn" disabled={!selectedStainId} onClick={handleDeleteSelectedStain}>
-          Delete Selected
-        </button>
-      </div>
     </div>
   );
 }

@@ -12,3 +12,8 @@
     font-family: GorriSans;
     src: url(/fonts/GorriSans.ttf);
 }
+
+@font-face {
+    font-family: Crackhouse;
+    src: url(/fonts/Crackhouse.ttf);
+}

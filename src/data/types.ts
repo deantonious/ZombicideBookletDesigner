@@ -46,6 +46,20 @@ export interface BloodStain {
   size: number;
 }
 
+export interface PlacedArtwork {
+  id: string;
+  // A ready-to-use <img src> - either an item asset URL (see itemImageUrl
+  // in assetManifest.ts) or a user-uploaded data URL (same inline-JSON
+  // reasoning as CoverPage.illustrationDataUrl - no backend to upload to).
+  source: string;
+  offsetX: number;
+  offsetY: number;
+  rotation: number;
+  // Rendered width in px; height follows the image's own natural aspect
+  // ratio (see ArtworkOverlay) rather than being stored separately.
+  size: number;
+}
+
 export interface Mission {
   id: string;
   name: string;
@@ -57,6 +71,10 @@ export interface Mission {
   specialRules: SpecialRule[];
   map: MapState;
   bloodStains: BloodStain[];
+  // Added after the initial release - same undefined-at-runtime caveat as
+  // Campaign.docType/coverPage applies to a mission imported/autosaved
+  // before this field existed.
+  artworks: PlacedArtwork[];
   legendPosition: LegendPosition;
 }
 
@@ -69,6 +87,13 @@ export interface CoverPage {
   // image slot the user fills with their own art.
   illustrationDataUrl: string | null;
   caption: string;
+}
+
+// A user-uploaded artwork image, kept campaign-wide (not per-mission) so it
+// can be placed on any page without re-uploading - see ArtworkPicker.
+export interface CustomArtwork {
+  id: string;
+  source: string;
 }
 
 export const CAMPAIGN_SCHEMA_VERSION = 1 as const;
@@ -86,6 +111,8 @@ export interface Campaign {
   // Added after the initial release - same undefined-at-runtime caveat as
   // docType above applies to campaigns predating this field.
   coverPage: CoverPage;
+  // Added after the initial release - same undefined-at-runtime caveat.
+  customArtworks: CustomArtwork[];
   pageSize: PageSize;
   missions: Mission[];
 }

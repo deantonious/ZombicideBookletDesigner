@@ -2,18 +2,21 @@
 
 A fully client-side webapp for designing Zombicide mission booklets: build a
 campaign of missions, place tiles/tokens on a map, write objectives and
-special rules, decorate with blood stains, then print or export the whole
-booklet as a PDF. Everything runs in the browser — there is no backend and
-no database. Work is auto-saved to the browser's IndexedDB, with JSON
-export/import for backup or moving between devices.
+special rules, decorate with blood stains and item artwork, then print the
+whole booklet (use your browser's print dialog to save it as a PDF).
+Everything runs in the browser — there is no backend and no database. Work
+is auto-saved to the browser's IndexedDB, with JSON export/import for backup
+or moving between devices.
 
 ## Layout
 
-The booklet preview is always visible as the main view. The left sidebar
-holds campaign-level settings, the mission list, and every toolbar action
-(Export/Import JSON, Print, Export PDF, Load Example Campaign). Editing a
-mission opens one of two modals over the preview, each with a black header,
-a scrollable body, and every action button in a footer at the bottom:
+The booklet preview is always visible as the main view. The top of the left
+sidebar shows the app version and an autosave notice; below that are
+campaign-level settings (title, game edition, ribbon title, page size), the
+optional cover page settings, the mission list, and the toolbar actions
+(Print, Load Example, Reset Campaign, Export/Import JSON). Editing a mission
+opens one of two modals over the preview, each with a black header, a
+scrollable body, and every action button in a footer at the bottom:
 
 - **Mission modal** (click a mission row, or "Add Mission") — name,
   difficulty/survivors/duration, legend position, description, then
@@ -23,15 +26,20 @@ a scrollable body, and every action button in a footer at the bottom:
   mission's map, with the same legend-position control, Clear, and Delete
   Selected in the footer.
 
-Blood stains live directly on the page, not in a form: toggle **Add Stain
-Mode** in the small toolbar beside each mission's page, pick a glyph from
-the visual picker, and click the page to drop one where you clicked
-(centered exactly on the click point). Click an existing stain to select
-it — a drag-to-rotate handle and a drag-to-resize handle appear around it,
-and it can be deleted with the Delete key or the toolbar's "Delete
-Selected" button. **Regenerate** scatters a chosen count of stains at
-random positions/rotations/sizes/types, avoiding the mission's own text and
-map so nothing gets covered.
+Blood stains and item artwork live directly on the page, not in a form: two
+floating panels — Artwork and Stains — sit to the left of whichever mission
+page is currently scrolled into view, and can be dragged anywhere in the
+work panel by their header. Click a glyph/image in either panel, then click
+the page to drop one where you clicked (centered exactly on the click
+point); clicking the same swatch again cancels without placing anything.
+Click an existing stain or artwork to select it — its swatch highlights in
+the panel, a drag-to-rotate handle and a drag-to-resize handle appear
+around it, and clicking a *different* swatch while it's selected retypes it
+instead of placing a new one. A selected item can be deleted with the
+Delete key or the panel's **Delete** button. **Randomize** scatters a
+chosen count of random stains, avoiding the mission's own text and map so
+nothing gets covered. Uploaded artwork is added to a campaign-wide library
+(with its own remove button) so it can be reused on any mission page.
 
 Each mission's map also shows a legend box beside (or above/below) the map
 diagram, listing the distinct token types actually placed with their count
@@ -39,9 +47,10 @@ diagram, listing the distinct token types actually placed with their count
 Top, Right, Bottom, Left, from either modal); Auto puts it below a map
 that's wider than it is tall, and to the side otherwise.
 
-Use **Load Example Campaign** (sidebar) to load a complete 3-mission sample
-campaign — a good way to see a finished booklet, or a starting point to
-copy from.
+Use **Load Example** (sidebar) to load a complete 3-mission sample campaign
+— a good way to see a finished booklet, or a starting point to copy from.
+Use **Reset Campaign** to clear everything and start over from a blank
+default campaign.
 
 ## Development
 
@@ -79,18 +88,20 @@ anywhere without rebuilding.
   site data/cookies for that site will remove it).
 - Use **Export JSON** / **Import JSON** in the toolbar to back up a campaign
   to a file or move it to another browser/device.
-- **Export PDF** rasterizes the booklet pages (via html2canvas + jsPDF) into
-  a downloadable PDF at print resolution. **Print** uses the browser's
-  native print dialog instead, using the same page layout.
-- **Load Example Campaign** replaces the currently loaded campaign (with a
+- **Print** uses the browser's native print dialog against the same page
+  layout as the on-screen preview — use "Save as PDF" in that dialog to get
+  a PDF. There is no separate PDF export.
+- **Load Example** replaces the currently loaded campaign (with a
   confirmation prompt) with a freshly-generated 3-mission sample.
+- **Reset Campaign** replaces the currently loaded campaign (with a
+  confirmation prompt) with a blank default campaign.
 
 ## Project structure
 
 - `src/data/` — campaign/mission data model, asset manifests, factories,
   shared map-grid geometry constants, `tileMetadata.ts` (which tile edges
   connect to a street, used to build/verify connected maps), and
-  `exampleCampaign.ts` (the sample campaign behind "Load Example Campaign")
+  `exampleCampaign.ts` (the sample campaign behind "Load Example")
 - `src/store/` — Zustand store, IndexedDB persistence, JSON import/export
 - `src/components/map/` — the Fabric.js-based tile/token map editor
   (`MapEditor`, `useFabricCanvas`, `TilePicker`, `tileDiagram.ts`)
@@ -98,13 +109,15 @@ anywhere without rebuilding.
   modals), mission settings/objectives/rules forms, `LegendPositionSelect`
   (shared by both modals), `StainTypePicker` (shared visual glyph picker)
 - `src/components/booklet/` — the printable page layout: `Page`,
-  `MissionPage` (also owns the on-page stain toolbar, click-to-add, and
-  stain selection), `StainSelectionHandles` (rotate/resize a selected
-  stain), `TokenLegendBox`, `MapDiagramView`, `TileDiagramView`,
-  `SideStrip`, `BloodStainOverlay`, `BookletPreview` — shared by the
-  always-visible on-screen preview, browser print, and PDF export
-- `src/pdf/` — PDF export (lazy-loaded on demand, not part of the main
-  bundle)
+  `MissionPage` (click-to-add and selection for stains/artwork on its own
+  page), `FloatingToolbars` (the single Artwork/Stains panel pair, floating
+  and draggable, targeting whichever mission is scrolled into view),
+  `StainSelectionHandles`/`ArtworkSelectionHandles` (rotate/resize a
+  selection), `TokenLegendBox`, `MapDiagramView`, `TileDiagramView`,
+  `SideStrip`, `BloodStainOverlay`, `ArtworkOverlay`, `BookletPreview` —
+  shared by the always-visible on-screen preview and browser print
+- `src/pdf/` — `waitForRender.ts` (`waitForImages`), used by the Print
+  button to wait for images to finish loading before printing
 
 See `CLAUDE.md` for architecture notes, non-obvious implementation details,
 and gotchas worth knowing before making further changes.

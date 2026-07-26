@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MissionPage } from './MissionPage';
 import { CoverPage } from './CoverPage';
+import { FloatingToolbars } from './FloatingToolbars';
 
 export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) => void }) {
   const campaign = useCampaignStore((s) => s.campaign);
@@ -50,6 +51,7 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
 
   return (
     <div className="booklet-pages" ref={containerRef}>
+      <FloatingToolbars pageSize={campaign.pageSize} />
       {coverEnabled && <CoverPage campaign={campaign} />}
       {campaign.missions.map((mission) => (
         <MissionPage

@@ -14,12 +14,19 @@
     width: 21cm;
     height: 29.7cm;
     position: relative;
+    /* Named CSS page (see the matching @page rules in the print media
+       block below) - without this, the physical sheet size the browser
+       actually prints onto falls back to its own default (often Letter,
+       not matching this element's own cm-exact dimensions), which is what
+       let a page's bottom slice spill onto an extra sheet. */
+    page: a4-page;
 }
 
 .page[data-page-size="Zombicide"] {
     width: 23.09cm;
     height: 27.94cm;
     position: relative;
+    page: zombicide-page;
 }
 
 .page.stain-add-mode {
@@ -170,7 +177,6 @@
 }
 
 .side-strip .strip-title {
-    position: absolute;
     /* MISSIONS / the bullet / the edition text are three different
        font-sizes and weights on one line, so the line box's true height
        isn't just one span's font-size - don't hardcode it. Pivoting the
@@ -178,8 +184,9 @@
        instead of a corner sidesteps that entirely: rotating a box -90deg
        about a point level with its own vertical middle leaves that point
        exactly level with the *rotated* column's horizontal middle too, so
-       `left: 50%` centers the column in the ribbon regardless of which
-       inline span ends up tallest. */
+       `left: 50%` centers the column in the ribbon (horizontally, across
+       its width) regardless of which inline span ends up tallest. */
+    position: absolute;
     left: 50%;
     bottom: 60px;
     white-space: nowrap;
@@ -233,14 +240,40 @@
     cursor: pointer;
 }
 
+.placed-artwork {
+    position: absolute;
+    z-index: 1;
+    user-select: none;
+    cursor: pointer;
+}
+
 .doc-type {
     font-size: 28pt;
     font-variation-settings: 'wght' 900;
+    /* align-items:center on .strip-title centers this span's *box*, but a
+       font's glyphs aren't necessarily centered within their own box (most
+       fonts carry more space below the visual glyph than above, inside a
+       line-height:1 box) - so a 28pt line shows noticeably more of that
+       imbalance in absolute pixels than an 18pt one, making the row look
+       bottom-heavy across the ribbon's width even though the boxes
+       themselves are centered. Same axis rule as the bullet's nudge below:
+       this line is rotated -90deg, so `top` (pre-rotation vertical) is what
+       shifts a child across the ribbon's *width*, not `left` (which would
+       only slide it along the ribbon's length). Empirically measured via
+       ink-centroid pixel analysis against the bullet's already-centered
+       position - retune by hand if this span's font-size/weight changes.
+    */
+    position: relative;
+    top: 5px;
 }
 
 .doc-edition {
     font-size: 18pt;
     font-variation-settings: 'wght' 900;
+    /* Same ink-vs-box-center correction as .doc-type above, scaled down
+       for this span's smaller font-size. */
+    position: relative;
+    top: 2.4px;
 }
 
 .map-diagram {
@@ -494,10 +527,14 @@
     text-align: center;
 }
 
-.cover-title {
+/* .page .cover-title (not just .cover-title) is required to out-specify
+   `.page h1` above (1 class + 1 element beats 1 class alone) - .cover-title
+   is itself an <h1>, so without this the generic heading rule's Overpass
+   silently wins over this font-family regardless of source order. */
+.page .cover-title {
     position: relative;
     margin: 0;
-    font-family: Overpass;
+    font-family: Crackhouse;
     font-variation-settings: 'wght' 900;
     font-style: italic;
     text-transform: uppercase;
@@ -509,21 +546,6 @@
     text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85), 0 8px 16px rgba(0, 0, 0, 0.5);
     letter-spacing: 0.01em;
     overflow-wrap: break-word;
-}
-
-.cover-edition-banner {
-    display: inline-block;
-    position: relative;
-    margin-top: 6px;
-    margin-left: 22%;
-    background: #fff;
-    border: 3px solid #000;
-    padding: 4px 18px;
-    font-family: Overpass;
-    font-variation-settings: 'wght' 900;
-    text-transform: uppercase;
-    font-size: 13pt;
-    color: #000;
 }
 
 .cover-footer {
@@ -568,8 +590,33 @@
         margin: 0;
     }
 
+    /* Matches campaign.pageSize's actual cm dimensions (see PAGE_DIMENSIONS_CM
+       in exportPdf.ts) via the `page:` property set on .page[data-page-size]
+       above. Without a named size per page size, the browser's default paper
+       (frequently Letter, ~2cm shorter than either size here) doesn't match
+       .page's own height, and the difference spills onto a second sheet as a
+       thin sliver instead of the page's break-after:page rule producing
+       exactly one sheet per .page. */
+    @page a4-page {
+        size: 21cm 29.7cm;
+        margin: 0;
+    }
+
+    @page zombicide-page {
+        size: 23.09cm 27.94cm;
+        margin: 0;
+    }
+
     body {
         margin: 0;
+    }
+
+    /* Screen-only spacing between stacked page previews (see .mission-page-
+       row's margin-bottom in editor.css) - left in for print, this adds
+       height after every page on top of its own exact page-sized box,
+       which is enough by itself to spill a sliver onto an extra sheet. */
+    .mission-page-row {
+        margin-bottom: 0 !important;
     }
 
     .page {
@@ -596,6 +643,12 @@
     .app-main {
         height: auto !important;
         overflow: visible !important;
+        /* .app-main's normal 2em vertical padding (for the on-screen
+           scrollable view) adds height on top of .page's own exact
+           page-sized box - even a page perfectly matching the @page size
+           above would still spill part of its content onto a second sheet
+           with that extra padding left in. */
+        padding: 0 !important;
     }
 
     .app-sidebar,

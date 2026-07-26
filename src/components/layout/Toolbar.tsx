@@ -2,12 +2,14 @@ import { useRef, useState } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { downloadCampaignJson, readCampaignFromFile, CampaignImportError } from '../../store/importExport';
 import { createExampleCampaign } from '../../data/exampleCampaign';
+import { waitForImages } from '../../pdf/waitForRender';
 
 export function Toolbar() {
   const campaign = useCampaignStore((s) => s.campaign);
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
+  const resetCampaign = useCampaignStore((s) => s.resetCampaign);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [exporting, setExporting] = useState(false);
+  const [preparingPrint, setPreparingPrint] = useState(false);
 
   async function handleImportFile(file: File) {
     try {
@@ -25,21 +27,40 @@ export function Toolbar() {
     loadCampaign(createExampleCampaign());
   }
 
-  async function handleExportPdf() {
-    setExporting(true);
+  function handleReset() {
+    if (!confirm('This will remove everything and reset the campaign to a blank default. Continue?')) return;
+    resetCampaign();
+  }
+
+  // window.print() captures whatever is currently painted - without this
+  // wait, a just-uploaded (or still-decoding) cover illustration can print
+  // as blank even though it displays fine on-screen a moment later.
+  async function handlePrint() {
+    setPreparingPrint(true);
     try {
-      const { exportBookletPdf } = await import('../../pdf/exportPdf');
-      const filename = `${(campaign.title || 'campaign').trim().replace(/[^a-z0-9\-_]+/gi, '_')}.pdf`;
-      await exportBookletPdf(campaign.pageSize, filename);
-    } catch (err) {
-      alert(err instanceof Error ? err.message : 'Failed to export PDF.');
+      const bookletEl = document.querySelector('.booklet-pages');
+      if (bookletEl) {
+        await Promise.all([document.fonts.ready, waitForImages(bookletEl)]);
+      }
+      window.print();
     } finally {
-      setExporting(false);
+      setPreparingPrint(false);
     }
   }
 
   return (
     <div className="sidebar-actions">
+      <button type="button" className="btn" onClick={handlePrint} disabled={preparingPrint}>
+        {preparingPrint ? 'Preparing…' : 'Print'}
+      </button>
+      <div className="btn-row">
+        <button type="button" className="btn" onClick={handleLoadExample}>
+          Load Example
+        </button>
+        <button type="button" className="btn btn-danger" onClick={handleReset}>
+          Reset Campaign
+        </button>
+      </div>
       <div className="btn-row">
         <button type="button" className="btn" onClick={() => downloadCampaignJson(campaign)}>
           Export JSON
@@ -59,18 +80,6 @@ export function Toolbar() {
           e.target.value = '';
         }}
       />
-      <div className="btn-row">
-        <button type="button" className="btn" onClick={handleExportPdf} disabled={exporting}>
-          {exporting ? 'Exporting PDF…' : 'Export PDF'}
-        </button>
-        <button type="button" className="btn" onClick={() => window.print()}>
-          Print
-        </button>
-      </div>
-      <button type="button" className="btn" onClick={handleLoadExample}>
-        Load Example Campaign
-      </button>
-      <span className="autosave-status">Changes are autosaved in this browser</span>
     </div>
   );
 }

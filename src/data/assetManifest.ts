@@ -115,3 +115,13 @@ export const BLOOD_STAIN_GLYPHS: string[] = [
   'd', 'g', 'h', 'i', 'l', 't', 'w', 'y',
   '3', '9', '-', '*', '=', '<', 'ì', 'ò',
 ];
+
+// Illustrations in public/images/items, offered as placeable page artwork
+// (see ArtworkPicker / ArtworkOverlay) alongside user-uploaded custom images.
+export const ITEM_NAMES: string[] = [
+  'axe', 'chainsaw', 'crowbar', 'food', 'knife', 'pistol', 'rifle', 'shotgun', 'toolkit',
+];
+
+export function itemImageUrl(itemName: string): string {
+  return assetUrl(`images/items/${itemName}.png`);
+}

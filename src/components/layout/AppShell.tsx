@@ -7,6 +7,7 @@ import { MissionEditModal } from '../mission/MissionEditModal';
 import { MapEditModal } from '../mission/MapEditModal';
 import { BookletPreview } from '../booklet/BookletPreview';
 import { Toolbar } from './Toolbar';
+import { APP_VERSION } from '../../version';
 
 export function AppShell() {
   const selectedMissionId = useCampaignStore((s) => s.selectedMissionId);
@@ -29,6 +30,10 @@ export function AppShell() {
       <div className="app-shell">
         <aside className="app-sidebar titled-container">
           <div className="title">Zombicide Campaign Builder</div>
+          <div className="sidebar-meta">
+            <span className="app-version">v{APP_VERSION}</span>
+            <span>Changes are autosaved in this browser</span>
+          </div>
           <div className="sidebar-body">
             <CampaignSettingsForm />
             <hr />

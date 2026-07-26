@@ -1,15 +1,7 @@
 import { useRef } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { createCoverPage } from '../../data/factories';
-
-function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
-}
+import { readFileAsDataUrl } from '../../utils/readFileAsDataUrl';
 
 export function CoverPageForm() {
   const campaign = useCampaignStore((s) => s.campaign);
@@ -26,16 +18,15 @@ export function CoverPageForm() {
 
   return (
     <div>
-      <span className="section-title">Cover Page</span>
-
-      <div className="input-group">
-        <label>
+      <div className="section-title-row">
+        <span className="section-title">Cover Page</span>
+        <label className="toggle-switch" title="Include a cover page">
           <input
             type="checkbox"
             checked={cover.enabled}
             onChange={(e) => updateCoverPage({ enabled: e.target.checked })}
           />
-          {' '}Include a cover page
+          <span className="toggle-switch-track" />
         </label>
       </div>
 

@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
-import { createBloodStain, createCampaign, createMission, createObjective, createSpecialRule } from './factories';
+import { createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from './factories';
 import { GRID_SIZE } from './mapGeometry';
-import { defaultTokenScale } from './assetManifest';
+import { assetUrl, defaultTokenScale } from './assetManifest';
 import type { TileEdge } from './tileMetadata';
 import type { Campaign, LegendPosition, Mission, PlacedTile, PlacedToken, TileRotation } from './types';
 
@@ -253,9 +253,10 @@ function missionThree(): Mission {
 
 export function createExampleCampaign(): Campaign {
   return createCampaign({
-    title: 'Z-Land Outbreak',
+    title: 'Clanker-Z Outbreak',
     edition: 'Zombicide: 2nd Edition',
     pageSize: 'A4',
+    coverPage: createCoverPage({ enabled: true, illustrationDataUrl: assetUrl('images/default_cover.png') }),
     missions: [missionOne(), missionTwo(), missionThree()],
   });
 }

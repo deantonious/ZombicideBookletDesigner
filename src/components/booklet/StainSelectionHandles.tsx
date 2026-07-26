@@ -10,6 +10,13 @@ const MAX_SIZE = 220;
  * dashed bounding box around the glyph. Positioned with the same
  * translate(-50%,-50%)-then-rotate transform as BloodStainOverlay itself
  * (see that component) so the box always exactly frames the glyph.
+ *
+ * Each handle's onClick stops propagation in addition to its pointerdown -
+ * preventDefault() on pointerdown does NOT reliably suppress the browser's
+ * own follow-up click event for mouse-type pointers (only for touch), so
+ * without this a rotate/resize drag's pointerup is followed by a click that
+ * bubbles to the page's click-to-add/deselect handler and immediately
+ * clears the very selection you just finished dragging.
  */
 export function StainSelectionHandles({
   missionId,
@@ -85,8 +92,16 @@ export function StainSelectionHandles({
         transform: `translate(-50%, -50%) rotate(${stain.rotation}deg)`,
       }}
     >
-      <span className="stain-handle stain-handle-rotate" onPointerDown={handleRotatePointerDown} />
-      <span className="stain-handle stain-handle-resize" onPointerDown={handleResizePointerDown} />
+      <span
+        className="stain-handle stain-handle-rotate"
+        onPointerDown={handleRotatePointerDown}
+        onClick={(e) => e.stopPropagation()}
+      />
+      <span
+        className="stain-handle stain-handle-resize"
+        onPointerDown={handleResizePointerDown}
+        onClick={(e) => e.stopPropagation()}
+      />
     </div>
   );
 }

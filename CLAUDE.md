@@ -16,9 +16,49 @@ folder were deliberately excluded (251MB + 4.7MB, never referenced by code).
 ## Stack
 
 React 19 + TypeScript + Vite, Zustand + immer (store), Fabric.js v7 (map
-canvas), idb-keyval (IndexedDB autosave), html2canvas + jsPDF (PDF export,
-lazy-loaded), nanoid (ids), vitest (unit tests). No router — single in-memory
-"selected mission id".
+canvas), idb-keyval (IndexedDB autosave), nanoid (ids), vitest (unit tests).
+No router — single in-memory "selected mission id". There is no PDF export —
+`window.print()` (native browser print/save-as-PDF) is the only output path;
+see the Print section below.
+
+## Static asset URLs / subpath deployment
+
+`vite.config.ts` sets `base: './'` specifically so the same `dist/` build
+works whether deployed at a domain root or several directories deep (e.g.
+`https://example.com/zombicide/`) without rebuilding - see README's
+deploy section. This has a real, non-obvious split depending on *how* an
+asset is referenced:
+
+- **CSS `url(/images/...)` / `url(/fonts/...)`** (`fonts.css`, `print.css`'s
+  page background/side-strip images) - these look like root-absolute paths
+  but Vite's CSS pipeline actually resolves them against the `public/`
+  directory and rewrites them to be relative to the final bundled CSS file
+  (confirmed in a production build: source `url(/fonts/Crackhouse.ttf)`
+  became `url(../fonts/Crackhouse.ttf)` in `dist/assets/*.css`) - these
+  work correctly under any `base` with zero extra effort.
+- **A literal path string in TS/TSX** (e.g. `'/images/foo.png'` used
+  directly as a prop or object field) is **not** touched by Vite at all -
+  it's just a string, indistinguishable at build time from any other
+  string. This is a real bug that shipped once: `exampleCampaign.ts` set
+  the sample cover's `illustrationDataUrl` to the literal
+  `'/images/default_cover.png'`, which resolves in the browser as
+  `https://<domain>/images/default_cover.png` - correct only when the app
+  happens to be deployed at the domain root, and broken (404) under any
+  subpath deployment (e.g. `.../zombicide/`), because a root-absolute
+  path is by definition domain-root-relative, not deploy-path-relative.
+  Fixed by routing it through `assetUrl()` (`data/assetManifest.ts`)
+  instead, same as every other JS-referenced image
+  (`tileImageUrl`/`tokenImageUrl`/`itemImageUrl` already did this
+  correctly) - `assetUrl()` prepends `import.meta.env.BASE_URL` (Vite
+  replaces this with the configured `base`, `'./'`), producing a
+  `./images/...`-relative path the browser resolves against the current
+  page URL correctly regardless of deployment depth.
+- **Rule of thumb**: any new hardcoded `public/`-asset reference written
+  directly in TS/TSX (not inside a `.css` file) must go through
+  `assetUrl()` - grep for stray `'/images/` or `'/fonts/'` literals if
+  something 404s only when deployed under a subpath but works in local dev
+  (dev always serves from root, so this class of bug is invisible until an
+  actual subpath deployment).
 
 ## Data flow
 
@@ -31,7 +71,8 @@ same mission objects, so they never drift out of sync with each other.
 
 `schemaVersion` has never been bumped even though fields were added/removed
 during development (e.g. `includeBoxInsertPage` was added then later
-removed entirely; `legendPosition` was added later still) —
+removed entirely; `legendPosition` was added later still; `Mission.artworks`
+and `Campaign.customArtworks` later still) —
 `importExport.ts` does a loose cast, not strict schema validation, so
 stray/missing keys in an old exported JSON are silently tolerated. Any code
 reading a field added after the initial release must treat it as possibly
@@ -179,7 +220,7 @@ is the bug to avoid, not "every adjacent pair must have a street."
 
 ## Example campaign (`src/data/exampleCampaign.ts`)
 
-"Load Example Campaign" (sidebar) calls `createExampleCampaign()`, which
+"Load Example" (sidebar) calls `createExampleCampaign()`, which
 builds a full 3-mission campaign from the same factories the store uses
 (`createMission`/`createObjective`/`createSpecialRule`/`createBloodStain`),
 not a frozen JSON blob — every load gets fresh `nanoid()` ids.
@@ -203,11 +244,15 @@ when editing this file (not by a validator): exactly one Survivor Starting
 Zone and one Exit per mission, no cars on a map smaller than 3x3 tiles, no
 Door or Light Beam tokens.
 
-## Print / PDF (shared rendering path)
+## Print (shared rendering path)
 
 `BookletPreview` → `MissionPage` (+ `Page`) is the *single* visual source of
-truth for the on-screen preview, `window.print()`, and PDF export — no
-separate "print-only" component tree to keep in sync.
+truth for both the on-screen preview and `window.print()` — no separate
+"print-only" component tree to keep in sync. There is no PDF export path
+(the `html2canvas`+`jsPDF`-based `src/pdf/exportPdf.ts` was removed — the
+user prints/saves-as-PDF via the browser's native print dialog instead);
+`src/pdf/waitForRender.ts` (`waitForImages`) survives as a `Toolbar.tsx`-only
+helper for the print flow below.
 
 - **Print CSS** (`@media print` in `print.css`) hides `.app-sidebar` (which
   now contains the campaign settings, mission list, *and* the toolbar
@@ -223,41 +268,162 @@ separate "print-only" component tree to keep in sync.
   prevents "delete the mission currently open in its own modal" from being
   reachable through the UI at all, rather than needing to handle that case
   gracefully).
-- **PDF export** (`src/pdf/exportPdf.ts`) rasterizes each `.page` via
-  html2canvas at `scale: 2`, encoded as **JPEG at 0.85 quality, not PNG** —
-  the page backgrounds are photographic/noisy dust textures that barely
-  compress under PNG's lossless DEFLATE (one page came out ~48MB as PNG vs.
-  under 1MB as JPEG). Also explicitly awaits every `<img>`'s `load`/`error`
-  event (`waitForImages`) before capturing, in addition to
-  `document.fonts.ready` — don't remove this even though it looks
-  redundant now that the preview is always mounted; it's the difference
-  between working and a race condition if a mission's images haven't
-  finished loading yet when Export PDF is clicked immediately.
+- **`Toolbar.tsx`'s Print button** explicitly awaits every `<img>`'s
+  `load`/`error` event (`waitForImages`) plus `document.fonts.ready` before
+  calling `window.print()` — don't remove this even though it looks
+  redundant with the preview always being mounted; it's the difference
+  between working and a race condition if a just-uploaded (or still
+  decoding) image hasn't finished loading yet when Print is clicked
+  immediately.
+- **Every element rendered before the first `.page` in `.booklet-pages`
+  must carry `.no-print`, not just its visible children.** `.floating-
+  toolbars-anchor` (see the Floating toolbars section below) is the first
+  child of `.booklet-pages`, ahead of the cover's `.mission-page-row` - its
+  own box is `height: 0`, and its two visible panels already had
+  `.no-print`, but the *anchor* div itself didn't. Under CSS Paged Media,
+  an in-flow box with no `page` property that precedes an element whose
+  `page` property names a page (`.page[data-page-size]` sets `page: a4-
+  page`/`zombicide-page`) still consumes the *default* (unnamed, browser's
+  own paper size) page context first - only when the page name actually
+  changes does the browser start a new sheet. That produced a genuine
+  extra blank leading page, sized to the browser's default paper (Letter),
+  printed *before* the cover, verified via `page.pdf()` + page-count/size
+  inspection in a throwaway Playwright script (page 1 was 612×792pt/Letter,
+  pages 2+ were the correct 594.96×841.92pt/A4). Fixed by adding
+  `.no-print` to the anchor div itself, not just its children - confirmed
+  fixed (4 pages, all correctly sized) after.
 
 ## Side-strip ribbon (`SideStrip.tsx` / `.side-strip` in `print.css`)
 
 The ribbon text is rotated -90° to read bottom-to-top. It's anchored so the
 text *starts* near the bottom of the page and extends upward (not vertically
-centered), via `transform-origin: 0% 100%` (the box's own bottom-left
-corner) + `transform: rotate(-90deg)`. This pivot choice requires a
-horizontal correction (`left: calc(50% + Npt)`) sized to roughly half the
-tallest inline content's line-height (`.doc-type`, with `line-height: 1`).
-**Treat this offset as empirically-tuned, not derived from a formula that
-self-adjusts** — read the current `Npt` value straight from `print.css`
-rather than recomputing it from `.doc-type`'s current font-size; the two
-have drifted apart before (the offset was retuned by hand without the
-comment's stated math being updated to match) and re-deriving "half of X"
-from a stale assumption will just reintroduce the same drift. If the
-tallest glyph's size changes, re-measure the rendered bounding box and
-retune the offset empirically again.
+centered), via `transform-origin: 0% 50%` (the box's own left-center) +
+`transform: rotate(-90deg)` + `bottom: 60px`. This pivot choice keeps
+`left: 50%` centering the column horizontally, across the ribbon's width,
+regardless of which inline span (`MISSIONS` / bullet / edition) ends up
+tallest. **Treat the `bottom` offset as empirically-tuned, not derived from
+a formula that self-adjusts** — it anchors the row a fixed distance from
+the ribbon's bottom, so it doesn't itself scale if the row's rendered
+length changes; re-measure and retune by hand if the docType/edition text
+changes enough to visibly throw off the balance.
 
 Also note: `writing-mode: vertical-rl`/`tb-rl` was tried first for this
 ribbon and **rendered upside-down/mirrored specifically under html2canvas**
-even though it looked correct in native browser print — html2canvas's
-support for CSS writing-mode is incomplete. The current plain-`rotate()`
-approach was chosen specifically because it's a lowest-common-denominator
-transform that both rendering engines handle identically. Don't switch back
-to `writing-mode` for this element without re-checking the PDF export path.
+(back when PDF export via html2canvas still existed — see the removed-code
+note in the Print section above) even though it looked correct in native
+browser print. The current plain-`rotate()` approach was kept as the
+lowest-common-denominator transform since it's proven correct under both
+native print and html2canvas-style rasterization — don't assume
+`writing-mode` is safe here without re-verifying against a canvas-rasterized
+screenshot, not just native browser print, if a rasterizing export path is
+ever reintroduced.
+
+## Booklet page layout (`.mission-page-row` in `editor.css`)
+
+Every page (cover or mission) is wrapped in its own `.mission-page-row`,
+centered via `width: fit-content; margin: 0 auto`. `.page` is that row's
+only child - the floating Blood Stains/Artwork toolbars (see next section)
+are rendered once elsewhere in the DOM entirely, not as a sibling of any
+particular `.page`, so this centering is now simple: every row's
+fit-content width is always just `.page`'s own width, and centering it
+always centers the page identically for the cover page and every mission
+page alike.
+
+## Floating Blood Stains / Artwork toolbars (`FloatingToolbars.tsx`)
+
+Rendered **once** for the whole booklet (inside `BookletPreview`, not
+inside `MissionPage`) rather than once per mission page - the toolbars
+always act on `activeMissionId`, the mission currently scrolled into view
+(see `BookletPreview`'s scrollspy `IntersectionObserver`). If no mission is
+active (e.g. the user is still looking at the cover page, which has never
+had its own toolbar), `FloatingToolbars` renders nothing - matches the
+original per-page-toolbar design, which likewise never appeared on the
+cover page.
+
+**Default position is pure CSS, no scroll/resize listeners.** `.floating-
+toolbars-anchor` is `position: sticky; top: 100px` and sized/centered
+exactly like a `.page` of the campaign's current page size (`width` per
+`[data-page-size]` + `margin: 0 auto`) - since horizontal centering doesn't
+depend on scroll position, and (per the previous section) is now identical
+for every page regardless of mission, measuring or recalculating on scroll
+is unnecessary. Both boxes (Artwork above, Stains below) are stacked in a
+`.floating-toolbars-left` flex column, `position: absolute; right: 100%`
+relative to the anchor, so by default they sit to the left of the page -
+`position: sticky` establishes a containing block for absolutely-positioned
+descendants same as `relative` does, so no extra wrapper is needed. Each
+panel's `width` (`.artwork-toolbar` / `.stains-toolbar` modifier classes on
+top of the shared `.stain-toolbar` base) is sized independently to snugly
+fit its own picker grid at one more column than the base width would allow
+- not shared between the two, since the artwork thumbnails (51px) and stain
+glyphs (30px) are different sizes and a single shared width leaves one of
+them with wasted trailing space. Recompute by hand (`columns × itemSize +
+(columns-1) × gap`) if either thumbnail size, gap, or desired column count
+changes. The
+anchor also needs an explicit `z-index` (10): `position: sticky` always
+opens its own stacking context, so without a positive z-index on the
+context root itself, a `.page` later in the DOM (position: relative,
+z-index: auto) paints over anything inside that context regardless of any
+z-index set on elements *inside* it - this is what caused a dragged panel
+to render invisibly behind whichever page it was dropped on before the fix.
+
+**Each panel is independently free-draggable** via `useDraggablePanel` (a
+small hook local to `FloatingToolbars.tsx`): dragging its `.stain-toolbar-
+label` header switches that one panel from the anchored flex-column flow to
+`position: fixed` at an explicit `left`/`top`, clamped every pointermove to
+`.app-main`'s (the work panel, right of the sidebar) bounding rect so it
+can't be dropped behind the sidebar or off-screen. `position: fixed` (not
+`absolute`) is deliberate - it's what makes a dragged panel keep "floating"
+in the same screen position as `.app-main` scrolls, matching the behavior
+the sticky anchor gives every panel before it's ever been dragged. Drag
+position is local component state, not persisted to the store or
+per-mission - it resets to the default left-side stack on reload.
+
+**Add-mode/selection state moved from `MissionPage` local state into the
+store** (`addMode`, `stainType`, `artworkSource`, `selectedStain`,
+`selectedArtwork` + their setters in `campaignStore.ts`) - it has to be
+shared across "whichever page is currently focused," which local state
+inside one `MissionPage` instance can't express. `selectedStain`/
+`selectedArtwork` each carry their own `missionId` (not just an id) because
+selection isn't restricted to the active mission - every visible page still
+renders its own placed stains/artworks and any of them can be clicked
+regardless of scroll position, so `MissionPage` only renders
+`StainSelectionHandles`/`ArtworkSelectionHandles` when the selection's
+`missionId` matches its own. **Placing a new item still happens through
+each `MissionPage`'s own click handler**, not through `FloatingToolbars` -
+only the clicked page's DOM knows the click's page-relative coordinates;
+`FloatingToolbars` only owns the actions that don't need a click position
+(the type/source pickers, Randomize, Delete Selected, the artwork upload
+library). `Regenerate`/`Randomize` in particular looks up the active
+mission's `.page`/`main` elements via
+`document.querySelector('[data-mission-id="..."] .page')` instead of a
+component ref, since there's no longer a single "this page" `MissionPage`
+instance to hold that ref.
+
+**There is no explicit Add-mode toggle in the UI** - `addMode` is driven
+implicitly by clicking a picker swatch, via `handleStainTypeChange`/
+`handleArtworkSourceChange` in `FloatingToolbars.tsx`:
+- If a placed item is currently selected (`selectedStain`/`selectedArtwork`),
+  clicking a *different* swatch **retypes that selected item** instead of
+  arming anything (`updateBloodStain`/`updateArtwork`), matching the picker
+  acting as an inline "change this item's type" control while something's
+  selected.
+- Otherwise, clicking a swatch **arms** `addMode` for that type/source -
+  the *next* plain click on any page places one instance, then
+  `MissionPage`'s `handlePageClick` immediately calls `setAddMode(null)`
+  itself, so picking a swatch places exactly one item, not a continuous
+  stream (no "turn add mode back off" step needed). Clicking the
+  *already-armed* swatch again disarms without placing anything - the only
+  way to back out of "armed" short of actually placing one.
+- `selectStain`/`selectArtwork` (in `campaignStore.ts`) both clear `addMode`
+  as part of selecting - clicking an *existing* placed item always means
+  "I want to edit this," never "I'm also mid-placing something," so any
+  armed state is stale the moment a selection happens.
+- The picker's highlighted swatch is **not** simply `stainType`/
+  `artworkSource` - `FloatingToolbars` computes `stainPickerValue`/
+  `artworkPickerValue` as that value *only* when `addMode` is armed for that
+  type or a matching item is selected, else `''` (which can't match any real
+  glyph/source). Without this, the last-placed/last-edited type would stay
+  highlighted forever even with nothing armed or selected.
 
 ## Blood stains
 
@@ -286,12 +452,13 @@ change. It also reject-and-resamples (up to 20 attempts) against a second
 ref on `<main>` so random stains land outside the actual mission
 text/map content, not just anywhere on the page.
 
-**Selecting a stain** (click, tracked as local `selectedStainId` state in
-`MissionPage`, not in the store — purely a view concern) shows
-`StainSelectionHandles`: a dashed bounding box with a drag-to-rotate handle
-and a drag-to-resize handle, both writing straight to the store. There is
-no separate numeric-offset/rotation/size form anymore — this replaced one
-(`BloodStainEditor`, since deleted) entirely; don't recreate it.
+**Selecting a stain** (click, tracked as `selectedStain` in the store - see
+the floating toolbars section above for why this moved out of `MissionPage`
+local state) shows `StainSelectionHandles`: a dashed bounding box with a
+drag-to-rotate handle and a drag-to-resize handle, both writing straight to
+the store. There is no separate numeric-offset/rotation/size form anymore —
+this replaced one (`BloodStainEditor`, since deleted) entirely; don't
+recreate it.
 
 **`<main>` sits *above* stains in paint order but must stay transparent to
 clicks.** `.page main` has `position: relative; z-index: 2` so mission text
@@ -304,6 +471,45 @@ any stain in that area. `.map-diagram.clickable` (inside `main`, needs its
 own click-to-open-map-editor handler) opts back into
 `pointer-events: auto` explicitly; add the same override for any future
 interactive element placed inside `main`.
+
+## Artwork items (`ArtworkOverlay.tsx` / `ArtworkSelectionHandles.tsx` / `ArtworkPicker.tsx`)
+
+Deliberately mirrors the blood-stain pattern above rather than sharing a
+generic component with it — same click-to-add / drag / rotate-handle /
+resize-handle mechanics, same `translate(-50%, -50%) rotate(...)` centering
+on `offsetX/offsetY`. The one structural difference: `PlacedArtwork`
+renders an `<img>` with its own aspect ratio instead of a square glyph, so
+`ArtworkSelectionHandles`'s bounding box can't just reuse `size` for both
+dimensions like `StainSelectionHandles` does. `ArtworkOverlay` reports the
+image's natural aspect ratio up to `MissionPage` via `onLoad` (into a
+per-`MissionPage` local `artworkAspects` map keyed by artwork id, since
+it's purely a rendering concern for whichever page owns that artwork) once
+the browser has actually decoded it; the handles box's height is
+`size / aspectRatio`, defaulting to `1` (square) for the one render before
+that first `onLoad` fires.
+
+The store has a single `addMode: 'stain' | 'artwork' | null` (not two
+independent booleans) so turning one add mode on always turns the other
+off. `selectStain`/`selectArtwork` each clear the other's selection, so
+`FloatingToolbars`'s single shared Delete-key effect only ever has one
+candidate to act on regardless of which page it came from.
+
+**Custom-uploaded artwork is a campaign-wide library, not per-mission or
+per-toolbar-instance.** `Campaign.customArtworks: CustomArtwork[]` (added
+after the initial release - same undefined-at-runtime caveat as
+`docType`/`coverPage`) holds `{ id, source }` entries, managed via the
+store's `addCustomArtwork`/`removeCustomArtwork`. `ArtworkPicker` renders
+these alongside the built-in `public/images/items` thumbnails
+(`ITEM_NAMES`/`itemImageUrl` in `assetManifest.ts`), each with its own
+small remove ("×") button - removing one only deletes it from the library,
+it doesn't touch any `PlacedArtwork` instance already placed on a page
+using that image (those keep their own `source` data URL independently).
+Uploading (`readFileAsDataUrl` in `src/utils/`, shared with `CoverPageForm` -
+no backend) adds a new library entry and routes it through the same
+`handleArtworkSourceChange` a picker click uses (arms `addMode`, or retypes
+the selected artwork if one's selected - see the Add-mode note above), so
+an upload behaves exactly like clicking its own thumbnail immediately
+after it appears.
 
 ## Testing approach
 
@@ -334,7 +540,9 @@ disposable Playwright scripts:
 
 This caught several real bugs during development that type-checking/lint
 alone would not have (the `useFabricCanvas` dependency-array bug above; a
-48MB-vs-1MB PDF size regression from choosing PNG; the side-strip rendering
-upside-down specifically under html2canvas) — prefer this over trusting
-"it type-checks" for any change touching Fabric.js, print CSS, or PDF
-export.
+48MB-vs-1MB size regression from choosing PNG in the since-removed
+html2canvas-based PDF export; the side-strip rendering upside-down
+specifically under html2canvas; a dragged floating toolbar panel rendering
+invisibly behind a page due to a stacking-context z-index gap) — prefer this
+over trusting "it type-checks" for any change touching Fabric.js or print
+CSS.

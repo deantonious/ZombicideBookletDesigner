@@ -1,7 +1,7 @@
 {
   "name": "zombicide-campaign-builder",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,10 +12,8 @@
   },
   "dependencies": {
     "fabric": "^7.4.0",
-    "html2canvas": "^1.4.1",
     "idb-keyval": "^6.3.0",
     "immer": "^11.1.15",
-    "jspdf": "^4.2.1",
     "nanoid": "^6.0.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

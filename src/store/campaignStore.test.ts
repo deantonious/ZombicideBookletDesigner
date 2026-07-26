@@ -126,4 +126,111 @@ describe('campaignStore', () => {
     expect(state.campaign.missions.find((m) => m.id === m1)!.bloodStains).toHaveLength(1);
     expect(state.campaign.missions.find((m) => m.id === m2)!.bloodStains).toHaveLength(1);
   });
+
+  it('adds, updates, and removes a placed artwork', () => {
+    const { addMission, addArtwork, updateArtwork, removeArtwork } = useCampaignStore.getState();
+    const missionId = addMission();
+    const artworkId = addArtwork(missionId, { source: 'images/items/axe.png', offsetX: 200, offsetY: 300 });
+
+    let mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.artworks).toHaveLength(1);
+    expect(mission.artworks[0]).toMatchObject({ id: artworkId, source: 'images/items/axe.png', offsetX: 200, offsetY: 300 });
+
+    updateArtwork(missionId, artworkId, { rotation: 90, size: 96 });
+    mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.artworks[0]).toMatchObject({ rotation: 90, size: 96 });
+
+    removeArtwork(missionId, artworkId);
+    mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.artworks).toHaveLength(0);
+  });
+
+  it('adding artwork to one mission does not affect another mission', () => {
+    const { addMission, addArtwork } = useCampaignStore.getState();
+    const m1 = addMission();
+    const m2 = addMission();
+    addArtwork(m1, { source: 'images/items/knife.png' });
+
+    const state = useCampaignStore.getState();
+    expect(state.campaign.missions.find((m) => m.id === m1)!.artworks).toHaveLength(1);
+    expect(state.campaign.missions.find((m) => m.id === m2)!.artworks).toHaveLength(0);
+  });
+
+  it('adds and removes a campaign-wide custom artwork library entry', () => {
+    const { addCustomArtwork, removeCustomArtwork } = useCampaignStore.getState();
+    const id = addCustomArtwork('data:image/png;base64,abc123');
+
+    let state = useCampaignStore.getState();
+    expect(state.campaign.customArtworks).toHaveLength(1);
+    expect(state.campaign.customArtworks[0]).toMatchObject({ id, source: 'data:image/png;base64,abc123' });
+
+    removeCustomArtwork(id);
+    state = useCampaignStore.getState();
+    expect(state.campaign.customArtworks).toHaveLength(0);
+  });
+
+  it('selecting a stain clears any selected artwork, and vice versa', () => {
+    const { addMission, addBloodStain, addArtwork, selectStain, selectArtwork } = useCampaignStore.getState();
+    const missionId = addMission();
+    const stainId = addBloodStain(missionId);
+    const artworkId = addArtwork(missionId);
+
+    selectStain(missionId, stainId);
+    expect(useCampaignStore.getState().selectedStain).toEqual({ missionId, stainId });
+    expect(useCampaignStore.getState().selectedArtwork).toBeNull();
+
+    selectArtwork(missionId, artworkId);
+    expect(useCampaignStore.getState().selectedArtwork).toEqual({ missionId, artworkId });
+    expect(useCampaignStore.getState().selectedStain).toBeNull();
+
+    useCampaignStore.getState().clearSelection();
+    expect(useCampaignStore.getState().selectedStain).toBeNull();
+    expect(useCampaignStore.getState().selectedArtwork).toBeNull();
+  });
+
+  it('removing a selected stain or artwork clears the selection', () => {
+    const { addMission, addBloodStain, addArtwork, selectStain, selectArtwork, removeBloodStain, removeArtwork } =
+      useCampaignStore.getState();
+    const missionId = addMission();
+    const stainId = addBloodStain(missionId);
+    const artworkId = addArtwork(missionId);
+
+    selectStain(missionId, stainId);
+    removeBloodStain(missionId, stainId);
+    expect(useCampaignStore.getState().selectedStain).toBeNull();
+
+    selectArtwork(missionId, artworkId);
+    removeArtwork(missionId, artworkId);
+    expect(useCampaignStore.getState().selectedArtwork).toBeNull();
+  });
+
+  it('toggles add mode and the current stain type/artwork source', () => {
+    const { setAddMode, setStainType, setArtworkSource } = useCampaignStore.getState();
+    setAddMode('stain');
+    expect(useCampaignStore.getState().addMode).toBe('stain');
+    setAddMode(null);
+    expect(useCampaignStore.getState().addMode).toBeNull();
+
+    setStainType('D');
+    expect(useCampaignStore.getState().stainType).toBe('D');
+
+    setArtworkSource('images/items/axe.png');
+    expect(useCampaignStore.getState().artworkSource).toBe('images/items/axe.png');
+  });
+
+  it('selecting a stain or artwork cancels any armed add mode', () => {
+    const { addMission, addBloodStain, addArtwork, setAddMode, selectStain, selectArtwork } =
+      useCampaignStore.getState();
+    const missionId = addMission();
+    const stainId = addBloodStain(missionId);
+    const artworkId = addArtwork(missionId);
+
+    setAddMode('stain');
+    selectStain(missionId, stainId);
+    expect(useCampaignStore.getState().addMode).toBeNull();
+
+    setAddMode('artwork');
+    selectArtwork(missionId, artworkId);
+    expect(useCampaignStore.getState().addMode).toBeNull();
+  });
 });

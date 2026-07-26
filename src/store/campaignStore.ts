@@ -8,14 +8,28 @@ import type {
   Mission,
   Objective,
   PageSize,
+  PlacedArtwork,
   PlacedTile,
   PlacedToken,
   SpecialRule,
   TileRotation,
 } from '../data/types';
-import { createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from '../data/factories';
-import { defaultTokenScale } from '../data/assetManifest';
+import { createArtwork, createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from '../data/factories';
+import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from '../data/assetManifest';
 import { nanoid } from 'nanoid';
+
+// Which single placed stain/artwork (identified by its own mission, since
+// any visible page's items can be clicked regardless of which mission is
+// currently "focused") is selected, showing its rotate/resize handles.
+interface StainSelection {
+  missionId: string;
+  stainId: string;
+}
+
+interface ArtworkSelection {
+  missionId: string;
+  artworkId: string;
+}
 
 interface CampaignStoreState {
   campaign: Campaign;
@@ -23,8 +37,27 @@ interface CampaignStoreState {
   // Which mission's page is currently scrolled into view in the booklet
   // preview - a view-only "scrollspy" indicator for the sidebar's mission
   // list, distinct from selectedMissionId (which is the target of an
-  // explicit edit action and controls which mission a modal shows).
+  // explicit edit action and controls which mission a modal shows). Also
+  // the target mission for the floating stain/artwork toolbars' add-mode
+  // and Regenerate actions (see FloatingToolbars.tsx).
   activeMissionId: string | null;
+
+  // Floating stain/artwork toolbar state (FloatingToolbars.tsx) - ephemeral
+  // view state, not persisted, same reasoning as activeMissionId above.
+  // Rendered once for the whole app (not per mission page), so this can't
+  // live as local component state the way it used to when each mission
+  // page had its own toolbar.
+  addMode: 'stain' | 'artwork' | null;
+  stainType: string;
+  artworkSource: string;
+  selectedStain: StainSelection | null;
+  selectedArtwork: ArtworkSelection | null;
+  setAddMode: (mode: 'stain' | 'artwork' | null) => void;
+  setStainType: (type: string) => void;
+  setArtworkSource: (source: string) => void;
+  selectStain: (missionId: string, stainId: string) => void;
+  selectArtwork: (missionId: string, artworkId: string) => void;
+  clearSelection: () => void;
 
   loadCampaign: (campaign: Campaign) => void;
   resetCampaign: () => void;
@@ -65,6 +98,16 @@ interface CampaignStoreState {
   removeBloodStain: (missionId: string, stainId: string) => void;
   clearBloodStains: (missionId: string) => void;
   regenerateRandomBloodStains: (missionId: string, stains: Array<Omit<BloodStain, 'id'>>) => void;
+
+  addArtwork: (missionId: string, overrides?: Partial<Omit<PlacedArtwork, 'id'>>) => string;
+  updateArtwork: (missionId: string, artworkId: string, patch: Partial<Omit<PlacedArtwork, 'id'>>) => void;
+  removeArtwork: (missionId: string, artworkId: string) => void;
+
+  // Campaign-wide uploaded artwork library (see CustomArtwork in types.ts) -
+  // shared across every mission's page, unlike PlacedArtwork instances
+  // which each belong to one mission.
+  addCustomArtwork: (source: string) => string;
+  removeCustomArtwork: (id: string) => void;
 }
 
 function findMission(campaign: Campaign, missionId: string): Mission | undefined {
@@ -77,11 +120,59 @@ export const useCampaignStore = create<CampaignStoreState>()(
     selectedMissionId: null,
     activeMissionId: null,
 
+    addMode: null,
+    stainType: BLOOD_STAIN_GLYPHS[0],
+    artworkSource: itemImageUrl(ITEM_NAMES[0]),
+    selectedStain: null,
+    selectedArtwork: null,
+
+    setAddMode: (mode) =>
+      set((state) => {
+        state.addMode = mode;
+      }),
+
+    setStainType: (type) =>
+      set((state) => {
+        state.stainType = type;
+      }),
+
+    setArtworkSource: (source) =>
+      set((state) => {
+        state.artworkSource = source;
+      }),
+
+    // Selecting an existing placed item always cancels any pending
+    // "armed to place a new one" add-mode - the user's intent just shifted
+    // from adding to editing, and leaving add-mode on would place an extra
+    // stray item the next time they clicked empty page space.
+    selectStain: (missionId, stainId) =>
+      set((state) => {
+        state.addMode = null;
+        state.selectedArtwork = null;
+        state.selectedStain = { missionId, stainId };
+      }),
+
+    selectArtwork: (missionId, artworkId) =>
+      set((state) => {
+        state.addMode = null;
+        state.selectedStain = null;
+        state.selectedArtwork = { missionId, artworkId };
+      }),
+
+    clearSelection: () =>
+      set((state) => {
+        state.selectedStain = null;
+        state.selectedArtwork = null;
+      }),
+
     loadCampaign: (campaign) =>
       set((state) => {
         state.campaign = campaign;
         state.selectedMissionId = campaign.missions[0]?.id ?? null;
         state.activeMissionId = campaign.missions[0]?.id ?? null;
+        state.addMode = null;
+        state.selectedStain = null;
+        state.selectedArtwork = null;
       }),
 
     resetCampaign: () =>
@@ -89,6 +180,9 @@ export const useCampaignStore = create<CampaignStoreState>()(
         state.campaign = createCampaign();
         state.selectedMissionId = null;
         state.activeMissionId = null;
+        state.addMode = null;
+        state.selectedStain = null;
+        state.selectedArtwork = null;
       }),
 
     updateCampaignMeta: (patch) =>
@@ -121,6 +215,11 @@ export const useCampaignStore = create<CampaignStoreState>()(
         if (state.selectedMissionId === missionId) {
           state.selectedMissionId = state.campaign.missions[0]?.id ?? null;
         }
+        if (state.activeMissionId === missionId) {
+          state.activeMissionId = state.campaign.missions[0]?.id ?? null;
+        }
+        if (state.selectedStain?.missionId === missionId) state.selectedStain = null;
+        if (state.selectedArtwork?.missionId === missionId) state.selectedArtwork = null;
       }),
 
     reorderMission: (missionId, direction) =>
@@ -278,6 +377,9 @@ export const useCampaignStore = create<CampaignStoreState>()(
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
         mission.bloodStains = mission.bloodStains.filter((s: BloodStain) => s.id !== stainId);
+        if (state.selectedStain?.missionId === missionId && state.selectedStain?.stainId === stainId) {
+          state.selectedStain = null;
+        }
       }),
 
     clearBloodStains: (missionId) =>
@@ -291,6 +393,54 @@ export const useCampaignStore = create<CampaignStoreState>()(
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
         mission.bloodStains = stains.map((stain) => ({ id: nanoid(), ...stain }));
+        if (state.selectedStain?.missionId === missionId) {
+          state.selectedStain = null;
+        }
+      }),
+
+    addArtwork: (missionId, overrides) => {
+      const artwork = createArtwork(overrides);
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        // artworks was added after the initial release (see Mission's
+        // comment in types.ts) - a mission loaded before this field existed
+        // won't have the array yet.
+        (mission.artworks ??= []).push(artwork);
+      });
+      return artwork.id;
+    },
+
+    updateArtwork: (missionId, artworkId, patch) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        const artwork = mission?.artworks?.find((a: PlacedArtwork) => a.id === artworkId);
+        if (artwork) Object.assign(artwork, patch);
+      }),
+
+    removeArtwork: (missionId, artworkId) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        mission.artworks = (mission.artworks ?? []).filter((a: PlacedArtwork) => a.id !== artworkId);
+        if (state.selectedArtwork?.missionId === missionId && state.selectedArtwork?.artworkId === artworkId) {
+          state.selectedArtwork = null;
+        }
+      }),
+
+    addCustomArtwork: (source) => {
+      const id = nanoid();
+      set((state) => {
+        // customArtworks was added after the initial release - see
+        // Campaign's comment in types.ts.
+        (state.campaign.customArtworks ??= []).push({ id, source });
+      });
+      return id;
+    },
+
+    removeCustomArtwork: (id) =>
+      set((state) => {
+        state.campaign.customArtworks = (state.campaign.customArtworks ?? []).filter((a) => a.id !== id);
       }),
   })),
 );

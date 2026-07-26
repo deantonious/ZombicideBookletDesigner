@@ -6,6 +6,7 @@ import {
   type CoverPage,
   type Mission,
   type Objective,
+  type PlacedArtwork,
   type SpecialRule,
 } from './types';
 
@@ -13,7 +14,7 @@ export function createCoverPage(overrides: Partial<CoverPage> = {}): CoverPage {
   return {
     enabled: false,
     illustrationDataUrl: null,
-    caption: 'RULES & MISSIONS',
+    caption: 'CUSTOM CAMPAIGN',
     ...overrides,
   };
 }
@@ -26,6 +27,7 @@ export function createCampaign(overrides: Partial<Campaign> = {}): Campaign {
     edition: 'Zombicide: 2nd Edition',
     docType: 'MISSIONS',
     coverPage: createCoverPage(),
+    customArtworks: [],
     pageSize: 'A4',
     missions: [],
     ...overrides,
@@ -44,6 +46,7 @@ export function createMission(overrides: Partial<Mission> = {}): Mission {
     specialRules: [],
     map: { tiles: [], tokens: [] },
     bloodStains: [],
+    artworks: [],
     legendPosition: 'auto',
     ...overrides,
   };
@@ -63,6 +66,18 @@ export function createBloodStain(overrides: Partial<BloodStain> = {}): BloodStai
     type: 'X',
     offsetX: 1,
     offsetY: 1,
+    rotation: 0,
+    size: 64,
+    ...overrides,
+  };
+}
+
+export function createArtwork(overrides: Partial<PlacedArtwork> = {}): PlacedArtwork {
+  return {
+    id: nanoid(),
+    source: '',
+    offsetX: 100,
+    offsetY: 100,
     rotation: 0,
     size: 64,
     ...overrides,

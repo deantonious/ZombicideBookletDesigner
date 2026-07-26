@@ -20,7 +20,7 @@ export function CampaignSettingsForm() {
       </div>
 
       <div className="input-group">
-        <label htmlFor="campaign-edition">Required Material</label>
+        <label htmlFor="campaign-edition">Game Edition</label>
         <input
           id="campaign-edition"
           type="text"
@@ -41,22 +41,18 @@ export function CampaignSettingsForm() {
 
       <div className="input-group">
         <label>Page Size</label>
-        <div className="input-row">
-          <fieldset className="page-size-selector">
-            {(['A4', 'Zombicide'] as PageSize[]).map((size) => (
-              <label key={size} style={{ marginRight: '1em' }}>
-                <input
-                  type="radio"
-                  name="page-size"
-                  value={size}
-                  checked={campaign.pageSize === size}
-                  onChange={() => updateCampaignMeta({ pageSize: size })}
-                />
-                {' '}{size}
-              </label>
-            ))}
-          </fieldset>
-        </div>
+        <label className="toggle-switch page-size-toggle">
+          <span className={campaign.pageSize === 'A4' ? 'toggle-option active' : 'toggle-option'}>A4</span>
+          <input
+            type="checkbox"
+            checked={campaign.pageSize === 'Zombicide'}
+            onChange={(e) => updateCampaignMeta({ pageSize: (e.target.checked ? 'Zombicide' : 'A4') as PageSize })}
+          />
+          <span className="toggle-switch-track" />
+          <span className={campaign.pageSize === 'Zombicide' ? 'toggle-option active' : 'toggle-option'}>
+            Zombicide
+          </span>
+        </label>
       </div>
     </div>
   );
