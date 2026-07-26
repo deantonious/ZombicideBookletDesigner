@@ -3,8 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Zombicide Campaign Builder</title>
+
+    <meta name="description" content="Design custom Zombicide missions, place tiles and tokens on the map, and print a full mission booklet. Free, browser-based, no login or install required." />
+
+    <!-- og:image/twitter:image use a path relative to this document (not root-absolute)
+         so it still resolves under a subpath deployment - see the "Static asset URLs"
+         note in CLAUDE.md. Vite does not rewrite meta content the way it rewrites
+         link/script/img attributes, so this must already be deploy-relative as written. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Zombicide Campaign Builder" />
+    <meta property="og:description" content="Design custom Zombicide missions, place tiles and tokens on the map, and print a full mission booklet. Free, browser-based, no login or install required." />
+    <meta property="og:image" content="social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zombicide Campaign Builder" />
+    <meta name="twitter:description" content="Design custom Zombicide missions, place tiles and tokens on the map, and print a full mission booklet. Free, browser-based, no login or install required." />
+    <meta name="twitter:image" content="social-preview.jpg" />
   </head>
   <body>
     <div id="root"></div>

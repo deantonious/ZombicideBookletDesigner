@@ -10,6 +10,32 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.2.0',
+    date: '2026-07-26',
+    changes: [
+      'Added a proper app favicon and browser tab/home-screen icon, replacing the placeholder icon.',
+      'Added a social sharing preview: links to the app now show a title, description, and preview image when shared (Open Graph / Twitter Card).',
+    ],
+  },
+  {
+    version: '1.1.2',
+    date: '2026-07-26',
+    changes: [
+      "The map's printed border now traces the actual outline of the placed tiles instead of a bounding rectangle.",
+      'Improved automatic legend placement for irregularly shaped maps.',
+      'The map editor\'s tile/token picker and the printed token legend are now fully localized (English/Spanish/French).',
+    ],
+  },
+  {
+    version: '1.1.1',
+    date: '2026-07-26',
+    changes: [
+      'Fixed the floating Artwork/Stains panels sometimes overlapping each other when dragged.',
+      'Fixed the panels staying stuck over the cover page instead of following whichever mission is actually in view.',
+      'Widened the artwork panel to fit a 5th column with no leftover empty space.',
+    ],
+  },
+  {
     version: '1.1.0',
     date: '2026-07-26',
     changes: [
@@ -17,6 +43,59 @@ export const CHANGELOG: ChangelogEntry[] = [
       'New hazard-stripe artwork for the cover page warning strip, replacing the plain CSS stripe.',
       'The cover caption box is now tilted and has a drop shadow.',
       'Added this changelog, opened by clicking the version number in the sidebar.',
+    ],
+  },
+  {
+    version: '1.0.6',
+    date: '2026-07-26',
+    changes: [
+      'Added English/Spanish/French language support, selectable from the sidebar.',
+      "The token legend beside the map now sizes itself to the map's height instead of sometimes rendering taller than it.",
+      "Clicking a mission in the sidebar list now scrolls the preview to that mission's page.",
+      'Sidebar layout improvements: cleaner cover image controls, inline special rules, and consistent form styling.',
+    ],
+  },
+  {
+    version: '1.0.5',
+    date: '2026-07-26',
+    changes: [
+      'Added placeable item artwork (built-in illustrations and custom uploads) alongside blood stains, with the same rotate/resize/delete controls.',
+      'Blood stains and artwork now use floating panels that follow whichever mission page is in view, instead of a separate toolbar on every page.',
+      "Replaced the PDF export feature with the browser's native print dialog - use \"Save as PDF\" there to get a PDF.",
+      'Added an optional cover page with a custom title, edition, illustration, and caption.',
+      "Fixed the sample campaign's cover image not loading when the app is deployed in a subfolder.",
+    ],
+  },
+  {
+    version: '1.0.4',
+    date: '2026-07-26',
+    changes: [
+      "Fixed the side ribbon's title text still not being perfectly centered.",
+    ],
+  },
+  {
+    version: '1.0.3',
+    date: '2026-07-26',
+    changes: [
+      "Simplified the cover page's design and enlarged its title.",
+      'Fixed printed pages being shifted out of position and occasionally splitting a mission across two sheets.',
+    ],
+  },
+  {
+    version: '1.0.2',
+    date: '2026-07-26',
+    changes: [
+      'Added an optional cover page with a custom title, edition, caption, and uploaded illustration.',
+      "The side ribbon's title text is now editable from Campaign Settings instead of always reading \"MISSIONS\".",
+      "Fixed misaligned text on the side ribbon.",
+    ],
+  },
+  {
+    version: '1.0.1',
+    date: '2026-07-26',
+    changes: [
+      "Added Objective Cards, Survivors, and Zombie tokens to the map editor's picker, organized into tabs by category.",
+      'Fixed tokens rendering visibly offset from where they were actually placed on the printed map.',
     ],
   },
   {
