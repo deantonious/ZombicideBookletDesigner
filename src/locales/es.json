@@ -65,7 +65,9 @@
     "legendPositionTop": "Arriba",
     "legendPositionRight": "Derecha",
     "legendPositionBottom": "Abajo",
-    "legendPositionLeft": "Izquierda"
+    "legendPositionLeft": "Izquierda",
+    "resetLayout": "Restablecer diseño automático",
+    "autosizeLegend": "Ajustar leyenda automáticamente"
   },
   "objectives": {
     "title": "Objetivos",

@@ -291,6 +291,12 @@ textarea::placeholder {
     margin: 10px;
 }
 
+/* Aligns the Reset Layout button's bottom edge with LegendPositionSelect's
+   select box next to it, instead of with its (nonexistent) label. */
+.reset-layout-group {
+    justify-content: flex-end;
+}
+
 .input-group label {
     font-size: 12pt;
     font-weight: bold;
@@ -955,6 +961,73 @@ textarea::placeholder {
     bottom: -5px;
     right: -5px;
     cursor: nwse-resize;
+}
+
+/* Mission-page layout editing chrome (MissionLayoutEditor) - map resize,
+   legend width/move, and required-tiles diagram move grips. Hidden by
+   default (opacity:0) and revealed on hover of whichever element owns the
+   grip, same "hover-revealed, no-print" contract as everything else in
+   this section - the grip only needs to be visible while the user's mouse
+   is already near it. */
+.layout-handle {
+    position: absolute;
+    z-index: 3;
+    opacity: 0;
+    background: #4590b0;
+    border: 1px solid #fff;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
+    transition: opacity 0.15s ease;
+}
+
+.map-diagram:hover .layout-handle,
+.token-legend:hover .layout-handle,
+.tile-diagram:hover .layout-handle {
+    opacity: 1;
+}
+
+.map-resize-handle {
+    width: 12px;
+    height: 12px;
+    right: -6px;
+    bottom: -6px;
+    cursor: nwse-resize;
+}
+
+.legend-width-handle {
+    width: 8px;
+    height: 32px;
+    border-radius: 4px;
+    top: 50%;
+    right: -4px;
+    transform: translateY(-50%);
+    cursor: ew-resize;
+}
+
+.legend-width-handle.edge-left {
+    right: auto;
+    left: -4px;
+}
+
+.move-handle {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    top: -7px;
+    left: -7px;
+    cursor: grab;
+}
+
+.layout-drop-zone {
+    position: absolute;
+    z-index: 5;
+    border: 2px dashed #4590b0;
+    background: rgba(69, 144, 176, 0.15);
+    pointer-events: none;
+}
+
+.layout-drop-zone.active {
+    border-color: #fecc00;
+    background: rgba(254, 204, 0, 0.3);
 }
 
 .stain-type-picker {

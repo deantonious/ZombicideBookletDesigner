@@ -65,7 +65,9 @@
     "legendPositionTop": "Top",
     "legendPositionRight": "Right",
     "legendPositionBottom": "Bottom",
-    "legendPositionLeft": "Left"
+    "legendPositionLeft": "Left",
+    "resetLayout": "Reset layout to auto",
+    "autosizeLegend": "Autosize legend"
   },
   "objectives": {
     "title": "Objectives",

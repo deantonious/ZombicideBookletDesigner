@@ -156,6 +156,105 @@ modal (`LegendPositionSelect`, a single component shared by both).
 `'auto'`: a map wider than it is tall (in grid cells) puts the legend on
 `bottom`, everything else defaults to `right`.
 
+**Map/legend/tile-diagram fitting** (`missionLayout.ts` +
+`MissionPage.tsx`): all sizing/placement of the map, legend, and
+required-tiles diagram is decided by one pure function,
+`solveMissionLayout` in `src/components/booklet/missionLayout.ts` — it
+replaced the old fixed 320px `MAX_MAP_RENDER_SIZE` cap. Auto mode makes
+the map as big as fits: the horizontal budget is `CONTENT_WIDTH` per
+`PageSize` (page CSS width minus `main`'s 60+90px side padding minus
+`.mission-map-section`'s own 20px side padding — forgetting the section
+padding once made the row wider than its container, which silently broke
+`margin: 0 auto` centering and put the row 9px from the side ribbon; a
+row that fits the true container clears the ribbon by ≥17px for free,
+which covers the required 15px minimum with no separate ribbon term), the
+vertical budget is *measured* by `useAvailableMapSectionHeight`
+(ResizeObserver on `.mission-columns`; loop-safe because that element's
+height never depends on the map block below it) and handed to the solver,
+which does a **descending 100-step scale scan, not a binary search** — a
+side legend's width is a step function of scale (columns drop at discrete
+thresholds), so "fits at scale s" is not monotone. The scan may exceed
+native 1:1 scale (small maps upscale to fill the space; tile art is far
+higher-res than 128px/cell so this stays crisp — the old `min(1, ...)`
+cap was deliberately removed). **The map always wins**: `evaluate()`
+sizes the legend with the auto formulas only, never `overrides.
+legendWidth`, so resizing the legend can never shrink the map — instead
+the legend override is clamped post-solve to what fits beside/below the
+already-sized map (for top/bottom legends `legendMinWidth` rises so a
+narrow-but-tall legend can't overflow the page). The solver also picks
+the diagram placement (`'above'`/`'beside'`/`'inline'` in the map's empty
+cells, whichever allows the biggest map) and validates inline placement
+at the *scaled* size (`MapDiagramView` counter-scales the inline diagram
+by `1/displayScale` so chips render at true size). `MapDiagramView` still
+CSS-scales the native `GRID_SIZE`-per-cell canvas inside the
+`.map-diagram-scale` wrapper, so no tile/token math changes with scale.
+Its layout math constants (legend column width, row height, etc.) are
+tuned to `print.css`, live only in `missionLayout.ts`, and are imported
+by `TokenLegendBox` — keep them in sync with the CSS by hand.
+`.token-legend` is `box-sizing: border-box` specifically so the inline
+width `TokenLegendBox` sets equals the rendered width the solver
+budgeted — as `content-box` its 2px borders added 4px the width math
+didn't account for.
+
+**The legend must never render wider or taller than the map, in any
+position** (a hard invariant, not just a stylistic default). Side legends
+cap their width budget at `min(leftoverPageWidth, mapWidth)` (previously
+just the leftover space, which could exceed a small map's own width on a
+wide page); top/bottom legends cap their width at the map's own width
+alone (`mapW`), **not** `mapW + besideExtra` — when the required-tiles
+diagram sits `'beside'` the map, the map+diagram row is wider than the
+map by itself, and the legend must still track only the map, not the
+whole row (a real bug caught by measuring the rendered legend, not just
+computing the solver's numbers on paper: the JS-side cap was fixed first,
+but the legend still rendered too wide until `legendWidthOverride` was
+also forced to `mapW` in that specific case — CSS's `align-items:
+stretch` otherwise stretches the legend to match its actual flex sibling,
+`.map-row`, which includes the diagram). An earlier version of this
+feature let a top/bottom legend auto-size to the *full page content
+width* specifically to minimize its row count and free vertical room for
+the map to grow — that traded "map as big as possible" against this
+invariant and was reverted once the user asked for the invariant
+explicitly; expect bottom/top-legend missions with many token types and
+little vertical room to render a smaller map than that intermediate
+version did, as the necessary consequence of enforcing "legend ≤ map."
+The one documented exception: if `legendEntryCount` is large enough that
+even the map-width-bounded column count can't fit every entry within the
+map's height, the legend is allowed to render taller than the map rather
+than shrinking icons/text to force a fit (icons/text staying full size
+was an explicit earlier decision - see "Resize width, reflow" above) -
+this should be rare with realistic token counts.
+
+**Per-mission manual overrides** (`Mission.layout: MissionLayoutOverrides`
+— post-release field, read as `mission.layout ?? {}` everywhere):
+`mapScale`, `legendWidth`, `diagramPlacement`, `diagramPosition`, all
+optional; absent = auto. **Overrides are desired values, clamped on read
+by the solver every render, never mutated in the store** — that's what
+keeps stored layouts valid across page-size switches, map edits, and text
+growth (the page can never break; the user's intent survives). Editing UI
+is `useMissionLayoutEditor` (`MissionLayoutEditor.tsx`): hover-revealed
+`.layout-handle` grips (map corner resize, legend width/move, diagram
+move) following the `StainSelectionHandles` pointer idiom — including the
+`onClick` stopPropagation on every handle. The **legend** move grip drags
+into four slot drop zones (`.layout-drop-zone`) drawn around the map;
+dropping writes `legendPosition` via `updateMissionMeta` (stays in sync
+with `LegendPositionSelect`). The **diagram** move grip is a free drag
+(no zones, `BloodStainOverlay`-style delta drag): it writes
+`layout.diagramPosition` (page-relative top-left px, clamped on read via
+`PAGE_PX` so the block stays on the page), which wins over
+`diagramPlacement` and switches the solver to placement `'free'` — the
+diagram leaves the flow (rendered as an absolutely-positioned
+`.tile-diagram-free` child of `<Page>`, real printed content, NOT
+`.no-print`) and the map auto-grows into the freed space. All editing
+chrome carries `.no-print`; `.page main .token-legend`/`.tile-diagram`
+opt back into `pointer-events: auto` (see the Blood stains section for
+why `main` is `pointer-events: none`). `resetMissionLayout` (store)
+clears `layout` and sets `legendPosition` back to `'auto'` — wired to
+`ResetLayoutButton` in both the mission modal and map editor. Solver
+behavior is unit-tested in `missionLayout.test.ts`; the interactive parts
+were verified with a throwaway Playwright script (drag/clamp behavior,
+map-size invariance under legend resize, print chrome invisibility, PDF
+page count).
+
 **The row/column scheme is symmetric on purpose.** Both `.map-and-legend`
 (map + legend) and `.token-legend` (strip + item grid, *inside* the legend)
 use the exact same four `pos-*` rules:
@@ -198,25 +297,46 @@ Each of the four `pos-*` variants needs its own polygon (tip direction) and
 ## Tile road connectivity (`src/data/tileMetadata.ts`)
 
 `TILE_METADATA` records which edges (`top`/`right`/`bottom`/`left`, in the
-tile art's own unrotated orientation) have a connecting street, **derived by
-visually inspecting each tile's PNG** in `public/images/tiles` — this is not
-guessable from the tile name. It's deliberately not exhaustive: only tiles
-1-9 and 16-21 are covered (the "street" tiles actually used so far).
-Tiles 10-15 are non-street Rue Morgue art (helipads, an open field, mansion
-rooms, a hedge maze) and correctly have no entry/an empty array — don't
-assume every tile name has street edges just because it's missing from the
-map. Extend this table by looking at the art, not by pattern-matching tile
-numbers.
+tile art's own unrotated orientation) have a street strip **running along
+them**, derived by visually inspecting each tile's PNG in
+`public/images/tiles` — this is not guessable from the tile name. The
+semantic matters: Zombicide street tiles paint a one-lane strip *hugging*
+an edge, two facing strips combine into a full two-lane boulevard, and a
+strip's *ends* run off the perpendicular edges (or off the board). "Edge
+has a road" therefore means "street surface along the inside of this
+edge", **not** "a road crosses the middle of this edge". Several entries
+were wrong until the art was re-inspected at high resolution during the
+2026-07 example-campaign redesign (8V claimed a phantom `left` road,
+16V/18V were each missing an edge, 17V listed `bottom` for what is
+actually interior rooms, 5R listed a `bottom` strip its center building
+blocks) — the corrected entries are flagged in the `TileMeta` doc comment;
+tiles not listed there still date from the original low-res pass, so
+re-verify against the art (render the PNG at 500px+, the 250px thumbnails
+are genuinely misleading) before building anything new on them. Tiles
+10-15 are non-street Rue Morgue art (helipads, an open field, mansion
+rooms, a hedge maze) and correctly have no entry/an empty array.
 
 `rotatedRoadEdges(tileName, rotation)` rotates the base edges by the tile's
-*placed* rotation to get which edges are streets *as rendered on the
+*placed* rotation to get which edges carry strips *as rendered on the
 board*. CSS `rotate(deg)` is clockwise, so a positive rotation shifts each
 base edge forward through `['top','right','bottom','left']` — rotating 90°
 moves whatever was the top edge to where the right edge now is. Two
-adjacent placed tiles are correctly connected only if one's `right`/`bottom`
-edge and the other's matching `left`/`top` edge are *both* present or
-*both* absent — a mismatch (one has a street stub, the other a solid wall)
-is the bug to avoid, not "every adjacent pair must have a street."
+adjacent placed tiles are correctly paired only if their facing edges
+*both* carry a strip (a boulevard) or *neither* does (wall meets wall) —
+one-sided pairs are the bug the test guards against. Beyond that
+machine-checked rule, keep the hand rule: every street segment must end at
+another street (T-junction) or run off the board, so full-width strips
+need the whole row/column to carry the street to a board edge.
+
+Some tiles additionally paint a small **quarter-turn street arc in one
+corner** that `roadEdges` does not capture (it's corner art, not an
+edge-long strip): verified at high resolution, 1R/2R/9V have one in their
+unrotated bottom-left corner, 7V in its bottom-right, 5R in its top-right;
+2V, 3R, 5V, 6V, 8V, 16V, 17V, 18V, 19V, 10V have none. An arc's two ends
+dead-end into a neighbor's building wall unless the tile is rotated/placed
+so the arc sits on a *board corner* (both ends run off the map) or meets
+matching street art — this constraint is hand-enforced (no test), and it's
+why each arc tile in the example campaign occupies a specific map corner.
 
 ## Example campaign (`src/data/exampleCampaign.ts`)
 
@@ -226,23 +346,29 @@ builds a full 3-mission campaign from the same factories the store uses
 not a frozen JSON blob — every load gets fresh `nanoid()` ids.
 
 Tile layouts are hand-picked combinations of tile name + rotation verified
-against `tileMetadata.ts` to actually connect (see above) — `roadPoint(gridX,
-gridY, edge, along?)` returns the canvas-pixel point near the middle of a
-placed tile's named road edge, for placing a token *on* that street rather
-than guessing coordinates. `exampleCampaign.test.ts` is a permanent
-regression test that walks every mission's tiles and asserts no adjacent
-pair mismatches — if you edit a mission's tile layout, this will catch a
-disconnected/mismatched street.
+against `tileMetadata.ts` to pair correctly (see above). Three placement
+helpers cover the three kinds of spots a token goes: `roadPoint(gridX,
+gridY, edge, along?)` for a point on a tile's own street strip,
+`streetMouth(cols, rows, edge, line)` for the spot where a boulevard runs
+off the board (Spawn/Exit tokens — `line` is the grid line the boulevard
+is centered on), and `roomPoint(gridX, gridY, fx, fy)` for a point inside
+a building room at fractional coordinates of the *rotated* art (fractions
+were read off the tile PNGs by eye; the rotation mapping is in its doc
+comment). `exampleCampaign.test.ts` is a permanent regression test that
+walks every mission's tiles and asserts no one-sided street pairs — if you
+edit a mission's tile layout, this will catch a mismatched edge.
 
 Car and spawn-zone token art have different native orientations (car PNGs
 are portrait/nose-up at rotation 0, spawn-icon PNGs are landscape), so
 "rotate to match the street direction" is a different formula for each —
-see `spawnRotationForEdge` (and keep the same logic in mind if cars are
-reintroduced: vertical streets = 0°/180°, horizontal = 90°/270°, opposite
-for spawn icons). Current example-campaign token rules, enforced by hand
-when editing this file (not by a validator): exactly one Survivor Starting
-Zone and one Exit per mission, no cars on a map smaller than 3x3 tiles, no
-Door or Light Beam tokens.
+see `spawnRotationForEdge` (cars: vertical streets = 0°/180°, horizontal =
+90°/270°, opposite for spawn icons). The full map-design rules the
+missions follow (unique physical tile numbers per mission — `R`/`V` are
+two faces of the same tile, one Survivor Starting Zone in a room, one Exit
+at a street mouth, spawns at street mouths, ≤2 cars and only on ≥3x3
+maps, crates/objectives inside rooms, no play-state tokens) are documented
+in a comment block in `exampleCampaign.ts` itself — read it before editing
+the missions; only the street-pairing rule is machine-checked.
 
 ## Print (shared rendering path)
 

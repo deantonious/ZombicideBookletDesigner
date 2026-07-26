@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent } from 'react';
+import { useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Page } from './Page';
 import { SideStrip } from './SideStrip';
 import { TileDiagramView } from './TileDiagramView';
@@ -8,7 +8,16 @@ import { BloodStainOverlay } from './BloodStainOverlay';
 import { StainSelectionHandles } from './StainSelectionHandles';
 import { ArtworkOverlay } from './ArtworkOverlay';
 import { ArtworkSelectionHandles } from './ArtworkSelectionHandles';
-import { getInlineTileDiagramRect, getMapPixelSize, requiredTileNames, resolveLegendPosition } from '../map/tileDiagram';
+import {
+  getInlineTileDiagramRect,
+  getMapPixelSize,
+  getTileBounds,
+  requiredTileNames,
+  resolveLegendPosition,
+} from '../map/tileDiagram';
+import { PAGE_PX, solveMissionLayout, type LayoutInput } from './missionLayout';
+import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
+import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import type { Difficulty, Mission, PageSize } from '../../data/types';
@@ -18,6 +27,35 @@ const DIFFICULTY_KEY: Record<Difficulty, string> = {
   medium: 'mission.difficultyMedium',
   hard: 'mission.difficultyHard',
 };
+
+// Horizontal space the map-and-legend row must fit into: the actual CSS
+// content box of `.mission-map-section` (`.map-and-legend`'s own
+// `margin: 0 auto` centers the row *within that box*, not within `main` or
+// the page) - page CSS width minus main's 150px combined side padding
+// minus `.mission-map-section`'s own 20px combined side padding (both in
+// print.css), each page size's cm width rounded down ~1px for its
+// cm-to-px fraction:
+//   A4: 793.7 - 150 - 20 = 623.7 -> 622
+//   Zombicide: 872.9 - 150 - 20 = 702.9 -> 702
+// A row sized to actually fit its own container centers correctly (auto
+// margins only resolve to a nonzero value when there's leftover room -
+// a row wider than its container instead pins to the left edge and
+// overhangs the right, which is what previously left only ~9px next to
+// the .side-strip ribbon instead of clearing it). A row that fits this
+// budget inherently clears the ribbon (inner edge at pageWidth - 82.7px)
+// by >=17px, comfortably past the user's 15px minimum - no separate
+// ribbon term needs to be reserved once the container math is right.
+const CONTENT_WIDTH: Record<PageSize, number> = {
+  A4: 622,
+  Zombicide: 702,
+};
+
+// Generous fallback for the solver's availableHeight input during the one
+// render before useAvailableMapSectionHeight has measured anything (see
+// that hook) - bigger than any real page's leftover space, so the very
+// first paint never looks artificially cramped before the real measurement
+// lands.
+const FALLBACK_AVAILABLE_HEIGHT = 520;
 
 export function MissionPage({
   mission,
@@ -39,13 +77,54 @@ export function MissionPage({
   const legendPosition = resolveLegendPosition(mission.legendPosition, mission.map.tiles);
   const mapSize = getMapPixelSize(mission.map.tiles);
   // When the map itself has enough unused space (an L-shape, a staircase,
-  // ...) the required-tiles diagram is drawn inside that empty area
+  // ...) the required-tiles diagram can be drawn inside that empty area
   // instead of as its own block above the map - see
-  // getInlineTileDiagramRect for why this is usually possible.
+  // getInlineTileDiagramRect for why this is usually possible; the solver
+  // decides whether it's actually used (diagramPlacement).
   const inlineTileDiagramRect = getInlineTileDiagramRect(mission.map.tiles);
-  // artworks was added after the initial release - see Mission's comment in
-  // types.ts - a mission loaded before this field existed won't have it.
+  const tileBounds = getTileBounds(mission.map.tiles);
+  // artworks/layout were added after the initial release - see Mission's
+  // comment in types.ts - a mission loaded before these fields existed
+  // won't have them.
   const artworks = mission.artworks ?? [];
+  const layoutOverrides = mission.layout ?? {};
+
+  const columnsRef = useRef<HTMLDivElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const measuredHeight = useAvailableMapSectionHeight(pageRef, columnsRef, pageSize);
+
+  const entryCount = useMemo(() => new Set(mission.map.tokens.map((token) => token.tokenName)).size, [mission.map.tokens]);
+
+  const layoutInput = useMemo<LayoutInput>(
+    () => ({
+      contentWidth: CONTENT_WIDTH[pageSize],
+      availableHeight: measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT,
+      pageWidth: PAGE_PX[pageSize].width,
+      pageHeight: PAGE_PX[pageSize].height,
+      mapNativeWidth: mapSize.width,
+      mapNativeHeight: mapSize.height,
+      legendEntryCount: entryCount,
+      legendPosition,
+      diagramCols: tileBounds ? tileBounds.maxX - tileBounds.minX + 1 : 0,
+      diagramRows: tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0,
+      inlineRectNative: inlineTileDiagramRect,
+      overrides: layoutOverrides,
+    }),
+    [pageSize, measuredHeight, mapSize.width, mapSize.height, entryCount, legendPosition, tileBounds, inlineTileDiagramRect, layoutOverrides],
+  );
+  const layout = useMemo(() => solveMissionLayout(layoutInput), [layoutInput]);
+  const hasLegend = entryCount > 0;
+  const hasDiagram = layout.diagramPlacement !== 'none';
+
+  const { mapResizeHandle, legendEditHandles, diagramEditHandle, dropZoneOverlay } = useMissionLayoutEditor({
+    missionId,
+    pageRef,
+    layout,
+    layoutInput,
+    legendPosition,
+    hasLegend,
+    hasDiagram,
+  });
 
   // Add-mode/selection is shared app-wide (one floating toolbar, not one
   // per mission page) - see FloatingToolbars.tsx.
@@ -63,7 +142,6 @@ export function MissionPage({
   const addBloodStain = useCampaignStore((s) => s.addBloodStain);
   const addArtwork = useCampaignStore((s) => s.addArtwork);
 
-  const pageRef = useRef<HTMLDivElement>(null);
   const [artworkAspects, setArtworkAspects] = useState<Record<string, number>>({});
 
   // A picker click "arms" addMode (see FloatingToolbars) instead of a
@@ -125,7 +203,7 @@ export function MissionPage({
         onClick={handlePageClick}
       >
         <main>
-          <div className="mission-columns">
+          <div className="mission-columns" ref={columnsRef}>
             <section className="column">
               <h1>{mission.name}</h1>
               <div className={`features difficulty-${mission.difficulty}`}>
@@ -174,17 +252,50 @@ export function MissionPage({
           </div>
 
           <div className="mission-map-section">
-            {!inlineTileDiagramRect && <TileDiagramView tiles={mission.map.tiles} />}
+            {layout.diagramPlacement === 'above' && (
+              <TileDiagramView tiles={mission.map.tiles} editHandle={diagramEditHandle} />
+            )}
             <div className={`map-and-legend pos-${legendPosition}`}>
-              <MapDiagramView map={mission.map} onClick={handleMapClick} inlineTileDiagramRect={inlineTileDiagramRect} />
+              {layout.diagramPlacement === 'beside' ? (
+                <div className="map-row">
+                  <MapDiagramView
+                    map={mission.map}
+                    onClick={handleMapClick}
+                    inlineTileDiagramRect={null}
+                    displayScale={layout.mapScale}
+                    resizeHandle={mapResizeHandle}
+                  />
+                  <TileDiagramView tiles={mission.map.tiles} editHandle={diagramEditHandle} />
+                </div>
+              ) : (
+                <MapDiagramView
+                  map={mission.map}
+                  onClick={handleMapClick}
+                  inlineTileDiagramRect={layout.inlineRect}
+                  displayScale={layout.mapScale}
+                  resizeHandle={mapResizeHandle}
+                  diagramEditHandle={layout.diagramPlacement === 'inline' ? diagramEditHandle : undefined}
+                />
+              )}
               <TokenLegendBox
                 tokens={mission.map.tokens}
                 position={legendPosition}
-                mapHeight={mapSize.height}
+                mapHeight={layout.mapHeight}
+                maxWidth={layout.legendMaxWidth}
+                widthOverride={layout.legendWidthOverride}
+                editHandles={legendEditHandles}
               />
             </div>
           </div>
         </main>
+
+        {dropZoneOverlay}
+
+        {layout.diagramPlacement === 'free' && layout.diagramPosition && (
+          <div className="tile-diagram-free" style={{ left: layout.diagramPosition.x, top: layout.diagramPosition.y }}>
+            <TileDiagramView tiles={mission.map.tiles} editHandle={diagramEditHandle} />
+          </div>
+        )}
 
         {mission.bloodStains.map((stain) => (
           <BloodStainOverlay

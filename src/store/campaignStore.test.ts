@@ -218,6 +218,59 @@ describe('campaignStore', () => {
     expect(useCampaignStore.getState().artworkSource).toBe('images/items/axe.png');
   });
 
+  it('merges updateMissionLayout patches onto an undefined layout, and lets an undefined patch value delete a key', () => {
+    const { addMission, updateMissionLayout } = useCampaignStore.getState();
+    const missionId = addMission();
+
+    updateMissionLayout(missionId, { mapScale: 0.5 });
+    let mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.layout).toEqual({ mapScale: 0.5 });
+
+    updateMissionLayout(missionId, { legendWidth: 200 });
+    mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.layout).toEqual({ mapScale: 0.5, legendWidth: 200 });
+
+    // An explicit undefined deletes that key rather than storing it as
+    // `key: undefined` - exported JSON should only ever contain keys the
+    // user actually overrode (see the store action's comment).
+    updateMissionLayout(missionId, { mapScale: undefined });
+    mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.layout).toEqual({ legendWidth: 200 });
+    expect('mapScale' in mission.layout).toBe(false);
+  });
+
+  it('updateMissionLayout round-trips the nested diagramPosition object', () => {
+    const { addMission, updateMissionLayout } = useCampaignStore.getState();
+    const missionId = addMission();
+
+    updateMissionLayout(missionId, { diagramPosition: { x: 120, y: 340 } });
+    let mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.layout.diagramPosition).toEqual({ x: 120, y: 340 });
+
+    // A follow-up drag write (updateMissionLayout is called live on every
+    // pointermove) replaces the whole object rather than merging into it.
+    updateMissionLayout(missionId, { diagramPosition: { x: 50, y: 60 } });
+    mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.layout.diagramPosition).toEqual({ x: 50, y: 60 });
+
+    updateMissionLayout(missionId, { diagramPosition: undefined });
+    mission = useCampaignStore.getState().campaign.missions[0];
+    expect('diagramPosition' in mission.layout).toBe(false);
+  });
+
+  it('resetMissionLayout empties layout and resets legendPosition to auto', () => {
+    const { addMission, updateMissionLayout, updateMissionMeta, resetMissionLayout } = useCampaignStore.getState();
+    const missionId = addMission();
+
+    updateMissionLayout(missionId, { mapScale: 0.75, diagramPlacement: 'above' });
+    updateMissionMeta(missionId, { legendPosition: 'left' });
+    resetMissionLayout(missionId);
+
+    const mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.layout).toEqual({});
+    expect(mission.legendPosition).toBe('auto');
+  });
+
   it('selecting a stain or artwork cancels any armed add mode', () => {
     const { addMission, addBloodStain, addArtwork, setAddMode, selectStain, selectArtwork } =
       useCampaignStore.getState();

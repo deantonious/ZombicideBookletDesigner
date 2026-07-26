@@ -60,6 +60,21 @@ export interface PlacedArtwork {
   size: number;
 }
 
+// User-adjustable overrides for the mission page's map/legend/diagram
+// layout (see missionLayout.ts) - absent keys mean "auto", solved from the
+// available page space every render. Added after the initial release, same
+// undefined-at-runtime caveat as everywhere else in this file: every read
+// must go through `mission.layout ?? {}`, not `mission.layout` directly.
+export interface MissionLayoutOverrides {
+  mapScale?: number; // rendered px per native px (MapDiagramView displayScale semantics)
+  legendWidth?: number; // px width budget for the legend box
+  diagramPlacement?: 'above' | 'beside' | 'inline';
+  // Page-relative px of the required-tiles diagram's top-left corner, once
+  // dragged free of the map/legend flow entirely - set together with (and
+  // takes priority over) diagramPlacement; see missionLayout.ts.
+  diagramPosition?: { x: number; y: number };
+}
+
 export interface Mission {
   id: string;
   name: string;
@@ -76,6 +91,8 @@ export interface Mission {
   // before this field existed.
   artworks: PlacedArtwork[];
   legendPosition: LegendPosition;
+  // Added after the initial release - same undefined-at-runtime caveat.
+  layout: MissionLayoutOverrides;
 }
 
 export interface CoverPage {

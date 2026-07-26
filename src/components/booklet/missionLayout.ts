@@ -1,0 +1,452 @@
+import type { LegendPosition, MissionLayoutOverrides, PageSize } from '../../data/types';
+import { TILE_DIAGRAM_CHIP_PX, type EmptyRect } from '../map/tileDiagram';
+
+// --- Tuned layout constants -------------------------------------------
+// All hand-tuned pixel values read off print.css (see CLAUDE.md's Legend
+// section) rather than measured from the DOM - this module has no DOM
+// access at all, so every "does it fit" question has to be answered from
+// these constants plus the caller-supplied measured availableHeight.
+
+/** Gap between the map and its legend/diagram neighbors. */
+export const MAP_LEGEND_GAP = 10;
+/** Floor on the map's rendered size - below this it reads as a postage
+ * stamp rather than a usable diagram; both the resize grip and the solver's
+ * own auto-fit clamp to this. */
+export const MIN_MAP_RENDER_SIZE = 120;
+/** Vertical room `.mission-map-section` itself needs beyond the map/legend/
+ * diagram content (its own padding, see print.css) - subtracted from the
+ * measured available height up front. */
+export const SECTION_VERTICAL_CHROME = 40;
+
+// Token legend grid (see TokenLegendBox.tsx / .token-legend* in print.css).
+// MUST stay in sync with .token-legend-grid's gap/padding there - these are
+// re-derived by hand from the CSS, not measured, so a future CSS tweak to
+// that rule has to be mirrored here too.
+//
+// Icon row (32px) + ~2-line label + row gap (6px, print.css's
+// .token-legend-grid gap).
+export const ITEM_ROW_HEIGHT = 76;
+// Ceiling on how many columns/rows the auto-fit growth (sideLegendSize/
+// horizontalLegendHeight) will add before giving up and letting the legend
+// render bigger than the map instead - see those functions' comments.
+export const MAX_AUTO_COLUMNS = 4;
+// One column's contribution to a side legend's width: a 70px item plus the
+// 8px column gap.
+export const COLUMN_WIDTH = 78;
+// Constant part around a side legend's grid: 2x10px padding + ~30px
+// triangle strip + 2x2px border (.token-legend is box-sizing:border-box,
+// see print.css, so an inline width has to already include the border) -
+// minus one over-counted column gap.
+export const LEGEND_CHROME_WIDTH = 46;
+// A horizontal (top/bottom) legend's grid uses CSS auto-fill instead of a
+// fixed column count, so its height has to be estimated from a width
+// budget the same way auto-fill would pack it - these three constants are
+// only used for that estimate.
+export const LEGEND_CHROME_HEIGHT = 46; // ~30px triangle strip + 2x8px vertical padding
+export const H_LEGEND_PADDING = 20; // 2x10px horizontal padding
+export const H_LEGEND_ITEM = 78; // 70px item + 8px column gap
+
+// Minimum width bounds for the legend width-resize grip (see
+// MissionLayoutEditor) - one column/item is the smallest a legend can
+// usefully render at. A top/bottom legend's actual floor is raised further
+// below (see the legendMinWidth computation) to whatever width keeps its
+// height from overflowing the space left under/beside the map.
+const MIN_SIDE_LEGEND_WIDTH = LEGEND_CHROME_WIDTH + COLUMN_WIDTH;
+const MIN_H_LEGEND_WIDTH = 70 + H_LEGEND_PADDING;
+
+// Page CSS pixel size per PageSize (see .page[data-page-size] in
+// print.css: 21cm x 29.7cm / 23.09cm x 27.94cm at 96dpi) - the bounds a
+// freely-dragged required-tiles diagram is clamped inside.
+export const PAGE_PX: Record<PageSize, { width: number; height: number }> = {
+  A4: { width: 794, height: 1123 },
+  Zombicide: { width: 873, height: 1056 },
+};
+
+// Float-scan tolerance - the 100-step descending scan rarely lands exactly
+// on a budget's edge, so comparisons allow a hair of slack rather than
+// rejecting an essentially-exact fit due to rounding.
+const EPS = 0.01;
+
+function clamp(value: number, min: number, max: number): number {
+  if (max < min) return min;
+  return Math.min(max, Math.max(min, value));
+}
+
+export interface SideLegendSize {
+  columns: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Auto (non-override) size of a left/right legend: "reduced to the minimum
+ * content" - it starts at a single column and only adds more if a single
+ * column would render taller than the map it sits beside (mapHeightPx),
+ * capped at MAX_AUTO_COLUMNS and by whatever width is actually available
+ * (maxWidth) - this picks the FEWEST columns that still fit, not "as many
+ * columns as fit" (extra columns beyond what's needed to fit the map's
+ * height would just waste width for no benefit). The one documented
+ * exception: if even MAX_AUTO_COLUMNS/maxWidth columns still doesn't bring
+ * the legend's height under the map's, it's allowed to render taller than
+ * the map rather than cramming further - shrinking icons/text to force a
+ * fit was explicitly rejected. A user can still widen the legend by hand
+ * (TokenLegendBox's widthOverride branch, uncapped) past MAX_AUTO_COLUMNS
+ * if they want more columns than the auto default would ever pick.
+ */
+export function sideLegendSize(entryCount: number, mapHeightPx: number, maxWidth?: number): SideLegendSize {
+  if (entryCount === 0) return { columns: 0, width: 0, height: 0 };
+  const maxRows = Math.max(1, Math.floor(mapHeightPx / ITEM_ROW_HEIGHT));
+  const columnsByWidth =
+    maxWidth !== undefined ? Math.max(1, Math.floor((maxWidth - LEGEND_CHROME_WIDTH) / COLUMN_WIDTH)) : MAX_AUTO_COLUMNS;
+  const columns = Math.min(MAX_AUTO_COLUMNS, columnsByWidth, Math.max(1, Math.ceil(entryCount / maxRows)));
+  const rows = Math.ceil(entryCount / columns);
+  return { columns, width: columns * COLUMN_WIDTH + LEGEND_CHROME_WIDTH, height: rows * ITEM_ROW_HEIGHT };
+}
+
+/**
+ * Estimated rendered height of a top/bottom legend at a given width budget -
+ * the top/bottom equivalent of sideLegendSize's growth: it starts at a
+ * single row and only wraps into more rows if a single row wouldn't fit
+ * within widthPx (typically the map's own width - see evaluate()). CSS
+ * packs it with `repeat(auto-fill, minmax(70px,1fr))`, so column count is
+ * derived from the width the same way that would pack it - this just
+ * mirrors that packing to estimate the resulting height.
+ */
+export function horizontalLegendHeight(entryCount: number, widthPx: number): number {
+  if (entryCount === 0) return 0;
+  const columns = Math.max(1, Math.floor((widthPx - H_LEGEND_PADDING) / H_LEGEND_ITEM));
+  const rows = Math.ceil(entryCount / columns);
+  return rows * ITEM_ROW_HEIGHT + LEGEND_CHROME_HEIGHT;
+}
+
+// 'free' = dragged off the flow entirely (overrides.diagramPosition set) -
+// it occupies its own absolutely-positioned spot on the page and consumes
+// no width/height budget from the map+legend block at all, unlike the
+// other three placements.
+export type DiagramPlacement = 'above' | 'beside' | 'inline' | 'free' | 'none';
+
+export interface LayoutInput {
+  /** CONTENT_WIDTH[pageSize] - the map-and-legend row's horizontal budget. */
+  contentWidth: number;
+  /** Measured leftover vertical space below the mission text columns (see
+   * useAvailableMapSectionHeight) - null/generous fallback while unmeasured. */
+  availableHeight: number;
+  /** Full page CSS px size (PAGE_PX[pageSize]) - the bounds a freely
+   * dragged diagram is clamped inside, independent of the text-column
+   * budget above. */
+  pageWidth: number;
+  pageHeight: number;
+  mapNativeWidth: number;
+  mapNativeHeight: number;
+  /** Distinct token names; 0 = no legend at all. */
+  legendEntryCount: number;
+  /** Already resolved via resolveLegendPosition - 'auto' never reaches here. */
+  legendPosition: Exclude<LegendPosition, 'auto'>;
+  /** Tile-bounds width/height in grid cells; 0 = no required-tiles diagram. */
+  diagramCols: number;
+  diagramRows: number;
+  /** getInlineTileDiagramRect(tiles) - in NATIVE (unscaled) px. */
+  inlineRectNative: EmptyRect | null;
+  overrides: MissionLayoutOverrides;
+}
+
+export interface LayoutResult {
+  mapScale: number;
+  mapWidth: number;
+  mapHeight: number;
+  /** Clamp bounds for the map resize grip. */
+  minMapScale: number;
+  maxMapScale: number;
+  diagramPlacement: DiagramPlacement;
+  /** Non-null iff diagramPlacement === 'inline'; NATIVE px, same as input. */
+  inlineRect: EmptyRect | null;
+  /** Non-null iff diagramPlacement === 'free' - the override clamped so the
+   * whole diagCols x diagRows block stays inside the page. Page-relative px. */
+  diagramPosition: { x: number; y: number } | null;
+  /** TokenLegendBox's maxWidth prop - also used as MissionLayoutEditor's
+   * drag-start fallback when the legend has no rendered DOM width yet. */
+  legendMaxWidth: number | undefined;
+  /** Clamped explicit legend width, or undefined to let it auto-size. */
+  legendWidthOverride: number | undefined;
+  /** Clamp bounds for the legend width-resize grip. */
+  legendMinWidth: number;
+  legendMaxWidthBound: number;
+}
+
+/**
+ * Single source of truth for the mission page's map/legend/diagram layout.
+ * Pure function, no DOM access - `availableHeight` is measured by the
+ * caller (see useAvailableMapSectionHeight) and handed in.
+ *
+ * Overrides are desired values, clamped here every call rather than
+ * mutated in the store - this is what makes the layout survive page-size
+ * switches, map edits, and text growth without ever producing an
+ * impossible (overlapping/off-page) layout: whatever the user asked for is
+ * re-validated against the *current* available space on every render.
+ *
+ * Map sizing is map-first: the solved mapScale never depends on
+ * overrides.legendWidth (see evaluate() below) - a legend resize can only
+ * ever be clamped to fit around whatever the map already claimed, never
+ * the other way around.
+ *
+ * The legend defaults to the smallest box that holds its own content - one
+ * column for a side legend, one row for a top/bottom legend (see
+ * sideLegendSize/horizontalLegendHeight) - and only grows (more columns for
+ * a side legend, more rows for a top/bottom one) when that single
+ * column/row would render bigger than the map it sits beside, up to
+ * MAX_AUTO_COLUMNS. The one documented exception: if even that many
+ * columns/rows still doesn't bring the legend within the map's size, it's
+ * allowed to render bigger than the map rather than cramming further -
+ * shrinking icons/text to force a fit was explicitly rejected. The manual
+ * width-resize grip (MissionLayoutEditor) clamps to the map's own size as
+ * its ceiling, and an "autosize" action (see AutosizeLegendButton) clears
+ * `layout.legendWidth` to snap a manually resized/moved legend back to this
+ * default.
+ */
+export function solveMissionLayout(input: LayoutInput): LayoutResult {
+  const {
+    contentWidth: W,
+    availableHeight,
+    pageWidth,
+    pageHeight,
+    legendEntryCount: entryCount,
+    legendPosition,
+    diagramCols,
+    diagramRows,
+    inlineRectNative,
+    overrides,
+  } = input;
+  const nativeW = Math.max(1, input.mapNativeWidth);
+  const nativeH = Math.max(1, input.mapNativeHeight);
+
+  const hasLegend = entryCount > 0;
+  const hasDiagram = diagramCols > 0 && diagramRows > 0;
+  const legendIsSide = legendPosition === 'left' || legendPosition === 'right';
+  const diagW = diagramCols * TILE_DIAGRAM_CHIP_PX;
+  const diagH = diagramRows * TILE_DIAGRAM_CHIP_PX;
+
+  const H = Math.max(0, availableHeight - SECTION_VERTICAL_CHROME);
+  const sMin = Math.min(1, MIN_MAP_RENDER_SIZE / Math.max(nativeW, nativeH));
+  // No upper cap at native resolution (1) - a small map should be allowed
+  // to upscale and fill the available space; tile art is high-res enough
+  // that CSS-scaling it up stays crisp. sMin/MIN_MAP_RENDER_SIZE is
+  // unaffected - a map is never forced smaller than that floor either way.
+  const sMax = Math.min(W / nativeW, H / nativeH);
+
+  function inlineValid(s: number): boolean {
+    if (!inlineRectNative) return false;
+    return inlineRectNative.width * s >= diagW - EPS && inlineRectNative.height * s >= diagH - EPS;
+  }
+
+  // Width budget for a side legend at a given map width - the leftover
+  // page space next to the map, floored at one column's minimum (so the
+  // fit scan can still search sanely) but then capped at the map's own
+  // width (mapW): the legend must never render wider than the map it sits
+  // beside. When mapW itself is narrower than one column, the cap can't
+  // be honored (sideLegendSize's own internal one-column floor still wins)
+  // - the documented rare-overflow exception, not something to special-case
+  // further here.
+  function sideLegendWidthBudget(mapW: number, besideExtra: number): number {
+    const leftover = W - mapW - MAP_LEGEND_GAP - besideExtra;
+    return Math.min(Math.max(MIN_SIDE_LEGEND_WIDTH, leftover), mapW);
+  }
+
+  // Width/height the map+legend(+diagram) block would occupy at scale `s`
+  // for a given candidate placement - the one function both the scan and
+  // the final legend-bounds computation are built on, so they can never
+  // disagree about what "fits" means. 'free' behaves exactly like 'inline'
+  // here (no width/height contribution at all): a freely-dragged diagram
+  // lives outside the map+legend flow entirely, so it never affects mapScale.
+  function evaluate(s: number, placement: DiagramPlacement): { width: number; height: number } {
+    const mapW = nativeW * s;
+    const mapH = nativeH * s;
+    const besideExtra = placement === 'beside' ? MAP_LEGEND_GAP + diagW : 0;
+
+    let width = mapW + besideExtra;
+    let height = mapH;
+
+    if (hasLegend) {
+      if (legendIsSide) {
+        // Always sized by the auto-fit-growth formula, ignoring
+        // overrides.legendWidth - map sizing must never depend on a legend
+        // override (see this function's header comment); the override is
+        // only clamped to fit around the already-solved map afterward.
+        const budget = sideLegendWidthBudget(mapW, besideExtra);
+        const legend = sideLegendSize(entryCount, mapH, budget);
+        width = mapW + MAP_LEGEND_GAP + legend.width + besideExtra;
+        height = Math.max(mapH, legend.height);
+      } else {
+        // Auto-sized to the map's own width alone - NOT mapW + besideExtra
+        // (rowWidth): the invariant is "legend <= map", not "legend <=
+        // map+diagram row". When the required-tiles diagram sits 'beside'
+        // the map, besideExtra widens the *row* (map+gap+diagram) but must
+        // not also widen what the legend is allowed to grow into, or the
+        // legend would visibly span across the diagram too - exactly the
+        // bug this replaced (mission 2: diagram 'beside' the map, legend
+        // stretching to the full map+diagram row width). besideExtra still
+        // belongs in `width` below (the row/page-fit check against W), just
+        // not in the legend's own width bound.
+        width = mapW + besideExtra;
+        height = mapH + MAP_LEGEND_GAP + horizontalLegendHeight(entryCount, mapW);
+      }
+    }
+
+    if (placement === 'above') {
+      height += MAP_LEGEND_GAP + diagH;
+    }
+
+    return { width, height };
+  }
+
+  function fitsAt(s: number, placement: DiagramPlacement): boolean {
+    if (placement === 'inline' && !inlineValid(s)) return false;
+    const { width, height } = evaluate(s, placement);
+    return width <= W + EPS && height <= H + EPS;
+  }
+
+  // Descending scan, NOT binary search: a side legend's width is a step
+  // function of scale (column count only drops at discrete thresholds), so
+  // "fits at scale s" is not monotone in s - a binary search could converge
+  // on a scale that doesn't actually fit.
+  function bestScaleFor(placement: DiagramPlacement): number {
+    if (sMax <= sMin) return sMin; // page already overfull - nothing to search
+    const STEPS = 100;
+    for (let i = 0; i <= STEPS; i++) {
+      const s = sMax - ((sMax - sMin) * i) / STEPS;
+      if (fitsAt(s, placement)) return s;
+    }
+    return sMin;
+  }
+
+  const candidates: DiagramPlacement[] = hasDiagram
+    ? [...(inlineRectNative ? (['inline'] as const) : []), ...(!legendIsSide ? (['beside'] as const) : []), 'above']
+    : ['none'];
+
+  const PRIORITY: Record<DiagramPlacement, number> = { inline: 3, beside: 2, above: 1, free: 0, none: 0 };
+  let autoPlacement = candidates[0];
+  let autoScale = bestScaleFor(autoPlacement);
+  for (const placement of candidates.slice(1)) {
+    const scale = bestScaleFor(placement);
+    if (scale > autoScale + EPS || (Math.abs(scale - autoScale) <= EPS && PRIORITY[placement] > PRIORITY[autoPlacement])) {
+      autoPlacement = placement;
+      autoScale = scale;
+    }
+  }
+
+  let chosen: DiagramPlacement =
+    overrides.diagramPlacement && (candidates as string[]).includes(overrides.diagramPlacement)
+      ? overrides.diagramPlacement
+      : autoPlacement;
+
+  // A dragged-free position always wins over diagramPlacement entirely -
+  // it's a direct placement decision (like dragging a blood stain), not
+  // one of the auto-search candidates above.
+  if (hasDiagram && overrides.diagramPosition) {
+    chosen = 'free';
+  }
+
+  let maxMapScale = chosen === autoPlacement ? autoScale : bestScaleFor(chosen);
+  let mapScale = overrides.mapScale != null ? clamp(overrides.mapScale, sMin, maxMapScale) : maxMapScale;
+
+  // A manual shrink can invalidate an 'inline' placement that used to fit -
+  // fall back the same way the auto-placement search would have.
+  if (chosen === 'inline' && !inlineValid(mapScale)) {
+    chosen = candidates.includes('beside') ? 'beside' : 'above';
+    maxMapScale = bestScaleFor(chosen);
+    mapScale = overrides.mapScale != null ? clamp(overrides.mapScale, sMin, maxMapScale) : maxMapScale;
+  }
+
+  const finalPlacement: DiagramPlacement = hasDiagram ? chosen : 'none';
+
+  const mapW = nativeW * mapScale;
+  const mapH = nativeH * mapScale;
+  const besideExtra = finalPlacement === 'beside' ? MAP_LEGEND_GAP + diagW : 0;
+
+  let legendMaxWidth: number | undefined;
+  let legendMinWidth = 0;
+  let legendMaxWidthBound = 0;
+  let legendWidthOverride: number | undefined;
+
+  if (hasLegend) {
+    if (legendIsSide) {
+      const budget = sideLegendWidthBudget(mapW, besideExtra);
+      legendMaxWidth = budget;
+      legendMaxWidthBound = budget;
+      // Guard against the rare-overflow case (map narrower than one
+      // column - see sideLegendWidthBudget) flipping min > max: the floor
+      // must never sit above the map-capped ceiling, or an override could
+      // clamp to something wider than the map again.
+      legendMinWidth = Math.min(MIN_SIDE_LEGEND_WIDTH, legendMaxWidthBound);
+      // Side legends still auto-size from sideLegendSize's own mapHeight/
+      // maxWidth formula (growing columns as needed to fit) when there's no
+      // override - leave legendWidthOverride undefined so that formula
+      // keeps running.
+      legendWidthOverride =
+        overrides.legendWidth != null ? clamp(overrides.legendWidth, legendMinWidth, legendMaxWidthBound) : undefined;
+    } else {
+      // Capped at the map's own width ALONE - NOT mapW + besideExtra
+      // (rowWidth). The invariant is "legend <= map", not "legend <=
+      // map+diagram row" (besideExtra only belongs in the row/page-fit
+      // width check, see evaluate()'s matching comment).
+      legendMaxWidth = mapW;
+      legendMaxWidthBound = mapW;
+      // A narrower top/bottom legend packs into fewer columns, so it needs
+      // MORE rows (taller) - a too-narrow top/bottom legend would overflow
+      // the page below the map. Raise the floor so the width grip can't be
+      // dragged past the point where the resulting row count no longer
+      // fits the leftover vertical space (only 'above' also eats into that
+      // space - 'free'/'beside'/'inline'/'none' don't cost any extra
+      // height here), then guard the same rare-overflow case as the side
+      // branch above (a map narrow enough that even this floor exceeds the
+      // map-capped ceiling).
+      const leftover = H - mapH - MAP_LEGEND_GAP - (finalPlacement === 'above' ? diagH + MAP_LEGEND_GAP : 0);
+      const rowsAllowed = Math.max(1, Math.floor((leftover - LEGEND_CHROME_HEIGHT) / ITEM_ROW_HEIGHT));
+      const colsNeeded = Math.ceil(entryCount / rowsAllowed);
+      const requiredWidth = H_LEGEND_PADDING + colsNeeded * H_LEGEND_ITEM;
+      legendMinWidth = Math.min(Math.max(MIN_H_LEGEND_WIDTH, requiredWidth), legendMaxWidthBound);
+      // Auto mode normally leaves this undefined - CSS stretches
+      // .token-legend to match its sibling's width (.map-and-legend's
+      // align-items:stretch + .token-legend's width:auto override in
+      // print.css), and ordinarily that sibling IS the map itself (mapW),
+      // so no JS-computed width is needed. BUT when the required-tiles
+      // diagram sits 'beside' the map, that sibling is `.map-row`
+      // (map+gap+diagram), wider than the map alone - CSS would stretch
+      // the legend to match `.map-row` instead, silently reintroducing
+      // "legend > map" (the exact bug this fixes: mission 2's diagram
+      // 'beside' its map stretched the legend across the whole row). An
+      // explicit inline width (mapW) is required in that one case to win
+      // over the stretch.
+      legendWidthOverride =
+        overrides.legendWidth != null
+          ? clamp(overrides.legendWidth, legendMinWidth, legendMaxWidthBound)
+          : finalPlacement === 'beside'
+            ? mapW
+            : undefined;
+    }
+  }
+
+  let diagramPosition: { x: number; y: number } | null = null;
+  if (finalPlacement === 'free' && overrides.diagramPosition) {
+    const maxX = Math.max(0, pageWidth - diagW);
+    const maxY = Math.max(0, pageHeight - diagH);
+    diagramPosition = {
+      x: clamp(overrides.diagramPosition.x, 0, maxX),
+      y: clamp(overrides.diagramPosition.y, 0, maxY),
+    };
+  }
+
+  return {
+    mapScale,
+    mapWidth: Math.round(mapW),
+    mapHeight: Math.round(mapH),
+    minMapScale: sMin,
+    maxMapScale,
+    diagramPlacement: finalPlacement,
+    inlineRect: finalPlacement === 'inline' ? inlineRectNative : null,
+    diagramPosition,
+    legendMaxWidth,
+    legendWidthOverride,
+    legendMinWidth,
+    legendMaxWidthBound,
+  };
+}

@@ -1,0 +1,408 @@
+import { describe, expect, it } from 'vitest';
+import { horizontalLegendHeight, sideLegendSize, solveMissionLayout, type LayoutInput } from './missionLayout';
+
+function baseInput(overrides: Partial<LayoutInput> = {}): LayoutInput {
+  return {
+    contentWidth: 644,
+    availableHeight: 800,
+    pageWidth: 794,
+    pageHeight: 1123,
+    mapNativeWidth: 640,
+    mapNativeHeight: 640,
+    legendEntryCount: 0,
+    legendPosition: 'right',
+    diagramCols: 0,
+    diagramRows: 0,
+    inlineRectNative: null,
+    overrides: {},
+    ...overrides,
+  };
+}
+
+describe('sideLegendSize', () => {
+  it('defaults to a single column when that column already fits within the map height', () => {
+    // maxRows = floor(900/76) = 11 >= 6 entries, so one column is enough.
+    expect(sideLegendSize(6, 900)).toEqual({ columns: 1, width: 124, height: 456 });
+  });
+
+  it('grows columns only as far as needed to fit within the map height, capping columns by both map height and width budget', () => {
+    // maxRows = floor(400/76) = 5; columns = min(4, 4, ceil(6/5)=2) = 2.
+    expect(sideLegendSize(6, 400)).toEqual({ columns: 2, width: 202, height: 228 });
+  });
+
+  it('leaves a smaller leftover width forcing fewer columns (taller legend)', () => {
+    // columnsByWidth = floor((150-46)/78) = 1.
+    expect(sideLegendSize(6, 400, 150)).toEqual({ columns: 1, width: 124, height: 456 });
+  });
+
+  it('returns a zero-size legend for no entries', () => {
+    expect(sideLegendSize(0, 400)).toEqual({ columns: 0, width: 0, height: 0 });
+  });
+});
+
+describe('horizontalLegendHeight', () => {
+  it('is a single row when all entries already fit within the width budget', () => {
+    // (600 - 20) / 78 = 7.4 -> 7 columns, enough for all 7 entries in one row.
+    expect(horizontalLegendHeight(7, 600)).toBe(1 * 76 + 46);
+  });
+
+  it('estimates rows from the auto-fill column count a given width would pack', () => {
+    // (300 - 20) / 78 = 3.59 -> 3 columns; 7 entries -> 3 rows.
+    expect(horizontalLegendHeight(7, 300)).toBe(3 * 76 + 46);
+  });
+
+  it('is zero with no entries', () => {
+    expect(horizontalLegendHeight(0, 300)).toBe(0);
+  });
+});
+
+describe('solveMissionLayout', () => {
+  it('auto scale respects both the width and height budgets', () => {
+    // contentWidth matches the map's own native width exactly here, so the
+    // budget is tight without also exercising the (separately tested)
+    // upscale-beyond-native-resolution behavior.
+    const generous = solveMissionLayout(baseInput({ contentWidth: 640, availableHeight: 800 }));
+    expect(generous.mapWidth).toBeLessThanOrEqual(640);
+    expect(generous.mapHeight).toBeLessThanOrEqual(800 - 40);
+    expect(generous.mapScale).toBe(1); // 640px map fits within a 640 content width untouched
+
+    const cramped = solveMissionLayout(baseInput({ contentWidth: 640, availableHeight: 300 }));
+    expect(cramped.mapWidth).toBeLessThanOrEqual(640);
+    expect(cramped.mapHeight).toBeLessThanOrEqual(300 - 40);
+    expect(cramped.mapScale).toBeLessThan(generous.mapScale);
+  });
+
+  it('upscales a small map beyond native resolution when the page has generous room (no more 1.0 cap)', () => {
+    // A 2x2 map (256px native) on a page with a much bigger budget - the
+    // solved scale should exceed 1, filling the available space instead of
+    // capping at native resolution.
+    const result = solveMissionLayout(
+      baseInput({ contentWidth: 644, availableHeight: 2000, mapNativeWidth: 256, mapNativeHeight: 256 }),
+    );
+    expect(result.mapScale).toBeGreaterThan(1);
+    expect(result.mapWidth).toBeLessThanOrEqual(644);
+  });
+
+  it('flips beside-vs-above diagram placement as contentWidth changes, for the same tight height budget', () => {
+    const shared: Partial<LayoutInput> = {
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 0,
+      legendPosition: 'bottom', // non-side - 'beside' is a valid candidate
+      diagramCols: 3,
+      diagramRows: 3,
+      inlineRectNative: null,
+      availableHeight: 340, // H = 300 after chrome - the tight constraint
+    };
+
+    const wide = solveMissionLayout(baseInput({ ...shared, contentWidth: 1000 }));
+    expect(wide.diagramPlacement).toBe('beside');
+
+    const narrow = solveMissionLayout(baseInput({ ...shared, contentWidth: 200 }));
+    expect(narrow.diagramPlacement).toBe('above');
+  });
+
+  it('chooses inline when the empty-space rect fits the diagram at the solved scale, falls back to above otherwise', () => {
+    const shared: Partial<LayoutInput> = {
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 0,
+      legendPosition: 'right',
+      diagramCols: 2,
+      diagramRows: 2,
+      inlineRectNative: { left: 0, top: 0, width: 400, height: 400 },
+    };
+
+    const roomy = solveMissionLayout(baseInput({ ...shared, availableHeight: 1000 }));
+    expect(roomy.diagramPlacement).toBe('inline');
+    expect(roomy.inlineRect).toEqual(shared.inlineRectNative);
+
+    // Shrinking availableHeight forces a smaller map scale, which shrinks
+    // the native inline rect proportionally until it can no longer hold the
+    // (fixed-size) required-tiles diagram.
+    const shrunk = solveMissionLayout(baseInput({ ...shared, availableHeight: 140 }));
+    expect(shrunk.diagramPlacement).toBe('above');
+    expect(shrunk.inlineRect).toBeNull();
+  });
+
+  it('clamps a mapScale override in both directions, and uses it verbatim when already in range', () => {
+    const input = baseInput({ availableHeight: 1000 });
+
+    const inRange = solveMissionLayout({ ...input, overrides: { mapScale: 0.5 } });
+    expect(inRange.mapScale).toBe(0.5);
+
+    const tooBig = solveMissionLayout({ ...input, overrides: { mapScale: 5 } });
+    expect(tooBig.mapScale).toBe(tooBig.maxMapScale);
+
+    const tooSmall = solveMissionLayout({ ...input, overrides: { mapScale: 0.01 } });
+    expect(tooSmall.mapScale).toBe(tooSmall.minMapScale);
+  });
+
+  it('never lets a legendWidth override move the map scale - map sizing is map-first', () => {
+    const input = baseInput({
+      contentWidth: 644,
+      availableHeight: 2000,
+      legendEntryCount: 6,
+      legendPosition: 'bottom',
+    });
+
+    const auto = solveMissionLayout(input);
+
+    // However extreme the desired width, the solved mapScale is identical -
+    // the override can only ever be clamped to fit around the map the
+    // solver already picked, never the other way around.
+    const narrow = solveMissionLayout({ ...input, overrides: { legendWidth: 1 } });
+    const wide = solveMissionLayout({ ...input, overrides: { legendWidth: 2000 } });
+    expect(narrow.mapScale).toBe(auto.mapScale);
+    expect(wide.mapScale).toBe(auto.mapScale);
+
+    // The value actually handed to TokenLegendBox is still clamped to a
+    // renderable range - a 2000px request on a 644px page clamps down to
+    // the page width, and a 1px request clamps up to a usable minimum.
+    expect(wide.legendWidthOverride).toBeLessThanOrEqual(644);
+    expect(narrow.legendWidthOverride).toBeGreaterThan(1);
+  });
+
+  it('defaults a side legend to a single column when that already fits, not the widest formula that fits', () => {
+    // A modest entry count comfortably fits in one column beside a
+    // generously-sized map - no need to grow columns at all.
+    const input = baseInput({
+      contentWidth: 700,
+      availableHeight: 900,
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 6,
+      legendPosition: 'right',
+    });
+    const result = solveMissionLayout(input);
+
+    expect(result.legendWidthOverride).toBeUndefined();
+    const legend = sideLegendSize(6, result.mapHeight, result.legendMaxWidth);
+    expect(legend.columns).toBe(1);
+    expect(legend.width).toBeLessThanOrEqual(result.mapWidth + 1);
+    expect(legend.height).toBeLessThanOrEqual(result.mapHeight + 1);
+  });
+
+  it("keeps a side legend within the map's own width and height in auto mode by growing columns as needed (never bigger than the map)", () => {
+    // Representative case - 6 token types (matches the example campaign's
+    // mission 2), a moderately tight width budget so the leftover-space
+    // term actually matters, not just the MAX_AUTO_COLUMNS ceiling.
+    const input = baseInput({
+      contentWidth: 700,
+      availableHeight: 300, // tight enough that a single column wouldn't fit
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 6,
+      legendPosition: 'right',
+    });
+    const result = solveMissionLayout(input);
+
+    // Recompute the legend's actual rendered size the same way
+    // TokenLegendBox does in auto mode (sideLegendSize with the solver's
+    // own mapHeight/legendMaxWidth).
+    const legend = sideLegendSize(6, result.mapHeight, result.legendMaxWidth);
+    expect(legend.columns).toBeGreaterThan(1);
+    expect(legend.width).toBeLessThanOrEqual(result.mapWidth + 1);
+    expect(legend.height).toBeLessThanOrEqual(result.mapHeight + 1);
+  });
+
+  it('defaults a top/bottom legend to a single row when that already fits, not the widest formula that fits', () => {
+    const input = baseInput({
+      contentWidth: 700,
+      availableHeight: 900,
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 6,
+      legendPosition: 'bottom',
+    });
+    const result = solveMissionLayout(input);
+
+    expect(result.legendWidthOverride).toBeUndefined();
+    expect(horizontalLegendHeight(6, result.legendMaxWidth!)).toBe(1 * 76 + 46);
+  });
+
+  it("keeps a top/bottom legend within the map's own width and height in auto mode by wrapping rows as needed (never bigger than the map)", () => {
+    const input = baseInput({
+      contentWidth: 700,
+      availableHeight: 900,
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 12, // more entries than fit in one row at this map width
+      legendPosition: 'bottom',
+    });
+    const result = solveMissionLayout(input);
+
+    // Auto mode leaves legendWidthOverride undefined (no diagram sits
+    // 'beside' the map here) - CSS stretches .token-legend to the map's
+    // own width instead (see that field's comment) - legendMaxWidth (the
+    // map-capped ceiling, mapW alone) is what it actually renders at.
+    expect(result.legendWidthOverride).toBeUndefined();
+    expect(result.legendMaxWidth).toBeLessThanOrEqual(result.mapWidth + 1);
+    const legendHeight = horizontalLegendHeight(12, result.legendMaxWidth!);
+    expect(legendHeight).toBeGreaterThan(1 * 76 + 46); // more than a single row
+    expect(legendHeight).toBeLessThanOrEqual(result.mapHeight + 1);
+  });
+
+  it("keeps a top/bottom legend within the map's own width even when the required-tiles diagram sits 'beside' the map", () => {
+    // Reproduces the mission-2-shaped bug: a bottom legend, with the
+    // diagram placed beside the map widening the *row* (map+gap+diagram)
+    // well past the map's own width. Without the mapW-only cap, CSS's
+    // align-items:stretch would stretch .token-legend to match that wider
+    // row instead of the map alone.
+    const input = baseInput({
+      contentWidth: 1000, // generous width so 'beside' wins over 'above'
+      availableHeight: 340, // H = 300 - tight, so 'beside' saves real height
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 8, // matches the example campaign's mission 2
+      legendPosition: 'bottom',
+      diagramCols: 3,
+      diagramRows: 3,
+      inlineRectNative: null,
+    });
+    const result = solveMissionLayout(input);
+    expect(result.diagramPlacement).toBe('beside');
+
+    // The legend is forced to an explicit width in this case (see the
+    // solver's comment) precisely so it doesn't stretch across the row.
+    expect(result.legendWidthOverride).toBeDefined();
+    expect(result.legendWidthOverride!).toBeLessThanOrEqual(result.mapWidth + 1);
+    expect(result.legendMaxWidth).toBeLessThanOrEqual(result.mapWidth + 1);
+    expect(result.legendMaxWidthBound).toBeLessThanOrEqual(result.mapWidth + 1);
+  });
+
+  it('clamps a far-too-wide legendWidth override (side legend) to the map\'s own width, not just the leftover page space', () => {
+    // A wide page with a small, fixed-scale map - before the mapW cap, the
+    // huge leftover page-side space would have let the override win.
+    const input = baseInput({
+      contentWidth: 1500,
+      availableHeight: 2000,
+      mapNativeWidth: 300,
+      mapNativeHeight: 300,
+      legendEntryCount: 6,
+      legendPosition: 'right',
+      overrides: { mapScale: 1, legendWidth: 5000 },
+    });
+    const result = solveMissionLayout(input);
+    expect(result.legendWidthOverride).toBeLessThanOrEqual(result.mapWidth + 1);
+    expect(result.legendMaxWidthBound).toBeLessThanOrEqual(result.mapWidth + 1);
+  });
+
+  it('never lets legendMinWidth exceed legendMaxWidthBound even when the map is smaller than one legend column', () => {
+    // A map narrower than a single legend column (~124px) - the documented
+    // rare-overflow exception (see sideLegendSize's comment): the legend
+    // may render wider than the map here, but the min/max bounds handed to
+    // the width-resize grip must still be internally consistent (min <=
+    // max), or an override could clamp to something wider than the map.
+    const input = baseInput({
+      contentWidth: 700,
+      availableHeight: 900,
+      mapNativeWidth: 64,
+      mapNativeHeight: 64,
+      legendEntryCount: 6,
+      legendPosition: 'right',
+      overrides: { mapScale: 1 },
+    });
+    const result = solveMissionLayout(input);
+    expect(result.legendMinWidth).toBeLessThanOrEqual(result.legendMaxWidthBound);
+  });
+
+  it("raises a top/bottom legend's minimum width as the leftover vertical space under the map shrinks", () => {
+    // Same map/legend, only availableHeight differs - less leftover height
+    // means fewer rows fit, so more columns (a wider minimum) are required
+    // to avoid the legend overflowing below the map.
+    const roomy = solveMissionLayout(
+      baseInput({ contentWidth: 644, availableHeight: 2000, legendEntryCount: 12, legendPosition: 'bottom' }),
+    );
+    const tight = solveMissionLayout(
+      baseInput({ contentWidth: 644, availableHeight: 420, legendEntryCount: 12, legendPosition: 'bottom' }),
+    );
+    expect(tight.legendMinWidth).toBeGreaterThan(roomy.legendMinWidth);
+    expect(tight.legendMinWidth).toBeLessThanOrEqual(tight.legendMaxWidthBound);
+  });
+
+  it("frees the required-tiles diagram from the flow once diagramPosition is set, clamping it inside the page", () => {
+    const shared: Partial<LayoutInput> = {
+      contentWidth: 644,
+      availableHeight: 340, // tight - 'above' costs real vertical budget
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 0,
+      legendPosition: 'right',
+      diagramCols: 3,
+      diagramRows: 3,
+      inlineRectNative: null,
+      pageWidth: 794,
+      pageHeight: 1123,
+    };
+
+    const above = solveMissionLayout(baseInput(shared));
+    expect(above.diagramPlacement).toBe('above');
+
+    // A dragged-free position wins over diagramPlacement entirely and no
+    // longer costs the map/legend block any width or height, so the solved
+    // scale can only be as good as or better than the flowed 'above' case.
+    const free = solveMissionLayout(baseInput({ ...shared, overrides: { diagramPosition: { x: 2000, y: 2000 } } }));
+    expect(free.diagramPlacement).toBe('free');
+    expect(free.mapScale).toBeGreaterThanOrEqual(above.mapScale);
+    expect(free.inlineRect).toBeNull();
+    // The requested position (2000, 2000) is well off the page - clamped so
+    // the whole diagCols x diagRows block stays inside pageWidth/pageHeight.
+    expect(free.diagramPosition).not.toBeNull();
+    expect(free.diagramPosition!.x).toBeLessThanOrEqual(794 - 3 * 40);
+    expect(free.diagramPosition!.y).toBeLessThanOrEqual(1123 - 3 * 40);
+  });
+
+  it('ignores an out-of-candidates diagramPlacement override and falls back to the auto choice', () => {
+    const input = baseInput({
+      contentWidth: 1000,
+      availableHeight: 340,
+      legendEntryCount: 0,
+      legendPosition: 'bottom',
+      diagramCols: 3,
+      diagramRows: 3,
+      inlineRectNative: null, // 'inline' is therefore not a valid candidate
+    });
+
+    const auto = solveMissionLayout(input);
+    const withInvalidOverride = solveMissionLayout({ ...input, overrides: { diagramPlacement: 'inline' } });
+    expect(withInvalidOverride.diagramPlacement).toBe(auto.diagramPlacement);
+    expect(withInvalidOverride.diagramPlacement).not.toBe('inline');
+  });
+
+  it('produces finite, non-NaN results for degenerate inputs (no tiles, no legend, no height)', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        mapNativeWidth: 0,
+        mapNativeHeight: 0,
+        legendEntryCount: 0,
+        diagramCols: 0,
+        diagramRows: 0,
+        availableHeight: 0,
+        inlineRectNative: null,
+      }),
+    );
+    for (const value of [result.mapScale, result.mapWidth, result.mapHeight, result.minMapScale, result.maxMapScale]) {
+      expect(Number.isFinite(value)).toBe(true);
+    }
+    expect(result.diagramPlacement).toBe('none');
+    expect(result.inlineRect).toBeNull();
+  });
+
+  it('respects each page size\'s own content width budget given identical overrides', () => {
+    const shared: Partial<LayoutInput> = {
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      legendEntryCount: 4,
+      legendPosition: 'right',
+      availableHeight: 900,
+      overrides: { legendWidth: 200 },
+    };
+
+    const a4 = solveMissionLayout(baseInput({ ...shared, contentWidth: 644 }));
+    const zombicide = solveMissionLayout(baseInput({ ...shared, contentWidth: 723 }));
+
+    expect(a4.mapWidth + 10 + (a4.legendWidthOverride ?? 0)).toBeLessThanOrEqual(644 + 1);
+    expect(zombicide.mapWidth + 10 + (zombicide.legendWidthOverride ?? 0)).toBeLessThanOrEqual(723 + 1);
+  });
+});

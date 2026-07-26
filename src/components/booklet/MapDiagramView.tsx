@@ -1,4 +1,4 @@
-import type { MouseEvent } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { getMapOutlineSegments, getMapPixelSize, getTileBounds, type EmptyRect } from '../map/tileDiagram';
 import { GRID_SIZE } from '../../data/mapGeometry';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
@@ -9,6 +9,9 @@ export function MapDiagramView({
   map,
   onClick,
   inlineTileDiagramRect,
+  displayScale = 1,
+  resizeHandle,
+  diagramEditHandle,
 }: {
   map: MapState;
   onClick?: (e: MouseEvent<HTMLDivElement>) => void;
@@ -16,6 +19,19 @@ export function MapDiagramView({
    * empty space instead of MissionPage rendering it as a separate block
    * above - see getInlineTileDiagramRect. */
   inlineTileDiagramRect?: EmptyRect | null;
+  /** Uniform shrink factor applied to the whole canvas (see MissionPage's
+   * map-size cap) - the inner canvas keeps its native pixel coordinate
+   * space and is CSS-scaled inside a wrapper that reserves the scaled
+   * layout size, so tile/token math stays untouched. */
+  displayScale?: number;
+  /** Layout-editor resize grip (MissionLayoutEditor) - rendered last inside
+   * `.map-diagram-scale` so it tracks the already-scaled box's own corner
+   * rather than the unscaled native canvas. */
+  resizeHandle?: ReactNode;
+  /** Layout-editor move grip for the *inline* required-tiles diagram only
+   * (the 'above'/'beside' placements render their own standalone
+   * TileDiagramView instead, with their own editHandle - see MissionPage). */
+  diagramEditHandle?: ReactNode;
 }) {
   const bounds = getTileBounds(map.tiles);
   if (!bounds && map.tokens.length === 0) return null;
@@ -29,7 +45,19 @@ export function MapDiagramView({
 
   return (
     <div className={onClick ? 'map-diagram clickable' : 'map-diagram'} onClick={onClick} title={onClick ? 'Click to edit map' : undefined}>
-      <div className="map-diagram-canvas" style={{ width, height }}>
+      <div
+        className="map-diagram-scale"
+        style={{ width: Math.round(width * displayScale), height: Math.round(height * displayScale) }}
+      >
+      <div
+        className="map-diagram-canvas"
+        style={{
+          width,
+          height,
+          transform: displayScale !== 1 ? `scale(${displayScale})` : undefined,
+          transformOrigin: 'top left',
+        }}
+      >
         {map.tiles.map((tile) => (
           <div
             key={tile.id}
@@ -84,9 +112,27 @@ export function MapDiagramView({
               height: inlineTileDiagramRect.height,
             }}
           >
-            <TileDiagramView tiles={map.tiles} />
+            {/* This div sits inside .map-diagram-canvas, which is itself
+               scaled by displayScale - without counter-scaling back up here,
+               the required-tiles chips would shrink along with the map
+               instead of staying at their own native (TILE_DIAGRAM_CHIP_PX)
+               size. The solver only ever chooses 'inline' placement when
+               the rect is proven to fit the diagram at this exact scale
+               (see missionLayout.ts's inlineValid), so this never overflows
+               the rect it's centered in. */}
+            <div
+              style={
+                displayScale !== 1
+                  ? { transform: `scale(${1 / displayScale})`, transformOrigin: 'center' }
+                  : undefined
+              }
+            >
+              <TileDiagramView tiles={map.tiles} editHandle={diagramEditHandle} />
+            </div>
           </div>
         )}
+      </div>
+      {resizeHandle}
       </div>
     </div>
   );

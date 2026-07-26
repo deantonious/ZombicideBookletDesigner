@@ -53,6 +53,17 @@
     pointer-events: auto;
 }
 
+/* The legend and required-tiles diagram both need their own layout-editor
+   drag handles (MissionLayoutEditor) to receive pointer events, same
+   opt-out-of-main's-pointer-events:none reasoning as .map-diagram.clickable
+   above. position:relative gives their absolutely-positioned .layout-handle
+   children a containing block. */
+.page main .token-legend,
+.page main .tile-diagram {
+    pointer-events: auto;
+    position: relative;
+}
+
 .mission-columns {
     display: flex;
 }
@@ -164,6 +175,21 @@
 
 .tile.empty {
     background: transparent;
+}
+
+/* A required-tiles diagram dragged free of the map/legend flow entirely
+   (diagramPlacement 'free', see missionLayout.ts/MissionLayoutEditor.tsx) -
+   positioned page-relative via inline left/top, same convention as the
+   blood-stain/artwork overlays. This is real page content (prints), unlike
+   the drag grip inside it - only the grip carries .no-print. */
+.tile-diagram-free {
+    position: absolute;
+    z-index: 2;
+    pointer-events: auto;
+}
+
+.tile-diagram-free .tile-diagram {
+    margin: 0;
 }
 
 /* Houses the required-tiles diagram inside an irregular map's own empty
@@ -300,7 +326,7 @@
     cursor: pointer;
 }
 
-.map-diagram.clickable:hover .map-diagram-canvas {
+.map-diagram.clickable:hover .map-diagram-scale {
     outline: 2px dashed #4590b0;
     outline-offset: 2px;
 }
@@ -309,10 +335,31 @@
     max-width: 100%;
 }
 
-.map-diagram .map-diagram-canvas {
+/* Reserves the scaled layout size of a capped map (see MissionPage's
+   MAX_MAP_RENDER_SIZE) while the inner canvas keeps its native pixel
+   coordinate space and is transform-scaled down inside it. */
+.map-diagram .map-diagram-scale {
     position: relative;
     margin: 0 auto;
+}
+
+.map-diagram .map-diagram-canvas {
+    position: relative;
     box-sizing: content-box;
+}
+
+/* Map + required-tiles diagram side by side (used when the legend is
+   above/below the map, so the space next to the capped-width map is free
+   anyway - see MissionPage's diagramBesideMap). */
+.map-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.map-row .tile-diagram {
+    margin: 0;
 }
 
 .map-diagram .placed-tile,
@@ -379,12 +426,33 @@
     width: auto;
 }
 
+/* A top/bottom legend now auto-sizes to the full content width (see
+   missionLayout.ts's evaluate() - as many columns as fit means the fewest
+   rows, which maximizes how big the map itself is allowed to grow), so it
+   can end up wider than the map. Without this, align-items:stretch would
+   stretch .map-diagram to match the legend's width too (its own width is
+   otherwise unset/auto, the same gap that .token-legend's rule above
+   patches), leaving the map's own fixed-size box merely left-aligned
+   inside that wider stretched box instead of centered under/above the
+   legend. align-self:center opts the map out of stretch entirely, sizing
+   it to its own content and centering that within the row. */
+.map-and-legend.pos-bottom .map-diagram,
+.map-and-legend.pos-top .map-diagram {
+    align-self: center;
+}
+
 .token-legend {
     display: flex;
     align-items: stretch;
     border: #000 2px solid;
     width: fit-content;
     background: #fff;
+    /* Without this, an explicit inline width (see TokenLegendBox's
+       widthOverride) sets the *content* width, and the 2px border renders
+       on top of that - 4px wider than the solver (missionLayout.ts) assumed.
+       border-box makes the inline width the actual rendered width, matching
+       LEGEND_CHROME_WIDTH's accounting exactly. */
+    box-sizing: border-box;
 }
 
 /* Same left-to-right / top-to-bottom-reversal scheme as .map-and-legend
@@ -455,8 +523,8 @@
 .token-legend-grid {
     display: grid;
     grid-auto-rows: min-content;
-    gap: 10px 14px;
-    padding: 10px 14px;
+    gap: 2px 5px;
+    padding: 4px;
 }
 
 .token-legend-item {

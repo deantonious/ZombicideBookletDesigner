@@ -3,6 +3,8 @@ import { useCampaignStore } from '../../store/campaignStore';
 import { useFabricCanvas, MAP_CANVAS_SIZE } from './useFabricCanvas';
 import { TilePicker } from './TilePicker';
 import { LegendPositionSelect } from '../mission/LegendPositionSelect';
+import { ResetLayoutButton } from '../mission/ResetLayoutButton';
+import { AutosizeLegendButton } from '../mission/AutosizeLegendButton';
 
 interface ActiveSelection {
   zcbId: string;
@@ -41,7 +43,15 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string }>(func
 
   return (
     <div className="map-editor-body">
-      <LegendPositionSelect missionId={missionId} />
+      <div className="input-row">
+        <LegendPositionSelect missionId={missionId} />
+        <div className="input-group reset-layout-group">
+          <AutosizeLegendButton missionId={missionId} />
+        </div>
+        <div className="input-group reset-layout-group">
+          <ResetLayoutButton missionId={missionId} />
+        </div>
+      </div>
       <TilePicker missionId={missionId} />
       <canvas ref={setCanvasEl} width={MAP_CANVAS_SIZE} height={MAP_CANVAS_SIZE} />
     </div>

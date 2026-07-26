@@ -10,6 +10,21 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.0',
+    date: '2026-07-26',
+    changes: [
+      'The mission map, its legend, and the required-tiles diagram can now be resized and dragged into place, instead of always using a fixed automatic layout.',
+      'The required-tiles diagram can now be dragged completely freely anywhere on the page, instead of only snapping to a few fixed spots.',
+      'The map now auto-maximizes to fill the available page space by default (including upscaling a small map beyond its native resolution), instead of being capped at a fixed size.',
+      'Resizing the legend never shrinks the map anymore - the map is always sized first, and the legend fits around it.',
+      'The token legend never renders larger than the map itself, in every position.',
+      'Made the printed token legend more compact (tighter spacing).',
+      'Fixed the map and legend being able to render too close to the side ribbon.',
+      'Added a "Reset layout to auto" button (Mission Settings and the map editor) to undo any manual resizing/dragging for a mission.',
+      'Added an "Autosize legend" button (Mission Settings and the map editor) to snap just the legend back to its automatic size after resizing or moving it.',
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-07-26',
     changes: [

@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { buildTileDiagram } from '../map/tileDiagram';
 import type { PlacedTile } from '../../data/types';
 
-export function TileDiagramView({ tiles }: { tiles: PlacedTile[] }) {
+export function TileDiagramView({ tiles, editHandle }: { tiles: PlacedTile[]; editHandle?: ReactNode }) {
   const diagram = buildTileDiagram(tiles);
   if (diagram.length === 0) return null;
 
@@ -16,6 +17,7 @@ export function TileDiagramView({ tiles }: { tiles: PlacedTile[] }) {
           ))}
         </div>
       ))}
+      {editHandle}
     </div>
   );
 }

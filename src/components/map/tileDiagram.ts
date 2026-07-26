@@ -238,7 +238,7 @@ export function getLargestEmptyRect(tiles: PlacedTile[], gridSize = GRID_SIZE): 
  * print.css is the only source of truth for it and this needs to run
  * before anything is rendered (see getInlineTileDiagramRect).
  */
-const TILE_DIAGRAM_CHIP_PX = 40;
+export const TILE_DIAGRAM_CHIP_PX = 40;
 
 /**
  * Where to render the "required tiles" diagram *inside* the map's own

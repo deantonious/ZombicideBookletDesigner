@@ -6,6 +6,7 @@ import type {
   CoverPage,
   Difficulty,
   Mission,
+  MissionLayoutOverrides,
   Objective,
   PageSize,
   PlacedArtwork,
@@ -74,6 +75,8 @@ interface CampaignStoreState {
     missionId: string,
     patch: Partial<Pick<Mission, 'name' | 'difficulty' | 'survivors' | 'duration' | 'description' | 'legendPosition'>>,
   ) => void;
+  updateMissionLayout: (missionId: string, patch: Partial<MissionLayoutOverrides>) => void;
+  resetMissionLayout: (missionId: string) => void;
 
   addObjective: (missionId: string) => void;
   updateObjective: (missionId: string, objectiveId: string, text: string) => void;
@@ -245,6 +248,32 @@ export const useCampaignStore = create<CampaignStoreState>()(
       set((state) => {
         const mission = findMission(state.campaign, missionId);
         if (mission) Object.assign(mission, patch);
+      }),
+
+    // layout was added after the initial release (see Mission's comment in
+    // types.ts) - fall back to {} before merging, same as updateCoverPage.
+    // A patch key explicitly set to undefined deletes that key (rather than
+    // storing `key: undefined`) so exported JSON only ever contains keys the
+    // user actually overrode.
+    updateMissionLayout: (missionId, patch) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        const layout: MissionLayoutOverrides = { ...(mission.layout ?? {}) };
+        for (const key of Object.keys(patch) as Array<keyof MissionLayoutOverrides>) {
+          const value = patch[key];
+          if (value === undefined) delete layout[key];
+          else (layout as Record<string, unknown>)[key] = value;
+        }
+        mission.layout = layout;
+      }),
+
+    resetMissionLayout: (missionId) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        mission.layout = {};
+        mission.legendPosition = 'auto';
       }),
 
     addObjective: (missionId) =>
