@@ -186,26 +186,43 @@
     line-height: 1;
     transform-origin: 0% 50%;
     transform: rotate(-90deg);
-}
-
-/* doc-type/bullet/doc-edition are different font-sizes on the same line;
-   default vertical-align:baseline lines up their baselines, not their
-   centers, so the smaller spans end up shifted toward one edge of the
-   (rotated) ribbon instead of sharing doc-type's centerline. middle
-   keeps every span centered on the same line regardless of font-size. */
-.side-strip .strip-title > * {
-    vertical-align: middle;
+    /* flex + align-items:center, not vertical-align:middle: the bullet's
+       "stain" font is a decorative dingbat face whose internal ascent/
+       descent metrics are unlike a normal text font (its em-box is much
+       taller than its visible glyph), so vertical-align:middle - which
+       aligns using each element's own font baseline/x-height, not its
+       actual rendered box - centered doc-type and doc-edition correctly
+       relative to each other but left the bullet visibly off-center.
+       Flex alignment centers by true box geometry instead, immune to any
+       one span's font metrics being unusual. Uses `gap` for spacing
+       instead of literal space characters between the spans, because a
+       flex container doesn't render whitespace-only text nodes as boxes
+       (they'd collapse to nothing, running the words together). */
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
 }
 
 .stain {
     font-family: WC_Rhesus_B_Bta;
 }
 
-.bullet {
+.side-strip .bullet {
     color: #CD3E20;
     font-size: 16pt;
     line-height: 1em;
     margin: 10px;
+    /* The splat glyph's ink is not centered within its own advance box
+       (measured ~2px off, empirically, via its rendered pixels - this is
+       the glyph artwork itself, not a layout issue) - nudge it back onto
+       the ribbon's centerline. Note this whole title line is rotated
+       -90deg, so the *cross-ribbon* axis we need to nudge along is `top`
+       here (pre-rotation vertical), not `left` (pre-rotation horizontal,
+       which only slides the glyph along the ribbon's length instead).
+       Specific to the ribbon's hardcoded "X"; not meant to generalize to
+       other BLOOD_STAIN_GLYPHS. */
+    position: relative;
+    top: 2px;
 }
 
 .background-stain {
