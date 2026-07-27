@@ -11,6 +11,7 @@ export function MapDiagramView({
   inlineTileDiagramRect,
   displayScale = 1,
   resizeHandle,
+  moveHandle,
   onDiagramMovePointerDown,
 }: {
   map: MapState;
@@ -28,6 +29,10 @@ export function MapDiagramView({
    * `.map-diagram-scale` so it tracks the already-scaled box's own corner
    * rather than the unscaled native canvas. */
   resizeHandle?: ReactNode;
+  /** Layout-editor horizontal move grip (MissionLayoutEditor) - only ever
+   * non-null when legendPosition is 'top' and the row has leftover width to
+   * drag into (see missionLayout.ts's mapOffsetX/mapOffsetXMax). */
+  moveHandle?: ReactNode;
   /** Layout-editor move drag for the *inline* required-tiles diagram only
    * (the 'above'/'beside' placements render their own standalone
    * TileDiagramView instead, with their own handler - see MissionPage). */
@@ -133,6 +138,7 @@ export function MapDiagramView({
         )}
       </div>
       {resizeHandle}
+      {moveHandle}
       </div>
     </div>
   );

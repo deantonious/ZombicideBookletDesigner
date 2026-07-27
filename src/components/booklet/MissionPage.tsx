@@ -17,10 +17,18 @@ import {
 } from '../map/tileDiagram';
 import { PAGE_PX, solveMissionLayout, type LayoutInput } from './missionLayout';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
+import { useColumnGaps } from './useColumnGaps';
+import { useLegendHeightProbe } from './useLegendHeightProbe';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
-import type { Difficulty, Mission, PageSize } from '../../data/types';
+import type { Difficulty, Mission, PageSize, PlacedToken } from '../../data/types';
+
+// Stable empty-array reference for useLegendHeightProbe's tokens argument
+// when the probe isn't applicable (legendPosition isn't 'top') - the hook
+// only checks .length, so a fresh literal would work too, but reusing one
+// constant avoids handing a new array identity to a hook on every render.
+const EMPTY_TOKENS: PlacedToken[] = [];
 
 const DIFFICULTY_KEY: Record<Difficulty, string> = {
   easy: 'mission.difficultyEasy',
@@ -92,8 +100,17 @@ export function MissionPage({
   const columnsRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const measuredHeight = useAvailableMapSectionHeight(pageRef, columnsRef, pageSize);
+  const columnGaps = useColumnGaps(columnsRef);
 
   const entryCount = useMemo(() => new Set(mission.map.tokens.map((token) => token.tokenName)).size, [mission.map.tokens]);
+  // Only probed when it could actually matter (legendPosition 'top' - the
+  // only position the column-gap placement applies to, see missionLayout.ts)
+  // - an empty token list makes useLegendHeightProbe render nothing.
+  const legendTokensForProbe = legendPosition === 'top' ? mission.map.tokens : EMPTY_TOKENS;
+  const { probe: legendHeightProbe, height: measuredColumnGapLegendHeight } = useLegendHeightProbe(
+    legendTokensForProbe,
+    legendPosition === 'top' ? (columnGaps?.columnWidth ?? null) : null,
+  );
   // A manually disabled legend (LegendEnabledToggle) reclaims its space in
   // the map-sizing math too, not just its own rendering - the solver
   // decides whether to allocate room for a legend purely from
@@ -101,6 +118,13 @@ export function MissionPage({
   // it out here is what lets the map grow into the freed space instead of
   // still leaving a gap for a legend that no longer renders.
   const effectiveEntryCount = (mission.legendEnabled ?? true) ? entryCount : 0;
+  // Same reclaim-the-space pattern as effectiveEntryCount above, for
+  // DiagramEnabledToggle - zeroing both dimensions is exactly the "mission
+  // has no tiles" path the solver's hasDiagram check already takes, so no
+  // separate solver-side flag is needed.
+  const diagramEnabled = mission.diagramEnabled ?? true;
+  const effectiveDiagramCols = diagramEnabled && tileBounds ? tileBounds.maxX - tileBounds.minX + 1 : 0;
+  const effectiveDiagramRows = diagramEnabled && tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0;
 
   const layoutInput = useMemo<LayoutInput>(
     () => ({
@@ -112,9 +136,13 @@ export function MissionPage({
       mapNativeHeight: mapSize.height,
       legendEntryCount: effectiveEntryCount,
       legendPosition,
-      diagramCols: tileBounds ? tileBounds.maxX - tileBounds.minX + 1 : 0,
-      diagramRows: tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0,
-      inlineRectNative: inlineTileDiagramRect,
+      diagramCols: effectiveDiagramCols,
+      diagramRows: effectiveDiagramRows,
+      inlineRectNative: diagramEnabled ? inlineTileDiagramRect : null,
+      columnGapLeft: columnGaps?.left ?? null,
+      columnGapRight: columnGaps?.right ?? null,
+      columnWidth: columnGaps?.columnWidth ?? null,
+      measuredColumnGapLegendHeight,
       overrides: layoutOverrides,
     }),
     [
@@ -124,8 +152,12 @@ export function MissionPage({
       mapSize.height,
       effectiveEntryCount,
       legendPosition,
-      tileBounds,
+      effectiveDiagramCols,
+      effectiveDiagramRows,
+      diagramEnabled,
       inlineTileDiagramRect,
+      columnGaps,
+      measuredColumnGapLegendHeight,
       layoutOverrides,
     ],
   );
@@ -133,7 +165,7 @@ export function MissionPage({
   const hasLegend = effectiveEntryCount > 0;
   const hasDiagram = layout.diagramPlacement !== 'none';
 
-  const { mapResizeHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay } = useMissionLayoutEditor({
+  const { mapResizeHandle, mapMoveHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay } = useMissionLayoutEditor({
     missionId,
     pageRef,
     layout,
@@ -249,6 +281,15 @@ export function MissionPage({
                   </div>
                 </>
               )}
+              {hasLegend && layout.legendColumnGapSide === 'left' && (
+                <TokenLegendBox
+                  tokens={mission.map.tokens}
+                  position={legendPosition}
+                  mapHeight={layout.mapHeight}
+                  maxWidth={layout.legendMaxWidth}
+                  widthOverride={layout.legendWidthOverride}
+                />
+              )}
             </section>
 
             <section className="column">
@@ -265,6 +306,15 @@ export function MissionPage({
                   </div>
                 </>
               )}
+              {hasLegend && layout.legendColumnGapSide === 'right' && (
+                <TokenLegendBox
+                  tokens={mission.map.tokens}
+                  position={legendPosition}
+                  mapHeight={layout.mapHeight}
+                  maxWidth={layout.legendMaxWidth}
+                  widthOverride={layout.legendWidthOverride}
+                />
+              )}
             </section>
           </div>
 
@@ -272,7 +322,10 @@ export function MissionPage({
             {layout.diagramPlacement === 'above' && (
               <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
             )}
-            <div className={`map-and-legend pos-${legendPosition}`}>
+            <div
+              className={`map-and-legend pos-${legendPosition}`}
+              style={legendPosition === 'top' ? { marginLeft: layout.mapOffsetX, marginRight: 'auto' } : undefined}
+            >
               {layout.diagramPlacement === 'beside' ? (
                 <div className="map-row">
                   <MapDiagramView
@@ -281,6 +334,7 @@ export function MissionPage({
                     inlineTileDiagramRect={null}
                     displayScale={layout.mapScale}
                     resizeHandle={mapResizeHandle}
+                    moveHandle={mapMoveHandle}
                   />
                   <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
                 </div>
@@ -291,10 +345,11 @@ export function MissionPage({
                   inlineTileDiagramRect={layout.inlineRect}
                   displayScale={layout.mapScale}
                   resizeHandle={mapResizeHandle}
+                  moveHandle={mapMoveHandle}
                   onDiagramMovePointerDown={layout.diagramPlacement === 'inline' ? onDiagramMovePointerDown : undefined}
                 />
               )}
-              {hasLegend && (
+              {hasLegend && !layout.legendColumnGapSide && (
                 <TokenLegendBox
                   tokens={mission.map.tokens}
                   position={legendPosition}
@@ -307,6 +362,8 @@ export function MissionPage({
             </div>
           </div>
         </main>
+
+        {legendHeightProbe}
 
         {dropZoneOverlay}
 

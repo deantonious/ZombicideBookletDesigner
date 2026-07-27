@@ -73,6 +73,22 @@ export interface MissionLayoutOverrides {
   // dragged free of the map/legend flow entirely - set together with (and
   // takes priority over) diagramPlacement; see missionLayout.ts.
   diagramPosition?: { x: number; y: number };
+  // Force-disables the opportunistic 'top'-legend-in-column-gap placement
+  // (see missionLayout.ts's legendColumnGapSide) even when a text column
+  // has enough leftover space to fit it - absent/undefined means "auto",
+  // i.e. use the gap whenever one fits. Only meaningful when legendPosition
+  // is 'top'; harmless no-op for every other position.
+  legendColumnGap?: 'off';
+  // Px distance of the map+legend row's left edge from the row's own left
+  // bound, dragged via the map's move handle (see MissionLayoutEditor) -
+  // absent/undefined means centered (today's default). Only meaningful
+  // when legendPosition is 'top': missionLayout.ts's legendColumnGapSide
+  // uses how close the dragged map sits to either bound to decide whether
+  // a 'top' legend docks into that side's column gap (close enough) or
+  // falls back to the classic stacked-above layout (not close to either) -
+  // see that file's header comment for the full rationale. Harmless no-op
+  // for every other legendPosition.
+  mapOffsetX?: number;
 }
 
 export interface Mission {
@@ -97,6 +113,11 @@ export interface Mission {
   // (read as `mission.legendEnabled ?? true` everywhere, so a campaign
   // imported/autosaved before this field existed still shows its legend).
   legendEnabled?: boolean;
+  // Manual override to force-hide the required-tiles diagram entirely, even
+  // when the mission's tiles would otherwise need one - added after the
+  // initial release, same undefined-at-runtime caveat as legendEnabled
+  // (read as `mission.diagramEnabled ?? true` everywhere).
+  diagramEnabled?: boolean;
   // Added after the initial release - same undefined-at-runtime caveat.
   layout: MissionLayoutOverrides;
 }

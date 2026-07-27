@@ -42,7 +42,22 @@ export const LEGEND_CHROME_WIDTH = 46;
 // fixed column count, so its height has to be estimated from a width
 // budget the same way auto-fill would pack it - these three constants are
 // only used for that estimate.
-export const LEGEND_CHROME_HEIGHT = 46; // ~30px triangle strip + 2x8px vertical padding
+// Was 46 (~30px triangle strip + assumed 2x8px .token-legend-grid vertical
+// padding), but print.css's actual grid padding is 2x4px, not 2x8px - a
+// stale hand-derived estimate that had drifted from the real CSS. Re-tuned
+// against real rendered heights (Playwright, varying entry counts AND
+// varying label lengths, including long multi-word localized labels that
+// wrap to 2-3 lines) rather than re-deriving the box model by hand a second
+// time: 30 stays >= every measured height (real worst case: a 5-entry, one
+// very-long-label legend measured 175px at 2 rows, comfortably under this
+// constant's 76*2+30=182px estimate) while no longer being so conservative
+// that a legend gets rejected from a column gap (see MissionPage's
+// legendColumnGapSide) that it would actually fit in - the previous value
+// rejected a real case that had 14px of genuine leftover room to spare.
+// ITEM_ROW_HEIGHT is deliberately left untouched: it's the risky, more
+// content-dependent per-item worst-case budget, and empirically already has
+// enough slack on its own that only this stale fixed term needed correcting.
+export const LEGEND_CHROME_HEIGHT = 30;
 export const H_LEGEND_PADDING = 20; // 2x10px horizontal padding
 export const H_LEGEND_ITEM = 78; // 70px item + 8px column gap
 
@@ -66,6 +81,25 @@ export const PAGE_PX: Record<PageSize, { width: number; height: number }> = {
 // on a budget's edge, so comparisons allow a hair of slack rather than
 // rejecting an essentially-exact fit due to rounding.
 const EPS = 0.01;
+
+// Slack applied only to a REAL measured legend height (see
+// useLegendHeightProbe), not the horizontalLegendSize estimate - comparing
+// two independent Math.round()'d getBoundingClientRect() reads (the column's
+// gap and the probe's height, measured by two different components) can
+// disagree by a pixel or two purely from where each one's sub-pixel value
+// happened to round, with no real visual overlap either way. Reproduced
+// live: a real mission measured a 175px legend against a 173px gap - a
+// difference entirely inside normal rounding noise, not a genuine overflow -
+// and was wrongly rejected before this was added. The estimate path doesn't
+// need this - it already carries its own, much larger built-in safety margin.
+const MEASURED_FIT_SLACK = 6;
+
+// How close (px) the map's dragged left/right edge (see mapOffsetX below)
+// has to sit to the map+legend row's own left/right bound to count as
+// "docked" against that side - used only once the map has actually been
+// dragged (overrides.mapOffsetX set); see legendColumnGapSide's header
+// comment for the full rationale.
+const MAP_EDGE_GAP_PROXIMITY = 24;
 
 function clamp(value: number, min: number, max: number): number {
   if (max < min) return min;
@@ -157,6 +191,24 @@ export interface LayoutInput {
   diagramRows: number;
   /** getInlineTileDiagramRect(tiles) - in NATIVE (unscaled) px. */
   inlineRectNative: EmptyRect | null;
+  /** Unused vertical space at the bottom of each mission text column (see
+   * useColumnGaps) - only consulted when legendPosition is 'top': lets the
+   * legend opportunistically slot into a column's leftover space instead of
+   * its own stacked row above the map, freeing that row's height for the
+   * map. Null before the first measurement. */
+  columnGapLeft: number | null;
+  columnGapRight: number | null;
+  /** Content-box width shared by both columns (`.column { flex: 50% }` - a
+   * symmetric split, so one number covers either side). Null before the
+   * first measurement. */
+  columnWidth: number | null;
+  /** Real rendered height of a 'top' legend at `columnWidth` (see
+   * useLegendHeightProbe) - preferred over horizontalLegendSize's estimate
+   * for the column-gap fits-check below when available, since text-wrapping
+   * (and therefore real height) varies by browser/font rendering in ways no
+   * fixed formula can predict exactly. Null only for the brief window before
+   * the probe has measured (falls back to the estimate for that one render). */
+  measuredColumnGapLegendHeight: number | null;
   overrides: MissionLayoutOverrides;
 }
 
@@ -181,6 +233,22 @@ export interface LayoutResult {
   /** Clamp bounds for the legend width-resize grip. */
   legendMinWidth: number;
   legendMaxWidthBound: number;
+  /** Non-null iff the legend was opportunistically slotted into a text
+   * column's leftover space instead of its own row above the map (see the
+   * column-gap logic below) - MissionPage renders the legend as a child of
+   * that column, without edit handles, instead of inside .map-and-legend
+   * when this is set. */
+  legendColumnGapSide: 'left' | 'right' | null;
+  /** Resolved px distance of the map+legend row's left edge from the row's
+   * own left bound - overrides.mapOffsetX clamped to what the row's actual
+   * leftover width allows, or centered (half the leftover) when unset. Only
+   * ever nonzero-relevant when legendPosition is 'top' (0 for every other
+   * position - see the map move handle's render gate in MissionPage). */
+  mapOffsetX: number;
+  /** Clamp bound for the map move handle - the row's actual leftover width
+   * (0 when the map already fills the row, so the handle has nowhere useful
+   * to drag and MissionPage hides it). */
+  mapOffsetXMax: number;
 }
 
 /**
@@ -235,6 +303,10 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   const diagW = diagramCols * TILE_DIAGRAM_CHIP_PX;
   const diagH = diagramRows * TILE_DIAGRAM_CHIP_PX;
 
+  // Hoisted above legendColumnGapSide (which needs sMax for its
+  // mapOffsetX-proximity check below) - none of these three depend on the
+  // legend/diagram placement decisions, only on the page/map geometry, so
+  // computing them earlier changes nothing about their own values.
   const H = Math.max(0, availableHeight - SECTION_VERTICAL_CHROME);
   const sMin = Math.min(1, MIN_MAP_RENDER_SIZE / Math.max(nativeW, nativeH));
   // No upper cap at native resolution (1) - a small map should be allowed
@@ -242,6 +314,59 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // that CSS-scaling it up stays crisp. sMin/MIN_MAP_RENDER_SIZE is
   // unaffected - a map is never forced smaller than that floor either way.
   const sMax = Math.min(W / nativeW, H / nativeH);
+
+  // Opportunistically slot a 'top' legend into whichever mission-text
+  // column has enough leftover space instead of its own stacked row above
+  // the map - only ever considered for 'top' (the only position the user
+  // explicitly requested this for; 'bottom'/side legends are unaffected).
+  // Deliberately independent of the FINAL mapScale (computed after the
+  // scale scan below, which itself depends on this decision): the column
+  // gaps come from the text columns' own layout, which never depends on how
+  // big the map ends up.
+  const legendColumnGapSide: 'left' | 'right' | null = (() => {
+    if (legendPosition !== 'top' || !hasLegend || overrides.legendColumnGap === 'off') return null;
+    if (input.columnWidth == null) return null;
+    const required =
+      input.measuredColumnGapLegendHeight != null
+        ? Math.max(0, input.measuredColumnGapLegendHeight - MEASURED_FIT_SLACK)
+        : horizontalLegendSize(entryCount, input.columnWidth).height;
+    const leftFits = (input.columnGapLeft ?? 0) >= required - EPS;
+    const rightFits = (input.columnGapRight ?? 0) >= required - EPS;
+    if (!leftFits && !rightFits) return null;
+
+    // Once the map has been manually dragged (mapOffsetX set), which side
+    // (if any) it now sits close to takes priority over the "larger gap
+    // wins" default below - lets the user pull a narrower/square map
+    // toward whichever column's gap it should visually connect to, or pull
+    // it away from both bounds to force the classic stacked-above layout
+    // even where a gap would otherwise fit (exactly the two outcomes
+    // requested: "close enough to the gap" docks it, "not" falls back).
+    // Uses sMax (the map's absolute max size ignoring legend/diagram
+    // budget, already computed above) rather than the final solved mapW,
+    // which isn't known yet at this point - sMax is a lower bound on the
+    // true leftover-width range but is a stable, non-circular stand-in for
+    // it (the real mapW is solved *after* this decision and can only be
+    // this size or smaller in non-gap mode, never bigger, since gap mode is
+    // the only thing that lets the map grow past what the legend budget
+    // would otherwise allow).
+    if (overrides.mapOffsetX != null) {
+      const sMaxMapW = nativeW * sMax;
+      const rowLeftover = Math.max(0, W - sMaxMapW);
+      const offsetX = clamp(overrides.mapOffsetX, 0, rowLeftover);
+      const leftClose = offsetX <= MAP_EDGE_GAP_PROXIMITY + EPS;
+      const rightClose = rowLeftover - offsetX <= MAP_EDGE_GAP_PROXIMITY + EPS;
+      if (leftClose && leftFits) return 'left';
+      if (rightClose && rightFits) return 'right';
+      return null;
+    }
+
+    if (leftFits && rightFits) return (input.columnGapLeft ?? 0) >= (input.columnGapRight ?? 0) ? 'left' : 'right';
+    return leftFits ? 'left' : 'right';
+  })();
+  // Whether the legend still needs to be accounted for in the map/diagram
+  // scale-fit math below - false when it moved into a column gap, since it
+  // no longer shares the map-and-legend row's width/height budget at all.
+  const legendAffectsMapSizing = hasLegend && legendColumnGapSide === null;
 
   function inlineValid(s: number): boolean {
     if (!inlineRectNative) return false;
@@ -275,7 +400,7 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     let width = mapW + besideExtra;
     let height = mapH;
 
-    if (hasLegend) {
+    if (legendAffectsMapSizing) {
       if (legendIsSide) {
         // Always sized by the auto-fit-growth formula, ignoring
         // overrides.legendWidth - map sizing must never depend on a legend
@@ -377,7 +502,22 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   let legendMaxWidthBound = 0;
   let legendWidthOverride: number | undefined;
 
-  if (hasLegend) {
+  if (legendColumnGapSide) {
+    // Stretched to fill exactly the column's own leftover rectangle -
+    // width is the column's content-box width outright (this is real,
+    // otherwise-wasted space the column itself already owns, not an
+    // arbitrary stretch across unrelated content the way the old "legend
+    // stretches to the map's full width" behavior was - see this file's
+    // header comment on horizontalLegendSize for why that was rejected in
+    // the map-width case). Height is left to the grid's own content fit
+    // (horizontalLegendSize), already guaranteed to fit within the
+    // measured gap by legendColumnGapSide's own fits-check above.
+    const w = input.columnWidth ?? 0;
+    legendMaxWidth = w;
+    legendMaxWidthBound = w;
+    legendMinWidth = Math.min(MIN_H_LEGEND_WIDTH, w);
+    legendWidthOverride = w;
+  } else if (hasLegend) {
     if (legendIsSide) {
       const budget = sideLegendWidthBudget(mapW, besideExtra);
       legendMaxWidth = budget;
@@ -431,6 +571,20 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     }
   }
 
+  // Resolved for real display/dragging purposes now that the map's actual
+  // final size (mapW/besideExtra) is known - more accurate than the sMax
+  // approximation legendColumnGapSide used above (that one only needed to
+  // be stable and non-circular, not exact). Only meaningful for a 'top'
+  // legend (the only position the move handle applies to; see the
+  // legendColumnGapSide rationale above) - 0 for every other position, so
+  // MissionPage's inline marginLeft override never disturbs the plain
+  // `margin: 0 auto` centering the other four positions already get from
+  // print.css.
+  const rowLeftover = Math.max(0, W - mapW - besideExtra);
+  const mapOffsetX =
+    legendPosition === 'top' ? clamp(overrides.mapOffsetX ?? rowLeftover / 2, 0, rowLeftover) : 0;
+  const mapOffsetXMax = legendPosition === 'top' ? rowLeftover : 0;
+
   let diagramPosition: { x: number; y: number } | null = null;
   if (finalPlacement === 'free' && overrides.diagramPosition) {
     const maxX = Math.max(0, pageWidth - diagW);
@@ -454,5 +608,8 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     legendWidthOverride,
     legendMinWidth,
     legendMaxWidthBound,
+    legendColumnGapSide,
+    mapOffsetX,
+    mapOffsetXMax,
   };
 }

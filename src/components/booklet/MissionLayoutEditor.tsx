@@ -174,6 +174,7 @@ export function useMissionLayoutEditor({
   hasDiagram: boolean;
 }): {
   mapResizeHandle: ReactNode;
+  mapMoveHandle: ReactNode;
   legendEditHandles: ReactNode;
   onDiagramMovePointerDown: ((e: ReactPointerEvent<HTMLDivElement>) => void) | undefined;
   dropZoneOverlay: ReactNode;
@@ -210,6 +211,44 @@ export function useMissionLayoutEditor({
     }
     function handleUp(upEvent: PointerEvent) {
       throttled.flush(scaleFor(upEvent));
+      target.removeEventListener('pointermove', handleMove);
+      target.removeEventListener('pointerup', handleUp);
+      target.releasePointerCapture(e.pointerId);
+    }
+    target.addEventListener('pointermove', handleMove);
+    target.addEventListener('pointerup', handleUp);
+  }
+
+  /**
+   * Horizontal-only drag repositioning the map+legend row within its own
+   * leftover width (see missionLayout.ts's mapOffsetX/mapOffsetXMax) -
+   * unlike the diagram's free drag, this never leaves the row's flow or
+   * touches vertical position, since the only thing dragging the map is
+   * *for* is nudging it toward the left/right bound so a 'top' legend can
+   * dock against that same edge (legendColumnGapSide) - a 2D free
+   * position wouldn't add anything a 1D one doesn't already give here, and
+   * would reopen the "does this overlap the text columns" question the
+   * diagram's free placement had to solve for.
+   */
+  function handleMapMovePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const target = e.currentTarget;
+    target.setPointerCapture(e.pointerId);
+    const startOffsetX = layout.mapOffsetX;
+    const startClientX = e.clientX;
+    const maxOffsetX = layout.mapOffsetXMax;
+    const throttled = createFrameThrottled((offsetX: number) => updateMissionLayout(missionId, { mapOffsetX: offsetX }));
+
+    function offsetFor(moveEvent: PointerEvent) {
+      return Math.round(clamp(startOffsetX + (moveEvent.clientX - startClientX), 0, maxOffsetX));
+    }
+    function handleMove(moveEvent: PointerEvent) {
+      throttled.call(offsetFor(moveEvent));
+    }
+    function handleUp(upEvent: PointerEvent) {
+      throttled.flush(offsetFor(upEvent));
       target.removeEventListener('pointermove', handleMove);
       target.removeEventListener('pointerup', handleUp);
       target.releasePointerCapture(e.pointerId);
@@ -369,6 +408,18 @@ export function useMissionLayoutEditor({
     />
   );
 
+  // Only shown where dragging it can do anything: legendPosition 'top' (see
+  // missionLayout.ts's mapOffsetX gate) with actual leftover row width to
+  // move into - a map already filling the row has nowhere to go.
+  const mapMoveHandle: ReactNode =
+    legendPosition === 'top' && layout.mapOffsetXMax > 0 ? (
+      <span
+        className="layout-handle move-handle map-move-handle no-print"
+        onPointerDown={handleMapMovePointerDown}
+        onClick={(e) => e.stopPropagation()}
+      />
+    ) : null;
+
   const legendEditHandles: ReactNode = hasLegend ? (
     <>
       <span
@@ -396,5 +447,5 @@ export function useMissionLayoutEditor({
       ))
     : null;
 
-  return { mapResizeHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay };
+  return { mapResizeHandle, mapMoveHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay };
 }

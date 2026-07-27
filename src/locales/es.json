@@ -69,7 +69,11 @@
     "resetLayout": "Auto",
     "resetLayoutTooltip": "Restablecer diseño automático",
     "autosizeLegend": "Ajustar leyenda automáticamente",
-    "legendEnabled": "Leyenda"
+    "legendEnabled": "Leyenda",
+    "legendColumnGap": "Ajustar al hueco de columna",
+    "legendColumnGapTooltip": "Cuando queda espacio libre debajo de una columna de texto, permite que la leyenda superior se ubique ahí en vez de en su propia fila, para que el mapa pueda crecer en el espacio liberado",
+    "diagramEnabled": "Diagrama de losetas",
+    "diagramEnabledTooltip": "Mostrar el gráfico del diagrama de losetas requeridas en la página"
   },
   "objectives": {
     "title": "Objetivos",

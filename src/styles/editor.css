@@ -1203,6 +1203,14 @@ textarea::placeholder {
     cursor: grab;
 }
 
+/* Map move handle reuses .move-handle's look/position exactly (top-left
+   grip, hover-revealed via .map-diagram:hover .layout-handle above) - only
+   the cursor differs, since the drag is horizontal-only (see
+   handleMapMovePointerDown in MissionLayoutEditor.tsx). */
+.map-move-handle {
+    cursor: ew-resize;
+}
+
 /* The required-tiles diagram's move drag is attached to the whole
    `.tile-diagram` element itself (see TileDiagramView/
    handleDiagramMovePointerDown), not a small dedicated grip like the map/

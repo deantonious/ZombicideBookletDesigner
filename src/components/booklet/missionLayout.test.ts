@@ -14,6 +14,10 @@ function baseInput(overrides: Partial<LayoutInput> = {}): LayoutInput {
     diagramCols: 0,
     diagramRows: 0,
     inlineRectNative: null,
+    columnGapLeft: null,
+    columnGapRight: null,
+    columnWidth: null,
+    measuredColumnGapLegendHeight: null,
     overrides: {},
     ...overrides,
   };
@@ -44,12 +48,12 @@ describe('horizontalLegendSize', () => {
   it('sizes to exactly its content in a single row when all entries fit within the width budget', () => {
     // (600 - 20) / 78 = 7.4 -> 7 columns fit, but only 7 entries are needed,
     // so the box is sized to those 7 columns, not the full 600px budget.
-    expect(horizontalLegendSize(7, 600)).toEqual({ columns: 7, width: 7 * 78 + 20, height: 1 * 76 + 46 });
+    expect(horizontalLegendSize(7, 600)).toEqual({ columns: 7, width: 7 * 78 + 20, height: 1 * 76 + 30 });
   });
 
   it('wraps into more rows (capped at the width-fit column count) when entries exceed a single row', () => {
     // (300 - 20) / 78 = 3.59 -> 3 columns; 7 entries -> 3 rows.
-    expect(horizontalLegendSize(7, 300)).toEqual({ columns: 3, width: 3 * 78 + 20, height: 3 * 76 + 46 });
+    expect(horizontalLegendSize(7, 300)).toEqual({ columns: 3, width: 3 * 78 + 20, height: 3 * 76 + 30 });
   });
 
   it('returns a zero-size legend for no entries', () => {
@@ -224,7 +228,7 @@ describe('solveMissionLayout', () => {
     // map with 3 token types rendered a legend spanning the full map width).
     expect(result.legendWidthOverride).toBeDefined();
     expect(result.legendWidthOverride!).toBeLessThan(result.mapWidth);
-    expect(horizontalLegendSize(6, result.legendMaxWidth!).height).toBe(1 * 76 + 46);
+    expect(horizontalLegendSize(6, result.legendMaxWidth!).height).toBe(1 * 76 + 30);
   });
 
   it("keeps a top/bottom legend within the map's own width and height in auto mode by wrapping rows as needed (never bigger than the map)", () => {
@@ -242,7 +246,7 @@ describe('solveMissionLayout', () => {
     // the content-fit calculation is allowed to grow.
     expect(result.legendMaxWidth).toBeLessThanOrEqual(result.mapWidth + 1);
     const legend = horizontalLegendSize(12, result.legendMaxWidth!);
-    expect(legend.height).toBeGreaterThan(1 * 76 + 46); // more than a single row
+    expect(legend.height).toBeGreaterThan(1 * 76 + 30); // more than a single row
     expect(legend.height).toBeLessThanOrEqual(result.mapHeight + 1);
     expect(result.legendWidthOverride).toBeCloseTo(legend.width, 0);
   });
@@ -408,5 +412,223 @@ describe('solveMissionLayout', () => {
 
     expect(a4.mapWidth + 10 + (a4.legendWidthOverride ?? 0)).toBeLessThanOrEqual(644 + 1);
     expect(zombicide.mapWidth + 10 + (zombicide.legendWidthOverride ?? 0)).toBeLessThanOrEqual(723 + 1);
+  });
+});
+
+describe('legendColumnGapSide (top legend opportunistically slotted into a text column)', () => {
+  it('picks the larger of the two column gaps when both fit', () => {
+    // horizontalLegendSize(3, 300) needs 106px - both 150 and 130 clear
+    // that, so the larger one (left) wins.
+    const result = solveMissionLayout(
+      baseInput({ legendPosition: 'top', legendEntryCount: 3, columnGapLeft: 150, columnGapRight: 130, columnWidth: 300 }),
+    );
+    expect(result.legendColumnGapSide).toBe('left');
+    expect(result.legendWidthOverride).toBe(300);
+    expect(result.legendMaxWidth).toBe(300);
+  });
+
+  it('uses whichever single column gap actually fits when only one does', () => {
+    const result = solveMissionLayout(
+      baseInput({ legendPosition: 'top', legendEntryCount: 3, columnGapLeft: 100, columnGapRight: 130, columnWidth: 300 }),
+    );
+    expect(result.legendColumnGapSide).toBe('right');
+  });
+
+  it('falls back to the classic stacked-above-the-map row when neither column gap fits', () => {
+    const result = solveMissionLayout(
+      baseInput({ legendPosition: 'top', legendEntryCount: 3, columnGapLeft: 50, columnGapRight: 60, columnWidth: 300 }),
+    );
+    expect(result.legendColumnGapSide).toBeNull();
+    // Still renders normally via the ordinary top/bottom-legend branch.
+    expect(result.legendWidthOverride).toBeDefined();
+  });
+
+  it('respects an explicit legendColumnGap: "off" override even when a gap would otherwise fit', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        legendPosition: 'top',
+        legendEntryCount: 3,
+        columnGapLeft: 150,
+        columnGapRight: 130,
+        columnWidth: 300,
+        overrides: { legendColumnGap: 'off' },
+      }),
+    );
+    expect(result.legendColumnGapSide).toBeNull();
+  });
+
+  it('never applies to a non-top legend position', () => {
+    const result = solveMissionLayout(
+      baseInput({ legendPosition: 'right', legendEntryCount: 3, columnGapLeft: 150, columnGapRight: 130, columnWidth: 300 }),
+    );
+    expect(result.legendColumnGapSide).toBeNull();
+  });
+
+  it('prefers the real measured legend height over the horizontalLegendSize estimate when available', () => {
+    // horizontalLegendSize(5, 300) estimates 182px - a 150px gap wouldn't
+    // clear that on paper, but real rendered text can wrap shorter than the
+    // estimate assumes (see this file's header comment on the reported
+    // bug) - a measured height that actually fits must win.
+    const measuresSmaller = solveMissionLayout(
+      baseInput({
+        legendPosition: 'top',
+        legendEntryCount: 5,
+        columnWidth: 300,
+        columnGapLeft: 150,
+        columnGapRight: 0,
+        measuredColumnGapLegendHeight: 140,
+      }),
+    );
+    expect(measuresSmaller.legendColumnGapSide).toBe('left');
+
+    // The reverse also has to hold - real rendered text can also wrap
+    // TALLER than the estimate assumes (a long label wrapping to more
+    // lines than the formula budgeted for), and a too-generous estimate
+    // must not paper over a real overflow.
+    const measuresTaller = solveMissionLayout(
+      baseInput({
+        legendPosition: 'top',
+        legendEntryCount: 5,
+        columnWidth: 300,
+        columnGapLeft: 190, // clears the 182px estimate...
+        columnGapRight: 0,
+        measuredColumnGapLegendHeight: 200, // ...but not the real measured height
+      }),
+    );
+    expect(measuresTaller.legendColumnGapSide).toBeNull();
+  });
+
+  it('fits a real-world hairline case (reported bug): a 175px measured legend against a 173px gap', () => {
+    // Reproduced live from an actual browser session: entryCount 5,
+    // columnWidth 302, a real 173px gap, and a real 175px probe measurement
+    // for that exact content - a 2px difference entirely inside normal
+    // sub-pixel rounding noise between two independent getBoundingClientRect
+    // reads, not a genuine overflow. MEASURED_FIT_SLACK exists specifically
+    // to stop this from being wrongly rejected.
+    const result = solveMissionLayout(
+      baseInput({
+        legendPosition: 'top',
+        legendEntryCount: 5,
+        columnWidth: 302,
+        columnGapLeft: 10,
+        columnGapRight: 173,
+        measuredColumnGapLegendHeight: 175,
+      }),
+    );
+    expect(result.legendColumnGapSide).toBe('right');
+  });
+
+  it('falls back to the horizontalLegendSize estimate before the first real measurement lands', () => {
+    // measuredColumnGapLegendHeight is null for exactly one render (see
+    // useLegendHeightProbe) while the hidden probe hasn't measured yet -
+    // the gate must still work (via the estimate) during that window, not
+    // block column-gap placement entirely until a measurement exists.
+    const result = solveMissionLayout(
+      baseInput({
+        legendPosition: 'top',
+        legendEntryCount: 3, // horizontalLegendSize(3, 300) estimates 106px
+        columnWidth: 300,
+        columnGapLeft: 150,
+        columnGapRight: 0,
+        measuredColumnGapLegendHeight: null,
+      }),
+    );
+    expect(result.legendColumnGapSide).toBe('left');
+  });
+
+  it('lets the map render taller once the legend moves out of its own row and into a column gap', () => {
+    const shared: Partial<LayoutInput> = {
+      contentWidth: 700,
+      availableHeight: 400, // H = 360 after chrome
+      mapNativeWidth: 300,
+      mapNativeHeight: 300,
+      legendPosition: 'top',
+      legendEntryCount: 5, // horizontalLegendSize(5, 300) needs 182px
+      columnWidth: 300,
+    };
+
+    const cramped = solveMissionLayout(baseInput({ ...shared, columnGapLeft: null, columnGapRight: null }));
+    expect(cramped.legendColumnGapSide).toBeNull();
+
+    const roomy = solveMissionLayout(baseInput({ ...shared, columnGapLeft: 400, columnGapRight: 0 }));
+    expect(roomy.legendColumnGapSide).toBe('left');
+
+    // Freed from sharing the map-and-legend row's height budget with the
+    // legend, the map is allowed to grow into the space the legend used to
+    // occupy above it.
+    expect(roomy.mapHeight).toBeGreaterThan(cramped.mapHeight);
+  });
+
+  it('fits a real close-call case (reported bug): a 5-entry legend in a 189px gap at a 302px column width', () => {
+    // Reproduces the example campaign's mission 1 exactly as measured live
+    // (Playwright): legendEntryCount 5, a genuine ~302px column width, and
+    // a real 189px leftover gap in the right column - the previous
+    // LEGEND_CHROME_HEIGHT (46) put horizontalLegendSize's estimate at
+    // 198px, 9px over budget, so this case wrongly fell back to the
+    // stacked-above-map layout despite there being real (measured: the
+    // actual rendered legend was 175px tall) room to spare.
+    const result = solveMissionLayout(
+      baseInput({ legendPosition: 'top', legendEntryCount: 5, columnGapLeft: 10, columnGapRight: 189, columnWidth: 302 }),
+    );
+    expect(result.legendColumnGapSide).toBe('right');
+  });
+});
+
+describe('mapOffsetX (dragging the map to control column-gap docking)', () => {
+  // Portrait map (height-bound, not width-bound) on a wide page so there's
+  // real leftover row width to drag into: sMax = min(700/300, H/600) with
+  // H=600 -> sMax=1, sMaxMapW=300, rowLeftover=700-300=400.
+  const shared: Partial<LayoutInput> = {
+    contentWidth: 700,
+    availableHeight: 640, // H = 600 after SECTION_VERTICAL_CHROME
+    mapNativeWidth: 300,
+    mapNativeHeight: 600,
+    legendPosition: 'top',
+    legendEntryCount: 3, // horizontalLegendSize(3, 300) needs 106px - both gaps below clear it
+    columnWidth: 300,
+    columnGapLeft: 200,
+    columnGapRight: 200,
+  };
+
+  it('docks left once the map is dragged close enough to the row\'s left bound', () => {
+    const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapOffsetX: 10 } }));
+    expect(result.legendColumnGapSide).toBe('left');
+  });
+
+  it('docks right once the map is dragged close enough to the row\'s right bound', () => {
+    // rowLeftover(400) - offset(390) = 10, within MAP_EDGE_GAP_PROXIMITY.
+    const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapOffsetX: 390 } }));
+    expect(result.legendColumnGapSide).toBe('right');
+  });
+
+  it('falls back to no-gap mode when the map is dragged away from both bounds, even though both gaps fit', () => {
+    const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapOffsetX: 200 } }));
+    expect(result.legendColumnGapSide).toBeNull();
+  });
+
+  it('keeps the default larger-gap-wins behavior when the map has never been dragged', () => {
+    const result = solveMissionLayout(baseInput({ ...shared, columnGapLeft: 250, columnGapRight: 200 }));
+    expect(result.legendColumnGapSide).toBe('left');
+  });
+
+  it('resolves mapOffsetX/mapOffsetXMax from the actual solved map size once docked', () => {
+    // legendColumnGapSide is non-null here, so the legend no longer shares
+    // the map's sizing budget - mapW solves out to exactly sMaxMapW (300),
+    // making rowLeftover exactly 700 - 300 = 400.
+    const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapOffsetX: 10 } }));
+    expect(result.mapOffsetX).toBe(10);
+    expect(result.mapOffsetXMax).toBe(400);
+  });
+
+  it('defaults mapOffsetX to centered (half the leftover) when undragged', () => {
+    const result = solveMissionLayout(baseInput({ ...shared, columnGapLeft: 250, columnGapRight: 200 }));
+    expect(result.mapOffsetX).toBe(200);
+    expect(result.mapOffsetXMax).toBe(400);
+  });
+
+  it('is a no-op (0/0) for every legend position other than top', () => {
+    const result = solveMissionLayout(baseInput({ ...shared, legendPosition: 'right', legendEntryCount: 0 }));
+    expect(result.mapOffsetX).toBe(0);
+    expect(result.mapOffsetXMax).toBe(0);
   });
 });

@@ -69,7 +69,11 @@
     "resetLayout": "Auto",
     "resetLayoutTooltip": "Reset layout to auto",
     "autosizeLegend": "Autosize legend",
-    "legendEnabled": "Legend"
+    "legendEnabled": "Legend",
+    "legendColumnGap": "Fit in column gap",
+    "legendColumnGapTooltip": "When there's leftover space below a text column, let the top legend sit there instead of its own row, so the map can grow into the freed space",
+    "diagramEnabled": "Tile diagram",
+    "diagramEnabledTooltip": "Show the required-tiles diagram graphic on the page"
   },
   "objectives": {
     "title": "Objectives",

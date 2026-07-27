@@ -71,6 +71,32 @@
 .page .column {
     flex: 50%;
     padding: 10px;
+    position: relative;
+}
+
+/* Opportunistic 'top'-legend-in-column-gap placement (see missionLayout.ts's
+   legendColumnGapSide) - a .token-legend rendered directly inside a .column
+   (MissionPage) instead of inside .map-and-legend anchors flush to that
+   column's own bottom-left, i.e. exactly where the column's stretched box
+   ends - which is also exactly where .mission-map-section begins, so this
+   needs no extra positioning to read as "connected to the top of the map".
+   left/bottom:0 resolve against the column's own padding box (position:
+   relative above establishes that as the containing block), matching where
+   the column's normal text content already starts/ends - no need to also
+   account for the column's own 10px padding by hand. Scoped to a direct
+   child so this never touches the normal .map-and-legend-nested legend. */
+.page .column > .token-legend {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    /* Empirically-tuned nudge, not derived from a formula: a square/narrow
+       map centered in its own row doesn't align flush with the column's own
+       left edge (see the map move-handle in MissionLayoutEditor, which lets
+       the map itself be dragged toward this same edge), so without this the
+       docked legend reads as slightly disconnected from the map's corner
+       below it. */
+    margin-left: 10px;
+    margin-bottom: -10px;
 }
 
 .mission-map-section {

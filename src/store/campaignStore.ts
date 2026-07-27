@@ -74,7 +74,10 @@ interface CampaignStoreState {
   updateMissionMeta: (
     missionId: string,
     patch: Partial<
-      Pick<Mission, 'name' | 'difficulty' | 'survivors' | 'duration' | 'description' | 'legendPosition' | 'legendEnabled'>
+      Pick<
+        Mission,
+        'name' | 'difficulty' | 'survivors' | 'duration' | 'description' | 'legendPosition' | 'legendEnabled' | 'diagramEnabled'
+      >
     >,
   ) => void;
   updateMissionLayout: (missionId: string, patch: Partial<MissionLayoutOverrides>) => void;

@@ -69,7 +69,11 @@
     "resetLayout": "Auto",
     "resetLayoutTooltip": "Réinitialiser la disposition automatique",
     "autosizeLegend": "Ajuster la légende automatiquement",
-    "legendEnabled": "Légende"
+    "legendEnabled": "Légende",
+    "legendColumnGap": "Utiliser l'espace de colonne",
+    "legendColumnGapTooltip": "Lorsqu'il reste de l'espace sous une colonne de texte, permet à la légende du haut de s'y placer au lieu d'occuper sa propre ligne, afin que la carte puisse s'agrandir dans l'espace libéré",
+    "diagramEnabled": "Diagramme de tuiles",
+    "diagramEnabledTooltip": "Afficher le graphique du diagramme des tuiles requises sur la page"
   },
   "objectives": {
     "title": "Objectifs",
