@@ -41,6 +41,48 @@ function round3(value: number): number {
   return Math.round(value * 1000) / 1000;
 }
 
+/**
+ * Coalesces a live-drag callback to at most once per animation frame. A
+ * mouse/trackpad fires `pointermove` far faster than the display repaints
+ * (especially high-poll-rate mice - 250-1000Hz is common), and every one of
+ * these drags writes straight to the campaign store on each move, which
+ * re-runs solveMissionLayout's 100-step scale scan and re-renders the whole
+ * mission page - doing that on every raw event visibly lagged the drag
+ * (reported for the required-tiles diagram, which is the heaviest of the
+ * three: it flips diagramPlacement to 'free' and remounts into a new DOM
+ * position on the very first move). `call` always keeps only the latest
+ * pointer position and applies it on the next frame; `flush` (used on
+ * pointerup) drops any pending frame and applies the final position
+ * immediately, so a fast release can never leave the visible state one
+ * frame stale.
+ */
+function createFrameThrottled<A extends unknown[]>(fn: (...args: A) => void) {
+  let rafId: number | null = null;
+  let pending: A | null = null;
+  function run() {
+    rafId = null;
+    if (pending) {
+      const args = pending;
+      pending = null;
+      fn(...args);
+    }
+  }
+  return {
+    call(...args: A) {
+      pending = args;
+      if (rafId == null) rafId = requestAnimationFrame(run);
+    },
+    flush(...args: A) {
+      if (rafId != null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      pending = null;
+      fn(...args);
+    },
+  };
+}
+
 function pointInRect(x: number, y: number, rect: Rect): boolean {
   return x >= rect.left && x <= rect.left + rect.width && y >= rect.top && y <= rect.top + rect.height;
 }
@@ -133,7 +175,7 @@ export function useMissionLayoutEditor({
 }): {
   mapResizeHandle: ReactNode;
   legendEditHandles: ReactNode;
-  diagramEditHandle: ReactNode;
+  onDiagramMovePointerDown: ((e: ReactPointerEvent<HTMLDivElement>) => void) | undefined;
   dropZoneOverlay: ReactNode;
 } {
   const updateMissionLayout = useCampaignStore((s) => s.updateMissionLayout);
@@ -157,13 +199,17 @@ export function useMissionLayoutEditor({
     const corner = { x: pageBox.left + mapRect.left, y: pageBox.top + mapRect.top };
     const startDist = Math.hypot(e.clientX - corner.x, e.clientY - corner.y) || 1;
     const startScale = layout.mapScale;
+    const throttled = createFrameThrottled((scale: number) => updateMissionLayout(missionId, { mapScale: scale }));
 
-    function handleMove(moveEvent: PointerEvent) {
+    function scaleFor(moveEvent: PointerEvent) {
       const dist = Math.hypot(moveEvent.clientX - corner.x, moveEvent.clientY - corner.y);
-      const next = clamp(startScale * (dist / startDist), layout.minMapScale, layout.maxMapScale);
-      updateMissionLayout(missionId, { mapScale: round3(next) });
+      return round3(clamp(startScale * (dist / startDist), layout.minMapScale, layout.maxMapScale));
     }
-    function handleUp() {
+    function handleMove(moveEvent: PointerEvent) {
+      throttled.call(scaleFor(moveEvent));
+    }
+    function handleUp(upEvent: PointerEvent) {
+      throttled.flush(scaleFor(upEvent));
       target.removeEventListener('pointermove', handleMove);
       target.removeEventListener('pointerup', handleUp);
       target.releasePointerCapture(e.pointerId);
@@ -185,13 +231,17 @@ export function useMissionLayoutEditor({
     // left widens it there, the opposite sign from every other position,
     // where the outer edge is on the right.
     const sign = legendPosition === 'left' ? -1 : 1;
+    const throttled = createFrameThrottled((width: number) => updateMissionLayout(missionId, { legendWidth: width }));
 
-    function handleMove(moveEvent: PointerEvent) {
+    function widthFor(moveEvent: PointerEvent) {
       const dx = (moveEvent.clientX - startX) * sign;
-      const next = clamp(startWidth + dx, layout.legendMinWidth, layout.legendMaxWidthBound);
-      updateMissionLayout(missionId, { legendWidth: Math.round(next) });
+      return Math.round(clamp(startWidth + dx, layout.legendMinWidth, layout.legendMaxWidthBound));
     }
-    function handleUp() {
+    function handleMove(moveEvent: PointerEvent) {
+      throttled.call(widthFor(moveEvent));
+    }
+    function handleUp(upEvent: PointerEvent) {
+      throttled.flush(widthFor(upEvent));
       target.removeEventListener('pointermove', handleMove);
       target.removeEventListener('pointerup', handleUp);
       target.releasePointerCapture(e.pointerId);
@@ -237,15 +287,37 @@ export function useMissionLayoutEditor({
    * diagram detaches from the flow the instant this starts (see
    * missionLayout.ts: overrides.diagramPosition always wins once set) and
    * follows the pointer 1:1 from then on, live on every pointermove.
+   *
+   * Attached directly to `.tile-diagram` itself (see TileDiagramView),
+   * not a small dedicated grip element - the whole diagram is the drag
+   * target, discoverable via the hover-revealed drag icon + grab cursor
+   * (see .tile-diagram-draggable in editor.css) rather than a tiny corner
+   * dot that used to get lost/covered on some placements.
+   *
+   * Unlike every other handler in this file, this one deliberately does
+   * NOT attach its move/up listeners to `target` (the diagram element) or
+   * rely on setPointerCapture to keep receiving events. The first
+   * pointermove's store write flips layout.diagramPlacement to 'free' (see
+   * above), which makes MissionPage render the diagram (and this same
+   * handler's element) inside a brand-new `.tile-diagram-free` wrapper
+   * instead of its previous above/beside/inline spot - a different
+   * position in the React tree, so React unmounts the old diagram DOM node
+   * and mounts a new one. The old node's pointer capture is silently
+   * released the instant it's removed from the document (per the Pointer
+   * Capture spec), and target-scoped listeners on that now-detached node
+   * never fire again - the drag would visibly stop following the cursor
+   * after the very first move, only to work again on a fresh pointerdown
+   * (which now starts already-'free', so no further remount happens
+   * mid-gesture). Listening on `window` instead survives the remount
+   * because it was never tied to the specific node in the first place.
    */
-  function handleDiagramMovePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
+  function handleDiagramMovePointerDown(e: ReactPointerEvent<HTMLDivElement>) {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
     const target = e.currentTarget;
     const pageEl = pageRef.current;
     if (!pageEl) return;
-    target.setPointerCapture(e.pointerId);
     const pageBox = pageEl.getBoundingClientRect();
 
     // Already free: its stored position is the authoritative start point.
@@ -258,9 +330,9 @@ export function useMissionLayoutEditor({
       startX = layout.diagramPosition.x;
       startY = layout.diagramPosition.y;
     } else {
-      const diagramBox = target.closest('.tile-diagram')?.getBoundingClientRect();
-      startX = diagramBox ? diagramBox.left - pageBox.left : 0;
-      startY = diagramBox ? diagramBox.top - pageBox.top : 0;
+      const diagramBox = target.getBoundingClientRect();
+      startX = diagramBox.left - pageBox.left;
+      startY = diagramBox.top - pageBox.top;
     }
     const startClientX = e.clientX;
     const startClientY = e.clientY;
@@ -268,19 +340,25 @@ export function useMissionLayoutEditor({
     const diagH = layoutInput.diagramRows * TILE_DIAGRAM_CHIP_PX;
     const maxX = Math.max(0, layoutInput.pageWidth - diagW);
     const maxY = Math.max(0, layoutInput.pageHeight - diagH);
+    const throttled = createFrameThrottled((x: number, y: number) =>
+      updateMissionLayout(missionId, { diagramPosition: { x, y } }),
+    );
 
+    function positionFor(moveEvent: PointerEvent): [number, number] {
+      const x = Math.round(clamp(startX + (moveEvent.clientX - startClientX), 0, maxX));
+      const y = Math.round(clamp(startY + (moveEvent.clientY - startClientY), 0, maxY));
+      return [x, y];
+    }
     function handleMove(moveEvent: PointerEvent) {
-      const x = clamp(startX + (moveEvent.clientX - startClientX), 0, maxX);
-      const y = clamp(startY + (moveEvent.clientY - startClientY), 0, maxY);
-      updateMissionLayout(missionId, { diagramPosition: { x: Math.round(x), y: Math.round(y) } });
+      throttled.call(...positionFor(moveEvent));
     }
-    function handleUp() {
-      target.removeEventListener('pointermove', handleMove);
-      target.removeEventListener('pointerup', handleUp);
-      target.releasePointerCapture(e.pointerId);
+    function handleUp(upEvent: PointerEvent) {
+      throttled.flush(...positionFor(upEvent));
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
     }
-    target.addEventListener('pointermove', handleMove);
-    target.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
   }
 
   const mapResizeHandle: ReactNode = (
@@ -306,13 +384,7 @@ export function useMissionLayoutEditor({
     </>
   ) : null;
 
-  const diagramEditHandle: ReactNode = hasDiagram ? (
-    <span
-      className="layout-handle move-handle no-print"
-      onPointerDown={handleDiagramMovePointerDown}
-      onClick={(e) => e.stopPropagation()}
-    />
-  ) : null;
+  const onDiagramMovePointerDown = hasDiagram ? handleDiagramMovePointerDown : undefined;
 
   const dropZoneOverlay: ReactNode = activeDrag
     ? activeDrag.zones.map((zone) => (
@@ -324,5 +396,5 @@ export function useMissionLayoutEditor({
       ))
     : null;
 
-  return { mapResizeHandle, legendEditHandles, diagramEditHandle, dropZoneOverlay };
+  return { mapResizeHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay };
 }

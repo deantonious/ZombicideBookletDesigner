@@ -25,6 +25,7 @@ export function ResetLayoutButton({ missionId }: { missionId: string }) {
       className="btn btn-compact"
       disabled={isAlreadyAuto}
       onClick={() => resetMissionLayout(missionId)}
+      title={t('mission.resetLayoutTooltip')}
     >
       {t('mission.resetLayout')}
     </button>

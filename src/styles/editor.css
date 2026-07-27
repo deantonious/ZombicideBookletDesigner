@@ -297,6 +297,30 @@ textarea::placeholder {
     justify-content: flex-end;
 }
 
+/* The Legend Position/Autosize/Reset controls sit in the map editor
+   modal's footer bar alongside Clear/Delete Selected (see MapEditModal) -
+   .input-group's default 10px margin was tuned for a standalone form row,
+   not a compact single-line footer where the surrounding .modal-footer
+   already provides its own padding/gap. */
+.map-footer-legend-controls {
+    align-items: flex-end;
+    gap: 0.5em;
+}
+
+.map-footer-legend-controls .input-group {
+    margin: 0;
+}
+
+/* The Legend toggle's wrapping .input-group is the only tall-content item
+   left in this row (Reset/Autosize are now plain buttons, not .input-group
+   children) - .map-footer-legend-controls' align-items: flex-end (tuned for
+   bottom-aligning buttons against the group's own baseline) left it sitting
+   low instead of level with the buttons beside it. align-self overrides
+   that just for this one flex item. */
+.map-footer-legend-controls .reset-layout-group {
+    align-self: center;
+}
+
 .input-group label {
     font-size: 12pt;
     font-weight: bold;
@@ -478,10 +502,24 @@ textarea::placeholder {
     margin: 5px 10px;
 }
 
+/* Fixed-width left column (see .map-editor-body) - roughly 2 tile
+   thumbnails wide: 2 * (128px art + 20px .selectable-tile margin) + 4px
+   gap between them = 300px content, plus ~17px worst-case scrollbar and a
+   little slack = 330px. (An earlier version targeted 3 columns at 460px,
+   but that content width - 452px needed, minus the scrollbar - landed just
+   under what 3 needs and silently wrapped to 2 anyway; sized directly for
+   2 here instead of guessing at a 3-column width with headroom.) flex:
+   none keeps it from growing/shrinking with the canvas column beside it -
+   a rigid browsing rail, not a proportional split. min-height: 0 lets
+   .tile-selector-panel's own flex: 1 below actually shrink to fit the
+   column's height instead of pushing it taller. */
 .tile-picker {
     display: flex;
     flex-direction: column;
+    flex: none;
+    width: 330px;
     gap: 8px;
+    min-height: 0;
 }
 
 .tile-picker-tabs {
@@ -511,12 +549,33 @@ textarea::placeholder {
     color: #fecc00;
 }
 
+/* Fills whatever's left of the column's height below the tabs (the tabs
+   row is content-sized, not flex, so this is effectively "the rest of the
+   left column") - the map editor is now a two-column layout (see
+   .map-editor-body), so this browser panel no longer competes with the
+   canvas for vertical space the way it did in the old stacked layout. */
+.tile-selector-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tile-selector-heading {
+    font-family: 'Overpass';
+    font-size: 8pt;
+    text-transform: uppercase;
+    font-variation-settings: 'wght' 900;
+    color: #555;
+    margin: 0 0 2px 2px;
+}
+
 .tile-selector {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    max-height: 320px;
-    overflow-y: auto;
 }
 
 .tile-selector img {
@@ -526,14 +585,21 @@ textarea::placeholder {
     background: #e8e8e8;
 }
 
+.tile-selector img.token-thumb {
+    width: 64px;
+    height: 64px;
+}
+
+/* Placement is drag-and-drop onto the canvas (see MapEditor's handleDrop),
+   not a click - grab cursor signals "pick this up", not "click this". */
 .tile-selector img:hover {
     filter: brightness(0.6);
-    cursor: pointer;
+    cursor: grab;
 }
 
 .tile-selector img.active {
     filter: brightness(0.6);
-    cursor: pointer;
+    cursor: grab;
 }
 
 .tile-selector::-webkit-scrollbar {
@@ -592,10 +658,86 @@ textarea::placeholder {
     min-width: 0;
 }
 
-.map-editor-body {
+/* .modal-body is shared chrome across every modal (plain `display: block`,
+   see CLAUDE.md) - this modifier, only applied by MapEditModal, turns it
+   into a flex column instead so .map-editor-body's `flex: 1 1 auto` below
+   can claim modal-body's real remaining space. A plain `height: 100%` on
+   map-editor-body was tried first and silently no-ops here: modal-body's
+   own height *is* definite post-flex-layout (it's a flex item of
+   .modal-panel), but that resolved height doesn't count as "specified"
+   for a `display: block` child's percentage-height resolution the way it
+   does for a flex child's `flex-grow` - confirmed via a throwaway
+   Playwright measurement showing map-editor-body sizing to its full
+   content height (1227px) instead of modal-body's available 733px.
+   Nesting flex columns instead sidesteps the quirk entirely. */
+.modal-body.map-edit-modal-body {
     display: flex;
     flex-direction: column;
-    gap: 1em;
+    min-height: 0;
+}
+
+/* Two columns inside the map editor modal's body: TilePicker (left, fixed
+   width - see .tile-picker) and the canvas viewport (right, flex: 1 -
+   takes whatever width is left), with the buttons/legend controls row
+   living in .modal-footer outside this element entirely (see
+   MapEditModal). align-items: stretch (the flex default) is what gives
+   .tile-picker a definite height equal to this row's own height, which is
+   what lets .tile-selector-panel's flex: 1 inside it fill the column
+   instead of just sizing to its content. */
+.map-editor-body {
+    display: flex;
+    flex-direction: row;
+    flex: 1 1 auto;
+    gap: 0.75em;
+    min-height: 0;
+}
+
+/* Right column: fits the fixed-resolution Fabric canvas (see MapEditor's
+   NATIVE_CANVAS_SIZE) to whatever's left beside the browser column -
+   shrinks on a short/narrow modal, never grows past native resolution (see
+   MapEditor's canvasScale). min-width: 0 lets it actually shrink below the
+   canvas's intrinsic size instead of forcing the row wider than the modal
+   (the default flex min-width is auto, i.e. "at least my content's size").
+   overflow: hidden is a sub-pixel-rounding safety net, not load-bearing -
+   the scale-box's own width/height are set in JS to exactly match the
+   scaled footprint. */
+.map-canvas-viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Drag-and-drop target feedback (see MapEditor's isDragOver/handleDrop) -
+   a dashed highlight while a picker thumbnail is being dragged over the
+   canvas column, echoing .layout-drop-zone's look elsewhere in the app. */
+.map-canvas-viewport.drag-over {
+    outline: 3px dashed #4590b0;
+    outline-offset: -3px;
+    background: rgba(69, 144, 176, 0.08);
+}
+
+.map-canvas-scale-box {
+    position: relative;
+}
+
+/* Fabric wraps the <canvas> passed to it in its own auto-generated
+   `.canvas-container` div (replacing the original element in place, then
+   appending the lower+upper canvases inside it) - this targets that
+   wrapper, not the canvas element itself, so both stacked canvases scale
+   together. transform-origin: top left matches the scale-box's own
+   width/height (NATIVE_CANVAS_SIZE * scale), so the scaled box exactly
+   fills its container with no leftover gap on any side. Fabric's own
+   pointer-position math already divides by the canvas element's
+   getBoundingClientRect() size (which reflects this transform), so
+   clicking/dragging/rotating stay accurate at any scale - see MapEditor's
+   canvasScale comment. */
+.map-canvas-scale-box > .canvas-container {
+    transform: scale(var(--zcb-canvas-scale, 1));
+    transform-origin: top left;
 }
 
 .empty-hint {
@@ -683,6 +825,18 @@ textarea::placeholder {
     box-shadow: 0 0 1em rgba(0, 0, 0, 0.5);
 }
 
+/* Fixed 70% viewport height, instead of the plain .modal-panel's
+   shrink-to-fit-content-up-to-100% - the map editor's two-column browser +
+   canvas benefits from a large, *consistent* working area regardless of
+   how tall its content happens to be, rather than a modal that changes
+   size as tiles/tokens are added. Still just as "definite" a height for
+   the nested flex chain below (.map-edit-modal-body/.map-editor-body/
+   .map-canvas-viewport) as the plain max-height-clamped case was - see
+   .modal-body.map-edit-modal-body's comment. */
+.modal-panel.map-edit-modal-panel {
+    height: 70vh;
+}
+
 .modal-header {
     flex: none;
     background: #000;
@@ -703,10 +857,17 @@ textarea::placeholder {
     padding: 1em;
 }
 
+/* align-items: flex-end (not the flex default, stretch, and not center) -
+   bottom-aligns every item's own box on one common baseline, same
+   reasoning as .modal-footer-start below: the map editor's footer mixes
+   plain buttons with the taller Legend Position group (label + select
+   box), and flex-end is what makes their bottom edges land on the same
+   line instead of each item's *center* landing on the same line (which
+   would leave the taller group hanging further down than the buttons). */
 .modal-footer {
     flex: none;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: flex-end;
     gap: 0.5em;
     padding: 0.75em 1em;
@@ -714,10 +875,36 @@ textarea::placeholder {
     background: #fff;
 }
 
+/* align-items: flex-end (not the flex default, stretch, and not center) -
+   without it, the plain Clear/Delete Selected .btn siblings either stretch
+   to match the taller legend-controls group's height (default: stretch),
+   or vertically center against it (center) - centering looks almost right
+   but leaves the shorter buttons' bottom edges sitting visibly above the
+   taller group's, since centering aligns midpoints, not baselines.
+   flex-end bottom-aligns everything on one line instead. */
 .modal-footer-start {
     display: flex;
+    align-items: flex-end;
     gap: 0.5em;
     margin-right: auto;
+}
+
+/* Normalizes every actual <button> in the map editor's footer (Clear/
+   Delete Selected/Autosize Legend/Reset Layout/Done) to one consistent
+   size, regardless of whether the shared component behind it uses the
+   plain .btn size or the smaller .btn-compact variant elsewhere (Autosize/
+   Reset Layout are also used in MissionSettingsForm's sidebar, where
+   .btn-compact's smaller size is still correct - this selector's higher
+   specificity only overrides them here, scoped by the .modal-footer
+   ancestor). white-space: nowrap keeps a long translated label
+   (e.g. Spanish "ELIMINAR SELECCIÓN") from wrapping to a second line,
+   which was the actual source of "different size buttons" - a wrapped
+   button is taller than every single-line sibling next to it. */
+.modal-footer .btn {
+    margin: 0;
+    padding: 6px 14px;
+    font-size: 9pt;
+    white-space: nowrap;
 }
 
 .changelog-panel {
@@ -980,8 +1167,7 @@ textarea::placeholder {
 }
 
 .map-diagram:hover .layout-handle,
-.token-legend:hover .layout-handle,
-.tile-diagram:hover .layout-handle {
+.token-legend:hover .layout-handle {
     opacity: 1;
 }
 
@@ -1015,6 +1201,55 @@ textarea::placeholder {
     top: -7px;
     left: -7px;
     cursor: grab;
+}
+
+/* The required-tiles diagram's move drag is attached to the whole
+   `.tile-diagram` element itself (see TileDiagramView/
+   handleDiagramMovePointerDown), not a small dedicated grip like the map/
+   legend handles above - grab cursor over the entire diagram signals it's
+   draggable from anywhere, and the drag icon below (hover-revealed, same
+   as .layout-handle) confirms it at the point the user's about to click. */
+.tile-diagram-draggable {
+    cursor: grab;
+}
+
+.tile-diagram-draggable:active {
+    cursor: grabbing;
+}
+
+.tile-diagram-drag-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    /* Purely a hover affordance - the drag itself is a pointerdown handler
+       on .tile-diagram itself, not this icon, so it must never intercept
+       the pointer event meant for its parent. */
+    pointer-events: none;
+}
+
+.tile-diagram-draggable:hover .tile-diagram-drag-icon {
+    opacity: 1;
+}
+
+.tile-diagram-drag-icon::before {
+    content: '';
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(69, 144, 176, 0.85);
+    /* Material Design's "open_with" (4-way move) glyph, inlined rather than
+       an emoji/webfont character - crisp and consistent across browsers/OS,
+       same reasoning as the tiled-SVG triangle strips in the legend (see
+       CLAUDE.md's Legend section). */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M13,6V11H18V7.75L22.25,12L18,16.25V13H13V18H16.25L12,22.25L7.75,18H11V13H6V16.25L1.75,12L6,7.75V11H11V6H7.75L12,1.75L16.25,6H13Z'/%3E%3C/svg%3E");
+    background-size: 18px 18px;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
 }
 
 .layout-drop-zone {

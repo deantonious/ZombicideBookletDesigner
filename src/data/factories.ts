@@ -50,6 +50,7 @@ export function createMission(overrides: Partial<Mission> = {}): Mission {
     bloodStains: [],
     artworks: [],
     legendPosition: 'auto',
+    legendEnabled: true,
     layout: {},
     ...overrides,
   };

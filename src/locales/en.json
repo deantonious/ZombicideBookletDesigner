@@ -66,8 +66,10 @@
     "legendPositionRight": "Right",
     "legendPositionBottom": "Bottom",
     "legendPositionLeft": "Left",
-    "resetLayout": "Reset layout to auto",
-    "autosizeLegend": "Autosize legend"
+    "resetLayout": "Auto",
+    "resetLayoutTooltip": "Reset layout to auto",
+    "autosizeLegend": "Autosize legend",
+    "legendEnabled": "Legend"
   },
   "objectives": {
     "title": "Objectives",
@@ -126,6 +128,12 @@
     "categoryObjectives": "Objective Cards",
     "categorySurvivors": "Survivors",
     "categoryZombies": "Zombies",
+    "expansionBase": "Base Game",
+    "expansionZC": "Washington Z.C.",
+    "expansionFH": "Fort Hendrix",
+    "expansionRio": "Rio Z Janeiro",
+    "expansionPariz": "Pariz",
+    "expansionCBE2": "Comic Book Extras Vol. 2",
     "objectiveCard": "Objective Card {n}",
     "names": {
       "Door-Closed-Blue": "Closed Door (Blue)",
@@ -156,7 +164,17 @@
       "Zombie-Fatty": "Fatty",
       "Zombie-Runner": "Runner",
       "Zombie-Shooter": "Shooter",
-      "Zombie-Walker": "Walker"
+      "Zombie-Walker": "Walker",
+      "Survivor-LorantBearn": "Lorant Bearn",
+      "Exploration": "Exploration Token",
+      "Guillotine": "Guillotine",
+      "Trapdoor": "Trapdoor",
+      "Tree": "Tree",
+      "Surprise Spawns": "Surprise Spawns",
+      "ImprovisedGate-Front": "Improvised Gate (Front)",
+      "ImprovisedGate-Back": "Improvised Gate (Back)",
+      "WallBroken-Front": "Broken Wall (Front)",
+      "WallBroken-Back": "Broken Wall (Back)"
     }
   }
 }

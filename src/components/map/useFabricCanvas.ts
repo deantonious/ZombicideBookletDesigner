@@ -8,6 +8,17 @@ import type { PlacedTile, TileRotation } from '../../data/types';
 
 export { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS };
 
+// Visual-only magnification of the editor canvas - every stored coordinate
+// (tile.gridX/gridY, token.x/y, GRID_SIZE itself) stays in the original
+// MAP_CANVAS_SIZE "world" space that the store/print output share; this
+// only scales what's rendered on screen via Fabric's viewport zoom, so
+// nothing outside the editor (TilePicker's cascade math, print/diagram
+// rendering) needs to know about it. Placed tiles/tokens were hard to work
+// with at native 128px/cell - see MapEditor's <canvas> width/height, which
+// must be pre-sized to the zoomed dimensions to avoid a flash of the
+// smaller canvas before this effect runs.
+export const EDITOR_ZOOM = 1.5;
+
 type ObjectKind = 'tile' | 'token';
 type ManagedObject = FabricObject & { zcbId: string; zcbKind: ObjectKind };
 
@@ -28,6 +39,70 @@ const CONTROL_VISIBILITY = {
   bl: false, br: false, tl: false, tr: false,
   mtr: true,
 };
+
+// Rotation is reachable only through a dedicated icon control, not by
+// grabbing the object's center or any edge - two earlier approaches both
+// had reachability problems: Fabric's default top-center handle (40px above
+// the object's own top edge) renders off-canvas entirely for a tile/token
+// near row 0, under the TilePicker panel stacked above the canvas in the
+// DOM; moving it to the object's own center fixed reachability but put the
+// handle's hit area exactly where a user naturally grabs to *move* the
+// object, so dragging from the middle would frequently rotate by accident
+// instead (the reported bug). A small drawn icon anchored to a corner
+// avoids both: it's never near the object's center, and (being anchored to
+// the object's own corner rather than a fixed canvas-space offset) it moves
+// with the object instead of ever landing off-canvas. Drawn as a red circle
+// with a white circular-arrow glyph (matching SELECTION_STYLE's red/white)
+// rather than Fabric's default square/circle corner marker, so it reads as
+// a distinct "spin this" button rather than just another resize handle -
+// especially important since every other corner/edge control stays hidden
+// (see CONTROL_VISIBILITY) and this is the only one left.
+const ROTATE_ICON_RADIUS = 11;
+const ROTATE_ICON_GLYPH = '↻'; // CLOCKWISE OPEN CIRCLE ARROW
+
+function styleRotationControl(obj: ManagedObject, kind: ObjectKind) {
+  const mtr = obj.controls.mtr;
+  mtr.render = function (ctx, left, top) {
+    ctx.save();
+    ctx.translate(left, top);
+    ctx.beginPath();
+    ctx.arc(0, 0, ROTATE_ICON_RADIUS, 0, Math.PI * 2);
+    ctx.fillStyle = '#ed1c24';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#fff';
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = `${Math.round(ROTATE_ICON_RADIUS * 1.3)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(ROTATE_ICON_GLYPH, 0, 1);
+    ctx.restore();
+  };
+  mtr.sizeX = ROTATE_ICON_RADIUS * 2;
+  mtr.sizeY = ROTATE_ICON_RADIUS * 2;
+  mtr.touchSizeX = ROTATE_ICON_RADIUS * 2.4;
+  mtr.touchSizeY = ROTATE_ICON_RADIUS * 2.4;
+  // Top-right corner for both kinds - only the offset direction differs.
+  mtr.x = 0.5;
+  mtr.y = -0.5;
+  if (kind === 'tile') {
+    // Inset from the corner, inside the tile's own art - it reads as a
+    // button sitting on the tile rather than a detached marker, and no
+    // leash line is needed since it's visibly part of the tile already.
+    mtr.offsetX = -ROTATE_ICON_RADIUS - 4;
+    mtr.offsetY = ROTATE_ICON_RADIUS + 4;
+    mtr.withConnection = false;
+  } else {
+    // Tokens are small enough that an inset icon like the tile's would
+    // either cover most of the token or land past its own center - placed
+    // just outside the corner instead, with a leash line back to the
+    // token so the detached icon still reads as belonging to it.
+    mtr.offsetX = ROTATE_ICON_RADIUS + 4;
+    mtr.offsetY = -ROTATE_ICON_RADIUS - 4;
+    mtr.withConnection = true;
+  }
+}
 
 function normalizeRotation(angle: number): TileRotation {
   const snapped = Math.round(angle / 90) * 90;
@@ -62,9 +137,10 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
     const objects = objectsRef.current;
     const canvas = new Canvas(canvasEl, {
       selection: false,
-      width: MAP_CANVAS_SIZE,
-      height: MAP_CANVAS_SIZE,
+      width: MAP_CANVAS_SIZE * EDITOR_ZOOM,
+      height: MAP_CANVAS_SIZE * EDITOR_ZOOM,
     });
+    canvas.setZoom(EDITOR_ZOOM);
     canvasRef.current = canvas;
 
     canvas.on('object:moving', (e) => {
@@ -177,6 +253,7 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
           scaleY: GRID_SIZE / (img.height || GRID_SIZE),
         });
         managed.setControlsVisibility(CONTROL_VISIBILITY);
+        styleRotationControl(managed, 'tile');
         canvas!.add(managed);
         objects.set(tile.id, managed);
         lastCreated = managed;
@@ -204,6 +281,7 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
           scaleY: token.scale,
         });
         managed.setControlsVisibility(CONTROL_VISIBILITY);
+        styleRotationControl(managed, 'token');
         canvas!.add(managed);
         canvas!.moveObjectTo(managed, tiles!.length + token.order);
         objects.set(token.id, managed);

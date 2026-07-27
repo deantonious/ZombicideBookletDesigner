@@ -128,6 +128,52 @@ the store's `bringTokenToFront` for tokens (tiles have no persisted
 z-order field — matches pre-existing behavior, not something introduced
 here).
 
+**Rotation is only reachable through a dedicated icon control**
+(`styleRotationControl` in `useFabricCanvas.ts`), not by grabbing the
+object's center or an edge — every other corner/edge control stays hidden
+(`CONTROL_VISIBILITY`), so this custom `mtr` control is the only one left.
+This is the third design tried: Fabric's stock top-center handle (40px
+above the object's own top edge) renders off-canvas for a tile/token near
+row 0, under the `TilePicker` panel stacked above the canvas in the DOM;
+moving it to the object's own center fixed reachability but put the
+handle's hit area exactly where a user naturally grabs to *move* the
+object, so a center-drag would frequently rotate by accident instead
+(the reported bug). Anchoring a small drawn icon (red circle, white ↻
+glyph — overriding the control's `render`, not using Fabric's default
+square/circle corner marker) to the object's own top-right corner solves
+both: it's never near the center, and being corner-anchored rather than a
+fixed canvas-space offset, it moves with the object instead of ever
+landing off-canvas. The offset direction differs by kind: **tiles** get
+an inward offset (`offsetX/Y` pulling the icon inside the art, so it
+reads as a button sitting on the tile — `withConnection: false`, no leash
+needed); **tokens** get an outward offset (icon sits just outside the
+token's small bounds, `withConnection: true` so a leash line still ties
+it visually to the token) — an inset icon on a token would either cover
+most of it or land past its own center, since tokens render far smaller
+than a full tile cell (see `defaultTokenScale`). Verified interactively
+via a throwaway Playwright script: reading `object.oCoords.mtr` directly
+(not hand-deriving Fabric's control coordinate math, which goes through a
+non-obvious viewport-zoom-canceling transform chain) gave ground-truth
+screen coordinates to drive real mouse gestures against, confirming a
+center-drag still just moves (`_currentTransform.action` never becomes
+`'rotate'`) while a drag from the icon does.
+
+**`TilePicker`'s native drag ghost is rebuilt to match the actual
+on-canvas render size**, not the browser's default (a snapshot of the
+picker thumbnail at its fixed CSS size — 128px tiles / 64px tokens,
+unrelated to how big the item renders once dropped: a tile fills one
+`GRID_SIZE` cell at `EDITOR_ZOOM * canvasScale` — which itself shrinks/
+grows with the modal's size — and a token is further scaled per-asset by
+`defaultTokenScale`). `handleDragStart` clones the source `<img>`,
+resizes it to the real target dimensions, and calls
+`dataTransfer.setDragImage` on it (positioned off-screen, removed on the
+next tick — the browser snapshots it synchronously at dragstart, so it's
+safe to discard right after), centered under the cursor to match
+`MapEditor`'s `handleDrop`, which always treats the raw drop point as the
+new object's center. Requires `canvasScale` threaded down from
+`MapEditor` as a prop, since the picker itself has no reason to otherwise
+know the canvas's current fit-to-viewport scale.
+
 ## Modals (`MissionEditModal`, `MapEditModal`)
 
 Both modals share one header/body/footer chrome: black header bar with the
@@ -264,7 +310,23 @@ with `LegendPositionSelect`). The **diagram** move grip is a free drag
 `diagramPlacement` and switches the solver to placement `'free'` — the
 diagram leaves the flow (rendered as an absolutely-positioned
 `.tile-diagram-free` child of `<Page>`, real printed content, NOT
-`.no-print`) and the map auto-grows into the freed space. All editing
+`.no-print`) and the map auto-grows into the freed space.
+
+**Live-drag store writes are coalesced to one per animation frame**
+(`createFrameThrottled` in `MissionLayoutEditor.tsx`), not written on
+every raw `pointermove`. All three drag handlers here (map resize, legend
+width, diagram move) write straight to the store on every move — deliberate,
+matching the blood-stain/artwork drag pattern rather than write-on-mouseup —
+but each write re-runs `solveMissionLayout`'s 100-step
+scale scan and re-renders the mission page, and a mouse/trackpad can fire
+`pointermove` far faster than the display repaints (250-1000Hz is common
+on gaming mice). Running that on every raw event visibly lagged the drag
+(reported specifically for the diagram, the heaviest of the three — its
+first move flips `diagramPlacement` to `'free'` and remounts into a new
+DOM position). `call()` keeps only the latest pointer position and applies
+it on the next `requestAnimationFrame`; `flush()` (used on `pointerup`)
+drops any pending frame and applies the final position immediately, so a
+fast release can never leave the visible state one frame stale. All editing
 chrome carries `.no-print`; `.page main .token-legend`/`.tile-diagram`
 opt back into `pointer-events: auto` (see the Blood stains section for
 why `main` is `pointer-events: none`). `resetMissionLayout` (store)

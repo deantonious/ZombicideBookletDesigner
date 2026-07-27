@@ -91,6 +91,12 @@ export interface Mission {
   // before this field existed.
   artworks: PlacedArtwork[];
   legendPosition: LegendPosition;
+  // Manual override to force-hide the legend entirely even when there are
+  // token entries that would otherwise generate one - added after the
+  // initial release, same undefined-at-runtime caveat as legendPosition
+  // (read as `mission.legendEnabled ?? true` everywhere, so a campaign
+  // imported/autosaved before this field existed still shows its legend).
+  legendEnabled?: boolean;
   // Added after the initial release - same undefined-at-runtime caveat.
   layout: MissionLayoutOverrides;
 }

@@ -23,8 +23,12 @@ scrollable body, and every action button in a footer at the bottom:
   objectives and special rules side by side in two columns.
 - **Map modal** (🗺 button on a mission row, or click a mission's map
   directly in the preview) — the Fabric.js tile/token editor for that
-  mission's map, with the same legend-position control, Clear, and Delete
-  Selected in the footer.
+  mission's map. Drag tiles/tokens from the picker onto the canvas to
+  place them; a selected tile or token shows a small rotate icon in one
+  corner (inside the art for tiles, just outside for small tokens) — drag
+  *that* to rotate, drag anywhere else on the piece to move it. The
+  footer holds Clear, Auto (reset layout) and Autosize Legend buttons,
+  and a Legend on/off toggle.
 
 Blood stains and item artwork live directly on the page, not in a form: two
 floating panels — Artwork and Stains — sit to the left of whichever mission

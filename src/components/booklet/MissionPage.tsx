@@ -94,6 +94,13 @@ export function MissionPage({
   const measuredHeight = useAvailableMapSectionHeight(pageRef, columnsRef, pageSize);
 
   const entryCount = useMemo(() => new Set(mission.map.tokens.map((token) => token.tokenName)).size, [mission.map.tokens]);
+  // A manually disabled legend (LegendEnabledToggle) reclaims its space in
+  // the map-sizing math too, not just its own rendering - the solver
+  // decides whether to allocate room for a legend purely from
+  // legendEntryCount (see missionLayout.ts's own `hasLegend`), so zeroing
+  // it out here is what lets the map grow into the freed space instead of
+  // still leaving a gap for a legend that no longer renders.
+  const effectiveEntryCount = (mission.legendEnabled ?? true) ? entryCount : 0;
 
   const layoutInput = useMemo<LayoutInput>(
     () => ({
@@ -103,20 +110,30 @@ export function MissionPage({
       pageHeight: PAGE_PX[pageSize].height,
       mapNativeWidth: mapSize.width,
       mapNativeHeight: mapSize.height,
-      legendEntryCount: entryCount,
+      legendEntryCount: effectiveEntryCount,
       legendPosition,
       diagramCols: tileBounds ? tileBounds.maxX - tileBounds.minX + 1 : 0,
       diagramRows: tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0,
       inlineRectNative: inlineTileDiagramRect,
       overrides: layoutOverrides,
     }),
-    [pageSize, measuredHeight, mapSize.width, mapSize.height, entryCount, legendPosition, tileBounds, inlineTileDiagramRect, layoutOverrides],
+    [
+      pageSize,
+      measuredHeight,
+      mapSize.width,
+      mapSize.height,
+      effectiveEntryCount,
+      legendPosition,
+      tileBounds,
+      inlineTileDiagramRect,
+      layoutOverrides,
+    ],
   );
   const layout = useMemo(() => solveMissionLayout(layoutInput), [layoutInput]);
-  const hasLegend = entryCount > 0;
+  const hasLegend = effectiveEntryCount > 0;
   const hasDiagram = layout.diagramPlacement !== 'none';
 
-  const { mapResizeHandle, legendEditHandles, diagramEditHandle, dropZoneOverlay } = useMissionLayoutEditor({
+  const { mapResizeHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay } = useMissionLayoutEditor({
     missionId,
     pageRef,
     layout,
@@ -253,7 +270,7 @@ export function MissionPage({
 
           <div className="mission-map-section">
             {layout.diagramPlacement === 'above' && (
-              <TileDiagramView tiles={mission.map.tiles} editHandle={diagramEditHandle} />
+              <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
             )}
             <div className={`map-and-legend pos-${legendPosition}`}>
               {layout.diagramPlacement === 'beside' ? (
@@ -265,7 +282,7 @@ export function MissionPage({
                     displayScale={layout.mapScale}
                     resizeHandle={mapResizeHandle}
                   />
-                  <TileDiagramView tiles={mission.map.tiles} editHandle={diagramEditHandle} />
+                  <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
                 </div>
               ) : (
                 <MapDiagramView
@@ -274,17 +291,19 @@ export function MissionPage({
                   inlineTileDiagramRect={layout.inlineRect}
                   displayScale={layout.mapScale}
                   resizeHandle={mapResizeHandle}
-                  diagramEditHandle={layout.diagramPlacement === 'inline' ? diagramEditHandle : undefined}
+                  onDiagramMovePointerDown={layout.diagramPlacement === 'inline' ? onDiagramMovePointerDown : undefined}
                 />
               )}
-              <TokenLegendBox
-                tokens={mission.map.tokens}
-                position={legendPosition}
-                mapHeight={layout.mapHeight}
-                maxWidth={layout.legendMaxWidth}
-                widthOverride={layout.legendWidthOverride}
-                editHandles={legendEditHandles}
-              />
+              {hasLegend && (
+                <TokenLegendBox
+                  tokens={mission.map.tokens}
+                  position={legendPosition}
+                  mapHeight={layout.mapHeight}
+                  maxWidth={layout.legendMaxWidth}
+                  widthOverride={layout.legendWidthOverride}
+                  editHandles={legendEditHandles}
+                />
+              )}
             </div>
           </div>
         </main>
@@ -293,7 +312,7 @@ export function MissionPage({
 
         {layout.diagramPlacement === 'free' && layout.diagramPosition && (
           <div className="tile-diagram-free" style={{ left: layout.diagramPosition.x, top: layout.diagramPosition.y }}>
-            <TileDiagramView tiles={mission.map.tiles} editHandle={diagramEditHandle} />
+            <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
           </div>
         )}
 

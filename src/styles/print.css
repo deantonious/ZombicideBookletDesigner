@@ -190,6 +190,14 @@
 
 .tile-diagram-free .tile-diagram {
     margin: 0;
+    /* Unlike the 'above'/'beside'/'inline' placements (which get this via
+       `.page main .tile-diagram`), this one sits outside `main` entirely -
+       needed so .tile-diagram-drag-icon (position: absolute; inset: 0)
+       centers on this element's own box instead of falling back to
+       .tile-diagram-free's (coincidentally near-identical, since it hugs
+       .tile-diagram with no gap - but not guaranteed, and not the actual
+       containing block the CSS is written against). */
+    position: relative;
 }
 
 /* Houses the required-tiles diagram inside an irregular map's own empty
@@ -346,6 +354,18 @@
 .map-diagram .map-diagram-canvas {
     position: relative;
     box-sizing: content-box;
+    /* Without an upfront layer promotion, the hover outline toggling on the
+       ancestor .map-diagram-scale (below) forces this element's own
+       transform: scale(...) content to repaint from scratch on first hover
+       - visible as a brief blur while the browser re-rasterizes the tile
+       art at the scaled size before settling on a sharp frame. Barely
+       noticeable with the original 250x250 tile art, but the newer
+       expansions' 550x550 source PNGs (~5x the pixel area) make the
+       transitional blurry frame clearly visible. will-change pre-promotes
+       this to its own compositing layer at mount instead of on demand, so
+       the hover outline repaint never touches it.
+    */
+    will-change: transform;
 }
 
 /* Map + required-tiles diagram side by side (used when the legend is

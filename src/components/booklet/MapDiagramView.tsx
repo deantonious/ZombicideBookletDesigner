@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react';
+import type { MouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { getMapOutlineSegments, getMapPixelSize, getTileBounds, type EmptyRect } from '../map/tileDiagram';
 import { GRID_SIZE } from '../../data/mapGeometry';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
@@ -11,7 +11,7 @@ export function MapDiagramView({
   inlineTileDiagramRect,
   displayScale = 1,
   resizeHandle,
-  diagramEditHandle,
+  onDiagramMovePointerDown,
 }: {
   map: MapState;
   onClick?: (e: MouseEvent<HTMLDivElement>) => void;
@@ -28,10 +28,10 @@ export function MapDiagramView({
    * `.map-diagram-scale` so it tracks the already-scaled box's own corner
    * rather than the unscaled native canvas. */
   resizeHandle?: ReactNode;
-  /** Layout-editor move grip for the *inline* required-tiles diagram only
+  /** Layout-editor move drag for the *inline* required-tiles diagram only
    * (the 'above'/'beside' placements render their own standalone
-   * TileDiagramView instead, with their own editHandle - see MissionPage). */
-  diagramEditHandle?: ReactNode;
+   * TileDiagramView instead, with their own handler - see MissionPage). */
+  onDiagramMovePointerDown?: (e: ReactPointerEvent<HTMLDivElement>) => void;
 }) {
   const bounds = getTileBounds(map.tiles);
   if (!bounds && map.tokens.length === 0) return null;
@@ -127,7 +127,7 @@ export function MapDiagramView({
                   : undefined
               }
             >
-              <TileDiagramView tiles={map.tiles} editHandle={diagramEditHandle} />
+              <TileDiagramView tiles={map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
             </div>
           </div>
         )}

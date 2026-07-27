@@ -4,15 +4,47 @@ export function assetUrl(path: string): string {
 
 export const TILE_NAMES: string[] = (() => {
   const names: string[] = [];
-  for (let i = 1; i <= 21; i++) {
+  for (let i = 1; i <= 35; i++) {
     names.push(`${i}R`);
     names.push(`${i}V`);
+  }
+  // The Comic Book Extras Vol.2 promo pack's 4 tiles are numbered 1S-4S
+  // (its own short sequence, not a continuation of the main 1-35 run) -
+  // see tileExpansion below.
+  for (let i = 1; i <= 4; i++) {
+    names.push(`${i}SR`);
+    names.push(`${i}SV`);
   }
   return names;
 })();
 
 export function tileImageUrl(tileName: string): string {
   return assetUrl(`images/tiles/${tileName}.png`);
+}
+
+// Which source box a tile came from, derived from its name. Numbered tiles
+// 1-9 are the base 2nd-edition game (G-Zombicide-A5-2E), 10-15 are
+// Washington Z.C. (G-Zombicide-A6-ZC, the "Rue Morgue" tiles - see
+// tileMetadata.ts), 16-21 are Fort Hendrix (G-Zombicide-A7-FH) - all three
+// verified against the original zips' own `01.tiles/` folder contents.
+// 22-28 and 29-35 continue the numbering for two later city expansions,
+// Rio Z Janeiro and Pariz; the `S`-suffixed tiles (1S-4S) are the separate
+// Comic Book Extras Vol.2 promo pack. These later three weren't shipped as
+// zips - the user extracted and organized them directly into per-expansion
+// folders (`Rio Z Janeiro/`, `Pariz/`, `Comic Book Extras Vol.2/`), which
+// is the source of truth for what belongs to which here.
+export type Expansion = 'base' | 'zc' | 'fh' | 'rio' | 'pariz' | 'cbe2';
+
+export function tileExpansion(tileName: string): Expansion {
+  const match = /^(\d+)(S?)[RV]$/.exec(tileName);
+  if (!match) return 'base';
+  if (match[2] === 'S') return 'cbe2';
+  const n = Number(match[1]);
+  if (n <= 9) return 'base';
+  if (n <= 15) return 'zc';
+  if (n <= 21) return 'fh';
+  if (n <= 28) return 'rio';
+  return 'pariz';
 }
 
 // Mirrors the category folders in the original G-Zombicide-* asset packs
@@ -39,6 +71,13 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
       'Door-Open-Blue',
       'Door-Open-Red',
       'Door-Open_Green',
+      // Comic Book Extras Vol.2 structural tokens (from the Rio Z Janeiro
+      // folder - see TOKEN_EXPANSIONS) - grouped with doors since they're
+      // the same "blockable passage" role, just not Door-prefixed.
+      'ImprovisedGate-Front',
+      'ImprovisedGate-Back',
+      'WallBroken-Front',
+      'WallBroken-Back',
     ],
   },
   {
@@ -60,6 +99,11 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
       'Spawn-StartingSpawn',
       'Survivor Starting Zone',
       'Token-LightBeam',
+      'Exploration',
+      'Guillotine',
+      'Trapdoor',
+      'Tree',
+      'Surprise Spawns',
     ],
   },
   {
@@ -70,7 +114,7 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
   {
     id: 'survivors',
     folder: 'survivors',
-    names: ['Survivor-Penny', 'Survivor-Taylor', 'Survivor-TheSuit'],
+    names: ['Survivor-Penny', 'Survivor-Taylor', 'Survivor-TheSuit', 'Survivor-LorantBearn'],
   },
   {
     id: 'zombies',
@@ -80,6 +124,71 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
 ];
 
 export const TOKEN_NAMES: string[] = TOKEN_CATEGORIES.flatMap((c) => c.names);
+
+// Which of the three source boxes each token came from, verified by
+// listing the original zips' own category folders (`02.doors/`,
+// `04.other tokens/`, `04.1.objectives/`, `05.1.survivors/`,
+// `05.zombies/`) and, for two ambiguous cases, MD5-hashing the zip entry
+// against the file actually in public/images/ to confirm which pack's
+// copy is in use:
+// - Door-Closed-Red/Door-Open-Red hash-match the base game's (A5-2E)
+//   copies, not Fort Hendrix's own differing variant, even though Fort
+//   Hendrix also ships files with those names - so all doors are 'base'.
+// - Token-LightBeam and every ObjectiveCard<N> are byte-identical between
+//   the Washington Z.C. and Fort Hendrix zips - genuinely shared content,
+//   so those map to both 'zc' and 'fh' rather than being arbitrarily
+//   assigned to one.
+//
+// The 'rio'/'pariz'/'cbe2' entries below follow the same per-folder
+// provenance as tileExpansion (see its comment) - each token maps to
+// whichever of the Rio Z Janeiro/Pariz/Comic Book Extras Vol.2 folders the
+// user placed it in. Token-LightBeam's Pariz copy hash-matched the
+// existing zc/fh file (MD5-verified), so it's a third tag on the same
+// shared entry rather than a separate file.
+export const TOKEN_EXPANSIONS: Record<string, Expansion[]> = {
+  'Door-Closed-Blue': ['base'],
+  'Door-Closed-Green': ['base'],
+  'Door-Closed-Red': ['base'],
+  'Door-Open-Blue': ['base'],
+  'Door-Open-Red': ['base'],
+  'Door-Open_Green': ['base'],
+  'Car-Humvee': ['zc'],
+  'Car-PimpMobile': ['base'],
+  'Car-PoliceCar': ['base'],
+  'Exit': ['base'],
+  'Noise Token': ['base'],
+  'Objective-Blue': ['base'],
+  'Objective-Green': ['base'],
+  'Objective-Red': ['base'],
+  'Pimweapon Crate': ['base'],
+  'Spawn-Blue': ['base'],
+  'Spawn-Green': ['base'],
+  'Spawn-Red': ['base'],
+  'Spawn-StartingSpawn': ['base'],
+  'Survivor Starting Zone': ['base'],
+  'Token-LightBeam': ['zc', 'fh', 'pariz'],
+  ...Object.fromEntries(
+    Array.from({ length: 21 }, (_, i) => [`ObjectiveCard${i + 1}`, ['zc', 'fh'] as Expansion[]]),
+  ),
+  'Survivor-Penny': ['fh'],
+  'Survivor-Taylor': ['zc'],
+  'Survivor-TheSuit': ['zc'],
+  'Survivor-LorantBearn': ['pariz'],
+  'Zombie-Abomination': ['base'],
+  'Zombie-Fatty': ['base'],
+  'Zombie-Runner': ['base'],
+  'Zombie-Shooter': ['fh'],
+  'Zombie-Walker': ['base'],
+  'Exploration': ['pariz'],
+  'Guillotine': ['pariz'],
+  'Trapdoor': ['pariz'],
+  'Tree': ['pariz'],
+  'ImprovisedGate-Front': ['rio'],
+  'ImprovisedGate-Back': ['rio'],
+  'WallBroken-Front': ['rio'],
+  'WallBroken-Back': ['rio'],
+  'Surprise Spawns': ['rio'],
+};
 
 const TOKEN_FOLDER: Record<string, string> = Object.fromEntries(
   TOKEN_CATEGORIES.flatMap((c) => c.names.map((name) => [name, c.folder])),
@@ -99,6 +208,26 @@ export function objectiveCardIndex(tokenName: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+// A few individual tokens from the Rio Z Janeiro/Pariz folders were
+// scanned/exported at a much higher native resolution than every sibling
+// in their default-scale bucket (e.g. Survivor-LorantBearn is ~3x the
+// pixel size of the other Survivor-* art despite depicting the same
+// physical standee size) - rather than downscale the source art, each
+// gets its own scale here so its *rendered* size still lands in the same
+// ~35px-longest-edge range the 0.7 default targets for everything else.
+const TOKEN_SCALE_OVERRIDES: Record<string, number> = {
+  'Survivor-LorantBearn': 0.25,
+  Guillotine: 0.24,
+  Tree: 0.18,
+  Exploration: 0.45,
+  Trapdoor: 0.47,
+  'Surprise Spawns': 0.45,
+  'ImprovisedGate-Front': 0.22,
+  'ImprovisedGate-Back': 0.22,
+  'WallBroken-Front': 0.43,
+  'WallBroken-Back': 0.43,
+};
+
 // Every category's art is natively a different size class (tall car
 // cards, playing-card-sized objective cards, standee-shaped survivors and
 // zombies, small square chits for everything else) - the scale below
@@ -107,6 +236,7 @@ export function objectiveCardIndex(tokenName: string): number | null {
 // art. See useFabricCanvas's car-token comment for the same reasoning
 // applied first.
 export function defaultTokenScale(tokenName: string): number {
+  if (tokenName in TOKEN_SCALE_OVERRIDES) return TOKEN_SCALE_OVERRIDES[tokenName];
   if (tokenName.startsWith('Car-')) return 0.35;
   if (tokenName.startsWith('ObjectiveCard')) return 0.4;
   if (tokenName.startsWith('Zombie-')) return 0.55;

@@ -66,8 +66,10 @@
     "legendPositionRight": "Derecha",
     "legendPositionBottom": "Abajo",
     "legendPositionLeft": "Izquierda",
-    "resetLayout": "Restablecer diseño automático",
-    "autosizeLegend": "Ajustar leyenda automáticamente"
+    "resetLayout": "Auto",
+    "resetLayoutTooltip": "Restablecer diseño automático",
+    "autosizeLegend": "Ajustar leyenda automáticamente",
+    "legendEnabled": "Leyenda"
   },
   "objectives": {
     "title": "Objetivos",
@@ -126,6 +128,12 @@
     "categoryObjectives": "Cartas de Objetivo",
     "categorySurvivors": "Supervivientes",
     "categoryZombies": "Zombis",
+    "expansionBase": "Juego Base",
+    "expansionZC": "Washington Z.C.",
+    "expansionFH": "Fort Hendrix",
+    "expansionRio": "Rio Z Janeiro",
+    "expansionPariz": "Pariz",
+    "expansionCBE2": "Comic Book Extras Vol. 2",
     "objectiveCard": "Carta de Objetivo {n}",
     "names": {
       "Door-Closed-Blue": "Puerta Cerrada (Azul)",
@@ -156,7 +164,17 @@
       "Zombie-Fatty": "Gordo",
       "Zombie-Runner": "Corredor",
       "Zombie-Shooter": "Tirador",
-      "Zombie-Walker": "Caminante"
+      "Zombie-Walker": "Caminante",
+      "Survivor-LorantBearn": "Lorant Bearn",
+      "Exploration": "Ficha de Exploración",
+      "Guillotine": "Guillotina",
+      "Trapdoor": "Trampilla",
+      "Tree": "Árbol",
+      "Surprise Spawns": "Apariciones Sorpresa",
+      "ImprovisedGate-Front": "Puerta Improvisada (Frente)",
+      "ImprovisedGate-Back": "Puerta Improvisada (Reverso)",
+      "WallBroken-Front": "Muro Roto (Frente)",
+      "WallBroken-Back": "Muro Roto (Reverso)"
     }
   }
 }

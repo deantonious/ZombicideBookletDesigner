@@ -10,6 +10,16 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.1',
+    date: '2026-07-27',
+    changes: [
+      'Selected map tiles/tokens now rotate only by dragging a small rotate icon on their corner, instead of the whole piece being rotatable from its center - fixes accidentally rotating a tile/token while trying to move it.',
+      'Dragging a tile/token from the picker onto the map now shows a preview at its actual placed size, instead of a fixed-size thumbnail that didn\'t match.',
+      'Fixed the map editor\'s footer buttons overlapping/misaligned; reordered them to Clear, Auto, Autosize Legend, and Legend (renamed from "Show legend").',
+      'Fixed dragging the required-tiles diagram (and resizing the map/legend) feeling laggy.',
+    ],
+  },
+  {
     version: '1.3.0',
     date: '2026-07-26',
     changes: [
