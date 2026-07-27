@@ -290,9 +290,95 @@ content-fit sizing only ever shrinks the *default*, it doesn't change the
 ceiling a manual `legendWidth` override or the diagram-`'beside'` case
 clamps against.
 
+**Opportunistic column-gap docking** (`useColumnGaps.ts`,
+`useLegendHeightProbe.tsx`, `missionLayout.ts`'s `legendColumnGapSide`):
+when `legendPosition` is `'top'`, the legend doesn't have to render as its
+own row above the map — if one of the two mission-text columns has unused
+vertical space below its own content, the legend can slot into that
+leftover rectangle instead (`.page .column > .token-legend`, `position:
+absolute; left: 0; bottom: 0`), freeing the row the legend used to occupy
+for the map to grow into. `useColumnGaps` measures each column's real
+leftover height (and the shared column content-box width) via
+`getBoundingClientRect()`; it explicitly skips over any already-placed
+`.token-legend` child when finding "the last real content element" —
+without that exclusion, placing the legend would make the legend itself
+register as the new "last child" on the next measurement pass, oscillating
+the layout forever (place → gap reads ~0 → un-place → gap reads big again →
+place → ...). Whether a column's gap actually fits the legend is decided
+against a **real measured height**, not a formula: `useLegendHeightProbe`
+renders an invisible (`visibility: hidden`, still laid out) clone of the
+real `TokenLegendBox` at the real target column width and reads its true
+rendered height back — a fixed-constant estimate (`horizontalLegendSize`)
+can't predict real text-wrapping, which measurably differs by browser/font
+rendering for the exact same content and width (reproduced live: the same
+mission at the same 302px column width wrapped its special-rules text to a
+173px gap in one real browser session and a 189px gap in testing). The
+estimate is kept only as the fallback for the one render before the probe
+has measured. A `MEASURED_FIT_SLACK` (6px) tolerance is applied only to the
+measured-height comparison, not the estimate — two independent
+`Math.round()`'d `getBoundingClientRect()` reads (the column's own gap, and
+the probe's height) can disagree by a pixel or two purely from where each
+one's sub-pixel value happened to round, with no real overflow either way;
+a real 175px-measured legend against a real 173px gap was wrongly rejected
+before this was added.
+
+Default (auto) placement picks whichever column's gap is bigger, as long as
+it fits — this can be disabled per mission via `layout.legendColumnGap:
+'off'` (`LegendColumnGapToggle`, map editor footer, only rendered when
+`legendPosition === 'top'`).
+
+**Dragging the map to control docking** (`mapOffsetX` in `layout`, the
+map's own move handle in `MissionLayoutEditor.tsx`): a square/narrow map
+renders centered in its own row by default, which can leave the
+column-gap-docked legend (anchored to a fixed column edge) visually
+disconnected from the map's actual corner below it — `.page .column >
+.token-legend` carries an empirically-tuned `margin-left: 10px;
+margin-bottom: -10px` nudge to help, but doesn't fully solve it for every
+map size. The map gets its own horizontal-only move handle (top-left grip,
+`.map-move-handle`, reuses `.move-handle`'s position/look with only the
+cursor overridden to `ew-resize`; only rendered when `legendPosition ===
+'top'` and the row has real leftover width to drag into) that writes
+`layout.mapOffsetX` — the map+legend row's left-edge distance from the
+row's own left bound, applied as an inline `marginLeft`/`marginRight: auto`
+override on `.map-and-legend` (only for `pos-top`; every other position
+keeps CSS's plain `margin: 0 auto`, so this override can never disturb
+their centering). Once the map has been dragged (`overrides.mapOffsetX`
+set), `legendColumnGapSide` no longer just picks "the larger fitting gap"
+— it requires the dragged map to sit within `MAP_EDGE_GAP_PROXIMITY` (24px)
+of whichever side's gap it's evaluating, so dragging the map close to a
+column's edge docks the legend there (if that gap also fits), and dragging
+it away from both edges forces the classic stacked-above layout even where
+a gap would otherwise fit. This proximity check uses `sMax` (the map's
+absolute max scale ignoring legend/diagram budget, hoisted above
+`legendColumnGapSide` in `solveMissionLayout` specifically so it's
+available there) rather than the final solved `mapScale`, which isn't known
+yet at the point this decision is made and itself depends on the decision
+— `sMax` is a stable, non-circular stand-in (the real map can only end up
+this size or smaller in non-gap mode, never bigger, since gap mode is the
+only thing that lets the map grow past what the legend budget would
+otherwise allow). The `mapOffsetX`/`mapOffsetXMax` exposed on the solver's
+result (used for the handle's clamp range and the actual rendered position)
+are instead recomputed at the very end of `solveMissionLayout` from the
+real solved `mapW`, so the *displayed* position is accurate even though the
+*docking decision* earlier in the function used the cheaper approximation.
+Undragged missions (`overrides.mapOffsetX` unset) are completely
+unaffected — the original fits-only "larger gap wins" behavior is
+preserved exactly, so this is purely additive control, not a replacement.
+
+**Diagram visibility** (`Mission.diagramEnabled`, `DiagramEnabledToggle`,
+map editor footer): mirrors `legendEnabled`/`LegendEnabledToggle` exactly —
+a manual on/off switch for the required-tiles diagram graphic, read as
+`mission.diagramEnabled ?? true`. Off feeds `diagramCols: 0, diagramRows: 0`
+into the solver (`MissionPage`'s `effectiveDiagramCols`/
+`effectiveDiagramRows`), the same `hasDiagram = false` path a mission with
+no tiles already takes, so the map reclaims the space instead of leaving a
+diagram-sized gap. Only hides the graphic — the "Tiles needed: ..." text
+line is independent mission text and stays either way.
+
 **Per-mission manual overrides** (`Mission.layout: MissionLayoutOverrides`
 — post-release field, read as `mission.layout ?? {}` everywhere):
-`mapScale`, `legendWidth`, `diagramPlacement`, `diagramPosition`, all
+`mapScale`, `legendWidth`, `diagramPlacement`, `diagramPosition`,
+`legendColumnGap`, `mapOffsetX`, all
 optional; absent = auto. **Overrides are desired values, clamped on read
 by the solver every render, never mutated in the store** — that's what
 keeps stored layouts valid across page-size switches, map edits, and text

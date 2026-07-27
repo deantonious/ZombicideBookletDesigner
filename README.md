@@ -28,7 +28,8 @@ scrollable body, and every action button in a footer at the bottom:
   corner (inside the art for tiles, just outside for small tokens) — drag
   *that* to rotate, drag anywhere else on the piece to move it. The
   footer holds Clear, Auto (reset layout) and Autosize Legend buttons,
-  and a Legend on/off toggle.
+  a Legend on/off toggle, a Tile Diagram on/off toggle, and (only when
+  the legend is positioned above the map) a "Fit in column gap" toggle.
 
 Blood stains and item artwork live directly on the page, not in a form: two
 floating panels — Artwork and Stains — sit to the left of whichever mission
@@ -49,7 +50,14 @@ Each mission's map also shows a legend box beside (or above/below) the map
 diagram, listing the distinct token types actually placed with their count
 — no manual upkeep needed. Its position is configurable per mission (Auto,
 Top, Right, Bottom, Left, from either modal); Auto puts it below a map
-that's wider than it is tall, and to the side otherwise.
+that's wider than it is tall, and to the side otherwise. When the legend
+sits above the map and one of the two text columns has unused space below
+it, the legend can automatically slot into that empty space instead of its
+own row, letting the map grow larger to fill the freed space — a small
+handle on the map's top-left corner also lets you drag the map itself
+toward whichever side you want the legend to dock against. Both of these
+can be turned off from the map modal footer if you'd rather have the
+classic fixed layout.
 
 Use **Load Example** (sidebar) to load a complete 3-mission sample campaign
 — a good way to see a finished booklet, or a starting point to copy from.
