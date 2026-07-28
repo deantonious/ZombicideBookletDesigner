@@ -1,5 +1,13 @@
 import { nanoid } from 'nanoid';
-import { createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from './factories';
+import {
+  createArtwork,
+  createBloodStain,
+  createCampaign,
+  createCoverPage,
+  createMission,
+  createObjective,
+  createSpecialRule,
+} from './factories';
 import { GRID_SIZE } from './mapGeometry';
 import { assetUrl, defaultTokenScale } from './assetManifest';
 import type { TileEdge } from './tileMetadata';
@@ -162,7 +170,7 @@ function missionOne(): Mission {
         description: 'The blue Objective gives no Adrenaline. Instead, while carried, all Food Equipment cards count as full heals.',
       }),
     ],
-    legendPosition: 'right' as LegendPosition,
+    legendPosition: 'top' as LegendPosition,
     map: {
       tiles: [
         makeTile('1R', 0, 0, 90),
@@ -186,7 +194,9 @@ function missionOne(): Mission {
         makeToken('Exit', streetMouth(2, 2, 'bottom', 1).x, streetMouth(2, 2, 'bottom', 1).y),
       ],
     },
-    bloodStains: [stain('X', 650, 880, 15, 60), stain('d', 90, 950, 200, 48)],
+    bloodStains: [stain('X', 687, 80, 15, 60), stain('d', 41, 1055, 200, 48), stain('-', 269, 706, 0, 119)],
+    artworks: [createArtwork({ source: assetUrl('images/items/food.png'), offsetX: 196, offsetY: 743, rotation: 0, size: 220 })],
+    layout: { mapOffsetX: 269, mapOffsetY: 0, diagramPosition: { x: 299, y: 319 }, mapScale: 1.38 },
   });
 }
 
@@ -269,7 +279,13 @@ function missionTwo(): Mission {
         makeToken('Exit', streetMouth(3, 2, 'left', 1).x, streetMouth(3, 2, 'left', 1).y),
       ],
     },
-    bloodStains: [stain('F', 700, 300, 45, 72), stain('l', 150, 700, 320, 56), stain('9', 500, 980, 0, 64)],
+    bloodStains: [
+      stain('F', 697, 55, 45, 72),
+      stain('l', 150, 700, 320, 56),
+      stain('9', 500, 980, 0, 64),
+      stain('g', 559, 484, 0, 199),
+    ],
+    artworks: [createArtwork({ source: assetUrl('images/items/toolkit.png'), offsetX: 557, offsetY: 472, rotation: 0, size: 190 })],
   });
 }
 
@@ -359,11 +375,13 @@ function missionThree(): Mission {
       ],
     },
     bloodStains: [
-      stain('R', 200, 250, 90, 80),
-      stain('J', 700, 500, 160, 64),
-      stain('*', 620, 950, 30, 52),
-      stain('t', 100, 850, 270, 60),
+      stain('g', 693, 67, 330, 67),
+      stain('-', 74, 619, 75, 60),
+      stain('R', 298, 761, 270, 56),
+      stain('=', 61, 126, 105, 67),
+      stain('X', 266, 885, 15, 70),
     ],
+    layout: { diagramPosition: { x: 481, y: 457 }, legendWidth: 203, legendHeight: 254, legendAlongOffset: 0 },
   });
 }
 
@@ -372,7 +390,13 @@ export function createExampleCampaign(): Campaign {
     title: 'Clanker-Z Outbreak',
     edition: 'Zombicide: 2nd Edition',
     pageSize: 'A4',
-    coverPage: createCoverPage({ enabled: true, illustrationDataUrl: assetUrl('images/default_cover.png') }),
+    coverPage: createCoverPage({
+      enabled: true,
+      illustrationDataUrl: assetUrl('images/default_cover.png'),
+      caption: 'Example Campaign',
+      titleOffsetX: -11,
+      titleOffsetY: 587,
+    }),
     missions: [missionOne(), missionTwo(), missionThree()],
   });
 }
