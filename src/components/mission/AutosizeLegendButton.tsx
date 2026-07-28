@@ -2,12 +2,12 @@ import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 /**
- * Shared by MissionSettingsForm and MapEditor (next to ResetLayoutButton in
- * both) - clears only `layout.legendWidth`, snapping a manually resized (or
- * resized-then-moved-to-a-new-side) legend back to solveMissionLayout's
- * "minimum content" default (see missionLayout.ts's header comment) without
- * touching mapScale/diagramPlacement/diagramPosition or legendPosition the
- * way the broader ResetLayoutButton does.
+ * Rendered in MapEditModal's footer next to ResetLayoutButton - clears only
+ * `layout.legendWidth`, snapping a manually resized (or resized-then-moved-
+ * to-a-new-side) legend back to solveMissionLayout's "minimum content"
+ * default (see missionLayout.ts's header comment) without touching
+ * mapScale/diagramPlacement/diagramPosition or legendPosition the way the
+ * broader ResetLayoutButton does.
  */
 export function AutosizeLegendButton({ missionId }: { missionId: string }) {
   const { t } = useTranslation();

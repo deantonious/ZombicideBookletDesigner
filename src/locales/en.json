@@ -43,7 +43,6 @@
   "missionList": {
     "title": "Missions",
     "untitled": "Untitled mission",
-    "editMap": "Edit map",
     "moveUp": "Move up",
     "moveDown": "Move down",
     "deleteMission": "Delete mission",
@@ -60,12 +59,6 @@
     "survivors": "Survivors",
     "duration": "Duration",
     "description": "Mission Description",
-    "legendPosition": "Legend Position",
-    "legendPositionAuto": "Auto",
-    "legendPositionTop": "Top",
-    "legendPositionRight": "Right",
-    "legendPositionBottom": "Bottom",
-    "legendPositionLeft": "Left",
     "resetLayout": "Auto",
     "resetLayoutTooltip": "Reset layout to auto",
     "autosizeLegend": "Autosize legend",
@@ -102,7 +95,9 @@
     "survivors": "Survivors",
     "minutes": "minutes",
     "materialNeeded": "Material needed:",
-    "tilesNeeded": "Tiles needed:"
+    "tilesNeeded": "Tiles needed:",
+    "addMapHint": "Click to add a map",
+    "editMapHint": "Click to edit map"
   },
   "coverPage": {
     "illustrationAlt": "Cover illustration",

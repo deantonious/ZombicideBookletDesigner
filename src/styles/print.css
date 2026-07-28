@@ -51,7 +51,8 @@
     pointer-events: none;
 }
 
-.page main .map-diagram.clickable {
+.page main .map-diagram.clickable,
+.page main .map-diagram-placeholder {
     pointer-events: auto;
 }
 
@@ -368,6 +369,69 @@
 .map-diagram.clickable:hover .map-diagram-scale {
     outline: 2px dashed #4590b0;
     outline-offset: 2px;
+}
+
+/* No map placed yet (MapDiagramView's empty-state branch) - .map-diagram-
+   scale still reserves the full layout-solver-sized footprint (so the page
+   doesn't reflow once a real map is added), but centers a small
+   fixed-size button in it instead of stretching the placeholder to fill
+   that whole area. */
+.map-diagram-scale-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* A comic-sticker button in the same black-border/offset-shadow language
+   as the app's .btn chrome (editor.css), recolored with the Zombicide
+   ribbon's own yellow (see legend_triangle.svg's rgb(255,203,5)) instead
+   of that button's plain white, so it reads as part of this page rather
+   than a leftover editor control. cursor/onClick live on this element only
+   (not the much larger .map-diagram-scale-empty it's centered in) so the
+   pointer cursor - and the actual click target - stay limited to the
+   button itself, not the whole reserved map footprint around it. */
+.map-diagram-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 150px;
+    max-width: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    cursor: pointer;
+    border: 3px solid #000;
+    border-radius: 6px;
+    background: #ffcb05;
+    color: #000;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 8.5pt;
+    letter-spacing: 0.02em;
+    box-shadow: -4px 4px 0 0 rgb(0 0 0 / 80%);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.map-diagram-placeholder-icon {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22pt;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.map-diagram-placeholder:hover {
+    background: #ffd83d;
+    transform: translate(2px, -2px);
+    box-shadow: -6px 6px 0 0 rgb(0 0 0 / 80%);
+}
+
+.map-diagram-placeholder:active {
+    transform: translate(-4px, 4px);
+    box-shadow: 0 0 0 0 rgb(0 0 0 / 80%);
 }
 
 .map-diagram img {

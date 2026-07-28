@@ -291,8 +291,8 @@ textarea::placeholder {
     margin: 10px;
 }
 
-/* Aligns the Reset Layout button's bottom edge with LegendPositionSelect's
-   select box next to it, instead of with its (nonexistent) label. */
+/* Aligns a bare button/toggle's bottom edge with a labeled control next to
+   it in the same row, instead of with its (nonexistent) label. */
 .reset-layout-group {
     justify-content: flex-end;
 }

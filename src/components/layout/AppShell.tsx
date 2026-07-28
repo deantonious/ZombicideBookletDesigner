@@ -54,7 +54,7 @@ export function AppShell() {
             <hr />
             <CoverPageForm />
             <hr />
-            <MissionList onEditMission={handleEditMission} onEditMap={handleEditMap} />
+            <MissionList onEditMission={handleEditMission} />
             <hr />
             <Toolbar />
           </div>

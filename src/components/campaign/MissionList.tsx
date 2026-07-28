@@ -3,10 +3,8 @@ import { useTranslation } from '../../i18n/LocaleContext';
 
 export function MissionList({
   onEditMission,
-  onEditMap,
 }: {
   onEditMission: (missionId: string) => void;
-  onEditMap: (missionId: string) => void;
 }) {
   const { t } = useTranslation();
   const missions = useCampaignStore((s) => s.campaign.missions);
@@ -39,17 +37,6 @@ export function MissionList({
             onClick={() => onEditMission(mission.id)}
           >
             <span className="mission-name">{mission.name || t('missionList.untitled')}</span>
-            <button
-              type="button"
-              className="icon-btn"
-              title={t('missionList.editMap')}
-              onClick={(e) => {
-                e.stopPropagation();
-                onEditMap(mission.id);
-              }}
-            >
-              🗺
-            </button>
             <button
               type="button"
               className="icon-btn"

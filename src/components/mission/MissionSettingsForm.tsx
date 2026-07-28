@@ -1,10 +1,6 @@
 import type { Difficulty } from '../../data/types';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
-import { LegendPositionSelect } from './LegendPositionSelect';
-import { ResetLayoutButton } from './ResetLayoutButton';
-import { AutosizeLegendButton } from './AutosizeLegendButton';
-import { LegendColumnGapToggle } from './LegendColumnGapToggle';
 
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard'];
 const DIFFICULTY_KEY: Record<Difficulty, string> = {
@@ -74,19 +70,6 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
             value={mission.duration}
             onChange={(e) => updateMissionMeta(missionId, { duration: Number(e.target.value) })}
           />
-        </div>
-      </div>
-
-      <div className="input-row">
-        <LegendPositionSelect missionId={missionId} />
-        <div className="input-group reset-layout-group">
-          <LegendColumnGapToggle missionId={missionId} />
-        </div>
-        <div className="input-group reset-layout-group">
-          <AutosizeLegendButton missionId={missionId} />
-        </div>
-        <div className="input-group reset-layout-group">
-          <ResetLayoutButton missionId={missionId} />
         </div>
       </div>
 

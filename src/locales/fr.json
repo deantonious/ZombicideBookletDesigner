@@ -43,7 +43,6 @@
   "missionList": {
     "title": "Missions",
     "untitled": "Mission sans titre",
-    "editMap": "Modifier la carte",
     "moveUp": "Monter",
     "moveDown": "Descendre",
     "deleteMission": "Supprimer la mission",
@@ -60,12 +59,6 @@
     "survivors": "Survivants",
     "duration": "Durée",
     "description": "Description de la Mission",
-    "legendPosition": "Position de la Légende",
-    "legendPositionAuto": "Automatique",
-    "legendPositionTop": "Haut",
-    "legendPositionRight": "Droite",
-    "legendPositionBottom": "Bas",
-    "legendPositionLeft": "Gauche",
     "resetLayout": "Auto",
     "resetLayoutTooltip": "Réinitialiser la disposition automatique",
     "autosizeLegend": "Ajuster la légende automatiquement",
@@ -102,7 +95,9 @@
     "survivors": "Survivants",
     "minutes": "minutes",
     "materialNeeded": "Matériel nécessaire :",
-    "tilesNeeded": "Tuiles nécessaires :"
+    "tilesNeeded": "Tuiles nécessaires :",
+    "addMapHint": "Cliquez pour ajouter une carte",
+    "editMapHint": "Cliquez pour modifier la carte"
   },
   "coverPage": {
     "illustrationAlt": "Illustration de couverture",

@@ -4,6 +4,7 @@ import { GRID_SIZE } from '../../data/mapGeometry';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import type { MapState } from '../../data/types';
 import { TileDiagramView } from './TileDiagramView';
+import { useTranslation } from '../../i18n/LocaleContext';
 
 export function MapDiagramView({
   map,
@@ -39,8 +40,40 @@ export function MapDiagramView({
    * TileDiagramView instead, with their own handler - see MissionPage). */
   onDiagramMovePointerDown?: (e: ReactPointerEvent<HTMLDivElement>) => void;
 }) {
+  const { t } = useTranslation();
   const bounds = getTileBounds(map.tiles);
-  if (!bounds && map.tokens.length === 0) return null;
+  const isEmpty = !bounds && map.tokens.length === 0;
+
+  // No map placed yet - render a clickable placeholder instead of the usual
+  // tile/token canvas, so a brand-new mission still has an obvious way to
+  // open the map editor from the preview. The outer .map-diagram-scale box
+  // still reserves the same single-cell fallback size getMapPixelSize
+  // already returns for an empty map (so the layout solver budgets space
+  // for it like a real map and surrounding content doesn't jump around),
+  // and .map-diagram-scale-empty centers a small fixed-size button inside
+  // it rather than stretching the placeholder to fill that whole area. The
+  // click handler (and the pointer cursor) lives on the button itself, not
+  // the large outer wrapper - otherwise the whole reserved area would read
+  // as clickable even far outside the visible button.
+  if (isEmpty) {
+    if (!onClick) return null;
+    const { width, height } = getMapPixelSize(map.tiles);
+    return (
+      <div className="map-diagram">
+        <div
+          className="map-diagram-scale map-diagram-scale-empty"
+          style={{ width: Math.round(width * displayScale), height: Math.round(height * displayScale) }}
+        >
+          <div className="map-diagram-placeholder" onClick={onClick} title={t('missionPage.addMapHint')}>
+            <span className="map-diagram-placeholder-icon" aria-hidden="true">
+              +
+            </span>
+            <span className="map-diagram-placeholder-label">{t('missionPage.addMapHint')}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const originX = bounds ? bounds.minX * GRID_SIZE : 0;
   const originY = bounds ? bounds.minY * GRID_SIZE : 0;
@@ -50,7 +83,7 @@ export function MapDiagramView({
   const sortedTokens = [...map.tokens].sort((a, b) => a.order - b.order);
 
   return (
-    <div className={onClick ? 'map-diagram clickable' : 'map-diagram'} onClick={onClick} title={onClick ? 'Click to edit map' : undefined}>
+    <div className={onClick ? 'map-diagram clickable' : 'map-diagram'} onClick={onClick} title={onClick ? t('missionPage.editMapHint') : undefined}>
       <div
         className="map-diagram-scale"
         style={{ width: Math.round(width * displayScale), height: Math.round(height * displayScale) }}
