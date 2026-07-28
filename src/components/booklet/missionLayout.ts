@@ -29,7 +29,12 @@ export const ITEM_ROW_HEIGHT = 76;
 // Ceiling on how many columns/rows the auto-fit growth (sideLegendSize/
 // horizontalLegendHeight) will add before giving up and letting the legend
 // render bigger than the map instead - see those functions' comments.
-export const MAX_AUTO_COLUMNS = 4;
+// Raised from 4 - a side legend with many entries and a tall map (large
+// maxRows) but capped too low here would need more rows than maxRows and
+// overflow taller than the map (the documented rare-overflow exception);
+// letting it use more columns first keeps it within the map's height in
+// more real cases before falling back to that exception.
+export const MAX_AUTO_COLUMNS = 8;
 // One column's contribution to a side legend's width: a 70px item plus the
 // 8px column gap.
 export const COLUMN_WIDTH = 78;
@@ -233,22 +238,55 @@ export interface LayoutResult {
   /** Clamp bounds for the legend width-resize grip. */
   legendMinWidth: number;
   legendMaxWidthBound: number;
+  /** Clamped explicit legend height (from the corner-resize handle), or
+   * undefined to let rows follow from width alone (today's only
+   * behavior). Forcing a smaller height (down to legendMinHeight) makes
+   * TokenLegendBox pick more columns than width alone would need, i.e.
+   * more, narrower rows - the mechanism for fitting a legend into a
+   * manually-sized box near mission text. */
+  legendHeightOverride: number | undefined;
+  /** Clamp bounds for the legend corner-resize grip's height axis - a side
+   * legend is capped at the map's own height (mirrors legendMaxWidthBound's
+   * "legend <= map" invariant); a top/bottom legend is capped at whatever
+   * vertical room is actually left beside the map. */
+  legendMinHeight: number;
+  legendMaxHeightBound: number;
+  /** Resolved px distance the legend sits along the map's edge it's
+   * attached to, from that edge's own start bound (top, for a side legend;
+   * left, for a top/bottom one) - overrides.legendAlongOffset clamped to
+   * legendAlongOffsetMax, or 0 (flush at the start bound) when unset. 0 for
+   * a column-gap-docked legend (it isn't adjacent to the map at all in
+   * that mode - see legendColumnGapSide). */
+  legendAlongOffset: number;
+  /** Clamp bound for the legend move handle's along-axis drag - how much of
+   * the map's own perpendicular extent (height for a side legend, width for
+   * top/bottom) isn't already filled by the legend's own size. 0 when the
+   * legend already fills that extent, so the handle has nowhere useful to
+   * slide. */
+  legendAlongOffsetMax: number;
   /** Non-null iff the legend was opportunistically slotted into a text
    * column's leftover space instead of its own row above the map (see the
    * column-gap logic below) - MissionPage renders the legend as a child of
    * that column, without edit handles, instead of inside .map-and-legend
    * when this is set. */
   legendColumnGapSide: 'left' | 'right' | null;
-  /** Resolved px distance of the map+legend row's left edge from the row's
-   * own left bound - overrides.mapOffsetX clamped to what the row's actual
-   * leftover width allows, or centered (half the leftover) when unset. Only
-   * ever nonzero-relevant when legendPosition is 'top' (0 for every other
-   * position - see the map move handle's render gate in MissionPage). */
+  /** Resolved px distance of the solved map(+legend) block's left edge from
+   * its own left bound within the section - overrides.mapOffsetX clamped to
+   * the block's actual leftover width, or centered (half the leftover) when
+   * unset, matching the default centering every position already got from
+   * plain CSS margins before this existed. Meaningful for every
+   * legendPosition (not just 'top' - see MissionLayoutEditor's move
+   * handle). */
   mapOffsetX: number;
-  /** Clamp bound for the map move handle - the row's actual leftover width
-   * (0 when the map already fills the row, so the handle has nowhere useful
-   * to drag and MissionPage hides it). */
+  /** Resolved px distance of the block's top edge from its own top bound -
+   * overrides.mapOffsetY clamped to the block's actual leftover height, or 0
+   * (flush at the top, today's default flow) when unset. */
+  mapOffsetY: number;
+  /** Clamp bounds for the map move handle - the block's actual leftover
+   * width/height (0 when the block already fills the available space in
+   * that axis, so the handle has nowhere useful to drag there). */
   mapOffsetXMax: number;
+  mapOffsetYMax: number;
 }
 
 /**
@@ -501,6 +539,9 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   let legendMinWidth = 0;
   let legendMaxWidthBound = 0;
   let legendWidthOverride: number | undefined;
+  let legendHeightOverride: number | undefined;
+  let legendMinHeight = 0;
+  let legendMaxHeightBound = 0;
 
   if (legendColumnGapSide) {
     // Stretched to fill exactly the column's own leftover rectangle -
@@ -533,6 +574,14 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
       // keeps running.
       legendWidthOverride =
         overrides.legendWidth != null ? clamp(overrides.legendWidth, legendMinWidth, legendMaxWidthBound) : undefined;
+      // Mirrors the width invariant on the perpendicular axis: a side
+      // legend's height can be dragged down (via the corner-resize handle)
+      // to force more columns into fewer, shorter rows, but never past the
+      // map's own height.
+      legendMaxHeightBound = mapH;
+      legendMinHeight = Math.min(ITEM_ROW_HEIGHT, legendMaxHeightBound);
+      legendHeightOverride =
+        overrides.legendHeight != null ? clamp(overrides.legendHeight, legendMinHeight, legendMaxHeightBound) : undefined;
     } else {
       // Capped at the map's own width ALONE - NOT mapW + besideExtra
       // (rowWidth). The invariant is "legend <= map", not "legend <=
@@ -568,22 +617,81 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
         legendMinWidth,
         legendMaxWidthBound,
       );
+      // Height ceiling is whatever vertical room is actually left beside the
+      // map (the same `leftover` the width floor above was derived from) -
+      // a manually shorter height just forces more columns per row via
+      // TokenLegendBox, same mechanism as the side-legend branch.
+      const oneRowHeight = ITEM_ROW_HEIGHT + LEGEND_CHROME_HEIGHT;
+      legendMaxHeightBound = Math.max(oneRowHeight, leftover);
+      legendMinHeight = Math.min(oneRowHeight, legendMaxHeightBound);
+      legendHeightOverride =
+        overrides.legendHeight != null ? clamp(overrides.legendHeight, legendMinHeight, legendMaxHeightBound) : undefined;
     }
   }
 
-  // Resolved for real display/dragging purposes now that the map's actual
-  // final size (mapW/besideExtra) is known - more accurate than the sMax
-  // approximation legendColumnGapSide used above (that one only needed to
-  // be stable and non-circular, not exact). Only meaningful for a 'top'
-  // legend (the only position the move handle applies to; see the
-  // legendColumnGapSide rationale above) - 0 for every other position, so
-  // MissionPage's inline marginLeft override never disturbs the plain
-  // `margin: 0 auto` centering the other four positions already get from
-  // print.css.
-  const rowLeftover = Math.max(0, W - mapW - besideExtra);
-  const mapOffsetX =
-    legendPosition === 'top' ? clamp(overrides.mapOffsetX ?? rowLeftover / 2, 0, rowLeftover) : 0;
-  const mapOffsetXMax = legendPosition === 'top' ? rowLeftover : 0;
+  // Generalized map(+legend) block repositioning (MissionLayoutEditor's map
+  // move handle) - a pure repositioning of the sizes already solved above
+  // (mapScale, legendWidthOverride/legendHeightOverride never depend on
+  // this), so dragging can never shrink the map or change the legend's own
+  // size. Meaningful for every legendPosition now (not just 'top', which is
+  // all the old mapOffsetX supported) - default (both overrides unset)
+  // reproduces exactly what plain CSS (`margin: 10px auto`, or 'top's old
+  // inline override) already produced: horizontally centered (leftover
+  // split evenly, matching margin:auto), vertically flush at the top
+  // (today's plain top-down flow, no vertical centering) - so an untouched
+  // mission's rendering is unchanged.
+  //
+  // The column-gap-docked legend isn't part of this block at all (it
+  // renders inside the text column instead - see MissionPage), so the
+  // block there is just the map(+diagram) alone, same as having no legend.
+  let blockWidth: number;
+  let blockHeight: number;
+  if (legendColumnGapSide) {
+    blockWidth = mapW + besideExtra;
+    blockHeight = mapH;
+  } else if (legendIsSide) {
+    const renderedLegendWidth = hasLegend
+      ? (legendWidthOverride ?? sideLegendSize(entryCount, mapH, legendMaxWidthBound).width)
+      : 0;
+    blockWidth = mapW + besideExtra + (hasLegend ? MAP_LEGEND_GAP + renderedLegendWidth : 0);
+    blockHeight = mapH;
+  } else {
+    const renderedLegendHeight = hasLegend
+      ? (legendHeightOverride ?? horizontalLegendSize(entryCount, legendWidthOverride ?? mapW).height)
+      : 0;
+    blockWidth = Math.max(mapW + besideExtra, hasLegend ? (legendWidthOverride ?? 0) : 0);
+    blockHeight = mapH + (hasLegend ? MAP_LEGEND_GAP + renderedLegendHeight : 0);
+  }
+  // 'above' is its own block outside .map-and-legend entirely (rendered
+  // before it in .mission-map-section - see MissionPage), already excluded
+  // from H by the scale-scan's fitsAt height check - mirror that same
+  // subtraction here so the block's own leftover-height math doesn't also
+  // count that space as available to drag into.
+  const blockAvailableH = H - (finalPlacement === 'above' ? diagH + MAP_LEGEND_GAP : 0);
+  const leftoverW = Math.max(0, W - blockWidth);
+  const leftoverH = Math.max(0, blockAvailableH - blockHeight);
+  const mapOffsetX = clamp(overrides.mapOffsetX ?? leftoverW / 2, 0, leftoverW);
+  const mapOffsetY = clamp(overrides.mapOffsetY ?? 0, 0, leftoverH);
+  const mapOffsetXMax = leftoverW;
+  const mapOffsetYMax = leftoverH;
+
+  // How far the legend can slide along the map's edge it's attached to
+  // (MissionLayoutEditor's legend move handle), independent of the block
+  // repositioning above - a side legend slides vertically within the map's
+  // own height, a top/bottom legend slides horizontally within the map's
+  // own width (never besideExtra - same "legend <= map, not map+diagram
+  // row" invariant as its size budgets). A column-gap-docked legend isn't
+  // adjacent to the map at all, so it never gets this either.
+  let legendAlongOffsetMax = 0;
+  if (hasLegend && !legendColumnGapSide) {
+    if (legendIsSide) {
+      const renderedLegendHeight = legendHeightOverride ?? sideLegendSize(entryCount, mapH, legendMaxWidthBound).height;
+      legendAlongOffsetMax = Math.max(0, mapH - renderedLegendHeight);
+    } else {
+      legendAlongOffsetMax = Math.max(0, mapW - (legendWidthOverride ?? 0));
+    }
+  }
+  const legendAlongOffset = clamp(overrides.legendAlongOffset ?? 0, 0, legendAlongOffsetMax);
 
   let diagramPosition: { x: number; y: number } | null = null;
   if (finalPlacement === 'free' && overrides.diagramPosition) {
@@ -608,8 +716,15 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     legendWidthOverride,
     legendMinWidth,
     legendMaxWidthBound,
+    legendHeightOverride,
+    legendMinHeight,
+    legendMaxHeightBound,
+    legendAlongOffset,
+    legendAlongOffsetMax,
     legendColumnGapSide,
     mapOffsetX,
+    mapOffsetY,
     mapOffsetXMax,
+    mapOffsetYMax,
   };
 }

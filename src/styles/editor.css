@@ -1179,36 +1179,61 @@ textarea::placeholder {
     cursor: nwse-resize;
 }
 
-.legend-width-handle {
-    width: 8px;
-    height: 32px;
-    border-radius: 4px;
+/* Map/legend move handles - both centered over the element they move
+   (not a corner grip), matching .tile-diagram-drag-icon's own look/
+   placement below exactly, since all three represent the same "drag
+   anywhere to reposition" affordance. A small dedicated element rather
+   than covering the whole .map-diagram/.token-legend the way the tile
+   diagram's icon does (inset:0) - .map-diagram already has its own
+   click-to-edit-map handler, so only this small circle (not the whole
+   element) should intercept the drag-to-reposition gesture. */
+.map-move-handle-center,
+.legend-move-handle-center {
+    left: 50%;
     top: 50%;
-    right: -4px;
-    transform: translateY(-50%);
-    cursor: ew-resize;
-}
-
-.legend-width-handle.edge-left {
-    right: auto;
-    left: -4px;
-}
-
-.move-handle {
-    width: 14px;
-    height: 14px;
+    width: 28px;
+    height: 28px;
+    transform: translate(-50%, -50%);
     border-radius: 50%;
-    top: -7px;
-    left: -7px;
     cursor: grab;
+    border: none;
+    background-color: rgba(69, 144, 176, 0.85);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M13,6V11H18V7.75L22.25,12L18,16.25V13H13V18H16.25L12,22.25L7.75,18H11V13H6V16.25L1.75,12L6,7.75V11H11V6H7.75L12,1.75L16.25,6H13Z'/%3E%3C/svg%3E");
+    background-size: 18px 18px;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 
-/* Map move handle reuses .move-handle's look/position exactly (top-left
-   grip, hover-revealed via .map-diagram:hover .layout-handle above) - only
-   the cursor differs, since the drag is horizontal-only (see
-   handleMapMovePointerDown in MissionLayoutEditor.tsx). */
-.map-move-handle {
-    cursor: ew-resize;
+.map-move-handle-center:active,
+.legend-move-handle-center:active {
+    cursor: grabbing;
+}
+
+/* Legend corner-resize handle - drags legendWidth+legendHeight together
+   (see handleLegendCornerResizePointerDown) - positioned at whichever
+   corner faces away from the map, alongside the existing single-axis
+   .legend-width-handle. */
+.legend-corner-resize-handle {
+    width: 12px;
+    height: 12px;
+}
+
+.legend-corner-resize-handle.corner-br {
+    right: -6px;
+    bottom: -6px;
+    cursor: nwse-resize;
+}
+
+.legend-corner-resize-handle.corner-bl {
+    left: -6px;
+    bottom: -6px;
+    cursor: nesw-resize;
+}
+
+.legend-corner-resize-handle.corner-tr {
+    right: -6px;
+    top: -6px;
+    cursor: nesw-resize;
 }
 
 /* The required-tiles diagram's move drag is attached to the whole

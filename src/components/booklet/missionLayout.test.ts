@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { horizontalLegendSize, sideLegendSize, solveMissionLayout, type LayoutInput } from './missionLayout';
+import { MAX_AUTO_COLUMNS, horizontalLegendSize, sideLegendSize, solveMissionLayout, type LayoutInput } from './missionLayout';
 
 function baseInput(overrides: Partial<LayoutInput> = {}): LayoutInput {
   return {
@@ -41,6 +41,17 @@ describe('sideLegendSize', () => {
 
   it('returns a zero-size legend for no entries', () => {
     expect(sideLegendSize(0, 400)).toEqual({ columns: 0, width: 0, height: 0 });
+  });
+
+  it('grows past the old 4-column ceiling when a tall map and generous width both allow it, avoiding a taller-than-map overflow', () => {
+    // maxRows = floor(160/76) = 2; 16 entries need ceil(16/2) = 8 columns to
+    // fit within just 2 rows - the old ceiling (4) would have forced 4 rows
+    // (304px, taller than the 160px map); the raised ceiling reaches 8
+    // instead, given a generous enough width budget.
+    expect(MAX_AUTO_COLUMNS).toBeGreaterThan(4);
+    const result = sideLegendSize(16, 160, 10000);
+    expect(result.columns).toBe(MAX_AUTO_COLUMNS);
+    expect(result.height).toBe(2 * 76);
   });
 });
 
@@ -626,9 +637,185 @@ describe('mapOffsetX (dragging the map to control column-gap docking)', () => {
     expect(result.mapOffsetXMax).toBe(400);
   });
 
-  it('is a no-op (0/0) for every legend position other than top', () => {
+  it('is meaningful (centered by default) for every legend position now, not just top - only the column-gap docking check stays top-only', () => {
     const result = solveMissionLayout(baseInput({ ...shared, legendPosition: 'right', legendEntryCount: 0 }));
-    expect(result.mapOffsetX).toBe(0);
-    expect(result.mapOffsetXMax).toBe(0);
+    // blockWidth = mapW alone (no legend, no diagram) = 300; leftoverW = 700-300 = 400.
+    expect(result.mapOffsetX).toBe(200);
+    expect(result.mapOffsetXMax).toBe(400);
+    expect(result.legendColumnGapSide).toBeNull();
+  });
+});
+
+describe('mapOffsetY / generalized block leftover (moving the map in any legend position)', () => {
+  it('defaults to flush-at-the-top (0) rather than centered, matching the pre-existing plain top-down flow', () => {
+    const result = solveMissionLayout(
+      baseInput({ contentWidth: 700, availableHeight: 900, mapNativeWidth: 300, mapNativeHeight: 300, legendPosition: 'right' }),
+    );
+    expect(result.mapOffsetY).toBe(0);
+    expect(result.mapOffsetYMax).toBeGreaterThan(0);
+  });
+
+  it('clamps an explicit mapOffsetY override to the block\'s real leftover height', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 900,
+        mapNativeWidth: 300,
+        mapNativeHeight: 300,
+        legendPosition: 'right',
+        overrides: { mapOffsetY: 100000 },
+      }),
+    );
+    expect(result.mapOffsetY).toBe(result.mapOffsetYMax);
+  });
+
+  it('gives a side legend no vertical leftover once the map already fills the available height', () => {
+    const result = solveMissionLayout(
+      baseInput({ contentWidth: 700, availableHeight: 340, mapNativeWidth: 300, mapNativeHeight: 300, legendPosition: 'right' }),
+    );
+    expect(result.mapOffsetYMax).toBe(0);
+  });
+
+  it("accounts for the legend's own width when computing a side legend's horizontal leftover", () => {
+    // Both pinned to the same mapScale so mapW is identical in both cases -
+    // isolates the legend's own width contribution to blockWidth/leftoverW
+    // from the (separately tested) map-first sizing interaction.
+    const base = {
+      contentWidth: 700,
+      availableHeight: 900,
+      mapNativeWidth: 300,
+      mapNativeHeight: 300,
+      legendPosition: 'right' as const,
+      overrides: { mapScale: 1 },
+    };
+    const withLegend = solveMissionLayout(baseInput({ ...base, legendEntryCount: 6 }));
+    const withoutLegend = solveMissionLayout(baseInput({ ...base, legendEntryCount: 0 }));
+    // The block is wider with a legend attached, so there's strictly less
+    // leftover width to drag the block into.
+    expect(withLegend.mapOffsetXMax).toBeLessThan(withoutLegend.mapOffsetXMax);
+  });
+});
+
+describe('legendHeightOverride (corner-resize handle)', () => {
+  it('is undefined in auto mode (no legendHeight override set)', () => {
+    const result = solveMissionLayout(
+      baseInput({ contentWidth: 700, availableHeight: 900, mapNativeWidth: 640, mapNativeHeight: 640, legendEntryCount: 6, legendPosition: 'right' }),
+    );
+    expect(result.legendHeightOverride).toBeUndefined();
+  });
+
+  it("clamps a side legend's height override to the map's own height, mirroring the width invariant", () => {
+    const result = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 900,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendEntryCount: 6,
+        legendPosition: 'right',
+        overrides: { legendWidth: 200, legendHeight: 100000 },
+      }),
+    );
+    expect(result.legendHeightOverride).toBe(result.legendMaxHeightBound);
+    expect(result.legendMaxHeightBound).toBeLessThanOrEqual(result.mapHeight + 1);
+  });
+
+  it('clamps a top/bottom legend height override to the leftover vertical room beside the map', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 900,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendEntryCount: 6,
+        legendPosition: 'bottom',
+        overrides: { legendWidth: 200, legendHeight: 100000 },
+      }),
+    );
+    expect(result.legendHeightOverride).toBe(result.legendMaxHeightBound);
+  });
+
+  it('never lets legendMinHeight exceed legendMaxHeightBound', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 900,
+        mapNativeWidth: 64,
+        mapNativeHeight: 64,
+        legendEntryCount: 6,
+        legendPosition: 'right',
+        overrides: { mapScale: 1 },
+      }),
+    );
+    expect(result.legendMinHeight).toBeLessThanOrEqual(result.legendMaxHeightBound);
+  });
+});
+
+describe('legendAlongOffset (sliding the legend along the map edge it is attached to)', () => {
+  it('defaults to 0 (flush at the start bound) when undragged', () => {
+    const result = solveMissionLayout(
+      baseInput({ contentWidth: 700, availableHeight: 900, mapNativeWidth: 640, mapNativeHeight: 640, legendEntryCount: 6, legendPosition: 'right' }),
+    );
+    expect(result.legendAlongOffset).toBe(0);
+  });
+
+  it("gives a side legend room to slide vertically when it's shorter than the map, none when it fills the map's height", () => {
+    const shortLegend = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 900,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendEntryCount: 6,
+        legendPosition: 'right',
+        overrides: { mapScale: 1 },
+      }),
+    );
+    expect(shortLegend.legendAlongOffsetMax).toBeGreaterThan(0);
+
+    const noEntries = solveMissionLayout(
+      baseInput({ contentWidth: 700, availableHeight: 900, mapNativeWidth: 640, mapNativeHeight: 640, legendEntryCount: 0, legendPosition: 'right' }),
+    );
+    expect(noEntries.legendAlongOffsetMax).toBe(0);
+  });
+
+  it('clamps an explicit override to legendAlongOffsetMax', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 900,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendEntryCount: 6,
+        legendPosition: 'right',
+        overrides: { mapScale: 1, legendAlongOffset: 100000 },
+      }),
+    );
+    expect(result.legendAlongOffset).toBe(result.legendAlongOffsetMax);
+  });
+
+  it('gives a top/bottom legend room to slide horizontally when narrower than the map', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 900,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendEntryCount: 6,
+        legendPosition: 'bottom',
+        overrides: { mapScale: 1 },
+      }),
+    );
+    expect(result.legendAlongOffsetMax).toBeGreaterThan(0);
+    expect(result.legendAlongOffsetMax).toBe(result.mapWidth - (result.legendWidthOverride ?? 0));
+  });
+
+  it('is 0 for a legend docked into a text-column gap (not adjacent to the map at all in that mode)', () => {
+    const result = solveMissionLayout(
+      baseInput({ legendPosition: 'top', legendEntryCount: 3, columnGapLeft: 150, columnGapRight: 130, columnWidth: 300 }),
+    );
+    expect(result.legendColumnGapSide).not.toBeNull();
+    expect(result.legendAlongOffsetMax).toBe(0);
+    expect(result.legendAlongOffset).toBe(0);
   });
 });

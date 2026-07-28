@@ -324,7 +324,7 @@ export function MissionPage({
             )}
             <div
               className={`map-and-legend pos-${legendPosition}`}
-              style={legendPosition === 'top' ? { marginLeft: layout.mapOffsetX, marginRight: 'auto' } : undefined}
+              style={{ marginLeft: layout.mapOffsetX, marginRight: 'auto', marginTop: 10 + layout.mapOffsetY }}
             >
               {layout.diagramPlacement === 'beside' ? (
                 <div className="map-row">
@@ -356,6 +356,8 @@ export function MissionPage({
                   mapHeight={layout.mapHeight}
                   maxWidth={layout.legendMaxWidth}
                   widthOverride={layout.legendWidthOverride}
+                  heightOverride={layout.legendHeightOverride}
+                  alongOffset={layout.legendAlongOffset}
                   editHandles={legendEditHandles}
                 />
               )}

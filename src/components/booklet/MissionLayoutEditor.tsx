@@ -220,15 +220,16 @@ export function useMissionLayoutEditor({
   }
 
   /**
-   * Horizontal-only drag repositioning the map+legend row within its own
-   * leftover width (see missionLayout.ts's mapOffsetX/mapOffsetXMax) -
-   * unlike the diagram's free drag, this never leaves the row's flow or
-   * touches vertical position, since the only thing dragging the map is
-   * *for* is nudging it toward the left/right bound so a 'top' legend can
-   * dock against that same edge (legendColumnGapSide) - a 2D free
-   * position wouldn't add anything a 1D one doesn't already give here, and
-   * would reopen the "does this overlap the text columns" question the
-   * diagram's free placement had to solve for.
+   * 2D drag repositioning the solved map(+legend) block within its own
+   * leftover space (see missionLayout.ts's mapOffsetX/Y and
+   * mapOffsetXMax/YMax) - stays within .mission-map-section the whole time
+   * (never a free page-relative drag like the diagram's), since the block's
+   * own leftover space is already exactly "however much room is unused
+   * there." Meaningful for every legendPosition now, not just 'top' - for
+   * 'top' specifically, the horizontal component also feeds
+   * legendColumnGapSide's proximity check (see missionLayout.ts), so
+   * dragging toward a column's edge can dock the legend into that column's
+   * gap.
    */
   function handleMapMovePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
     if (e.button !== 0) return;
@@ -237,18 +238,25 @@ export function useMissionLayoutEditor({
     const target = e.currentTarget;
     target.setPointerCapture(e.pointerId);
     const startOffsetX = layout.mapOffsetX;
+    const startOffsetY = layout.mapOffsetY;
     const startClientX = e.clientX;
+    const startClientY = e.clientY;
     const maxOffsetX = layout.mapOffsetXMax;
-    const throttled = createFrameThrottled((offsetX: number) => updateMissionLayout(missionId, { mapOffsetX: offsetX }));
+    const maxOffsetY = layout.mapOffsetYMax;
+    const throttled = createFrameThrottled((offsetX: number, offsetY: number) =>
+      updateMissionLayout(missionId, { mapOffsetX: offsetX, mapOffsetY: offsetY }),
+    );
 
-    function offsetFor(moveEvent: PointerEvent) {
-      return Math.round(clamp(startOffsetX + (moveEvent.clientX - startClientX), 0, maxOffsetX));
+    function offsetFor(moveEvent: PointerEvent): [number, number] {
+      const x = Math.round(clamp(startOffsetX + (moveEvent.clientX - startClientX), 0, maxOffsetX));
+      const y = Math.round(clamp(startOffsetY + (moveEvent.clientY - startClientY), 0, maxOffsetY));
+      return [x, y];
     }
     function handleMove(moveEvent: PointerEvent) {
-      throttled.call(offsetFor(moveEvent));
+      throttled.call(...offsetFor(moveEvent));
     }
     function handleUp(upEvent: PointerEvent) {
-      throttled.flush(offsetFor(upEvent));
+      throttled.flush(...offsetFor(upEvent));
       target.removeEventListener('pointermove', handleMove);
       target.removeEventListener('pointerup', handleUp);
       target.releasePointerCapture(e.pointerId);
@@ -257,30 +265,49 @@ export function useMissionLayoutEditor({
     target.addEventListener('pointerup', handleUp);
   }
 
-  function handleLegendWidthPointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
+  /**
+   * Single diagonal drag setting legendWidth+legendHeight together (see
+   * missionLayout.ts's legendHeightOverride) - width alone already picks
+   * the fewest rows possible for a given width (columns capped only by
+   * width budget, not entry count), so height is the only lever that can
+   * ask for fewer, narrower columns (more rows) than width alone would; the
+   * corner sits at whichever edge pair faces away from the map, matching
+   * handleLegendWidthPointerDown's width sign for that axis and adding the
+   * same idea for height - it always grows away from the map (down for
+   * every position except 'top', whose legend sits above the map instead of
+   * beside/below it).
+   */
+  function handleLegendCornerResizePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
     const target = e.currentTarget;
     target.setPointerCapture(e.pointerId);
-    const legendEl = target.closest('.token-legend');
-    const startWidth = legendEl?.getBoundingClientRect().width ?? layout.legendMaxWidth ?? layout.legendMinWidth;
+    const legendRect = target.closest('.token-legend')?.getBoundingClientRect();
+    const startWidth = legendRect?.width ?? layout.legendMaxWidth ?? layout.legendMinWidth;
+    const startHeight = legendRect?.height ?? layout.legendMinHeight;
     const startX = e.clientX;
-    // pos-left's outer (draggable) edge is the legend's left edge - dragging
-    // left widens it there, the opposite sign from every other position,
-    // where the outer edge is on the right.
-    const sign = legendPosition === 'left' ? -1 : 1;
-    const throttled = createFrameThrottled((width: number) => updateMissionLayout(missionId, { legendWidth: width }));
+    const startY = e.clientY;
+    const signX = legendPosition === 'left' ? -1 : 1;
+    const signY = legendPosition === 'top' ? -1 : 1;
+    const throttled = createFrameThrottled((width: number, height: number) =>
+      updateMissionLayout(missionId, { legendWidth: width, legendHeight: height }),
+    );
 
-    function widthFor(moveEvent: PointerEvent) {
-      const dx = (moveEvent.clientX - startX) * sign;
-      return Math.round(clamp(startWidth + dx, layout.legendMinWidth, layout.legendMaxWidthBound));
+    function sizeFor(moveEvent: PointerEvent): [number, number] {
+      const width = Math.round(
+        clamp(startWidth + (moveEvent.clientX - startX) * signX, layout.legendMinWidth, layout.legendMaxWidthBound),
+      );
+      const height = Math.round(
+        clamp(startHeight + (moveEvent.clientY - startY) * signY, layout.legendMinHeight, layout.legendMaxHeightBound),
+      );
+      return [width, height];
     }
     function handleMove(moveEvent: PointerEvent) {
-      throttled.call(widthFor(moveEvent));
+      throttled.call(...sizeFor(moveEvent));
     }
     function handleUp(upEvent: PointerEvent) {
-      throttled.flush(widthFor(upEvent));
+      throttled.flush(...sizeFor(upEvent));
       target.removeEventListener('pointermove', handleMove);
       target.removeEventListener('pointerup', handleUp);
       target.releasePointerCapture(e.pointerId);
@@ -289,6 +316,18 @@ export function useMissionLayoutEditor({
     target.addEventListener('pointerup', handleUp);
   }
 
+  /**
+   * Combines the legend's two "move" behaviors into one center-icon drag:
+   * dropping near a different side's zone still snaps legendPosition there
+   * on release (same drop-zone mechanic as before), but as long as the
+   * pointer stays near the CURRENT side, the along-axis component of the
+   * drag instead live-writes legendAlongOffset (missionLayout.ts) - sliding
+   * the legend along whichever edge of the map it's already attached to
+   * (vertically for a side legend, horizontally for a top/bottom one).
+   * legendAlongOffset resets to undefined the moment the side actually
+   * changes on release, since a value measured along the old axis has no
+   * valid meaning on the new one.
+   */
   function handleLegendMovePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
     if (e.button !== 0) return;
     e.preventDefault();
@@ -302,16 +341,34 @@ export function useMissionLayoutEditor({
     const zones = legendZones(mapRect);
     setActiveDrag({ zones, activeZone: legendPosition });
 
+    const isHorizontal = legendPosition === 'top' || legendPosition === 'bottom';
+    const startAlongOffset = layout.legendAlongOffset;
+    const startClientX = e.clientX;
+    const startClientY = e.clientY;
+    const alongMax = layout.legendAlongOffsetMax;
+    const throttled = createFrameThrottled((alongOffset: number) =>
+      updateMissionLayout(missionId, { legendAlongOffset: alongOffset }),
+    );
+
+    function alongOffsetFor(moveEvent: PointerEvent): number {
+      const delta = isHorizontal ? moveEvent.clientX - startClientX : moveEvent.clientY - startClientY;
+      return Math.round(clamp(startAlongOffset + delta, 0, alongMax));
+    }
     function handleMove(moveEvent: PointerEvent) {
       const x = moveEvent.clientX - pageBox.left;
       const y = moveEvent.clientY - pageBox.top;
       setActiveDrag({ zones, activeZone: pickZone(zones, x, y).kind });
+      throttled.call(alongOffsetFor(moveEvent));
     }
     function handleUp(upEvent: PointerEvent) {
       const x = upEvent.clientX - pageBox.left;
       const y = upEvent.clientY - pageBox.top;
       const zone = pickZone(zones, x, y);
-      updateMissionMeta(missionId, { legendPosition: zone.kind });
+      throttled.flush(alongOffsetFor(upEvent));
+      if (zone.kind !== legendPosition) {
+        updateMissionMeta(missionId, { legendPosition: zone.kind });
+        updateMissionLayout(missionId, { legendAlongOffset: undefined });
+      }
       setActiveDrag(null);
       target.removeEventListener('pointermove', handleMove);
       target.removeEventListener('pointerup', handleUp);
@@ -408,29 +465,39 @@ export function useMissionLayoutEditor({
     />
   );
 
-  // Only shown where dragging it can do anything: legendPosition 'top' (see
-  // missionLayout.ts's mapOffsetX gate) with actual leftover row width to
-  // move into - a map already filling the row has nowhere to go.
+  // Only shown where dragging it can do anything: some leftover space in
+  // at least one axis to move into (see missionLayout.ts's
+  // mapOffsetXMax/mapOffsetYMax) - a block already filling the available
+  // space in both axes has nowhere to go. Centered hover icon (matching
+  // TileDiagramView's own drag affordance) rather than a corner grip - a
+  // small dedicated element, not the whole .map-diagram, since that's
+  // already the click-to-edit-map target.
   const mapMoveHandle: ReactNode =
-    legendPosition === 'top' && layout.mapOffsetXMax > 0 ? (
+    layout.mapOffsetXMax > 0 || layout.mapOffsetYMax > 0 ? (
       <span
-        className="layout-handle move-handle map-move-handle no-print"
+        className="layout-handle map-move-handle-center no-print"
         onPointerDown={handleMapMovePointerDown}
         onClick={(e) => e.stopPropagation()}
+        title="Drag to reposition the map"
       />
     ) : null;
+
+  const legendCornerClass =
+    legendPosition === 'left' ? 'corner-bl' : legendPosition === 'top' ? 'corner-tr' : 'corner-br';
 
   const legendEditHandles: ReactNode = hasLegend ? (
     <>
       <span
-        className={`layout-handle legend-width-handle no-print ${legendPosition === 'left' ? 'edge-left' : 'edge-right'}`}
-        onPointerDown={handleLegendWidthPointerDown}
+        className={`layout-handle legend-corner-resize-handle no-print ${legendCornerClass}`}
+        onPointerDown={handleLegendCornerResizePointerDown}
         onClick={(e) => e.stopPropagation()}
+        title="Drag to resize the legend"
       />
       <span
-        className="layout-handle move-handle no-print"
+        className="layout-handle legend-move-handle-center no-print"
         onPointerDown={handleLegendMovePointerDown}
         onClick={(e) => e.stopPropagation()}
+        title="Drag to move or reattach the legend"
       />
     </>
   ) : null;

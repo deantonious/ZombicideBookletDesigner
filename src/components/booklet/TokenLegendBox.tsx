@@ -3,7 +3,15 @@ import { tokenImageUrl } from '../../data/assetManifest';
 import type { LegendPosition, PlacedToken } from '../../data/types';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { tokenDisplayName } from '../../i18n/tokenNames';
-import { COLUMN_WIDTH, ITEM_ROW_HEIGHT, LEGEND_CHROME_WIDTH, MAX_AUTO_COLUMNS } from './missionLayout';
+import {
+  COLUMN_WIDTH,
+  H_LEGEND_ITEM,
+  H_LEGEND_PADDING,
+  ITEM_ROW_HEIGHT,
+  LEGEND_CHROME_HEIGHT,
+  LEGEND_CHROME_WIDTH,
+  MAX_AUTO_COLUMNS,
+} from './missionLayout';
 
 export function TokenLegendBox({
   tokens,
@@ -11,6 +19,8 @@ export function TokenLegendBox({
   mapHeight,
   maxWidth,
   widthOverride,
+  heightOverride,
+  alongOffset,
   editHandles,
 }: {
   tokens: PlacedToken[];
@@ -39,6 +49,23 @@ export function TokenLegendBox({
    * side while it still carries a stale override (see AutosizeLegendButton
    * for clearing it back to auto). */
   widthOverride?: number;
+  /** Explicit height budget from the legend's corner-resize handle (always
+   * set together with widthOverride - see MissionLayoutEditor); undefined
+   * for every other case (auto, or a legacy width-only resize). Width alone
+   * already picks the fewest rows possible for that width (columns capped
+   * only by width, not by entry count) - so this is the only thing that can
+   * ask for FEWER columns (more, narrower rows) than width alone would
+   * produce, by picking however many columns keep row count within the
+   * given height, still never more than width physically allows. This is
+   * the mechanism behind "resize the legend to fit a tight text-adjacent
+   * space, even if that means wrapping into several rows of tokens." */
+  heightOverride?: number;
+  /** Px distance slid along the map's edge this legend is attached to, from
+   * that edge's own start bound (see missionLayout.ts's legendAlongOffset)
+   * - a side legend slides vertically (marginTop), a top/bottom legend
+   * slides horizontally (marginLeft). Undefined/0 leaves it flush at the
+   * start bound, today's only behavior. */
+  alongOffset?: number;
   /** Layout-editor drag handles (MissionLayoutEditor) - rendered last so
    * they overlay the legend regardless of its pos-* flex direction. */
   editHandles?: ReactNode;
@@ -62,23 +89,44 @@ export function TokenLegendBox({
   // from the fewest columns/rows possible and only grow as far as needed
   // to fit - "reduced to minimum content", not "as many as fit".
   const isHorizontal = position === 'top' || position === 'bottom';
+  const itemWidth = isHorizontal ? H_LEGEND_ITEM : COLUMN_WIDTH;
+  const chromeWidth = isHorizontal ? H_LEGEND_PADDING : LEGEND_CHROME_WIDTH;
+  const chromeHeight = isHorizontal ? LEGEND_CHROME_HEIGHT : 0;
   const maxRows = Math.max(1, Math.floor(mapHeight / ITEM_ROW_HEIGHT));
   const columnsByWidth =
     widthOverride === undefined && maxWidth !== undefined
-      ? Math.max(1, Math.floor((maxWidth - LEGEND_CHROME_WIDTH) / COLUMN_WIDTH))
+      ? Math.max(1, Math.floor((maxWidth - chromeWidth) / itemWidth))
       : MAX_AUTO_COLUMNS;
-  const columns =
-    widthOverride !== undefined
-      ? Math.max(1, Math.floor((widthOverride - LEGEND_CHROME_WIDTH) / COLUMN_WIDTH))
-      : Math.min(MAX_AUTO_COLUMNS, columnsByWidth, Math.max(1, Math.ceil(entries.length / maxRows)));
+
+  let columns: number;
+  if (widthOverride !== undefined) {
+    const byWidth = Math.max(1, Math.floor((widthOverride - chromeWidth) / itemWidth));
+    columns =
+      heightOverride !== undefined
+        ? Math.min(
+            byWidth,
+            Math.max(1, Math.ceil(entries.length / Math.max(1, Math.floor((heightOverride - chromeHeight) / ITEM_ROW_HEIGHT)))),
+          )
+        : byWidth;
+  } else {
+    columns = Math.min(MAX_AUTO_COLUMNS, columnsByWidth, Math.max(1, Math.ceil(entries.length / maxRows)));
+  }
+
+  const alongStyle = isHorizontal ? { marginLeft: alongOffset } : { marginTop: alongOffset };
 
   return (
-    <div className={`token-legend pos-${position}`} style={widthOverride !== undefined ? { width: widthOverride } : undefined}>
+    <div
+      className={`token-legend pos-${position}`}
+      style={{ ...(widthOverride !== undefined ? { width: widthOverride } : undefined), ...alongStyle }}
+    >
       <div className="token-legend-strip" aria-hidden="true" />
       <div
         className="token-legend-grid"
         style={{
-          gridTemplateColumns: isHorizontal ? 'repeat(auto-fill, minmax(70px, 1fr))' : `repeat(${columns}, auto)`,
+          gridTemplateColumns:
+            isHorizontal && heightOverride === undefined
+              ? 'repeat(auto-fill, minmax(70px, 1fr))'
+              : `repeat(${columns}, ${isHorizontal ? 'minmax(70px, 1fr)' : 'auto'})`,
         }}
       >
         {entries.map(([tokenName, count]) => {

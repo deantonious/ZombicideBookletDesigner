@@ -68,6 +68,12 @@ export interface PlacedArtwork {
 export interface MissionLayoutOverrides {
   mapScale?: number; // rendered px per native px (MapDiagramView displayScale semantics)
   legendWidth?: number; // px width budget for the legend box
+  // Px height budget for the legend box, set together with legendWidth by
+  // the legend's corner-resize handle (MissionLayoutEditor) - absent means
+  // auto (rows follow from width alone, today's only behavior). See
+  // missionLayout.ts's legendHeightOverride/legendMinHeight/
+  // legendMaxHeightBound.
+  legendHeight?: number;
   diagramPlacement?: 'above' | 'beside' | 'inline';
   // Page-relative px of the required-tiles diagram's top-left corner, once
   // dragged free of the map/legend flow entirely - set together with (and
@@ -79,16 +85,30 @@ export interface MissionLayoutOverrides {
   // i.e. use the gap whenever one fits. Only meaningful when legendPosition
   // is 'top'; harmless no-op for every other position.
   legendColumnGap?: 'off';
-  // Px distance of the map+legend row's left edge from the row's own left
-  // bound, dragged via the map's move handle (see MissionLayoutEditor) -
-  // absent/undefined means centered (today's default). Only meaningful
-  // when legendPosition is 'top': missionLayout.ts's legendColumnGapSide
-  // uses how close the dragged map sits to either bound to decide whether
-  // a 'top' legend docks into that side's column gap (close enough) or
-  // falls back to the classic stacked-above layout (not close to either) -
-  // see that file's header comment for the full rationale. Harmless no-op
-  // for every other legendPosition.
+  // Px distance of the map(+legend) block's left/top edge from its own
+  // leftover bound within .mission-map-section, dragged via the map's
+  // move handle (MissionLayoutEditor) - absent/undefined means the
+  // existing default position (horizontally centered, vertically flush at
+  // the top - see missionLayout.ts's blockWidth/blockHeight/leftoverW/
+  // leftoverH). Meaningful for every legendPosition now (not just 'top'):
+  // moving the map is purely a repositioning of the whole solved block
+  // within its own unused space - the block's own size (map scale, legend
+  // size) never depends on these two values. mapOffsetX additionally feeds
+  // legendColumnGapSide's proximity check, but only when legendPosition is
+  // 'top' - harmless no-op for every other position there.
   mapOffsetX?: number;
+  mapOffsetY?: number;
+  // Px distance the legend has been slid along the edge of the map it's
+  // attached to, from that edge's own start bound - a side legend (left/
+  // right) slides vertically (from the map's own top), a top/bottom legend
+  // slides horizontally (from the map's own left) - see missionLayout.ts's
+  // legendAlongOffset/legendAlongOffsetMax. Absent/undefined means flush at
+  // that start bound (today's only behavior, matching align-items:
+  // flex-start/the legend's default left position). Reset to undefined
+  // whenever the legend is dropped onto a different side (the axis this
+  // value moves along changes meaning), so a stale offset from the old side
+  // never misapplies to the new one.
+  legendAlongOffset?: number;
 }
 
 export interface Mission {
