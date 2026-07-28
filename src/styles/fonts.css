@@ -17,3 +17,285 @@
     font-family: Crackhouse;
     src: url(/fonts/Crackhouse.ttf);
 }
+
+/* Interstate - one family, every weight/width/style the Interstate/ folder
+   ships resolved through standard font-weight/font-style/font-stretch
+   matching, rather than one hand-picked file per made-up family name. A
+   consumer asks for e.g. `font-weight: 900; font-stretch: condensed;
+   font-style: italic` and the browser picks the matching face below - no
+   need to hunt for a filename or invent another @font-face every time a
+   different weight/width is wanted. Weight numbers follow the standard CSS
+   keyword scale (Thin 100 / ExtraLight 200 / Light 300 / Regular 400 /
+   Bold 700 / Black 900) with Interstate's two out-of-scale members pinned
+   just outside it: Hairline (lighter than Thin) at 50, UltraBlack (heavier
+   than Black) at 950. */
+
+/* Normal width */
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateHairline.otf);
+    font-weight: 50;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateHairlineItalic.otf);
+    font-weight: 50;
+    font-style: italic;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateThin.otf);
+    font-weight: 100;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateThinItalic.otf);
+    font-weight: 100;
+    font-style: italic;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateExtraLight.otf);
+    font-weight: 200;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateExtraLightItali.otf);
+    font-weight: 200;
+    font-style: italic;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateLight.otf);
+    font-weight: 300;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateLightItalic.otf);
+    font-weight: 300;
+    font-style: italic;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateRegular.otf);
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateRegularItalic.otf);
+    font-weight: 400;
+    font-style: italic;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBold.otf);
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBoldItalic.otf);
+    font-weight: 700;
+    font-style: italic;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBlack.otf);
+    font-weight: 900;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBlackItalic.otf);
+    font-weight: 900;
+    font-style: italic;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateUltraBlack.otf);
+    font-weight: 950;
+    font-style: normal;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateUltraBlackItali.otf);
+    font-weight: 950;
+    font-style: italic;
+}
+
+/* Condensed width - the folder only ships CondItalic for Light/Regular/
+   Bold/Black, so those four are the only italic faces registered at this
+   stretch; a condensed italic request for any other weight falls back to
+   the nearest available weight at this stretch (CSS font matching), not to
+   the normal-width italic of the exact requested weight. */
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateHairlineCondens.otf);
+    font-weight: 50;
+    font-style: normal;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateThinCondensed.otf);
+    font-weight: 100;
+    font-style: normal;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateExtraLightConde.otf);
+    font-weight: 200;
+    font-style: normal;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateLightCondensed.otf);
+    font-weight: 300;
+    font-style: normal;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateLightCondItalic.otf);
+    font-weight: 300;
+    font-style: italic;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateRegularCondense.otf);
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateRegularCondItal.otf);
+    font-weight: 400;
+    font-style: italic;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBoldCondensed.otf);
+    font-weight: 700;
+    font-style: normal;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBoldCondItalic.otf);
+    font-weight: 700;
+    font-style: italic;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBlackCondensed.otf);
+    font-weight: 900;
+    font-style: normal;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBlackCondItalic.otf);
+    font-weight: 900;
+    font-style: italic;
+    font-stretch: condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateUltraBlackConde.otf);
+    font-weight: 950;
+    font-style: normal;
+    font-stretch: condensed;
+}
+
+/* Compressed width - narrower than Condensed above; no italic faces ship
+   for this width at all. */
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateHairlineCompres.otf);
+    font-weight: 50;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateThinCompressed.otf);
+    font-weight: 100;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateExtraLightCompr.otf);
+    font-weight: 200;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateLightCompressed.otf);
+    font-weight: 300;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateRegularCompress.otf);
+    font-weight: 400;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBoldCompressed.otf);
+    font-weight: 700;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateBlackCompressed.otf);
+    font-weight: 900;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+@font-face {
+    font-family: Interstate;
+    src: url(/fonts/Interstate/InterstateUltraBlackCompr.otf);
+    font-weight: 950;
+    font-style: normal;
+    font-stretch: extra-condensed;
+}
+
+/* Monospaced - a genuinely separate family (fixed advance width), not
+   another width/weight axis of Interstate proper. */
+@font-face {
+    font-family: 'Interstate Mono';
+    src: url(/fonts/Interstate/InterstateMonoLight.otf);
+    font-weight: 300;
+}
+@font-face {
+    font-family: 'Interstate Mono';
+    src: url(/fonts/Interstate/InterstateMonoRegular.otf);
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'Interstate Mono';
+    src: url(/fonts/Interstate/InterstateMonoBold.otf);
+    font-weight: 700;
+}
+@font-face {
+    font-family: 'Interstate Mono';
+    src: url(/fonts/Interstate/InterstateMonoBlack.otf);
+    font-weight: 900;
+}

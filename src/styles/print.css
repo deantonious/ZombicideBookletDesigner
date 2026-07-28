@@ -37,6 +37,8 @@
     display: flex;
     flex-direction: column;
     padding: 120px 90px 40px 60px;
+    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-weight: 300;
     outline: none;
     border: none;
     /* Stacked above .background-stain (z-index 1) so mission text is never
@@ -140,18 +142,20 @@
 }
 
 .page h1 {
-    color: #646363;
+    color: #77787B;
     font-size: 16pt;
-    font-family: Overpass;
+    font-family: Interstate;
+    font-weight: 900;
     font-style: italic;
-    font-variation-settings: 'wght' 700;
+    font-stretch: condensed;
     text-transform: uppercase;
+    text-align: left;
     margin: 0;
 }
 
 .page h2 {
-    font-family: Overpass;
-    font-variation-settings: 'wght' 700;
+    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-weight: 800;
     font-size: 11pt;
     text-transform: uppercase;
     margin: 1em 0 0 1em;
@@ -188,7 +192,8 @@
 
 .tile {
     font-size: 12pt;
-    font-variation-settings: 'wght' 900;
+    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-weight: 900;
     width: 26pt;
     height: 26pt;
     color: #000;
@@ -624,10 +629,6 @@
 
 .rules .rule .title {
     font-weight: bold;
-}
-
-.rules .rule .description {
-    font-weight: 400;
 }
 
 /* Cover page - a generic, user-customizable layout (title/banner/flags/

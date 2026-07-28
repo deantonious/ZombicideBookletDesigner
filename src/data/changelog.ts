@@ -10,6 +10,15 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.2',
+    date: '2026-07-28',
+    changes: [
+      'Switched the printed booklet to a proper Interstate font family (mission titles, body text, section titles, and the required-tiles diagram), replacing the old Overpass/GorriSans mix.',
+      'Fixed the required-tiles diagram numbers rendering in a different weight depending on whether the diagram was in its default position or dragged free.',
+      'Fixed special rules text rendering visibly heavier than objectives text.',
+    ],
+  },
+  {
     version: '1.3.1',
     date: '2026-07-27',
     changes: [
