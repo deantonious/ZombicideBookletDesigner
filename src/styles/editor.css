@@ -522,6 +522,24 @@ textarea::placeholder {
     min-height: 0;
 }
 
+/* Wraps a row-label + its .tile-picker-tabs row - the label is what makes
+   "which row picks the game vs. the expansion" legible on its own, on top
+   of the game row's inverted color scheme below (belt and suspenders,
+   since a returning user skims colors/position more than reads labels). */
+.tile-picker-tab-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.tile-picker-row-label {
+    font-family: 'Overpass';
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    font-variation-settings: 'wght' 900;
+    color: #888;
+}
+
 .tile-picker-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -547,6 +565,26 @@ textarea::placeholder {
 .tile-picker-tab.active {
     background: #000;
     color: #fecc00;
+}
+
+/* The game row (which game line - a bigger, rarer choice) gets the
+   opposite color scheme from the expansion row below it (black/yellow vs.
+   white/black) so the two rows read as distinct controls at a glance,
+   not just "two rows of the same button" - matches the app's own
+   black/yellow Zombicide branding for the "top-level" choice. */
+.tile-picker-game-tabs .tile-picker-tab {
+    background: #000;
+    color: #fecc00;
+    border-color: #000;
+}
+
+.tile-picker-game-tabs .tile-picker-tab:hover {
+    background: #333;
+}
+
+.tile-picker-game-tabs .tile-picker-tab.active {
+    background: #fecc00;
+    color: #000;
 }
 
 /* Fills whatever's left of the column's height below the tabs (the tabs

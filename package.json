@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "verify": "tsc -b && oxlint --quiet -f agent && vitest run --reporter=agent"
+    "verify": "tsc -b && oxlint --quiet -f agent && vitest run --reporter=agent",
+    "import-tiles": "node scripts/import-tiles.mjs"
   },
   "dependencies": {
     "fabric": "^7.4.0",

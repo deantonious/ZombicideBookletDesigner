@@ -15,6 +15,7 @@ import {
   requiredTileNames,
   resolveLegendPosition,
 } from '../map/tileDiagram';
+import { tileDisplayCode } from '../../data/tileDisplay';
 import { PAGE_PX, solveMissionLayout, type LayoutInput } from './missionLayout';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
 import { useColumnGaps } from './useColumnGaps';
@@ -265,7 +266,10 @@ export function MissionPage({
               </div>
               <div>
                 {t('missionPage.tilesNeeded')}{' '}
-                <span className="required-tiles">{requiredTiles.length > 0 ? requiredTiles.join(', ') : '-'}</span>.
+                <span className="required-tiles">
+                  {requiredTiles.length > 0 ? requiredTiles.map(tileDisplayCode).join(', ') : '-'}
+                </span>
+                .
               </div>
 
               {mission.objectives.length > 0 && (

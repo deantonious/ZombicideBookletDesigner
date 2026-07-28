@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { buildTileDiagram } from '../map/tileDiagram';
+import { tileDisplayCode } from '../../data/tileDisplay';
 import type { PlacedTile } from '../../data/types';
 
 export function TileDiagramView({
@@ -31,7 +32,7 @@ export function TileDiagramView({
         <div className="tile-row" key={y}>
           {row.map((cell, x) => (
             <div key={x} className={cell ? 'tile' : 'tile empty'}>
-              {cell}
+              {cell && tileDisplayCode(cell)}
             </div>
           ))}
         </div>

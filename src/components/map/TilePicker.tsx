@@ -9,6 +9,9 @@ import {
   defaultTokenScale,
   type Expansion,
 } from '../../data/assetManifest';
+import { GAMES, GENERATED_TILES, GENERATED_TOKENS, type GameId, type TokenCategoryId } from '../../data/gameManifest.generated';
+import { tileDisplayCode } from '../../data/tileDisplay';
+import { tileSizeRatio } from '../../data/tileShapeOverrides';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { tokenDisplayName } from '../../i18n/tokenNames';
 import { GRID_SIZE, EDITOR_ZOOM } from './useFabricCanvas';
@@ -49,6 +52,41 @@ const EXPANSION_TABS: { id: Expansion; labelKey: string }[] = [
   { id: 'cbe2', labelKey: 'tokens.expansionCBE2' },
 ];
 
+// 'zombicide2e' keeps using the hand-typed TILE_NAMES/TOKEN_CATEGORIES/
+// Expansion system above unchanged; every other game reads from the
+// generated manifest (GAMES/GENERATED_TILES/GENERATED_TOKENS) - see
+// gameManifest.generated.ts and CLAUDE.md's Empty-map placeholder-adjacent
+// notes on why the two systems are kept separate rather than migrated.
+export type AnyGameId = 'zombicide2e' | GameId;
+
+const GAME_TABS: { id: AnyGameId; labelKey: string }[] = [
+  { id: 'zombicide2e', labelKey: 'games.zombicide2e.label' },
+  ...GAMES.map((g) => ({ id: g.id, labelKey: g.labelKey })),
+];
+
+// Same 5 category ids as TOKEN_CATEGORIES above (see TokenCategoryId in
+// gameManifest.generated.ts) - reuses SECTION_LABEL_KEYS for the section
+// headings so a generated game's picker sections read identically to the
+// hand-typed one.
+const TOKEN_CATEGORY_IDS: TokenCategoryId[] = ['doors', 'other', 'objectives', 'survivors', 'zombies'];
+
+const LAST_GAME_STORAGE_KEY = 'zc-last-game';
+
+function readLastGame(): AnyGameId {
+  try {
+    const stored = localStorage.getItem(LAST_GAME_STORAGE_KEY);
+    if (stored && GAME_TABS.some((g) => g.id === stored)) return stored as AnyGameId;
+  } catch {
+    // localStorage may be unavailable (e.g. private browsing) - fall through.
+  }
+  return 'zombicide2e';
+}
+
+function firstExpansionFor(game: AnyGameId): string {
+  if (game === 'zombicide2e') return EXPANSION_TABS[0].id;
+  return GAMES.find((g) => g.id === game)!.expansions[0].id;
+}
+
 /**
  * The browser's default drag ghost is just a snapshot of the source `<img>`
  * at its picker CSS size (128px tiles / 64px tokens, both fixed regardless
@@ -71,10 +109,15 @@ function handleDragStart(e: DragEvent<HTMLImageElement>, payload: PickerDragPayl
 
   const img = e.currentTarget;
   const totalZoom = EDITOR_ZOOM * canvasScale;
+  const tileRatio = payload.kind === 'tile' ? tileSizeRatio(payload.name) : null;
   const displayW =
-    payload.kind === 'tile' ? GRID_SIZE * totalZoom : (img.naturalWidth || 1) * defaultTokenScale(payload.name) * totalZoom;
+    payload.kind === 'tile'
+      ? GRID_SIZE * tileRatio!.widthRatio * totalZoom
+      : (img.naturalWidth || 1) * defaultTokenScale(payload.name) * totalZoom;
   const displayH =
-    payload.kind === 'tile' ? GRID_SIZE * totalZoom : (img.naturalHeight || 1) * defaultTokenScale(payload.name) * totalZoom;
+    payload.kind === 'tile'
+      ? GRID_SIZE * tileRatio!.heightRatio * totalZoom
+      : (img.naturalHeight || 1) * defaultTokenScale(payload.name) * totalZoom;
 
   const ghost = img.cloneNode(false) as HTMLImageElement;
   ghost.className = '';
@@ -94,34 +137,95 @@ function handleDragStart(e: DragEvent<HTMLImageElement>, payload: PickerDragPayl
 
 export function TilePicker({ canvasScale }: { canvasScale: number }) {
   const { t } = useTranslation();
-  const [activeExpansion, setActiveExpansion] = useState<Expansion>(EXPANSION_TABS[0].id);
+  const [activeGame, setActiveGame] = useState<AnyGameId>(readLastGame);
+  const [activeExpansion, setActiveExpansion] = useState<string>(() => firstExpansionFor(readLastGame()));
+
+  // Selecting a game resets the expansion row to that game's own first tab
+  // (each game has an entirely different expansion set) and persists the
+  // choice as a plain UI preference - never written to Campaign/Mission
+  // data, since tiles/tokens from different games can be freely mixed on
+  // one map (the tabs are a pure browsing filter, not an enforcement rule).
+  function handleGameChange(game: AnyGameId) {
+    setActiveGame(game);
+    setActiveExpansion(firstExpansionFor(game));
+    try {
+      localStorage.setItem(LAST_GAME_STORAGE_KEY, game);
+    } catch {
+      // ignore write failures (e.g. storage disabled)
+    }
+  }
+
+  const expansionTabs =
+    activeGame === 'zombicide2e' ? EXPANSION_TABS : GAMES.find((g) => g.id === activeGame)!.expansions;
 
   // Sections shown inside the active expansion tab: a 'tiles' section
-  // first, then one per TOKEN_CATEGORIES entry - only sections with at
-  // least one matching item are kept, so e.g. Fort Hendrix has no Doors
-  // section.
-  const sections = [
-    { id: 'tiles', isTile: true, names: TILE_NAMES.filter((name) => tileExpansion(name) === activeExpansion) },
-    ...TOKEN_CATEGORIES.map((category) => ({
-      id: category.id,
-      isTile: false,
-      names: category.names.filter((name) => (TOKEN_EXPANSIONS[name] ?? []).includes(activeExpansion)),
-    })),
-  ].filter((section) => section.names.length > 0);
+  // first, then one per token category - only sections with at least one
+  // matching item are kept, so e.g. Fort Hendrix has no Doors section.
+  // 'zombicide2e' filters the existing hand-typed TILE_NAMES/
+  // TOKEN_CATEGORIES exactly as before; every other game filters the
+  // generated manifest instead - both feed the same rendering below.
+  const sections =
+    activeGame === 'zombicide2e'
+      ? [
+          {
+            id: 'tiles',
+            isTile: true,
+            names: TILE_NAMES.filter((name) => tileExpansion(name) === activeExpansion),
+          },
+          ...TOKEN_CATEGORIES.map((category) => ({
+            id: category.id,
+            isTile: false,
+            names: category.names.filter((name) => (TOKEN_EXPANSIONS[name] ?? []).includes(activeExpansion as Expansion)),
+          })),
+        ].filter((section) => section.names.length > 0)
+      : [
+          {
+            id: 'tiles',
+            isTile: true,
+            names: GENERATED_TILES.filter((tile) => tile.game === activeGame && tile.expansionId === activeExpansion).map(
+              (tile) => tile.id,
+            ),
+          },
+          ...TOKEN_CATEGORY_IDS.map((categoryId) => ({
+            id: categoryId,
+            isTile: false,
+            names: GENERATED_TOKENS.filter(
+              (token) => token.game === activeGame && token.expansionId === activeExpansion && token.category === categoryId,
+            ).map((token) => token.id),
+          })),
+        ].filter((section) => section.names.length > 0);
 
   return (
     <div className="tile-picker">
-      <div className="tile-picker-tabs">
-        {EXPANSION_TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            className={`tile-picker-tab${tab.id === activeExpansion ? ' active' : ''}`}
-            onClick={() => setActiveExpansion(tab.id)}
-          >
-            {t(tab.labelKey)}
-          </button>
-        ))}
+      <div className="tile-picker-tab-row">
+        <div className="tile-picker-row-label">{t('tokens.gameLabel')}</div>
+        <div className="tile-picker-tabs tile-picker-game-tabs">
+          {GAME_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`tile-picker-tab${tab.id === activeGame ? ' active' : ''}`}
+              onClick={() => handleGameChange(tab.id)}
+            >
+              {t(tab.labelKey)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="tile-picker-tab-row">
+        <div className="tile-picker-row-label">{t('tokens.expansionLabel')}</div>
+        <div className="tile-picker-tabs">
+          {expansionTabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              className={`tile-picker-tab${tab.id === activeExpansion ? ' active' : ''}`}
+              onClick={() => setActiveExpansion(tab.id)}
+            >
+              {t(tab.labelKey)}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="tile-selector-panel">
         {sections.map((section) => (
@@ -134,8 +238,8 @@ export function TilePicker({ canvasScale }: { canvasScale: number }) {
                       key={tileName}
                       className="selectable-tile"
                       src={tileImageUrl(tileName)}
-                      alt={tileName}
-                      title={tileName}
+                      alt={tileDisplayCode(tileName)}
+                      title={tileDisplayCode(tileName)}
                       draggable
                       onDragStart={(e) => handleDragStart(e, { kind: 'tile', name: tileName }, canvasScale)}
                     />

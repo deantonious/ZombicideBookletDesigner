@@ -2,6 +2,7 @@ import type { MouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'r
 import { getMapOutlineSegments, getMapPixelSize, getTileBounds, type EmptyRect } from '../map/tileDiagram';
 import { GRID_SIZE } from '../../data/mapGeometry';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
+import { tileSizeRatio } from '../../data/tileShapeOverrides';
 import type { MapState } from '../../data/types';
 import { TileDiagramView } from './TileDiagramView';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -97,21 +98,33 @@ export function MapDiagramView({
           transformOrigin: 'top left',
         }}
       >
-        {map.tiles.map((tile) => (
-          <div
-            key={tile.id}
-            className="placed-tile"
-            style={{
-              left: tile.gridX * GRID_SIZE - originX,
-              top: tile.gridY * GRID_SIZE - originY,
-              width: GRID_SIZE,
-              height: GRID_SIZE,
-              transform: `rotate(${tile.rotation}deg)`,
-            }}
-          >
-            <img src={tileImageUrl(tile.tileName)} alt={tile.tileName} width={GRID_SIZE} height={GRID_SIZE} />
-          </div>
-        ))}
+        {map.tiles.map((tile) => {
+          // Almost every tile fills its whole GRID_SIZE cell, but a few
+          // real physical tiles are narrower (see tileShapeOverrides.ts) -
+          // centering the smaller box within the full cell (rather than
+          // anchoring to the cell's top-left corner) matches useFabricCanvas's
+          // center-origin placement in the map editor, and keeps `rotate()`
+          // (which pivots on the box's own center by default) rotating in
+          // the same place either way.
+          const { widthRatio, heightRatio } = tileSizeRatio(tile.tileName);
+          const renderedW = GRID_SIZE * widthRatio;
+          const renderedH = GRID_SIZE * heightRatio;
+          return (
+            <div
+              key={tile.id}
+              className="placed-tile"
+              style={{
+                left: tile.gridX * GRID_SIZE - originX + (GRID_SIZE - renderedW) / 2,
+                top: tile.gridY * GRID_SIZE - originY + (GRID_SIZE - renderedH) / 2,
+                width: renderedW,
+                height: renderedH,
+                transform: `rotate(${tile.rotation}deg)`,
+              }}
+            >
+              <img src={tileImageUrl(tile.tileName)} alt={tile.tileName} width={renderedW} height={renderedH} />
+            </div>
+          );
+        })}
         {sortedTokens.map((token) => (
           <div
             key={token.id}

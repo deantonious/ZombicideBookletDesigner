@@ -540,6 +540,127 @@ so the arc sits on a *board corner* (both ends run off the map) or meets
 matching street art — this constraint is hand-enforced (no test), and it's
 why each arc tile in the example campaign occupies a specific map corner.
 
+## Multi-game tile/token catalog (`scripts/import-tiles.mjs`, `gameManifest.generated.ts`)
+
+The map editor supports 6 Zombicide game lines: 2nd Edition (the original,
+100% hand-typed in `assetManifest.ts` — see the Tile road connectivity
+section above and its `TOKEN_CATEGORIES`/`TOKEN_EXPANSIONS` tables) plus 5
+more (Classic, Black Plague/Fantasy, Invader/Sci-Fi, Army of the Dead,
+Undead or Alive/Western) imported in bulk from a sibling `../new_tiles/`
+folder (outside the repo, never modified — the import script only reads
+from it). At ~789 source files across 5 games, hand-typing arrays the way
+2nd-edition's data is authored wasn't practical, so this is the repo's
+first (and so far only) generated-data pipeline: `scripts/import-tiles.mjs`
+(`npm run import-tiles -- --dry-run`, then for real) is a one-time,
+re-runnable plain Node script (no new devDependency — the app is a
+client-only SPA, so this can only ever run as an offline tool, never at
+runtime) that copies/renames source art into the existing flat
+`public/images/{tiles,tokens,objectives,survivors,zombies}/` folders and
+emits `src/data/gameManifest.generated.ts` (header comment says don't
+hand-edit) plus patches to all three locale files.
+
+**Naming**: `<gameSlug>-<expansionSlug>-<localCode>.png` (e.g.
+`western-base-10R.png`, `classic-rue-morgue-1R.png`) — required because
+tile/token filenames collide constantly across games (every game has its
+own "1R"). `assetManifest.ts` gets three small **additive** patches
+(`GENERATED_TOKEN_FOLDER`/`GENERATED_TOKEN_SCALE` fallback lookups in
+`tokenImageUrl`/`defaultTokenScale`; `tileImageUrl` needed no change at
+all, already a pure string builder) — 2nd edition's hand-typed
+`TILE_NAMES`/`TOKEN_CATEGORIES`/`TOKEN_EXPANSIONS`/`TOKEN_SCALE_OVERRIDES`
+stay byte-for-byte untouched, since that data was verified against
+physical box contents (including hash-collision disambiguation) a
+mechanical importer would get wrong. `useFabricCanvas.ts`/
+`campaignStore.ts`/`TokenLegendBox.tsx` needed **zero** changes — they only
+ever call `tileImageUrl`/`tokenImageUrl`/`defaultTokenScale` generically by
+string name, with no game/expansion type flowing through them anywhere.
+
+**Classification gotchas actually hit during the import** (useful context
+if re-running the script against new source art):
+- **Tile vs. token can't be told apart by a size ceiling** — real token/
+  component art (cars, tents, vaults, rubble, helicopters) legitimately
+  spans the same wide size range as some junk files, so an early
+  `width <= 200 && height <= 200` "token" cutoff wrongly flagged dozens of
+  real components as ambiguous. A full pixel-dimension histogram across
+  all ~650 source files (this session's investigation, not obvious
+  upfront) showed a hard gap between 425px and 550px with *zero* files in
+  it, and critically that `width === 550` alone is 100% reliable — it
+  correctly includes 6 Western tiles that are a narrower 550×198 shape
+  (see tileShapeOverrides below) that a naive "must be square" check would
+  have missed entirely.
+- **Dedup must hash file *content*, never trust the filename pattern
+  alone.** Most `-N`-suffixed duplicate clusters (e.g. 18 byte-identical
+  copies of one objective icon) really are identical, but at least one
+  real case wasn't (`classic/1 Zombicide`'s "Objective Green-1.png" vs
+  "Objective Green.png" hash-*mismatch* despite matching the dedup naming
+  pattern) — the script keeps both as distinct entries and flags the
+  mismatch in its report rather than guessing.
+- **Keyword-based token categorization gets specific names wrong** in
+  predictable ways (a word like "wolf" matches both `Zombie Wolfz`, a real
+  enemy, and `Familiar Wolf`, an ally token) — fixed via a small
+  `CATEGORY_OVERRIDES` map in the script, by full id, same pattern as
+  `assetManifest.ts`'s `TOKEN_SCALE_OVERRIDES`. Re-check the script's
+  report's "low-confidence category" list after any re-run for new cases
+  like this.
+- Road-edge connectivity (`TILE_METADATA`) is **not** authored for any of
+  the imported tiles and isn't a script goal — same fail-safe-to-`[]`
+  tolerance the existing game's tiles 22-35 already rely on (see Tile road
+  connectivity above); backfilling it is hand-inspection work for later,
+  same as it always has been.
+
+**Non-square tiles** (`src/data/tileShapeOverrides.ts`): every tile render
+path forces art to exactly one `GRID_SIZE` cell via *independent* X/Y scale
+factors (`useFabricCanvas.ts`'s Fabric `scaleX`/`scaleY`, `MapDiagramView`'s
+CSS `width`/`height`) — correct for every tile except Western's 10/11/12
+(R and V), real physical "train car" tiles that are 3 board-squares wide
+but only 1 tall instead of the usual 3×3, which were getting stretched
+into a distorted square. `tileSizeRatio(tileName)` returns a
+`{ widthRatio, heightRatio }` override (hand-picked as an exact 1/3 for
+these six, not the source scan's raw ~198/550 pixel ratio, which has some
+border noise) consumed at both render sites; the smaller box is **centered**
+within its full `GRID_SIZE` cell rather than anchored to a corner —
+`useFabricCanvas` gets this for free (`originX/Y: 'center'` was already
+how every tile is positioned), `MapDiagramView` adds the centering offset
+explicitly to its `left`/`top` so the two stay pixel-consistent with each
+other, and so `rotate()` (which pivots on the box's own center by default
+in both Fabric and CSS) rotates in the same place either way. The
+grid/bounds/outline system (`tileDiagram.ts`'s `getTileBounds`/
+`getMapOutlineSegments`/etc.) is deliberately **not** touched — a narrow
+tile still logically occupies one full cell for adjacency/layout purposes,
+only its own rendered art is smaller within that cell.
+
+**Short tile codes** (`src/data/tileDisplay.ts`): the generated ids are far
+too long to read as a required-tiles-diagram chip or in the "Tiles needed:
+..." mission text (`western-base-10R` vs. `10R`) — `tileDisplayCode(name)`
+strips the `<game>-<expansion>-` prefix using each `GeneratedTile`'s own
+known `game`/`expansionId` string lengths (reliable even though an
+`expansionId` itself can contain hyphens, e.g. `prison-outbreak`, which
+rules out splitting on hyphen position). 2nd-edition names aren't in the
+generated catalog and pass through unchanged — already short. Used in
+`TileDiagramView.tsx`'s chip text, `MissionPage.tsx`'s "Tiles needed:"
+line, and `TilePicker.tsx`'s thumbnail tooltips.
+
+**`TilePicker.tsx`'s two-level tab system**: a game-tab row (`GAME_TABS` =
+`'zombicide2e'` + every generated `GameId`) sits above the existing
+expansion-tab row; selecting a game recomputes which expansion tabs show
+(`GAMES.find(...).expansions`, or the original hardcoded `EXPANSION_TABS`
+for 2nd edition) and resets `activeExpansion` to that game's first one, so
+a stale expansion id is never shown against the wrong game's tab set. The
+picker's `sections` computation branches the same way: 2nd edition filters
+the original `TILE_NAMES`/`TOKEN_CATEGORIES` exactly as before, every other
+game filters `GENERATED_TILES`/`GENERATED_TOKENS` by
+`game === activeGame && expansionId === activeExpansion` — both branches
+feed the identical `<img>` rendering/`handleDragStart` drag-ghost code, no
+duplication. The active game is remembered via
+`localStorage['zc-last-game']` as a pure UI preference — **never** written
+to `Campaign`/`Mission` data, since tiles/tokens from different games can
+be freely mixed on one map (the tabs are a browsing filter, not an
+enforcement rule; nothing else in the app enforces expansion consistency
+either). The two rows use an intentionally different color scheme (game
+row: black background/yellow text, inverted on the active tab; expansion
+row: the original white/black) plus small "GAME"/"EXPANSION" labels above
+each — an earlier version reused identical styling for both rows and they
+were genuinely hard to tell apart at a glance.
+
 ## Example campaign (`src/data/exampleCampaign.ts`)
 
 "Load Example" (sidebar) calls `createExampleCampaign()`, which

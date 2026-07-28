@@ -1,3 +1,5 @@
+import { GENERATED_TOKENS, type TokenCategoryId } from './gameManifest.generated';
+
 export function assetUrl(path: string): string {
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 }
@@ -194,8 +196,22 @@ const TOKEN_FOLDER: Record<string, string> = Object.fromEntries(
   TOKEN_CATEGORIES.flatMap((c) => c.names.map((name) => [name, c.folder])),
 );
 
+// Same category->folder mapping the hand-typed TOKEN_CATEGORIES above use,
+// applied to the generated (non-2nd-edition) games' tokens - see
+// scripts/import-tiles.mjs's CATEGORY_FOLDER, which this mirrors.
+const GENERATED_CATEGORY_FOLDER: Record<TokenCategoryId, string> = {
+  doors: 'tokens',
+  other: 'tokens',
+  objectives: 'objectives',
+  survivors: 'survivors',
+  zombies: 'zombies',
+};
+const GENERATED_TOKEN_FOLDER: Record<string, string> = Object.fromEntries(
+  GENERATED_TOKENS.map((t) => [t.id, GENERATED_CATEGORY_FOLDER[t.category]]),
+);
+
 export function tokenImageUrl(tokenName: string): string {
-  const folder = TOKEN_FOLDER[tokenName] ?? 'tokens';
+  const folder = TOKEN_FOLDER[tokenName] ?? GENERATED_TOKEN_FOLDER[tokenName] ?? 'tokens';
   return assetUrl(`images/${folder}/${encodeURIComponent(tokenName)}.png`);
 }
 
@@ -235,8 +251,16 @@ const TOKEN_SCALE_OVERRIDES: Record<string, number> = {
 // rendered size at the default 0.7 scale, without touching the source
 // art. See useFabricCanvas's car-token comment for the same reasoning
 // applied first.
+// Auto-computed per generated token by the import script (normalizing each
+// token's longest edge to a fixed per-category target size) rather than
+// hand-tuned like TOKEN_SCALE_OVERRIDES above - good enough for a first
+// pass at this scale (hundreds of tokens), correctable the same way if a
+// specific one looks wrong once eyeballed in the picker.
+const GENERATED_TOKEN_SCALE: Record<string, number> = Object.fromEntries(GENERATED_TOKENS.map((t) => [t.id, t.scale]));
+
 export function defaultTokenScale(tokenName: string): number {
   if (tokenName in TOKEN_SCALE_OVERRIDES) return TOKEN_SCALE_OVERRIDES[tokenName];
+  if (tokenName in GENERATED_TOKEN_SCALE) return GENERATED_TOKEN_SCALE[tokenName];
   if (tokenName.startsWith('Car-')) return 0.35;
   if (tokenName.startsWith('ObjectiveCard')) return 0.4;
   if (tokenName.startsWith('Zombie-')) return 0.55;

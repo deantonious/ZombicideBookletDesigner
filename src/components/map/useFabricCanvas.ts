@@ -3,6 +3,7 @@ import { Canvas, FabricImage, type FabricObject } from 'fabric';
 import { useCampaignStore } from '../../store/campaignStore';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS } from '../../data/mapGeometry';
+import { tileSizeRatio } from '../../data/tileShapeOverrides';
 import { clampPointToTiles } from './tileDiagram';
 import type { PlacedTile, TileRotation } from '../../data/types';
 
@@ -242,6 +243,14 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
         const managed = img as unknown as ManagedObject;
         managed.zcbId = tile.id;
         managed.zcbKind = 'tile';
+        // Almost every tile is a full GRID_SIZE x GRID_SIZE square, but a
+        // few real physical tiles aren't (see tileShapeOverrides.ts) -
+        // scaleX/scaleY are computed per-axis rather than uniformly so
+        // those render at their correct (non-square) proportions instead
+        // of being stretched to fill a square cell. originX/Y 'center'
+        // means the smaller box still centers on the cell's own center
+        // point, matching MapDiagramView's booklet/print rendering.
+        const { widthRatio, heightRatio } = tileSizeRatio(tile.tileName);
         managed.set({
           ...SELECTION_STYLE,
           originX: 'center',
@@ -249,8 +258,8 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
           left: tile.gridX * GRID_SIZE + GRID_SIZE / 2,
           top: tile.gridY * GRID_SIZE + GRID_SIZE / 2,
           angle: tile.rotation,
-          scaleX: GRID_SIZE / (img.width || GRID_SIZE),
-          scaleY: GRID_SIZE / (img.height || GRID_SIZE),
+          scaleX: (GRID_SIZE * widthRatio) / (img.width || GRID_SIZE),
+          scaleY: (GRID_SIZE * heightRatio) / (img.height || GRID_SIZE),
         });
         managed.setControlsVisibility(CONTROL_VISIBILITY);
         styleRotationControl(managed, 'tile');
