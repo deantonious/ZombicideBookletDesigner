@@ -10,6 +10,14 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.3.3',
+    date: '2026-07-28',
+    changes: [
+      'The token legend\'s yellow triangle strip now uses a real triangle graphic instead of an approximated shape, and its size/spacing can be tuned from CSS.',
+      'Fixed the legend\'s triangle strip sometimes showing a triangle cut off at its edge - it now shows one fewer triangle and centers the row/column with a small margin instead.',
+    ],
+  },
+  {
     version: '1.3.2',
     date: '2026-07-28',
     changes: [
