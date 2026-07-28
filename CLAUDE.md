@@ -77,7 +77,7 @@ and `Campaign.customArtworks` later still) —
 stray/missing keys in an old exported JSON are silently tolerated. Any code
 reading a field added after the initial release must treat it as possibly
 `undefined` at runtime even though the TS type says otherwise (see
-`LegendPositionSelect`'s `mission.legendPosition ?? 'auto'` and
+`LegendColumnGapToggle`'s `mission.legendPosition !== 'top'` and
 `resolveLegendPosition`'s `position: LegendPosition | undefined` parameter) —
 a campaign imported from an old export, or loaded from a browser's
 IndexedDB autosave predating the field, won't have it. Bump the version and
@@ -174,6 +174,35 @@ new object's center. Requires `canvasScale` threaded down from
 `MapEditor` as a prop, since the picker itself has no reason to otherwise
 know the canvas's current fit-to-viewport scale.
 
+## Empty-map placeholder (`MapDiagramView.tsx`)
+
+A mission with no tiles/tokens yet (`getTileBounds` returns `null` and
+`map.tokens.length === 0`) doesn't render nothing — `MapDiagramView` renders
+a small click-to-open-map-editor button (`.map-diagram-placeholder`, styled
+as a black-bordered, `#ffcb05` "Zombicide yellow" comic-sticker button, same
+box-shadow/hover-lift language as the sidebar's `.btn`) instead of the usual
+tile/token canvas. The outer `.map-diagram-scale` wrapper still reserves the
+*full* solver-sized single-cell footprint `getMapPixelSize` returns for an
+empty map (so `solveMissionLayout`'s layout budget — and the page — don't
+jump when a real map is later added), but a `.map-diagram-scale-empty`
+modifier centers a small fixed-size button inside that reserved area rather
+than stretching the placeholder to fill it.
+
+**The click handler, `cursor: pointer`, and the `pointer-events: auto`
+opt-in all live on the button itself, not the large outer wrapper.** This
+was a real bug during development: an earlier version put `onClick` and the
+`clickable` class on the outer `.map-diagram` div (matching how a *real*
+map's whole canvas is clickable), which made the pointer cursor - and the
+click target - cover the entire reserved layout footprint, so hovering
+empty space far from the visible button still showed a pointer and could
+still open the map editor. Scoping both to `.map-diagram-placeholder`
+fixed the cursor, but also surfaced the `<main>` `pointer-events: none`
+gotcha (see the Blood stains section below) from a new angle: unlike a real
+map, this button no longer sits inside anything carrying the `.clickable`
+class, so `.page main .map-diagram-placeholder` needs its own explicit
+`pointer-events: auto` rule alongside `.map-diagram.clickable`'s — without
+it the button doesn't just look unclickable, it silently *is* unclickable.
+
 ## Modals (`MissionEditModal`, `MapEditModal`)
 
 Both modals share one header/body/footer chrome: black header bar with the
@@ -195,12 +224,16 @@ future modal needs a child's imperative action available to a button the
 
 ## Legend (`TokenLegendBox.tsx`, `.token-legend*` in `print.css`)
 
-`Mission.legendPosition` is `'auto' | 'top' | 'right' | 'bottom' | 'left'`,
-editable from both the mission modal (`MissionSettingsForm`) and the map
-modal (`LegendPositionSelect`, a single component shared by both).
-`resolveLegendPosition(position, tiles)` in `tileDiagram.ts` resolves
-`'auto'`: a map wider than it is tall (in grid cells) puts the legend on
-`bottom`, everything else defaults to `right`.
+`Mission.legendPosition` is `'auto' | 'top' | 'right' | 'bottom' | 'left'`.
+There is no dropdown for it anywhere anymore. The map modal's copy was
+replaced by `LegendEnabledToggle` (on/off only, not position) first — see
+that component's own doc comment; the mission modal's `LegendPositionSelect`
+survived longer but was deleted later still, once dragging the legend
+directly in the booklet preview (see "Per-mission manual overrides" below,
+the **legend** move grip's four drop zones) made a second, redundant way to
+set the same field pointless. `resolveLegendPosition(position, tiles)` in
+`tileDiagram.ts` resolves `'auto'`: a map wider than it is tall (in grid
+cells) puts the legend on `bottom`, everything else defaults to `right`.
 
 **Map/legend/tile-diagram fitting** (`missionLayout.ts` +
 `MissionPage.tsx`): all sizing/placement of the map, legend, and
@@ -388,8 +421,9 @@ is `useMissionLayoutEditor` (`MissionLayoutEditor.tsx`): hover-revealed
 move) following the `StainSelectionHandles` pointer idiom — including the
 `onClick` stopPropagation on every handle. The **legend** move grip drags
 into four slot drop zones (`.layout-drop-zone`) drawn around the map;
-dropping writes `legendPosition` via `updateMissionMeta` (stays in sync
-with `LegendPositionSelect`). The **diagram** move grip is a free drag
+dropping writes `legendPosition` via `updateMissionMeta` — this drag is now
+the *only* way to set legend position anywhere in the app (see the Legend
+section above). The **diagram** move grip is a free drag
 (no zones, `BloodStainOverlay`-style delta drag): it writes
 `layout.diagramPosition` (page-relative top-left px, clamped on read via
 `PAGE_PX` so the block stays on the page), which wins over
@@ -761,10 +795,11 @@ also `pointer-events: none` — without that, `<main>`'s bounding box (which
 often covers most or all of the page once a mission has a few objectives/
 rules) would intercept clicks meant for any stain underneath it, and
 "select a stain to move/resize/rotate it" would silently stop working for
-any stain in that area. `.map-diagram.clickable` (inside `main`, needs its
-own click-to-open-map-editor handler) opts back into
-`pointer-events: auto` explicitly; add the same override for any future
-interactive element placed inside `main`.
+any stain in that area. `.map-diagram.clickable` and `.map-diagram-
+placeholder` (both inside `main`, both needing their own click-to-open-
+map-editor handler — see the Empty-map placeholder section above) opt back
+into `pointer-events: auto` explicitly; add the same override for any
+future interactive element placed inside `main`.
 
 ## Artwork items (`ArtworkOverlay.tsx` / `ArtworkSelectionHandles.tsx` / `ArtworkPicker.tsx`)
 
