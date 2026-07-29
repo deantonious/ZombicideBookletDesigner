@@ -10,6 +10,7 @@ import {
 } from './factories';
 import { GRID_SIZE } from './mapGeometry';
 import { assetUrl, defaultTokenScale } from './assetManifest';
+import { DEFAULT_EDITION_THEME_ID } from './editionThemes';
 import type { TileEdge } from './tileMetadata';
 import type { Campaign, LegendPosition, Mission, PlacedTile, PlacedToken, TileRotation } from './types';
 
@@ -388,7 +389,7 @@ function missionThree(): Mission {
 export function createExampleCampaign(): Campaign {
   return createCampaign({
     title: 'Clanker-Z Outbreak',
-    edition: 'Zombicide: 2nd Edition',
+    edition: DEFAULT_EDITION_THEME_ID,
     pageSize: 'A4',
     coverPage: createCoverPage({
       enabled: true,

@@ -20,6 +20,16 @@ export interface PlacedTile {
   gridX: number;
   gridY: number;
   rotation: TileRotation;
+  // Sub-cell lane offset for a narrow, non-square tile (currently only the
+  // 6 western-base-{10,11,12}{R,V} "train car" tiles - see
+  // tileShapeOverrides.ts's TILE_SIZE_OVERRIDES) - meaningless/ignored for
+  // any square tile. -1/0/1 = one of the 3 lanes the tile can sit in along
+  // the axis perpendicular to its own rendered long axis, 0 = centered
+  // (today's only behavior). Added after the initial release, same
+  // undefined-at-runtime caveat as every other field in this file (read as
+  // `tile.subLane ?? 0`) - absent means centered, so an old/imported
+  // campaign renders identically to before this field existed.
+  subLane?: -1 | 0 | 1;
 }
 
 export interface PlacedToken {
@@ -79,35 +89,43 @@ export interface MissionLayoutOverrides {
   // dragged free of the map/legend flow entirely - set together with (and
   // takes priority over) diagramPlacement; see missionLayout.ts.
   diagramPosition?: { x: number; y: number };
-  // Force-disables the opportunistic 'top'-legend-in-column-gap placement
-  // (see missionLayout.ts's legendColumnGapSide) even when a text column
-  // has enough leftover space to fit it - absent/undefined means "auto",
-  // i.e. use the gap whenever one fits. Only meaningful when legendPosition
-  // is 'top'; harmless no-op for every other position.
-  legendColumnGap?: 'off';
+  // NOTE: a `legendColumnGap?: 'off'` field used to live here, controlling
+  // an opportunistic "dock a top legend into a mission-text column's
+  // leftover space" placement that has since been removed entirely (the
+  // legend is now always attached to one of the map's four sides - see
+  // missionLayout.ts). schemaVersion is deliberately never bumped and
+  // importExport.ts does a loose cast, so the key still round-trips
+  // harmlessly in older autosaves/exports; it is simply never read. Don't
+  // reuse the name for anything with different semantics.
   // Px distance of the map(+legend) block's left/top edge from its own
   // leftover bound within .mission-map-section, dragged via the map's
   // move handle (MissionLayoutEditor) - absent/undefined means the
   // existing default position (horizontally centered, vertically flush at
   // the top - see missionLayout.ts's blockWidth/blockHeight/leftoverW/
-  // leftoverH). Meaningful for every legendPosition now (not just 'top'):
+  // leftoverH). Meaningful for every legendPosition (not just 'top'):
   // moving the map is purely a repositioning of the whole solved block
   // within its own unused space - the block's own size (map scale, legend
-  // size) never depends on these two values. mapOffsetX additionally feeds
-  // legendColumnGapSide's proximity check, but only when legendPosition is
-  // 'top' - harmless no-op for every other position there.
+  // size) never depends on these two values.
   mapOffsetX?: number;
+  // mapOffsetY may now be NEGATIVE: dragging the map(+legend) block UP into
+  // genuinely-empty mission-text-column space above it (see
+  // missionLayout.ts's mapOffsetYMin, bounded by the measured column gaps
+  // minus a safety inset). Absent/undefined still means flush at the top
+  // (today's default flow, 0).
   mapOffsetY?: number;
   // Px distance the legend has been slid along the edge of the map it's
-  // attached to, from that edge's own start bound - a side legend (left/
-  // right) slides vertically (from the map's own top), a top/bottom legend
-  // slides horizontally (from the map's own left) - see missionLayout.ts's
-  // legendAlongOffset/legendAlongOffsetMax. Absent/undefined means flush at
-  // that start bound (today's only behavior, matching align-items:
-  // flex-start/the legend's default left position). Reset to undefined
-  // whenever the legend is dropped onto a different side (the axis this
-  // value moves along changes meaning), so a stale offset from the old side
-  // never misapplies to the new one.
+  // attached to, measured from the map's own BOUNDING-BOX start on that
+  // axis (a side legend slides vertically from the map's own top, a
+  // top/bottom legend slides horizontally from the map's own left) - see
+  // missionLayout.ts's legendAlongOffset/legendAlongOffsetMax. Absent/
+  // undefined defaults to the attached side's edge-flush span start (NOT
+  // 0) - for an irregular map the tiles that actually reach that edge
+  // don't necessarily start at the bounding box's own origin, and the
+  // legend should default to sitting flush with those tiles, not the
+  // bounding box. Cleared (reset to undefined) whenever the legend is
+  // dropped onto a different side (the axis this value moves along
+  // changes meaning), so a stale offset from the old side never
+  // misapplies to the new one.
   legendAlongOffset?: number;
 }
 
@@ -176,12 +194,39 @@ export interface Campaign {
   schemaVersion: typeof CAMPAIGN_SCHEMA_VERSION;
   id: string;
   title: string;
+  // An EditionTheme id (see data/editionThemes.ts), selected via Campaign
+  // Settings' "Game Edition" <select> - drives the printed booklet's visual
+  // theme (page background, side ribbon, cover art, fonts, a few accent
+  // colors) plus the display text shown on the mission page's "Materials
+  // needed: ..." line (resolved from the matched theme's own name, not
+  // stored here directly). It also seeds the side ribbon's edition text by
+  // default, but that half is now overridable independently - see
+  // `ribbonEdition` below. Kept as a plain `string`, not the theme id
+  // union, for the same loose-cast-tolerance reason as every other field in
+  // this file: this field predates the theme system, when it was free text
+  // the user typed directly - an old campaign's stored value won't match
+  // any known theme id, so `getEditionTheme` falls back to the default
+  // theme rather than requiring a migration.
   edition: string;
   // The big word on the side-strip ribbon (default "MISSIONS") - see
   // SideStrip.tsx. Added after the initial release, so - like
   // legendPosition - treat as possibly undefined at runtime for a
   // campaign imported/autosaved before this field existed.
   docType: string;
+  // Optional override for the side ribbon's edition text (the half after
+  // the " · " - see SideStrip.tsx). Absent means "inherit": fall back to
+  // whatever `getEditionTheme(edition)` resolves its own `labelKey` to, so
+  // an old campaign (or one that's never touched this field) keeps
+  // following the Game Edition selector exactly as before. This affects
+  // the side ribbon ONLY - it deliberately does not touch the mission
+  // page's "Materials needed: ..." line, which still always resolves from
+  // `edition`/the matched theme. Optional (not required-with-empty-string)
+  // for the same reason as every post-release field in this file:
+  // `schemaVersion` is never bumped and `importExport.ts` does a loose
+  // cast, so an old exported campaign or a pre-existing IndexedDB autosave
+  // simply won't have this key, and absent-means-inherit needs no
+  // migration to handle that.
+  ribbonEdition?: string;
   // Added after the initial release - same undefined-at-runtime caveat as
   // docType above applies to campaigns predating this field.
   coverPage: CoverPage;

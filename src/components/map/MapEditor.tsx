@@ -12,6 +12,8 @@ import { useCampaignStore } from '../../store/campaignStore';
 import { useFabricCanvas, MAP_CANVAS_SIZE, MAP_GRID_CELLS, GRID_SIZE, EDITOR_ZOOM } from './useFabricCanvas';
 import { clampPointToTiles } from './tileDiagram';
 import { TilePicker, PICKER_DRAG_MIME, type PickerDragPayload } from './TilePicker';
+import { GameSelectorRow } from './GameSelectorRow';
+import { gameAndExpansionForTile, useGameSelector } from './useGameSelector';
 import { useContainerSize } from './useContainerSize';
 
 interface ActiveSelection {
@@ -50,7 +52,20 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string }>(func
   ref,
 ) {
   const [canvasEl, setCanvasEl] = useState<HTMLCanvasElement | null>(null);
-  const canvasRef = useFabricCanvas(canvasEl, missionId);
+  const { activeGame, setActiveGame, activeExpansion, setActiveExpansion, selectGameAndExpansion } =
+    useGameSelector();
+  // Clicking a placed tile on the canvas jumps the browser column to that
+  // tile's own source game/expansion tabs, so its neighbors/replacements
+  // are immediately browsable instead of needing to be hunted down by hand
+  // across 7 games' worth of tabs.
+  const handleTileSelected = useCallback(
+    (tileName: string) => {
+      const location = gameAndExpansionForTile(tileName);
+      if (location) selectGameAndExpansion(location.game, location.expansion);
+    },
+    [selectGameAndExpansion],
+  );
+  const canvasRef = useFabricCanvas(canvasEl, missionId, handleTileSelected);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const scaleBoxRef = useRef<HTMLDivElement | null>(null);
   const viewportSize = useContainerSize(viewportRef);
@@ -171,27 +186,35 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string }>(func
 
   return (
     <div className="map-editor-body">
-      <TilePicker canvasScale={canvasScale} />
-      <div
-        className={isDragOver ? 'map-canvas-viewport drag-over' : 'map-canvas-viewport'}
-        ref={viewportRef}
-        onDragEnter={handleDragEnter}
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-      >
+      <GameSelectorRow activeGame={activeGame} onChange={setActiveGame} />
+      <div className="map-editor-columns">
+        <TilePicker
+          canvasScale={canvasScale}
+          activeGame={activeGame}
+          activeExpansion={activeExpansion}
+          onExpansionChange={setActiveExpansion}
+        />
         <div
-          className="map-canvas-scale-box"
-          ref={scaleBoxRef}
-          style={
-            {
-              width: NATIVE_CANVAS_SIZE * canvasScale,
-              height: NATIVE_CANVAS_SIZE * canvasScale,
-              '--zcb-canvas-scale': canvasScale,
-            } as CSSProperties
-          }
+          className={isDragOver ? 'map-canvas-viewport drag-over' : 'map-canvas-viewport'}
+          ref={viewportRef}
+          onDragEnter={handleDragEnter}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
         >
-          <canvas ref={setCanvasEl} width={NATIVE_CANVAS_SIZE} height={NATIVE_CANVAS_SIZE} />
+          <div
+            className="map-canvas-scale-box"
+            ref={scaleBoxRef}
+            style={
+              {
+                width: NATIVE_CANVAS_SIZE * canvasScale,
+                height: NATIVE_CANVAS_SIZE * canvasScale,
+                '--zcb-canvas-scale': canvasScale,
+              } as CSSProperties
+            }
+          >
+            <canvas ref={setCanvasEl} width={NATIVE_CANVAS_SIZE} height={NATIVE_CANVAS_SIZE} />
+          </div>
         </div>
       </div>
     </div>

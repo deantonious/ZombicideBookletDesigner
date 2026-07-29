@@ -3,6 +3,7 @@ import { useCampaignStore } from '../../store/campaignStore';
 import { downloadCampaignJson, readCampaignFromFile, CampaignImportError } from '../../store/importExport';
 import { createExampleCampaign } from '../../data/exampleCampaign';
 import { waitForImages } from '../../pdf/waitForRender';
+import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 export function Toolbar() {
@@ -15,22 +16,43 @@ export function Toolbar() {
 
   async function handleImportFile(file: File) {
     try {
+      // readCampaignFromFile is awaited *before* confirming, same ordering
+      // window.confirm had - the file is parsed/validated first so a bad
+      // file fails fast with the error alert below, without ever bothering
+      // the user with a confirm dialog for a file that wouldn't import
+      // anyway. dialogStore.confirm() is awaitable for exactly this reason.
       const imported = await readCampaignFromFile(file);
-      if (!confirm(t('toolbar.confirmImport'))) return;
+      const confirmed = await useDialogStore.getState().confirm({
+        title: t('toolbar.confirmImportTitle'),
+        message: t('toolbar.confirmImport'),
+        confirmLabel: t('common.confirm'),
+      });
+      if (!confirmed) return;
       loadCampaign(imported);
     } catch (err) {
       const message = err instanceof CampaignImportError ? err.message : t('toolbar.importFailed');
-      alert(message);
+      await useDialogStore.getState().alert({ title: t('toolbar.importFailedTitle'), message });
     }
   }
 
-  function handleLoadExample() {
-    if (!confirm(t('toolbar.confirmLoadExample'))) return;
+  async function handleLoadExample() {
+    const confirmed = await useDialogStore.getState().confirm({
+      title: t('toolbar.confirmLoadExampleTitle'),
+      message: t('toolbar.confirmLoadExample'),
+      confirmLabel: t('common.confirm'),
+    });
+    if (!confirmed) return;
     loadCampaign(createExampleCampaign());
   }
 
-  function handleReset() {
-    if (!confirm(t('toolbar.confirmReset'))) return;
+  async function handleReset() {
+    const confirmed = await useDialogStore.getState().confirm({
+      title: t('toolbar.confirmResetTitle'),
+      message: t('toolbar.confirmReset'),
+      confirmLabel: t('common.reset'),
+      danger: true,
+    });
+    if (!confirmed) return;
     resetCampaign();
   }
 

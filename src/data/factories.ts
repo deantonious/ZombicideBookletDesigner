@@ -9,6 +9,7 @@ import {
   type PlacedArtwork,
   type SpecialRule,
 } from './types';
+import { DEFAULT_EDITION_THEME_ID } from './editionThemes';
 
 export function createCoverPage(overrides: Partial<CoverPage> = {}): CoverPage {
   return {
@@ -26,7 +27,7 @@ export function createCampaign(overrides: Partial<Campaign> = {}): Campaign {
     schemaVersion: CAMPAIGN_SCHEMA_VERSION,
     id: nanoid(),
     title: 'New Campaign',
-    edition: 'Zombicide: 2nd Edition',
+    edition: DEFAULT_EDITION_THEME_ID,
     docType: 'MISSIONS',
     coverPage: createCoverPage(),
     customArtworks: [],

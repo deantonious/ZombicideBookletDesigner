@@ -1,5 +1,6 @@
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { EDITION_THEMES, getEditionTheme } from '../../data/editionThemes';
 import type { PageSize } from '../../data/types';
 
 export function CampaignSettingsForm() {
@@ -23,12 +24,17 @@ export function CampaignSettingsForm() {
 
       <div className="input-group">
         <label htmlFor="campaign-edition">{t('campaign.edition')}</label>
-        <input
+        <select
           id="campaign-edition"
-          type="text"
-          value={campaign.edition}
+          value={getEditionTheme(campaign.edition).id}
           onChange={(e) => updateCampaignMeta({ edition: e.target.value })}
-        />
+        >
+          {Object.values(EDITION_THEMES).map((theme) => (
+            <option key={theme.id} value={theme.id}>
+              {t(theme.labelKey)}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="input-group">
@@ -38,6 +44,19 @@ export function CampaignSettingsForm() {
           type="text"
           value={campaign.docType ?? 'MISSIONS'}
           onChange={(e) => updateCampaignMeta({ docType: e.target.value })}
+        />
+      </div>
+
+      <div className="input-group">
+        <label htmlFor="campaign-ribbon-edition">{t('campaign.ribbonEdition')}</label>
+        <input
+          id="campaign-ribbon-edition"
+          type="text"
+          // Shows the inherited theme label until the user types something -
+          // while no override is stored (ribbonEdition undefined), the ribbon
+          // keeps following the Game Edition selector above.
+          value={campaign.ribbonEdition ?? t(getEditionTheme(campaign.edition).labelKey)}
+          onChange={(e) => updateCampaignMeta({ ribbonEdition: e.target.value })}
         />
       </div>
 

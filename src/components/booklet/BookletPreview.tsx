@@ -4,6 +4,7 @@ import { MissionPage } from './MissionPage';
 import { CoverPage } from './CoverPage';
 import { FloatingToolbars } from './FloatingToolbars';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { editionThemeCssVars, getEditionTheme } from '../../data/editionThemes';
 
 export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) => void }) {
   const { t } = useTranslation();
@@ -11,6 +12,15 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
   const setActiveMissionId = useCampaignStore((s) => s.setActiveMissionId);
   const containerRef = useRef<HTMLDivElement>(null);
   const missionIds = campaign.missions.map((m) => m.id).join(',');
+  // Every mission/cover page renders inside this one wrapper, so the theme's
+  // CSS custom properties (consumed by print.css) only need setting once
+  // here to cascade to all of them - see editionThemes.ts. The resolved
+  // display name (not the raw `campaign.edition` theme id) is what each
+  // mission's "Materials needed: ..." line shows, and is also the side
+  // ribbon's default edition text - unless `campaign.ribbonEdition`
+  // overrides it, see the ribbonEdition prop passed to MissionPage below.
+  const editionTheme = getEditionTheme(campaign.edition);
+  const editionLabel = t(editionTheme.labelKey);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -59,7 +69,7 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
   }
 
   return (
-    <div className="booklet-pages" ref={containerRef}>
+    <div className="booklet-pages" ref={containerRef} style={editionThemeCssVars(editionTheme)}>
       <FloatingToolbars pageSize={campaign.pageSize} />
       {coverEnabled && <CoverPage campaign={campaign} />}
       {campaign.missions.map((mission) => (
@@ -68,7 +78,11 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) =
           mission={mission}
           pageSize={campaign.pageSize}
           docType={campaign.docType ?? 'MISSIONS'}
-          edition={campaign.edition}
+          edition={editionLabel}
+          // Whitespace-only override falls back to the theme label rather
+          // than rendering a blank ribbon.
+          ribbonEdition={campaign.ribbonEdition?.trim() || editionLabel}
+          campaignGame={editionTheme.id}
           onEditMap={onEditMap}
         />
       ))}

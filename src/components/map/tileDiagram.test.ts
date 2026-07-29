@@ -4,12 +4,14 @@ import {
   clampPointToTiles,
   getInlineTileDiagramRect,
   getLargestEmptyRect,
+  getMapEdgeSpans,
   getMapOutlineSegments,
   getTileBounds,
   requiredTileNames,
   resolveLegendPosition,
 } from './tileDiagram';
 import type { PlacedTile } from '../../data/types';
+import { GRID_SIZE } from '../../data/mapGeometry';
 
 function tile(id: string, tileName: string, gridX: number, gridY: number): PlacedTile {
   return { id, tileName, gridX, gridY, rotation: 0 };
@@ -157,6 +159,68 @@ describe('tileDiagram', () => {
     expect(segments).toContainEqual({ x1: 100, y1: 100, x2: 200, y2: 100 });
   });
 
+  it('hugs a narrow western "train car" tile\'s actual rendered strip instead of its full cell square', () => {
+    const third = GRID_SIZE / 3;
+    // western-base-10R is 1/3 as tall as a normal tile (see
+    // tileShapeOverrides.ts) - centered (no subLane override) at rotation 0
+    // it should only occupy the middle horizontal third of its cell, not
+    // the full GRID_SIZE square a normal tile would.
+    const tiles: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 0 }];
+    const segments = getMapOutlineSegments(tiles);
+    expect(segments).toContainEqual({ x1: 0, y1: third, x2: GRID_SIZE, y2: third });
+    expect(segments).toContainEqual({ x1: 0, y1: 2 * third, x2: GRID_SIZE, y2: 2 * third });
+    // Nothing should trace the empty top/bottom thirds of the cell.
+    const tracesFullCellEdge = segments.some((s) => s.y1 === 0 || s.y1 === GRID_SIZE || s.y2 === 0 || s.y2 === GRID_SIZE);
+    expect(tracesFullCellEdge).toBe(false);
+
+    // At rotation 90 the same tile renders as a vertical strip instead (the
+    // rendered box's width/height swap under CSS rotate) - it should now
+    // occupy the middle vertical third, not the middle horizontal third.
+    const rotated: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 90 }];
+    const rotatedSegments = getMapOutlineSegments(rotated);
+    expect(rotatedSegments).toContainEqual({ x1: third, y1: 0, x2: third, y2: GRID_SIZE });
+    expect(rotatedSegments).toContainEqual({ x1: 2 * third, y1: 0, x2: 2 * third, y2: GRID_SIZE });
+  });
+
+  it('pins the exact current getMapOutlineSegments output for the L-shape fixture (characterization guard for the getTileSubCells extraction)', () => {
+    // Same L-shape as the test above, but asserting the FULL segment array
+    // with toEqual rather than just probing a couple of properties - this
+    // is the guard that the getTileSubCells extraction (see tileDiagram.ts)
+    // changes byte-for-byte nothing about getMapOutlineSegments' output.
+    const tiles = [
+      tile('a', '1R', 0, 0),
+      tile('b', '2R', 0, 1),
+      tile('c', '3R', 1, 1),
+    ];
+    const segments = getMapOutlineSegments(tiles, 100);
+    expect(segments).toEqual([
+      { x1: 0, y1: 0, x2: 100, y2: 0 },
+      { x1: 0, y1: 200, x2: 200, y2: 200 },
+      { x1: 100, y1: 100, x2: 200, y2: 100 },
+      { x1: 0, y1: 0, x2: 0, y2: 200 },
+      { x1: 100, y1: 0, x2: 100, y2: 100 },
+      { x1: 200, y1: 100, x2: 200, y2: 200 },
+    ]);
+  });
+
+  it('pins the exact current getMapOutlineSegments output for the western train-car fixture at rotation 0 and 90 (characterization guard for the getTileSubCells extraction)', () => {
+    const upright: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 0 }];
+    expect(getMapOutlineSegments(upright)).toEqual([
+      { x1: 0, y1: GRID_SIZE / 3, x2: GRID_SIZE, y2: GRID_SIZE / 3 },
+      { x1: 0, y1: (2 * GRID_SIZE) / 3, x2: GRID_SIZE, y2: (2 * GRID_SIZE) / 3 },
+      { x1: 0, y1: GRID_SIZE / 3, x2: 0, y2: (2 * GRID_SIZE) / 3 },
+      { x1: GRID_SIZE, y1: GRID_SIZE / 3, x2: GRID_SIZE, y2: (2 * GRID_SIZE) / 3 },
+    ]);
+
+    const rotated: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 90 }];
+    expect(getMapOutlineSegments(rotated)).toEqual([
+      { x1: GRID_SIZE / 3, y1: 0, x2: (2 * GRID_SIZE) / 3, y2: 0 },
+      { x1: GRID_SIZE / 3, y1: GRID_SIZE, x2: (2 * GRID_SIZE) / 3, y2: GRID_SIZE },
+      { x1: GRID_SIZE / 3, y1: 0, x2: GRID_SIZE / 3, y2: GRID_SIZE },
+      { x1: (2 * GRID_SIZE) / 3, y1: 0, x2: (2 * GRID_SIZE) / 3, y2: GRID_SIZE },
+    ]);
+  });
+
   it('finds the largest empty rectangle within a staircase layout, in pixel space', () => {
     //   XXX
     //   XX.
@@ -198,6 +262,97 @@ describe('tileDiagram', () => {
     // A solid rectangle has no empty space at all.
     const solid = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 0, 1), tile('d', '4R', 1, 1)];
     expect(getInlineTileDiagramRect(solid)).toBeNull();
+  });
+
+  describe('getMapEdgeSpans', () => {
+    it('computes full spans for a staircase layout (the requirement doc\'s own worked example)', () => {
+      //   XXX
+      //   XX.
+      //   X..
+      const staircase = [
+        tile('a', '1R', 0, 0),
+        tile('b', '2R', 1, 0),
+        tile('c', '3R', 2, 0),
+        tile('d', '4R', 0, 1),
+        tile('e', '5R', 1, 1),
+        tile('f', '6R', 0, 2),
+      ];
+      expect(getMapEdgeSpans(staircase)).toEqual({
+        right: { start: 0, length: GRID_SIZE },
+        bottom: { start: 0, length: GRID_SIZE },
+        left: { start: 0, length: 3 * GRID_SIZE },
+        top: { start: 0, length: 3 * GRID_SIZE },
+      });
+    });
+
+    it('gives every side the same length for a solid rectangle, matching the rectangle\'s own dimensions', () => {
+      const solid = [
+        tile('a', '1R', 0, 0),
+        tile('b', '2R', 1, 0),
+        tile('c', '3R', 2, 0),
+        tile('d', '4R', 0, 1),
+        tile('e', '5R', 1, 1),
+        tile('f', '6R', 2, 1),
+      ];
+      const spans = getMapEdgeSpans(solid);
+      expect(spans.top).toEqual({ start: 0, length: 3 * GRID_SIZE });
+      expect(spans.bottom).toEqual({ start: 0, length: 3 * GRID_SIZE });
+      expect(spans.left).toEqual({ start: 0, length: 2 * GRID_SIZE });
+      expect(spans.right).toEqual({ start: 0, length: 2 * GRID_SIZE });
+    });
+
+    it('offsets a non-zero start for a staircase mirrored the other way', () => {
+      //   ..X
+      //   .XX
+      //   XXX
+      const tiles = [
+        tile('a', '1R', 2, 0),
+        tile('b', '2R', 1, 1),
+        tile('c', '3R', 2, 1),
+        tile('d', '4R', 0, 2),
+        tile('e', '5R', 1, 2),
+        tile('f', '6R', 2, 2),
+      ];
+      const spans = getMapEdgeSpans(tiles);
+      expect(spans.right).toEqual({ start: 0, length: 3 * GRID_SIZE });
+      expect(spans.left).toEqual({ start: 2 * GRID_SIZE, length: GRID_SIZE });
+    });
+
+    it('does not exclude an internal gap - only the min/max extent of edge-flush tiles matters', () => {
+      const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 2, 0)];
+      expect(getMapEdgeSpans(tiles).top).toEqual({ start: 0, length: 3 * GRID_SIZE });
+    });
+
+    it('returns all-zero spans for an empty map', () => {
+      const empty = { start: 0, length: 0 };
+      expect(getMapEdgeSpans([])).toEqual({ top: empty, right: empty, bottom: empty, left: empty });
+    });
+
+    it('hugs the train car\'s own 1/3-height strip on left/right while top/bottom span the full width', () => {
+      const upright: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 0 }];
+      const spans = getMapEdgeSpans(upright);
+      expect(spans.top.length).toBe(GRID_SIZE);
+      expect(spans.bottom.length).toBe(GRID_SIZE);
+      expect(spans.left.length).toBeCloseTo((1 * GRID_SIZE) / 3);
+      expect(spans.right.length).toBeCloseTo((1 * GRID_SIZE) / 3);
+    });
+
+    it('swaps axes for the train car rotated 90 degrees', () => {
+      const rotated: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 90 }];
+      const spans = getMapEdgeSpans(rotated);
+      expect(spans.left.length).toBe(GRID_SIZE);
+      expect(spans.right.length).toBe(GRID_SIZE);
+      expect(spans.top.length).toBeCloseTo((1 * GRID_SIZE) / 3);
+      expect(spans.bottom.length).toBeCloseTo((1 * GRID_SIZE) / 3);
+    });
+
+    it("lets the EDGE_FLUSH_SLACK_SUBCELLS slack keep a full-size neighbor's reach even though the narrow train car tile next to it falls short", () => {
+      const tiles: PlacedTile[] = [
+        { id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 0 },
+        tile('b', '2R', 1, 0),
+      ];
+      expect(getMapEdgeSpans(tiles).top).toEqual({ start: 0, length: 2 * GRID_SIZE });
+    });
   });
 
   describe('clampPointToTiles', () => {

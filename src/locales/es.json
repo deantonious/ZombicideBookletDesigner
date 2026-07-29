@@ -4,7 +4,12 @@
   },
   "common": {
     "done": "Listo",
-    "remove": "Eliminar"
+    "remove": "Eliminar",
+    "cancel": "Cancelar",
+    "ok": "Aceptar",
+    "confirm": "Continuar",
+    "delete": "Eliminar",
+    "reset": "Reiniciar"
   },
   "sidebar": {
     "title": "Constructor de Campañas Zombicide",
@@ -20,15 +25,20 @@
     "exportJson": "Exportar JSON",
     "importJson": "Importar JSON",
     "confirmImport": "Importar reemplazará la campaña cargada actualmente. ¿Continuar?",
+    "confirmImportTitle": "Importar Campaña",
     "confirmLoadExample": "Cargar la campaña de ejemplo reemplazará la campaña actual. ¿Continuar?",
+    "confirmLoadExampleTitle": "Cargar Campaña de Ejemplo",
     "confirmReset": "Esto eliminará todo y restablecerá la campaña a un estado en blanco. ¿Continuar?",
-    "importFailed": "No se pudo importar el archivo de campaña."
+    "confirmResetTitle": "Reiniciar Campaña",
+    "importFailed": "No se pudo importar el archivo de campaña.",
+    "importFailedTitle": "Error al Importar"
   },
   "campaign": {
     "settingsTitle": "Configuración de la Campaña",
     "title": "Título de la Campaña",
     "edition": "Edición del Juego",
     "ribbonTitle": "Título de la Cinta",
+    "ribbonEdition": "Edición de la Cinta",
     "pageSize": "Tamaño de Página"
   },
   "cover": {
@@ -47,6 +57,7 @@
     "moveDown": "Bajar",
     "deleteMission": "Eliminar misión",
     "confirmDelete": "¿Eliminar \"{name}\"? Esto no se puede deshacer.",
+    "confirmDeleteTitle": "Eliminar Misión",
     "addMission": "Añadir Misión"
   },
   "mission": {
@@ -63,8 +74,6 @@
     "resetLayoutTooltip": "Restablecer diseño automático",
     "autosizeLegend": "Ajustar leyenda automáticamente",
     "legendEnabled": "Leyenda",
-    "legendColumnGap": "Ajustar al hueco de columna",
-    "legendColumnGapTooltip": "Cuando queda espacio libre debajo de una columna de texto, permite que la leyenda superior se ubique ahí en vez de en su propia fila, para que el mapa pueda crecer en el espacio liberado",
     "diagramEnabled": "Diagrama de losetas",
     "diagramEnabledTooltip": "Mostrar el gráfico del diagrama de losetas requeridas en la página"
   },
@@ -95,7 +104,6 @@
     "survivors": "Supervivientes",
     "minutes": "minutos",
     "materialNeeded": "Material necesario:",
-    "tilesNeeded": "Losetas necesarias:",
     "addMapHint": "Haz clic para añadir un mapa",
     "editMapHint": "Haz clic para editar el mapa"
   },
@@ -119,6 +127,13 @@
   },
   "changelog": {
     "title": "Historial de Cambios"
+  },
+  "appSettings": {
+    "title": "Configuración de la Aplicación",
+    "button": "Configuración",
+    "materialsGrouping": "Agrupación de Material Necesario",
+    "materialsGroupingExpansion": "Por juego y expansión",
+    "materialsGroupingGame": "Solo por juego"
   },
   "tokens": {
     "gameLabel": "Juego",
@@ -467,7 +482,7 @@
   },
   "games": {
     "classic": {
-      "label": "Zombicide Classic",
+      "label": "Classic Zombicide",
       "expansions": {
         "base": "Base Game",
         "prison-outbreak": "Prison Outbreak",
@@ -478,7 +493,7 @@
       }
     },
     "fantasy": {
-      "label": "Zombicide: Black Plague",
+      "label": "Fantasy Zombicide",
       "expansions": {
         "black-plague": "Black Plague",
         "wulfsburg": "Wulfsburg",
@@ -489,26 +504,26 @@
       }
     },
     "scifi": {
-      "label": "Zombicide: Invader",
+      "label": "SciFi Zombicide",
       "expansions": {
         "base": "Base Game",
         "extras": "Extras"
       }
     },
     "aotd": {
-      "label": "Zombicide: Army of the Dead",
+      "label": "Army of The Dead",
       "expansions": {
         "base": "Base Game"
       }
     },
     "western": {
-      "label": "Zombicide: Undead or Alive",
+      "label": "Western Zombicide",
       "expansions": {
         "base": "Base Game"
       }
     },
     "zombicide2e": {
-      "label": "Zombicide 2nd Edition"
+      "label": "Modern Zombicide"
     }
   }
 }

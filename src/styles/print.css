@@ -1,7 +1,13 @@
 .page {
-    background: url(/images/bio.svg), url(/images/dust_page.jpg);
+    /* Page background art is themed per game edition (editionThemes.ts) -
+       BookletPreview sets --theme-page-background-image/-position as CSS
+       vars on .booklet-pages, cascading down to every .page; the literal
+       url()s here are only the fallback for the one theme that exists
+       today, kept so this still renders correctly even outside that
+       wrapper. */
+    background-image: var(--theme-page-background-image, url(/images/bio.svg), url(/images/dust_page.jpg));
     background-size: cover;
-    background-position: top -100px left -150px, center center;
+    background-position: var(--theme-page-background-position, top -100px left -150px, center center);
     background-repeat: no-repeat;
     display: block;
     margin: 0 auto;
@@ -37,7 +43,7 @@
     display: flex;
     flex-direction: column;
     padding: 120px 90px 40px 60px;
-    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
     font-weight: 300;
     outline: none;
     border: none;
@@ -77,31 +83,6 @@
     position: relative;
 }
 
-/* Opportunistic 'top'-legend-in-column-gap placement (see missionLayout.ts's
-   legendColumnGapSide) - a .token-legend rendered directly inside a .column
-   (MissionPage) instead of inside .map-and-legend anchors flush to that
-   column's own bottom-left, i.e. exactly where the column's stretched box
-   ends - which is also exactly where .mission-map-section begins, so this
-   needs no extra positioning to read as "connected to the top of the map".
-   left/bottom:0 resolve against the column's own padding box (position:
-   relative above establishes that as the containing block), matching where
-   the column's normal text content already starts/ends - no need to also
-   account for the column's own 10px padding by hand. Scoped to a direct
-   child so this never touches the normal .map-and-legend-nested legend. */
-.page .column > .token-legend {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    /* Empirically-tuned nudge, not derived from a formula: a square/narrow
-       map centered in its own row doesn't align flush with the column's own
-       left edge (see the map move-handle in MissionLayoutEditor, which lets
-       the map itself be dragged toward this same edge), so without this the
-       docked legend reads as slightly disconnected from the map's corner
-       below it. */
-    margin-left: 10px;
-    margin-bottom: -10px;
-}
-
 .mission-map-section {
     padding: 10px;
 }
@@ -126,8 +107,8 @@
 
 .page .mission-description {
     font-size: 8.5pt;
-    font-family: GorriSans;
-    border: #be1e2d solid;
+    font-family: var(--theme-font-description, GorriSans);
+    border: var(--theme-color-description-border, #be1e2d) solid;
     border-width: 0 0 0 2px;
     padding: 0 10px;
     margin: 10px 0;
@@ -138,14 +119,37 @@
     font-weight: bold;
 }
 
-.page .required-tiles {
+/* "Material needed" list (MissionPage) - one bullet per (game, expansion)
+   pair actually used on the mission's map. The game/expansion name itself
+   (`<strong>`, see the font-weight rule below) stays plain bold black text
+   - it's each bullet's own tile-id list that's colored, via an inline
+   style using that group's game color (gameColors.ts). */
+.material-needed-list {
+    margin: 2px 0 10px;
+    /* Opts out of `body`'s global `text-align: justify` (editor.css) -
+       justify only stretches non-last lines, and a bullet listing several
+       tile codes after a game/expansion name can easily wrap to more than
+       one line, where the stretched inter-word gaps read as broken layout
+       rather than intentional justified text. */
+    text-align: left;
+}
+
+/* `.page main` sets a base font-weight of 300 - a bare `<strong>` tag's
+   user-agent default is `font-weight: bolder`, a *relative* keyword, and
+   per the CSS spec's relative-weight mapping table "bolder" than an
+   inherited 300 resolves to only 400, not any actual bold weight (confirmed
+   via getComputedStyle - a bare <strong> here rendered visually
+   indistinguishable from the surrounding text). An explicit absolute
+   weight is required, matching `.required-materials`'s `font-weight: bold`
+   convention elsewhere on this page. */
+.material-needed-list strong {
     font-weight: bold;
 }
 
 .page h1 {
-    color: #77787B;
+    color: var(--theme-color-heading, #77787B);
     font-size: 16pt;
-    font-family: Interstate;
+    font-family: var(--theme-font-primary, Interstate);
     font-weight: 900;
     font-style: italic;
     font-stretch: condensed;
@@ -155,7 +159,7 @@
 }
 
 .page h2 {
-    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
     font-weight: 800;
     font-size: 11pt;
     text-transform: uppercase;
@@ -166,7 +170,7 @@
 .page h2::before {
     content: "-";
     font-family: WC_Rhesus_B_Bta;
-    color: #CD3E20;
+    color: var(--theme-color-accent, #CD3E20);
     font-weight: bold;
     display: inline-block;
     width: 1em;
@@ -193,12 +197,12 @@
 
 .tile {
     font-size: 10pt;
-    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
     font-weight: 900;
     width: 26pt;
     height: 26pt;
     color: #000;
-    background: #BBBDC0;
+    background: #d1d5d9;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -251,7 +255,7 @@
     position: absolute;
     top: -100px;
     right: 16pt;
-    background: url(/images/side_strip.svg) no-repeat;
+    background: var(--theme-side-strip-image, url(/images/side_strip.svg)) no-repeat;
     background-size: 100% 100%;
     width: 46pt;
     height: 100%;
@@ -296,7 +300,7 @@
 }
 
 .side-strip .bullet {
-    color: #CD3E20;
+    color: var(--theme-color-accent, #CD3E20);
     font-size: 16pt;
     line-height: 1em;
     margin: 10px;
@@ -507,12 +511,23 @@
     max-width: none;
 }
 
+/* position:relative + z-index:1 - the block can now be dragged UP into
+   genuinely-empty space at the bottom of the mission-text columns
+   (missionLayout.ts's mapOffsetYMin) via a negative margin-top. It already
+   paints on top of the columns by plain DOM order (this element comes
+   later in .mission-map-section, which itself comes after .mission-columns
+   in main), but state that explicitly here rather than relying on DOM-order
+   painting surviving some future stacking-context change - .token-legend's
+   own opaque white background (see below) is what actually keeps the
+   overlapped column text legible underneath it. */
 .map-and-legend {
     display: flex;
     align-items: flex-start;
     gap: 10px;
     margin: 10px auto;
     width: fit-content;
+    position: relative;
+    z-index: 1;
 }
 
 .map-and-legend.pos-right {
@@ -523,37 +538,22 @@
     flex-direction: row-reverse;
 }
 
+/* flex-start (not stretch): legendAlongOffset (missionLayout.ts) is
+   measured from the MAP's own left edge and applied to the legend as
+   marginLeft, so the map has to sit at the row's own start for that
+   offset to mean what the solver says it means - align-items:stretch would
+   instead let a legend wider than the map (a horizontal legend can now
+   legitimately outgrow the map along its cross axis - see missionLayout.ts's
+   header comment) stretch the row and shift the map right, decoupling the
+   two. */
 .map-and-legend.pos-bottom {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
 }
 
 .map-and-legend.pos-top {
     flex-direction: column-reverse;
-    align-items: stretch;
-}
-
-/* align-items:stretch above only takes effect on a child whose cross-size
-   (width, in column mode) is auto - .token-legend's own width:fit-content
-   below would otherwise block it from stretching to the map's width. */
-.map-and-legend.pos-bottom .token-legend,
-.map-and-legend.pos-top .token-legend {
-    width: auto;
-}
-
-/* A top/bottom legend now auto-sizes to the full content width (see
-   missionLayout.ts's evaluate() - as many columns as fit means the fewest
-   rows, which maximizes how big the map itself is allowed to grow), so it
-   can end up wider than the map. Without this, align-items:stretch would
-   stretch .map-diagram to match the legend's width too (its own width is
-   otherwise unset/auto, the same gap that .token-legend's rule above
-   patches), leaving the map's own fixed-size box merely left-aligned
-   inside that wider stretched box instead of centered under/above the
-   legend. align-self:center opts the map out of stretch entirely, sizing
-   it to its own content and centering that within the row. */
-.map-and-legend.pos-bottom .map-diagram,
-.map-and-legend.pos-top .map-diagram {
-    align-self: center;
+    align-items: flex-start;
 }
 
 .token-legend {
@@ -562,9 +562,9 @@
     border: #000 2px solid;
     width: fit-content;
     background: #fff;
-    /* Without this, an explicit inline width (see TokenLegendBox's
-       widthOverride) sets the *content* width, and the 2px border renders
-       on top of that - 4px wider than the solver (missionLayout.ts) assumed.
+    /* Without this, an explicit inline width (see TokenLegendBox's `width`
+       prop) sets the *content* width, and the 2px border renders on top of
+       that - 4px wider than the solver (missionLayout.ts) assumed.
        border-box makes the inline width the actual rendered width, matching
        LEGEND_CHROME_WIDTH's accounting exactly. */
     box-sizing: border-box;
@@ -826,7 +826,7 @@
 .page .cover-title {
     position: relative;
     margin: 0;
-    font-family: Crackhouse;
+    font-family: var(--theme-font-title, Crackhouse);
     font-variation-settings: 'wght' 900;
     font-style: italic;
     text-transform: uppercase;
@@ -855,7 +855,7 @@
        purpose, so scaling it up beyond exact cover (rather than 100% 100%)
        gives it real bleed past this box's edges - the excess is clipped by
        the polygon/page below, not left to hairline-gap at the crop edge. */
-    background: url(/images/cover_warning_strip.svg) no-repeat center;
+    background: var(--theme-cover-warning-image, url(/images/cover_warning_strip.svg)) no-repeat center;
     background-size: 125%;
     clip-path: polygon(0% 35%, 100% 0%, 100% 100%, 0% 100%);
 }

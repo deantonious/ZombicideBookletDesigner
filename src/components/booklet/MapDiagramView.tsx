@@ -2,7 +2,7 @@ import type { MouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'r
 import { getMapOutlineSegments, getMapPixelSize, getTileBounds, type EmptyRect } from '../map/tileDiagram';
 import { GRID_SIZE } from '../../data/mapGeometry';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
-import { tileSizeRatio } from '../../data/tileShapeOverrides';
+import { tileSizeRatio, tileLaneOffset } from '../../data/tileShapeOverrides';
 import type { MapState } from '../../data/types';
 import { TileDiagramView } from './TileDiagramView';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -15,6 +15,7 @@ export function MapDiagramView({
   resizeHandle,
   moveHandle,
   onDiagramMovePointerDown,
+  campaignGame,
 }: {
   map: MapState;
   onClick?: (e: MouseEvent<HTMLDivElement>) => void;
@@ -22,6 +23,10 @@ export function MapDiagramView({
    * empty space instead of MissionPage rendering it as a separate block
    * above - see getInlineTileDiagramRect. */
   inlineTileDiagramRect?: EmptyRect | null;
+  // Threaded through to the inline TileDiagramView below (see MissionPage's
+  // own campaignGame doc comment) - only actually used when
+  // inlineTileDiagramRect is set.
+  campaignGame: string;
   /** Uniform shrink factor applied to the whole canvas (see MissionPage's
    * map-size cap) - the inner canvas keeps its native pixel coordinate
    * space and is CSS-scaled inside a wrapper that reserves the scaled
@@ -109,13 +114,17 @@ export function MapDiagramView({
           const { widthRatio, heightRatio } = tileSizeRatio(tile.tileName);
           const renderedW = GRID_SIZE * widthRatio;
           const renderedH = GRID_SIZE * heightRatio;
+          // Same shared helper the map editor uses (useFabricCanvas.ts) so a
+          // narrow tile's lane offset stays pixel-consistent between the
+          // editor and this print/booklet rendering.
+          const { dx: laneDx, dy: laneDy } = tileLaneOffset(tile.tileName, tile.rotation, tile.subLane ?? 0);
           return (
             <div
               key={tile.id}
               className="placed-tile"
               style={{
-                left: tile.gridX * GRID_SIZE - originX + (GRID_SIZE - renderedW) / 2,
-                top: tile.gridY * GRID_SIZE - originY + (GRID_SIZE - renderedH) / 2,
+                left: tile.gridX * GRID_SIZE - originX + (GRID_SIZE - renderedW) / 2 + laneDx,
+                top: tile.gridY * GRID_SIZE - originY + (GRID_SIZE - renderedH) / 2 + laneDy,
                 width: renderedW,
                 height: renderedH,
                 transform: `rotate(${tile.rotation}deg)`,
@@ -179,7 +188,7 @@ export function MapDiagramView({
                   : undefined
               }
             >
-              <TileDiagramView tiles={map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
+              <TileDiagramView tiles={map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
             </div>
           </div>
         )}

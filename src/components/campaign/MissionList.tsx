@@ -1,4 +1,5 @@
 import { useCampaignStore } from '../../store/campaignStore';
+import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 export function MissionList({
@@ -65,11 +66,19 @@ export function MissionList({
               type="button"
               className="icon-btn icon-btn-danger"
               title={t('missionList.deleteMission')}
-              onClick={(e) => {
+              onClick={async (e) => {
+                // Stop propagation first, synchronously - the row's own
+                // onClick (open the mission edit modal) must not fire, and
+                // that has to happen before the await below yields control,
+                // not after.
                 e.stopPropagation();
-                if (confirm(t('missionList.confirmDelete', { name: mission.name }))) {
-                  removeMission(mission.id);
-                }
+                const confirmed = await useDialogStore.getState().confirm({
+                  title: t('missionList.confirmDeleteTitle'),
+                  message: t('missionList.confirmDelete', { name: mission.name }),
+                  confirmLabel: t('common.delete'),
+                  danger: true,
+                });
+                if (confirmed) removeMission(mission.id);
               }}
             >
               ✕

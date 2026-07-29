@@ -10,6 +10,22 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.4.0',
+    date: '2026-07-29',
+    changes: [
+      'Renamed the game lines app-wide to Classic/Modern/Fantasy/Western/SciFi Zombicide and Army of The Dead, and gave each its own fixed color used for the tile codes in the "Material needed" list and the required-tiles diagram.',
+      'Added a Settings dialog (sidebar) with a Material Needed Grouping preference - grouping by game is now the default, nesting each game\'s expansions as sub-bullets under one game bullet instead of repeating the game name per expansion.',
+      'Added a game-selector row to the map editor for choosing which of the six supported Zombicide game lines\' tiles/tokens to browse.',
+      'The printed map outline now hugs the actual art of narrow non-square tiles (Western\'s "train car" tiles) instead of drawing a full square around them.',
+      'The token legend can no longer detach into empty mission-text space on its own - it\'s now always attached to one side of the map, sized to the tiles that actually reach that edge, and grows away from the map instead of past its ends.',
+      'The map and legend block can now be dragged up into genuinely empty text-column space, the map can be resized from any of its four corners, and the legend can be resized from the two corners on the side facing away from the map.',
+      'Fixed the map not being able to grow into the space freed by dragging the map/legend block upward.',
+      'Confirmation and error prompts (deleting a mission, loading the example campaign, resetting the campaign, import errors) are now in-app modal dialogs instead of the browser\'s native popups.',
+      'The side ribbon\'s edition text can now be set manually from Campaign Settings, separately from the Game Edition selector that drives the booklet\'s visual theme.',
+      'Added a per-campaign visual "edition theme" system that drives the printed booklet\'s fonts, colors, and background art based on the selected Game Edition.',
+    ],
+  },
+  {
     version: '1.3.3',
     date: '2026-07-28',
     changes: [

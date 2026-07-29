@@ -77,11 +77,12 @@ and `Campaign.customArtworks` later still) —
 stray/missing keys in an old exported JSON are silently tolerated. Any code
 reading a field added after the initial release must treat it as possibly
 `undefined` at runtime even though the TS type says otherwise (see
-`LegendColumnGapToggle`'s `mission.legendPosition !== 'top'` and
-`resolveLegendPosition`'s `position: LegendPosition | undefined` parameter) —
-a campaign imported from an old export, or loaded from a browser's
-IndexedDB autosave predating the field, won't have it. Bump the version and
-add a migration branch if a *breaking* shape change is ever needed.
+`resolveLegendPosition`'s `position: LegendPosition | undefined` parameter,
+and `mission.layout ?? {}`, read defensively everywhere the per-mission
+layout overrides are consumed) — a campaign imported from an old export, or
+loaded from a browser's IndexedDB autosave predating the field, won't have
+it. Bump the version and add a migration branch if a *breaking* shape
+change is ever needed.
 
 ## Map editor (`src/components/map/useFabricCanvas.ts`)
 
@@ -203,14 +204,47 @@ class, so `.page main .map-diagram-placeholder` needs its own explicit
 `pointer-events: auto` rule alongside `.map-diagram.clickable`'s — without
 it the button doesn't just look unclickable, it silently *is* unclickable.
 
-## Modals (`MissionEditModal`, `MapEditModal`)
+## Modals (`MissionEditModal`, `MapEditModal`, `ConfirmModal`)
 
-Both modals share one header/body/footer chrome: black header bar with the
+Every modal shares one header/body/footer chrome: black header bar with the
 yellow title, a scrollable `.modal-body` in the middle, and a `.modal-footer`
 pinned to the bottom holding every action button (`Done`, plus `Clear`/
 `Delete Selected` for the map editor). `.modal-panel` owns the 4px black
 border and `overflow: hidden`; only `.modal-body` scrolls — the header and
-footer must never scroll out of view.
+footer must never scroll out of view. There is now one generic wrapper for
+the simplest case, though: `ConfirmModal.tsx` reuses this exact chrome for a
+one-off confirm/cancel or OK dialog, clamped narrower via a `.confirm-panel`
+modifier (`max-width: 460px`, vs. the base `.modal-panel`'s 1100px, which
+suits the map/mission editors, not a one-line prompt) — reach for this
+before hand-rolling another bespoke modal for a simple confirm/alert need.
+
+**`window.confirm()`/`window.alert()` are gone from the whole app (5 former
+call sites), replaced by `ConfirmModal` + a standalone `src/store/
+dialogStore.ts`.** Two constraints drove the design: (a) the documented hard
+rule above that a modal overlay must render as a sibling of `.app-shell` —
+but both call sites (`Toolbar.tsx`'s import/load-example/reset confirms,
+`MissionList.tsx`'s delete confirm) live *inside* `.app-sidebar`, so the
+dialog can't be rendered where it's triggered; hence a tiny Zustand store
+(mirroring `appSettingsStore.ts`'s precedent for small standalone UI-state
+stores) holding the one pending dialog, called imperatively via
+`useDialogStore.getState().confirm(...)`/`.alert(...)` rather than prop-
+drilled down through Toolbar/MissionList. (b) `Toolbar`'s import flow
+`await`s `readCampaignFromFile(file)` **before** confirming (so a bad file
+fails fast with an alert instead of bothering the user with a confirm for a
+file that wouldn't import anyway) — that ordering only works if `confirm()`
+is itself awaitable, so both methods return Promises (`resolve`d by
+`respondConfirm`/`respondAlert`, called from `ConfirmModal`'s buttons/
+overlay-click/Escape), not fire-and-forget callbacks. The store holds
+already-`t()`-resolved strings, not translation keys — callers do their own
+`t()` so the store itself stays i18n-agnostic. Opening a second dialog while
+one is pending resolves the stale one as cancelled (`cancelPending`) rather
+than leaking its promise forever, since `ConfirmModal` can only ever show
+one at a time. Overlay click and **Escape** both resolve as cancel — Escape
+is new, none of the other modals in this section have a keyboard-dismiss
+path. **Outstanding follow-up, not yet done**: the four `CampaignImportError`
+messages thrown in `src/store/importExport.ts` are hardcoded English
+strings, and now surface verbatim inside this styled modal instead of a raw
+`alert()` — they still aren't routed through `t()`.
 
 `MapEditor` still owns the Fabric canvas/`useFabricCanvas` hook and its
 clear/delete-selected logic directly (this split from the old combined
@@ -232,8 +266,14 @@ survived longer but was deleted later still, once dragging the legend
 directly in the booklet preview (see "Per-mission manual overrides" below,
 the **legend** move grip's four drop zones) made a second, redundant way to
 set the same field pointless. `resolveLegendPosition(position, tiles)` in
-`tileDiagram.ts` resolves `'auto'`: a map wider than it is tall (in grid
-cells) puts the legend on `bottom`, everything else defaults to `right`.
+`tileDiagram.ts` resolves `'auto'`: for a solid rectangular layout (every
+cell in the bounding box occupied) it's just aspect ratio — a map wider
+than it is tall (in grid cells) puts the legend on `bottom`, everything
+else defaults to `right`; for an irregular layout (gaps in the bounding
+box — an L-shape, a staircase/pyramid) aspect ratio of the bounding box is
+the wrong question, and the choice instead comes from the edge-flush tile
+spans described below (see "The legend is now ALWAYS attached to one of
+the map's four sides").
 
 **Map/legend/tile-diagram fitting** (`missionLayout.ts` +
 `MissionPage.tsx`): all sizing/placement of the map, legend, and
@@ -268,135 +308,337 @@ by `1/displayScale` so chips render at true size). `MapDiagramView` still
 CSS-scales the native `GRID_SIZE`-per-cell canvas inside the
 `.map-diagram-scale` wrapper, so no tile/token math changes with scale.
 Its layout math constants (legend column width, row height, etc.) are
-tuned to `print.css`, live only in `missionLayout.ts`, and are imported
-by `TokenLegendBox` — keep them in sync with the CSS by hand.
+tuned to `print.css` and live only in `missionLayout.ts` — keep them in
+sync with the CSS by hand. `TokenLegendBox` itself imports none of this
+math any more (see "`TokenLegendBox` no longer derives ANY column math"
+below) — it just renders whatever grid the solver already resolved.
 `.token-legend` is `box-sizing: border-box` specifically so the inline
 width `TokenLegendBox` sets equals the rendered width the solver
 budgeted — as `content-box` its 2px borders added 4px the width math
 didn't account for.
 
-**The legend must never render wider or taller than the map, in any
-position** (a hard invariant, not just a stylistic default). Side legends
-cap their width budget at `min(leftoverPageWidth, mapWidth)` (previously
-just the leftover space, which could exceed a small map's own width on a
-wide page); top/bottom legends cap their width at the map's own width
-alone (`mapW`), **not** `mapW + besideExtra` — when the required-tiles
-diagram sits `'beside'` the map, the map+diagram row is wider than the
-map by itself, and the legend must still track only the map, not the
-whole row (a real bug caught by measuring the rendered legend, not just
-computing the solver's numbers on paper: the JS-side cap was fixed first,
-but the legend still rendered too wide until `legendWidthOverride` was
-also forced to `mapW` in that specific case — CSS's `align-items:
-stretch` otherwise stretches the legend to match its actual flex sibling,
-`.map-row`, which includes the diagram). An earlier version of this
-feature let a top/bottom legend auto-size to the *full page content
-width* specifically to minimize its row count and free vertical room for
-the map to grow — that traded "map as big as possible" against this
-invariant and was reverted once the user asked for the invariant
-explicitly; expect bottom/top-legend missions with many token types and
-little vertical room to render a smaller map than that intermediate
-version did, as the necessary consequence of enforcing "legend ≤ map."
-The one documented exception: if `legendEntryCount` is large enough that
-even the map-width-bounded column count can't fit every entry within the
-map's height, the legend is allowed to render taller than the map rather
-than shrinking icons/text to force a fit (icons/text staying full size
-was an explicit earlier decision - see "Resize width, reflow" above) -
-this should be rare with realistic token counts.
+**The legend is now ALWAYS attached to one of the map's four sides, and its
+along-axis extent is bounded by the EDGE-FLUSH TILE SPAN on that side, not
+the bounding rectangle.** `getMapEdgeSpans(tiles)` (`tileDiagram.ts`)
+returns, per side, the union extent of only the tiles that actually REACH
+that side's outer edge — for a `XXX / XX. / X..` staircase map, only row 0
+reaches the right edge, so a right legend may not extend down beside rows
+1-2 even though the bounding box is 3 rows tall. It's computed on
+`getTileSubCells`'s shared sub-cell occupancy grid — the exact same grid
+`getMapOutlineSegments` traces the map's own silhouette outline on — so the
+drawn outline and the legend's permitted extent can never disagree,
+including for a narrow Western "train car" tile (see the Non-square tiles
+paragraph further below). `EDGE_FLUSH_SLACK_SUBCELLS` (`= OUTLINE_SUBDIVS -
+1`) lets any tile within the same outermost grid cell still count as
+edge-flush — a no-op for ordinary square tiles (every shortfall there is
+already a multiple of a full sub-cell run), it only exists to stop one
+narrow/rotated tile from disqualifying the full-size tiles sharing its row
+or column. `resolveLegendPosition`'s irregular-layout branch (the `'auto'`
+resolution mentioned above, for a bounding box with gaps in it) was
+refounded on these spans instead of raw row/column run-lengths — the side
+with the longest span wins, ties broken left/right over top/bottom, then
+right over left, then bottom over top — and reproduces every previous
+fixture unchanged (`tileDiagram.test.ts`).
 
-**Top/bottom legends default to content-fit width, not a map-width
-stretch** (`horizontalLegendSize` in `missionLayout.ts`, mirroring
-`sideLegendSize`'s "reduced to minimum content" philosophy for the
-perpendicular axis): auto mode picks enough columns to hold every entry in
-a single row, only wrapping into more rows if a single row would exceed
-the map's own width, and `legendWidthOverride` is now *always* an explicit
-solver-computed value for a top/bottom legend (previously left `undefined`
-in auto mode, relying on `align-items: stretch` + `.token-legend`'s
-`width: auto` CSS override in `print.css` to stretch it to the map's width
-- that CSS rule is now a dead fallback, since an inline width always wins
-over it). This was a deliberate behavior change from the original
-"stretch to map width" design: a bug report showed a 4x1 map with only 3
-token types rendering a legend stretched across the map's entire width,
-with the 3 items spread far apart by the `auto-fill, minmax(70px, 1fr)`
-grid track's leftover `1fr` space, instead of a small box hugging the 3
-items. The map-width cap (previous paragraph) still applies identically -
-content-fit sizing only ever shrinks the *default*, it doesn't change the
-ceiling a manual `legendWidth` override or the diagram-`'beside'` case
-clamps against.
+**The old hard invariant — "the legend must never render wider or taller
+than the map, in any position" — no longer holds in full.** It survives
+only on the legend's ALONG axis (parallel to the attached edge), in the
+stricter form "legend along-extent ≤ the edge-flush tile span it's
+attached to" (not the map's own full width/height any more — see above).
+On the AWAY axis (perpendicular to the attached edge) the invariant is
+dropped entirely: the legend may now legitimately render wider (side
+legend) or taller (top/bottom legend) than the map itself, bounded only by
+whatever page/section leftover space actually exists there. Removing the
+away-axis ceiling is what makes the along-axis cap enforceable in the
+first place — capping away-axis growth is exactly what used to force the
+legend to overflow past the map's own ends whenever there wasn't room to
+grow the other way. The old documented exception (a legend allowed to
+render taller than the map specifically when `legendEntryCount` couldn't
+fit within the map-width-bounded column count) is superseded by this
+change — there's no longer a special "taller than the map" case, because
+"taller than the map" is now just the ordinary away-axis behavior.
 
-**Opportunistic column-gap docking** (`useColumnGaps.ts`,
-`useLegendHeightProbe.tsx`, `missionLayout.ts`'s `legendColumnGapSide`):
-when `legendPosition` is `'top'`, the legend doesn't have to render as its
-own row above the map — if one of the two mission-text columns has unused
-vertical space below its own content, the legend can slot into that
-leftover rectangle instead (`.page .column > .token-legend`, `position:
-absolute; left: 0; bottom: 0`), freeing the row the legend used to occupy
-for the map to grow into. `useColumnGaps` measures each column's real
-leftover height (and the shared column content-box width) via
-`getBoundingClientRect()`; it explicitly skips over any already-placed
-`.token-legend` child when finding "the last real content element" —
-without that exclusion, placing the legend would make the legend itself
-register as the new "last child" on the next measurement pass, oscillating
-the layout forever (place → gap reads ~0 → un-place → gap reads big again →
-place → ...). Whether a column's gap actually fits the legend is decided
-against a **real measured height**, not a formula: `useLegendHeightProbe`
-renders an invisible (`visibility: hidden`, still laid out) clone of the
-real `TokenLegendBox` at the real target column width and reads its true
-rendered height back — a fixed-constant estimate (`horizontalLegendSize`)
-can't predict real text-wrapping, which measurably differs by browser/font
-rendering for the exact same content and width (reproduced live: the same
-mission at the same 302px column width wrapped its special-rules text to a
-173px gap in one real browser session and a 189px gap in testing). The
-estimate is kept only as the fallback for the one render before the probe
-has measured. A `MEASURED_FIT_SLACK` (6px) tolerance is applied only to the
-measured-height comparison, not the estimate — two independent
-`Math.round()`'d `getBoundingClientRect()` reads (the column's own gap, and
-the probe's height) can disagree by a pixel or two purely from where each
-one's sub-pixel value happened to round, with no real overflow either way;
-a real 175px-measured legend against a real 173px gap was wrongly rejected
-before this was added.
+**`solveLegendBox(entryCount, alongLimit, isSide)` (`missionLayout.ts`)
+replaced both of the old fixed-formula size helpers (`sideLegendSize` and
+`horizontalLegendSize`) with one function that sizes both orientations the
+same way**: given how much room the legend has ALONG the map's edge
+(`alongLimit` — the edge-flush span above, or occasionally the map's full
+extent, see `fitLegend` below), it picks the fewest rows (side legend) or
+columns (horizontal legend) that keep the along-axis extent within that
+limit, growing the AWAY axis as far as it needs to instead. There is
+deliberately no away-axis ceiling any more (the old `MAX_AUTO_COLUMNS`) —
+capping away-axis growth is exactly what used to force the overflow past
+the map's own ends; now the away axis is free, and the along axis is
+what's hard-capped by the edge-flush span. This is still "reduced to
+minimum content" for the along axis's default sizing, mirroring the old
+`sideLegendSize`/`horizontalLegendSize` philosophy — a top/bottom legend
+still doesn't stretch to the map's full width by default, it picks just
+enough columns for one row, wrapping into more rows only if a single row
+would exceed the along-limit (the original motivating bug: a 4x1 map with
+only 3 token types used to render a legend stretched across the map's
+entire width by CSS `align-items: stretch`, with the 3 items spread far
+apart by the grid's leftover `1fr` space, instead of a small box hugging
+them). That default-width behavior is also why `.map-and-legend.pos-bottom`
+/`.pos-top` switched from `align-items: stretch` to `flex-start` in
+`print.css`, retiring the `.token-legend { width: auto }` and `align-self:
+center` companion rules that used to be needed to stretch a horizontal
+legend to the map's width: `legendAlongOffset` (below) is measured from the
+map's own left edge and applied as `marginLeft`, which only means what the
+solver says it means if the map sits at the row's own start — `align-items:
+stretch` would let a legend wider than the map (now a legitimate outcome)
+stretch the row and shift the map itself rightward, decoupling the two.
 
-Default (auto) placement picks whichever column's gap is bigger, as long as
-it fits — this can be disabled per mission via `layout.legendColumnGap:
-'off'` (`LegendColumnGapToggle`, map editor footer, only rendered when
-`legendPosition === 'top'`).
+**The along-axis cap is CONDITIONAL, and now walks a THREE-tier escalation
+chain gated by a two-pass search** (`fitLegend`/`resolvedLegendAlongLimit`
+in `missionLayout.ts`). `fitLegend` tries candidate along-limits
+`[spanAlong, fullAlong, pageAlong]` in ascending order and takes the FIRST
+whose resulting away-axis extent fits the away room actually available (or
+the last/largest if none do): `spanAlong` is the edge-flush span (tier 1,
+described above); `fullAlong` is the map's own full extent on that axis
+(tier 2 — the only yield this section used to document); `pageAlong` — the
+page's own content budget on that axis, `contentWidth` for a top/bottom
+legend or the measured `availableHeight` for a side one — is a third,
+last-resort tier that is NOT tried on the first pass at all. Escalating to
+tier 3 lets the legend overhang the map's own extent entirely, which the
+edge-span rule otherwise forbids, so it's only worth paying for when the
+alternative is worse. Two live-reproduced bugs shaped exactly where that
+line is drawn:
 
-**Dragging the map to control docking** (`mapOffsetX` in `layout`, the
-map's own move handle in `MissionLayoutEditor.tsx`): a square/narrow map
-renders centered in its own row by default, which can leave the
-column-gap-docked legend (anchored to a fixed column edge) visually
-disconnected from the map's actual corner below it — `.page .column >
-.token-legend` carries an empirically-tuned `margin-left: 10px;
-margin-bottom: -10px` nudge to help, but doesn't fully solve it for every
-map size. The map gets its own horizontal-only move handle (top-left grip,
-`.map-move-handle`, reuses `.move-handle`'s position/look with only the
-cursor overridden to `ew-resize`; only rendered when `legendPosition ===
-'top'` and the row has real leftover width to drag into) that writes
-`layout.mapOffsetX` — the map+legend row's left-edge distance from the
-row's own left bound, applied as an inline `marginLeft`/`marginRight: auto`
-override on `.map-and-legend` (only for `pos-top`; every other position
-keeps CSS's plain `margin: 0 auto`, so this override can never disturb
-their centering). Once the map has been dragged (`overrides.mapOffsetX`
-set), `legendColumnGapSide` no longer just picks "the larger fitting gap"
-— it requires the dragged map to sit within `MAP_EDGE_GAP_PROXIMITY` (24px)
-of whichever side's gap it's evaluating, so dragging the map close to a
-column's edge docks the legend there (if that gap also fits), and dragging
-it away from both edges forces the classic stacked-above layout even where
-a gap would otherwise fit. This proximity check uses `sMax` (the map's
-absolute max scale ignoring legend/diagram budget, hoisted above
-`legendColumnGapSide` in `solveMissionLayout` specifically so it's
-available there) rather than the final solved `mapScale`, which isn't known
-yet at the point this decision is made and itself depends on the decision
-— `sMax` is a stable, non-circular stand-in (the real map can only end up
-this size or smaller in non-gap mode, never bigger, since gap mode is the
-only thing that lets the map grow past what the legend budget would
-otherwise allow). The `mapOffsetX`/`mapOffsetXMax` exposed on the solver's
-result (used for the handle's clamp range and the actual rendered position)
-are instead recomputed at the very end of `solveMissionLayout` from the
-real solved `mapW`, so the *displayed* position is accurate even though the
-*docking decision* earlier in the function used the cheaper approximation.
-Undragged missions (`overrides.mapOffsetX` unset) are completely
-unaffected — the original fits-only "larger gap wins" behavior is
-preserved exactly, so this is purely additive control, not a replacement.
+(a) With only tiers 1-2 (the old two-tier behavior), a bottom legend with
+enough entries on a narrow `XXX/XX./X..` map could still overflow tier 2's
+own along-limit too — a narrow map's full extent is small on that axis as
+well — so the scale scan crushed the map to a 120×120 postage stamp trying
+to make room, while the legend itself ran off the bottom of the page as one
+endless narrow column. That's what tier 3 exists to fix.
+
+(b) But tier 3 can't simply always be a candidate either: with it
+unconditionally in play, a 5-entry `top` legend rendered a full 410px wide
+against a much narrower 392px map — escalating past the map's own width
+merely because vertical room was a bit tight, not because the map had
+nowhere left to shrink. That breaks "legend must not overhang the map" (see
+below) for no real gain, and it's the map that's supposed to win the fight
+for space, not the legend: a merely smaller map is always the better trade
+than an overhanging legend when the map wasn't actually crushed.
+
+Hence the two-pass gate: `solveMissionLayout` runs the WHOLE
+placement/scale search (`runPlacementSearch`) once with
+`allowPageEscalation` off, and only re-runs it with tier 3 on if that first
+pass genuinely bottomed the map out at `sMin` — keeping whichever pass
+produces the larger `mapScale` (`usedPageEscalation` records which pass
+won). That flag is threaded through every legend geometry computed AFTER
+the scan too (`legendAlongCap`, the width/height bounds,
+`resolveLegendGrid`'s grid) — not just the scan's own fit checks — so the
+scale the scan picked and the legend actually rendered can never disagree
+about which tier is in force. `missionLayout.test.ts` has regression tests
+for both: `mapScale > minMapScale` (plus a real, non-postage-stamp
+`mapHeight`) for (a), and a dedicated "two-pass page-escalation gate" suite
+asserting the exact 410px/392px shape from (b) settles at a real scale
+using only tier 2, with the legend kept within the map's own width, proving
+tier 3 does NOT fire on a merely-tight-not-crushed case.
+
+**`legendAlongOffset` is now measured from the map's own bounding-box
+start on that axis, and defaults to the attached side's edge-flush span
+start rather than 0** — for an irregular map the span doesn't necessarily
+start at the bounding box's own origin, and the legend should default to
+sitting flush with the tiles it's actually attached to, not the bounding
+box corner. It's cleared, along with `legendWidth`/`legendHeight`, the
+moment the legend is dropped onto a different side
+(`MissionLayoutEditor.tsx`'s `handleLegendMovePointerDown`) — a size or
+offset measured on the old axis is meaningless on the new one, and under
+the new hard along-cap a stale value could actively overflow the new
+side's span instead of just looking a little off.
+
+**The drag's upper clamp, `legendAlongOffsetMax`, is built from a MEASURED
+legend size, not the sizing estimate** (`LayoutInput.measuredLegendAlong`,
+fed by the new `useMeasuredLegendAlong` hook —
+`src/components/booklet/useMeasuredLegendAlong.ts` — which observes the
+real `.map-and-legend > .token-legend` with a `ResizeObserver` plus a
+post-commit, no-dependency-array `useLayoutEffect`, mirroring
+`useColumnGaps`'s own measure-after-every-render-plus-ResizeObserver-
+fallback pattern and its de-duplicating `setState` guard). It is used for
+exactly one thing: clamping `legendAlongOffsetMax`. Every SIZING decision
+(`ITEM_ROW_HEIGHT`, `solveLegendBox`, `resolveLegendGrid`, all of it) still
+runs entirely off the hand-tuned estimates, unchanged — feeding the
+measurement into sizing would close a real feedback loop (measure → resize
+→ measure → ...), but clamping where an already-sized legend is allowed to
+SLIDE along the edge can't: `legendAlongOffset` never feeds back into
+`legendHeight`/`legendWidth`/`legendColumns`, which are already fixed by
+the time this clamp is computed, so using the real measurement here closes
+no loop at all. The bug this fixes: the size estimate deliberately
+over-budgets for sizing headroom (a real 316px-tall legend estimates as
+`5 × ITEM_ROW_HEIGHT = 380`px), so clamping the drag against the estimate
+stopped it 64px short of the map's own bottom/right edge — a drag that
+wrote the correct `legendAlongOffset` (100) into the store still rendered
+only 36px of that offset once the estimate-based clamp re-clamped the
+override on the next solve, so a side legend could never actually be
+dragged flush with the map's own bottom edge. `resolvedLegendAlongLimit`'s
+result (`layout.legendAlongExtent`, still estimate-based) stays the SIZING
+answer; only the drag bound changed. `MissionLayoutEditor.tsx`'s
+`handleLegendMovePointerDown` also keeps its own local
+`getBoundingClientRect()`-based re-derivation of this bound as a
+belt-and-braces fallback for the one render before
+`useMeasuredLegendAlong`'s first measurement lands (or the rare case the
+legend element can't be found mid-remount) — `layout.legendAlongOffsetMax`
+(now solver-computed from `measuredLegendAlong`) is the primary source of
+truth, not this local re-derivation. This is a narrower, more targeted use
+of DOM measurement than the older, since-deleted `useLegendHeightProbe`
+hook (used for the column-gap-docking feature that has also since been
+removed from this codebase — see the now-dead `legendColumnGap` field
+below): that probe measured a hidden, invisible clone to decide a
+placement question; this measures the real, already-placed legend only to
+clamp a drag range, deciding nothing about placement or sizing.
+
+**`TokenLegendBox` no longer derives ANY column math itself** —
+`resolveLegendGrid` (`missionLayout.ts`) is the one place
+`legendColumns`/`legendWidth`/`legendHeight` get resolved (folding a
+manual width/height override on top of `solveLegendBox`'s auto grid), and
+the component just renders whatever grid the solver handed it via
+`LayoutResult`. That duplication (the solver computing one answer, the
+component re-deriving its own via CSS `auto-fill`) was a standing source
+of solver/render disagreement. One subtlety survives: `legendWidth` stays
+`undefined` for an un-overridden SIDE legend, because
+`COLUMN_WIDTH`/`LEGEND_CHROME_WIDTH` deliberately over-estimate the real
+CSS width by ~12-15px (real ≈ `37 + 75*columns` — the constants budget
+conservatively so the map is never sized against an under-estimate), so
+forcing that inline width would render visibly too wide; CSS `width:
+fit-content` is correct there instead. A top/bottom legend's width stays
+always-explicit, as before.
+
+**Dragging the whole map(+legend) block UP into empty text-column space**
+(`mapOffsetY` in `layout`, now signed — the map's own move handle in
+`MissionLayoutEditor.tsx`) is what replaced column-gap docking as the
+mechanism for reclaiming unused text-column space. `mapOffsetY` may now be
+NEGATIVE, applied as a negative `margin-top` on `.map-and-legend`;
+`mapOffsetYMin` is the drag-range floor, derived from `useColumnGaps`
+(`src/components/booklet/useColumnGaps.ts`), which supplies `{ left, right,
+columnTextRightOfLeft, columnTextLeftOfRight }` — no docking decision lives
+there any more (its own header comment explicitly warns against
+reintroducing an in-column legend render without re-adding the
+place/measure/un-place oscillation guard that mode used to need).
+
+**The overlap test (`missionLayout.ts`'s `gapAbove`) is against each
+column's real TEXT edge, not its box edge.** `columnTextRightOfLeft`/
+`columnTextLeftOfRight` are each column's own box edge minus/plus its own
+measured `padding` (read via `getComputedStyle`, not a hardcoded 10px, so
+this stays correct if `.page .column`'s padding value ever changes) —
+`.page .column` has 10px of padding, so the first 10px inside a column's
+own box holds no text at all, and a dragged block that only overlaps that
+padding overlaps no real content. **This was a real, live-caught
+knife-edge bug**: a block landing 5px inside the left column's own box
+(well within its 10px padding) was charged the left column's tiny gap
+instead of the empty right column's, because an earlier version compared
+against the raw box edge — killing the entire upward drag for that
+mission. `gapAbove` now tests the block's horizontal span against both
+columns' text edges independently: overlapping into the left column's text
+returns `gapL`, overlapping into the right column's text returns `gapR`,
+overlapping both returns `Math.min(gapL, gapR)` (can't rise past whichever
+column's content is nearer), and clearing both text zones returns `0`. Null
+`columnTextRightOfLeft`/`columnTextLeftOfRight` (before the first
+measurement) conservatively count as overlapping both columns, same
+fail-safe stance the old single-split-line version took. `COLUMN_GAP_SAFETY`
+(8px) is held back from whatever's measured, so a stale (one-frame-behind)
+gap measurement can never put the map on the last line of real text.
+**`H`/`blockAvailableH` (the SIZING budget the scale scan runs against) are
+deliberately NOT extended by this gap — this is load-bearing, and
+unit-tested (`missionLayout.test.ts`)**: dragging the block up can only
+reposition the already-solved map/legend sizes into otherwise-empty space,
+it can never grow the map or the legend by pulling in the extra room.
+Verified live: a 167px-wide block moved -402px up under an emptied right
+column, the legend staying attached at its constant 10px gap the whole
+time, map size unchanged throughout.
+
+**Upward drag room is now a general PER-ELEMENT top-profile model**
+(`upwardRoom` in `missionLayout.ts`), not the `legendPosition === 'top'`-only
+special case this section used to describe. The block's own top edge is
+made of up to two ELEMENTS — the map (always) and the legend (when present)
+— each with its own horizontal span and its own TOP OFFSET within the block
+(how far down from the block's own top edge that element's own top edge
+sits): dragging the block up by `T` only pulls a given element into the
+columns' genuinely-empty area once `T` exceeds that element's own offset, so
+the combined room is `upwardRoom = min over elements of (gapAbove(element's
+span) + element's topOffset)`. The per-position offsets: `'top'` — map
+`legendHeight + MAP_LEGEND_GAP`, legend `0`; `'bottom'` — map `0`, legend
+`mapHeight + MAP_LEGEND_GAP`; `'left'`/`'right'` — map `0`, legend
+`legendAlongOffset` (a side legend's "along" axis IS vertical, so
+`legendAlongOffset` already directly is its own top-within-block offset —
+see `TokenLegendBox.tsx`'s `marginTop` vs. `marginLeft` use of the same
+prop). `'top'`/`'bottom'` deliberately keep reusing the WHOLE block's span
+for the map element rather than deriving an exact map-only one — a
+conservative fallback, and exactly what the original `'top'`-only special
+case already did, which is why the `'top'` numbers (and
+`missionLayout.test.ts`'s existing "bug 2 regression" suite asserting
+them) are provably unchanged by this generalization and needed no test
+edits. `'left'`/`'right'` DO get exact per-element spans instead, since
+`.map-and-legend.pos-left`/`pos-right`'s flex order pins down exactly where
+the map and legend each start (row: map then legend; row-reverse: legend
+then map) — the same composition `blockWidth` itself is already built from.
+In the user's own words, the point of generalizing past the `'top'`-only
+case: the empty moving area should be computed so *either* the map or the
+legend can be fitted into empty space whenever its own size allows it — not
+only the legend, and not only when `legendPosition === 'top'`.
+
+**Known limitation, recorded honestly rather than silently worked around**:
+the upward drag is bounded by the empty space directly above each element's
+own span (the whole block's, for the map element under `'top'`/`'bottom'` —
+see the per-element model above) — an element too wide to clear a text
+column simply can't rise, by design (the physics of not being able to
+overlap text, not a bug
+to fix). In particular, when the required-tiles diagram is placed
+`'beside'` the map (see "Map/legend/tile-diagram fitting" above), it widens
+the block enough that on an A4 page the block may no longer be able to
+clear the left column's text at all — moving the diagram (it's freely
+draggable, see "Per-mission manual overrides" below) or turning it off
+(`diagramEnabled`, see "Diagram visibility" below) frees that room back up.
+Verified live on the same mission: with the diagram `'beside'` the map, the
+upward drag stalled at -2px; with the diagram moved out of the way, the
+identical block rose -406px, the legend landing fully inside the emptied
+column with the map itself unchanged and still attached.
+
+**Manually resizing the map can now claim room a drag-up already freed —
+the resize CEILING is widened even though the auto-fit itself never
+is.** Bug, reproduced live: legend on `top`, block dragged up into empty
+column space (`mapOffsetY: -406`), map rendered 315×315 with its bottom at
+y=648 on an 1123px page — 475px of unused space directly below it — and no
+corner grip could grow it; forcing `overrides.mapScale: 99` still rendered
+315×315. Cause: `H = availableHeight - SECTION_VERTICAL_CHROME` is
+measured from the page height minus the text columns and is completely
+independent of `mapOffsetY`, so the scale ceiling every resize grip clamps
+against kept refusing to use space the drag had already freed. Fix (all in
+`solveMissionLayout`): `evaluate`/`fitsAt`/`bestScaleFor` all took a new
+`budget` parameter (defaulting to `H`, so every pre-existing call site is
+unchanged) so the same fitting routine can be re-run against a widened
+budget without a second, parallel routine that could drift from it. The
+AUTO scan (`autoCeiling`) still always runs against the un-widened `H` —
+an untouched or merely-repositioned mission renders identically, and the
+load-bearing "dragging never resizes the map" behavior/tests are
+unaffected. A SECOND ceiling, `maxMapScale` (`LayoutResult.maxMapScale`,
+what the resize grips actually clamp against and what a manual
+`overrides.mapScale` is clamped into), is solved against `H + upwardShift`
+instead whenever `upwardShift > 0`. `upwardShift` is derived from the RAW
+STORED `overrides.mapOffsetY` (never the solved `mapOffsetY`, which is
+itself clamped by `mapOffsetYMin` — a value that depends on legend size,
+which depends on the very scale this figure would be feeding, i.e. using
+it would be circular), bounded by the larger of the two measured column
+gaps so a wildly negative in-flight drag value can't inflate the ceiling
+past what a column gap could plausibly free. The easy-to-miss detail: the
+inline-placement-invalidated-by-a-manual-shrink fallback branch
+(`chosen === 'inline' && !inlineValid(mapScale)`, further down the same
+function) recomputes `maxMapScale` too, and has to reuse the same
+widened-budget logic, not just re-derive `autoCeiling`'s un-widened one, or
+a dragged-up mission would silently lose the extra ceiling the moment an
+inline diagram got kicked out to `'beside'`/`'above'`. State this
+precisely, because it's easy to over-correct back to the bug: **"moving
+never changes the size" still holds. "Moving never changes the size
+CEILING" is now deliberately false** — that's the fix, not a regression to
+re-close. Verified after the fix, all four resize corners: bottom-right
+315→565 with the block's offset unchanged, bottom-left 315→565 with
+`mapOffsetX` compensated 308→57. Regression-tested in
+`missionLayout.test.ts`'s `'maxMapScale extended ceiling (dragging the
+block up frees vertical room a manual resize may claim)'` describe block —
+covers the grow-when-dragged case, the larger-of-two-gaps bound on a
+wildly negative override, and the no-op case (`mapOffsetY` absent/positive,
+or both column gaps 0/null) all rendering `maxMapScale` byte-identical to
+before this change.
 
 **Diagram visibility** (`Mission.diagramEnabled`, `DiagramEnabledToggle`,
 map editor footer): mirrors `legendEnabled`/`LegendEnabledToggle` exactly —
@@ -410,52 +652,158 @@ line is independent mission text and stays either way.
 
 **Per-mission manual overrides** (`Mission.layout: MissionLayoutOverrides`
 — post-release field, read as `mission.layout ?? {}` everywhere):
-`mapScale`, `legendWidth`, `diagramPlacement`, `diagramPosition`,
-`legendColumnGap`, `mapOffsetX`, all
-optional; absent = auto. **Overrides are desired values, clamped on read
-by the solver every render, never mutated in the store** — that's what
-keeps stored layouts valid across page-size switches, map edits, and text
+`mapScale`, `legendWidth`, `legendHeight`, `diagramPlacement`,
+`diagramPosition`, `mapOffsetX`, `mapOffsetY`, `legendAlongOffset`, all
+optional; absent = auto. A `legendColumnGap?: 'off'` field used to live
+here too, controlling the now-removed column-gap docking mode (see
+above) — `schemaVersion` is deliberately never bumped and
+`importExport.ts` does a loose cast (see the Data flow section), so the
+key still round-trips harmlessly in older autosaves/exported JSON, it's
+simply never read any more; no migration was added, on purpose, and
+`types.ts` carries a note warning not to reuse the name for anything with
+different semantics. **Overrides are desired values, clamped on read by
+the solver every render, never mutated in the store** — that's what keeps
+stored layouts valid across page-size switches, map edits, and text
 growth (the page can never break; the user's intent survives). Editing UI
 is `useMissionLayoutEditor` (`MissionLayoutEditor.tsx`): hover-revealed
-`.layout-handle` grips (map corner resize, legend width/move, diagram
-move) following the `StainSelectionHandles` pointer idiom — including the
-`onClick` stopPropagation on every handle. The **legend** move grip drags
-into four slot drop zones (`.layout-drop-zone`) drawn around the map;
-dropping writes `legendPosition` via `updateMissionMeta` — this drag is now
-the *only* way to set legend position anywhere in the app (see the Legend
-section above). The **diagram** move grip is a free drag
-(no zones, `BloodStainOverlay`-style delta drag): it writes
-`layout.diagramPosition` (page-relative top-left px, clamped on read via
-`PAGE_PX` so the block stays on the page), which wins over
-`diagramPlacement` and switches the solver to placement `'free'` — the
-diagram leaves the flow (rendered as an absolutely-positioned
-`.tile-diagram-free` child of `<Page>`, real printed content, NOT
-`.no-print`) and the map auto-grows into the freed space.
+`.layout-handle` grips (map resize — all four corners, map move, legend
+corner resize — both corners of whichever edge faces away from the map,
+legend move, diagram move) following the `StainSelectionHandles` pointer
+idiom — including the `onClick` stopPropagation on every handle. The
+**legend** move grip combines two behaviors in one center-icon drag: as
+long as the pointer stays near the side the legend is already attached
+to, dragging live-writes `legendAlongOffset`, sliding the legend along
+that edge; dropping near a *different* side's drop zone
+(`.layout-drop-zone`, now sized to that side's real edge-flush span
+rather than the map's full rect — see the edge-flush spans note above)
+instead writes `legendPosition` via `updateMissionMeta` and resets
+`legendAlongOffset`/`legendWidth`/`legendHeight` (a value measured on the
+old axis is meaningless on the new one) — this drag is still the *only*
+way to set legend position anywhere in the app (see the Legend section
+above). The **diagram** move grip is unchanged: a free drag (no zones,
+`BloodStainOverlay`-style delta drag) writing `layout.diagramPosition`
+(page-relative top-left px, clamped on read via `PAGE_PX` so the block
+stays on the page), which wins over `diagramPlacement` and switches the
+solver to placement `'free'` — the diagram leaves the flow (rendered as
+an absolutely-positioned `.tile-diagram-free` child of `<Page>`, real
+printed content, NOT `.no-print`) and the map auto-grows into the freed
+space.
+
+**The map resizes from all four corners, not just one fixed corner.** Each
+of `MAP_RESIZE_CORNERS`' four grips (`corner-tl`/`tr`/`bl`/`br`) anchors the
+resize on the corner diagonally OPPOSITE the one grabbed (`OPPOSITE_CORNER`)
+— a radial `startScale * (dist / startDist)` from that anchor point — and
+compensates `mapOffsetX`/`mapOffsetY` so the anchor corner itself stays
+visually fixed while the map grows away from it: `br` needs no
+compensation (the map already grows down-and-right from its own top-left in
+every `pos-*` layout — `pos-top` is column-reverse so the map's top edge is
+pinned below the legend, `pos-left` is row-reverse so its left edge is
+pinned right of the legend, see the row/column scheme note below), `tr`
+subtracts the height delta from `mapOffsetY`, `bl` subtracts the width
+delta from `mapOffsetX`, `tl` subtracts both — where `deltaW`/`deltaH =
+mapNativeWidth`/`Height * (newScale − startScale)`. `mapScale` and both
+offsets are written as ONE throttled patch, never as separate writes, so a
+mid-drag frame's position and size can never be observed out of sync. Known,
+accepted drift: offsets are re-clamped every solve, so at a bound the
+anchored corner can visibly slide a few px (measured 0-4px normally, more
+against a hard bound) instead of the drag hard-stopping; and the
+compensation deliberately tracks the MAP's own size delta, not the whole
+block's, because the legend may re-column mid-resize (its along limit is
+`span × scale`) — the map's own corner is the only thing that actually
+needs to stay put. The four corner position/cursor rules (6px outside the
+corner, diagonal resize cursor) now live on one shared
+`.layout-corner-handle.corner-*` class in `editor.css`, used by both
+`.map-resize-handle` and `.legend-corner-resize-handle` below — one set of
+four corner rules to maintain, not two near-identical ones.
+
+**The legend resizes from BOTH corners of the edge facing away from the
+map** (`legendResizeCorners`: `right` → `tr`/`br`, `left` → `tl`/`bl`,
+`top` → `tl`/`tr`, `bottom` → `bl`/`br`) — dragging `legendWidth`+
+`legendHeight` together exactly as before, just from either corner of the
+pair now. The corner nearer the along-axis START (`legendCompensatingCorner`
+— `tr` for `right`, `tl` for `left`/`top`, `bl` for `bottom`) also writes a
+compensated `legendAlongOffset` in the same patch: growing the legend from
+THAT corner is meant to grow it backward (up for a side legend, left for a
+top/bottom one) with its far edge held fixed — without compensation the box
+would instead slide forward, since `legendAlongOffset` anchors the box's
+start edge, not whichever corner the user happens to be dragging. The other
+corner of the pair needs no compensation; its own drag direction already
+agrees with which way the start edge stays fixed. **Critically, the
+compensation is computed from the legend's re-measured RENDERED size each
+frame (a fresh `legendEl.getBoundingClientRect()`), not the requested
+override size** — `resolveLegendGrid` quantizes any requested width/height
+to whole columns/rows, so a requested size the grid can't actually honor
+must shift the anchored far edge by zero, not by the requested delta. Bug
+this fixes, reproduced live: a `right` legend, 5 entries in 1 column (real
+rendered height 316px), `legendAlongOffset` 120, dragged up 120px from
+`tr` — the drag requested `legendHeight` 436 (in bounds, since the along
+cap had escalated), but the grid still resolved to the same 1-column/
+5-row layout, so the REAL rendered height never left 316px. The old
+requested-size compensation computed `120 − (436 − 316) = 0`, sliding the
+legend's whole box up 120px for growth that never happened (top 674→554,
+bottom 990→870). Now the compensation is computed against the measured
+delta (`316 − 316 = 0`), so `legendAlongOffset` correctly stays at 120 and
+the legend doesn't move. **Observed, not a defect**: a `top`/`bottom`
+legend's corners often have almost no usable width range to drag through —
+its width floor already sits at whatever keeps its rows within the
+vertical room actually left beside the map, and its ceiling is the map's
+own edge span (see the along-axis cap above), and that window can be
+narrower than a single column (78px, `H_LEGEND_ITEM`) — so dragging its
+corners legitimately changes nothing in that case; it isn't a bug in the
+compensation logic above, just a legend with no width left to give.
+
+**Every drag handler in this file reads its clamp bounds LIVE during the
+gesture, not once at `pointerdown`.** `layoutRef` (`MissionLayoutEditor.tsx`)
+is a ref kept in sync with the latest solved `layout` on every render; each
+pointermove closure reads bounds (`mapOffsetXMax`, `mapOffsetYMin`/`Max`,
+`minMapScale`/`maxMapScale`, `legendMinWidth`/`legendMaxWidthBound`,
+`legendMinHeight`/`legendMaxHeightBound`, `legendAlongOffsetMin`/`Max`) off
+`layoutRef.current` instead of a value closed over at pointerdown. Only the
+BOUNDS are live this way — every `start*` anchor (`startScale`,
+`startOffsetX`/`Y`, `startWidth`/`Height`, `startAlongOffset`) and the raw
+pointer delta are still captured once at pointerdown, so the desired value
+at any point in the gesture is always `start + fullAccumulatedDelta`; a
+widening bound just lets more of that already-computed delta through, it
+never feeds back into the anchor itself. That's what keeps this safe rather
+than an oscillating feedback loop, even though it's reading the *previous*
+frame's solver output back into the *current* frame's drag math: bounds
+only ever widen as the dragged block clears a text column, they don't flip
+direction mid-gesture. Bug this fixed: the solver recomputes the upward
+bound (`mapOffsetYMin`) as the block's X position changes (more of a
+column's gap opens up once the block actually clears that column's text),
+but a bound captured once at pointerdown never saw that update — starting a
+map drag from the left column, the newly-freed right-column space was
+unreachable within the same gesture; the drag hit the stale bound and
+stopped, and only a second, separate drag (started after the first one's
+release let the layout re-solve) could reach it.
 
 **Live-drag store writes are coalesced to one per animation frame**
 (`createFrameThrottled` in `MissionLayoutEditor.tsx`), not written on
-every raw `pointermove`. All three drag handlers here (map resize, legend
-width, diagram move) write straight to the store on every move — deliberate,
-matching the blood-stain/artwork drag pattern rather than write-on-mouseup —
-but each write re-runs `solveMissionLayout`'s 100-step
-scale scan and re-renders the mission page, and a mouse/trackpad can fire
-`pointermove` far faster than the display repaints (250-1000Hz is common
-on gaming mice). Running that on every raw event visibly lagged the drag
-(reported specifically for the diagram, the heaviest of the three — its
-first move flips `diagramPlacement` to `'free'` and remounts into a new
-DOM position). `call()` keeps only the latest pointer position and applies
-it on the next `requestAnimationFrame`; `flush()` (used on `pointerup`)
-drops any pending frame and applies the final position immediately, so a
-fast release can never leave the visible state one frame stale. All editing
+every raw `pointermove`. All five drag handler functions here (map resize
+— any of 4 corners, map move, legend corner resize — either of 2 corners,
+legend move, diagram move) write straight to
+the store on every move — deliberate, matching the blood-stain/artwork
+drag pattern rather than write-on-mouseup — but each write re-runs
+`solveMissionLayout`'s 100-step scale scan and re-renders the mission
+page, and a mouse/trackpad can fire `pointermove` far faster than the
+display repaints (250-1000Hz is common on gaming mice). Running that on
+every raw event visibly lagged the drag (reported specifically for the
+diagram, the heaviest of the five — its first move flips
+`diagramPlacement` to `'free'` and remounts into a new DOM position).
+`call()` keeps only the latest pointer position and applies it on the
+next `requestAnimationFrame`; `flush()` (used on `pointerup`) drops any
+pending frame and applies the final position immediately, so a fast
+release can never leave the visible state one frame stale. All editing
 chrome carries `.no-print`; `.page main .token-legend`/`.tile-diagram`
 opt back into `pointer-events: auto` (see the Blood stains section for
 why `main` is `pointer-events: none`). `resetMissionLayout` (store)
 clears `layout` and sets `legendPosition` back to `'auto'` — wired to
 `ResetLayoutButton` in both the mission modal and map editor. Solver
-behavior is unit-tested in `missionLayout.test.ts`; the interactive parts
-were verified with a throwaway Playwright script (drag/clamp behavior,
-map-size invariance under legend resize, print chrome invisibility, PDF
-page count).
+behavior is unit-tested in `missionLayout.test.ts` (including the
+edge-span-cap regression test above); the interactive parts were verified
+with a throwaway Playwright script (drag/clamp behavior, map-size
+invariance under legend resize, print chrome invisibility, PDF page
+count).
 
 **The row/column scheme is symmetric on purpose.** Both `.map-and-legend`
 (map + legend) and `.token-legend` (strip + item grid, *inside* the legend)
@@ -477,12 +825,15 @@ row-reverse" happen to be the same question both times. If you ever add a
 fifth position, work out its row/column + reverse value the same way rather
 than special-casing it.
 
-**`pos-top`/`pos-bottom` also need `.token-legend { width: auto }`** — the
-parent's `align-items: stretch` (which makes the legend span the map's full
-width when stacked above/below it) does nothing on a child whose own
-`width` is already a specific value (`fit-content`, the default for
-`pos-right`/`pos-left`) rather than `auto`. Forgetting this override is a
-silent no-op, not an error — the legend just quietly stays narrow.
+**`.map-and-legend` also carries `position: relative; z-index: 1`** — it
+already painted on top of the mission-text columns by plain DOM order
+(this element comes later in `.mission-map-section`, itself after
+`.mission-columns` in `main`), but that has to be stated explicitly now
+that the block can be dragged UP into genuinely-empty column space via a
+negative `margin-top` (see "Dragging the whole map(+legend) block UP"
+above) rather than relying on DOM-order painting surviving some future
+stacking-context change — `.token-legend`'s own opaque white background is
+what actually keeps the overlapped column text legible underneath it.
 
 **Triangles are a tiled SVG `background-image`, not discrete DOM elements**,
 so they repeat to fill however long the strip renders (more triangles on a
@@ -542,11 +893,12 @@ why each arc tile in the example campaign occupies a specific map corner.
 
 ## Multi-game tile/token catalog (`scripts/import-tiles.mjs`, `gameManifest.generated.ts`)
 
-The map editor supports 6 Zombicide game lines: 2nd Edition (the original,
-100% hand-typed in `assetManifest.ts` — see the Tile road connectivity
-section above and its `TOKEN_CATEGORIES`/`TOKEN_EXPANSIONS` tables) plus 5
-more (Classic, Black Plague/Fantasy, Invader/Sci-Fi, Army of the Dead,
-Undead or Alive/Western) imported in bulk from a sibling `../new_tiles/`
+The map editor supports 6 Zombicide game lines: Modern Zombicide (Zombicide
+2nd edition, the original, 100% hand-typed in `assetManifest.ts` — see the
+Tile road connectivity section above and its
+`TOKEN_CATEGORIES`/`TOKEN_EXPANSIONS` tables) plus 5 more (Classic
+Zombicide, Fantasy Zombicide, SciFi Zombicide, Army of The Dead, Western
+Zombicide) imported in bulk from a sibling `../new_tiles/`
 folder (outside the repo, never modified — the import script only reads
 from it). At ~789 source files across 5 games, hand-typing arrays the way
 2nd-edition's data is authored wasn't practical, so this is the repo's
@@ -767,6 +1119,38 @@ native print and html2canvas-style rasterization — don't assume
 screenshot, not just native browser print, if a rasterizing export path is
 ever reintroduced.
 
+**The ribbon's edition text (the half after the " · ") can now be set
+manually, independently of the visual theme** — `Campaign.ribbonEdition?:
+string` (`data/types.ts`), post-release/optional per this file's usual
+convention (`schemaVersion` never bumped, `importExport.ts` does a loose
+cast, so absent-means-inherit needs no migration for old exports/autosaves).
+Edited via `CampaignSettingsForm.tsx`'s "Ribbon Edition" text input, which
+shows the inherited theme label as its value while no override is stored
+(`campaign.ribbonEdition ?? t(getEditionTheme(campaign.edition).labelKey)`)
+so the field visibly tracks the Game Edition selector above it until the
+user actually types something. `BookletPreview.tsx` resolves the prop it
+hands `MissionPage` as `campaign.ribbonEdition?.trim() || editionLabel` —
+a whitespace-only override falls back to the theme label rather than
+rendering a blank ribbon.
+
+**Scope is deliberately ribbon-only — don't unify this with the separate
+`edition` prop.** `MissionPage` takes both `edition` (the resolved theme
+label, unchanged) and `ribbonEdition` (this override-or-fallback) as
+distinct props: `edition` still feeds the "Material needed: ..." fallback
+line shown when a mission has no tiles yet, and the per-game "Material
+needed" bullets/`TileDiagramView` chip coloring (`gameColors.ts`), all of
+which must keep naming the *real* game regardless of what the ribbon
+displays — only `SideStrip`'s `edition` prop (confusingly the same word,
+different call site) gets `ribbonEdition`. Collapsing the two props back
+into one would make a custom ribbon string quietly relabel the actual game
+everywhere else on the page.
+
+Carry over the existing caveats to a manually-set ribbon string too:
+`SideStrip` uppercases whatever text it's given, and `.strip-title` is
+`white-space: nowrap` with the hand-tuned, non-self-adjusting `bottom: 60px`
+anchor described above — a long manual override runs up the page rather
+than wrapping, same as a long theme label always could.
+
 ## Booklet page layout (`.mission-page-row` in `editor.css`)
 
 Every page (cover or mission) is wrapped in its own `.mission-page-row`,
@@ -964,13 +1348,19 @@ after it appears.
 ## Testing approach
 
 Permanent test suite is `vitest` unit tests only — pure-function/store-logic
-coverage, no DOM:
+coverage, no DOM. 116 tests across 6 files:
 - `store/campaignStore.test.ts` — store actions
-- `components/map/tileDiagram.test.ts` — tile-bounds/diagram math and
-  `resolveLegendPosition`
+- `components/map/tileDiagram.test.ts` — tile-bounds/diagram math,
+  `resolveLegendPosition`, and the `getMapEdgeSpans`/`getTileSubCells`
+  edge-flush span geometry (see the Legend section above)
+- `components/booklet/missionLayout.test.ts` — `solveMissionLayout`'s scale
+  scan, legend sizing/clamping (`solveLegendBox`/`fitLegend`), and the
+  edge-span-cap regression test (postage-stamp map bug, see the Legend
+  section above)
 - `data/tileMetadata.test.ts` — `rotatedRoadEdges`
 - `data/exampleCampaign.test.ts` — regression test asserting every mission's
   tile layout has no mismatched road edges (see Example campaign above)
+- `i18n/locales.test.ts` — locale key parity across `en`/`es`/`fr`
 
 There is **no permanent Playwright/e2e suite** in this repo by design (kept out of
 `package.json` deps) — during development, UI changes were verified with

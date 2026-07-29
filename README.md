@@ -1,9 +1,11 @@
 # Zombicide Campaign Builder
 
 A fully client-side webapp for designing Zombicide mission booklets: build a
-campaign of missions, place tiles/tokens on a map, write objectives and
-special rules, decorate with blood stains and item artwork, then print the
-whole booklet (use your browser's print dialog to save it as a PDF).
+campaign of missions, place tiles/tokens from any of six supported
+Zombicide game lines (Classic, Modern, Fantasy, Western, SciFi Zombicide,
+and Army of The Dead) on a map, write objectives and special rules,
+decorate with blood stains and item artwork, then print the whole booklet
+(use your browser's print dialog to save it as a PDF).
 Everything runs in the browser — there is no backend and no database. Work
 is auto-saved to the browser's IndexedDB, with JSON export/import for backup
 or moving between devices.
@@ -11,25 +13,29 @@ or moving between devices.
 ## Layout
 
 The booklet preview is always visible as the main view. The top of the left
-sidebar shows the app version and an autosave notice; below that are
-campaign-level settings (title, game edition, ribbon title, page size), the
-optional cover page settings, the mission list, and the toolbar actions
-(Print, Load Example, Reset Campaign, Export/Import JSON). Editing a mission
-opens one of two modals over the preview, each with a black header, a
-scrollable body, and every action button in a footer at the bottom:
+sidebar shows the app version (click for the changelog), a Settings button
+(currently just a preference for how the "Material needed" list groups
+tiles — by game, or by game with expansions nested underneath), and an
+autosave notice; below that are campaign-level settings (title, game
+edition, ribbon title, ribbon edition, page size), the optional cover page
+settings, the mission list, and the toolbar actions (Print, Load Example,
+Reset Campaign, Export/Import JSON). Editing a mission opens one of two
+modals over the preview, each with a black header, a scrollable body, and
+every action button in a footer at the bottom:
 
 - **Mission modal** (click a mission row, or "Add Mission") — name,
-  difficulty/survivors/duration, legend position, description, then
-  objectives and special rules side by side in two columns.
+  difficulty/survivors/duration, description, then objectives and special
+  rules side by side in two columns.
 - **Map modal** (🗺 button on a mission row, or click a mission's map
   directly in the preview) — the Fabric.js tile/token editor for that
-  mission's map. Drag tiles/tokens from the picker onto the canvas to
-  place them; a selected tile or token shows a small rotate icon in one
-  corner (inside the art for tiles, just outside for small tokens) — drag
-  *that* to rotate, drag anywhere else on the piece to move it. The
-  footer holds Clear, Auto (reset layout) and Autosize Legend buttons,
-  a Legend on/off toggle, a Tile Diagram on/off toggle, and (only when
-  the legend is positioned above the map) a "Fit in column gap" toggle.
+  mission's map. A game-selector row at the top picks which of the six
+  supported game lines' tiles/tokens the picker below shows. Drag tiles/
+  tokens from the picker onto the canvas to place them; a selected tile or
+  token shows a small rotate icon in one corner (inside the art for tiles,
+  just outside for small tokens) — drag *that* to rotate, drag anywhere
+  else on the piece to move it. The footer holds Clear, Auto (reset
+  layout) and Autosize Legend buttons, a Legend on/off toggle, and a Tile
+  Diagram on/off toggle.
 
 Blood stains and item artwork live directly on the page, not in a form: two
 floating panels — Artwork and Stains — sit to the left of whichever mission
@@ -46,18 +52,22 @@ chosen count of random stains, avoiding the mission's own text and map so
 nothing gets covered. Uploaded artwork is added to a campaign-wide library
 (with its own remove button) so it can be reused on any mission page.
 
-Each mission's map also shows a legend box beside (or above/below) the map
-diagram, listing the distinct token types actually placed with their count
-— no manual upkeep needed. Its position is configurable per mission (Auto,
-Top, Right, Bottom, Left, from either modal); Auto puts it below a map
-that's wider than it is tall, and to the side otherwise. When the legend
-sits above the map and one of the two text columns has unused space below
-it, the legend can automatically slot into that empty space instead of its
-own row, letting the map grow larger to fill the freed space — a small
-handle on the map's top-left corner also lets you drag the map itself
-toward whichever side you want the legend to dock against. Both of these
-can be turned off from the map modal footer if you'd rather have the
-classic fixed layout.
+Each mission's map also shows a legend box attached to one side of the map
+(top/right/bottom/left), listing the distinct token types actually placed
+with their count — no manual upkeep needed. It can't be detached into its
+own floating spot; it's always bounded by the tiles that actually reach
+that side of the map, and grows away from the map rather than past its own
+ends. Hovering the map in the booklet preview reveals drag handles: a move
+handle on the legend lets you drop it into one of four zones around the
+map to choose which side it attaches to (left alone, it defaults to below
+a map that's wider than it is tall, and to the side otherwise); the map
+can be resized from any of its four corners; the legend can be resized
+from the two corners on the side facing away from the map; and when one of
+the two mission-text columns has unused space, the whole map+legend block
+can be dragged up into that empty space, letting the map grow larger to
+fill the freed space. All of this manual positioning/sizing can be undone
+per mission with the map modal's Auto (reset layout) button if you'd
+rather have the automatic layout.
 
 Use **Load Example** (sidebar) to load a complete 3-mission sample campaign
 — a good way to see a finished booklet, or a starting point to copy from.
@@ -103,28 +113,39 @@ anywhere without rebuilding.
 - **Print** uses the browser's native print dialog against the same page
   layout as the on-screen preview — use "Save as PDF" in that dialog to get
   a PDF. There is no separate PDF export.
-- **Load Example** replaces the currently loaded campaign (with a
-  confirmation prompt) with a freshly-generated 3-mission sample.
-- **Reset Campaign** replaces the currently loaded campaign (with a
-  confirmation prompt) with a blank default campaign.
+- **Load Example** replaces the currently loaded campaign (with an in-app
+  confirmation dialog) with a freshly-generated 3-mission sample.
+- **Reset Campaign** replaces the currently loaded campaign (with an
+  in-app confirmation dialog) with a blank default campaign.
 
 ## Project structure
 
 - `src/data/` — campaign/mission data model, asset manifests, factories,
   shared map-grid geometry constants, `tileMetadata.ts` (which tile edges
-  connect to a street, used to build/verify connected maps), and
-  `exampleCampaign.ts` (the sample campaign behind "Load Example")
-- `src/store/` — Zustand store, IndexedDB persistence, JSON import/export
+  connect to a street, used to build/verify connected maps),
+  `editionThemes.ts` (the booklet's per-campaign visual theme system —
+  fonts/colors/background art per Game Edition), `gameColors.ts` (fixed
+  accent color per Zombicide game line), and `exampleCampaign.ts` (the
+  sample campaign behind "Load Example")
+- `src/store/` — Zustand store, IndexedDB persistence, JSON import/export,
+  plus a couple of small standalone stores for app-wide UI state that
+  isn't tied to any one campaign: `dialogStore.ts` (in-app confirm/alert
+  dialogs, replacing `window.confirm`/`alert`) and `appSettingsStore.ts`
+  (persisted app preferences, e.g. the Settings dialog's grouping mode)
+- `src/components/layout/` — the app shell chrome: `AppShell`, `Toolbar`,
+  `ChangelogModal`, `AppSettingsModal`, `ConfirmModal`, `LanguageSelect`
 - `src/components/map/` — the Fabric.js-based tile/token map editor
-  (`MapEditor`, `useFabricCanvas`, `TilePicker`, `tileDiagram.ts`)
+  (`MapEditor`, `useFabricCanvas`, `TilePicker`, `GameSelectorRow` (the
+  game-line picker above `TilePicker`), `tileDiagram.ts`)
 - `src/components/mission/` — `MissionEditModal`/`MapEditModal` (the two
-  modals), mission settings/objectives/rules forms, `LegendPositionSelect`
-  (shared by both modals), `StainTypePicker` (shared visual glyph picker)
+  modals), mission settings/objectives/rules forms, `StainTypePicker`
+  (shared visual glyph picker)
 - `src/components/booklet/` — the printable page layout: `Page`,
   `MissionPage` (click-to-add and selection for stains/artwork on its own
-  page), `FloatingToolbars` (the single Artwork/Stains panel pair, floating
-  and draggable, targeting whichever mission is scrolled into view),
-  `StainSelectionHandles`/`ArtworkSelectionHandles` (rotate/resize a
+  page), `MissionLayoutEditor` (the map/legend/diagram drag-and-resize
+  handles), `FloatingToolbars` (the single Artwork/Stains panel pair,
+  floating and draggable, targeting whichever mission is scrolled into
+  view), `StainSelectionHandles`/`ArtworkSelectionHandles` (rotate/resize a
   selection), `TokenLegendBox`, `MapDiagramView`, `TileDiagramView`,
   `SideStrip`, `BloodStainOverlay`, `ArtworkOverlay`, `BookletPreview` —
   shared by the always-visible on-screen preview and browser print

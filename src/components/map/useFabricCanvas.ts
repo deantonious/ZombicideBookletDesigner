@@ -3,7 +3,7 @@ import { Canvas, FabricImage, type FabricObject } from 'fabric';
 import { useCampaignStore } from '../../store/campaignStore';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS } from '../../data/mapGeometry';
-import { tileSizeRatio } from '../../data/tileShapeOverrides';
+import { tileSizeRatio, tileLaneOffset, LANE_STEP } from '../../data/tileShapeOverrides';
 import { clampPointToTiles } from './tileDiagram';
 import type { PlacedTile, TileRotation } from '../../data/types';
 
@@ -21,7 +21,12 @@ export { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS };
 export const EDITOR_ZOOM = 1.5;
 
 type ObjectKind = 'tile' | 'token';
-type ManagedObject = FabricObject & { zcbId: string; zcbKind: ObjectKind };
+// zcbName is the placed tile/token's own name (tile.tileName/token.tokenName)
+// - only actually consumed for tiles today (see the selection handler
+// below, which resolves a clicked tile's game/expansion tab from it), but
+// set for tokens too for consistency/future use rather than leaving it
+// tile-only.
+type ManagedObject = FabricObject & { zcbId: string; zcbKind: ObjectKind; zcbName: string };
 
 const SELECTION_STYLE = {
   borderColor: '#ed1c24',
@@ -110,6 +115,18 @@ function normalizeRotation(angle: number): TileRotation {
   return (((snapped % 360) + 360) % 360) as TileRotation;
 }
 
+// Inverse of tileLaneOffset: given a narrow tile's current rotation and its
+// raw pixel deviation (left/top minus the cell's own center) mid-drag, finds
+// the nearest of the 3 lane positions. The perpendicular axis (which of
+// rawDx/rawDy actually carries the lane deviation) and the sign both mirror
+// tileLaneOffset's own rotation table exactly, just run in reverse.
+function nearestLane(rotation: TileRotation, rawDx: number, rawDy: number): -1 | 0 | 1 {
+  const axisValue = rotation === 0 || rotation === 180 ? rawDy : rawDx;
+  const sign = rotation === 0 || rotation === 270 ? 1 : -1;
+  const snapped = Math.round((axisValue * sign) / LANE_STEP);
+  return Math.max(-1, Math.min(1, snapped)) as -1 | 0 | 1;
+}
+
 /**
  * Owns the Fabric.js canvas lifecycle and keeps it in sync with the
  * mission's map state in the campaign store. The store is the single
@@ -118,12 +135,22 @@ function normalizeRotation(angle: number): TileRotation {
  * keeps the store -> canvas reconciliation effect below idempotent instead
  * of fighting an in-progress drag.
  */
-export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: string) {
+export function useFabricCanvas(
+  canvasEl: HTMLCanvasElement | null,
+  missionId: string,
+  onTileSelected?: (tileName: string) => void,
+) {
   const canvasRef = useRef<Canvas | null>(null);
   const objectsRef = useRef<Map<string, ManagedObject>>(new Map());
   const missionIdRef = useRef(missionId);
   missionIdRef.current = missionId;
   const tilesRef = useRef<PlacedTile[]>([]);
+  // Read via a ref (updated every render, same pattern as missionIdRef)
+  // rather than a canvas-creation-effect dependency, so passing a fresh
+  // inline callback each render doesn't tear down/recreate the whole
+  // Fabric canvas.
+  const onTileSelectedRef = useRef(onTileSelected);
+  onTileSelectedRef.current = onTileSelected;
 
   const updateTilePosition = useCampaignStore((s) => s.updateTilePosition);
   const updateTokenTransform = useCampaignStore((s) => s.updateTokenTransform);
@@ -151,10 +178,26 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
         const gy = Math.round(((obj.top ?? 0) - GRID_SIZE / 2) / GRID_SIZE);
         const clampedX = Math.min(Math.max(gx, 0), MAP_GRID_CELLS - 1);
         const clampedY = Math.min(Math.max(gy, 0), MAP_GRID_CELLS - 1);
-        obj.set({
-          left: clampedX * GRID_SIZE + GRID_SIZE / 2,
-          top: clampedY * GRID_SIZE + GRID_SIZE / 2,
-        });
+        const cellCenterX = clampedX * GRID_SIZE + GRID_SIZE / 2;
+        const cellCenterY = clampedY * GRID_SIZE + GRID_SIZE / 2;
+        const { widthRatio, heightRatio } = tileSizeRatio(obj.zcbName);
+        if (widthRatio === 1 && heightRatio === 1) {
+          obj.set({ left: cellCenterX, top: cellCenterY });
+          return;
+        }
+        // Narrow (non-square) tile: instead of forcing dead-center, snap the
+        // perpendicular-axis deviation to the nearest of the 3 lane
+        // positions for continuous live-preview snapping during the drag.
+        // Which axis is "perpendicular" depends on the tile's *current*
+        // angle, not its rotation at drag-start (rotation and move are
+        // separate gestures, but reconciling against the live angle keeps
+        // this correct regardless).
+        const rotation = normalizeRotation(obj.angle ?? 0);
+        const rawDx = (obj.left ?? 0) - cellCenterX;
+        const rawDy = (obj.top ?? 0) - cellCenterY;
+        const subLane = nearestLane(rotation, rawDx, rawDy);
+        const { dx, dy } = tileLaneOffset(obj.zcbName, rotation, subLane);
+        obj.set({ left: cellCenterX + dx, top: cellCenterY + dy });
         return;
       }
 
@@ -181,6 +224,22 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
       }
     });
 
+    // Jumps the picker to a clicked tile's own game/expansion tabs (see
+    // MapEditor/gameAndExpansionForTile) - selection:created/updated (not
+    // mouse:down, which also fires for clicks on empty canvas or tokens)
+    // is Fabric's own "the active object changed" signal, covering both a
+    // fresh click-to-select and clicking a different object while one was
+    // already selected. Also fires for the reconcile effect's auto-select-
+    // on-add (setActiveObject on a freshly placed tile) - harmless, since
+    // that tile's game/expansion is by definition whatever tab it was just
+    // dragged from, so the "jump" is a no-op there.
+    function handleSelection(e: { selected?: FabricObject[] }) {
+      const obj = e.selected?.[0] as ManagedObject | undefined;
+      if (obj?.zcbKind === 'tile' && obj.zcbName) onTileSelectedRef.current?.(obj.zcbName);
+    }
+    canvas.on('selection:created', handleSelection);
+    canvas.on('selection:updated', handleSelection);
+
     canvas.on('object:modified', (e) => {
       const obj = e.target as ManagedObject;
       if (!obj.zcbId) return;
@@ -189,7 +248,17 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
       if (obj.zcbKind === 'tile') {
         const gx = Math.round(((obj.left ?? 0) - GRID_SIZE / 2) / GRID_SIZE);
         const gy = Math.round(((obj.top ?? 0) - GRID_SIZE / 2) / GRID_SIZE);
-        updateTilePosition(currentMissionId, obj.zcbId, gx, gy, normalizeRotation(angle));
+        const rotation = normalizeRotation(angle);
+        const { widthRatio, heightRatio } = tileSizeRatio(obj.zcbName);
+        let subLane: -1 | 0 | 1 | undefined;
+        if (!(widthRatio === 1 && heightRatio === 1)) {
+          const cellCenterX = gx * GRID_SIZE + GRID_SIZE / 2;
+          const cellCenterY = gy * GRID_SIZE + GRID_SIZE / 2;
+          const rawDx = (obj.left ?? 0) - cellCenterX;
+          const rawDy = (obj.top ?? 0) - cellCenterY;
+          subLane = nearestLane(rotation, rawDx, rawDy);
+        }
+        updateTilePosition(currentMissionId, obj.zcbId, gx, gy, rotation, subLane);
       } else {
         updateTokenTransform(currentMissionId, obj.zcbId, {
           x: obj.left ?? 0,
@@ -231,11 +300,31 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
       for (const tile of tiles!) {
         const existing = objects.get(tile.id);
         if (existing) {
+          const { dx: laneDx, dy: laneDy } = tileLaneOffset(tile.tileName, tile.rotation, tile.subLane ?? 0);
           existing.set({
-            left: tile.gridX * GRID_SIZE + GRID_SIZE / 2,
-            top: tile.gridY * GRID_SIZE + GRID_SIZE / 2,
+            left: tile.gridX * GRID_SIZE + GRID_SIZE / 2 + laneDx,
+            top: tile.gridY * GRID_SIZE + GRID_SIZE / 2 + laneDy,
             angle: tile.rotation,
           });
+          // Fabric's `set()` deliberately does not recompute the object's
+          // cached hit-test/control coordinates (see its own doc comment:
+          // "does not update position of object's borders/controls" -
+          // confirmed by tracing fabric's own source, which only calls
+          // setCoords() from a handful of specific interactive-transform
+          // paths, never from a plain set()). Before this feature, a lane-
+          // less tile's left/top never changed here except in lockstep
+          // with an in-progress drag gesture (which keeps Fabric's own
+          // coords in sync as it goes) - rotation-only updates left
+          // left/top untouched. Now a rotation-only change (e.g. the
+          // rotate-icon control) also shifts left/top whenever the tile
+          // has a non-zero subLane (the lane offset rotates with it), so
+          // without an explicit setCoords() here the object's *visual*
+          // position moves but its *clickable* hit region silently stays
+          // at the old position until some unrelated interaction happens
+          // to refresh it - caught during this feature's own Playwright
+          // verification (a scripted rotate-then-drag missed the object
+          // entirely; see the Topic 2 implementation notes).
+          existing.setCoords();
           continue;
         }
         const img = await FabricImage.fromURL(tileImageUrl(tile.tileName), { crossOrigin: 'anonymous' });
@@ -243,6 +332,7 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
         const managed = img as unknown as ManagedObject;
         managed.zcbId = tile.id;
         managed.zcbKind = 'tile';
+        managed.zcbName = tile.tileName;
         // Almost every tile is a full GRID_SIZE x GRID_SIZE square, but a
         // few real physical tiles aren't (see tileShapeOverrides.ts) -
         // scaleX/scaleY are computed per-axis rather than uniformly so
@@ -251,12 +341,13 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
         // means the smaller box still centers on the cell's own center
         // point, matching MapDiagramView's booklet/print rendering.
         const { widthRatio, heightRatio } = tileSizeRatio(tile.tileName);
+        const { dx: laneDx, dy: laneDy } = tileLaneOffset(tile.tileName, tile.rotation, tile.subLane ?? 0);
         managed.set({
           ...SELECTION_STYLE,
           originX: 'center',
           originY: 'center',
-          left: tile.gridX * GRID_SIZE + GRID_SIZE / 2,
-          top: tile.gridY * GRID_SIZE + GRID_SIZE / 2,
+          left: tile.gridX * GRID_SIZE + GRID_SIZE / 2 + laneDx,
+          top: tile.gridY * GRID_SIZE + GRID_SIZE / 2 + laneDy,
           angle: tile.rotation,
           scaleX: (GRID_SIZE * widthRatio) / (img.width || GRID_SIZE),
           scaleY: (GRID_SIZE * heightRatio) / (img.height || GRID_SIZE),
@@ -281,6 +372,7 @@ export function useFabricCanvas(canvasEl: HTMLCanvasElement | null, missionId: s
         const managed = img as unknown as ManagedObject;
         managed.zcbId = token.id;
         managed.zcbKind = 'token';
+        managed.zcbName = token.tokenName;
         managed.set({
           ...SELECTION_STYLE,
           left: token.x,

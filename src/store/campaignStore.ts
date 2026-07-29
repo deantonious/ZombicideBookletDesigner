@@ -63,7 +63,7 @@ interface CampaignStoreState {
   loadCampaign: (campaign: Campaign) => void;
   resetCampaign: () => void;
 
-  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType'>>) => void;
+  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition'>>) => void;
   updateCoverPage: (patch: Partial<CoverPage>) => void;
 
   addMission: () => string;
@@ -92,7 +92,7 @@ interface CampaignStoreState {
   removeSpecialRule: (missionId: string, ruleId: string) => void;
 
   addTile: (missionId: string, tileName: string, gridX?: number, gridY?: number) => string;
-  updateTilePosition: (missionId: string, tileId: string, gridX: number, gridY: number, rotation: TileRotation) => void;
+  updateTilePosition: (missionId: string, tileId: string, gridX: number, gridY: number, rotation: TileRotation, subLane?: -1 | 0 | 1) => void;
   removeTile: (missionId: string, tileId: string) => void;
 
   addToken: (missionId: string, tokenName: string, x?: number, y?: number) => string;
@@ -330,7 +330,7 @@ export const useCampaignStore = create<CampaignStoreState>()(
       return id;
     },
 
-    updateTilePosition: (missionId, tileId, gridX, gridY, rotation) =>
+    updateTilePosition: (missionId, tileId, gridX, gridY, rotation, subLane) =>
       set((state) => {
         const mission = findMission(state.campaign, missionId);
         const tile = mission?.map.tiles.find((t: PlacedTile) => t.id === tileId);
@@ -338,6 +338,7 @@ export const useCampaignStore = create<CampaignStoreState>()(
           tile.gridX = gridX;
           tile.gridY = gridY;
           tile.rotation = rotation;
+          if (subLane !== undefined) tile.subLane = subLane;
         }
       }),
 

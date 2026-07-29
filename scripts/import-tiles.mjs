@@ -47,7 +47,7 @@ const GAME_SOURCE_FOLDER = {
 
 const GAME_DEFS = {
   classic: {
-    label: 'Zombicide Classic',
+    label: 'Classic Zombicide',
     expansionOrder: ['base', 'prison-outbreak', 'toxic-city-mall', 'rue-morgue', 'angry-neighbors', 'extras'],
     expansionLabels: {
       base: 'Base Game',
@@ -59,7 +59,7 @@ const GAME_DEFS = {
     },
   },
   fantasy: {
-    label: 'Zombicide: Black Plague',
+    label: 'Fantasy Zombicide',
     expansionOrder: ['black-plague', 'wulfsburg', 'green-horde', 'friends-and-foes', 'no-rest-for-the-wicked', 'extras'],
     expansionLabels: {
       'black-plague': 'Black Plague',
@@ -71,17 +71,17 @@ const GAME_DEFS = {
     },
   },
   scifi: {
-    label: 'Zombicide: Invader',
+    label: 'SciFi Zombicide',
     expansionOrder: ['base', 'extras'],
     expansionLabels: { base: 'Base Game', extras: 'Extras' },
   },
   aotd: {
-    label: 'Zombicide: Army of the Dead',
+    label: 'Army of The Dead',
     expansionOrder: ['base'],
     expansionLabels: { base: 'Base Game' },
   },
   western: {
-    label: 'Zombicide: Undead or Alive',
+    label: 'Western Zombicide',
     expansionOrder: ['base'],
     expansionLabels: { base: 'Base Game' },
   },
@@ -522,7 +522,7 @@ export const GENERATED_TOKENS: GeneratedToken[] = ${JSON.stringify(
     );
     // zombicide2e's tab reuses the existing (unaffected) UI/data - it just
     // needs a label for the new game-tab row.
-    data.games.zombicide2e = { label: 'Zombicide 2nd Edition' };
+    data.games.zombicide2e = { label: 'Modern Zombicide' };
     for (const { fullId, label } of tokenLocaleEntries) {
       data.tokens.names[fullId] = label;
     }

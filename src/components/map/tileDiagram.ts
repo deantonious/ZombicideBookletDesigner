@@ -1,5 +1,6 @@
 import type { LegendPosition, PlacedTile } from '../../data/types';
 import { GRID_SIZE, MAP_GRID_CELLS } from '../../data/mapGeometry';
+import { tileSizeRatio, tileLaneOffset } from '../../data/tileShapeOverrides';
 
 export const MAP_GRID_SIZE = MAP_GRID_CELLS;
 
@@ -77,33 +78,250 @@ export interface OutlineSegment {
   y2: number;
 }
 
+// Sub-cell grid the outline is actually traced on - 3 so it lines up exactly
+// with tileShapeOverrides.ts's LANE_STEP (GRID_SIZE/3), the granularity a
+// narrow "train car" tile's own rendered footprint and lane offset are
+// already defined in. A normal square tile just occupies all 9 of its
+// cell's sub-cells, so tracing at this finer grid reproduces the exact same
+// 4-edges-per-cell outline as before for every ordinary map (just as 3
+// collinear sub-segments instead of 1 long one - visually identical, only
+// slightly more SVG segments); a narrow tile instead only occupies the 1x3
+// or 3x1 strip of sub-cells its actual art covers, so the traced outline
+// hugs that strip instead of the full cell square.
+const OUTLINE_SUBDIVS = 3;
+
 /**
- * Traces the outer boundary of the placed tiles' own footprint (the union
- * of their grid cells), not the bounding rectangle around them - each
- * segment is one edge of one occupied cell that faces an unoccupied (or
+ * Occupied-sub-cell bookkeeping shared by getMapOutlineSegments (the
+ * outline trace, below) and getMapEdgeSpans (how far a legend attached to
+ * a given page side may extend, further below) - both need the exact same
+ * "which OUTLINE_SUBDIVS-per-cell sub-cells does each tile's actual
+ * rendered art cover" computation (accounting for tileShapeOverrides.ts's
+ * narrow "train car" tiles and their rotation/lane offset), so it's
+ * extracted here rather than duplicated. This is a pure, behavior-
+ * preserving extraction of what used to be inlined at the top of
+ * getMapOutlineSegments - see tileDiagram.test.ts's characterization tests
+ * pinning that function's exact output, added specifically to guard this
+ * move.
+ */
+export interface SubCellOccupancy {
+  /** "sx,sy" keys of every occupied sub-cell, in absolute sub-grid coords. */
+  cells: Set<string>;
+  /** Sub-grid coords of the BOUNDING BOX's top-left corner - the origin
+   * MapDiagramView positions everything against. NOT the same as
+   * minSubX/minSubY: a narrow tile can leave the bounding box's own edge
+   * sub-cells unoccupied. */
+  originSubX: number;
+  originSubY: number;
+  /** gridSize / OUTLINE_SUBDIVS. */
+  subSize: number;
+  /** Inclusive extents of the OCCUPIED sub-cells (absolute coords) - the
+   * map's real silhouette edges. */
+  minSubX: number;
+  maxSubX: number;
+  minSubY: number;
+  maxSubY: number;
+}
+
+/** Returns null iff getTileBounds(tiles) is null (no tiles). */
+export function getTileSubCells(tiles: PlacedTile[], gridSize = GRID_SIZE): SubCellOccupancy | null {
+  const bounds = getTileBounds(tiles);
+  if (!bounds) return null;
+  const subSize = gridSize / OUTLINE_SUBDIVS;
+  const cells = new Set<string>();
+  let minSubX = Infinity;
+  let maxSubX = -Infinity;
+  let minSubY = Infinity;
+  let maxSubY = -Infinity;
+  for (const tile of tiles) {
+    const { widthRatio, heightRatio } = tileSizeRatio(tile.tileName);
+    // CSS rotates each tile's rendered box around its own center, so at
+    // 90/270 the on-screen (axis-aligned) width/height are the unrotated
+    // ratios swapped - matches MapDiagramView's `transform: rotate(...)`
+    // on a box already sized/centered in the tile's own unrotated frame.
+    const swapped = tile.rotation === 90 || tile.rotation === 270;
+    const subW = Math.round((swapped ? heightRatio : widthRatio) * OUTLINE_SUBDIVS);
+    const subH = Math.round((swapped ? widthRatio : heightRatio) * OUTLINE_SUBDIVS);
+    const { dx, dy } = tileLaneOffset(tile.tileName, tile.rotation, tile.subLane ?? 0);
+    const centerSubX = OUTLINE_SUBDIVS / 2 + dx / subSize;
+    const centerSubY = OUTLINE_SUBDIVS / 2 + dy / subSize;
+    const startSubX = tile.gridX * OUTLINE_SUBDIVS + Math.round(centerSubX - subW / 2);
+    const startSubY = tile.gridY * OUTLINE_SUBDIVS + Math.round(centerSubY - subH / 2);
+    for (let iy = 0; iy < subH; iy++) {
+      for (let ix = 0; ix < subW; ix++) {
+        const sx = startSubX + ix;
+        const sy = startSubY + iy;
+        cells.add(`${sx},${sy}`);
+        if (sx < minSubX) minSubX = sx;
+        if (sx > maxSubX) maxSubX = sx;
+        if (sy < minSubY) minSubY = sy;
+        if (sy > maxSubY) maxSubY = sy;
+      }
+    }
+  }
+  return {
+    cells,
+    originSubX: bounds.minX * OUTLINE_SUBDIVS,
+    originSubY: bounds.minY * OUTLINE_SUBDIVS,
+    subSize,
+    minSubX,
+    maxSubX,
+    minSubY,
+    maxSubY,
+  };
+}
+
+/**
+ * Traces the outer boundary of the placed tiles' own rendered footprint
+ * (the union of the sub-cell area each tile's actual art covers - see
+ * OUTLINE_SUBDIVS above), not the bounding rectangle around them - each
+ * segment is one edge of one occupied sub-cell that faces an unoccupied (or
  * off-map) neighbor. An L-shaped or staircase layout gets a border that
  * follows its actual silhouette instead of a rectangle that also encloses
- * the empty cells around it. Coordinates are pixel offsets relative to the
- * bounds' top-left corner, matching how MapDiagramView positions tiles
- * (`tile.gridX * gridSize - originX`).
+ * the empty cells around it; a narrow non-square tile (tileShapeOverrides.ts)
+ * gets a border hugging its own smaller rendered rectangle rather than the
+ * full GRID_SIZE cell it logically occupies for adjacency purposes.
+ * Coordinates are pixel offsets relative to the bounds' top-left corner,
+ * matching how MapDiagramView positions tiles (`tile.gridX * gridSize -
+ * originX`).
  */
 export function getMapOutlineSegments(tiles: PlacedTile[], gridSize = GRID_SIZE): OutlineSegment[] {
-  const bounds = getTileBounds(tiles);
-  if (!bounds) return [];
-  const cells = new Set(tiles.map((t) => `${t.gridX},${t.gridY}`));
-  const segments: OutlineSegment[] = [];
-  for (const cellKey of cells) {
+  const occ = getTileSubCells(tiles, gridSize);
+  if (!occ) return [];
+  const { cells: subCells, originSubX, originSubY, subSize } = occ;
+  // Collected in sub-cell integer coordinates first, then merged (below)
+  // before ever multiplying by subSize - a run of several unit edges along
+  // an ordinary square tile's side (or several square tiles in a row) is
+  // combined back into one long segment exactly like the old whole-cell
+  // version produced, rather than leaving it as visually-identical but
+  // needlessly numerous 1-sub-cell-long pieces.
+  const hEdges: { y: number; x1: number; x2: number }[] = [];
+  const vEdges: { x: number; y1: number; y2: number }[] = [];
+  for (const cellKey of subCells) {
     const [gx, gy] = cellKey.split(',').map(Number);
-    const left = (gx - bounds.minX) * gridSize;
-    const top = (gy - bounds.minY) * gridSize;
-    const right = left + gridSize;
-    const bottom = top + gridSize;
-    if (!cells.has(`${gx},${gy - 1}`)) segments.push({ x1: left, y1: top, x2: right, y2: top });
-    if (!cells.has(`${gx},${gy + 1}`)) segments.push({ x1: left, y1: bottom, x2: right, y2: bottom });
-    if (!cells.has(`${gx - 1},${gy}`)) segments.push({ x1: left, y1: top, x2: left, y2: bottom });
-    if (!cells.has(`${gx + 1},${gy}`)) segments.push({ x1: right, y1: top, x2: right, y2: bottom });
+    if (!subCells.has(`${gx},${gy - 1}`)) hEdges.push({ y: gy, x1: gx, x2: gx + 1 });
+    if (!subCells.has(`${gx},${gy + 1}`)) hEdges.push({ y: gy + 1, x1: gx, x2: gx + 1 });
+    if (!subCells.has(`${gx - 1},${gy}`)) vEdges.push({ x: gx, y1: gy, y2: gy + 1 });
+    if (!subCells.has(`${gx + 1},${gy}`)) vEdges.push({ x: gx + 1, y1: gy, y2: gy + 1 });
   }
-  return segments;
+
+  const segments: OutlineSegment[] = [];
+  const byY = new Map<number, { x1: number; x2: number }[]>();
+  for (const e of hEdges) {
+    (byY.get(e.y) ?? byY.set(e.y, []).get(e.y)!).push({ x1: e.x1, x2: e.x2 });
+  }
+  for (const [y, runs] of byY) {
+    runs.sort((a, b) => a.x1 - b.x1);
+    for (const run of runs) {
+      const last = segments[segments.length - 1];
+      if (last && last.y1 === (y - originSubY) * subSize && last.x2 === (run.x1 - originSubX) * subSize) {
+        last.x2 = (run.x2 - originSubX) * subSize;
+      } else {
+        const py = (y - originSubY) * subSize;
+        segments.push({ x1: (run.x1 - originSubX) * subSize, y1: py, x2: (run.x2 - originSubX) * subSize, y2: py });
+      }
+    }
+  }
+  const vSegments: OutlineSegment[] = [];
+  const byX = new Map<number, { y1: number; y2: number }[]>();
+  for (const e of vEdges) {
+    (byX.get(e.x) ?? byX.set(e.x, []).get(e.x)!).push({ y1: e.y1, y2: e.y2 });
+  }
+  for (const [x, runs] of byX) {
+    runs.sort((a, b) => a.y1 - b.y1);
+    for (const run of runs) {
+      const last = vSegments[vSegments.length - 1];
+      if (last && last.x1 === (x - originSubX) * subSize && last.y2 === (run.y1 - originSubY) * subSize) {
+        last.y2 = (run.y2 - originSubY) * subSize;
+      } else {
+        const px = (x - originSubX) * subSize;
+        vSegments.push({ x1: px, y1: (run.y1 - originSubY) * subSize, x2: px, y2: (run.y2 - originSubY) * subSize });
+      }
+    }
+  }
+  return [...segments, ...vSegments];
+}
+
+export type MapSide = 'top' | 'right' | 'bottom' | 'left';
+
+export interface EdgeSpan {
+  /** Native px offset of the span's start along the edge's own axis,
+   * measured from the map's BOUNDING BOX origin (from the top for
+   * left/right, from the left for top/bottom). */
+  start: number;
+  /** Native px length of the span. 0 only for an empty map. */
+  length: number;
+}
+
+/**
+ * OUTLINE_SUBDIVS - 1. Lets any tile within the same outermost GRID cell
+ * count as edge-flush: for ordinary square tiles every shortfall is a
+ * multiple of 3 sub-cells, so this is a no-op there; it only stops a single
+ * narrow/rotated 1/3-size tile from disqualifying the full-size tiles
+ * sharing its row or column.
+ */
+const EDGE_FLUSH_SLACK_SUBCELLS = OUTLINE_SUBDIVS - 1;
+
+/**
+ * How far a legend attached to a given page side may extend alongside the
+ * map - the union extent of the tiles that actually REACH that side's
+ * outer edge (within EDGE_FLUSH_SLACK_SUBCELLS slack), not the full
+ * bounding rectangle (see getTileBounds/getMapPixelSize, which describe
+ * the rectangle instead). An irregular (L-shaped/staircase) map has sides
+ * a legend can't run the map's full length alongside without overhanging
+ * empty space, and resolveLegendPosition (below) uses this instead of raw
+ * row/column run-lengths to decide where the legend goes. Internal gaps
+ * within a span are deliberately NOT excluded - only the min/max extent of
+ * the edge-flush tiles matters, matching how a single rectangular legend
+ * box would actually sit alongside them (it can't route around a gap
+ * anyway). Returns all-zero spans for an empty map, matching
+ * getMapOutlineSegments' empty-array convention.
+ */
+export function getMapEdgeSpans(tiles: PlacedTile[], gridSize = GRID_SIZE): Record<MapSide, EdgeSpan> {
+  const occ = getTileSubCells(tiles, gridSize);
+  if (!occ) {
+    const empty: EdgeSpan = { start: 0, length: 0 };
+    return { top: empty, right: empty, bottom: empty, left: empty };
+  }
+  const { cells, originSubX, originSubY, minSubX, maxSubX, minSubY, maxSubY } = occ;
+
+  // Folds every occupied sub-cell matching `include` down to the min/max of
+  // `pick` (the perpendicular axis) - e.g. for the right edge, `include`
+  // keeps only cells near the map's max sx, and `pick` reads their sy so
+  // the span covers every one of those cells' vertical extent.
+  const fold = (include: (sx: number, sy: number) => boolean, pick: (sx: number, sy: number) => number) => {
+    let min = Infinity;
+    let max = -Infinity;
+    for (const key of cells) {
+      const [sx, sy] = key.split(',').map(Number);
+      if (!include(sx, sy)) continue;
+      const v = pick(sx, sy);
+      if (v < min) min = v;
+      if (v > max) max = v;
+    }
+    return { min, max };
+  };
+
+  // Integer-first: (subUnits * gridSize) / OUTLINE_SUBDIVS, NOT
+  // subUnits * occ.subSize - the latter drifts under floating point
+  // (3 * (128/3) === 127.99999999999999, while (3 * 128) / 3 === 128
+  // exactly), and callers (e.g. resolveLegendPosition's tie-breaking)
+  // depend on exact equality between spans that should be identical.
+  const toSpan = (minS: number, maxS: number, origin: number): EdgeSpan => ({
+    start: ((minS - origin) * gridSize) / OUTLINE_SUBDIVS,
+    length: ((maxS + 1 - minS) * gridSize) / OUTLINE_SUBDIVS,
+  });
+
+  const rightRun = fold((sx) => sx >= maxSubX - EDGE_FLUSH_SLACK_SUBCELLS, (_sx, sy) => sy);
+  const leftRun = fold((sx) => sx <= minSubX + EDGE_FLUSH_SLACK_SUBCELLS, (_sx, sy) => sy);
+  const bottomRun = fold((_sx, sy) => sy >= maxSubY - EDGE_FLUSH_SLACK_SUBCELLS, (sx) => sx);
+  const topRun = fold((_sx, sy) => sy <= minSubY + EDGE_FLUSH_SLACK_SUBCELLS, (sx) => sx);
+
+  return {
+    right: toSpan(rightRun.min, rightRun.max, originSubY),
+    left: toSpan(leftRun.min, leftRun.max, originSubY),
+    bottom: toSpan(bottomRun.min, bottomRun.max, originSubX),
+    top: toSpan(topRun.min, topRun.max, originSubX),
+  };
 }
 
 /**
@@ -124,12 +342,14 @@ export function getMapOutlineSegments(tiles: PlacedTile[], gridSize = GRID_SIZE)
  * (a "square", favoring neither side) but has a full 3-long row across
  * the top and a full 3-long column down the left, so the legend belongs
  * flush against whichever of those actually has tiles the whole way
- * along it. Find the longest contiguous run of occupied cells in any
- * single row and in any single column: left/right (whichever edge column
- * touches the longest column run) is preferred whenever it's at least as
- * long as the longest row run, and top/bottom is only used when the row
- * run is strictly longer - this also settles the "3x3 pyramid" tie in
- * favor of left/right, matching the preference for a solid rectangle.
+ * along it. This is decided from getMapEdgeSpans (above): the side whose
+ * span is longest wins - a longer span means a legend attached there can
+ * run alongside more of the map's own silhouette without overhanging
+ * empty space. Ties are broken left/right over top/bottom first (matching
+ * the preference for a solid rectangle, and settling the "3x3 pyramid"
+ * tie the same way the old row/column-run implementation did), then right
+ * over left, then bottom over top - an arbitrary but fixed choice, since a
+ * true 4-way tie has no principled winner.
  */
 export function resolveLegendPosition(
   position: LegendPosition | undefined,
@@ -147,30 +367,20 @@ export function resolveLegendPosition(
     return widthCells > heightCells ? 'bottom' : 'right';
   }
 
-  const longestRun = (length: number, hasCell: (i: number) => boolean): number => {
-    let run = 0;
-    let max = 0;
-    for (let i = 0; i < length; i++) {
-      run = hasCell(i) ? run + 1 : 0;
-      if (run > max) max = run;
+  // Ascending tie-break preference: top loses to everything, bottom beats
+  // top, left beats top/bottom, right beats everything else.
+  const TIE_BREAK_PRIORITY: Record<MapSide, number> = { top: 0, bottom: 1, left: 2, right: 3 };
+  const spans = getMapEdgeSpans(tiles);
+  let best: MapSide = 'right';
+  let bestLength = -Infinity;
+  for (const side of ['top', 'right', 'bottom', 'left'] as MapSide[]) {
+    const { length } = spans[side];
+    if (length > bestLength || (length === bestLength && TIE_BREAK_PRIORITY[side] > TIE_BREAK_PRIORITY[best])) {
+      bestLength = length;
+      best = side;
     }
-    return max;
-  };
-
-  const rowRun: number[] = [];
-  for (let y = minY; y <= maxY; y++) {
-    rowRun.push(longestRun(widthCells, (i) => cells.has(`${minX + i},${y}`)));
   }
-  const colRun: number[] = [];
-  for (let x = minX; x <= maxX; x++) {
-    colRun.push(longestRun(heightCells, (i) => cells.has(`${x},${minY + i}`)));
-  }
-
-  const maxRowRun = Math.max(...rowRun);
-  const maxColRun = Math.max(...colRun);
-
-  if (maxColRun >= maxRowRun) return colRun[0] === maxColRun ? 'left' : 'right';
-  return rowRun[0] === maxRowRun ? 'top' : 'bottom';
+  return best;
 }
 
 /**

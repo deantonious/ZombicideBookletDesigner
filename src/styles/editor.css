@@ -714,15 +714,34 @@ textarea::placeholder {
     min-height: 0;
 }
 
-/* Two columns inside the map editor modal's body: TilePicker (left, fixed
-   width - see .tile-picker) and the canvas viewport (right, flex: 1 -
-   takes whatever width is left), with the buttons/legend controls row
-   living in .modal-footer outside this element entirely (see
-   MapEditModal). align-items: stretch (the flex default) is what gives
+/* The map editor modal's body, top to bottom: the game-selector row (full
+   modal width - see .map-editor-game-row/GameSelectorRow, split out of
+   TilePicker so its 7 game tabs get the whole width to lay out in one line
+   instead of wrapping inside the narrow fixed-width browser column they
+   used to live in), then .map-editor-columns (the browser/canvas columns),
+   with the buttons/legend controls row living in .modal-footer outside
+   this element entirely (see MapEditModal). flex: none on the game row
+   keeps it content-sized so .map-editor-columns' own flex: 1 1 auto below
+   claims all the remaining height. */
+.map-editor-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 0.5em;
+    min-height: 0;
+}
+
+.map-editor-game-row {
+    flex: none;
+}
+
+/* Two columns below the game row: TilePicker (left, fixed width - see
+   .tile-picker) and the canvas viewport (right, flex: 1 - takes whatever
+   width is left). align-items: stretch (the flex default) is what gives
    .tile-picker a definite height equal to this row's own height, which is
    what lets .tile-selector-panel's flex: 1 inside it fill the column
    instead of just sizing to its content. */
-.map-editor-body {
+.map-editor-columns {
     display: flex;
     flex-direction: row;
     flex: 1 1 auto;
@@ -947,6 +966,12 @@ textarea::placeholder {
 
 .changelog-panel {
     max-width: 500px;
+}
+
+/* The base .modal-panel's 1100px max-width suits the map/mission editors,
+   not a one-line confirm/alert - clamp it down to something dialog-sized. */
+.confirm-panel {
+    max-width: 460px;
 }
 
 .changelog-entry + .changelog-entry {
@@ -1209,12 +1234,39 @@ textarea::placeholder {
     opacity: 1;
 }
 
-.map-resize-handle {
-    width: 12px;
-    height: 12px;
+/* Shared corner position + cursor rules for BOTH the map-resize and the
+   legend-corner-resize handles - lifted out into one class instead of two
+   near-identical four-rule sets, since every corner grip in this file
+   (whichever element it belongs to) sits the same 6px outside its own
+   corner with the same diagonal-resize cursor. `.map-resize-handle`/
+   `.legend-corner-resize-handle` are left owning only size/appearance. */
+.layout-corner-handle.corner-tl {
+    left: -6px;
+    top: -6px;
+    cursor: nwse-resize;
+}
+
+.layout-corner-handle.corner-br {
     right: -6px;
     bottom: -6px;
     cursor: nwse-resize;
+}
+
+.layout-corner-handle.corner-tr {
+    right: -6px;
+    top: -6px;
+    cursor: nesw-resize;
+}
+
+.layout-corner-handle.corner-bl {
+    left: -6px;
+    bottom: -6px;
+    cursor: nesw-resize;
+}
+
+.map-resize-handle {
+    width: 12px;
+    height: 12px;
 }
 
 /* Map/legend move handles - both centered over the element they move
@@ -1248,30 +1300,13 @@ textarea::placeholder {
 }
 
 /* Legend corner-resize handle - drags legendWidth+legendHeight together
-   (see handleLegendCornerResizePointerDown) - positioned at whichever
-   corner faces away from the map, alongside the existing single-axis
-   .legend-width-handle. */
+   (see handleLegendCornerResizePointerDown), TWO of them rendered per
+   mission at whichever pair of corners faces away from the map
+   (legendResizeCorners in MissionLayoutEditor.tsx) - position/cursor per
+   corner come from .layout-corner-handle above, this class only sets size. */
 .legend-corner-resize-handle {
     width: 12px;
     height: 12px;
-}
-
-.legend-corner-resize-handle.corner-br {
-    right: -6px;
-    bottom: -6px;
-    cursor: nwse-resize;
-}
-
-.legend-corner-resize-handle.corner-bl {
-    left: -6px;
-    bottom: -6px;
-    cursor: nesw-resize;
-}
-
-.legend-corner-resize-handle.corner-tr {
-    right: -6px;
-    top: -6px;
-    cursor: nesw-resize;
 }
 
 /* The required-tiles diagram's move drag is attached to the whole

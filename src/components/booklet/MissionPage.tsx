@@ -10,26 +10,24 @@ import { ArtworkOverlay } from './ArtworkOverlay';
 import { ArtworkSelectionHandles } from './ArtworkSelectionHandles';
 import {
   getInlineTileDiagramRect,
+  getMapEdgeSpans,
   getMapPixelSize,
   getTileBounds,
   requiredTileNames,
   resolveLegendPosition,
 } from '../map/tileDiagram';
 import { tileDisplayCode } from '../../data/tileDisplay';
+import { gameColor } from '../../data/gameColors';
+import { GAME_TABS, expansionLabelKeyFor, gameAndExpansionForTile, type AnyGameId } from '../map/useGameSelector';
 import { PAGE_PX, solveMissionLayout, type LayoutInput } from './missionLayout';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
 import { useColumnGaps } from './useColumnGaps';
-import { useLegendHeightProbe } from './useLegendHeightProbe';
+import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { useCampaignStore } from '../../store/campaignStore';
+import { useAppSettingsStore } from '../../store/appSettingsStore';
 import { useTranslation } from '../../i18n/LocaleContext';
-import type { Difficulty, Mission, PageSize, PlacedToken } from '../../data/types';
-
-// Stable empty-array reference for useLegendHeightProbe's tokens argument
-// when the probe isn't applicable (legendPosition isn't 'top') - the hook
-// only checks .length, so a fresh literal would work too, but reusing one
-// constant avoids handing a new array identity to a hook on every render.
-const EMPTY_TOKENS: PlacedToken[] = [];
+import type { Difficulty, Mission, PageSize } from '../../data/types';
 
 const DIFFICULTY_KEY: Record<Difficulty, string> = {
   easy: 'mission.difficultyEasy',
@@ -71,18 +69,104 @@ export function MissionPage({
   pageSize,
   docType,
   edition,
+  ribbonEdition,
+  campaignGame,
   onEditMap,
 }: {
   mission: Mission;
   pageSize: PageSize;
   docType: string;
   edition: string;
+  // Side-ribbon-only edition text (BookletPreview's
+  // campaign.ribbonEdition?.trim() || editionLabel). Deliberately a
+  // separate prop from `edition` above rather than reusing it - see the
+  // SideStrip call site below for why the two must not be unified.
+  ribbonEdition: string;
+  // The campaign's own selected edition theme id (BookletPreview's
+  // getEditionTheme(campaign.edition).id). A "Material needed" bullet or
+  // TileDiagramView chip for this same game stays plain black text; only a
+  // *different* game's tiles get their code colored (gameColors.ts) - see
+  // materialGroups below. Also the fallback game for a required tile whose
+  // name resolves to no known game at all (gameAndExpansionForTile's
+  // null-return caveat), so it still gets grouped somewhere instead of
+  // silently vanishing from the list. Kept as a plain string (not
+  // AnyGameId) so this file doesn't need to import a map-editor-specific
+  // type just to compare it.
+  campaignGame: string;
   onEditMap: (missionId: string) => void;
 }) {
   const { t } = useTranslation();
   const missionId = mission.id;
   const survivorKey = mission.survivors > 1 ? 'missionPage.survivors' : 'missionPage.survivor';
   const requiredTiles = requiredTileNames(mission.map.tiles);
+  // "Material needed" is one bullet per (game, expansion) pair actually
+  // used on the map, in first-seen order - including the campaign's own
+  // edition, not just "other" games (a campaign can mix tiles from more
+  // than one expansion of its own edition too, e.g. base game + Washington
+  // Z.C., which get their own separate bullets same as a foreign game
+  // would). Grouping (rather than one line per tile) is what keeps several
+  // tiles from the same source collapsed into a single bullet instead of
+  // repeating that source's name after every one of them.
+  const materialGroups: { game: string; expansion: string; tiles: string[] }[] = [];
+  {
+    const groupsByKey = new Map<string, { game: string; expansion: string; tiles: string[] }>();
+    for (const tileName of requiredTiles) {
+      // A tile name that resolves to no known game (see
+      // gameAndExpansionForTile's own null-return caveat - hand-edited/
+      // imported campaign JSON only) is attributed to the campaign's own
+      // edition rather than dropped, so it doesn't silently vanish from
+      // the list.
+      const location = gameAndExpansionForTile(tileName) ?? { game: campaignGame, expansion: 'base' };
+      const key = `${location.game}::${location.expansion}`;
+      let group = groupsByKey.get(key);
+      if (!group) {
+        group = { game: location.game, expansion: location.expansion, tiles: [] };
+        groupsByKey.set(key, group);
+        materialGroups.push(group);
+      }
+      group.tiles.push(tileName);
+    }
+  }
+
+  // Global (non-campaign) UI preference - see appSettingsStore.ts. 'game'
+  // mode collapses the above (game, expansion) grouping down to one flat
+  // bullet per game, merging all of a game's expansions' tiles together.
+  // 'expansion' mode keeps the per-expansion breakdown but nests it as a
+  // 2nd-level bullet list under each game's own 1st-level bullet, instead
+  // of repeating the game name on a flat bullet per (game, expansion) pair.
+  // Both are derived from materialGroups rather than restructuring the loop
+  // above.
+  const materialsGrouping = useAppSettingsStore((s) => s.materialsGrouping);
+  const gameOnlyGroups: { game: string; tiles: string[] }[] = Array.from(
+    materialGroups
+      .reduce((acc, g) => {
+        const entry = acc.get(g.game) ?? { game: g.game, tiles: [] as string[] };
+        entry.tiles.push(...g.tiles);
+        acc.set(g.game, entry);
+        return acc;
+      }, new Map<string, { game: string; tiles: string[] }>())
+      .values(),
+  );
+  const gameExpansionGroups: { game: string; expansions: { expansion: string; tiles: string[] }[] }[] = Array.from(
+    materialGroups
+      .reduce((acc, g) => {
+        const entry = acc.get(g.game) ?? { game: g.game, expansions: [] as { expansion: string; tiles: string[] }[] };
+        entry.expansions.push({ expansion: g.expansion, tiles: g.tiles });
+        acc.set(g.game, entry);
+        return acc;
+      }, new Map<string, { game: string; expansions: { expansion: string; tiles: string[] }[] }>())
+      .values(),
+  );
+
+  function gameLabel(game: string): string {
+    const labelKey = GAME_TABS.find((g) => g.id === game)?.labelKey;
+    return labelKey ? t(labelKey) : game;
+  }
+
+  function expansionLabel(game: string, expansionId: string): string {
+    const labelKey = expansionLabelKeyFor(game as AnyGameId, expansionId);
+    return labelKey ? t(labelKey) : expansionId;
+  }
   const legendPosition = resolveLegendPosition(mission.legendPosition, mission.map.tiles);
   const mapSize = getMapPixelSize(mission.map.tiles);
   // When the map itself has enough unused space (an L-shape, a staircase,
@@ -100,18 +184,13 @@ export function MissionPage({
 
   const columnsRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
+  const mapSectionRef = useRef<HTMLDivElement>(null);
   const measuredHeight = useAvailableMapSectionHeight(pageRef, columnsRef, pageSize);
-  const columnGaps = useColumnGaps(columnsRef);
+  const columnGaps = useColumnGaps(columnsRef, mapSectionRef);
+  const legendIsSide = legendPosition === 'left' || legendPosition === 'right';
+  const measuredLegendAlong = useMeasuredLegendAlong(mapSectionRef, legendIsSide);
 
   const entryCount = useMemo(() => new Set(mission.map.tokens.map((token) => token.tokenName)).size, [mission.map.tokens]);
-  // Only probed when it could actually matter (legendPosition 'top' - the
-  // only position the column-gap placement applies to, see missionLayout.ts)
-  // - an empty token list makes useLegendHeightProbe render nothing.
-  const legendTokensForProbe = legendPosition === 'top' ? mission.map.tokens : EMPTY_TOKENS;
-  const { probe: legendHeightProbe, height: measuredColumnGapLegendHeight } = useLegendHeightProbe(
-    legendTokensForProbe,
-    legendPosition === 'top' ? (columnGaps?.columnWidth ?? null) : null,
-  );
   // A manually disabled legend (LegendEnabledToggle) reclaims its space in
   // the map-sizing math too, not just its own rendering - the solver
   // decides whether to allocate room for a legend purely from
@@ -126,6 +205,8 @@ export function MissionPage({
   const diagramEnabled = mission.diagramEnabled ?? true;
   const effectiveDiagramCols = diagramEnabled && tileBounds ? tileBounds.maxX - tileBounds.minX + 1 : 0;
   const effectiveDiagramRows = diagramEnabled && tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0;
+
+  const edgeSpansNative = useMemo(() => getMapEdgeSpans(mission.map.tiles), [mission.map.tiles]);
 
   const layoutInput = useMemo<LayoutInput>(
     () => ({
@@ -142,8 +223,10 @@ export function MissionPage({
       inlineRectNative: diagramEnabled ? inlineTileDiagramRect : null,
       columnGapLeft: columnGaps?.left ?? null,
       columnGapRight: columnGaps?.right ?? null,
-      columnWidth: columnGaps?.columnWidth ?? null,
-      measuredColumnGapLegendHeight,
+      edgeSpansNative,
+      columnTextRightOfLeft: columnGaps?.columnTextRightOfLeft ?? null,
+      columnTextLeftOfRight: columnGaps?.columnTextLeftOfRight ?? null,
+      measuredLegendAlong,
       overrides: layoutOverrides,
     }),
     [
@@ -158,7 +241,8 @@ export function MissionPage({
       diagramEnabled,
       inlineTileDiagramRect,
       columnGaps,
-      measuredColumnGapLegendHeight,
+      edgeSpansNative,
+      measuredLegendAlong,
       layoutOverrides,
     ],
   );
@@ -261,16 +345,47 @@ export function MissionPage({
                 {t('missionPage.minutes')}
               </div>
               {mission.description && <div className="mission-description">{mission.description}</div>}
-              <div>
-                {t('missionPage.materialNeeded')} <span className="required-materials">{edition}</span>.
-              </div>
-              <div>
-                {t('missionPage.tilesNeeded')}{' '}
-                <span className="required-tiles">
-                  {requiredTiles.length > 0 ? requiredTiles.map(tileDisplayCode).join(', ') : '-'}
-                </span>
-                .
-              </div>
+              {materialGroups.length > 0 ? (
+                <>
+                  <div>{t('missionPage.materialNeeded')}</div>
+                  {materialsGrouping === 'game' ? (
+                    <ul className="material-needed-list">
+                      {gameOnlyGroups.map((group) => (
+                        <li key={group.game}>
+                          <strong>{gameLabel(group.game)}</strong>:{' '}
+                          <span style={group.game === campaignGame ? undefined : { color: gameColor(group.game) }}>
+                            {group.tiles.map(tileDisplayCode).join(', ')}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <ul className="material-needed-list">
+                      {gameExpansionGroups.map((group) => (
+                        <li key={group.game}>
+                          <strong>{gameLabel(group.game)}</strong>
+                          <ul>
+                            {group.expansions.map((exp) => (
+                              <li key={exp.expansion}>
+                                <strong>{expansionLabel(group.game, exp.expansion)}</strong>:{' '}
+                                <span
+                                  style={group.game === campaignGame ? undefined : { color: gameColor(group.game) }}
+                                >
+                                  {exp.tiles.map(tileDisplayCode).join(', ')}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <div>
+                  {t('missionPage.materialNeeded')} <span className="required-materials">{edition}</span>.
+                </div>
+              )}
 
               {mission.objectives.length > 0 && (
                 <>
@@ -284,15 +399,6 @@ export function MissionPage({
                     </ul>
                   </div>
                 </>
-              )}
-              {hasLegend && layout.legendColumnGapSide === 'left' && (
-                <TokenLegendBox
-                  tokens={mission.map.tokens}
-                  position={legendPosition}
-                  mapHeight={layout.mapHeight}
-                  maxWidth={layout.legendMaxWidth}
-                  widthOverride={layout.legendWidthOverride}
-                />
               )}
             </section>
 
@@ -310,21 +416,12 @@ export function MissionPage({
                   </div>
                 </>
               )}
-              {hasLegend && layout.legendColumnGapSide === 'right' && (
-                <TokenLegendBox
-                  tokens={mission.map.tokens}
-                  position={legendPosition}
-                  mapHeight={layout.mapHeight}
-                  maxWidth={layout.legendMaxWidth}
-                  widthOverride={layout.legendWidthOverride}
-                />
-              )}
             </section>
           </div>
 
-          <div className="mission-map-section">
+          <div className="mission-map-section" ref={mapSectionRef}>
             {layout.diagramPlacement === 'above' && (
-              <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
+              <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
             )}
             <div
               className={`map-and-legend pos-${legendPosition}`}
@@ -339,8 +436,9 @@ export function MissionPage({
                     displayScale={layout.mapScale}
                     resizeHandle={mapResizeHandle}
                     moveHandle={mapMoveHandle}
+                    campaignGame={campaignGame}
                   />
-                  <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
+                  <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
                 </div>
               ) : (
                 <MapDiagramView
@@ -351,16 +449,15 @@ export function MissionPage({
                   resizeHandle={mapResizeHandle}
                   moveHandle={mapMoveHandle}
                   onDiagramMovePointerDown={layout.diagramPlacement === 'inline' ? onDiagramMovePointerDown : undefined}
+                  campaignGame={campaignGame}
                 />
               )}
-              {hasLegend && !layout.legendColumnGapSide && (
+              {hasLegend && (
                 <TokenLegendBox
                   tokens={mission.map.tokens}
                   position={legendPosition}
-                  mapHeight={layout.mapHeight}
-                  maxWidth={layout.legendMaxWidth}
-                  widthOverride={layout.legendWidthOverride}
-                  heightOverride={layout.legendHeightOverride}
+                  columns={layout.legendColumns}
+                  width={layout.legendWidth}
                   alongOffset={layout.legendAlongOffset}
                   editHandles={legendEditHandles}
                 />
@@ -369,13 +466,11 @@ export function MissionPage({
           </div>
         </main>
 
-        {legendHeightProbe}
-
         {dropZoneOverlay}
 
         {layout.diagramPlacement === 'free' && layout.diagramPosition && (
           <div className="tile-diagram-free" style={{ left: layout.diagramPosition.x, top: layout.diagramPosition.y }}>
-            <TileDiagramView tiles={mission.map.tiles} onMovePointerDown={onDiagramMovePointerDown} />
+            <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
           </div>
         )}
 
@@ -411,7 +506,11 @@ export function MissionPage({
           />
         )}
 
-        <SideStrip docType={docType} edition={edition} />
+        {/* Ribbon uses ribbonEdition, NOT edition - `edition` stays reserved
+            for the "Material needed: ..." fallback line above, which must
+            keep showing the real game name regardless of any ribbon
+            override. Don't "simplify" this back to one shared prop. */}
+        <SideStrip docType={docType} edition={ribbonEdition} />
       </Page>
     </div>
   );

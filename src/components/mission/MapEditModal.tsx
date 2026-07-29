@@ -4,7 +4,6 @@ import { useTranslation } from '../../i18n/LocaleContext';
 import { LegendEnabledToggle } from './LegendEnabledToggle';
 import { ResetLayoutButton } from './ResetLayoutButton';
 import { AutosizeLegendButton } from './AutosizeLegendButton';
-import { LegendColumnGapToggle } from './LegendColumnGapToggle';
 import { DiagramEnabledToggle } from './DiagramEnabledToggle';
 
 export function MapEditModal({ missionId, onClose }: { missionId: string; onClose: () => void }) {
@@ -30,9 +29,6 @@ export function MapEditModal({ missionId, onClose }: { missionId: string; onClos
               <AutosizeLegendButton missionId={missionId} />
               <div className="input-group reset-layout-group">
                 <LegendEnabledToggle missionId={missionId} />
-              </div>
-              <div className="input-group reset-layout-group">
-                <LegendColumnGapToggle missionId={missionId} />
               </div>
               <div className="input-group reset-layout-group">
                 <DiagramEnabledToggle missionId={missionId} />
