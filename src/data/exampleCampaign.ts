@@ -171,7 +171,7 @@ function missionOne(): Mission {
         description: 'The blue Objective gives no Adrenaline. Instead, while carried, all Food Equipment cards count as full heals.',
       }),
     ],
-    legendPosition: 'top' as LegendPosition,
+    legendPosition: 'auto' as LegendPosition,
     map: {
       tiles: [
         makeTile('1R', 0, 0, 90),
@@ -195,9 +195,15 @@ function missionOne(): Mission {
         makeToken('Exit', streetMouth(2, 2, 'bottom', 1).x, streetMouth(2, 2, 'bottom', 1).y),
       ],
     },
-    bloodStains: [stain('X', 687, 80, 15, 60), stain('d', 41, 1055, 200, 48), stain('-', 269, 706, 0, 119)],
+    bloodStains: [
+      stain('=', 571, 425, 255, 56),
+      stain('y', 72, 1041, 315, 71),
+      stain('D', 721, 1065, 75, 67),
+      stain('J', 658, 598, 195, 68),
+      stain('ò', 335, 123, 60, 63),
+    ],
     artworks: [createArtwork({ source: assetUrl('images/items/food.png'), offsetX: 196, offsetY: 743, rotation: 0, size: 220 })],
-    layout: { mapOffsetX: 269, mapOffsetY: 0, diagramPosition: { x: 299, y: 319 }, mapScale: 1.38 },
+    layout: { diagramPosition: { x: 500, y: 420 } },
   });
 }
 
@@ -333,7 +339,7 @@ function missionThree(): Mission {
         description: 'The convoy does not wait. Any Survivor not in the Exit zone at the end of Round 12 is lost.',
       }),
     ],
-    legendPosition: 'left' as LegendPosition,
+    legendPosition: 'auto' as LegendPosition,
     map: {
       tiles: [
         makeTile('2V', 0, 0, 90),
@@ -371,18 +377,20 @@ function missionThree(): Mission {
         makeToken('Pimweapon Crate', roomPoint(0, 1, 0.45, 0.35).x, roomPoint(0, 1, 0.45, 0.35).y),
         // The safehouse: an apartment office at the heart of the block
         // (18V rotated 270).
-        makeToken('Survivor Starting Zone', roomPoint(1, 1, 0.4, 0.4).x, roomPoint(1, 1, 0.4, 0.4).y),
-        makeToken('Exit', streetMouth(3, 3, 'bottom', 1).x, streetMouth(3, 3, 'bottom', 1).y),
+        makeToken('Survivor Starting Zone', 181.8519337016575, 180.96795580110498, { order: 11 }),
+        makeToken('Exit', streetMouth(3, 3, 'bottom', 1).x, streetMouth(3, 3, 'bottom', 1).y, { order: 10 }),
       ],
     },
     bloodStains: [
-      stain('g', 693, 67, 330, 67),
-      stain('-', 74, 619, 75, 60),
+      stain('g', 708, 1018, 330, 67),
+      stain('-', 77, 633, 75, 60),
       stain('R', 298, 761, 270, 56),
-      stain('=', 61, 126, 105, 67),
+      stain('=', 72, 126, 105, 67),
       stain('X', 266, 885, 15, 70),
+      stain('9', 593, 538, 0, 64),
     ],
-    layout: { diagramPosition: { x: 481, y: 457 }, legendWidth: 203, legendHeight: 254, legendAlongOffset: 0 },
+    artworks: [createArtwork({ source: assetUrl('images/items/axe.png'), offsetX: 550, offsetY: 499, rotation: 14, size: 216 })],
+    layout: { diagramPosition: { x: 527, y: 915 } },
   });
 }
 
@@ -395,8 +403,8 @@ export function createExampleCampaign(): Campaign {
       enabled: true,
       illustrationDataUrl: assetUrl('images/default_cover.png'),
       caption: 'Example Campaign',
-      titleOffsetX: -11,
-      titleOffsetY: 587,
+      titleOffsetX: 61,
+      titleOffsetY: 566,
     }),
     missions: [missionOne(), missionTwo(), missionThree()],
   });
