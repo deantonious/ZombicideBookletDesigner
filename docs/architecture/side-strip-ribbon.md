@@ -1,0 +1,59 @@
+# Side-strip ribbon (`SideStrip.tsx` / `.side-strip` in `print.css`)
+
+_Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
+
+The ribbon text is rotated -90° to read bottom-to-top. It's anchored so the
+text *starts* near the bottom of the page and extends upward (not vertically
+centered), via `transform-origin: 0% 50%` (the box's own left-center) +
+`transform: rotate(-90deg)` + `bottom: 60px`. This pivot choice keeps
+`left: 50%` centering the column horizontally, across the ribbon's width,
+regardless of which inline span (`MISSIONS` / bullet / edition) ends up
+tallest. **Treat the `bottom` offset as empirically-tuned, not derived from
+a formula that self-adjusts** — it anchors the row a fixed distance from
+the ribbon's bottom, so it doesn't itself scale if the row's rendered
+length changes; re-measure and retune by hand if the docType/edition text
+changes enough to visibly throw off the balance.
+
+Also note: `writing-mode: vertical-rl`/`tb-rl` was tried first for this
+ribbon and **rendered upside-down/mirrored specifically under html2canvas**
+(back when PDF export via html2canvas still existed — see the removed-code
+note in `print.md`) even though it looked correct in native
+browser print. The current plain-`rotate()` approach was kept as the
+lowest-common-denominator transform since it's proven correct under both
+native print and html2canvas-style rasterization — don't assume
+`writing-mode` is safe here without re-verifying against a canvas-rasterized
+screenshot, not just native browser print, if a rasterizing export path is
+ever reintroduced.
+
+**The ribbon's edition text (the half after the " · ") can now be set
+manually, independently of the visual theme** — `Campaign.ribbonEdition?:
+string` (`data/types.ts`), post-release/optional per this file's usual
+convention (`schemaVersion` never bumped, `importExport.ts` does a loose
+cast, so absent-means-inherit needs no migration for old exports/autosaves).
+Edited via `CampaignSettingsForm.tsx`'s "Ribbon Edition" text input, which
+shows the inherited theme label as its value while no override is stored
+(`campaign.ribbonEdition ?? t(getEditionTheme(campaign.edition).labelKey)`)
+so the field visibly tracks the Game Edition selector above it until the
+user actually types something. `BookletPreview.tsx` resolves the prop it
+hands `MissionPage` as `campaign.ribbonEdition?.trim() || editionLabel` —
+a whitespace-only override falls back to the theme label rather than
+rendering a blank ribbon.
+
+**Scope is deliberately ribbon-only — don't unify this with the separate
+`edition` prop.** `MissionPage` takes both `edition` (the resolved theme
+label, unchanged) and `ribbonEdition` (this override-or-fallback) as
+distinct props: `edition` still feeds the "Material needed: ..." fallback
+line shown when a mission has no tiles yet, and the per-game "Material
+needed" bullets/`TileDiagramView` chip coloring (`gameColors.ts`), all of
+which must keep naming the *real* game regardless of what the ribbon
+displays — only `SideStrip`'s `edition` prop (confusingly the same word,
+different call site) gets `ribbonEdition`. Collapsing the two props back
+into one would make a custom ribbon string quietly relabel the actual game
+everywhere else on the page.
+
+Carry over the existing caveats to a manually-set ribbon string too:
+`SideStrip` uppercases whatever text it's given, and `.strip-title` is
+`white-space: nowrap` with the hand-tuned, non-self-adjusting `bottom: 60px`
+anchor described above — a long manual override runs up the page rather
+than wrapping, same as a long theme label always could.
+

@@ -1,0 +1,93 @@
+# Map editor (`src/components/map/useFabricCanvas.ts`)
+
+_Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
+
+Fully data-driven: the store's `mission.map.{tiles,tokens}` is the source of
+truth, Fabric objects are a derived view reconciled via a diff effect (add
+new / remove stale / update transforms). Store writes only happen on
+`object:modified` (mouse-up), never on every `object:moving` tick, so the
+reconciliation effect never fights an in-progress drag.
+
+**Two effects, and their dependency arrays matter more than they look:**
+- Effect 1 (`[canvasEl]`): creates/disposes the actual `fabric.Canvas`.
+- Effect 2 (`[tiles, tokens, canvasEl]`): reconciles Fabric objects against
+  store state. **`canvasEl` must stay in this dependency array even though
+  the effect body never reads it directly.** `MapEditor` mounts the
+  `<canvas>` via a `useState` + ref-callback (`setCanvasEl`), which means
+  `canvasEl` starts `null` and only becomes the real element on a *second*
+  render triggered by the ref callback. If a mission already has
+  tiles/tokens when the modal opens, `tiles`/`tokens` are referentially
+  identical across both renders (nothing in the store changed) — without
+  `canvasEl` in the deps, React skips re-running the reconcile effect on
+  the render where the canvas actually became valid, and the existing
+  map silently fails to render until some unrelated store mutation happens
+  to fire the effect again. This was a real bug caught during development
+  (fixed in the same session the `MapEditModal` was split out from the
+  general mission modal) — don't "clean up" this dependency array without
+  re-testing "open the map editor for a mission that already has tiles."
+
+**Auto-select-on-add heuristic:** newly created tiles/tokens are
+auto-selected (`canvas.setActiveObject`) so the user can immediately
+rotate/move what they just placed, but *not* when opening an existing
+mission's already-populated map (that would jump-select an arbitrary
+pre-existing item). This is decided by counting how many objects were
+newly created in *this* reconcile pass (`createdCount === 1`) — not by a
+"has this loaded before" ref flag. A ref-based flag was tried first and
+was subtly wrong under React StrictMode's dev-mode double effect
+invocation (a cancelled/superseded invocation could flip the flag before
+the real one ran). Counting actual objects created this pass is immune to
+that because a cancelled invocation's `cancelled` guard prevents it from
+creating anything in the first place.
+
+**Auto-bring-to-front:** a `mouse:down` handler brings whatever was clicked
+to the front (`canvas.bringObjectToFront`), persisting the new order via
+the store's `bringTokenToFront` for tokens (tiles have no persisted
+z-order field — matches pre-existing behavior, not something introduced
+here).
+
+**Rotation is only reachable through a dedicated icon control**
+(`styleRotationControl` in `useFabricCanvas.ts`), not by grabbing the
+object's center or an edge — every other corner/edge control stays hidden
+(`CONTROL_VISIBILITY`), so this custom `mtr` control is the only one left.
+This is the third design tried: Fabric's stock top-center handle (40px
+above the object's own top edge) renders off-canvas for a tile/token near
+row 0, under the `TilePicker` panel stacked above the canvas in the DOM;
+moving it to the object's own center fixed reachability but put the
+handle's hit area exactly where a user naturally grabs to *move* the
+object, so a center-drag would frequently rotate by accident instead
+(the reported bug). Anchoring a small drawn icon (red circle, white ↻
+glyph — overriding the control's `render`, not using Fabric's default
+square/circle corner marker) to the object's own top-right corner solves
+both: it's never near the center, and being corner-anchored rather than a
+fixed canvas-space offset, it moves with the object instead of ever
+landing off-canvas. The offset direction differs by kind: **tiles** get
+an inward offset (`offsetX/Y` pulling the icon inside the art, so it
+reads as a button sitting on the tile — `withConnection: false`, no leash
+needed); **tokens** get an outward offset (icon sits just outside the
+token's small bounds, `withConnection: true` so a leash line still ties
+it visually to the token) — an inset icon on a token would either cover
+most of it or land past its own center, since tokens render far smaller
+than a full tile cell (see `defaultTokenScale`). Verified interactively
+via a throwaway Playwright script: reading `object.oCoords.mtr` directly
+(not hand-deriving Fabric's control coordinate math, which goes through a
+non-obvious viewport-zoom-canceling transform chain) gave ground-truth
+screen coordinates to drive real mouse gestures against, confirming a
+center-drag still just moves (`_currentTransform.action` never becomes
+`'rotate'`) while a drag from the icon does.
+
+**`TilePicker`'s native drag ghost is rebuilt to match the actual
+on-canvas render size**, not the browser's default (a snapshot of the
+picker thumbnail at its fixed CSS size — 128px tiles / 64px tokens,
+unrelated to how big the item renders once dropped: a tile fills one
+`GRID_SIZE` cell at `EDITOR_ZOOM * canvasScale` — which itself shrinks/
+grows with the modal's size — and a token is further scaled per-asset by
+`defaultTokenScale`). `handleDragStart` clones the source `<img>`,
+resizes it to the real target dimensions, and calls
+`dataTransfer.setDragImage` on it (positioned off-screen, removed on the
+next tick — the browser snapshots it synchronously at dragstart, so it's
+safe to discard right after), centered under the cursor to match
+`MapEditor`'s `handleDrop`, which always treats the raw drop point as the
+new object's center. Requires `canvasScale` threaded down from
+`MapEditor` as a prop, since the picker itself has no reason to otherwise
+know the canvas's current fit-to-viewport scale.
+

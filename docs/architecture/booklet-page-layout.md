@@ -1,0 +1,13 @@
+# Booklet page layout (`.mission-page-row` in `editor.css`)
+
+_Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
+
+Every page (cover or mission) is wrapped in its own `.mission-page-row`,
+centered via `width: fit-content; margin: 0 auto`. `.page` is that row's
+only child - the floating Blood Stains/Artwork toolbars (see `floating-toolbars.md`)
+are rendered once elsewhere in the DOM entirely, not as a sibling of any
+particular `.page`, so this centering is now simple: every row's
+fit-content width is always just `.page`'s own width, and centering it
+always centers the page identically for the cover page and every mission
+page alike.
+

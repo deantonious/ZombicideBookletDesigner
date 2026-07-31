@@ -1,0 +1,26 @@
+# Data flow
+
+_Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
+
+`Campaign { schemaVersion, id, title, edition, pageSize, missions[] }`.
+Each `Mission` owns its own `objectives[]`, `specialRules[]`,
+`map: { tiles[], tokens[] }`, `bloodStains[]`, `legendPosition`. The store
+(`src/store/campaignStore.ts`) is the single source of truth everywhere —
+the map canvas, the booklet preview, and both edit modals all read/write the
+same mission objects, so they never drift out of sync with each other.
+
+`schemaVersion` has never been bumped even though fields were added/removed
+during development (e.g. `includeBoxInsertPage` was added then later
+removed entirely; `legendPosition` was added later still; `Mission.artworks`
+and `Campaign.customArtworks` later still) —
+`importExport.ts` does a loose cast, not strict schema validation, so
+stray/missing keys in an old exported JSON are silently tolerated. Any code
+reading a field added after the initial release must treat it as possibly
+`undefined` at runtime even though the TS type says otherwise (see
+`resolveLegendPosition`'s `position: LegendPosition | undefined` parameter,
+and `mission.layout ?? {}`, read defensively everywhere the per-mission
+layout overrides are consumed) — a campaign imported from an old export, or
+loaded from a browser's IndexedDB autosave predating the field, won't have
+it. Bump the version and add a migration branch if a *breaking* shape
+change is ever needed.
+
