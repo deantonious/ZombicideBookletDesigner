@@ -57,3 +57,37 @@ Carry over the existing caveats to a manually-set ribbon string too:
 anchor described above — a long manual override runs up the page rather
 than wrapping, same as a long theme label always could.
 
+**`EditionTheme.pageMargins` (`editionThemes.ts`) is the page's own
+printable margin box, in px — `{ top, right, bottom, left }`, matching
+`.page main`'s CSS padding (print.css) exactly.** `right` (90px for the
+one shipped theme, `zombicide2e`) is specifically this ribbon's own
+clearance: the ribbon sits inside that reserved right-margin strip, so a
+theme with a differently-sized ribbon graphic can widen or narrow it here
+without touching print.css at all. This is now the ONE source of truth
+for that padding, not two numbers that could drift apart:
+`editionThemeCssVars` emits it as `--theme-page-margin-top/right/bottom/
+left` custom properties, which `.page main`'s own `padding` rule consumes
+(with today's literal `120px 90px 40px 60px` as the CSS fallback, so an
+old build or a theme that never set `pageMargins` renders identically),
+and `MissionPage.tsx` reads the SAME `pageMargins` object (via
+`getEditionTheme(campaignGame).pageMargins` — `campaignGame` already IS
+the resolved theme id, see that prop's own doc comment) to feed
+`missionLayout.ts`'s `solveMissionLayout` (`LayoutInput.pageMargins`).
+Every existing theme is seeded with exactly today's hardcoded values, so
+introducing this field changed nothing visually on its own.
+
+Two things this same field now drives, both documented in
+`legend-layout-editor.md`'s "Map free placement" section:
+
+- **`CONTENT_WIDTH`** (`MissionPage.tsx`, the map/legend row's own
+  horizontal budget) is derived from `pageMargins.left`/`right` instead of
+  a hardcoded per-`PageSize` literal table, so auto-mode sizing and the
+  margin box below can never disagree about where the printable area
+  actually is.
+- **The margin box** (`missionLayout.ts`'s `marginBox`, built from
+  `pageMargins` + `pageWidth`/`pageHeight`) is the sole constraint on a
+  freely-dragged map(+legend) block or required-tiles diagram
+  (`mapPosition`/`diagramPosition`) — a free block may overlap the
+  mission text/columns freely, but must stay inside this box, which is
+  what actually keeps it clear of the ribbon.
+

@@ -57,6 +57,26 @@ export interface EditionTheme {
     sideStrip: string;
     coverWarningStripe: string;
   };
+  // The page's own printable margin box, in CSS px - matches `.page main`'s
+  // padding (top/right/bottom/left, in that order) exactly, and is the ONE
+  // source of truth for it: `editionThemeCssVars` below emits these as
+  // `--theme-page-margin-*` custom properties, which `.page main` consumes
+  // (print.css) with today's literal values as the CSS fallback, and
+  // `MissionPage.tsx` reads via `getEditionTheme(campaignGame).pageMargins`
+  // to feed `missionLayout.ts`'s `LayoutInput.pageMargins` - the SAME
+  // numbers the CSS renders with, not a second hand-copied constant that
+  // could drift from it. `right` (90px today) is specifically the side
+  // ribbon's own clearance - see side-strip-ribbon.md - so a future theme
+  // with a differently-sized ribbon graphic can widen/narrow it here
+  // without touching print.css or missionLayout.ts at all. This is also
+  // the sole constraint on a freely-dragged map(+legend) block or
+  // required-tiles diagram (see missionLayout.ts's `marginBox`,
+  // `LayoutResult.mapPosition`/`diagramPosition`): a free block may overlap
+  // the mission text/columns freely, but must never overlap the ribbon or
+  // the page's own physical margins. Every existing theme is seeded with
+  // exactly today's hardcoded 120/90/40/60 so introducing this field
+  // changes nothing visually on its own.
+  pageMargins: { top: number; right: number; bottom: number; left: number };
 }
 
 export const EDITION_THEMES: Record<string, EditionTheme> = {
@@ -79,6 +99,9 @@ export const EDITION_THEMES: Record<string, EditionTheme> = {
       sideStrip: 'images/side_strip.svg',
       coverWarningStripe: 'images/cover_warning_strip.svg',
     },
+    // Exactly today's `.page main { padding: 120px 90px 40px 60px; }`
+    // (print.css) - see pageMargins' own doc comment above.
+    pageMargins: { top: 120, right: 90, bottom: 40, left: 60 },
   },
 };
 
@@ -90,13 +113,28 @@ export function getEditionTheme(id: string | undefined): EditionTheme {
 
 // CSS custom properties consumed by print.css, each with a fallback to the
 // exact same literal print.css hardcoded before this theme system existed -
-// see print.css's own var(--theme-*, <literal>) call sites. Building the
-// background-image values here (rather than leaving them to CSS) is what
-// lets a theme reference plain public/-relative paths like every other
-// asset in the app instead of hand-writing `url(...)` around a root-
-// absolute path directly in this TS file, which would 404 under a subpath
-// deployment - see CLAUDE.md's "Static asset URLs / subpath deployment"
-// section.
+// see print.css's own var(--theme-*, <literal>) call sites.
+//
+// The three `url(...)` values below can NOT just route through `assetUrl()`
+// the way every other JS-referenced asset in the app does. `assetUrl()`
+// returns a document-relative path (`./images/...`, since `vite.config.ts`
+// sets `base: './'`), which is correct for an `<img src>` or a plain CSS
+// `background-image: url(...)` written directly in a .css file (Vite's CSS
+// pipeline rewrites those to be stylesheet-relative at build time - see
+// CLAUDE.md's "Static asset URLs / subpath deployment" section). But these
+// values are handed to React as inline `style` (CSS custom properties), and
+// a relative `url()` delivered through a custom property is resolved by the
+// browser against the *consuming stylesheet's* URL (`dist/assets/*.css`),
+// not the document - so `./images/...` lands one directory too deep
+// (`dist/assets/images/...`) and 404s, in every production build (root
+// deploys too, not just subpath ones). `cssAssetUrl` fixes this by
+// absolutizing the `assetUrl()` result against `document.baseURI`, so the
+// value is a full URL independent of whichever stylesheet ends up resolving
+// it.
+function cssAssetUrl(path: string): string {
+  return new URL(assetUrl(path), document.baseURI).href;
+}
+
 export function editionThemeCssVars(theme: EditionTheme): CSSProperties {
   return {
     '--theme-font-primary': theme.fonts.primary,
@@ -105,9 +143,13 @@ export function editionThemeCssVars(theme: EditionTheme): CSSProperties {
     '--theme-color-heading': theme.colors.heading,
     '--theme-color-accent': theme.colors.accent,
     '--theme-color-description-border': theme.colors.descriptionBorder,
-    '--theme-page-background-image': theme.images.pageBackground.map((p) => `url(${assetUrl(p)})`).join(', '),
+    '--theme-page-background-image': theme.images.pageBackground.map((p) => `url(${cssAssetUrl(p)})`).join(', '),
     '--theme-page-background-position': theme.images.pageBackgroundPosition,
-    '--theme-side-strip-image': `url(${assetUrl(theme.images.sideStrip)})`,
-    '--theme-cover-warning-image': `url(${assetUrl(theme.images.coverWarningStripe)})`,
+    '--theme-side-strip-image': `url(${cssAssetUrl(theme.images.sideStrip)})`,
+    '--theme-cover-warning-image': `url(${cssAssetUrl(theme.images.coverWarningStripe)})`,
+    '--theme-page-margin-top': `${theme.pageMargins.top}px`,
+    '--theme-page-margin-right': `${theme.pageMargins.right}px`,
+    '--theme-page-margin-bottom': `${theme.pageMargins.bottom}px`,
+    '--theme-page-margin-left': `${theme.pageMargins.left}px`,
   } as CSSProperties;
 }

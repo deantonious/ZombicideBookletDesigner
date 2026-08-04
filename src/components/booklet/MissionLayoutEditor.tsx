@@ -209,10 +209,18 @@ function cornerPoint(rect: Rect, corner: Corner): { x: number; y: number } {
  * centroid distance now naturally biases against a side with a tiny span,
  * which is desirable (a sliver of edge-flush tiles is a worse drop target
  * than a side with a long one).
+ *
+ * Restricted to `legalSides` (tileDiagram.ts's `legalLegendSides`) - a side
+ * whose edge-flush span is shorter than one tile (the Western "train car"
+ * case) offers no drop zone at all, so pickZone/nearestZone can never snap
+ * the legend onto a side resolveLegendPosition itself would never choose.
+ * If only one side ends up legal, this still returns a one-element array -
+ * the along-slide (handleLegendMovePointerDown) works exactly as before,
+ * the drop just never changes which side the legend is attached to.
  */
-function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>): DropZone<LegendSide>[] {
-  return [
-    {
+function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>, legalSides: MapSide[]): DropZone<LegendSide>[] {
+  const zones: Record<LegendSide, DropZone<LegendSide>> = {
+    right: {
       kind: 'right',
       rect: {
         left: mapRect.left + mapRect.width + ZONE_GAP,
@@ -221,7 +229,7 @@ function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>): DropZone<
         height: spans.right.length,
       },
     },
-    {
+    left: {
       kind: 'left',
       rect: {
         left: mapRect.left - ZONE_GAP - ZONE_THICKNESS,
@@ -230,7 +238,7 @@ function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>): DropZone<
         height: spans.left.length,
       },
     },
-    {
+    bottom: {
       kind: 'bottom',
       rect: {
         left: mapRect.left + spans.bottom.start,
@@ -239,7 +247,7 @@ function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>): DropZone<
         height: ZONE_THICKNESS,
       },
     },
-    {
+    top: {
       kind: 'top',
       rect: {
         left: mapRect.left + spans.top.start,
@@ -248,7 +256,8 @@ function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>): DropZone<
         height: ZONE_THICKNESS,
       },
     },
-  ];
+  };
+  return legalSides.map((side) => zones[side]);
 }
 
 /**
@@ -276,6 +285,7 @@ export function useMissionLayoutEditor({
   legendPosition,
   hasLegend,
   hasDiagram,
+  legalSides,
 }: {
   missionId: string;
   pageRef: RefObject<HTMLDivElement | null>;
@@ -284,6 +294,13 @@ export function useMissionLayoutEditor({
   legendPosition: Exclude<LegendPosition, 'auto'>;
   hasLegend: boolean;
   hasDiagram: boolean;
+  /** tileDiagram.ts's legalLegendSides(tiles) - the sides the legend's own
+   * drop zones (legendZones, below) are restricted to. Computed by the
+   * caller (MissionPage's own useMemo, alongside its existing edgeSpansNative
+   * one) rather than re-derived here, since it's a pure function of the same
+   * tiles array the caller already has - no reason for this hook to import
+   * tileDiagram.ts's tile-scanning machinery just to recompute it. */
+  legalSides: MapSide[];
 }): {
   mapResizeHandle: ReactNode;
   mapMoveHandle: ReactNode;
@@ -337,10 +354,38 @@ export function useMissionLayoutEditor({
    *
    * Known drift, both accepted rather than fought: offsets are re-clamped
    * every solve, so at a bound the anchored corner can visibly slide
-   * instead of the drag hard-stopping; and the legend may re-column
-   * mid-resize (its along limit is span x scale), so this deliberately
-   * compensates using the MAP's own size delta, not the whole block's -
-   * matching what actually needs to stay visually anchored.
+   * instead of the drag hard-stopping; and (absent the pin below) the
+   * legend may re-column mid-resize (its along limit is span x scale), so
+   * this deliberately compensates using the MAP's own size delta, not the
+   * whole block's - matching what actually needs to stay visually anchored.
+   *
+   * INVARIANT (the legend holds its ABSOLUTE position while the map
+   * resizes): legendAlongOffset (missionLayout.ts) is applied by
+   * TokenLegendBox as a raw marginTop (side legend) / marginLeft (top/bottom
+   * legend) - i.e. the legend's rendered position is `blockStart +
+   * legendAlongOffset` on the along axis. Whenever this handler's grip moves
+   * the block's along-axis START edge - mapOffsetY for a side legend (the
+   * 'tl'/'tr' grips grow up, pulling the top edge with them), mapOffsetX for
+   * a top/bottom legend (the 'tl'/'bl' grips grow left) - the legend would
+   * otherwise be dragged along with it, purely as a side effect of which
+   * corner the map happened to be resized from. The compensation below
+   * cancels exactly that: it measures how much the ACTUALLY APPLIED
+   * (already-clamped) offset moved, not the raw uncompensated deltaW/deltaH,
+   * so it stays correct even when the resize hits a clamp bound partway
+   * through the gesture, and adds the same amount back to legendAlongOffset
+   * so the legend's rendered position (blockStart + legendAlongOffset) is
+   * unchanged. Worked examples (matching MAP_RESIZE_CORNERS' four grips): a
+   * 'right' legend resized from 'bl' anchors the map's top-right corner, so
+   * growsUp is false and mapOffsetY never changes - shift is 0, the legend
+   * correctly needs no compensation and is left alone. The same legend
+   * resized from 'tr' anchors the bottom-left corner instead, so mapOffsetY
+   * DECREASES by deltaH (growsUp true) - the legend needs +deltaH added to
+   * legendAlongOffset to hold its absolute position, which is exactly what
+   * `shift = startOffsetY - mapOffsetY` (positive here) produces. The other
+   * two grips ('tl' compensates like 'tr' since it also grows up; 'br'
+   * behaves like 'bl' since it never grows up) follow the same reasoning,
+   * and the mirror-image logic applies to a top/bottom legend's X axis via
+   * 'tl'/'bl' (grow left) vs. 'tr'/'br' (don't).
    */
   function handleMapResizePointerDown(e: ReactPointerEvent<HTMLSpanElement>, corner: Corner) {
     if (e.button !== 0) return;
@@ -362,21 +407,121 @@ export function useMissionLayoutEditor({
     const startOffsetY = layout.mapOffsetY;
     const growsLeft = corner === 'tl' || corner === 'bl';
     const growsUp = corner === 'tl' || corner === 'tr';
-    const throttled = createFrameThrottled((patch: { mapScale: number; mapOffsetX: number; mapOffsetY: number }) =>
-      updateMissionLayout(missionId, patch),
+    // Part B: hold the legend's ABSOLUTE position while the map resizes -
+    // see this function's own doc comment for the worked examples. Captured
+    // once at pointerdown: which axis the legend's along-offset lives on
+    // (side legend slides vertically, top/bottom slides horizontally) and
+    // its starting value, so the compensation each frame is always
+    // `startAlongOffset + (how much the along-axis START edge actually
+    // moved)`, never a running accumulation that could drift.
+    const startAlongOffset = layout.legendAlongOffset;
+    const isSideLegend = legendPosition === 'left' || legendPosition === 'right';
+    // PIN the legend's current auto-sized grid for the whole gesture (bug:
+    // "resizing the map auto-resizes the legend") - captured ONCE here, at
+    // pointerdown, not re-derived live, so the pinned size stays exactly
+    // what the legend rendered the instant the resize started. Only fires
+    // when there's a legend AND it doesn't already carry an explicit size
+    // override (a user who already hand-resized the legend keeps whatever
+    // they set - this only pins what was previously an AUTO grid). See
+    // missionLayout.ts's `legendPinned` for the read side: once either
+    // override exists, the legend becomes a fixed-size box that no longer
+    // tracks mapScale, and the map's own resize/move ceiling is solved to
+    // always leave room for that fixed footprint instead.
+    //
+    // Only the ALONG axis is pinned - height for a side (left/right)
+    // legend, width (plus its derived height) for a top/bottom one - see
+    // legendGridWidth's own doc comment for why a side legend must NOT also
+    // get a `legendWidth` override (it would force an over-estimated inline
+    // width and visibly jump wider the instant the resize starts).
+    const pinLegend =
+      hasLegend && layoutInput.overrides.legendWidth == null && layoutInput.overrides.legendHeight == null
+        ? legendPosition === 'left' || legendPosition === 'right'
+          ? { legendHeight: layout.legendHeight }
+          : { legendWidth: layout.legendGridWidth, legendHeight: layout.legendHeight }
+        : null;
+    // FRAME-ONE FLOOR (see missionLayout.ts's pinnedAlong/legendFloorScale/
+    // minMapScale): on the very first pointermove, `layoutRef.current` (what
+    // `valuesFor` below reads its bounds from) is still the PRE-pin solve -
+    // the pin above only takes effect once the throttled patch has actually
+    // reached the store and the page re-solved - so `bounds.minMapScale`
+    // reports the plain sMin floor, not the legend-driven one, even though
+    // this gesture is ABOUT to pin the legend. Deriving the floor locally
+    // here from values already on `layout` (this gesture's own pointerdown
+    // snapshot) closes that one-frame gap without a new solver field:
+    // `layout.edgeSpans` is SCALED, so dividing by the CURRENT mapScale
+    // recovers the native span, and dividing the (about-to-be-pinned) legend
+    // size by that native span reproduces exactly the same
+    // pinnedAlong/alongSpanNative ratio missionLayout.ts computes
+    // internally, just one render early. Without this, frame one of a
+    // map-resize-that-pins-the-legend gesture could undershoot the floor and
+    // visibly snap back up on frame two's re-solve - exactly the kind of
+    // flash pinning-on-frame-one (see pinLegend's own comment above) exists
+    // to prevent. 0 when this gesture isn't pinning anything (pinLegend
+    // null, e.g. the legend already carries its own override) or the map
+    // has zero scale (defensive only) - `valuesFor`'s own all-or-nothing
+    // `floor` computation below then leaves the live bound untouched,
+    // exactly like today (0 is never > bounds.maxMapScale, so it always
+    // takes the Math.max(bounds.minMapScale, 0) branch).
+    const nativeSpan = layout.mapScale > 0 ? layout.edgeSpans[legendPosition].length / layout.mapScale : 0;
+    const pinnedFloor =
+      pinLegend && nativeSpan > 0 ? (isSideLegend ? layout.legendHeight : layout.legendGridWidth) / nativeSpan : 0;
+    const throttled = createFrameThrottled(
+      (patch: {
+        mapScale: number;
+        mapOffsetX: number;
+        mapOffsetY: number;
+        legendWidth?: number;
+        legendHeight?: number;
+        legendAlongOffset?: number;
+      }) => updateMissionLayout(missionId, patch),
     );
 
     function valuesFor(moveEvent: PointerEvent) {
       const bounds = layoutRef.current;
+      // All-or-nothing, mirroring solveMissionLayout's own `sFloor` exactly
+      // (see missionLayout.ts): a floor the ceiling can't accommodate is
+      // DROPPED, not clamped down to the ceiling. Without the `<=` guard
+      // this would both write an above-ceiling scale (this file's own
+      // `clamp()` returns `min` when `max < min`, so a `pinnedFloor` above
+      // `bounds.maxMapScale` would pass the ceiling straight through as the
+      // written value) and enforce a floor the solver has already decided to
+      // drop for being unsatisfiable - so the live drag and the next re-solve
+      // would disagree about the very same gesture. Computed here (live,
+      // every frame, off the live `bounds`) rather than once at pointerdown -
+      // `pinnedFloor` itself stays a pointerdown constant, same as every
+      // other `start*`-style anchor in this file.
+      const floor = pinnedFloor <= bounds.maxMapScale ? Math.max(bounds.minMapScale, pinnedFloor) : bounds.minMapScale;
       const dist = Math.hypot(moveEvent.clientX - anchor.x, moveEvent.clientY - anchor.y);
-      const scale = round3(clamp(startScale * (dist / startDist), bounds.minMapScale, bounds.maxMapScale));
+      const scale = round3(clamp(startScale * (dist / startDist), floor, bounds.maxMapScale));
       const deltaW = layoutInput.mapNativeWidth * (scale - startScale);
       const deltaH = layoutInput.mapNativeHeight * (scale - startScale);
       const rawX = growsLeft ? startOffsetX - deltaW : startOffsetX;
       const rawY = growsUp ? startOffsetY - deltaH : startOffsetY;
       const mapOffsetX = Math.round(clamp(rawX, 0, bounds.mapOffsetXMax));
       const mapOffsetY = Math.round(clamp(rawY, bounds.mapOffsetYMin, bounds.mapOffsetYMax));
-      return { mapScale: scale, mapOffsetX, mapOffsetY };
+      const patch: {
+        mapScale: number;
+        mapOffsetX: number;
+        mapOffsetY: number;
+        legendWidth?: number;
+        legendHeight?: number;
+        legendAlongOffset?: number;
+      } = { mapScale: scale, mapOffsetX, mapOffsetY, ...pinLegend };
+      // Derived from the ACTUALLY APPLIED (already-clamped) offset delta,
+      // not the raw deltaW/deltaH - this is what keeps the compensation
+      // correct even once the resize hits a clamp bound (mapOffsetXMax/
+      // mapOffsetYMin/Max), where the raw delta and the applied delta
+      // diverge. Omitting the key (rather than writing it as 0/undefined)
+      // when shift === 0 is deliberate - updateMissionLayout deletes any key
+      // present in a patch even when its value is undefined, so leaving it
+      // out entirely is what "don't touch this" means here (same idiom
+      // handleLegendCornerResizePointerDown's own non-compensating corner
+      // already relies on).
+      const shift = isSideLegend ? startOffsetY - mapOffsetY : startOffsetX - mapOffsetX;
+      if (hasLegend && shift !== 0) {
+        patch.legendAlongOffset = Math.round(clamp(startAlongOffset + shift, bounds.legendAlongOffsetMin, bounds.legendAlongOffsetMax));
+      }
+      return patch;
     }
     function handleMove(moveEvent: PointerEvent) {
       throttled.call(valuesFor(moveEvent));
@@ -392,49 +537,102 @@ export function useMissionLayoutEditor({
   }
 
   /**
-   * 2D drag repositioning the solved map(+legend) block within its own
-   * leftover space (see missionLayout.ts's mapOffsetX/Y and
-   * mapOffsetXMax/mapOffsetYMin/mapOffsetYMax) - stays within
-   * .mission-map-section horizontally and vertically downward the whole
-   * time (never a free page-relative drag like the diagram's), but may be
-   * dragged UP by up to mapOffsetYMin (negative) into genuinely-empty
-   * mission-text-column space directly above the block - the legend stays
-   * attached to the map and simply travels with it. This is what replaced
-   * the old opportunistic column-gap-docking mode: there's no separate
-   * "dock into a column" decision any more, dragging up is the only way
-   * unused column space gets reclaimed now.
+   * Free drag (delta-based) repositioning the WHOLE map(+legend) block
+   * anywhere on the page - mirrors handleDiagramMovePointerDown below
+   * EXACTLY (same free-drag model, same window-listener gotcha, see that
+   * function's own doc comment for the full rationale), now that the user
+   * has asked for "full free placement as with the tile diagram" instead of
+   * the old bounded-within-.mission-map-section drag. Writes
+   * `overrides.mapPosition` (missionLayout.ts), which wins over
+   * mapOffsetX/mapOffsetY and flips `layout.mapPlacement` to 'free' the
+   * instant the first pointermove fires - mapOffsetX/mapOffsetY themselves
+   * are untouched by this handler and keep governing the FLOW case only
+   * (see missionLayout.ts's `isFreeMap` comment); there is no way back to a
+   * bounded in-flow drag from the UI any more once a mission's map has been
+   * moved at all (ResetLayoutButton is still the only way back to fully
+   * auto/flow).
+   *
+   * Unlike every OTHER handler in this file (and exactly like
+   * handleDiagramMovePointerDown), this one does NOT call
+   * target.setPointerCapture, and attaches its move/up listeners to
+   * `window` rather than the drag target - because the very first
+   * pointermove's store write flips `mapPlacement` to 'free', which makes
+   * MissionPage render this same handle inside a brand-new
+   * `.map-and-legend-free` wrapper (a sibling of `.mission-map-section`)
+   * instead of its previous in-flow spot. That's a different position in
+   * the React tree, so React unmounts the old handle DOM node and mounts a
+   * new one - the old node's pointer capture is silently released the
+   * instant it leaves the document, and target-scoped listeners on that
+   * now-detached node never fire again, so the drag would visibly stop
+   * following the cursor after the very first move. Listening on `window`
+   * survives the remount because it was never tied to the specific node.
+   *
+   * PIN mapScale for the whole gesture (bug: "the map visibly jumps the
+   * instant it goes free, because the size budget changes" - once free,
+   * maxMapScale is solved against the page's own margin box instead of
+   * .mission-map-section's budget, see missionLayout.ts's `isFreeMap` -
+   * without pinning, an un-overridden auto mapScale could re-solve against
+   * that different ceiling the moment the block detaches). Same
+   * never-override-an-existing-override idiom as pinLegend/pinMap above:
+   * only fires when the map has never been manually resized.
    */
   function handleMapMovePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
     const target = e.currentTarget;
-    target.setPointerCapture(e.pointerId);
-    const startOffsetX = layout.mapOffsetX;
-    const startOffsetY = layout.mapOffsetY;
+    const pageEl = pageRef.current;
+    if (!pageEl) return;
+    const pageBox = pageEl.getBoundingClientRect();
+
+    // Already free: its stored position is the authoritative start point.
+    // Still in flow: read the block's current page-relative rect straight
+    // from the DOM (via the handle's own closest .map-and-legend ancestor -
+    // the handle itself is a small overlay nested inside MapDiagramView,
+    // not the block itself) so it detaches from under the cursor without
+    // jumping to some other start point first.
+    let startX: number;
+    let startY: number;
+    if (layout.mapPlacement === 'free' && layout.mapPosition) {
+      startX = layout.mapPosition.x;
+      startY = layout.mapPosition.y;
+    } else {
+      const blockBox = target.closest('.map-and-legend')?.getBoundingClientRect();
+      startX = blockBox ? blockBox.left - pageBox.left : 0;
+      startY = blockBox ? blockBox.top - pageBox.top : 0;
+    }
     const startClientX = e.clientX;
     const startClientY = e.clientY;
-    const throttled = createFrameThrottled((offsetX: number, offsetY: number) =>
-      updateMissionLayout(missionId, { mapOffsetX: offsetX, mapOffsetY: offsetY }),
+    const pinScale = layoutInput.overrides.mapScale == null ? { mapScale: layout.mapScale } : null;
+    const throttled = createFrameThrottled((x: number, y: number) =>
+      updateMissionLayout(missionId, { mapPosition: { x, y }, ...pinScale }),
     );
 
-    function offsetFor(moveEvent: PointerEvent): [number, number] {
-      const bounds = layoutRef.current;
-      const x = Math.round(clamp(startOffsetX + (moveEvent.clientX - startClientX), 0, bounds.mapOffsetXMax));
-      const y = Math.round(clamp(startOffsetY + (moveEvent.clientY - startClientY), bounds.mapOffsetYMin, bounds.mapOffsetYMax));
+    // Deliberately NOT locally clamped to the page's margin box the way
+    // handleDiagramMovePointerDown clamps against diagW/diagH (trivial to
+    // compute for the diagram; the block's own blockWidth/blockHeight are
+    // not available here without re-deriving significant solver math) -
+    // missionLayout.ts's solveMissionLayout already clamps overrides.mapPosition
+    // into the margin box on every read (see its own `marginBox`), and this
+    // handler's store write re-runs that solve on every throttled frame, so
+    // the RENDERED position is always valid regardless - matching the
+    // "overrides are desired values, clamped on read" philosophy this whole
+    // file already follows for mapOffsetX/mapOffsetY.
+    function positionFor(moveEvent: PointerEvent): [number, number] {
+      const x = Math.round(startX + (moveEvent.clientX - startClientX));
+      const y = Math.round(startY + (moveEvent.clientY - startClientY));
       return [x, y];
     }
     function handleMove(moveEvent: PointerEvent) {
-      throttled.call(...offsetFor(moveEvent));
+      throttled.call(...positionFor(moveEvent));
     }
     function handleUp(upEvent: PointerEvent) {
-      throttled.flush(...offsetFor(upEvent));
-      target.removeEventListener('pointermove', handleMove);
-      target.removeEventListener('pointerup', handleUp);
-      target.releasePointerCapture(e.pointerId);
+      throttled.flush(...positionFor(upEvent));
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
     }
-    target.addEventListener('pointermove', handleMove);
-    target.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
   }
 
   /**
@@ -469,6 +667,30 @@ export function useMissionLayoutEditor({
    * this comment is about which of the two actually constrains real-world
    * dragging, not a code branch. Bounds (including the along-offset clamp)
    * are read live from layoutRef every frame - see its doc comment above.
+   *
+   * Part C: resizing the LEGEND must not resize or re-centre the MAP. The
+   * pin was previously one-directional (map resize pins the legend, see
+   * pinLegend above) - resizing the legend still (a) shrank an un-overridden
+   * auto mapScale to make room for the now-pinned legend, since evaluate()
+   * (missionLayout.ts) sizes around whatever legend footprint is in force,
+   * and (b) re-centred the map, since an unset overrides.mapOffsetX defaults
+   * to leftoverW / 2 and leftoverW changes the instant the legend's width
+   * changes. `pinMap` below mirrors the existing pinLegend idiom in the
+   * other direction: capture the map's CURRENT mapScale/mapOffsetX/
+   * mapOffsetY once at pointerdown (only for whichever of the three don't
+   * already carry an override - a user who already hand-positioned/sized the
+   * map keeps whatever they set) and spread it into every throttled patch of
+   * this gesture, so the very first frame is already pinned. The post-solve
+   * safety clamps (`mapScale = clamp(overrides.mapScale, sMin, maxMapScale)`,
+   * mapOffsetX clamped to [0, leftoverW] - see solveMissionLayout) are left
+   * exactly as they are: they're the never-produce-an-overflowing-page net,
+   * and the user's "don't resize the map" rule does not override the page
+   * having to stay physically valid - a legend grown enormous enough to
+   * violate that will still, as a last resort, perturb the pinned map rather
+   * than render off the page. Deliberately NOT added to
+   * handleLegendMovePointerDown (the along-slide, below) - legendAlongOffset
+   * feeds no sizing decision at all, and a side-change drop on release
+   * already deliberately resets legendWidth/legendHeight/legendAlongOffset.
    */
   function handleLegendCornerResizePointerDown(e: ReactPointerEvent<HTMLSpanElement>, corner: Corner) {
     if (e.button !== 0) return;
@@ -488,12 +710,33 @@ export function useMissionLayoutEditor({
     const startAlongSize = isSideLegend ? startHeight : startWidth;
     const startAlongOffset = layout.legendAlongOffset;
     const compensates = corner === legendCompensatingCorner(legendPosition);
+    // PIN the map for the whole gesture (see this function's own doc
+    // comment) - only for whatever isn't already manually set, same
+    // never-override-an-existing-override rule pinLegend (above) follows.
+    const pinMap = {
+      ...(layoutInput.overrides.mapScale == null ? { mapScale: layout.mapScale } : {}),
+      ...(layoutInput.overrides.mapOffsetX == null ? { mapOffsetX: layout.mapOffsetX } : {}),
+      ...(layoutInput.overrides.mapOffsetY == null ? { mapOffsetY: layout.mapOffsetY } : {}),
+    };
     const throttled = createFrameThrottled(
-      (patch: { legendWidth: number; legendHeight: number; legendAlongOffset?: number }) =>
-        updateMissionLayout(missionId, patch),
+      (patch: {
+        legendWidth: number;
+        legendHeight: number;
+        legendAlongOffset?: number;
+        mapScale?: number;
+        mapOffsetX?: number;
+        mapOffsetY?: number;
+      }) => updateMissionLayout(missionId, patch),
     );
 
-    function valuesFor(moveEvent: PointerEvent): { legendWidth: number; legendHeight: number; legendAlongOffset?: number } {
+    function valuesFor(moveEvent: PointerEvent): {
+      legendWidth: number;
+      legendHeight: number;
+      legendAlongOffset?: number;
+      mapScale?: number;
+      mapOffsetX?: number;
+      mapOffsetY?: number;
+    } {
       const bounds = layoutRef.current;
       const width = Math.round(
         clamp(startWidth + (moveEvent.clientX - startX) * signX, bounds.legendMinWidth, bounds.legendMaxWidthBound),
@@ -501,26 +744,44 @@ export function useMissionLayoutEditor({
       const height = Math.round(
         clamp(startHeight + (moveEvent.clientY - startY) * signY, bounds.legendMinHeight, bounds.legendMaxHeightBound),
       );
-      const patch: { legendWidth: number; legendHeight: number; legendAlongOffset?: number } = {
+      const patch: {
+        legendWidth: number;
+        legendHeight: number;
+        legendAlongOffset?: number;
+        mapScale?: number;
+        mapOffsetX?: number;
+        mapOffsetY?: number;
+      } = {
+        ...pinMap,
         legendWidth: width,
         legendHeight: height,
       };
       if (compensates) {
         // Compensate by how much the legend's RENDERED along-size actually
-        // changed, not the requested override - the override is quantized
-        // to whole columns/rows by resolveLegendGrid (missionLayout.ts), so
-        // a requested size the grid can't honor must move the anchored far
-        // edge by zero, not by the requested delta. Re-measuring legendEl
-        // here means this read reflects the previous frame's solve (one
-        // frame lagged, same as every other layoutRef-derived bound in this
-        // file), which is fine: it converges the same way. Reproduced
-        // without this fix - a `right` legend, 5 entries in 1 column, real
-        // height 316px, legendAlongOffset 120: dragging corner-tr up 120px
-        // requested legendHeight 436 (still 5 entries/1 column, so the
-        // rendered height stayed 316), and the old requested-size
-        // compensation (120 - (436-316) = 0) left the legend's top edge to
-        // just slide up 120px with it - top 674->554, bottom 990->870 -
-        // instead of holding the bottom edge fixed while nothing grew.
+        // changed, not the requested override. Since free (continuous)
+        // sizing (missionLayout.ts's resolveLegendGrid rewrite), the
+        // requested value and the rendered one agree almost all the time -
+        // an overridden legend now renders at the EXACT dragged px rather
+        // than a column/row-quantized estimate - but they can still diverge
+        // whenever the request gets clamped (legendMinWidth/Height,
+        // legendMaxWidthBound/HeightBound - e.g. the along axis pinned
+        // against the map's own edge span), so this stays a re-measure
+        // rather than trusting the requested delta outright: it's correct
+        // in both cases, and cheaper than trying to detect which one this
+        // frame is. Re-measuring legendEl here means this read reflects the
+        // previous frame's solve (one frame lagged, same as every other
+        // layoutRef-derived bound in this file), which is fine: it
+        // converges the same way. Reproduced live BEFORE free sizing
+        // existed, back when every override was grid-quantized - a `right`
+        // legend, 5 entries in 1 column, real height 316px,
+        // legendAlongOffset 120: dragging corner-tr up 120px requested
+        // legendHeight 436 (still 5 entries/1 column, so the rendered
+        // height stayed 316), and the old requested-size compensation
+        // (120 - (436-316) = 0) left the legend's top edge to just slide up
+        // 120px with it - top 674->554, bottom 990->870 - instead of
+        // holding the bottom edge fixed while nothing grew. The same
+        // mechanism now also covers the free-sizing-era clamped case above,
+        // not just the retired quantization one.
         const rect = legendEl?.getBoundingClientRect();
         const renderedAlong = rect ? (isSideLegend ? rect.height : rect.width) : isSideLegend ? height : width;
         patch.legendAlongOffset = Math.round(
@@ -568,7 +829,7 @@ export function useMissionLayoutEditor({
     if (!pageEl || !mapRect) return;
     target.setPointerCapture(e.pointerId);
     const pageBox = pageEl.getBoundingClientRect();
-    const zones = legendZones(mapRect, layout.edgeSpans);
+    const zones = legendZones(mapRect, layout.edgeSpans, legalSides);
     setActiveDrag({ zones, activeZone: legendPosition });
 
     const isHorizontal = legendPosition === 'top' || legendPosition === 'bottom';
@@ -695,15 +956,25 @@ export function useMissionLayoutEditor({
     const startClientY = e.clientY;
     const diagW = layoutInput.diagramCols * TILE_DIAGRAM_CHIP_PX;
     const diagH = layoutInput.diagramRows * TILE_DIAGRAM_CHIP_PX;
-    const maxX = Math.max(0, layoutInput.pageWidth - diagW);
-    const maxY = Math.max(0, layoutInput.pageHeight - diagH);
+    // Clamped to the page's own printable MARGIN BOX (LayoutInput.pageMargins,
+    // sourced per campaign edition - see missionLayout.ts's own `marginBox`),
+    // not raw pageWidth/pageHeight any more - matches the solver's own
+    // read-time clamp of diagramPosition exactly, so this handler's local
+    // (redundant, immediate-feedback) clamp can never disagree with what the
+    // next re-solve renders. Also keeps the diagram clear of the side ribbon,
+    // the same as the map(+legend) block's own free drag.
+    const { top: marginTop, right: marginRight, bottom: marginBottom, left: marginLeft } = layoutInput.pageMargins;
+    const minX = marginLeft;
+    const minY = marginTop;
+    const maxX = Math.max(minX, layoutInput.pageWidth - marginRight - diagW);
+    const maxY = Math.max(minY, layoutInput.pageHeight - marginBottom - diagH);
     const throttled = createFrameThrottled((x: number, y: number) =>
       updateMissionLayout(missionId, { diagramPosition: { x, y } }),
     );
 
     function positionFor(moveEvent: PointerEvent): [number, number] {
-      const x = Math.round(clamp(startX + (moveEvent.clientX - startClientX), 0, maxX));
-      const y = Math.round(clamp(startY + (moveEvent.clientY - startClientY), 0, maxY));
+      const x = Math.round(clamp(startX + (moveEvent.clientX - startClientX), minX, maxX));
+      const y = Math.round(clamp(startY + (moveEvent.clientY - startClientY), minY, maxY));
       return [x, y];
     }
     function handleMove(moveEvent: PointerEvent) {
@@ -735,23 +1006,24 @@ export function useMissionLayoutEditor({
     </>
   );
 
-  // Only shown where dragging it can do anything: some leftover space in
-  // at least one axis to move into (see missionLayout.ts's
-  // mapOffsetXMax/mapOffsetYMax, or upward room via mapOffsetYMin < 0) - a
-  // block already filling the available space in every direction has
-  // nowhere to go. Centered hover icon (matching TileDiagramView's own drag
+  // Unconditional now (unlike the old in-flow-only drag, which hid this
+  // when the block already filled its leftover .mission-map-section space
+  // in every direction) - now that dragging is a free page-relative move
+  // (see handleMapMovePointerDown), there's always somewhere new to drag
+  // the block to, even one already filling its in-flow budget. Mirrors
+  // onDiagramMovePointerDown's own unconditional-whenever-present handle
+  // below. Centered hover icon (matching TileDiagramView's own drag
   // affordance) rather than a corner grip - a small dedicated element, not
   // the whole .map-diagram, since that's already the click-to-edit-map
   // target.
-  const mapMoveHandle: ReactNode =
-    layout.mapOffsetXMax > 0 || layout.mapOffsetYMax > layout.mapOffsetYMin ? (
-      <span
-        className="layout-handle map-move-handle-center no-print"
-        onPointerDown={handleMapMovePointerDown}
-        onClick={(e) => e.stopPropagation()}
-        title="Drag to reposition the map"
-      />
-    ) : null;
+  const mapMoveHandle: ReactNode = (
+    <span
+      className="layout-handle map-move-handle-center no-print"
+      onPointerDown={handleMapMovePointerDown}
+      onClick={(e) => e.stopPropagation()}
+      title="Drag to reposition the map"
+    />
+  );
 
   // Both corners on the edge facing away from the map are draggable (see
   // legendResizeCorners/handleLegendCornerResizePointerDown) - e.g. a

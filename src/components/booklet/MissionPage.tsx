@@ -13,13 +13,15 @@ import {
   getMapEdgeSpans,
   getMapPixelSize,
   getTileBounds,
+  legalLegendSides,
   requiredTileNames,
   resolveLegendPosition,
 } from '../map/tileDiagram';
 import { tileDisplayCode } from '../../data/tileDisplay';
 import { gameColor } from '../../data/gameColors';
 import { GAME_TABS, expansionLabelKeyFor, gameAndExpansionForTile, type AnyGameId } from '../map/useGameSelector';
-import { PAGE_PX, solveMissionLayout, type LayoutInput } from './missionLayout';
+import { PAGE_PX, PAGE_WIDTH_CM_PX, solveMissionLayout, type LayoutInput } from './missionLayout';
+import { getEditionTheme } from '../../data/editionThemes';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
 import { useColumnGaps } from './useColumnGaps';
 import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
@@ -35,27 +37,45 @@ const DIFFICULTY_KEY: Record<Difficulty, string> = {
   hard: 'mission.difficultyHard',
 };
 
+// .mission-map-section's own 10px x2 side padding (print.css) - the second
+// term contentWidthFor subtracts, after the theme's own left/right page
+// margins.
+const SECTION_SIDE_PADDING = 20;
+
 // Horizontal space the map-and-legend row must fit into: the actual CSS
 // content box of `.mission-map-section` (`.map-and-legend`'s own
 // `margin: 0 auto` centers the row *within that box*, not within `main` or
-// the page) - page CSS width minus main's 150px combined side padding
-// minus `.mission-map-section`'s own 20px combined side padding (both in
-// print.css), each page size's cm width rounded down ~1px for its
-// cm-to-px fraction:
+// the page) - page CSS width minus `main`'s own left/right padding (the
+// active EditionTheme's `pageMargins`, NOT a hardcoded per-PageSize table
+// any more - see editionThemes.ts/side-strip-ribbon.md) minus
+// `.mission-map-section`'s own 20px combined side padding.
+//
+// This used to be a hand-computed literal table (622/702), derived from the
+// SAME arithmetic below but with the pre-theme hardcoded 90/60px margins
+// baked in by hand:
 //   A4: 793.7 - 150 - 20 = 623.7 -> 622
 //   Zombicide: 872.9 - 150 - 20 = 702.9 -> 702
-// A row sized to actually fit its own container centers correctly (auto
-// margins only resolve to a nonzero value when there's leftover room -
-// a row wider than its container instead pins to the left edge and
-// overhangs the right, which is what previously left only ~9px next to
-// the .side-strip ribbon instead of clearing it). A row that fits this
-// budget inherently clears the ribbon (inner edge at pageWidth - 82.7px)
-// by >=17px, comfortably past the user's 15px minimum - no separate
-// ribbon term needs to be reserved once the container math is right.
-const CONTENT_WIDTH: Record<PageSize, number> = {
-  A4: 622,
-  Zombicide: 702,
-};
+// Deriving it from the theme's own `pageMargins` instead (rather than
+// hardcoding a second copy of 90/60 here) is what lets a future theme with
+// a differently-sized ribbon change this budget without a matching code
+// edit in this file - `pageMargins` is the one source of truth, not two
+// that could silently drift apart. PAGE_WIDTH_CM_PX (missionLayout.ts) is
+// the *fractional* cm-to-px page width, not the already-rounded PAGE_PX -
+// flooring an already-rounded value would silently lose up to ~1px of the
+// conservative slack this constant has always relied on (a row wider than
+// its own container silently breaks `margin: 0 auto` centering, pinning the
+// row to the left edge and overhanging the right - previously measured as
+// leaving only ~9px next to the .side-strip ribbon instead of the required
+// >=15px clearance). A4's derived value comes out 1px larger than the old
+// hand-tuned 622 (623) - the old worked example above already carried
+// ~1px of undocumented extra slack beyond a plain floor of the fractional
+// width; re-verified this still clears the ribbon by a comfortable margin
+// (still well past the 15px minimum) for both page sizes, so the 1px shift
+// is harmless. Zombicide's derived value (702) matches the old literal
+// exactly.
+function contentWidthFor(pageSize: PageSize, pageMargins: { left: number; right: number }): number {
+  return Math.floor(PAGE_WIDTH_CM_PX[pageSize] - pageMargins.left - pageMargins.right - SECTION_SIDE_PADDING);
+}
 
 // Generous fallback for the solver's availableHeight input during the one
 // render before useAvailableMapSectionHeight has measured anything (see
@@ -207,13 +227,33 @@ export function MissionPage({
   const effectiveDiagramRows = diagramEnabled && tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0;
 
   const edgeSpansNative = useMemo(() => getMapEdgeSpans(mission.map.tiles), [mission.map.tiles]);
+  // Which of the four sides are legal legend-attachment sides at all (see
+  // tileDiagram.ts's legalLegendSides) - threaded into useMissionLayoutEditor
+  // below so its drop zones never offer a side reached only by narrow/rotated
+  // tiles, one that resolveLegendPosition itself would never resolve 'auto'
+  // to. Same useMemo shape as edgeSpansNative right above (both are pure
+  // functions of mission.map.tiles alone).
+  const legalSides = useMemo(() => legalLegendSides(mission.map.tiles), [mission.map.tiles]);
+
+  // The active campaign edition theme's own printable margin box - the
+  // SOLE source of truth for both `.page main`'s CSS padding (via the
+  // --theme-page-margin-* custom properties BookletPreview already applies,
+  // see editionThemeCssVars) and the solver's own contentWidth/pageMargins
+  // inputs below, so auto mode and free mode can never disagree about where
+  // the printable area actually is. `campaignGame` IS the resolved theme id
+  // (see this prop's own doc comment above - BookletPreview passes
+  // `getEditionTheme(campaign.edition).id`), so this doesn't need its own
+  // prop plumbed through.
+  const pageMargins = useMemo(() => getEditionTheme(campaignGame).pageMargins, [campaignGame]);
+  const contentWidth = useMemo(() => contentWidthFor(pageSize, pageMargins), [pageSize, pageMargins]);
 
   const layoutInput = useMemo<LayoutInput>(
     () => ({
-      contentWidth: CONTENT_WIDTH[pageSize],
+      contentWidth,
       availableHeight: measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT,
       pageWidth: PAGE_PX[pageSize].width,
       pageHeight: PAGE_PX[pageSize].height,
+      pageMargins,
       mapNativeWidth: mapSize.width,
       mapNativeHeight: mapSize.height,
       legendEntryCount: effectiveEntryCount,
@@ -230,7 +270,9 @@ export function MissionPage({
       overrides: layoutOverrides,
     }),
     [
+      contentWidth,
       pageSize,
+      pageMargins,
       measuredHeight,
       mapSize.width,
       mapSize.height,
@@ -258,6 +300,7 @@ export function MissionPage({
     legendPosition,
     hasLegend,
     hasDiagram,
+    legalSides,
   });
 
   // Add-mode/selection is shared app-wide (one floating toolbar, not one
@@ -327,6 +370,53 @@ export function MissionPage({
       : null;
   const activeArtwork =
     selectedArtwork?.missionId === missionId ? (artworks.find((a) => a.id === selectedArtwork.artworkId) ?? null) : null;
+
+  // The map(+legend) block's own contents, identical whether rendered
+  // in-flow (inside .mission-map-section) or free (inside the absolutely-
+  // positioned .map-and-legend-free, a sibling of <main> - see the two
+  // `.map-and-legend` render sites below) - factored out once so the two
+  // branches can never drift apart from each other.
+  const mapAndLegendChildren = (
+    <>
+      {layout.diagramPlacement === 'beside' ? (
+        <div className="map-row">
+          <MapDiagramView
+            map={mission.map}
+            onClick={handleMapClick}
+            inlineTileDiagramRect={null}
+            displayScale={layout.mapScale}
+            resizeHandle={mapResizeHandle}
+            moveHandle={mapMoveHandle}
+            campaignGame={campaignGame}
+          />
+          <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
+        </div>
+      ) : (
+        <MapDiagramView
+          map={mission.map}
+          onClick={handleMapClick}
+          inlineTileDiagramRect={layout.inlineRect}
+          displayScale={layout.mapScale}
+          resizeHandle={mapResizeHandle}
+          moveHandle={mapMoveHandle}
+          onDiagramMovePointerDown={layout.diagramPlacement === 'inline' ? onDiagramMovePointerDown : undefined}
+          campaignGame={campaignGame}
+        />
+      )}
+      {hasLegend && (
+        <TokenLegendBox
+          tokens={mission.map.tokens}
+          position={legendPosition}
+          columns={layout.legendColumns}
+          width={layout.legendWidth}
+          height={layout.legendRenderHeight}
+          sized={layout.legendPinned}
+          alongOffset={layout.legendAlongOffset}
+          editHandles={legendEditHandles}
+        />
+      )}
+    </>
+  );
 
   return (
     <div className="mission-page-row" data-mission-id={missionId}>
@@ -423,50 +513,41 @@ export function MissionPage({
             {layout.diagramPlacement === 'above' && (
               <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
             )}
-            <div
-              className={`map-and-legend pos-${legendPosition}`}
-              style={{ marginLeft: layout.mapOffsetX, marginRight: 'auto', marginTop: 10 + layout.mapOffsetY }}
-            >
-              {layout.diagramPlacement === 'beside' ? (
-                <div className="map-row">
-                  <MapDiagramView
-                    map={mission.map}
-                    onClick={handleMapClick}
-                    inlineTileDiagramRect={null}
-                    displayScale={layout.mapScale}
-                    resizeHandle={mapResizeHandle}
-                    moveHandle={mapMoveHandle}
-                    campaignGame={campaignGame}
-                  />
-                  <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
-                </div>
-              ) : (
-                <MapDiagramView
-                  map={mission.map}
-                  onClick={handleMapClick}
-                  inlineTileDiagramRect={layout.inlineRect}
-                  displayScale={layout.mapScale}
-                  resizeHandle={mapResizeHandle}
-                  moveHandle={mapMoveHandle}
-                  onDiagramMovePointerDown={layout.diagramPlacement === 'inline' ? onDiagramMovePointerDown : undefined}
-                  campaignGame={campaignGame}
-                />
-              )}
-              {hasLegend && (
-                <TokenLegendBox
-                  tokens={mission.map.tokens}
-                  position={legendPosition}
-                  columns={layout.legendColumns}
-                  width={layout.legendWidth}
-                  alongOffset={layout.legendAlongOffset}
-                  editHandles={legendEditHandles}
-                />
-              )}
-            </div>
+            {/* Rendered in-flow (inside .mission-map-section, positioned via
+                the mapOffsetX/mapOffsetY margin - see the 'free' branch
+                below `</main>` for the alternative) whenever
+                layout.mapPlacement is 'flow' - today's only behavior for any
+                mission that has never had its map dragged fully free. */}
+            {layout.mapPlacement === 'flow' && (
+              <div
+                className={`map-and-legend pos-${legendPosition}`}
+                style={{ marginLeft: layout.mapOffsetX, marginRight: 'auto', marginTop: 10 + layout.mapOffsetY }}
+              >
+                {mapAndLegendChildren}
+              </div>
+            )}
           </div>
         </main>
 
         {dropZoneOverlay}
+
+        {/* The map(+legend) block dragged fully free of the
+            .mission-map-section flow (layout.mapPlacement === 'free', see
+            missionLayout.ts) - mirrors .tile-diagram-free below exactly:
+            positioned page-relative via inline left/top (clamped to the
+            page's own printable margin box, not raw PAGE_PX - see
+            missionLayout.ts's marginBox), a sibling of <main> instead of a
+            child of .mission-map-section. Real printed content (prints),
+            unlike the drag handles inside it - only those carry .no-print.
+            .map-and-legend itself keeps rendering unconditionally inside
+            EXACTLY ONE of the two branches (flow above, free here) - never
+            both, and never neither, since layout.mapPlacement is always
+            exactly one of 'flow'/'free'. */}
+        {layout.mapPlacement === 'free' && layout.mapPosition && (
+          <div className="map-and-legend-free" style={{ left: layout.mapPosition.x, top: layout.mapPosition.y }}>
+            <div className={`map-and-legend pos-${legendPosition}`}>{mapAndLegendChildren}</div>
+          </div>
+        )}
 
         {layout.diagramPlacement === 'free' && layout.diagramPosition && (
           <div className="tile-diagram-free" style={{ left: layout.diagramPosition.x, top: layout.diagramPosition.y }}>

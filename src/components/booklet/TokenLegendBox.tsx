@@ -9,6 +9,8 @@ export function TokenLegendBox({
   position,
   columns,
   width,
+  height,
+  sized,
   alongOffset,
   editHandles,
 }: {
@@ -28,8 +30,38 @@ export function TokenLegendBox({
    * an under-estimate), so forcing an explicit width there would render
    * visibly too wide; fit-content renders the box at its true content size
    * instead. A top/bottom legend's width is always solver-computed and
-   * always passed explicitly (see LayoutResult.legendWidth). */
+   * always passed explicitly (see LayoutResult.legendWidth). Once the
+   * legend carries a WIDTH override this over-estimate concern no longer
+   * applies (resolveLegendGrid's free-sizing path returns the exact dragged
+   * px, not a quantized estimate) - see LayoutResult.legendWidth's own doc
+   * comment. */
   width: number | undefined;
+  /** Explicit inline height, mirroring `width` - undefined for an
+   * un-overridden legend (CSS content sizes the box, exactly as before this
+   * prop existed), non-undefined only once the legend carries a size
+   * override (see missionLayout.ts's LayoutResult.legendRenderHeight). Free
+   * (continuous) sizing means there's no grid to quantize into any more, so
+   * unlike `width` there is no over-estimate concern to work around here -
+   * this is always the exact dragged px when present. */
+  height: number | undefined;
+  /** True once the legend carries a real size OVERRIDE on either axis
+   * (LayoutResult.legendPinned) - i.e. the user has actually dragged a
+   * resize grip. Switches .token-legend-grid's packing from CSS's default
+   * stretch-to-fill (right for an un-resized legend, which always renders at
+   * exactly its content size) to pack-at-the-start-and-leave-blank-space
+   * (print.css's `.sized` rule), which is what the user asked for once
+   * they've dragged the box bigger than its content needs.
+   *
+   * DELIBERATELY a separate prop rather than derived from `width !==
+   * undefined || height !== undefined` here. That derivation looks
+   * equivalent and is not: a TOP/BOTTOM legend's `width` is ALWAYS passed
+   * explicitly, override or not (see LayoutResult.legendWidth), so it made
+   * every auto-sized horizontal legend `sized` too - silently swapping its
+   * grid tracks from `minmax(70px, 1fr)` to a fixed 70px and re-packing its
+   * items on every existing mission that has never been resized at all. Auto
+   * legends must render byte-identically; only a real override may change
+   * how the box packs. */
+  sized: boolean;
   /** Px distance slid along the map's edge this legend is attached to, from
    * that edge's own start bound (see missionLayout.ts's legendAlongOffset)
    * - a side legend slides vertically (marginTop), a top/bottom legend
@@ -52,13 +84,21 @@ export function TokenLegendBox({
 
   return (
     <div
-      className={`token-legend pos-${position}`}
-      style={{ ...(width !== undefined ? { width } : undefined), ...alongStyle }}
+      className={`token-legend pos-${position}${sized ? ' sized' : ''}`}
+      style={{
+        ...(width !== undefined ? { width } : undefined),
+        ...(height !== undefined ? { height } : undefined),
+        ...alongStyle,
+      }}
     >
       <div className="token-legend-strip" aria-hidden="true" />
       <div
         className="token-legend-grid"
-        style={{ gridTemplateColumns: `repeat(${columns}, ${isHorizontal ? 'minmax(70px, 1fr)' : 'auto'})` }}
+        style={{
+          gridTemplateColumns: isHorizontal
+            ? `repeat(${columns}, ${sized ? '70px' : 'minmax(70px, 1fr)'})`
+            : `repeat(${columns}, auto)`,
+        }}
       >
         {entries.map(([tokenName, count]) => {
           const label = tokenDisplayName(tokenName, t);

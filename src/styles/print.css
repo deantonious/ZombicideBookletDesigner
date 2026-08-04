@@ -42,18 +42,42 @@
 .page main {
     display: flex;
     flex-direction: column;
-    padding: 120px 90px 40px 60px;
+    /* Per-edition-theme margin box (editionThemes.ts's `pageMargins`), NOT a
+       plain literal any more - the var()'s own fallback is exactly today's
+       hardcoded value, so an old build / a theme that never set these still
+       renders identically. missionLayout.ts's solver reads the SAME
+       `pageMargins` numbers (not a second hand-copied constant) to size
+       CONTENT_WIDTH and to clamp a freely-dragged map(+legend) block or
+       required-tiles diagram - see side-strip-ribbon.md. */
+    padding: var(--theme-page-margin-top, 120px) var(--theme-page-margin-right, 90px) var(--theme-page-margin-bottom, 40px) var(--theme-page-margin-left, 60px);
     font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
     font-weight: 300;
     outline: none;
     border: none;
-    /* Stacked above .background-stain (z-index 1) so mission text is never
-       hidden behind a stain that happens to land under it. pointer-events
-       is turned off so this (mostly-empty, purely visual) box doesn't also
-       swallow clicks meant for a stain underneath - only the map diagram
-       below actually needs to be clickable, so it opts back in. */
+    /* Stacked above .background-stain/.placed-artwork (z-index 1) so mission
+       text is never hidden behind a stain/artwork that happens to land
+       under it. pointer-events is turned off so this (mostly-empty, purely
+       visual) box doesn't also swallow clicks meant for something
+       underneath - only the map diagram/legend/tile-diagram below actually
+       need to be clickable, so they opt back in.
+       z-index 2 -> 3 (the map-paints-in-front-of-everything change): this
+       has to beat .tile-diagram-free (z-index 2, a FREELY-dragged
+       required-tiles diagram, a sibling of main) so the in-flow map
+       (nested inside main, and therefore unable to out-stack a sibling of
+       main on its own no matter what z-index .map-diagram itself carries)
+       can paint over it. Accepted, deliberate trade recorded here rather
+       than silently: this also puts a freely-dragged tile diagram BEHIND
+       the mission text columns, where it used to paint in front of them -
+       the two outcomes can't both hold without portalling the in-flow map
+       block out of main entirely, out of scope for this change. The single
+       knob to revert just this trade is .tile-diagram-free's own z-index
+       (2 -> 4, restoring today's diagram-in-front behavior at the cost of
+       the diagram covering the in-flow map again) - see
+       legend-layout-editor.md's stacking section for the full ladder:
+       .background-stain/.placed-artwork (1) < .tile-diagram-free (2) <
+       .page main (3, this rule) < .map-and-legend-free (4). */
     position: relative;
-    z-index: 2;
+    z-index: 3;
     pointer-events: none;
 }
 
@@ -236,6 +260,80 @@
     position: relative;
 }
 
+/* The map(+legend) block dragged free of .mission-map-section's flow
+   entirely (missionLayout.ts's mapPlacement 'free', MissionLayoutEditor.tsx's
+   handleMapMovePointerDown) - mirrors .tile-diagram-free exactly: positioned
+   page-relative via inline left/top (clamped to the theme's own margin box,
+   see editionThemes.ts's pageMargins), same convention as the blood-stain/
+   artwork/diagram overlays. Real printed content (prints), unlike the drag
+   handles inside it - only those carry .no-print.
+   z-index 1 -> 4 (the map-paints-in-front-of-everything change, see .page
+   main's own comment above for the full ladder): this is the TOP of the
+   ladder, deliberately - a freely-placed map+legend block used to render at
+   z-index 1, BELOW .page main (z-index 2/3), so it printed BEHIND the
+   mission text it had just been dragged on top of. That was the actual bug
+   report this change fixes; 4 beats every other painted layer on the page
+   (.background-stain/.placed-artwork at 1, .tile-diagram-free at 2, .page
+   main at 3). .map-and-legend's own in-flow z-index:1 (below) is unrelated -
+   it only has to beat the mission-text columns it's a DOM-order sibling of
+   within main, a much lower bar than this free wrapper's, which is a
+   sibling of main itself and has to out-rank main's own stacking context
+   entirely. */
+.map-and-legend-free {
+    position: absolute;
+    z-index: 4;
+    pointer-events: auto;
+}
+
+/* Unlike the flow case (a marginLeft/marginTop inline style computed from
+   mapOffsetX/mapOffsetY - see MissionPage.tsx), the free wrapper's own
+   left/top fully own this block's position - the auto margin centering
+   .map-and-legend otherwise gets from the base rule below would double up
+   with it (and, for a side legend, mis-center the row within a box now
+   sized to content, not a row). */
+.map-and-legend-free .map-and-legend {
+    margin: 0;
+}
+
+/* Everything below re-states rules this subtree would otherwise inherit from
+   `.page main ...`, which no longer match it: .map-and-legend-free is a
+   SIBLING of <main>, not a descendant. Exact same reason - and exact same
+   shape - as `.tile-diagram-free .tile-diagram` further down; read that
+   rule's comment too. DON'T "de-duplicate" these back into the `.page main`
+   block: the whole point is that this subtree sits outside it.
+
+   The bug this fixes, reported live: `.token-legend` gets `position:
+   relative` ONLY from `.page main .token-legend`, and that is what makes it
+   the containing block for its own absolutely-positioned .layout-handle
+   children (the two corner resize grips at -6px outside each corner, and the
+   move icon at left/top:50%). Without it those children resolved against
+   .map-and-legend instead - so the legend's resize grips rendered on the
+   whole BLOCK's corners and its drag icon landed in the 10px gap between the
+   map and the legend, reported as "the resize and drag is bugged on the
+   legend taking the map too and not in the borders of the legend". One
+   missing declaration, both symptoms. */
+.map-and-legend-free .token-legend,
+.map-and-legend-free .tile-diagram {
+    pointer-events: auto;
+    position: relative;
+}
+
+.map-and-legend-free .map-diagram.clickable,
+.map-and-legend-free .map-diagram-placeholder {
+    pointer-events: auto;
+}
+
+/* `.page` itself sets no font-family - only `.page main` does - so a free
+   block would otherwise render its text in the browser default instead of
+   the theme's own face, differing visibly from the identical in-flow block.
+   Mirrors `.page main`'s two typography declarations exactly (the rest of
+   that rule - flex/padding/outline - is about main's own box and correctly
+   does NOT apply here). */
+.map-and-legend-free {
+    font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
+    font-weight: 300;
+}
+
 /* Houses the required-tiles diagram inside an irregular map's own empty
    cells (see getInlineTileDiagramRect) instead of stacking it above the
    map as its own block - only used when it actually fits there. */
@@ -364,6 +462,16 @@
 .map-diagram {
     text-align: center;
     position: relative;
+    /* Beats .token-legend within the same .map-and-legend flex row/column:
+       .token-legend is the LATER DOM sibling (see MissionPage.tsx's
+       mapAndLegendChildren - MapDiagramView then TokenLegendBox, always in
+       that order), so without an explicit z-index here it would win any
+       pixel the two happen to overlap by plain DOM-order painting. The user
+       asked for the map to paint in front of everything on the page - see
+       the z-index ladder on .page/.page main/.map-and-legend-free below for
+       the rest of that ladder; this is the one step of it that lives inside
+       the block rather than at the .page level. */
+    z-index: 1;
 }
 
 .map-diagram.clickable {
@@ -716,6 +824,44 @@
     grid-auto-rows: min-content;
     gap: 2px 5px;
     padding: 4px;
+}
+
+/* A freely-resized legend (TokenLegendBox's `sized` class, set once EITHER
+   axis carries a manual override - see missionLayout.ts's LayoutResult.
+   legendWidth/legendRenderHeight) renders at the exact px the user dragged
+   to, which can be bigger than its icons need on either axis. The user's
+   own ask was blank space with icons packed at the start, NOT stretched or
+   centered - two separate stretch mechanisms have to be defeated to get
+   that:
+   - `flex: 1` makes THIS element (a flex item of .token-legend, whose
+     flex-direction is row/row-reverse for a side legend or column/
+     column-reverse for a top/bottom one - see the "row/column scheme is
+     symmetric" note in legend-layout-editor.md) grow to fill .token-legend's
+     own AWAY-axis size instead of sizing to its own content only - without
+     this, a legend dragged wider/taller than its content would just leave
+     the extra space as an unfilled gap OUTSIDE this element instead of
+     inside it, and the packed-icons-plus-blank-space effect below would
+     never have anywhere to render.
+   - `align-content`/`justify-content: start` stop the GRID's own row/column
+     tracks from consuming that newly-available box space themselves. Grid's
+     default ('normal') behaves as an implicit stretch for any axis whose
+     track sizing function is 'auto' or unconstrained - a side legend's
+     columns are `repeat(columns, auto)` (see TokenLegendBox.tsx), which
+     qualifies, so without `justify-content: start` here the columns would
+     silently spread out to fill the extra AWAY-axis width instead of
+     staying packed at their natural size. `align-content: start` is the
+     ALONG-axis (row-track) mirror of the same fix - `grid-auto-rows:
+     min-content` isn't itself stretch-eligible, but this is kept for the
+     ALONG axis being over-provisioned too (e.g. a height dragged well past
+     legendMinHeight while still under legendMaxHeightBound) and for the
+     horizontal-legend's own within-the-grid row growth, the same reasoning
+     mirrored onto the other axis.
+   Un-sized (auto) legends get none of this - .token-legend-grid still packs
+   at its default (content-sized) box exactly as it always has. */
+.token-legend.sized .token-legend-grid {
+    flex: 1;
+    align-content: start;
+    justify-content: start;
 }
 
 .token-legend-item {

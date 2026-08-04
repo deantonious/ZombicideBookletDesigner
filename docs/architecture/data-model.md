@@ -12,7 +12,9 @@ same mission objects, so they never drift out of sync with each other.
 `schemaVersion` has never been bumped even though fields were added/removed
 during development (e.g. `includeBoxInsertPage` was added then later
 removed entirely; `legendPosition` was added later still; `Mission.artworks`
-and `Campaign.customArtworks` later still) —
+and `Campaign.customArtworks` later still; `Mission.layout.mapPosition`
+later still, mirroring `diagramPosition`'s existing tolerance — see
+`legend-layout-editor.md`'s "Map free placement" section) —
 `importExport.ts` does a loose cast, not strict schema validation, so
 stray/missing keys in an old exported JSON are silently tolerated. Any code
 reading a field added after the initial release must treat it as possibly

@@ -324,17 +324,74 @@ export function getMapEdgeSpans(tiles: PlacedTile[], gridSize = GRID_SIZE): Reco
   };
 }
 
+/** All four MapSide values, in the same top/right/bottom/left order every
+ * other per-side loop in this file already uses. */
+const ALL_SIDES: MapSide[] = ['top', 'right', 'bottom', 'left'];
+
+// Float tolerance for legalLegendSides' `length >= gridSize` check - toSpan
+// (getMapEdgeSpans, above) is integer-first specifically so exact equality
+// holds for an ordinary tile grid ((3 * 128) / 3 === 128 exactly, not
+// 127.99999999999999), but this guards against float drift rather than
+// depending on that holding for every possible caller-supplied gridSize.
+const LEGAL_SIDE_EPS = 0.01;
+
 /**
- * Resolves 'auto' down to a concrete side. Explicit (non-auto) choices
- * pass through unchanged. `position` accepts undefined defensively -
+ * Which of the map's four sides are legal legend-ATTACHMENT sides at all - a
+ * side whose edge-flush span (getMapEdgeSpans, above) is shorter than one
+ * full grid cell is not a legal side for the legend to sit against, full
+ * stop, regardless of what resolveLegendPosition's aspect-ratio/longest-span
+ * logic would otherwise pick. `EDGE_FLUSH_SLACK_SUBCELLS` already lets a
+ * side reached by one narrow/rotated tile alongside full-size neighbors
+ * still count as a full GRID_SIZE-long run (see that constant's own doc
+ * comment), so a side that still fails this check is one reached ONLY by
+ * narrow/rotated tiles with no full-size neighbor at all to rescue it - the
+ * Western "train car" tile sitting by itself is the motivating case (see
+ * multi-game-tile-catalog.md) - genuinely too short a run to hang a legend
+ * box alongside.
+ *
+ * Two deliberate fallbacks, both returning ALL four sides so the legend is
+ * never left with nowhere legal to attach: an EMPTY map (all-zero spans,
+ * matching solveMissionLayout's own full-extent fallback for that same
+ * case - see missionLayout.ts's `spanFallbackNative`), and the case where
+ * the filter would otherwise leave NOTHING legal (every side reached solely
+ * by narrow tiles) - a legend has to render somewhere even then, and "no
+ * legal side" would leave resolveLegendPosition with no candidate to fall
+ * back to at all.
+ */
+export function legalLegendSides(tiles: PlacedTile[], gridSize = GRID_SIZE): MapSide[] {
+  const spans = getMapEdgeSpans(tiles, gridSize);
+  const isEmptyMap = ALL_SIDES.every((side) => spans[side].length === 0);
+  if (isEmptyMap) return ALL_SIDES;
+  const legal = ALL_SIDES.filter((side) => spans[side].length >= gridSize - LEGAL_SIDE_EPS);
+  return legal.length > 0 ? legal : ALL_SIDES;
+}
+
+/**
+ * Resolves 'auto' down to a concrete side, restricted to `legalLegendSides`
+ * (above) - a side whose edge-flush span is shorter than one tile is never a
+ * candidate, explicit or auto. `position` accepts undefined defensively -
  * older exported campaigns predate this field and importExport.ts does a
  * loose cast rather than strict schema validation (see CLAUDE.md), so it
  * can be missing on data loaded from disk.
  *
+ * An EXPLICIT (non-auto) position that is still legal passes through
+ * unchanged, as always. An explicit position that is NOT (or no longer)
+ * legal - a map edited after the legend was already placed against a side
+ * that's since lost its edge-flush tiles - falls through to the auto
+ * resolution below instead of passing straight through: a REVERSAL of this
+ * function's earlier behavior, where an explicit choice was never
+ * second-guessed regardless of what the map actually looked like.
+ *
  * For a solid rectangular layout (every cell in the bounds is occupied),
  * this is just aspect ratio: wider-than-tall puts the legend below it
  * rather than squeezing a narrow column next to a wide map, everything
- * else defaults to the right.
+ * else defaults to the right. (In practice every side of a genuinely solid
+ * rectangle is always legal - a bounding box at least 1 cell deep already
+ * gives every side a full GRID_SIZE run - but the preferred side is still
+ * checked against the legal set before being returned, for the same
+ * degenerate all-narrow-tiles reason legalLegendSides' own fallback exists;
+ * if it somehow isn't legal, this falls through to the longest-span search
+ * below rather than forcing an illegal side.)
  *
  * For an irregular layout (gaps in the bounding rectangle - an L-shape, a
  * staircase/pyramid, etc.), aspect ratio of the *bounding box* is the
@@ -343,19 +400,21 @@ export function getMapEdgeSpans(tiles: PlacedTile[], gridSize = GRID_SIZE): Reco
  * the top and a full 3-long column down the left, so the legend belongs
  * flush against whichever of those actually has tiles the whole way
  * along it. This is decided from getMapEdgeSpans (above): the side whose
- * span is longest wins - a longer span means a legend attached there can
- * run alongside more of the map's own silhouette without overhanging
- * empty space. Ties are broken left/right over top/bottom first (matching
- * the preference for a solid rectangle, and settling the "3x3 pyramid"
- * tie the same way the old row/column-run implementation did), then right
- * over left, then bottom over top - an arbitrary but fixed choice, since a
- * true 4-way tie has no principled winner.
+ * span is longest wins, among LEGAL sides only - a longer span means a
+ * legend attached there can run alongside more of the map's own silhouette
+ * without overhanging empty space. Ties are broken left/right over
+ * top/bottom first (matching the preference for a solid rectangle, and
+ * settling the "3x3 pyramid" tie the same way the old row/column-run
+ * implementation did), then right over left, then bottom over top - an
+ * arbitrary but fixed choice, since a true 4-way tie has no principled
+ * winner.
  */
 export function resolveLegendPosition(
   position: LegendPosition | undefined,
   tiles: PlacedTile[],
 ): Exclude<LegendPosition, 'auto'> {
-  if (position && position !== 'auto') return position;
+  const legalSides = legalLegendSides(tiles);
+  if (position && position !== 'auto' && legalSides.includes(position)) return position;
   const bounds = getTileBounds(tiles);
   if (!bounds) return 'right';
   const { minX, minY, maxX, maxY } = bounds;
@@ -364,23 +423,30 @@ export function resolveLegendPosition(
 
   const cells = new Set(tiles.map((t) => `${t.gridX},${t.gridY}`));
   if (cells.size === widthCells * heightCells) {
-    return widthCells > heightCells ? 'bottom' : 'right';
+    const preferred: MapSide = widthCells > heightCells ? 'bottom' : 'right';
+    if (legalSides.includes(preferred)) return preferred;
+    // Degenerate case (see this function's own doc comment): a "solid"
+    // layout whose preferred side is nonetheless illegal - fall through to
+    // the general longest-span search below rather than returning it anyway.
   }
 
   // Ascending tie-break preference: top loses to everything, bottom beats
   // top, left beats top/bottom, right beats everything else.
   const TIE_BREAK_PRIORITY: Record<MapSide, number> = { top: 0, bottom: 1, left: 2, right: 3 };
   const spans = getMapEdgeSpans(tiles);
-  let best: MapSide = 'right';
+  let best: MapSide | null = null;
   let bestLength = -Infinity;
-  for (const side of ['top', 'right', 'bottom', 'left'] as MapSide[]) {
+  for (const side of legalSides) {
     const { length } = spans[side];
-    if (length > bestLength || (length === bestLength && TIE_BREAK_PRIORITY[side] > TIE_BREAK_PRIORITY[best])) {
+    if (best === null || length > bestLength || (length === bestLength && TIE_BREAK_PRIORITY[side] > TIE_BREAK_PRIORITY[best])) {
       bestLength = length;
       best = side;
     }
   }
-  return best;
+  // legalSides is never empty (legalLegendSides' own fallback guarantees at
+  // least one side), so best is never actually null here - the ?? is a type
+  // narrowing formality, not a reachable runtime fallback.
+  return best ?? 'right';
 }
 
 /**

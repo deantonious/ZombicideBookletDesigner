@@ -126,8 +126,8 @@ function originOf(mapSection: HTMLElement): number {
 // A column's real TEXT right edge - its own box's right edge minus its own
 // padding-right (`.page .column`'s 10px, see print.css) - not the raw box
 // edge: the padding itself holds no text, so a block that only overlaps the
-// padding overlaps no content (see missionLayout.ts's gapAbove for the bug
-// this distinction fixes).
+// padding overlaps no content (see missionLayout.ts's BlockObstacle for the
+// bug this distinction fixes).
 function textRightOf(column: HTMLElement, origin: number): number {
   const paddingRight = parseFloat(getComputedStyle(column).paddingRight) || 0;
   return Math.round(column.getBoundingClientRect().right - paddingRight - origin);

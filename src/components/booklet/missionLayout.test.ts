@@ -1,6 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { MAP_LEGEND_GAP, SECTION_VERTICAL_CHROME, solveLegendBox, solveMissionLayout, type LayoutInput } from './missionLayout';
-import type { EdgeSpan, MapSide } from '../map/tileDiagram';
+import {
+  blockYMinAt,
+  COLUMN_WIDTH,
+  ITEM_ROW_HEIGHT,
+  LEGEND_CHROME_WIDTH,
+  MAP_LEGEND_GAP,
+  resolveBlockOffset,
+  SECTION_VERTICAL_CHROME,
+  solveLegendBox,
+  solveMissionLayout,
+  type BlockFreeSpace,
+  type LayoutInput,
+} from './missionLayout';
+import { TILE_DIAGRAM_CHIP_PX, type EdgeSpan, type MapSide } from '../map/tileDiagram';
 
 /** All four sides fully edge-flush, matching a solid rectangular map -
  * width/height here are NATIVE px (same axis convention as
@@ -14,12 +26,20 @@ function fullSpans(width: number, height: number): Record<MapSide, EdgeSpan> {
   };
 }
 
+// Matches today's real .page main padding (print.css / editionThemes.ts's
+// zombicide2e theme) - used as the default so any test that doesn't care
+// about margins gets realistic numbers; tests that specifically exercise
+// the margin-box clamp override this with a deliberately different set of
+// values to prove the clamp is data-driven, not hardcoded.
+const DEFAULT_PAGE_MARGINS = { top: 120, right: 90, bottom: 40, left: 60 };
+
 function baseInput(overrides: Partial<LayoutInput> = {}): LayoutInput {
   return {
     contentWidth: 644,
     availableHeight: 800,
     pageWidth: 794,
     pageHeight: 1123,
+    pageMargins: DEFAULT_PAGE_MARGINS,
     mapNativeWidth: 640,
     mapNativeHeight: 640,
     legendEntryCount: 0,
@@ -358,14 +378,69 @@ describe('legend span enforcement (edgeSpans cap the along-axis extent, not the 
     expect(result.legendAlongOffsetMin).toBe(result.edgeSpans.right.start);
   });
 
-  it('clamps an oversized legendHeight override to the span, not the (much taller) mapHeight', () => {
+  it('an explicit legendHeight override PINS the legend (legendPinned true) but STILL stays within the attached span', () => {
+    // Setting ANY size override makes the legend pinned (missionLayout.ts's
+    // legendPinned) - `pinnedLegendBox`/the scan itself still treat it as a
+    // fixed box (see the SCAN vs RENDER split in missionLayout.ts), but the
+    // POST-SOLVE bound exposed here (legendMaxHeightBound) goes through the
+    // exact same resolvedLegendAlongLimit span cap as an un-pinned legend -
+    // "legend movement and sizing should always be limited to the map
+    // edges," pinned or not (see legend-layout-editor.md). An absurdly large
+    // requested legendHeight (100000) is therefore clamped back down to
+    // (at most, once any away-room yield is accounted for) the map's own
+    // edge span, not the page's own room.
     const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendHeight: 100000 } }));
-    expect(result.legendMaxHeightBound).toBe(result.edgeSpans.right.length);
-    expect(result.legendMaxHeightBound).toBeLessThan(result.mapHeight);
+    expect(result.legendPinned).toBe(true);
+    expect(result.legendMaxHeightBound).toBeLessThanOrEqual(result.edgeSpans.right.length + 1);
+    expect(result.legendHeight).toBeLessThanOrEqual(result.edgeSpans.right.length + 1);
   });
 
-  it('still keeps the rendered legend within the span when legendWidth is squeezed down to a single column', () => {
+  it('a squeezed-width override shrinks all the way to ONE item column, overhanging the span when the map is pinned and cannot grow to cover it', () => {
+    // BEHAVIOR CHANGE, and a deliberate reversal of what this test used to
+    // assert. It previously clamped a squeezed `legendWidth` UP to whatever
+    // column count kept the legend's rows within the attached span, on the
+    // "legend movement and sizing should always be limited to the map edges"
+    // rule. That floor turned out to be unusable in practice and the user
+    // overruled it directly: "once the legend is resized it clips to the
+    // corner and does not allow to shrink it to 1 item column or row." The
+    // floor was derived from the map's CURRENT scaled span, and the map
+    // shrinks precisely BECAUSE the legend was widened - so it rose as a
+    // consequence of the user's own drag and never came back down.
+    //
+    // The span rule is NOT abandoned; its enforcement moved. Instead of
+    // refusing the shrink, the MAP grows to cover the now-taller legend -
+    // `legendFloorScale`/`sFloor` floor mapScale at exactly the scale whose
+    // scaled span equals the legend's along-extent. THIS fixture is the
+    // narrow corner where that cannot work: `mapScale: 1` is explicitly
+    // pinned AND the attached span is a deliberately tiny 128px of a 640px
+    // map, so covering a 1-column/6-entry (456px) legend would need
+    // mapScale 3.56, far past what the page can hold - the all-or-nothing
+    // rule drops the floor entirely and the legend honestly overhangs.
+    // Refusing the user's drag outright is the one option that is NOT on the
+    // table any more.
     const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendWidth: 1 } }));
+    expect(result.legendPinned).toBe(true);
+    // Exactly one item column - the floor is a fact about the legend's own
+    // content, never about how much room the map is currently occupying.
+    expect(result.legendColumns).toBe(1);
+    expect(result.legendMinWidth).toBe(LEGEND_CHROME_WIDTH + COLUMN_WIDTH);
+    // ...and the height is that one column's honest content height, which
+    // here genuinely exceeds the span (see above for why that is correct).
+    expect(result.legendHeight).toBe(6 * ITEM_ROW_HEIGHT);
+    expect(result.legendHeight).toBeGreaterThan(result.edgeSpans.right.length);
+  });
+
+  it('the map GROWS to keep a shrunk-to-one-column legend within the span whenever the page can afford it', () => {
+    // The other side of the test above - the ordinary case, and the reason
+    // "never overrun the map" still holds in real use. Same squeezed
+    // legendWidth: 1 request, but with no mapScale override pinning the map
+    // and a full-length attached span, so sFloor is satisfiable and the map
+    // simply grows until its own edge covers the legend.
+    const result = solveMissionLayout(
+      baseInput({ legendEntryCount: 5, legendPosition: 'right', overrides: { legendWidth: 1 } }),
+    );
+    expect(result.legendColumns).toBe(1);
+    expect(result.legendHeight).toBe(5 * ITEM_ROW_HEIGHT);
     expect(result.legendHeight).toBeLessThanOrEqual(result.edgeSpans.right.length + 1);
   });
 
@@ -1182,5 +1257,881 @@ describe('Bug A regression: measuredLegendAlong clamps legendAlongOffsetMax agai
       expect(result.legendHeight).toBe(withoutMeasurement.legendHeight);
       expect(result.legendColumns).toBe(withoutMeasurement.legendColumns);
     }
+  });
+});
+
+describe('legend pinning (moving/resizing the map leaves an already-sized legend alone)', () => {
+  const entryCount = 8;
+  const shared: Partial<LayoutInput> = {
+    contentWidth: 2000,
+    availableHeight: 2000,
+    mapNativeWidth: 640,
+    mapNativeHeight: 640,
+    legendPosition: 'right',
+    legendEntryCount: entryCount,
+    edgeSpansNative: fullSpans(640, 640),
+  };
+
+  it('an un-pinned (auto) legend still recolumns as mapScale changes - pre-existing behavior, unaffected', () => {
+    const big = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1 } }));
+    const small = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 0.3 } }));
+    expect(big.legendPinned).toBe(false);
+    expect(small.legendPinned).toBe(false);
+    expect(small.legendColumns).not.toBe(big.legendColumns);
+    expect(small.legendHeight).not.toBe(big.legendHeight);
+  });
+
+  it('resizing the map (mapScale override) leaves an already-pinned legend untouched, AS LONG AS the new edge span still fits it', () => {
+    // Capture the auto grid at scale 1 (as MissionLayoutEditor's map-resize
+    // handler does at pointerdown) and pin the legend to it, then shrink the
+    // map only MODESTLY via a further mapScale override - the pinned height
+    // (608, unchanged since entryCount/span didn't change) still comfortably
+    // fits within the new (slightly shorter) edge span, so it renders
+    // byte-identical to how it looked the instant it was pinned. This is the
+    // part of "pinning" that survives the legend-always-within-the-map-edges
+    // revert (see the next test for the part that doesn't).
+    const autoAtScale1 = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1 } }));
+    const pinnedThenModestlyShrunk = solveMissionLayout(
+      baseInput({ ...shared, overrides: { mapScale: 0.98, legendHeight: autoAtScale1.legendHeight } }),
+    );
+    expect(pinnedThenModestlyShrunk.legendPinned).toBe(true);
+    expect(pinnedThenModestlyShrunk.legendHeight).toBe(autoAtScale1.legendHeight);
+    expect(pinnedThenModestlyShrunk.legendColumns).toBe(autoAtScale1.legendColumns);
+  });
+
+  it('resizing the map DRASTICALLY no longer re-clamps an already-pinned legend - the MAP is clamped up to the legend\'s own floor instead (REVERSED)', () => {
+    // REVERSAL, recorded plainly per this codebase's own convention of
+    // documenting reversals rather than silently rewriting history: this
+    // test used to assert that drastically shrinking the map (via a
+    // mapScale override) pulled an already-pinned legend's rendered height
+    // back DOWN to fit the new, shorter edge span - "legend movement and
+    // sizing should always be limited to the map edges," pinned or not (see
+    // legend-layout-editor.md's pinning section, and legend-sizing.md's
+    // along-axis-cap section). That was deliberate and correct at the time,
+    // but it meant a manual MAP resize could still visibly shrink/re-column
+    // an already-pinned legend under the user's hand - a narrower
+    // reincarnation of the exact "legend flashes/reflows while you resize
+    // the map" bug the pinning machinery was originally built to stop (see
+    // legend-layout-editor.md's header section). The user asked for the
+    // OPPOSITE trade instead: only a manual resize of a THING changes THAT
+    // thing's size - so now the MAP refuses to shrink below the scale at
+    // which the attached edge's own span would re-clamp the pinned legend
+    // smaller than it was pinned to (missionLayout.ts's
+    // `legendFloorScale`/`sFloor` - see that file's own comments for the
+    // proof this can't reopen the original scan-time feedback-loop bug).
+    //
+    // So: requesting mapScale 0.3 on a legend pinned to the auto-at-scale-1
+    // height (608px) no longer renders at 0.3 at all - it's clamped UP to
+    // minMapScale (the exported sFloor, here 608/640 = 0.95), and the
+    // legend's height/columns/width stay BYTE-IDENTICAL to what they were
+    // pinned to, never re-clamped down. `legendPinned` still does its other,
+    // unchanged job too: the pinned legend's grid is untouched throughout,
+    // exactly as before this test's own rewrite.
+    const autoAtScale1 = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1 } }));
+    const pinnedThenDrasticallyShrunk = solveMissionLayout(
+      baseInput({ ...shared, overrides: { mapScale: 0.3, legendHeight: autoAtScale1.legendHeight } }),
+    );
+    expect(pinnedThenDrasticallyShrunk.legendPinned).toBe(true);
+    // Clamped UP to the floor, not honored at the requested (smaller) 0.3.
+    expect(pinnedThenDrasticallyShrunk.mapScale).toBeGreaterThan(0.3);
+    expect(pinnedThenDrasticallyShrunk.mapScale).toBe(pinnedThenDrasticallyShrunk.minMapScale);
+    expect(pinnedThenDrasticallyShrunk.minMapScale).toBeCloseTo(autoAtScale1.legendHeight / shared.mapNativeHeight!, 5);
+    // The legend itself never moved - byte-identical to what it was pinned to.
+    expect(pinnedThenDrasticallyShrunk.legendHeight).toBe(autoAtScale1.legendHeight);
+    expect(pinnedThenDrasticallyShrunk.legendColumns).toBe(autoAtScale1.legendColumns);
+    expect(pinnedThenDrasticallyShrunk.legendWidth).toBe(autoAtScale1.legendWidth);
+  });
+
+  it('moving the map (offset only, no scale change) never touches a pinned legend\'s size either', () => {
+    const pinned = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 0.5, legendHeight: 300 } }));
+    const movedToo = solveMissionLayout(
+      baseInput({ ...shared, overrides: { mapScale: 0.5, legendHeight: 300, mapOffsetX: 40, mapOffsetY: 40 } }),
+    );
+    expect(movedToo.legendColumns).toBe(pinned.legendColumns);
+    expect(movedToo.legendHeight).toBe(pinned.legendHeight);
+    expect(movedToo.legendWidth).toBe(pinned.legendWidth);
+  });
+
+  it('an EXPLICITLY set map scale is not perturbed by modestly resizing an already-pinned legend', () => {
+    // Once the user has manually resized the map (overrides.mapScale set),
+    // that chosen size is honored exactly as long as it still fits - a
+    // later, modest legend resize (still comfortably within maxMapScale)
+    // must not silently perturb it.
+    const a = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendHeight: 200 } }));
+    const b = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendHeight: 400 } }));
+    expect(a.mapScale).toBe(1);
+    expect(b.mapScale).toBe(1);
+    expect(a.mapWidth).toBe(b.mapWidth);
+  });
+
+  it('a still-AUTO map (never manually resized) shrinks only as much as needed to keep a much-wider pinned legend from overflowing the page', () => {
+    // This is NOT "the map auto-resizes when the legend is dragged" (the
+    // behavior being removed) - it's the pre-existing "never produce an
+    // impossible/overflowing layout" guarantee (see solveMissionLayout's
+    // own header comment on overrides being "clamped on read") now also
+    // applying to a legend that has become a fixed size: since the pinned
+    // footprint no longer depends on mapScale at all, there is no feedback
+    // loop (the thing "the map always wins" was invented to prevent, see
+    // the postage-stamp-map regression above) - just a one-time budget
+    // check, the same as accounting for any other fixed-size neighbor.
+    const tight = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 2000,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendPosition: 'right',
+        legendEntryCount: 4,
+        edgeSpansNative: fullSpans(640, 640),
+        overrides: { legendWidth: 500, legendHeight: 200 },
+      }),
+    );
+    expect(tight.legendPinned).toBe(true);
+    expect(tight.mapWidth + MAP_LEGEND_GAP + (tight.legendWidth ?? 0)).toBeLessThanOrEqual(701);
+  });
+
+  it('maxMapScale (the resize grip ceiling) reserves room for a pinned legend\'s FIXED width - a wider pinned legend lowers the ceiling', () => {
+    const withWideLegend = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 2000,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendPosition: 'right',
+        legendEntryCount: 4,
+        edgeSpansNative: fullSpans(640, 640),
+        overrides: { legendWidth: 500, legendHeight: 200 },
+      }),
+    );
+    const withNarrowLegend = solveMissionLayout(
+      baseInput({
+        contentWidth: 700,
+        availableHeight: 2000,
+        mapNativeWidth: 640,
+        mapNativeHeight: 640,
+        legendPosition: 'right',
+        legendEntryCount: 4,
+        edgeSpansNative: fullSpans(640, 640),
+        overrides: { legendWidth: 130, legendHeight: 200 },
+      }),
+    );
+    expect(withWideLegend.legendPinned).toBe(true);
+    expect(withNarrowLegend.legendPinned).toBe(true);
+    expect(withWideLegend.maxMapScale).toBeLessThan(withNarrowLegend.maxMapScale);
+  });
+
+  it('moving the map is bounded by how much room a pinned legend leaves - a wider pinned legend shrinks mapOffsetXMax', () => {
+    const withWideLegend = solveMissionLayout(
+      baseInput({
+        contentWidth: 900,
+        availableHeight: 2000,
+        mapNativeWidth: 400,
+        mapNativeHeight: 400,
+        legendPosition: 'right',
+        legendEntryCount: 4,
+        edgeSpansNative: fullSpans(400, 400),
+        overrides: { mapScale: 1, legendWidth: 500, legendHeight: 200 },
+      }),
+    );
+    const withNarrowLegend = solveMissionLayout(
+      baseInput({
+        contentWidth: 900,
+        availableHeight: 2000,
+        mapNativeWidth: 400,
+        mapNativeHeight: 400,
+        legendPosition: 'right',
+        legendEntryCount: 4,
+        edgeSpansNative: fullSpans(400, 400),
+        overrides: { mapScale: 1, legendWidth: 130, legendHeight: 200 },
+      }),
+    );
+    expect(withWideLegend.mapOffsetXMax).toBeLessThan(withNarrowLegend.mapOffsetXMax);
+  });
+
+  it('mapOffsetYMax accounts for a side legend taller than the map itself (blockHeight = max(mapH, legendHeight))', () => {
+    // NOTE: this no longer uses a PINNED legend (no legendWidth/legendHeight
+    // override) - see legend-layout-editor.md's pinning section: pinning
+    // forces usedPageEscalation to false (a pinned legend's fixed footprint
+    // makes the two-pass search's "with escalation" and "without" passes
+    // identical, so escalation past the map's own extent can never win for a
+    // PINNED legend any more - the span cap is always in force, at most tier
+    // 2 (the map's own full along-axis extent), which for a side legend is
+    // literally mapH, never taller). A legend taller than the map is instead
+    // constructed here the same way "bug 3 regression"/"two-pass
+    // page-escalation gate" do it above: a narrow map + enough entries that
+    // even the map's own full extent can't hold them within the away
+    // (width) room, so the genuinely-crushed-without-it two-pass gate
+    // escalates to the page's own vertical budget. blockHeight's own formula
+    // (Math.max(mapH, legendHeight)) is unaffected by pinning either way -
+    // this just needs a scenario where it's actually exercised.
+    const result = solveMissionLayout(
+      baseInput({
+        // contentWidth (W) is the AWAY-axis budget for a side legend, with
+        // NO SECTION_VERTICAL_CHROME term subtracted (unlike H) - so to
+        // mirror "bug 3 regression"'s away budget of availableHeight(470) -
+        // SECTION_VERTICAL_CHROME(40) = 430 exactly, contentWidth is set
+        // directly to 430, not 470.
+        contentWidth: 430,
+        availableHeight: 684,
+        mapNativeWidth: 384,
+        mapNativeHeight: 384,
+        legendPosition: 'right',
+        legendEntryCount: 6,
+        edgeSpansNative: { ...fullSpans(384, 384), right: { start: 0, length: 128 } },
+      }),
+    );
+    expect(result.mapScale).toBeGreaterThan(result.minMapScale);
+    expect(result.legendHeight).toBeGreaterThan(result.mapHeight);
+    const blockAvailableH = 684 - SECTION_VERTICAL_CHROME;
+    expect(result.mapOffsetYMax).toBeCloseTo(blockAvailableH - result.legendHeight, 0);
+  });
+
+  // --- Free (continuous) sizing - resolveLegendGrid's rewrite -------------
+  // The three tests below are new: they exercise resolveLegendGrid's own
+  // rewrite directly (via solveMissionLayout, its only real caller) rather
+  // than the pinning/floor-scale machinery the rest of this describe block
+  // is about. `shared` (entryCount 8, a 640x640 native map, full spans) is
+  // reused unchanged - contentWidth/availableHeight (2000 each) are
+  // generous enough that the away axis (width, for this 'right' legend)
+  // never gets crushed, and the along-axis cap (edgeSpans.right, native 640
+  // at mapScale 1) is comfortably wide, so `auto.columns` at that cap is
+  // exactly 1 (solveLegendBox(8, 640, true): maxRows = floor(640/76) = 8,
+  // already >= 8 entries, so one column suffices) for every test below -
+  // that fixed baseline is what makes "a height override doesn't change
+  // legendColumns" and "clamps up to content, not through it" legible: both
+  // are about what happens AROUND that unchanging 1-column/8-row
+  // (608px-tall) content baseline, not about column math shifting under
+  // them mid-test.
+
+  it('an overridden width/height that is not a multiple of COLUMN_WIDTH/ITEM_ROW_HEIGHT round-trips verbatim', () => {
+    // 250 isn't a multiple of COLUMN_WIDTH (78); 350 isn't a multiple of
+    // ITEM_ROW_HEIGHT (76). The old grid-quantized resolveLegendGrid could
+    // only ever land on one of a handful of discrete column-width/
+    // row-height steps (a resize grip's "no 78px/76px jumps" bug); the free
+    // (continuous) rewrite renders the exact requested px whenever it's
+    // legal (within legendMin*/legendMax*Bound, and - for height - not
+    // below what the resolved column count's own content needs, see the
+    // next two tests for that floor). 250 picks colsW = floor((250-46)/78)
+    // = 2 columns (columns = Math.max(auto.columns 1, colsW 2) = 2, 4 rows
+    // - see resolveLegendGrid's own doc comment for why width, not height,
+    // is what drives the column count), whose content floor
+    // (4 * 76 = 304) sits comfortably below the requested 350, so neither
+    // value gets floored/clamped.
+    const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendWidth: 250, legendHeight: 350 } }));
+    expect(result.legendPinned).toBe(true);
+    expect(result.legendColumns).toBe(2);
+    expect(result.legendWidth).toBe(250);
+    expect(result.legendHeight).toBe(350);
+    expect(result.legendRenderHeight).toBe(350);
+  });
+
+  it('a height override no longer changes legendColumns (the dropped colsH)', () => {
+    // Neither request carries a legendWidth override, so columns are driven
+    // ENTIRELY by the along-axis cap (as an auto legend's would be) - 1
+    // column, unaffected by how tall a height override asks for. Before
+    // this rewrite, a large-enough height override used to force MORE
+    // (narrower) columns via the old colsH formula - exactly the "height
+    // drag reflows the grid" bug the removal fixes.
+    const short = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendHeight: 100 } }));
+    const tall = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendHeight: 620 } }));
+    expect(short.legendColumns).toBe(1);
+    expect(tall.legendColumns).toBe(1);
+    expect(short.legendColumns).toBe(tall.legendColumns);
+    // The two requests still render at genuinely different heights (620 is
+    // honored verbatim; 100 is floored - see the next test) - proving the
+    // identical column count above isn't just because both requests were
+    // clamped to the same thing.
+    expect(short.legendHeight).not.toBe(tall.legendHeight);
+    expect(tall.legendHeight).toBe(620);
+  });
+
+  it('a height override below the content floor clamps UP to rows * ITEM_ROW_HEIGHT, not through it', () => {
+    // 100px can't be honored - 1 column (see this block's own header
+    // comment) needs 8 rows to hold 8 entries, i.e. 8 * 76 = 608px, so the
+    // request floors up to exactly that, never beyond it (resolveLegendGrid's
+    // `Math.max(wantHeight ?? contentHeight, contentHeight)` - the floor is
+    // the content height itself, not some larger padded value).
+    const result = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendHeight: 100 } }));
+    expect(result.legendColumns).toBe(1);
+    expect(result.legendHeight).toBe(8 * 76);
+  });
+});
+
+describe("legend-driven map scale floor (new: the map may never shrink below a pinned legend's own along-extent)", () => {
+  // Same shared shape the "legend pinning" describe block above uses -
+  // generous room (2000x2000) so maxMapScale/autoCeiling is never itself the
+  // constraint here; these tests are specifically about the FLOOR
+  // (legendFloorScale/sFloor), not the ordinary auto-fit ceiling.
+  const shared: Partial<LayoutInput> = {
+    contentWidth: 2000,
+    availableHeight: 2000,
+    mapNativeWidth: 640,
+    mapNativeHeight: 640,
+    legendPosition: 'right',
+    legendEntryCount: 8,
+    edgeSpansNative: fullSpans(640, 640),
+  };
+
+  it('sweeping mapScale overrides across the full range (1.0 -> 0.05) leaves a pinned legend\'s grid completely invariant', () => {
+    // This is the headline behavior the whole task exists to fix: dragging
+    // the map's resize handle all the way down used to visibly re-column/
+    // shrink an already-pinned legend (legendAlongCap re-derived from the
+    // SCALED, now-tiny span). Now the MAP refuses to shrink below the
+    // legend's own floor instead, so the legend's grid never moves at any
+    // point across the sweep, no matter how small a scale is requested.
+    const autoAtScale1 = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1 } }));
+    for (const requested of [1, 0.8, 0.6, 0.4, 0.2, 0.1, 0.05]) {
+      const result = solveMissionLayout(
+        baseInput({ ...shared, overrides: { mapScale: requested, legendHeight: autoAtScale1.legendHeight } }),
+      );
+      expect(result.legendPinned).toBe(true);
+      expect(result.legendHeight).toBe(autoAtScale1.legendHeight);
+      expect(result.legendColumns).toBe(autoAtScale1.legendColumns);
+      expect(result.legendWidth).toBe(autoAtScale1.legendWidth);
+      // The map itself is clamped up to (at least) the floor rather than
+      // honoring whatever tiny scale was requested, for every value swept.
+      expect(result.mapScale).toBeGreaterThanOrEqual(result.minMapScale);
+    }
+  });
+
+  it('minMapScale equals pinnedAlong / the native attached span for a pinned legend, and stays the plain MIN_MAP_RENDER_SIZE floor for an un-pinned one', () => {
+    // A lone legendHeight override (no legendWidth) is the ONE
+    // single-override combination MissionLayoutEditor actually reaches in
+    // practice (handleMapResizePointerDown's pinLegend, side-legend branch
+    // - see legend-layout-editor.md) - `pinnedAlong` (the SCAN's own fixed
+    // footprint) is exactly the raw 304 requested regardless, so the floor
+    // scale (304 / the native right span, 640) is exact and
+    // resolution-independent - see missionLayout.ts's
+    // fillPinnedLegendBox/pinnedLegendBox for why the SCAN can rely on the
+    // raw value here even though the RENDER (below) cannot.
+    //
+    // The RENDER side is a different question: without a legendWidth
+    // override, resolveLegendGrid can no longer reflow into more columns
+    // just because a height was requested (colsH is gone - "a height
+    // override no longer changes legendColumns", see that function's own
+    // doc comment) - at mapScale 1 the attached span is a full 640px,
+    // comfortably fitting all 8 entries in a single column (1 col x 8
+    // rows), so the auto column count the render actually uses is 1, not
+    // 2, and the requested 304 floors UP to what that 1 column's content
+    // actually needs (8 * 76 = 608), never down through it. Pin mapScale
+    // explicitly so this outcome doesn't also depend on the scan's own
+    // (separately tested) auto-fit ceiling.
+    const pinned = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, legendHeight: 304 } }));
+    expect(pinned.legendPinned).toBe(true);
+    expect(pinned.legendColumns).toBe(1);
+    expect(pinned.legendHeight).toBe(8 * 76);
+    expect(pinned.minMapScale).toBeCloseTo(304 / 640, 5);
+
+    const unpinned = solveMissionLayout(baseInput({ ...shared, overrides: {} }));
+    expect(unpinned.legendPinned).toBe(false);
+    // sMin === MIN_MAP_RENDER_SIZE / max(nativeWidth, nativeHeight), unaffected.
+    expect(unpinned.minMapScale).toBeCloseTo(Math.min(1, 120 / 640), 5);
+  });
+
+  it('an UNSATISFIABLE floor is dropped entirely (all-or-nothing, not clamped to maxMapScale), leaving an explicit mapScale untouched', () => {
+    // A right edge that's edge-flush for only 128 native px (same
+    // narrow-span shape the "legend span enforcement" describe block above
+    // uses) combined with a 6-entry legend that quantizes to a 456px-tall
+    // single column implies a floor scale of 456 / 128 = 3.5625 - far more
+    // than this page can actually hold once the map's own WIDTH (which also
+    // has to fit within contentWidth) is accounted for (maxMapScale here is
+    // only ~2.89).
+    //
+    // This is deliberately NOT a "clamp the floor down to maxMapScale"
+    // case: doing that would turn a lower bound into a forced maximum,
+    // inflating an explicitly-requested mapScale (1, below) all the way up
+    // to maxMapScale in a doomed attempt to satisfy a floor that can never
+    // actually be reached - a real regression caught while implementing
+    // this fix (see missionLayout.ts's own `sFloor` comment for the
+    // mapScale-1-inflated-to-2.89 worked example, and the cascading tier-2
+    // legend escalation that inflation triggered as a side effect). The
+    // correct behavior is ALL-OR-NOTHING: since the floor can't be
+    // satisfied even at the ceiling, it's dropped entirely, falling back to
+    // exactly the pre-floor behavior - mapScale resolves to the
+    // (comfortably in-range) requested override, completely untouched by
+    // the pinned legend's unsatisfiable demand.
+    const result = solveMissionLayout(
+      baseInput({
+        contentWidth: 2000,
+        availableHeight: 2000,
+        mapNativeWidth: 640,
+        mapNativeHeight: 384,
+        legendPosition: 'right',
+        legendEntryCount: 6,
+        edgeSpansNative: { ...fullSpans(640, 384), right: { start: 0, length: 128 } },
+        overrides: { mapScale: 1, legendHeight: 456 },
+      }),
+    );
+    expect(result.legendPinned).toBe(true);
+    // The floor was dropped - minMapScale falls back to the plain
+    // MIN_MAP_RENDER_SIZE floor (sMin), not maxMapScale and nowhere near
+    // the unsatisfiable 3.5625 the legend's pinned size would imply.
+    expect(result.minMapScale).toBeCloseTo(Math.min(1, 120 / 640), 5);
+    expect(result.minMapScale).toBeLessThan(result.maxMapScale);
+    // The explicit override is honored exactly, never inflated toward the
+    // ceiling.
+    expect(result.mapScale).toBe(1);
+    expect(result.mapScale).toBeLessThan(result.maxMapScale);
+    // Still a valid, finite, non-overflowing layout.
+    expect(Number.isFinite(result.mapScale)).toBe(true);
+    expect(result.mapWidth).toBeLessThanOrEqual(2000);
+    expect(result.mapHeight).toBeLessThanOrEqual(2000);
+  });
+});
+
+describe("legendAlongOffsetMax is built from the raw edge span, not legendAlongCap, even once the cap has escalated past it", () => {
+  it('collapses the along-drag range to zero once the legend has already escalated wider than the tiny span it is attached to', () => {
+    // Reuses "bug 3 regression"'s own fixture: a narrow 384px map with a
+    // 6-entry bottom legend and a tight vertical budget escalates the
+    // along-axis CAP (legendAlongExtent) past the map's own width entirely
+    // (see that describe block's "permits ... a legend wider than the map"
+    // test) - but the legend is still only physically ATTACHED to a 128px
+    // bottom span. Before this fix, legendAlongOffsetMax was built from that
+    // escalated cap, which could let the legend slide well past the far end
+    // of the tiles it's attached to (a legend visibly detached from the
+    // map's own silhouette while still reporting itself "in bounds"). Now
+    // it's built from the raw span instead, so a legend that has already
+    // grown past the span (unavoidably, per the escalation above) has
+    // nowhere left to legally slide - offsetMax collapses to offsetMin.
+    const shared: Partial<LayoutInput> = {
+      contentWidth: 644,
+      availableHeight: 470,
+      mapNativeWidth: 384,
+      mapNativeHeight: 384,
+      legendPosition: 'bottom',
+      legendEntryCount: 6,
+      edgeSpansNative: { ...fullSpans(384, 384), bottom: { start: 0, length: 128 } },
+    };
+    const result = solveMissionLayout(baseInput(shared));
+    // Sanity: reproduces the escalation this test depends on.
+    expect(result.legendWidth).toBeGreaterThan(result.mapWidth);
+    expect(result.legendAlongExtent).toBeGreaterThan(result.edgeSpans.bottom.length);
+    // The raw-span-built offsetMax collapses to offsetMin - no slide room
+    // left, since the legend already consumes more than the entire
+    // edge-flush span on its own.
+    expect(result.legendAlongOffsetMax).toBe(result.legendAlongOffsetMin);
+    // Proves this is actually a DIFFERENT (smaller) value than what the
+    // old legendAlongCap-based formula would have produced - the escalated
+    // cap comfortably exceeds the legend's own rendered width, which would
+    // have given a large, positive (wrong) amount of slide room instead.
+    const oldFormulaWouldGive = result.legendAlongOffsetMin + result.legendAlongExtent - (result.legendWidth ?? 0);
+    expect(oldFormulaWouldGive).toBeGreaterThan(result.legendAlongOffsetMax);
+  });
+});
+
+describe('2D free-space model (BlockFreeSpace / blockYMinAt / resolveBlockOffset) - replaces the old 1D upward-drag clamp', () => {
+  // A simple two-column obstacle model (mirroring exactly what
+  // solveMissionLayout builds from columnGapLeft/Right + columnTextRightOfLeft/
+  // columnTextLeftOfRight): the LEFT column's text starts its "no-go" zone at
+  // x < 300 (tiny 20px gap - "still full of text"), the RIGHT column's at
+  // x > 300 (roomy 300px gap - "mostly empty"). A single 200px-wide element
+  // (standing in for a no-legend map) spans [relLeft, relRight] = [0, 200]
+  // relative to the block's own left edge - exercised at different candidate
+  // x (mapOffsetX) values below.
+  function makeFreeSpace(overrides: Partial<BlockFreeSpace> = {}): BlockFreeSpace {
+    return {
+      obstacles: [
+        { left: -Infinity, right: 300, bottom: -(20 - 8) }, // left column: gap 20, COLUMN_GAP_SAFETY 8
+        { left: 300, right: Infinity, bottom: -(300 - 8) }, // right column: gap 300, empty
+      ],
+      elements: [{ relLeft: 0, relRight: 200, topOffset: 0 }],
+      xMin: 0,
+      xMax: 500,
+      yMax: 400,
+      yFloor: -(300 - 8), // capped by the roomier of the two gaps, minus safety
+      ...overrides,
+    };
+  }
+
+  it('y >= 0 is always legal regardless of obstacles - untouched/never-dragged missions render identically', () => {
+    const free = makeFreeSpace();
+    for (const x of [0, 100, 300, 500]) {
+      expect(blockYMinAt(free, x)).toBeLessThanOrEqual(0);
+      expect(resolveBlockOffset(free, x, 0)).toEqual({ x, y: 0 });
+    }
+  });
+
+  it('a block sitting entirely under an EMPTY right column can rise by that column\'s gap minus COLUMN_GAP_SAFETY', () => {
+    const free = makeFreeSpace();
+    // x = 400: element span [400, 600] - entirely right of the 300 split,
+    // under the empty (300px-gap) right column alone.
+    expect(blockYMinAt(free, 400)).toBe(-(300 - 8));
+    const resolved = resolveBlockOffset(free, 400, -10000);
+    expect(resolved).toEqual({ x: 400, y: -(300 - 8) });
+  });
+
+  it('sliding that same raised block LEFT so it overlaps the left column\'s TEXT pushes y back down (headline new behavior)', () => {
+    // This is bug (i) from the task: previously mapOffsetX had NO
+    // dependence on mapOffsetY, so a block raised while under the empty
+    // right column could then be slid left, AT THAT SAME negative y,
+    // straight over the left column's live text - the old X clamp
+    // ([0, leftoverW], independent of Y) never noticed. resolveBlockOffset
+    // fixes this by re-deriving the Y bound at whatever X is actually
+    // requested, in the SAME call.
+    const free = makeFreeSpace();
+    const raisedUnderEmptyColumn = resolveBlockOffset(free, 400, -10000);
+    expect(raisedUnderEmptyColumn.y).toBe(-(300 - 8));
+
+    // Same requested y (-10000, i.e. "as far up as possible"), but now at
+    // x = 50: element span [50, 250] - entirely LEFT of the 300 split,
+    // under the left column's own tiny (20px) gap instead.
+    const slidLeftOverText = resolveBlockOffset(free, 50, -10000);
+    expect(slidLeftOverText.y).toBe(-(20 - 8));
+
+    // The slide pushes the block back DOWN (a larger/less-negative y) rather
+    // than letting it coast at the old, no-longer-valid height.
+    expect(slidLeftOverText.y).toBeGreaterThan(raisedUnderEmptyColumn.y);
+  });
+
+  it('overlapping NEITHER column\'s text zone is no longer zero room (bug ii) but is still capped by yFloor', () => {
+    // A genuine gutter between the two columns' text edges (250..350), wide
+    // enough that an 80px-wide element placed at x=260 (span [260, 340])
+    // clears both text zones entirely - touching neither.
+    const free = makeFreeSpace({
+      obstacles: [
+        { left: -Infinity, right: 250, bottom: -(20 - 8) },
+        { left: 350, right: Infinity, bottom: -(300 - 8) },
+      ],
+      elements: [{ relLeft: 0, relRight: 80, topOffset: 0 }],
+    });
+    const room = blockYMinAt(free, 260);
+    // Not the old accidental 0 (which would mean NO room at all, backwards -
+    // clearing both columns should mean at least as much room as the
+    // roomiest column's own gap allows, not less than either).
+    expect(room).not.toBe(0);
+    // But not unlimited either - still capped at yFloor, the deliberate
+    // conservative ceiling that stops the block flying up over the page's
+    // own header even in genuinely-empty space.
+    expect(room).toBe(free.yFloor);
+  });
+});
+
+describe("exact per-element spans (top/bottom legend map span is now mapW + besideExtra, never the whole block's width)", () => {
+  // The pre-existing "bug 2 regression" and "generalized per-element
+  // upward-room model" describe blocks above are UNCHANGED by this (all
+  // their fixtures happen to have the map be the WIDER of the map/legend
+  // pair, where blockWidth already equals mapW + besideExtra - so the old
+  // whole-block fallback and the new exact span were numerically identical
+  // there, and needed no test edits; see this file's own history/the task
+  // that introduced this describe block). This block instead constructs a
+  // legend WIDER than the map (blockWidth is legend-driven), which is the
+  // one shape where the two models actually diverge.
+  it("'bottom' legend wider than the map: an obstacle beyond the map's own edge (but within the wider legend's footprint) does not add a map-driven constraint", () => {
+    // Constructing "legend wider than the map" no longer goes through
+    // PINNING (an overridden legendWidth) - see legend-layout-editor.md's
+    // pinning section: a pinned legend's along-axis cap now goes through
+    // the same span -> full -> page escalation chain as an un-pinned one,
+    // and pinning itself forces `usedPageEscalation` false (a fixed
+    // pinnedLegendBox makes the two-pass search's "with"/"without"
+    // escalation passes identical), so a PINNED legend can never reach the
+    // page-escalation tier (the only tier that can exceed the map's own
+    // width) any more. This test instead reuses "bug 3 regression"'s own
+    // fixture (a narrow map + enough entries + tight vertical room that the
+    // map genuinely bottoms out without the page-escalation tier) - a
+    // legitimate, un-pinned way to get a legend wider than the map, proven
+    // by that describe block's own "permits ... a legend wider than the
+    // map" test above.
+    const shared: Partial<LayoutInput> = {
+      contentWidth: 644,
+      availableHeight: 470,
+      mapNativeWidth: 384,
+      mapNativeHeight: 384,
+      legendPosition: 'bottom',
+      legendEntryCount: 6,
+      edgeSpansNative: { ...fullSpans(384, 384), bottom: { start: 0, length: 128 } },
+      // Left column never binding here - isolates the right column/obstacle
+      // this test is actually about. mapOffsetX is pinned to 0 (a plain
+      // repositioning override, unrelated to legend pinning) purely so the
+      // map's own element span starts at a known, simple x=0.
+      columnGapLeft: 1000,
+      columnTextRightOfLeft: -1000,
+      columnGapRight: 20,
+      overrides: { mapOffsetX: 0 },
+    };
+
+    // Probe once to learn the actual (escalation-derived) mapWidth/legendWidth
+    // this fixture produces, rather than hardcoding them - the exact scale
+    // the two-pass search settles on is an implementation detail of the
+    // scan, not something this test should assume a literal value for.
+    const probe = solveMissionLayout(baseInput(shared));
+    expect(probe.legendWidth ?? 0).toBeGreaterThan(probe.mapWidth); // sanity: legend really is wider than the map
+
+    // Comfortably inside the map's own real edge.
+    const insideMapX = Math.round(probe.mapWidth * 0.5);
+    // Comfortably past the map's own edge, but still within the wider
+    // legend's own footprint - only the OLD whole-block-span model (which
+    // reused the block's full, legend-driven width for the map element too)
+    // would have reached this; the map's own real footprint never did.
+    const beyondMapX = Math.round((probe.mapWidth + (probe.legendWidth ?? 0)) / 2);
+
+    const obstacleInsideMap = solveMissionLayout(baseInput({ ...shared, columnTextLeftOfRight: insideMapX }));
+    const obstacleBeyondMap = solveMissionLayout(baseInput({ ...shared, columnTextLeftOfRight: beyondMapX }));
+
+    // An obstacle within the map's real edge constrains the map's own tier
+    // (topOffset 0 for 'bottom' - the map is always the more binding of the
+    // two once it's in play), giving exactly the column's own -(gap - safety)
+    // figure.
+    expect(obstacleInsideMap.mapOffsetYMin).toBe(-(20 - 8));
+
+    // The SAME obstacle moved just past the map's own edge - still
+    // comfortably inside the wider legend's footprint, so a whole-block map
+    // span would have given the IDENTICAL -(20 - 8) figure here too. Because
+    // the map's span is now EXACT (mapW + besideExtra, not blockWidth), this
+    // obstacle no longer touches the map's own tier at all - only the (much
+    // looser, since the legend's topOffset is mapH + MAP_LEGEND_GAP rather
+    // than 0) legend tier applies, granting strictly more upward room.
+    // toBeCloseTo, not toBe: mapHeight (LayoutResult) is Math.round()-ed for
+    // display, but the obstacle model's own topOffset uses the raw,
+    // unrounded mapH (a scan-derived float) - see blockYMinAt/BlockElement -
+    // so comparing against the rounded field can be off by a fraction of a
+    // px, unlike the earlier fixed-mapScale version of this test.
+    expect(obstacleBeyondMap.mapOffsetYMin).toBeCloseTo(-(20 - 8) - (obstacleBeyondMap.mapHeight + MAP_LEGEND_GAP), 0);
+    expect(obstacleBeyondMap.mapOffsetYMin).toBeLessThan(obstacleInsideMap.mapOffsetYMin);
+  });
+});
+
+describe('map(+legend) free placement (overrides.mapPosition) - mirrors diagramPosition', () => {
+  const shared: Partial<LayoutInput> = {
+    contentWidth: 300,
+    availableHeight: 300,
+    pageWidth: 794,
+    pageHeight: 1123,
+    mapNativeWidth: 200,
+    mapNativeHeight: 200,
+    legendEntryCount: 0,
+  };
+
+  it("is 'flow' (mapPosition null) when overrides.mapPosition is absent - today's only behavior", () => {
+    const result = solveMissionLayout(baseInput(shared));
+    expect(result.mapPlacement).toBe('flow');
+    expect(result.mapPosition).toBeNull();
+  });
+
+  it('the flow case is byte-identical regardless of pageMargins - the margin box affects ONLY the free path', () => {
+    // Auto-mode-only geometry guard (see solveMissionLayout's own comment):
+    // contentWidth/availableHeight/BlockFreeSpace/mapOffsetX/mapOffsetY/
+    // maxMapScale must never be perturbed by pageMargins as long as
+    // mapPosition is absent - proving that requires varying pageMargins
+    // wildly and checking every flow-relevant field stays identical.
+    const withDefaultMargins = solveMissionLayout(baseInput(shared));
+    const withZeroMargins = solveMissionLayout(baseInput({ ...shared, pageMargins: { top: 0, right: 0, bottom: 0, left: 0 } }));
+    const withHugeMargins = solveMissionLayout(
+      baseInput({ ...shared, pageMargins: { top: 500, right: 500, bottom: 500, left: 500 } }),
+    );
+    for (const result of [withZeroMargins, withHugeMargins]) {
+      expect(result.mapScale).toBe(withDefaultMargins.mapScale);
+      expect(result.maxMapScale).toBe(withDefaultMargins.maxMapScale);
+      expect(result.mapOffsetX).toBe(withDefaultMargins.mapOffsetX);
+      expect(result.mapOffsetY).toBe(withDefaultMargins.mapOffsetY);
+      expect(result.mapOffsetXMax).toBe(withDefaultMargins.mapOffsetXMax);
+      expect(result.mapOffsetYMax).toBe(withDefaultMargins.mapOffsetYMax);
+      expect(result.mapOffsetYMin).toBe(withDefaultMargins.mapOffsetYMin);
+      expect(result.mapPlacement).toBe('flow');
+      expect(result.mapPosition).toBeNull();
+    }
+  });
+
+  it('mapPosition wins over mapOffsetX/mapOffsetY - the block is free the instant mapPosition is set, regardless of stale flow overrides', () => {
+    const result = solveMissionLayout(
+      baseInput({
+        ...shared,
+        overrides: { mapScale: 1, mapOffsetX: 10, mapOffsetY: 20, mapPosition: { x: 100, y: 150 } },
+      }),
+    );
+    expect(result.mapPlacement).toBe('free');
+    expect(result.mapPosition).toEqual({ x: 100, y: 150 });
+  });
+
+  it('mapPosition is clamped so the WHOLE block stays inside the printable margin box (both axes, both directions)', () => {
+    const margins = { top: 50, right: 50, bottom: 50, left: 50 };
+    // mapNativeWidth/Height 200 at mapScale 1 -> a 200x200 block, well inside
+    // the ~694x1023 margin box (794/1123 minus 2x50) - room to slide freely
+    // in both directions without hitting the "block bigger than the box"
+    // degenerate case (covered by its own test below).
+    const negative = solveMissionLayout(
+      baseInput({ ...shared, pageMargins: margins, overrides: { mapScale: 1, mapPosition: { x: -9999, y: -9999 } } }),
+    );
+    expect(negative.mapPosition).toEqual({ x: margins.left, y: margins.top });
+
+    const positive = solveMissionLayout(
+      baseInput({ ...shared, pageMargins: margins, overrides: { mapScale: 1, mapPosition: { x: 9999, y: 9999 } } }),
+    );
+    expect(positive.mapPosition!.x).toBeCloseTo(794 - margins.right - positive.mapWidth, 0);
+    expect(positive.mapPosition!.y).toBeCloseTo(1123 - margins.bottom - positive.mapHeight, 0);
+  });
+
+  it('a block LARGER than the margin box collapses to the box\'s own top-left (clamp\'s max<min fallback), never off the page', () => {
+    // Simply upscaling the MAP itself can't construct this case - maxMapScale
+    // is itself solved against the margin box once free (see the dedicated
+    // test below), so an overridden mapScale is always clamped back down to
+    // whatever the margin box can hold. A legend's AWAY axis (width for a
+    // side legend, height for a top/bottom one) CAN still push the block
+    // past the margin box, though - not via an oversized override any more
+    // (that ceiling, legendMaxWidthBound/legendMaxHeightBound, is now bounded
+    // by the margin box itself once free - see the dedicated
+    // "legendMaxWidthBound...reaches the margin box" test below, which is
+    // exactly the fix that retired the OLD version of this test's own
+    // premise: away-room used to be bounded only by contentWidth/
+    // availableHeight regardless of isFreeMap, which is what this test used
+    // to (ab)use to build an oversized block) - but via genuine CONTENT need
+    // instead: legendMinWidth/legendMinHeight (the FLOOR a request can never
+    // go below) is driven by entryCount and is NOT touched by the margin-box
+    // fix at all, so enough entries still forces a block bigger than a
+    // modest margin box regardless of free placement.
+    const margins = { top: 50, right: 50, bottom: 50, left: 50 };
+
+    // X: a 'right' (side) legend, 50 entries forced onto a single row by a
+    // tiny attached span (edgeSpansNative fullSpans(50,50) means the along
+    // axis - height - only has native 50px to work with, so solveLegendBox's
+    // maxRows floors to 0->1: all 50 entries land in ONE row, forcing 50
+    // columns). That forced column count is what drives `requiredWidth`, and
+    // `requiredWidth` still raises legendMaxWidthBound - so an explicitly
+    // LARGE legendWidth request is honored here and builds the oversized
+    // block this test needs.
+    //
+    // This used to request legendWidth: 1 and rely on it being clamped UP to
+    // the 50-column content floor. That floor is gone (legendMinWidth is one
+    // item column now, full stop - see "a squeezed-width override shrinks all
+    // the way to ONE item column" and the user report behind it), so a tiny
+    // request is now honored as a tiny legend and no longer constructs an
+    // over-wide block at all. Asking for the width directly tests the same
+    // clamp fallback without depending on a floor that deliberately no
+    // longer exists.
+    const wideBlock = solveMissionLayout(
+      baseInput({
+        contentWidth: 5000,
+        availableHeight: 300,
+        pageWidth: 794,
+        pageHeight: 1123,
+        mapNativeWidth: 50,
+        mapNativeHeight: 50,
+        legendEntryCount: 50,
+        legendPosition: 'right',
+        edgeSpansNative: fullSpans(50, 50),
+        pageMargins: margins,
+        overrides: { mapScale: 1, legendWidth: 3000, mapPosition: { x: 300, y: 300 } },
+      }),
+    );
+    expect((wideBlock.legendWidth ?? 0) + wideBlock.mapWidth).toBeGreaterThan(794 - margins.left - margins.right);
+    // Only X collapses here - blockHeight (mapH plus a 1-row legend) is
+    // nowhere near marginBoxHeight, so Y is free to sit wherever requested.
+    expect(wideBlock.mapPosition!.x).toBe(margins.left);
+
+    // Y: a 'bottom' (horizontal) legend's AWAY axis is HEIGHT - request a
+    // tiny legendWidth (forcing exactly 1 column) with 50 entries, so it's
+    // forced into 50 rows; availableHeight's own huge budget lets that
+    // render at full height regardless of how small mapScale collapses to.
+    const tallBlock = solveMissionLayout(
+      baseInput({
+        contentWidth: 300,
+        availableHeight: 5000,
+        pageWidth: 794,
+        pageHeight: 1123,
+        mapNativeWidth: 50,
+        mapNativeHeight: 50,
+        legendEntryCount: 50,
+        legendPosition: 'bottom',
+        edgeSpansNative: fullSpans(50, 50),
+        pageMargins: margins,
+        overrides: { mapScale: 1, legendWidth: 1, mapPosition: { x: 300, y: 300 } },
+      }),
+    );
+    expect(tallBlock.legendHeight).toBeGreaterThan(1123 - margins.top - margins.bottom);
+    // Only Y collapses here - blockWidth stays small (a 1-column legend
+    // plus a tiny map), well within marginBoxWidth.
+    expect(tallBlock.mapPosition!.y).toBe(margins.top);
+  });
+
+  it("legendMaxWidthBound for a free block reaches the margin box, not W - mapW - gap", () => {
+    // Same map/legend shape, solved twice - once in flow (isFreeMap false),
+    // once with overrides.mapPosition set (isFreeMap true) - everything
+    // else held constant so the only thing that can move is the AWAY-axis
+    // bound itself. A single, tiny entry keeps legendMinWidth/requiredWidth
+    // (the content-driven floor - unaffected by free placement, see the
+    // "block LARGER than the margin box" test above) far below both
+    // candidate ceilings, so `Math.max(MIN_SIDE_LEGEND_WIDTH, requiredWidth,
+    // <away room>)` is decided entirely by the away-room term in both
+    // cases - contentWidth (2000) in flow, the much narrower margin box
+    // (794 - 2*50 = 694) once free.
+    const margins = { top: 50, right: 50, bottom: 50, left: 50 };
+    const shared: Partial<LayoutInput> = {
+      contentWidth: 2000,
+      availableHeight: 800,
+      pageWidth: 794,
+      pageHeight: 1123,
+      mapNativeWidth: 100,
+      mapNativeHeight: 100,
+      legendEntryCount: 1,
+      legendPosition: 'right' as const,
+      edgeSpansNative: fullSpans(100, 100),
+      pageMargins: margins,
+    };
+    const inFlow = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1 } }));
+    const free = solveMissionLayout(baseInput({ ...shared, overrides: { mapScale: 1, mapPosition: { x: 300, y: 300 } } }));
+    expect(inFlow.mapPlacement).toBe('flow');
+    expect(free.mapPlacement).toBe('free');
+    // In flow: contentWidth(2000) - mapW(100) - MAP_LEGEND_GAP(10) = 1890.
+    expect(inFlow.legendMaxWidthBound).toBeCloseTo(2000 - 100 - MAP_LEGEND_GAP, 0);
+    // Free: marginBoxWidth(794 - 100) - mapW(100) - MAP_LEGEND_GAP(10) = 484.
+    expect(free.legendMaxWidthBound).toBeCloseTo(794 - margins.left - margins.right - 100 - MAP_LEGEND_GAP, 0);
+    expect(free.legendMaxWidthBound).toBeLessThan(inFlow.legendMaxWidthBound);
+  });
+
+  it('mapPosition clamps into the SUPPLIED pageMargins, not a hardcoded constant - two different margin sets clamp to two different boxes', () => {
+    const narrow = solveMissionLayout(
+      baseInput({
+        ...shared,
+        pageMargins: { top: 200, right: 200, bottom: 200, left: 200 },
+        overrides: { mapScale: 1, mapPosition: { x: -9999, y: -9999 } },
+      }),
+    );
+    const wide = solveMissionLayout(
+      baseInput({
+        ...shared,
+        pageMargins: { top: 10, right: 10, bottom: 10, left: 10 },
+        overrides: { mapScale: 1, mapPosition: { x: -9999, y: -9999 } },
+      }),
+    );
+    expect(narrow.mapPosition).toEqual({ x: 200, y: 200 });
+    expect(wide.mapPosition).toEqual({ x: 10, y: 10 });
+    expect(narrow.mapPosition).not.toEqual(wide.mapPosition);
+  });
+
+  it('maxMapScale is solved against the margin box once free - bigger than the flow ceiling, and specifically the MARGIN box, not raw pageWidth/pageHeight', () => {
+    const margins = { top: 50, right: 50, bottom: 50, left: 50 };
+    const flow = solveMissionLayout(baseInput({ ...shared, pageMargins: margins }));
+    const free = solveMissionLayout(baseInput({ ...shared, pageMargins: margins, overrides: { mapPosition: { x: 100, y: 100 } } }));
+    expect(free.maxMapScale).toBeGreaterThan(flow.maxMapScale);
+    // Margin box: 794-50-50=694 wide, 1123-50-50=1023 tall - scanMax against
+    // a 200x200 native map is min(694/200, 1023/200) = 3.47, NOT
+    // min(794/200, 1123/200) (raw page, would be 3.97) and NOT
+    // contentWidth/availableHeight's own tiny 300x300 section budget.
+    expect(free.maxMapScale).toBeCloseTo(694 / 200, 1);
+  });
+});
+
+describe('diagramPosition clamps into the same printable margin box as mapPosition', () => {
+  it('uses the SUPPLIED pageMargins (not raw PAGE_PX) to clamp a freely-dragged required-tiles diagram', () => {
+    const shared: Partial<LayoutInput> = {
+      contentWidth: 300,
+      availableHeight: 300,
+      pageWidth: 794,
+      pageHeight: 1123,
+      mapNativeWidth: 200,
+      mapNativeHeight: 200,
+      legendEntryCount: 0,
+      diagramCols: 3,
+      diagramRows: 3,
+      inlineRectNative: null,
+    };
+    const margins = { top: 100, right: 100, bottom: 100, left: 100 };
+    const result = solveMissionLayout(
+      baseInput({ ...shared, pageMargins: margins, overrides: { diagramPosition: { x: 9999, y: 9999 } } }),
+    );
+    expect(result.diagramPlacement).toBe('free');
+    const diagW = 3 * TILE_DIAGRAM_CHIP_PX;
+    const diagH = 3 * TILE_DIAGRAM_CHIP_PX;
+    expect(result.diagramPosition!.x).toBe(794 - margins.right - diagW);
+    expect(result.diagramPosition!.y).toBe(1123 - margins.bottom - diagH);
   });
 });

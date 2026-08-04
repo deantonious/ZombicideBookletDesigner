@@ -7,6 +7,7 @@ import {
   getMapEdgeSpans,
   getMapOutlineSegments,
   getTileBounds,
+  legalLegendSides,
   requiredTileNames,
   resolveLegendPosition,
 } from './tileDiagram';
@@ -352,6 +353,102 @@ describe('tileDiagram', () => {
         tile('b', '2R', 1, 0),
       ];
       expect(getMapEdgeSpans(tiles).top).toEqual({ start: 0, length: 2 * GRID_SIZE });
+    });
+  });
+
+  describe('legalLegendSides', () => {
+    it('returns all four sides for an ordinary rectangular map', () => {
+      const solid = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 0, 1), tile('d', '4R', 1, 1)];
+      expect(legalLegendSides(solid)).toEqual(['top', 'right', 'bottom', 'left']);
+    });
+
+    it('excludes a side reached only by a narrow train-car tile - too short a run to hang a legend off of', () => {
+      // western-base-10R is 1/3 as tall as a normal tile at rotation 0 (see
+      // tileShapeOverrides.ts) - its left/right edge-flush spans are only
+      // GRID_SIZE/3, well short of the one-full-tile floor, while its
+      // top/bottom spans are a full GRID_SIZE.
+      const tiles: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 0 }];
+      const legal = legalLegendSides(tiles);
+      expect(legal).toContain('top');
+      expect(legal).toContain('bottom');
+      expect(legal).not.toContain('left');
+      expect(legal).not.toContain('right');
+    });
+
+    it('returns all four sides (fallback) for an empty map', () => {
+      expect(legalLegendSides([])).toEqual(['top', 'right', 'bottom', 'left']);
+    });
+
+    it('falls back to all four sides when every side would otherwise be excluded (an all-narrow-tile "plus" layout)', () => {
+      // A single narrow train-car tile always leaves ONE opposite pair of
+      // sides full-length (whichever axis its own ratio is 1 on), so
+      // exercising the "every side excluded" fallback needs FOUR narrow
+      // tiles arranged so each of the four extremes (topmost/bottommost/
+      // leftmost/rightmost) is individually narrow on the axis that side's
+      // span actually measures - a "plus" shape with a narrow tile on each
+      // arm, none in the center:
+      //   .T.
+      //   L.R
+      //   .B.
+      // T/B (rotation 90 - narrow WIDTH, full height) sit at the top/bottom
+      // extremes, so the top/bottom spans (which measure horizontal extent
+      // at those extremes) see only T/B's own narrow column. L/R (rotation
+      // 0 - full width, narrow HEIGHT) sit at the left/right extremes, so
+      // the left/right spans (vertical extent at those extremes) see only
+      // L/R's own narrow row. No tile is ever the extreme on both axes at
+      // once (unlike a single corner tile, which would leave one side of
+      // its own pair legal), so every side comes up short of one full
+      // GRID_SIZE run - the fallback returns all four rather than stranding
+      // the legend with nowhere legal to attach.
+      const tiles: PlacedTile[] = [
+        { id: 't', tileName: 'western-base-10R', gridX: 1, gridY: 0, rotation: 90 },
+        { id: 'b', tileName: 'western-base-10R', gridX: 1, gridY: 2, rotation: 90 },
+        { id: 'l', tileName: 'western-base-10R', gridX: 0, gridY: 1, rotation: 0 },
+        { id: 'r', tileName: 'western-base-10R', gridX: 2, gridY: 1, rotation: 0 },
+      ];
+      // Sanity: every individual span really is narrower than one GRID_SIZE
+      // cell - if this ever stops holding (e.g. a future tileShapeOverrides
+      // tweak), the fallback assertion below would start passing for the
+      // wrong reason.
+      const spans = getMapEdgeSpans(tiles);
+      for (const side of ['top', 'right', 'bottom', 'left'] as const) {
+        expect(spans[side].length).toBeLessThan(GRID_SIZE);
+      }
+      expect(legalLegendSides(tiles)).toEqual(['top', 'right', 'bottom', 'left']);
+    });
+  });
+
+  describe('resolveLegendPosition never returns an illegal side', () => {
+    it('falls through to the auto resolution when an EXPLICIT position is no longer legal', () => {
+      // A single narrow train-car tile: 'left'/'right' are illegal
+      // (legalLegendSides above), so an explicit 'left'/'right' position -
+      // e.g. left over from before the map was edited down to just this
+      // tile - must not pass through unchanged any more (a REVERSAL of this
+      // function's older behavior, where an explicit choice was never
+      // second-guessed).
+      const tiles: PlacedTile[] = [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 0 }];
+      expect(resolveLegendPosition('right', tiles)).not.toBe('right');
+      expect(resolveLegendPosition('left', tiles)).not.toBe('left');
+      expect(['top', 'bottom']).toContain(resolveLegendPosition('right', tiles));
+      expect(['top', 'bottom']).toContain(resolveLegendPosition('left', tiles));
+    });
+
+    it('still passes an explicit position through unchanged when it IS legal', () => {
+      const solid = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 0, 1), tile('d', '4R', 1, 1)];
+      expect(resolveLegendPosition('top', solid)).toBe('top');
+    });
+
+    it('never resolves auto to an illegal side, for a variety of layouts', () => {
+      const fixtures: PlacedTile[][] = [
+        [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 0 }],
+        [{ id: 'a', tileName: 'western-base-10R', gridX: 0, gridY: 0, rotation: 90 }],
+        [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 2, 0)],
+        [],
+      ];
+      for (const tiles of fixtures) {
+        const legal = legalLegendSides(tiles);
+        expect(legal).toContain(resolveLegendPosition('auto', tiles));
+      }
     });
   });
 

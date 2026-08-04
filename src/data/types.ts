@@ -89,6 +89,20 @@ export interface MissionLayoutOverrides {
   // dragged free of the map/legend flow entirely - set together with (and
   // takes priority over) diagramPlacement; see missionLayout.ts.
   diagramPosition?: { x: number; y: number };
+  // Page-relative px of the map(+legend) block's own top-left corner, once
+  // dragged free of .mission-map-section's flow entirely - mirrors
+  // diagramPosition exactly (same free-drag model, same clamp-on-read
+  // semantics), including winning over mapOffsetX/mapOffsetY the same way
+  // diagramPosition wins over diagramPlacement. Clamped by
+  // missionLayout.ts's solveMissionLayout against the page's own printable
+  // MARGIN BOX (EditionTheme.pageMargins, see editionThemes.ts/side-strip-
+  // ribbon.md) - NOT CONTENT_WIDTH/availableHeight and not raw PAGE_PX -
+  // so a freely-placed block may overlap the mission text/columns freely
+  // (that's the point of dragging it free) but may never overlap the side
+  // ribbon or the page's own physical margins. Absent means 'flow'
+  // placement (today's only behavior, governed by mapOffsetX/mapOffsetY
+  // instead - see missionLayout.ts's BlockFreeSpace model).
+  mapPosition?: { x: number; y: number };
   // NOTE: a `legendColumnGap?: 'off'` field used to live here, controlling
   // an opportunistic "dock a top legend into a mission-text column's
   // leftover space" placement that has since been removed entirely (the
