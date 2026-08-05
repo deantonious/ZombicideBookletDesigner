@@ -318,64 +318,160 @@ when it fits within it; only the ceiling this is measured against changed.
 **`TokenLegendBox` no longer derives ANY column math itself** —
 `resolveLegendGrid` (`missionLayout.ts`) is the one place
 `legendColumns`/`legendWidth`/`legendHeight` get resolved (folding a
-manual width/height override on top of `solveLegendBox`'s auto grid), and
-the component just renders whatever grid the solver handed it via
+manual width override on top of `solveLegendBox`'s auto grid), and the
+component just renders whatever grid the solver handed it via
 `LayoutResult`. That duplication (the solver computing one answer, the
 component re-deriving its own via CSS `auto-fill`) was a standing source
-of solver/render disagreement. One subtlety survives, but ONLY for an
-un-overridden legend (see the free-sizing rewrite immediately below for
-the overridden case): `legendWidth` stays `undefined` for an
-un-overridden SIDE legend, because `COLUMN_WIDTH`/`LEGEND_CHROME_WIDTH`
-deliberately over-estimate the real CSS width by ~12-15px (real ≈
-`37 + 75*columns` — the constants budget conservatively so the map is
-never sized against an under-estimate), so forcing that inline width
-would render visibly too wide; CSS `width: fit-content` is correct there
-instead. A top/bottom legend's width stays always-explicit, as before.
+of solver/render disagreement. **This used to come with a subtlety for an
+un-overridden SIDE legend — `legendWidth` stayed `undefined` there
+because `COLUMN_WIDTH`/`LEGEND_CHROME_WIDTH` used to over-estimate the
+real CSS width by ~12-15px, and CSS `width: fit-content` had to be left
+to size the box correctly instead of forcing the over-estimate on as an
+inline width. That subtlety is GONE, on two independent counts, not one:
+`COLUMN_WIDTH`/`LEGEND_CHROME_WIDTH` are now exact (see the "always hug"
+rewrite below for the constants themselves), so the over-estimate no
+longer exists to worry about — AND, separately, `TokenLegendBox` no
+longer receives a `width` prop at all regardless of orientation or
+override state (same section below), so there is no "explicit inline
+width vs. `fit-content`" distinction left to make in the first place.**
+`legendWidth` (`LayoutResult`) is simply always a populated number now,
+for both orientations, override or not — see the "always hug" rewrite
+immediately below for the full story.
 
-**Manual resizing is now FREE (continuous) sizing, not grid-quantized —
-`resolveLegendGrid` no longer rounds an override to whole columns/rows,
-and `auto.columns` (not row/column quantization) is what enforces "never
-overrun the map's edge."** The user's own ask: dragging a legend corner
-should track the pointer continuously, in px, with no 78px
-(`COLUMN_WIDTH`)/76px (`ITEM_ROW_HEIGHT`) jumps, while the legend stays
-attached to the map's edge, never overruns past it, and has no size limit
-growing AWAY from the map beyond the page's own printable margin (see
-"Free legend resizing + map on top" below and `legend-layout-editor.md`'s
-own stacking/resize sections for the rest of that same change). Before
-this, `resolveLegendGrid` derived a manual override's rendered
-width/height PURELY from the resolved column/row count
-(`columns * COLUMN_WIDTH + chrome`) — so a drag could only ever land on
-one of a handful of discrete steps, and a side legend's HEIGHT override
-also silently forced MORE columns via a `colsH` term (fewer, but wider,
-rows) whenever a requested height implied more columns than the width
-alone would pick — reflowing the whole grid mid-drag purely because the
-box got shorter.
+**Manual resizing is now content-exact HUG sizing — the box is never
+bigger than its items on any side — and this is a REVERSAL of a
+reversal, the third state in this feature's history, not the second.**
+In order: (1) the original grid-quantized `resolveLegendGrid` derived a
+manual override's rendered width/height PURELY from the resolved
+column/row count (`columns * COLUMN_WIDTH + chrome`) — so a drag could
+only ever land on one of a handful of discrete steps, and a side
+legend's HEIGHT override also silently forced MORE columns via a
+`colsH` term (fewer, but wider, rows) whenever a requested height
+implied more columns than the width alone would pick, reflowing the
+whole grid mid-drag purely because the box got shorter; (2) "free
+(continuous) sizing" replaced that with the raw dragged px, verbatim, on
+both axes (`width: wantWidth ?? <auto formula>`, `height:
+Math.max(wantHeight ?? contentHeight, contentHeight)`), tracking the
+pointer with no 78px/76px jumps; (3) THIS state, "always hug, both
+axes," reverses (2) back to a grid-derived size — but NOT the same
+grid-derived size as (1), because free px sizing and grid-quantized
+sizing failed in different ways and the fix has to not reopen either
+failure.
 
-Both of those are gone now. **Width and height are the raw requested px,
-verbatim**, not derived from the column count at all:
-`width: wantWidth ?? <auto formula>`, `height: Math.max(wantHeight ??
-contentHeight, contentHeight)` (both orientations). Width needs no
-separate floor — the caller (`solveMissionLayout`) already clamps
-`overrides.legendWidth` against `legendMinWidth` before it ever reaches
-`resolveLegendGrid`, and `legendMinWidth` is *always* `>=` the width the
-resolved column count actually needs (both are derived from the exact
-same `alongLimit`/`legendAlongCap` figure via the same column formula),
-so a requested width can never be too narrow for the columns it produced
-by the time it gets here. Height DOES need its own floor
-(`Math.max(..., contentHeight)`) because there is no equivalent upstream
-guarantee for it: a side legend's `legendMinHeight` is just one row's
-worth (`Math.min(ITEM_ROW_HEIGHT, legendMaxHeightBound)`), entirely
-independent of `entryCount`, so a small requested height would otherwise
-clip a multi-row grid's content instead of merely rendering with less
-blank space below.
+**The bug that ended state (2): resizing the legend always left a blank
+band along its bottom and far edge — "huge blank space, always empty,
+not adjusting to the inner elements tightly."** Two root causes: (a) the
+box rendered at the raw dragged px with icons packed at the start corner
+(`.token-legend.sized`), and every item is fixed-size (70px, `min-content`
+rows), so every px between two column thresholds was dead space *by
+construction* — a fixed-size grid cannot fill an arbitrary requested px,
+so free (continuous) px sizing and "no dead space" can never coexist, no
+matter how the constants are tuned, which is why state (3) does not try
+to keep both; (b) the shrink floors came from over-estimating constants
+(`ITEM_ROW_HEIGHT` 76 vs a real ~47-60px row; `COLUMN_WIDTH`/
+`LEGEND_CHROME_WIDTH` 78/46 vs a real 75/37), so a 1-column 5-entry
+legend could not be dragged below 380px however tightly its ~255px of
+content packed. Measured, real browser, example campaign, corner drags
+across several column counts: pre-fix, dead space was 12-38px on the far
+edge and 64-170px at the bottom at every step of every drag; post-fix,
+0px on all four sides at every step, both orientations.
+
+**The decision, made after the trade-offs were shown explicitly: ALWAYS
+HUG, BOTH AXES.** A corner drag chooses the COLUMN count; the row count,
+and therefore the height, fall out of that; the box then renders at
+exactly that grid's content size — never larger than its items on any
+side. Accepted, deliberate costs, stated plainly here so a future reader
+doesn't "fix" them back into a regression of state (2): the box snaps
+between column-count shapes instead of tracking the pointer px-for-px,
+and a purely vertical drag on a side legend (horizontal on a top/bottom
+one) does nothing by itself — there is no height/width input left on
+that axis to drive.
+
+**The hug is STRUCTURAL, not arithmetic — the load-bearing part of this
+design.** `TokenLegendBox` receives no `width`/`height`/`sized` prop at
+all any more (see "`TokenLegendBox` no longer receives a size prop"
+below) — CSS `width: fit-content` plus natural block-flow height size
+the box from its own items, with nothing left in the render path that
+could hold it open past its content. No constant can drift back into
+visible dead space, because no constant is ever handed to the DOM as a
+literal box size — `ITEM_ROW_HEIGHT`/`COLUMN_WIDTH`/etc. only decide
+which GRID SHAPE (column/row count) the solver reports.
+
+**Width constants (`COLUMN_WIDTH` 75, `LEGEND_CHROME_WIDTH` 37,
+`H_LEGEND_ITEM` 75, `H_LEGEND_CHROME_WIDTH` 7 — renamed from
+`H_LEGEND_PADDING`, which was never an accurate name even before this
+retune) are now EXACT, re-derived from `print.css`, not conservative
+estimates.** Width has zero content dependence — every item is a fixed
+70px, and the border/triangle-strip/grid-padding never change — so
+exactness is safe there: there is nothing content-dependent left to
+guard against by over-estimating. `ITEM_ROW_HEIGHT` (90) and
+`LEGEND_CHROME_HEIGHT` (30) are DELIBERATELY still conservative
+over-estimates, because a real row's height varies with label wrapping
+(1-3 lines depending on locale/length) — and that over-estimate no
+longer causes visible dead space (the box is content-sized, full stop),
+it only slightly over-reserves the map's own size budget, which is this
+file's long-standing deliberate safe bias.
+
+**`ITEM_ROW_HEIGHT` was 76, then rose to 90 for a second, unrelated
+reason: hugging the box tightly exposed a real content overflow the old
+dead space used to hide by accident.** `.token-legend-label` is a flex
+item in a column-flex `.token-legend-item` with `align-items: center`,
+so without an explicit constraint its box is max-content sized and can
+render WIDER than the fixed 70px item column — measured live, a Spanish
+label ("Zona Inicial de Supervivientes") came out 86.9px wide against
+the 70px item, 4.5px of it sitting outside the legend's own black
+border. English is unaffected; Spanish and French token names both trip
+it. `print.css`'s `.token-legend-label` now carries `max-width: 100%`
+(constrains the box back to its column) AND `overflow-wrap: break-word`
+(lets a single word longer than 70px on its own, e.g. "Supervivientes,"
+break instead of overflowing anyway — `max-width` alone does not stop
+an unbreakable run of text from overflowing its box, both rules are
+required together). Forcing a label to wrap onto more lines costs real
+row height, which is why `ITEM_ROW_HEIGHT` had to rise alongside the
+CSS fix, not just the CSS: measured (Playwright, dev server + example
+campaign, every legend forced to its narrowest/tallest 1-column shape,
+swept across all three locales — en/es/fr — over every distinct token
+label the example campaign uses), the worst case is the same Spanish
+label wrapping to 4 lines at 84.375px (English's own worst case,
+"Survivor Starting Zone," is only 2 lines at 71.78px — Spanish/French
+token names run measurably longer than English ones). 90 keeps this
+file's usual few-px conservative slack over that measured worst case.
+**This constant is now load-bearing for label WRAPPING, not just an
+approximate line count** — a future change to `.token-legend-label`
+(font size, line-height, max-width) has to re-measure it, not just
+eyeball a new number.
+
+**`resolveLegendGrid` takes no `wantHeight` parameter at all — "always
+hug" removed the height axis as an input, not just as a column-count
+driver.** A corner drag supplies only `wantWidth`; width and height are
+the grid-derived content formulas again (`width: columns * COLUMN_WIDTH
++ LEGEND_CHROME_WIDTH`, `height: rows * ITEM_ROW_HEIGHT`, mirrored for a
+horizontal legend), never `wantWidth`/`wantHeight` verbatim. The old
+`Math.max(wantHeight ?? contentHeight, contentHeight)` floor is gone
+along with the parameter — it existed only to protect a raw px height
+from clipping content shorter than its own grid, and there is no raw px
+height left to protect.
+
+**`colsW` uses `Math.round`, not `Math.floor`, now** — halves the
+worst-case gap between where the pointer is released and the
+column-count boundary the box actually snaps to (~37px, half of
+`COLUMN_WIDTH`, instead of ~74px: `Math.floor` could round all the way
+down to the next-smaller column count even when the pointer was released
+a single px short of the boundary above). This matters far more under
+"always hug" than it did under free (continuous) sizing, which never
+snapped at all — the box rendered wherever the pointer was, however far
+that was from any column boundary; under always-hug, EVERY drag lands on
+a column boundary, so which one it rounds to is the entire visible
+result of the drag.
 
 **`colsH` — the mechanism that used to let a height override force MORE
-columns — is dropped entirely, and this is the actual "no row or column
-constraint" fix, not a side effect of the raw-px rewrite above.** Side
-A height-only override now changes NOTHING about the column count — it
-only changes how much blank space (or, floored, how tall the box is
-forced) sits below whatever grid the WIDTH (or, absent a width override,
-the along-limit-derived `auto.columns`) already decided.
+columns — stays dropped, but this is no longer merely "a height override
+no longer influences the column count": there is no height override left
+to influence anything with.** `overrides.legendHeight` is not read
+anywhere in `resolveLegendGrid`, or anywhere else in `missionLayout.ts` —
+the field is dead (kept only in `types.ts` for round-trip tolerance, see
+below). The only dial left is width/columns, full stop; height is purely
+a function of `rows = ceil(entryCount / columns)`.
 
 **A WIDTH OVERRIDE WINS OUTRIGHT over `auto.columns` — `columns =
 wantWidth != null ? colsW : auto.columns` for BOTH orientations.** An
@@ -391,7 +487,14 @@ wider. So the bound tightened as a direct consequence of the user's own
 drag and never loosened again. Measured on a 5-entry `right` legend:
 dragging to 304px wide took `mapScale` 0.793 → 0.515, which took the
 one-column floor 124 → 202, permanently stranding the legend at 3
-columns.
+columns. **This rule is UNCHANGED by the free-sizing → always-hug
+reversal below and is still load-bearing** — it is what lets the legend
+shrink all the way to one column at all; the map growing to cover it
+(`legendFloorScale`/`sFloor`, next paragraph) is the other half. (The
+124/202 figures above are historical, taken under the then-current
+over-estimated width constants — `MIN_SIDE_LEGEND_WIDTH` is 112 under
+the exact constants now in force, see below — the trap and its fix are
+what's load-bearing here, not the specific px.)
 
 **"Never overrun the map's edge" is still enforced — by growing the MAP,
 not by refusing the drag.** Honoring a request for fewer columns makes
@@ -420,64 +523,82 @@ range. **A floor may only ever be a fact about the legend's own content,
 never a fact about how much room the map currently occupies** — that is
 the general rule this whole section is an instance of.
 
-One easy-to-miss consequence of dropping `colsH`, worth stating plainly:
-**a height-only override on a SIDE legend can no longer shrink the box
-below what the current (width-driven) column count's own content
-needs.** Before, dragging
-a legend shorter reflowed it into more, narrower columns to compensate
-(`colsH`); now, with no width override in play, the column count is fixed
-by the along-limit alone, and a height request below that fixed grid's
-own content requirement (`rows * ITEM_ROW_HEIGHT`) just floors up to it,
-never below. To genuinely make the box shorter, the user has to widen it
-too (more columns → fewer rows → a lower content floor) — exactly
-mirroring how the resize grip already behaves (see
-`legend-layout-editor.md`'s own note on this).
+**`overrides.legendHeight` no longer pins, sizes, or otherwise changes
+anything at all — the field is not read.** This supersedes what used to
+be documented here as "a height-only override can no longer shrink the
+box below its column count's own content floor": that framing still
+implied a height override does *something* (floors, doesn't reflow
+columns). It doesn't do anything any more. `legendPinned` no longer
+looks at it (`hasLegend && overrides.legendWidth != null` — see
+`legend-layout-editor.md`'s own note on this), `resolveLegendGrid` takes
+no height parameter to read it into, and a stale/hand-edited
+`legendHeight` left over from an older export round-trips harmlessly and
+is simply inert (`missionLayout.test.ts`'s "a lone legendHeight override
+no longer pins the legend, or changes anything at all" asserts the
+result is byte-identical to not setting it). The ONLY dial that changes
+legend height is width: dragging wider/narrower changes the column
+count, which changes the row count, which changes the height that falls
+out of it — there is no other lever, and no partial one either (see
+`legend-layout-editor.md`'s own note on the corner-resize handle no
+longer having a vertical drag component at all). `types.ts` keeps the
+`legendHeight` field itself (not deleted) for the same round-trip
+tolerance reason `legendColumnGap` is kept below — `schemaVersion` is
+deliberately never bumped, so a key that's simply never read again is
+safer than one that vanishes from older exports' shape.
 
-**`LayoutResult.legendRenderHeight`** is the new sibling to `legendWidth`
-for this same reason: `legendHeight` (already-existing) stays the
-SIZING-side rendered height, always populated whether or not the legend
-has ever been overridden (`blockHeight`, the `BlockElement` top-offset
-table, etc. all read it unconditionally) — but `TokenLegendBox` must NOT
-receive an explicit inline `height` for an un-overridden legend (CSS
-should size it from content, exactly as before this feature existed).
-`legendRenderHeight` is `undefined` unless the legend carries a height
-override, in which case it's exactly `legendHeight`'s own value —
-mirroring `legendWidth`'s existing "undefined for auto, explicit once
-overridden" split, just as its own field rather than overloading
-`legendHeight` itself (which other, non-rendering code already depends on
-being unconditionally populated).
+**`TokenLegendBox` no longer receives a size prop at all — no `width`,
+no `height`, no `sized`.** `LayoutResult.legendWidth` is now ALWAYS a
+populated number (0 when there's no legend, never `undefined`) and
+`legendHeight` was always populated already — both are purely SIZING
+figures now, read by `solveMissionLayout`'s own downstream math
+(`blockWidth`, the `BlockElement` span table) and by
+`MissionLayoutEditor` (to pin the current grid's width back as
+`overrides.legendWidth`), never passed to the component as inline CSS.
+This retires two fields that used to live here: `legendRenderHeight`
+(the "undefined unless overridden" twin to `legendWidth`) and
+`legendGridWidth` (the solver-side twin that stayed populated when
+`legendWidth` didn't) are both DELETED — with `legendWidth` now always
+populated and never rendered as an inline style, the distinction both
+fields existed to carry (SIZING figure vs. RENDER-facing prop; auto vs.
+overridden) no longer has two different values to distinguish. Every
+former reader of `legendGridWidth` now reads `legendWidth` instead — see
+`legend-layout-editor.md`'s note on the map-resize pin handler, which
+used to be the one place the split mattered.
 
-**A freely-resized box can be bigger than its content needs, so
-`.token-legend.sized .token-legend-grid` (print.css) re-packs it to
-`flex: 1; align-content: start; justify-content: start` and
-`TokenLegendBox` swaps a horizontal legend's grid tracks from
-`minmax(70px, 1fr)` to a fixed `70px`** — the leftover is plain white
-space with the icons packed at the box's own start corner, which is what
-the user asked for (explicitly not stretched, not centered).
+**`.token-legend.sized .token-legend-grid` (print.css) is deleted, along
+with the `sized` prop that fed it** — there is no repacking rule left
+because there is no longer any scenario for it to repack. That CSS
+existed to re-pack a freely-resized box that had grown bigger than its
+own content (icons packed at the start corner, blank space soaked up by
+`flex: 1`/`justify-content: start`); under "always hug" the box is never
+bigger than its content on any axis, so the situation that rule existed
+to handle cannot occur. `TokenLegendBox`'s grid tracks are a plain fixed
+`repeat(columns, 70px)` for BOTH orientations now — the old
+horizontal-only `minmax(70px, 1fr)` (stretch-to-fill an auto-fill grid)
+is gone too, for the same reason: with no inline width ever set, there is
+no leftover box space for `1fr` tracks to stretch into. `legendPinned`
+(`LayoutResult`) still exists — `legend-layout-editor.md`'s pinning
+machinery still needs to know "has the user dragged this legend" — it is
+just no longer threaded down into `TokenLegendBox` at all, since the
+CSS-packing distinction it used to gate (`sized` vs. not) no longer
+exists for the component to switch between.
 
-**`sized` is its own boolean prop, fed `LayoutResult.legendPinned`, and
-must NOT be re-derived inside `TokenLegendBox` as `width !== undefined ||
-height !== undefined`.** That derivation looks equivalent and isn't — it
-was written that way first and is a real regression, caught in review: a
-TOP/BOTTOM legend's `legendWidth` is **always** passed explicitly,
-override or not (see `legendWidth`'s own doc comment above), so every
-auto-sized horizontal legend came out `sized` too, silently swapping its
-`1fr` tracks for fixed 70px ones and re-packing its items on missions
-that had never been resized at all. `legendPinned` (`hasLegend &&
-(overrides.legendWidth != null || overrides.legendHeight != null)`) is
-the only field that actually answers "has the user dragged this", which
-is the real question — an auto legend always renders at exactly its
-content size, so the `.sized` packing has nothing to do there anyway.
-
-**The `pinnedLegendBox` the scale-SCAN reserves room for is simpler now,
-but needs its own SCAN-only safety net — see
-`legend-layout-editor.md`'s own section on this**: it's the raw override
-value(s) rather than a `resolveLegendGrid` result, which is correct and
-matches the RENDER path's own new philosophy, but a raw, un-self-limiting
-value creates two SCAN-specific hazards resolveLegendGrid's own
-quantization used to hide almost by accident (an absurd along-axis
-override crushing `mapScale`, and an under-reserving mismatch between a
-known axis and an unrelated auto-filled one) — both fixed at the
-`pinnedLegendBox` construction site itself, never by reintroducing
-`colsH` into `resolveLegendGrid`.
+**`fillPinnedLegendBox` (the function that fills in `pinnedLegendBox`,
+the fixed footprint the scale-SCAN reserves room for) collapses to a
+single `resolveLegendGrid` call driven by `overrides.legendWidth` — see
+`legend-layout-editor.md`'s own section on this for the full mechanism
+and its regression history.** The two SCAN-specific hazards that section
+used to document (an absurd along-axis override crushing `mapScale`; a
+missing axis needing a fill value that could disagree with the known
+axis) are handled very differently now than when this paragraph was
+first written: hazard #2 (the "which axis is missing" problem) no longer
+has a case to cover at all, since there is only ever one override
+(`legendWidth`) and `resolveLegendGrid` derives BOTH the column count and
+the row count/height from it in one call — there is no second,
+independently-requested axis left to reconcile against. Hazard #1 (an
+unbounded along-axis value crushing the scan) is still real and still
+fixed at this construction site, not by reintroducing quantization into
+`resolveLegendGrid` — see that same `legend-layout-editor.md` section for
+the live-reproduced regression (a 7-entry `right` legend dragged to one
+column) that keeps it that way.
 

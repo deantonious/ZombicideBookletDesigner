@@ -77,12 +77,24 @@ export interface PlacedArtwork {
 // must go through `mission.layout ?? {}`, not `mission.layout` directly.
 export interface MissionLayoutOverrides {
   mapScale?: number; // rendered px per native px (MapDiagramView displayScale semantics)
-  legendWidth?: number; // px width budget for the legend box
-  // Px height budget for the legend box, set together with legendWidth by
-  // the legend's corner-resize handle (MissionLayoutEditor) - absent means
-  // auto (rows follow from width alone, today's only behavior). See
-  // missionLayout.ts's legendHeightOverride/legendMinHeight/
-  // legendMaxHeightBound.
+  // Px width the legend's corner-resize handle (MissionLayoutEditor) was
+  // dragged to - picks a COLUMN count (missionLayout.ts's resolveLegendGrid),
+  // not a raw rendered size: the legend box always hugs that grid's own
+  // content exactly on BOTH axes ("always hug" - see TokenLegendBox.tsx/
+  // legend-sizing.md), so this is the only size override left. Absent means
+  // auto (the along-axis span decides the column count instead).
+  legendWidth?: number;
+  // NOTE: no longer read anywhere. Used to be a px height budget for the
+  // legend box, set together with legendWidth by the corner-resize handle -
+  // superseded by the "always hug" rewrite (see legendWidth's own comment
+  // above and legend-sizing.md/legend-layout-editor.md): a corner drag now
+  // only ever picks a column count, and the row count/height falls out of
+  // that alone, so there is no second axis left to independently size.
+  // KEPT (not deleted) for the same reason `legendColumnGap` below is kept -
+  // schemaVersion is deliberately never bumped and importExport.ts does a
+  // loose cast (see data-model.md), so the key still round-trips harmlessly
+  // in older autosaves/exports; it is simply never read. Don't reuse the
+  // name for anything with different semantics.
   legendHeight?: number;
   diagramPlacement?: 'above' | 'beside' | 'inline';
   // Page-relative px of the required-tiles diagram's top-left corner, once

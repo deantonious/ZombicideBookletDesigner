@@ -68,23 +68,21 @@ function legendCompensatingCorner(position: LegendSide): Corner {
 
 /**
  * Per-corner drag sign for the legend corner-resize handle, feeding the
- * existing `start + (clientNow - clientStart) * sign` formulas unchanged.
- * For left/right (side) legends the AWAY axis is X (width) and its sign is
- * constant for both corners of a pair (both sit on the same left/right
- * edge) - only the ALONG axis (Y/height) sign differs between the pair's
- * top vs. bottom corner. For top/bottom legends it's the mirror image: the
- * away axis is Y (height, constant per pair), the along axis is X (width,
- * differs by the pair's left vs. right corner).
+ * existing `start + (clientNow - clientStart) * sign` formula. `legendWidth`
+ * is always the box's real CSS width for EITHER orientation ("always hug"
+ * dropped the height axis entirely - see handleLegendCornerResizePointerDown's
+ * own doc comment), so this is the only sign function left: for left/right
+ * (side) legends the width IS the AWAY axis and its sign is constant for
+ * both corners of a pair (both sit on the same left/right edge); for
+ * top/bottom legends the width IS the ALONG axis and its sign differs by the
+ * pair's left vs. right corner. A `legendSignY` counterpart used to exist
+ * alongside this for the now-removed height drag - deleted along with the
+ * height write itself, not merely unused.
  */
 function legendSignX(position: LegendSide, corner: Corner): number {
   if (position === 'left') return -1;
   if (position === 'right') return 1;
   return corner === 'tl' || corner === 'bl' ? -1 : 1;
-}
-function legendSignY(position: LegendSide, corner: Corner): number {
-  if (position === 'top') return -1;
-  if (position === 'bottom') return 1;
-  return corner === 'tl' || corner === 'tr' ? -1 : 1;
 }
 
 interface Rect {
@@ -423,22 +421,27 @@ export function useMissionLayoutEditor({
     // when there's a legend AND it doesn't already carry an explicit size
     // override (a user who already hand-resized the legend keeps whatever
     // they set - this only pins what was previously an AUTO grid). See
-    // missionLayout.ts's `legendPinned` for the read side: once either
-    // override exists, the legend becomes a fixed-size box that no longer
-    // tracks mapScale, and the map's own resize/move ceiling is solved to
-    // always leave room for that fixed footprint instead.
+    // missionLayout.ts's `legendPinned` for the read side: once a
+    // `legendWidth` override exists, the legend becomes a fixed-size box
+    // that no longer tracks mapScale, and the map's own resize/move ceiling
+    // is solved to always leave room for that fixed footprint instead.
     //
-    // Only the ALONG axis is pinned - height for a side (left/right)
-    // legend, width (plus its derived height) for a top/bottom one - see
-    // legendGridWidth's own doc comment for why a side legend must NOT also
-    // get a `legendWidth` override (it would force an over-estimated inline
-    // width and visibly jump wider the instant the resize starts).
-    const pinLegend =
-      hasLegend && layoutInput.overrides.legendWidth == null && layoutInput.overrides.legendHeight == null
-        ? legendPosition === 'left' || legendPosition === 'right'
-          ? { legendHeight: layout.legendHeight }
-          : { legendWidth: layout.legendGridWidth, legendHeight: layout.legendHeight }
-        : null;
+    // Pins `legendWidth` for BOTH orientations now (never `legendHeight` -
+    // see missionLayout.ts's `legendPinned`, which no longer reads
+    // `legendHeight` as an override at all: "always hug" means a corner drag
+    // only ever picks a COLUMN count, and the row count/height simply falls
+    // out of that). This USED TO pin only `legendHeight` for a side legend,
+    // deliberately never `legendWidth` - the old `COLUMN_WIDTH`/
+    // `LEGEND_CHROME_WIDTH` constants over-estimated the real CSS width by
+    // ~12-15px, so writing `legendWidth` as an override would have forced
+    // that over-estimate on as an inline width, visibly jumping the legend
+    // wider the instant a map resize started. That rule is obsolete on BOTH
+    // counts now: those constants are exact, not estimates (see their own
+    // comments in missionLayout.ts), AND `TokenLegendBox` never receives an
+    // inline `width` at all any more regardless - the box always hugs its
+    // content structurally, so there is no "forces an inline width" failure
+    // mode left to avoid in the first place.
+    const pinLegend = hasLegend && layoutInput.overrides.legendWidth == null ? { legendWidth: layout.legendWidth } : null;
     // FRAME-ONE FLOOR (see missionLayout.ts's pinnedAlong/legendFloorScale/
     // minMapScale): on the very first pointermove, `layoutRef.current` (what
     // `valuesFor` below reads its bounds from) is still the PRE-pin solve -
@@ -463,15 +466,13 @@ export function useMissionLayoutEditor({
     // exactly like today (0 is never > bounds.maxMapScale, so it always
     // takes the Math.max(bounds.minMapScale, 0) branch).
     const nativeSpan = layout.mapScale > 0 ? layout.edgeSpans[legendPosition].length / layout.mapScale : 0;
-    const pinnedFloor =
-      pinLegend && nativeSpan > 0 ? (isSideLegend ? layout.legendHeight : layout.legendGridWidth) / nativeSpan : 0;
+    const pinnedFloor = pinLegend && nativeSpan > 0 ? (isSideLegend ? layout.legendHeight : layout.legendWidth) / nativeSpan : 0;
     const throttled = createFrameThrottled(
       (patch: {
         mapScale: number;
         mapOffsetX: number;
         mapOffsetY: number;
         legendWidth?: number;
-        legendHeight?: number;
         legendAlongOffset?: number;
       }) => updateMissionLayout(missionId, patch),
     );
@@ -504,7 +505,6 @@ export function useMissionLayoutEditor({
         mapOffsetX: number;
         mapOffsetY: number;
         legendWidth?: number;
-        legendHeight?: number;
         legendAlongOffset?: number;
       } = { mapScale: scale, mapOffsetX, mapOffsetY, ...pinLegend };
       // Derived from the ACTUALLY APPLIED (already-clamped) offset delta,
@@ -636,37 +636,42 @@ export function useMissionLayoutEditor({
   }
 
   /**
-   * Diagonal drag setting legendWidth+legendHeight together (see
-   * missionLayout.ts's resolveLegendGrid) - width alone already picks the
-   * fewest rows possible for a given width (columns capped only by width
-   * budget, not entry count), so height is the only lever that can ask for
-   * fewer, narrower columns (more rows) than width alone would. BOTH
-   * corners on whichever edge pair faces away from the map are draggable
-   * (legendResizeCorners) - grabbing either one always grows the box, but
-   * only one of the pair (legendCompensatingCorner) sits nearer the
-   * along-axis START (top for a side legend, left for a top/bottom one):
-   * dragging THAT corner backward along that axis would otherwise silently
-   * grow the box forward instead (since legendAlongOffset anchors the
-   * box's start edge, not whichever corner the user happens to be
-   * dragging), so that corner also writes a compensated legendAlongOffset
-   * in the same store update, shifting the anchored start edge back by
-   * exactly how much the along-axis size grew. The other corner needs no
-   * compensation - its drag direction already agrees with which way the
-   * box's start edge stays fixed, so legendAlongOffset is left out of that
-   * patch entirely (not written as undefined - updateMissionLayout deletes
-   * any key present in the patch even when its value is undefined, so
-   * omitting the key is what "don't touch this" means here, not passing
-   * undefined for it).
+   * Diagonal drag setting `legendWidth` alone (see missionLayout.ts's
+   * "always hug" rewrite of `resolveLegendGrid`) - there is no `legendHeight`
+   * write any more, anywhere in this file. The drag picks a COLUMN count
+   * (from the horizontal component of the pointer delta - `legendSignX`
+   * already accounts for which physical direction "wider" is, for either
+   * orientation, since `legendWidth` is always the box's real CSS width
+   * regardless of side vs. top/bottom), and the box then hugs exactly that
+   * grid's content on BOTH axes - the row count, and therefore the
+   * rendered height, simply falls out of `entryCount`/`columns`. **A
+   * purely VERTICAL component of the drag does nothing by itself, for
+   * either orientation** - accepted, deliberate: there is no height input
+   * left to drive with it. The user drags wider/narrower to change the row
+   * count instead (fewer columns -> more rows -> taller; more columns ->
+   * fewer rows -> shorter).
    *
-   * Which axis is actually the hard-capped one differs by orientation: for
-   * a SIDE legend (left/right) it's the HEIGHT (capped by legendMaxHeightBound,
-   * the attached edge's own span - see missionLayout.ts), width is free to
-   * grow into the page's leftover space; for a TOP/BOTTOM legend it's the
-   * WIDTH (capped by the span) and height is the free axis. Both bounds
-   * still come from layout.legendM{in,ax}{Width,Height}{,Bound} either way -
-   * this comment is about which of the two actually constrains real-world
-   * dragging, not a code branch. Bounds (including the along-offset clamp)
-   * are read live from layoutRef every frame - see its doc comment above.
+   * BOTH corners on whichever edge pair faces away from the map are
+   * draggable (legendResizeCorners) - grabbing either one always grows the
+   * box, but only one of the pair (legendCompensatingCorner) sits nearer
+   * the along-axis START (top for a side legend, left for a top/bottom
+   * one): a width drag that changes the row count can shrink or grow the
+   * box's ALONG-axis extent as a side effect, which would otherwise
+   * silently move that corner's own start edge (since legendAlongOffset
+   * anchors the box's start edge, not whichever corner the user happens to
+   * be dragging), so that corner also writes a compensated
+   * legendAlongOffset in the same store update, shifting the anchored
+   * start edge back by exactly how much the along-axis size changed. The
+   * other corner needs no compensation - its drag direction already agrees
+   * with which way the box's start edge stays fixed, so legendAlongOffset
+   * is left out of that patch entirely (not written as undefined -
+   * updateMissionLayout deletes any key present in the patch even when its
+   * value is undefined, so omitting the key is what "don't touch this"
+   * means here, not passing undefined for it).
+   *
+   * Bounds (`legendMinWidth`/`legendMaxWidthBound`, and the along-offset
+   * clamp) are read live from layoutRef every frame - see its doc comment
+   * above.
    *
    * Part C: resizing the LEGEND must not resize or re-centre the MAP. The
    * pin was previously one-directional (map resize pins the legend, see
@@ -690,7 +695,7 @@ export function useMissionLayoutEditor({
    * than render off the page. Deliberately NOT added to
    * handleLegendMovePointerDown (the along-slide, below) - legendAlongOffset
    * feeds no sizing decision at all, and a side-change drop on release
-   * already deliberately resets legendWidth/legendHeight/legendAlongOffset.
+   * already deliberately resets legendWidth/legendAlongOffset.
    */
   function handleLegendCornerResizePointerDown(e: ReactPointerEvent<HTMLSpanElement>, corner: Corner) {
     if (e.button !== 0) return;
@@ -700,12 +705,27 @@ export function useMissionLayoutEditor({
     target.setPointerCapture(e.pointerId);
     const legendEl = target.closest('.token-legend');
     const legendRect = legendEl?.getBoundingClientRect();
-    const startWidth = legendRect?.width ?? layout.legendWidth ?? layout.legendMinWidth;
-    const startHeight = legendRect?.height ?? layout.legendMinHeight;
+    // The TRUE rendered width now (the box always hugs its content, so a
+    // freshly-measured rect and layout.legendWidth already agree except for
+    // the one frame before the very first measurement lands) - falls back to
+    // layout.legendWidth alone, no longer a legendMinWidth chain, since
+    // legendWidth is always a real number now (never undefined - see its own
+    // doc comment on LayoutResult). Re-anchoring from the live rect each
+    // gesture is what lets successive drags re-anchor exactly instead of
+    // drifting from a stale start point.
+    const startWidth = legendRect?.width ?? layout.legendWidth;
+    // Still needed as `startAlongSize` below for a SIDE legend (height is no
+    // longer a drag input, but the compensation math still needs to know
+    // what the along-extent WAS before this drag, to compare against what it
+    // becomes after). layout.legendHeight is always exact now ("always hug"),
+    // so it's a fine fallback for the one frame before legendRect exists.
+    const startHeight = legendRect?.height ?? layout.legendHeight;
     const startX = e.clientX;
-    const startY = e.clientY;
+    // Only the horizontal (X) component of the drag is used - see this
+    // function's own doc comment: legendWidth is always the box's real CSS
+    // width for EITHER orientation, so a purely vertical drag has no input
+    // left to feed at all now that there is no legendHeight write.
     const signX = legendSignX(legendPosition, corner);
-    const signY = legendSignY(legendPosition, corner);
     const isSideLegend = legendPosition === 'left' || legendPosition === 'right';
     const startAlongSize = isSideLegend ? startHeight : startWidth;
     const startAlongOffset = layout.legendAlongOffset;
@@ -721,7 +741,6 @@ export function useMissionLayoutEditor({
     const throttled = createFrameThrottled(
       (patch: {
         legendWidth: number;
-        legendHeight: number;
         legendAlongOffset?: number;
         mapScale?: number;
         mapOffsetX?: number;
@@ -731,7 +750,6 @@ export function useMissionLayoutEditor({
 
     function valuesFor(moveEvent: PointerEvent): {
       legendWidth: number;
-      legendHeight: number;
       legendAlongOffset?: number;
       mapScale?: number;
       mapOffsetX?: number;
@@ -741,12 +759,8 @@ export function useMissionLayoutEditor({
       const width = Math.round(
         clamp(startWidth + (moveEvent.clientX - startX) * signX, bounds.legendMinWidth, bounds.legendMaxWidthBound),
       );
-      const height = Math.round(
-        clamp(startHeight + (moveEvent.clientY - startY) * signY, bounds.legendMinHeight, bounds.legendMaxHeightBound),
-      );
       const patch: {
         legendWidth: number;
-        legendHeight: number;
         legendAlongOffset?: number;
         mapScale?: number;
         mapOffsetX?: number;
@@ -754,36 +768,29 @@ export function useMissionLayoutEditor({
       } = {
         ...pinMap,
         legendWidth: width,
-        legendHeight: height,
       };
       if (compensates) {
         // Compensate by how much the legend's RENDERED along-size actually
-        // changed, not the requested override. Since free (continuous)
-        // sizing (missionLayout.ts's resolveLegendGrid rewrite), the
-        // requested value and the rendered one agree almost all the time -
-        // an overridden legend now renders at the EXACT dragged px rather
-        // than a column/row-quantized estimate - but they can still diverge
-        // whenever the request gets clamped (legendMinWidth/Height,
-        // legendMaxWidthBound/HeightBound - e.g. the along axis pinned
-        // against the map's own edge span), so this stays a re-measure
-        // rather than trusting the requested delta outright: it's correct
-        // in both cases, and cheaper than trying to detect which one this
-        // frame is. Re-measuring legendEl here means this read reflects the
-        // previous frame's solve (one frame lagged, same as every other
-        // layoutRef-derived bound in this file), which is fine: it
-        // converges the same way. Reproduced live BEFORE free sizing
-        // existed, back when every override was grid-quantized - a `right`
-        // legend, 5 entries in 1 column, real height 316px,
-        // legendAlongOffset 120: dragging corner-tr up 120px requested
-        // legendHeight 436 (still 5 entries/1 column, so the rendered
-        // height stayed 316), and the old requested-size compensation
-        // (120 - (436-316) = 0) left the legend's top edge to just slide up
-        // 120px with it - top 674->554, bottom 990->870 - instead of
-        // holding the bottom edge fixed while nothing grew. The same
-        // mechanism now also covers the free-sizing-era clamped case above,
-        // not just the retired quantization one.
+        // changed as a SIDE EFFECT of the width/column change, not a
+        // requested along-size delta (there is none any more - see this
+        // function's own doc comment). The box always hugs its content now
+        // ("always hug, both axes"), so the along-extent (height for a side
+        // legend, width for a horizontal one) can only change when the width
+        // drag actually crosses a column-count boundary - re-measuring here
+        // (rather than trying to predict the new row count inline) is what
+        // stays correct across that snap without duplicating
+        // resolveLegendGrid's own column math in this file. Re-measuring
+        // legendEl here means this read reflects the previous frame's solve
+        // (one frame lagged, same as every other layoutRef-derived bound in
+        // this file), which is fine: it converges the same way.
         const rect = legendEl?.getBoundingClientRect();
-        const renderedAlong = rect ? (isSideLegend ? rect.height : rect.width) : isSideLegend ? height : width;
+        // Fallback (rect unavailable, e.g. the very first frame before this
+        // gesture's legendEl is found): for a horizontal legend `width` IS
+        // the along axis, so the just-requested value is the best available
+        // guess; a side legend no longer has any requested along value at
+        // all (height isn't dragged), so "no change yet" (startAlongSize) is
+        // the only honest fallback there.
+        const renderedAlong = rect ? (isSideLegend ? rect.height : rect.width) : isSideLegend ? startAlongSize : width;
         patch.legendAlongOffset = Math.round(
           clamp(
             startAlongOffset - (renderedAlong - startAlongSize),

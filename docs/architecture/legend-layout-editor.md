@@ -10,12 +10,19 @@ resizing the map from a corner grip continuously re-columned/re-sized the
 legend under the user's hand mid-drag - reported as "the legend tries to
 automatically resize and starts flashing and resizing and shrinking
 infinitely with the map." `legendPinned` (`missionLayout.ts`) is
-`hasLegend && (overrides.legendWidth != null || overrides.legendHeight !=
-null)` - the moment EITHER override exists, the legend becomes a
-FIXED-size box for the purposes of the SCALE SCAN, resolved once from
-`legendPageAlong` (the page's own along-axis budget - `H` for a side
-legend, `W` for a top/bottom one) and the override values themselves,
-entirely independent of `mapScale`.
+`hasLegend && overrides.legendWidth != null` - the moment that override
+exists, the legend becomes a FIXED-size box for the purposes of the SCALE
+SCAN, resolved once from `legendPageAlong` (the page's own along-axis
+budget - `H` for a side legend, `W` for a top/bottom one) and the
+override value itself, entirely independent of `mapScale`. **This
+condition used to read `overrides.legendWidth != null ||
+overrides.legendHeight != null`** - `legendHeight` was dropped from it
+once "always hug" (see `legend-sizing.md`) removed height as an
+independent override entirely: a corner drag now only ever picks a
+COLUMN count via `legendWidth`, and the row count/height simply falls out
+of that, so there is no longer a second override that could pin the
+legend on its own. A lone, stale `legendHeight` left over from an older
+export no longer pins anything.
 
 **A pinned legend does NOT overhang the map any more - a previous version
 of this codebase let it, and that was later reverted.** For a while, once
@@ -71,77 +78,95 @@ The reverse (the scan assuming a SMALLER legend than what actually
 renders) would not be safe, and is exactly the failure mode this split
 avoids.
 
-**Free (continuous) sizing (see `legend-sizing.md`'s `resolveLegendGrid`
-rewrite) made `pinnedLegendBox` itself simpler - the raw override
-value(s), one axis at a time, rather than a `resolveLegendGrid` result -
-but that simplification reopened exactly the "scan assumes a SMALLER
-legend than what actually renders" failure mode the paragraph above warns
-against, for two SEPARATE reasons, both fixed at `pinnedLegendBox`'s own
-construction site (`fillPinnedLegendBox` in `missionLayout.ts`), not by
-reintroducing quantization into `resolveLegendGrid`:**
+**`fillPinnedLegendBox` (`missionLayout.ts`) collapses to a single
+`resolveLegendGrid` call driven by `overrides.legendWidth`, now that
+"always hug" (see `legend-sizing.md`) removed `legendHeight` as an input
+to `resolveLegendGrid` entirely.** This is simpler than either of its two
+prior forms — the original two-branch version (a width-known branch
+calling `resolveLegendGrid` normally, a height-known branch doing its own
+back-derivation) collapses to one branch, because there is only ever one
+override left to be "known." History of the two SCAN-specific hazards
+this function has had to fix at its own construction site, neither by
+reintroducing quantization into `resolveLegendGrid`:
 
-1. **An absurd/stale ALONG-axis override could crush `mapScale` for a
-   value the RENDER was always going to clamp down anyway.** A lone
-   `legendHeight: 100000` (hand-edited JSON, or a value left over from a
-   mission whose edge span has since shrunk) fed raw into the scan's
-   `evaluate()` reserved 100000px of height regardless of how small the
-   RENDER-side clamp (`legendAlongCap`) was always going to cut it down
-   to afterward - crushing `mapScale` to `MIN_MAP_RENDER_SIZE` (reproduced
-   live: a 128px-native-span map collapsed to a 120×72 postage stamp for
-   a height that was always going to render clamped to ~128px anyway).
-   The fix: the ALONG axis (height for a side legend, width for a
-   horizontal one - the axis the "must stay within the map's edges" rule
-   actually governs) is capped at `legendPageAlong` before it enters
-   `pinnedLegendBox` - still a plain, `mapScale`-INDEPENDENT constant (not
-   span-derived, not scale-derived), so this adds no new dependency the
-   scan didn't already have and closes no loop by removing one. The AWAY
-   axis gets NO such cap, on purpose - "no size limitation growing away
-   from the map" is the user's own explicit ask for that axis, and it was
-   never self-limiting even in the pre-free-sizing code (a large
-   requested side-legend WIDTH always reconstructed almost verbatim
-   through the old column math too).
-2. **The axis with NO override needs a FILL value for the scan, and it
-   can't come from an override-BLIND auto grid whenever the OTHER axis
-   DOES carry one.** `legendPageAlong` is a deliberately generous budget,
-   so an override-blind fill always picks the FEWEST possible columns
-   (often exactly 1) - correct for a fully un-pinned legend (which uses
-   the much smaller, span-derived `legendAlongCap` everywhere else, never
-   `legendPageAlong`), but wrong for a PARTIALLY pinned one: a lone
-   `legendHeight` override (the side-legend half of
-   `handleMapResizePointerDown`'s `pinLegend`, below - the only override
-   combination this app's own UI actually reaches without also setting
-   `legendWidth`) would otherwise get its missing WIDTH filled from a
-   1-column box while the pinned HEIGHT is whatever was requested - two
-   numbers that don't describe the same box (1 column of 8 entries needs
-   8 rows/608px, not a requested 304px). `fillPinnedLegendBox` fixes this
-   by having whichever axis IS known decide the column count FIRST -
-   width already does this correctly via `resolveLegendGrid`'s own
-   `colsW` (unaffected by the free-sizing rewrite), so only the
-   height-known/width-missing case needs its own back-derivation, one
-   that deliberately mirrors `resolveLegendGrid`'s now-dropped `colsH`
-   formula - kept alive ONLY at this SCAN-only call site (a reservation
-   heuristic that itself never renders), not a reintroduction of the
-   render-time "height drag reflows columns" bug dropping `colsH` from
-   `resolveLegendGrid` fixed (see `legend-sizing.md`).
+1. **An absurd/stale ALONG-axis value could crush `mapScale` for a value
+   the RENDER was always going to clamp down anyway — still true, still
+   fixed here, but the mechanism changed.** Under free (continuous)
+   sizing this was about a raw override value (e.g. a lone
+   `legendHeight: 100000`) fed straight into the scan. Under "always hug"
+   there is no raw override on the along axis to bound directly — but the
+   hazard reappeared in a different shape: `resolveLegendGrid`'s OUTPUT
+   height (`rows * ITEM_ROW_HEIGHT`) grows with `entryCount` and is
+   UNBOUNDED above by anything the page knows about, so a legend with
+   enough entries dragged down to one column can still produce an
+   along-extent bigger than the page can hold. Reproduced live on the
+   example campaign's mission 3 (A4, `right` legend, 7 entries): dragging
+   the corner grip to 1 column needs `7 * 76 = 532`px of height - more
+   than this page's own `legendPageAlong` (`H`) budget - and the SCAN
+   could not fit map+legend at ANY scale, so the map collapsed from
+   426×426 to 120×120 (`MIN_MAP_RENDER_SIZE`, the "postage stamp" bug
+   class this file's history is full of) with `overrides.mapScale`
+   sitting untouched at 1.109. The fix now caps `resolveLegendGrid`'s
+   OUTPUT, not an input: `fillPinnedLegendBox` applies
+   `Math.min(grid.height, legendPageAlong)` for a side legend (mirrored
+   as `Math.min(grid.width, legendPageAlong)` for a horizontal one) —
+   still a plain, `mapScale`-INDEPENDENT constant, so this closes no
+   feedback loop and adds no new dependency the scan didn't already have.
+   Applied to BOTH orientations now, not just the horizontal one a
+   pre-"always-hug" version of this fix covered — the side-legend case
+   above is exactly what that older, narrower version missed, on the
+   reasoning ("a side legend's height is just rows falling out of the
+   column count, never a raw override, so it could never be absurd") that
+   this regression proved wrong. **This does NOT reopen "the map GROWS to
+   keep a shrunk-to-one-column legend within the span"
+   (`legend-sizing.md`)** — the cap only ever changes `pinnedAlong` when
+   the legend's true along-extent already exceeds `legendPageAlong`, and
+   in that exact case the floor (`legendFloorScale`) is unsatisfiable
+   regardless — the page genuinely has no room for a map big enough to
+   cover an along-extent bigger than the page's own along budget — so
+   `sFloor`'s existing all-or-nothing rule (below) drops it either way,
+   capped or not. Whenever the floor IS satisfiable, the cap is a pure
+   no-op and the map still grows to cover a shrunk legend exactly as
+   before. The AWAY axis gets NO such cap, on purpose - "no size
+   limitation growing away from the map" is the user's own explicit ask
+   for that axis.
+2. **The axis with NO override needing a FILL value, and that fill
+   disagreeing with the known axis, is a problem class that no longer
+   exists at all — not a case that's harder to hit, a case that's
+   structurally impossible now.** Under free (continuous) sizing,
+   `legendWidth` and `legendHeight` were two independent overrides, and a
+   lone `legendHeight` (the only single-override combination
+   `handleMapResizePointerDown`'s `pinLegend` actually reached in
+   practice, below) needed its missing WIDTH filled from somewhere that
+   could disagree with the pinned height (reproduced live: a lone
+   `legendHeight: 304` pin inflated `mapScale` from an expected ~0.475 to
+   2.89). Under "always hug," `legendWidth` is the ONLY override
+   `resolveLegendGrid` ever takes, and it determines BOTH the column
+   count and the row count/height in the same call - there is no second,
+   independently-requested axis left to reconcile against, so this
+   hazard has nothing left to trigger it.
 
-**Every axis of `pinnedLegendBox` is `Math.max(raw override, what the
-resolved grid's content actually needs)` — NEVER the raw override
-alone.** This is the same "the scan must never reserve less than the
-render draws" rule as the bullet above, in the one place it is easiest to
-get wrong, because the raw override *looks* like the authoritative
-number. It isn't: `resolveLegendGrid` floors the rendered height at
-`rows * ITEM_ROW_HEIGHT (+ chrome)`, so a requested height smaller than
-its own grid's content is silently raised on the RENDER side, and a
-`pinnedLegendBox` built from the raw request alone hands the SCAN the
-smaller figure. Measured on a 5-entry `bottom` legend dragged to one
-column: the scan reserved a 110px legend, the render drew 410px, and
-`mapScale` stayed at 0.998 for a block 1059px tall in a 760px budget —
-straight off the bottom of the page. For the same reason
-`fillPinnedLegendBox`'s width-known branch passes
-`overrides.legendHeight` through to `resolveLegendGrid` rather than
-`null`: that call is what applies the floor in the first place.
-Over-reserving slightly is this file's deliberate, safe bias;
-under-reserving never is.
+**The "Math.max(raw override, what the resolved grid's content actually
+needs)" safety net that used to live here — reserving whichever is
+LARGER, since a `resolveLegendGrid` floor could silently raise a
+too-small raw request on the RENDER side while the SCAN still held the
+smaller raw figure — is GONE, and this is not an oversight: there is no
+longer a "raw override" value distinct from "the resolved grid's content"
+for the two to disagree about.** Under free (continuous) sizing, the
+override WAS the requested render size, and `resolveLegendGrid` could
+floor it up past what the SCAN had reserved (reproduced live: a 5-entry
+`bottom` legend dragged to one column reserved a 110px legend at the SCAN
+but drew 410px at RENDER, leaving `mapScale` at 0.998 for a block 1059px
+tall in a 760px budget - straight off the bottom of the page). Under
+"always hug," `resolveLegendGrid`'s OUTPUT for a given `legendWidth` *is*
+the content-exact size, full stop, on both axes, at both call sites (the
+SCAN's `fillPinnedLegendBox` and the RENDER's own call later in
+`solveMissionLayout`) — there is no floor left to silently raise one call
+site's answer past the other's, so the SCAN and the RENDER can no longer
+drift apart on this axis. Over-reserving slightly (the `legendPageAlong`
+cap above) is still this file's deliberate, safe bias where it still
+applies; under-reserving relative to the render's own answer is no longer
+a failure mode that can occur here at all.
 
 Critically, this pinned footprint (`pinnedLegendBox`, computed once up
 front from `legendPageAlong` + the overrides, before the scale-scan runs)
@@ -255,31 +280,47 @@ on `mapScale` at all - it's a one-time budget check against a fixed
 constant, the same kind of accounting any other fixed-size page element
 would need, not a cycle.
 
-`legendGridWidth` (`LayoutResult`) is the solved grid's own width in
-SOLVER units, always populated when there's a legend - exists so
-`MissionLayoutEditor`'s map-resize handler can pin a top/bottom legend's
-width precisely (round-trips exactly through `resolveLegendGrid` on the
-next read, where a DOM-measured width would instead mis-quantize the
-column count - e.g. `floor((254−46)/78) = 2` would resolve a real
-3-column legend down to 2).
+**`legendGridWidth` (`LayoutResult`) is DELETED — `legendWidth` now plays
+its old role too, for BOTH orientations, not just top/bottom.**
+`legendGridWidth` used to exist specifically because `legendWidth` was
+left `undefined` for an un-overridden SIDE legend (see
+`legend-sizing.md`), so `MissionLayoutEditor`'s map-resize handler needed
+a second, always-populated field to pin a legend's width precisely
+(round-tripping exactly through `resolveLegendGrid` on the next read,
+where a DOM-measured width would instead mis-quantize the column count -
+e.g. `floor((254−46)/78) = 2` would resolve a real 3-column legend down
+to 2, using the old, over-estimated constants). Now that `legendWidth` is
+ALWAYS populated (`legend-sizing.md`'s "always hug" rewrite), the two
+fields' reason to be separate is gone - every former reader of
+`legendGridWidth` reads `legendWidth` instead, and the round-trip
+guarantee it provided now applies to a SIDE legend too, which is exactly
+what the pin below needs.
 
-`MissionLayoutEditor.tsx`'s `handleMapResizePointerDown` is what actually
-sets the pin for a mission that has never had its legend individually
-resized: at pointerdown, if there's a legend and it carries no size
-override yet, it captures the CURRENT auto grid and merges it into every
-throttled patch of that gesture (so the very first frame is already
-pinned, preventing the flashing/re-columning bug even on the FIRST ever
-map resize). The map-MOVE handle (`handleMapMovePointerDown`) deliberately
-does NOT pin - moving never changes `mapScale`, so there's nothing for an
-auto legend to react to in the first place. **Only the ALONG axis is
-pinned**, and for a SIDE legend that means `legendHeight` ONLY, never
-`legendWidth`: `legendWidth` is left `undefined` for an un-overridden side
-legend precisely because `COLUMN_WIDTH`/`LEGEND_CHROME_WIDTH` over-estimate
-the real CSS width (see `legend-sizing.md`'s "`TokenLegendBox` no longer derives ANY column math" note), so writing it as an override
-forces that over-estimate on as an inline width and the legend visibly
-jumps wider the instant a resize starts. A top/bottom legend gets both
-`legendWidth` (via `legendGridWidth`) and `legendHeight`, since width is
-already always-explicit there and IS that orientation's along axis.
+**`MissionLayoutEditor.tsx`'s `handleMapResizePointerDown` is what
+actually sets the pin for a mission that has never had its legend
+individually resized: at pointerdown, if there's a legend and it carries
+no size override yet, it captures the CURRENT auto grid and merges it
+into every throttled patch of that gesture** (so the very first frame is
+already pinned, preventing the flashing/re-columning bug even on the
+FIRST ever map resize). The map-MOVE handle (`handleMapMovePointerDown`)
+deliberately does NOT pin - moving never changes `mapScale`, so there's
+nothing for an auto legend to react to in the first place. **The pin now
+writes `legendWidth` for BOTH orientations, never `legendHeight`** -
+`{ legendWidth: layout.legendWidth }`, full stop, for a side legend just
+as much as a top/bottom one. **This reverses the OLD rule, on both of the
+two counts that used to justify it:** it used to pin `legendHeight` ONLY
+for a side legend, deliberately never `legendWidth`, because
+`COLUMN_WIDTH`/`LEGEND_CHROME_WIDTH` used to over-estimate the real CSS
+width by ~12-15px, so writing `legendWidth` as an override would have
+forced that over-estimate on as an inline width and the legend would
+visibly jump wider the instant a resize started. Both of those premises
+are gone now: the constants are exact, not estimates (`legend-sizing.md`,
+"always hug" rewrite) — AND, separately, `TokenLegendBox` never receives
+an inline `width` at all any more regardless of override state, so there
+is no "forces an inline width" failure mode left to avoid in the first
+place. Pinning `legendWidth` for a side legend is also the ONLY choice
+left that makes sense structurally: `legendHeight` is no longer read by
+`resolveLegendGrid` at all, so pinning it would pin nothing.
 
 **`handleMapResizePointerDown` also derives a LOCAL floor at pointerdown,
 separate from `layout.minMapScale`, to close a one-frame gap in the fix
@@ -299,9 +340,12 @@ exists to prevent. The fix derives the floor from values already on
 `layout` at pointerdown time (no new solver field needed):
 `layout.edgeSpans[legendPosition].length / layout.mapScale` recovers the
 NATIVE attached span from the SCALED one, and dividing the (about-to-be-
-pinned) `legendHeight`/`legendGridWidth` by that native span reproduces
-`missionLayout.ts`'s own `pinnedAlong / alongSpanNative` ratio one render
-early. `valuesFor` then applies the SAME all-or-nothing rule the solver's
+pinned) `legendHeight` (side legend) or `legendWidth` (top/bottom legend)
+by that native span reproduces `missionLayout.ts`'s own `pinnedAlong /
+alongSpanNative` ratio one render early - `legendGridWidth` is gone, so
+this now reads `layout.legendWidth` directly for the top/bottom case,
+same field the pin itself just wrote. `valuesFor` then applies the SAME
+all-or-nothing rule the solver's
 own `sFloor` uses (see above) - `const floor = pinnedFloor <=
 bounds.maxMapScale ? Math.max(bounds.minMapScale, pinnedFloor) :
 bounds.minMapScale` - rather than clamping `pinnedFloor` down to
@@ -586,7 +630,14 @@ line is independent mission text and stays either way.
 — post-release field, read as `mission.layout ?? {}` everywhere):
 `mapScale`, `legendWidth`, `legendHeight`, `diagramPlacement`,
 `diagramPosition`, `mapPosition`, `mapOffsetX`, `mapOffsetY`,
-`legendAlongOffset`, all optional; absent = auto. A `legendColumnGap?: 'off'` field used to live
+`legendAlongOffset`, all optional; absent = auto. **`legendHeight` has
+joined `legendColumnGap` (next) in the "kept but dead" category** —
+"always hug" (`legend-sizing.md`) dropped it as a `resolveLegendGrid`
+input entirely, so it is never read anywhere any more, same treatment as
+`legendColumnGap` below and for the same reason: `schemaVersion` is
+deliberately never bumped, so the key stays in the type and simply
+round-trips harmlessly rather than being deleted out from under older
+exports. A `legendColumnGap?: 'off'` field used to live
 here too, controlling the now-removed column-gap docking mode (see
 above) — `schemaVersion` is deliberately never bumped and
 `importExport.ts` does a loose cast (see `data-model.md`), so the
@@ -856,75 +907,99 @@ page.
 
 **The legend resizes from BOTH corners of the edge facing away from the
 map** (`legendResizeCorners`: `right` → `tr`/`br`, `left` → `tl`/`bl`,
-`top` → `tl`/`tr`, `bottom` → `bl`/`br`) — dragging `legendWidth`+
-`legendHeight` together exactly as before, just from either corner of the
-pair now. The corner nearer the along-axis START (`legendCompensatingCorner`
+`top` → `tl`/`tr`, `bottom` → `bl`/`br`) — dragging `legendWidth` ALONE
+now (there is no `legendHeight` write anywhere in this file any more, see
+below), from either corner of the pair. **Only the HORIZONTAL (X)
+component of the drag is used, for EITHER orientation** — `legendWidth`
+is always the box's real CSS width regardless of side vs. top/bottom, so
+`legendSignX` (which already accounts for which physical direction
+"wider" is, for either orientation) is the only per-corner sign function
+left; its counterpart `legendSignY`, which used to compute the sign for a
+`legendHeight` drag, is DELETED along with the height write itself, not
+merely left unused. **A purely VERTICAL component of the drag does
+nothing by itself, for either orientation** — accepted, deliberate: there
+is no height input left to drive with it. The user drags wider/narrower
+to change the column (and therefore row) count instead — fewer columns
+→ more rows → taller; more columns → fewer rows → shorter.
+
+The corner nearer the along-axis START (`legendCompensatingCorner`
 — `tr` for `right`, `tl` for `left`/`top`, `bl` for `bottom`) also writes a
-compensated `legendAlongOffset` in the same patch: growing the legend from
-THAT corner is meant to grow it backward (up for a side legend, left for a
-top/bottom one) with its far edge held fixed — without compensation the box
-would instead slide forward, since `legendAlongOffset` anchors the box's
-start edge, not whichever corner the user happens to be dragging. The other
-corner of the pair needs no compensation; its own drag direction already
-agrees with which way the start edge stays fixed. **Critically, the
-compensation is computed from the legend's re-measured RENDERED size each
-frame (a fresh `legendEl.getBoundingClientRect()`), not the requested
-override size** — this predates free (continuous) sizing (see
-`legend-sizing.md`'s own rewrite of `resolveLegendGrid`) and is STILL
-correct after it, for a narrower reason now: `resolveLegendGrid` used to
-quantize any requested width/height to whole columns/rows, so a requested
-size the grid couldn't honor at all had to shift the anchored far edge by
-zero, not by the requested delta; now that width/height are the raw
-requested px verbatim, the render and the request usually agree exactly,
-but can still diverge whenever the request gets CLAMPED
-(`legendMinWidth`/`legendMaxWidthBound`, `legendMinHeight`/
-`legendMaxHeightBound` — most commonly the along axis pinned against the
-map's own edge span). Re-measuring stays correct in both the (now rare)
-clamped case and the (now common) exact one, and is cheaper than trying
-to detect mid-drag which case a given frame is. Bug this fixes,
-reproduced live BEFORE free sizing existed, back when every override was
-grid-quantized: a `right` legend, 5 entries in 1 column (real rendered
-height 316px), `legendAlongOffset` 120, dragged up 120px from `tr` — the
-drag requested `legendHeight` 436 (in bounds, since the along cap had
-escalated), but the grid still resolved to the same 1-column/5-row
-layout, so the REAL rendered height never left 316px. The old
-requested-size compensation computed `120 − (436 − 316) = 0`, sliding the
-legend's whole box up 120px for growth that never happened (top 674→554,
-bottom 990→870). The measured-delta compensation (`316 − 316 = 0`) fixed
-that then and still covers the free-sizing-era clamped case the same way
-now — `legendAlongOffset` correctly stays put either way. **Observed, not
+compensated `legendAlongOffset` in the same patch — but what it's
+compensating FOR has changed along with the drag input. Before, it
+compensated for a REQUESTED along-size change (dragging that corner
+along its own along axis directly). Now, with no along-axis drag input
+on a side legend at all, it compensates for an along-extent change that
+happens as a SIDE EFFECT of the width/column change: growing the box
+from THAT corner (a width drag that crosses a column-count boundary,
+changing the row count and therefore the along-extent) is meant to grow
+it backward (up for a side legend, left for a top/bottom one) with its
+far edge held fixed — without compensation the box would instead slide
+forward, since `legendAlongOffset` anchors the box's start edge, not
+whichever corner the user happens to be dragging. The other corner of
+the pair needs no compensation; its own drag direction already agrees
+with which way the start edge stays fixed. **Critically, the
+compensation is still computed from the legend's re-measured RENDERED
+size each frame (a fresh `legendEl.getBoundingClientRect()`), not a
+requested along-size delta** — this predates free (continuous) sizing
+(see `legend-sizing.md`'s history of both reversals) and is STILL
+correct now, for a narrower reason than either predecessor: under
+"always hug," the box always hugs whatever grid the requested WIDTH
+resolves to, so the along-extent (height for a side legend, width for a
+horizontal one) can only change when the width drag actually crosses a
+column-count boundary — re-measuring is what stays correct across that
+snap without duplicating `resolveLegendGrid`'s own column math in this
+file, and it also still covers the (now rarer) case where the request
+gets CLAMPED (`legendMinWidth`/`legendMaxWidthBound` — most commonly the
+along axis pinned against the map's own edge span). Bug this originally
+fixed, reproduced live BEFORE either sizing rewrite existed, back when
+every override was grid-quantized: a `right` legend, 5 entries in 1
+column (real rendered height 316px), `legendAlongOffset` 120, dragged up
+120px from `tr` — the drag requested `legendHeight` 436 (in bounds, since
+the along cap had escalated), but the grid still resolved to the same
+1-column/5-row layout, so the REAL rendered height never left 316px. The
+old requested-size compensation computed `120 − (436 − 316) = 0`, sliding
+the legend's whole box up 120px for growth that never happened (top
+674→554, bottom 990→870). The measured-delta compensation (`316 − 316 =
+0`) fixed that then, covered the free-sizing-era clamped case the same
+way next, and covers "always hug"'s width-crosses-a-column-boundary case
+the same way now — `legendAlongOffset` correctly stays put (or shifts by
+exactly the real along-extent change) in all three eras. **Observed, not
 a defect**: a `top`/`bottom` legend's corners often have almost no usable
 width range to drag through — its width floor already sits at whatever
 keeps its rows within the vertical room actually left beside the map, and
 its ceiling is the map's own edge span (see the along-axis cap in
 `legend-sizing.md`), and that window can be narrower than a single column
-(78px, `H_LEGEND_ITEM`) — so dragging its corners legitimately changes
+(75px, `H_LEGEND_ITEM`) — so dragging its corners legitimately changes
 nothing in that case; it isn't a bug in the compensation logic above,
 just a legend with no width left to give.
 
-**A height drag no longer re-columns a side legend — the actual "no row
-or column constraint" fix, see `legend-sizing.md`'s `resolveLegendGrid`
-rewrite for the full mechanism (`colsH` dropped entirely).** Before, a
-side legend's HEIGHT override could silently force MORE (narrower)
-columns whenever the requested height implied more columns than the
-width alone would pick — so dragging a legend shorter visibly reflowed
-its icons into a different grid shape mid-drag, not just a smaller box.
-Now a height-only drag changes ONLY how much blank space sits below the
-already-decided grid (or, once the request drops below what that grid's
-own content needs, floors up to exactly that content height — never
-below it, and never by reflowing into more columns to get there). To
-genuinely make a side legend render with fewer rows, the user now has to
-widen it too (dragging a WIDTH change, which is the only thing that still
-moves the column count) — dragging height alone can shrink the box no
-further than its current column count's own content floor allows.
+**There is no `legendHeight` write anywhere in this file any more — not
+just "a height drag no longer re-columns a side legend," the height drag
+itself is gone.** This supersedes what used to be documented here as the
+"no row or column constraint" fix (`colsH` dropped, but a height-only
+drag still existed and still changed blank space below a fixed grid).
+Under "always hug" (`legend-sizing.md`), `resolveLegendGrid` doesn't take
+a height parameter at all, so there is nothing left for a height drag to
+feed even in principle — `handleLegendCornerResizePointerDown` computes
+only `width` (`Math.round(clamp(startWidth + (moveEvent.clientX -
+startX) * signX, bounds.legendMinWidth, bounds.legendMaxWidthBound))`)
+and writes only `legendWidth` in its patch. To make a side legend render
+with fewer rows, the user drags it WIDER (more columns → fewer rows →
+shorter) — that is now the ONLY lever for changing height, on either
+orientation, not merely the most direct one.
 
 **Every drag handler in this file reads its clamp bounds LIVE during the
 gesture, not once at `pointerdown`.** `layoutRef` (`MissionLayoutEditor.tsx`)
 is a ref kept in sync with the latest solved `layout` on every render; each
 pointermove closure reads bounds (`mapOffsetXMax`, `mapOffsetYMin`/`Max`,
 `minMapScale`/`maxMapScale`, `legendMinWidth`/`legendMaxWidthBound`,
-`legendMinHeight`/`legendMaxHeightBound`, `legendAlongOffsetMin`/`Max`) off
-`layoutRef.current` instead of a value closed over at pointerdown. Only the
+`legendAlongOffsetMin`/`Max`) off `layoutRef.current` instead of a value
+closed over at pointerdown. **`legendMinHeight`/`legendMaxHeightBound`
+used to be in this list too** — dropped once the legend corner-resize
+handle stopped reading a height bound at all ("always hug," above; the
+fields themselves still exist on `LayoutResult`, still computed by
+`legendAlongCap` inside `missionLayout.ts` for its own internal along-axis
+math, just no longer consumed by any drag handler in THIS file). Only the
 BOUNDS are live this way — every `start*` anchor (`startScale`,
 `startOffsetX`/`Y`, `startWidth`/`Height`, `startAlongOffset`) and the raw
 pointer delta are still captured once at pointerdown, so the desired value

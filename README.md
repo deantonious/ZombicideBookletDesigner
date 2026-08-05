@@ -62,7 +62,10 @@ handle on the legend lets you drop it into one of four zones around the
 map to choose which side it attaches to (left alone, it defaults to below
 a map that's wider than it is tall, and to the side otherwise); the map
 can be resized from any of its four corners; the legend can be resized
-from the two corners on the side facing away from the map; and when one of
+from the two corners on the side facing away from the map, which lays its
+icons out into more or fewer columns — the box itself always hugs those
+icons exactly, so it never carries empty space on its far edge or its
+bottom (drag it wider for fewer, longer rows, narrower for more); and when one of
 the two mission-text columns has unused space, the whole map+legend block
 can be dragged up into that empty space, letting the map grow larger to
 fill the freed space. All of this manual positioning/sizing can be undone

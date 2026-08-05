@@ -826,43 +826,12 @@
     padding: 4px;
 }
 
-/* A freely-resized legend (TokenLegendBox's `sized` class, set once EITHER
-   axis carries a manual override - see missionLayout.ts's LayoutResult.
-   legendWidth/legendRenderHeight) renders at the exact px the user dragged
-   to, which can be bigger than its icons need on either axis. The user's
-   own ask was blank space with icons packed at the start, NOT stretched or
-   centered - two separate stretch mechanisms have to be defeated to get
-   that:
-   - `flex: 1` makes THIS element (a flex item of .token-legend, whose
-     flex-direction is row/row-reverse for a side legend or column/
-     column-reverse for a top/bottom one - see the "row/column scheme is
-     symmetric" note in legend-layout-editor.md) grow to fill .token-legend's
-     own AWAY-axis size instead of sizing to its own content only - without
-     this, a legend dragged wider/taller than its content would just leave
-     the extra space as an unfilled gap OUTSIDE this element instead of
-     inside it, and the packed-icons-plus-blank-space effect below would
-     never have anywhere to render.
-   - `align-content`/`justify-content: start` stop the GRID's own row/column
-     tracks from consuming that newly-available box space themselves. Grid's
-     default ('normal') behaves as an implicit stretch for any axis whose
-     track sizing function is 'auto' or unconstrained - a side legend's
-     columns are `repeat(columns, auto)` (see TokenLegendBox.tsx), which
-     qualifies, so without `justify-content: start` here the columns would
-     silently spread out to fill the extra AWAY-axis width instead of
-     staying packed at their natural size. `align-content: start` is the
-     ALONG-axis (row-track) mirror of the same fix - `grid-auto-rows:
-     min-content` isn't itself stretch-eligible, but this is kept for the
-     ALONG axis being over-provisioned too (e.g. a height dragged well past
-     legendMinHeight while still under legendMaxHeightBound) and for the
-     horizontal-legend's own within-the-grid row growth, the same reasoning
-     mirrored onto the other axis.
-   Un-sized (auto) legends get none of this - .token-legend-grid still packs
-   at its default (content-sized) box exactly as it always has. */
-.token-legend.sized .token-legend-grid {
-    flex: 1;
-    align-content: start;
-    justify-content: start;
-}
+/* There is no `.sized` re-packing rule any more. `.token-legend` never
+   carries an explicit inline width/height (TokenLegendBox.tsx) - it always
+   renders at exactly its own content size ("always hug, both axes" - see
+   TokenLegendBox.tsx's own comment and legend-sizing.md) - so a box bigger
+   than its items, the only situation this rule ever existed to repack, can
+   no longer happen. */
 
 .token-legend-item {
     display: flex;
@@ -903,6 +872,22 @@
     line-height: 1.05;
     margin-top: 2px;
     text-transform: capitalize;
+    /* Without these two, a flex item's box is max-content sized by default
+       (even in a column flex parent with align-items: center - see
+       .token-legend-item), so a label longer than the 70px item column
+       (.token-legend-item's own width) rendered WIDER than the column and
+       overflowed the legend's own black border - measured live with a
+       long Spanish label ("Zona Inicial de Supervivientes", 86.9px against
+       a 70px item): 4.5px of black text sat outside the border. max-width
+       constrains the box back to the column; overflow-wrap lets a single
+       word longer than 70px on its own ("Supervivientes") break instead of
+       overflowing anyway, which max-width alone would not fix (max-width
+       alone still lets an unbreakable run of text overflow its box). Both
+       are required together. See missionLayout.ts's ITEM_ROW_HEIGHT for
+       the row-height budget consequence of labels now wrapping onto more
+       lines instead of overflowing sideways. */
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .rules .rule {

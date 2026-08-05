@@ -408,9 +408,6 @@ export function MissionPage({
           tokens={mission.map.tokens}
           position={legendPosition}
           columns={layout.legendColumns}
-          width={layout.legendWidth}
-          height={layout.legendRenderHeight}
-          sized={layout.legendPinned}
           alongOffset={layout.legendAlongOffset}
           editHandles={legendEditHandles}
         />
