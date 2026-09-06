@@ -182,6 +182,14 @@ export interface Mission {
   // initial release, same undefined-at-runtime caveat as legendEnabled
   // (read as `mission.diagramEnabled ?? true` everywhere).
   diagramEnabled?: boolean;
+  // Whether the printed objectives list is numbered and introduced as a
+  // sequence ("in the following order") rather than bulleted and introduced
+  // as "in any order". Added after the initial release - same
+  // undefined-at-runtime caveat as legendEnabled/diagramEnabled, read as
+  // `mission.objectivesOrdered ?? false` everywhere, so a campaign
+  // imported/autosaved before this field existed keeps today's unordered
+  // rendering.
+  objectivesOrdered?: boolean;
   // Added after the initial release - same undefined-at-runtime caveat.
   layout: MissionLayoutOverrides;
 }

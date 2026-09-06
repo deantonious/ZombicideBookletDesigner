@@ -76,7 +76,15 @@ interface CampaignStoreState {
     patch: Partial<
       Pick<
         Mission,
-        'name' | 'difficulty' | 'survivors' | 'duration' | 'description' | 'legendPosition' | 'legendEnabled' | 'diagramEnabled'
+        | 'name'
+        | 'difficulty'
+        | 'survivors'
+        | 'duration'
+        | 'description'
+        | 'legendPosition'
+        | 'legendEnabled'
+        | 'diagramEnabled'
+        | 'objectivesOrdered'
       >
     >,
   ) => void;
@@ -86,6 +94,7 @@ interface CampaignStoreState {
   addObjective: (missionId: string) => void;
   updateObjective: (missionId: string, objectiveId: string, text: string) => void;
   removeObjective: (missionId: string, objectiveId: string) => void;
+  reorderObjective: (missionId: string, fromIndex: number, toIndex: number) => void;
 
   addSpecialRule: (missionId: string) => void;
   updateSpecialRule: (missionId: string, ruleId: string, patch: Partial<Pick<SpecialRule, 'title' | 'description'>>) => void;
@@ -299,6 +308,23 @@ export const useCampaignStore = create<CampaignStoreState>()(
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
         mission.objectives = mission.objectives.filter((o: Objective) => o.id !== objectiveId);
+      }),
+
+    // Same splice-out/splice-in shape as reorderMission above, but on the
+    // mission's own objectives array and by explicit index rather than a
+    // +-1 direction - the drag handle in ObjectivesEditor knows exactly
+    // which row it was dropped on, not just "up" or "down". Silently a
+    // no-op for an out-of-range toIndex/fromIndex or a same-index drop,
+    // same as reorderMission's own out-of-range guard.
+    reorderObjective: (missionId, fromIndex, toIndex) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        const list = mission.objectives;
+        if (fromIndex < 0 || fromIndex >= list.length) return;
+        if (toIndex < 0 || toIndex >= list.length || toIndex === fromIndex) return;
+        const [moved] = list.splice(fromIndex, 1);
+        list.splice(toIndex, 0, moved);
       }),
 
     addSpecialRule: (missionId) =>

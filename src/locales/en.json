@@ -9,7 +9,8 @@
     "ok": "OK",
     "confirm": "Continue",
     "delete": "Delete",
-    "reset": "Reset"
+    "reset": "Reset",
+    "reorder": "Drag to reorder"
   },
   "sidebar": {
     "title": "Zombicide Campaign Builder",
@@ -82,7 +83,10 @@
     "addLabel": "Add Objective",
     "emptyHint": "No objectives yet.",
     "placeholder": "Describe the objective...",
-    "intro": "Accomplish the Objectives in any order to win the game:"
+    "introUnordered": "Accomplish the objectives in any order to win the game:",
+    "introOrdered": "Accomplish the objectives in the following order to win the game:",
+    "orderedLabel": "Ordered",
+    "unorderedLabel": "Unordered"
   },
   "specialRules": {
     "title": "Special Rules",

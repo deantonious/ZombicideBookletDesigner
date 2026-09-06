@@ -68,6 +68,51 @@ describe('campaignStore', () => {
     expect(updated.specialRules[0]).toMatchObject({ title: 'Firebomb', description: 'Burn it down.' });
   });
 
+  it('reorders objectives, and is a silent no-op out of range', () => {
+    const { addMission, addObjective, updateObjective, reorderObjective } = useCampaignStore.getState();
+    const missionId = addMission();
+    addObjective(missionId);
+    addObjective(missionId);
+    addObjective(missionId);
+    let mission = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    const [a, b, c] = mission.objectives;
+    updateObjective(missionId, a.id, 'A');
+    updateObjective(missionId, b.id, 'B');
+    updateObjective(missionId, c.id, 'C');
+
+    // Move the last objective ('C') to the front.
+    reorderObjective(missionId, 2, 0);
+    mission = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    expect(mission.objectives.map((o) => o.text)).toEqual(['C', 'A', 'B']);
+
+    // Move it back down to the end.
+    reorderObjective(missionId, 0, 2);
+    mission = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    expect(mission.objectives.map((o) => o.text)).toEqual(['A', 'B', 'C']);
+
+    // Out-of-range toIndex/fromIndex and a same-index "move" are all no-ops.
+    reorderObjective(missionId, 0, 99);
+    reorderObjective(missionId, 99, 0);
+    reorderObjective(missionId, 1, 1);
+    mission = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    expect(mission.objectives.map((o) => o.text)).toEqual(['A', 'B', 'C']);
+  });
+
+  it('round-trips objectivesOrdered through updateMissionMeta', () => {
+    const { addMission, updateMissionMeta } = useCampaignStore.getState();
+    const missionId = addMission();
+    let mission = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    expect(mission.objectivesOrdered).toBeUndefined();
+
+    updateMissionMeta(missionId, { objectivesOrdered: true });
+    mission = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    expect(mission.objectivesOrdered).toBe(true);
+
+    updateMissionMeta(missionId, { objectivesOrdered: false });
+    mission = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    expect(mission.objectivesOrdered).toBe(false);
+  });
+
   it('places and moves tiles on the grid, and clears the map', () => {
     const { addMission, addTile, updateTilePosition, addToken, clearMap } = useCampaignStore.getState();
     const missionId = addMission();

@@ -29,6 +29,7 @@ import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useAppSettingsStore } from '../../store/appSettingsStore';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { withTerminalPeriod } from '../../utils/text';
 import type { Difficulty, Mission, PageSize } from '../../data/types';
 
 const DIFFICULTY_KEY: Record<Difficulty, string> = {
@@ -225,6 +226,12 @@ export function MissionPage({
   const diagramEnabled = mission.diagramEnabled ?? true;
   const effectiveDiagramCols = diagramEnabled && tileBounds ? tileBounds.maxX - tileBounds.minX + 1 : 0;
   const effectiveDiagramRows = diagramEnabled && tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0;
+  // Whether the objectives list prints as a numbered sequence ("in the
+  // following order") or a bulleted "in any order" list - see
+  // ObjectivesOrderToggle. Hoisted alongside the other mission-flag reads
+  // above rather than inlined at the render site below.
+  const objectivesOrdered = mission.objectivesOrdered ?? false;
+  const ObjectivesListTag: 'ol' | 'ul' = objectivesOrdered ? 'ol' : 'ul';
 
   const edgeSpansNative = useMemo(() => getMapEdgeSpans(mission.map.tiles), [mission.map.tiles]);
   // Which of the four sides are legal legend-attachment sides at all (see
@@ -478,12 +485,12 @@ export function MissionPage({
                 <>
                   <h2>{t('objectives.title')}</h2>
                   <div className="objectives">
-                    {t('objectives.intro')}
-                    <ul>
+                    {t(objectivesOrdered ? 'objectives.introOrdered' : 'objectives.introUnordered')}
+                    <ObjectivesListTag>
                       {mission.objectives.map((objective) => (
                         <li key={objective.id}>{objective.text}</li>
                       ))}
-                    </ul>
+                    </ObjectivesListTag>
                   </div>
                 </>
               )}
@@ -496,7 +503,11 @@ export function MissionPage({
                   <div className="rules">
                     {mission.specialRules.map((rule) => (
                       <div className="rule" key={rule.id}>
-                        <span className="title">{rule.title}</span>
+                        {rule.title.trim() && (
+                          <>
+                            <span className="title">{withTerminalPeriod(rule.title)}</span>{' '}
+                          </>
+                        )}
                         <span className="description">{rule.description}</span>
                       </div>
                     ))}

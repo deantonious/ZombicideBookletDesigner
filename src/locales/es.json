@@ -9,7 +9,8 @@
     "ok": "Aceptar",
     "confirm": "Continuar",
     "delete": "Eliminar",
-    "reset": "Reiniciar"
+    "reset": "Reiniciar",
+    "reorder": "Arrastra para reordenar"
   },
   "sidebar": {
     "title": "Constructor de Campañas Zombicide",
@@ -82,7 +83,10 @@
     "addLabel": "Añadir Objetivo",
     "emptyHint": "Aún no hay objetivos.",
     "placeholder": "Describe el objetivo...",
-    "intro": "Cumple los Objetivos en cualquier orden para ganar la partida:"
+    "introUnordered": "Cumple los objetivos en cualquier orden para ganar la partida:",
+    "introOrdered": "Cumple los objetivos en el siguiente orden para ganar la partida:",
+    "orderedLabel": "Ordenados",
+    "unorderedLabel": "Sin orden"
   },
   "specialRules": {
     "title": "Reglas Especiales",

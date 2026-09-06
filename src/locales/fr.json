@@ -9,7 +9,8 @@
     "ok": "OK",
     "confirm": "Continuer",
     "delete": "Supprimer",
-    "reset": "Réinitialiser"
+    "reset": "Réinitialiser",
+    "reorder": "Glisser pour réordonner"
   },
   "sidebar": {
     "title": "Créateur de Campagnes Zombicide",
@@ -82,7 +83,10 @@
     "addLabel": "Ajouter un Objectif",
     "emptyHint": "Aucun objectif pour l'instant.",
     "placeholder": "Décrivez l'objectif...",
-    "intro": "Accomplissez les Objectifs dans n'importe quel ordre pour gagner la partie :"
+    "introUnordered": "Accomplissez les objectifs dans n'importe quel ordre pour gagner la partie :",
+    "introOrdered": "Accomplissez les objectifs dans l'ordre suivant pour gagner la partie :",
+    "orderedLabel": "Ordonnés",
+    "unorderedLabel": "Sans ordre"
   },
   "specialRules": {
     "title": "Règles Spéciales",

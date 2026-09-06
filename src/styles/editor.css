@@ -407,6 +407,13 @@ textarea::placeholder {
     margin: 10px 0;
 }
 
+/* Sits on the Objectives heading row (.section-title-row) rather than the
+   sidebar form column those toggles live in - flex-shrink: 0 keeps it from
+   being squeezed by the section title in the narrow .mission-editor-column. */
+.objectives-order-toggle {
+    flex-shrink: 0;
+}
+
 .cover-illustration-controls {
     display: flex;
     flex-direction: column;
@@ -816,6 +823,32 @@ textarea::placeholder {
     gap: 8px;
     border: 1px solid #ccc;
     padding: 8px;
+}
+
+/* Drag-to-reorder (ObjectivesEditor, via RepeatableListEditor's optional
+   onReorder prop) - draggable lives on the handle button, not this row,
+   so dragging never fights text selection/caret placement inside the
+   row's own <input> (see objectives-and-rules.md). */
+.repeatable-list-item.dragging {
+    opacity: 0.45;
+}
+
+.repeatable-list-item.drag-over {
+    border-color: #000;
+}
+
+.drag-handle {
+    cursor: grab;
+    background: none;
+    border: none;
+    color: #999;
+    padding: 0 2px;
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
 }
 
 .repeatable-list-item-content {

@@ -10,6 +10,15 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.5.0',
+    date: '2026-09-06',
+    changes: [
+      'Objectives can now be marked Ordered or Unordered from a toggle next to the Objectives heading - Ordered numbers the list and introduces it as "in the following order", Unordered keeps the classic bulleted "in any order" wording.',
+      'Objectives can now be dragged into a new order in the mission editor using a handle on each row (also usable with the keyboard\'s up/down arrows).',
+      'A special rule\'s name no longer gets an extra period appended when the author already ended it with a "." "!" or "?".',
+    ],
+  },
+  {
     version: '1.4.0',
     date: '2026-07-29',
     changes: [
