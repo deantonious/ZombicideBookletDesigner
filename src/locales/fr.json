@@ -101,6 +101,8 @@
   "mapModal": {
     "title": "Modifier la Carte",
     "clear": "Vider",
+    "confirmClearTitle": "Vider la carte ?",
+    "confirmClear": "Cela supprime toutes les tuiles, tous les pions et tous les secteurs de la carte de cette mission. Cette action est irréversible.",
     "deleteSelected": "Supprimer la Sélection"
   },
   "missionPage": {
@@ -132,12 +134,33 @@
   "changelog": {
     "title": "Journal des modifications"
   },
+  "license": {
+    "button": "Licence",
+    "title": "Licence et avertissement",
+    "intro": "Cet outil est gratuit, à but non lucratif, et créé par des fans pour les joueurs de Zombicide.",
+    "purpose": "Il existe uniquement pour aider les joueurs à concevoir, imprimer et partager leurs propres campagnes et missions Zombicide avec la communauté. Rien n'est vendu ici, et aucun profit n'en est tiré.",
+    "rights": "Toutes les illustrations, tuiles, jetons et marques déposées de Zombicide appartiennent à leurs ayants droit d'origine (CMON / Guillotine Games et les illustrateurs respectifs). L'auteur de cet outil ne possède ni ne revendique aucun droit sur ce matériel — il n'est utilisé ici que pour permettre aux propriétaires de Zombicide de mettre en page et d'imprimer des documents pour leur usage personnel et non commercial.",
+    "affiliation": "Ce projet est non officiel et créé par des fans. Il n'est affilié à, approuvé par, ni sponsorisé par CMON, Guillotine Games, ou tout autre ayant droit de Zombicide.",
+    "removal": "Si un ayant droit souhaite le retrait d'un contenu, merci de nous contacter — il sera retiré rapidement."
+  },
   "appSettings": {
     "title": "Paramètres de l'application",
     "button": "Paramètres",
     "materialsGrouping": "Regroupement du matériel nécessaire",
     "materialsGroupingExpansion": "Par jeu et extension",
-    "materialsGroupingGame": "Par jeu uniquement"
+    "materialsGroupingGame": "Par jeu uniquement",
+    "sectorGridDivisions": "Grille de peinture des secteurs (cases par côté de tuile)"
+  },
+  "sectors": {
+    "defaultPrefix": "Secteur",
+    "openEditor": "Modifier les secteurs",
+    "closeEditor": "Terminer les secteurs",
+    "title": "Secteurs",
+    "add": "Ajouter un secteur",
+    "hint": "Cliquez ou faites glisser pour peindre le secteur actif. Commencer sur une case peinte efface à la place. Faites glisser la poignée rouge au-dessus de l'étiquette du secteur actif pour la déplacer.",
+    "resetLabel": "Réinitialiser la position de l'étiquette",
+    "delete": "Supprimer le secteur",
+    "nameLabel": "Nom du secteur"
   },
   "tokens": {
     "gameLabel": "Jeu",

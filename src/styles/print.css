@@ -60,22 +60,13 @@
        visual) box doesn't also swallow clicks meant for something
        underneath - only the map diagram/legend/tile-diagram below actually
        need to be clickable, so they opt back in.
-       z-index 2 -> 3 (the map-paints-in-front-of-everything change): this
-       has to beat .tile-diagram-free (z-index 2, a FREELY-dragged
-       required-tiles diagram, a sibling of main) so the in-flow map
-       (nested inside main, and therefore unable to out-stack a sibling of
-       main on its own no matter what z-index .map-diagram itself carries)
-       can paint over it. Accepted, deliberate trade recorded here rather
-       than silently: this also puts a freely-dragged tile diagram BEHIND
-       the mission text columns, where it used to paint in front of them -
-       the two outcomes can't both hold without portalling the in-flow map
-       block out of main entirely, out of scope for this change. The single
-       knob to revert just this trade is .tile-diagram-free's own z-index
-       (2 -> 4, restoring today's diagram-in-front behavior at the cost of
-       the diagram covering the in-flow map again) - see
-       legend-layout-editor.md's stacking section for the full ladder:
-       .background-stain/.placed-artwork (1) < .tile-diagram-free (2) <
-       .page main (3, this rule) < .map-and-legend-free (4). */
+       z-index 2 -> 3 so the in-flow map (nested in main) can paint over
+       the stains/artwork. Full ladder, back to front:
+       .background-stain/.placed-artwork (1) < .page main (3, this rule) <
+       .map-and-legend-free (4) < .tile-diagram-free (5). The free diagram
+       is deliberately on top of everything (it paints over mission text and
+       the map) so the map's empty bounding-box space can never block
+       dragging it; see legend-layout-editor.md's stacking section. */
     position: relative;
     z-index: 3;
     pointer-events: none;
@@ -95,6 +86,13 @@
 .page main .tile-diagram {
     pointer-events: auto;
     position: relative;
+}
+
+/* In-flow 'above' diagram must beat .map-and-legend's z-index 1 when the map
+   is dragged up over it; the 'beside' diagram (inside .map-row) must beat
+   .map-diagram's z-index 1. */
+.page main .tile-diagram {
+    z-index: 2;
 }
 
 .mission-columns {
@@ -207,17 +205,20 @@
     padding: 0 0 0 1.5em;
 }
 
+/* Chips are absolutely positioned at (x, y) * pitch inside a box sized
+   --diagram-w x --diagram-h pitches (set inline by TileDiagramView), instead
+   of flowing through rows, so a tile at a half-cell map position
+   (mapGeometry.ts SNAP_STEP) gets a half-pitch-offset chip. Pitch = one chip
+   (26pt) + its 1px margin on each side, so a whole-cell map lays out
+   exactly as the old flex rows did. tileDiagram.ts's TILE_DIAGRAM_CHIP_PX
+   is the rounded-up px estimate of this same pitch. */
 .tile-diagram {
-    display: flex;
-    flex-direction: column;
-    width: fit-content;
+    --tile-pitch: calc(26pt + 2px);
+    position: relative;
+    width: calc(var(--diagram-w) * var(--tile-pitch));
+    height: calc(var(--diagram-h) * var(--tile-pitch));
     margin: 10px auto;
     user-select: none;
-}
-
-.tile-row {
-    display: flex;
-    flex-direction: row;
 }
 
 .tile {
@@ -232,10 +233,9 @@
     justify-content: center;
     align-items: center;
     margin: 1px;
-}
-
-.tile.empty {
-    background: transparent;
+    position: absolute;
+    left: calc(var(--chip-x) * var(--tile-pitch));
+    top: calc(var(--chip-y) * var(--tile-pitch));
 }
 
 /* A required-tiles diagram dragged free of the map/legend flow entirely
@@ -245,7 +245,10 @@
    the drag grip inside it - only the grip carries .no-print. */
 .tile-diagram-free {
     position: absolute;
-    z-index: 2;
+    /* TOP of the ladder (see .page main): always paints over the map and the
+       mission text so the map's empty bounding-box space can't cover it and
+       block dragging it. */
+    z-index: 5;
     pointer-events: auto;
 }
 
@@ -269,13 +272,14 @@
    artwork/diagram overlays. Real printed content (prints), unlike the drag
    handles inside it - only those carry .no-print.
    z-index 1 -> 4 (the map-paints-in-front-of-everything change, see .page
-   main's own comment above for the full ladder): this is the TOP of the
-   ladder, deliberately - a freely-placed map+legend block used to render at
+   main's own comment above for the full ladder): this is second from the
+   top of the ladder, deliberately - a freely-placed map+legend block used to render at
    z-index 1, BELOW .page main (z-index 2/3), so it printed BEHIND the
    mission text it had just been dragged on top of. That was the actual bug
    report this change fixes; 4 beats every other painted layer on the page
-   (.background-stain/.placed-artwork at 1, .tile-diagram-free at 2, .page
-   main at 3). .map-and-legend's own in-flow z-index:1 (below) is unrelated -
+   (.background-stain/.placed-artwork at 1, .page main at 3) except
+   .tile-diagram-free (5), which stays on top so this block's empty
+   bounding box can't block dragging the diagram. .map-and-legend's own in-flow z-index:1 (below) is unrelated -
    it only has to beat the mission-text columns it's a DOM-order sibling of
    within main, a much lower bar than this free wrapper's, which is a
    sibling of main itself and has to out-rank main's own stacking context
@@ -317,6 +321,11 @@
 .map-and-legend-free .tile-diagram {
     pointer-events: auto;
     position: relative;
+}
+
+/* 'beside' diagram in a free block must beat .map-diagram's z-index 1. */
+.map-and-legend-free .tile-diagram {
+    z-index: 2;
 }
 
 .map-and-legend-free .map-diagram.clickable,
@@ -1082,4 +1091,69 @@
     .no-print {
         display: none !important;
     }
+}
+
+/* Map sectors (SectorOverlay) - shared by the editor and the booklet/print
+   map, so these live here and print. The sector SHAPES (fill, dashed
+   border, shadow) carry no CSS at all - they're inline-styled markup from
+   sectorMarkup.ts, since the editor rasterizes the same markup as an image,
+   which can't see stylesheets. Only the labels layer is styled here. */
+.map-sector-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.map-sector-label {
+    /* Bold condensed sans, like the printed boards' "SECTOR A" labels (not
+       WC_Rhesus, a splatter display face that turns into blobs here). */
+    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-stretch: condensed;
+    /* World px: ~a third of a 128px tile wide for "SECTOR A", matching
+       the printed boards' proportions. */
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    fill: #fff;
+    stroke: #000;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Legend chip: SectorChip renders the same fill + dashed border svg as the
+   map (so the dash gaps are transparent here too), with the name on top. */
+.token-legend-sector-chip {
+    position: relative;
+    display: block;
+    width: 64px;
+    height: 28px;
+}
+
+.token-legend-sector-chip svg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.token-legend-sector-chip-name {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    font-family: Interstate, Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-stretch: condensed;
+    font-size: 10px;
+    line-height: 1;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 2px #000;
+    overflow: hidden;
 }

@@ -15,8 +15,10 @@ or moving between devices.
 The booklet preview is always visible as the main view. The top of the left
 sidebar shows the app version (click for the changelog), a Settings button
 (currently just a preference for how the "Material needed" list groups
-tiles — by game, or by game with expansions nested underneath), and an
-autosave notice; below that are campaign-level settings (title, game
+tiles — by game, or by game with expansions nested underneath), a License
+button (the tool's non-commercial/fan-made disclaimer — this project doesn't
+own the Zombicide artwork it uses), and an autosave notice; below that are
+campaign-level settings (title, game
 edition, ribbon title, ribbon edition, page size), the optional cover page
 settings, the mission list, and the toolbar actions (Print, Load Example,
 Reset Campaign, Export/Import JSON). Editing a mission opens one of two

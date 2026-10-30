@@ -52,3 +52,10 @@ actual `<button>`s in its own footer. Reach for this pattern again if a
 future modal needs a child's imperative action available to a button the
 *modal* renders, rather than lifting the child's internal state up.
 
+The map footer's **Clear** is `btn-danger`, sits immediately left of
+**Done** (not with the editing actions on the left), and goes through
+`useDialogStore.getState().confirm(...)` first - it wipes every tile, token
+and sector with no undo. `ConfirmModal` renders after `MapEditModal` in
+`AppShell` (same `.modal-overlay` z-index), so later DOM order is what
+stacks the confirm on top of the open map editor.
+

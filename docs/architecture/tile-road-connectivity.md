@@ -44,3 +44,8 @@ so the arc sits on a *board corner* (both ends run off the map) or meets
 matching street art — this constraint is hand-enforced (no test), and it's
 why each arc tile in the example campaign occupies a specific map corner.
 
+Note: `rotatedRoadEdges` pairing (and `exampleCampaign.test.ts`'s whole-cell
+key check) assumes whole-cell neighbours. The editor now allows half-cell
+tile positions (`map-editor.md`), where "facing edges" aren't defined;
+nothing enforces road matching in the UI, so this only matters for the
+hand-authored example data, which stays on whole cells.

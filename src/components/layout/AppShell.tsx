@@ -10,6 +10,7 @@ import { Toolbar } from './Toolbar';
 import { LanguageSelect } from './LanguageSelect';
 import { ChangelogModal } from './ChangelogModal';
 import { AppSettingsModal } from './AppSettingsModal';
+import { LicenseModal } from './LicenseModal';
 import { ConfirmModal } from './ConfirmModal';
 import { APP_VERSION } from '../../version';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -22,6 +23,7 @@ export function AppShell() {
   const [mapModalOpen, setMapModalOpen] = useState(false);
   const [changelogOpen, setChangelogOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [licenseOpen, setLicenseOpen] = useState(false);
 
   function handleEditMission(missionId: string) {
     selectMission(missionId);
@@ -58,6 +60,14 @@ export function AppShell() {
             >
               {t('appSettings.button')}
             </button>
+            <button
+              type="button"
+              className="app-version"
+              onClick={() => setLicenseOpen(true)}
+              title={t('license.title')}
+            >
+              {t('license.button')}
+            </button>
             <span>{t('sidebar.autosaveNotice')}</span>
           </div>
           <div className="sidebar-body">
@@ -87,6 +97,7 @@ export function AppShell() {
       )}
       {changelogOpen && <ChangelogModal onClose={() => setChangelogOpen(false)} />}
       {settingsOpen && <AppSettingsModal onClose={() => setSettingsOpen(false)} />}
+      {licenseOpen && <LicenseModal onClose={() => setLicenseOpen(false)} />}
       <ConfirmModal />
     </>
   );

@@ -101,6 +101,8 @@
   "mapModal": {
     "title": "Edit Map",
     "clear": "Clear",
+    "confirmClearTitle": "Clear map?",
+    "confirmClear": "This removes every tile, token and sector from this mission's map. This can't be undone.",
     "deleteSelected": "Delete Selected"
   },
   "missionPage": {
@@ -132,12 +134,33 @@
   "changelog": {
     "title": "Changelog"
   },
+  "license": {
+    "button": "License",
+    "title": "License & Disclaimer",
+    "intro": "This tool is free, non-commercial, and made by fans for Zombicide players.",
+    "purpose": "It exists purely to help players design, print, and share their own custom Zombicide campaigns and missions with the community. Nothing here is sold, and no profit is made from it.",
+    "rights": "All Zombicide artwork, tiles, tokens, illustrations, and trademarks belong to their original rights holders (CMON / Guillotine Games and the respective illustrators). The author of this tool does not own or claim any rights to that material — it is used here only to let existing Zombicide owners lay out and print materials for their own personal, non-commercial use.",
+    "affiliation": "This project is unofficial and fan-made. It is not affiliated with, endorsed by, or sponsored by CMON, Guillotine Games, or any Zombicide rights holder.",
+    "removal": "If a rights holder would like any material removed, please reach out and it will be taken down promptly."
+  },
   "appSettings": {
     "title": "App Settings",
     "button": "Settings",
     "materialsGrouping": "Material Needed Grouping",
     "materialsGroupingExpansion": "By game and expansion",
-    "materialsGroupingGame": "By game only"
+    "materialsGroupingGame": "By game only",
+    "sectorGridDivisions": "Sector paint grid (cells per tile side)"
+  },
+  "sectors": {
+    "defaultPrefix": "Sector",
+    "openEditor": "Edit sectors",
+    "closeEditor": "Done with sectors",
+    "title": "Sectors",
+    "add": "Add sector",
+    "hint": "Click or drag to paint the active sector. Starting a drag on a painted cell erases instead. Drag the red handle above the active sector's label to move it.",
+    "resetLabel": "Reset label position",
+    "delete": "Delete sector",
+    "nameLabel": "Sector name"
   },
   "tokens": {
     "gameLabel": "Game",

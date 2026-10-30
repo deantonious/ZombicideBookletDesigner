@@ -55,6 +55,7 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/artwork-items.md`](docs/architecture/artwork-items.md) | `ArtworkOverlay`, `ArtworkSelectionHandles`, `ArtworkPicker`, `Campaign.customArtworks` |
 | [`docs/architecture/testing-approach.md`](docs/architecture/testing-approach.md) | writing/running tests, the disposable-Playwright-script workflow |
 | [`docs/architecture/objectives-and-rules.md`](docs/architecture/objectives-and-rules.md) | `ObjectivesEditor`/`SpecialRulesEditor`/`RepeatableListEditor`, the Ordered/Unordered flag, objective drag-reordering, rule-title punctuation |
+| [`docs/architecture/sectors.md`](docs/architecture/sectors.md) | `SectorOverlay`, `sectorGeometry.ts`, `SectorPanel`, `MapState.sectors`, the editor's Sectors mode, sector legend chips |
 
 If a task spans multiple areas (e.g. anything touching both the map editor
 and the legend solver), read all the relevant docs before starting — the

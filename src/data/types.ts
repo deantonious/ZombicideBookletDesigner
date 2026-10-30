@@ -42,9 +42,33 @@ export interface PlacedToken {
   order: number;
 }
 
+// World-px rectangle (the same unzoomed space as PlacedToken.x/y and
+// tile.gridX * GRID_SIZE) - sectors store these, not grid indices, so the
+// App Settings brush-division count can change without reinterpreting
+// existing sectors. See docs/architecture/sectors.md.
+export interface SectorRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface MapSector {
+  id: string;
+  name: string;
+  // Normalized union of the painted brush cells (non-overlapping).
+  rects: SectorRect[];
+  // World px; absent = auto-centered in the sector's largest rect.
+  labelX?: number;
+  labelY?: number;
+}
+
 export interface MapState {
   tiles: PlacedTile[];
   tokens: PlacedToken[];
+  // Optional because it was added after the first saved campaigns - always
+  // read as `map.sectors ?? []`; no schemaVersion bump.
+  sectors?: MapSector[];
 }
 
 export interface BloodStain {

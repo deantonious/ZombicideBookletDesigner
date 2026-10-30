@@ -5,6 +5,7 @@ import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import { tileSizeRatio, tileLaneOffset } from '../../data/tileShapeOverrides';
 import type { MapState } from '../../data/types';
 import { TileDiagramView } from './TileDiagramView';
+import { SectorOverlay } from '../map/SectorOverlay';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 export function MapDiagramView({
@@ -134,6 +135,12 @@ export function MapDiagramView({
             </div>
           );
         })}
+        {/* Sector shapes between tiles and tokens (tokens sit on top of the
+           dashed lines, as on the printed boards); sector names come after
+           the tokens below, so they stay readable over them. */}
+        {map.sectors && map.sectors.length > 0 && (
+          <SectorOverlay layer="shapes" sectors={map.sectors} originX={originX} originY={originY} width={width} height={height} />
+        )}
         {sortedTokens.map((token) => (
           <div
             key={token.id}
@@ -156,6 +163,9 @@ export function MapDiagramView({
             <img src={tokenImageUrl(token.tokenName)} alt={token.tokenName} />
           </div>
         ))}
+        {map.sectors && map.sectors.length > 0 && (
+          <SectorOverlay layer="labels" sectors={map.sectors} originX={originX} originY={originY} width={width} height={height} />
+        )}
         {outlineSegments.length > 0 && (
           <svg className="map-diagram-outline" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
             {outlineSegments.map((seg, i) => (

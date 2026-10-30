@@ -26,3 +26,12 @@ loaded from a browser's IndexedDB autosave predating the field, won't have
 it. Bump the version and add a migration branch if a *breaking* shape
 change is ever needed.
 
+`PlacedTile.gridX/gridY` are in cell units but may be **multiples of 0.5**
+(half-cell snapping, see `map-editor.md`); older saves with whole numbers are
+still valid, so there was no schema bump. Never key anything on
+`${gridX},${gridY}` as if it were an integer cell (road-connectivity checks
+in `exampleCampaign.test.ts` do, but only over whole-cell example data).
+
+`MapState.sectors?` (painted sector regions, world-px rects) was added later
+and is optional - always read as `map.sectors ?? []`, no schema bump, old
+imports without it still load. See `sectors.md`.

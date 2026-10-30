@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import { Canvas, FabricImage, type FabricObject } from 'fabric';
 import { useCampaignStore } from '../../store/campaignStore';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
-import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS } from '../../data/mapGeometry';
+import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS, snapGridCoord } from '../../data/mapGeometry';
 import { tileSizeRatio, tileLaneOffset, LANE_STEP } from '../../data/tileShapeOverrides';
-import { clampPointToTiles } from './tileDiagram';
+import { clampPointToTiles, tileOverlaps } from './tileDiagram';
+import { sectorShapesSvgDocument } from './sectorMarkup';
 import type { PlacedTile, TileRotation } from '../../data/types';
 
 export { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS };
@@ -127,6 +128,34 @@ function nearestLane(rotation: TileRotation, rawDx: number, rawDy: number): -1 |
   return Math.max(-1, Math.min(1, snapped)) as -1 | 0 | 1;
 }
 
+// Snaps a tile's raw center (px) to grid coordinates: half-cell steps on both
+// axes (mapGeometry.ts's snapGridCoord), except a narrow "train car" tile's
+// lane axis (the perpendicular one, y at 0/180, x at 90/270), which stays
+// whole-cell. Its lane offset is a third of a cell, which a half-cell step
+// would round to a full half-cell jump and re-snap the tile off its lane on
+// every pass (object:moving writes the offset into left/top, then
+// object:modified snaps that value again).
+function snapTileCenter(tileName: string, rotation: TileRotation, left: number, top: number) {
+  const { widthRatio, heightRatio } = tileSizeRatio(tileName);
+  const narrow = !(widthRatio === 1 && heightRatio === 1);
+  const laneIsY = rotation === 0 || rotation === 180;
+  return {
+    gx: snapGridCoord(left, narrow && !laneIsY ? 1 : undefined),
+    gy: snapGridCoord(top, narrow && laneIsY ? 1 : undefined),
+  };
+}
+
+// Overlap feedback while dragging: a thick, bright border plus reduced
+// opacity (the selection border is already red, so opacity/thickness is
+// what actually reads as "can't drop here"). Cheap - just property sets.
+function setOverlapFeedback(obj: FabricObject, overlapping: boolean) {
+  obj.set({
+    opacity: overlapping ? 0.5 : 1,
+    borderColor: overlapping ? '#ff0000' : SELECTION_STYLE.borderColor,
+    borderScaleFactor: overlapping ? 4 : 1,
+  });
+}
+
 /**
  * Owns the Fabric.js canvas lifecycle and keeps it in sync with the
  * mission's map state in the campaign store. The store is the single
@@ -139,6 +168,12 @@ export function useFabricCanvas(
   canvasEl: HTMLCanvasElement | null,
   missionId: string,
   onTileSelected?: (tileName: string) => void,
+  // False while the sector-paint overlay sits on top of the canvas (see
+  // MapEditor / docs/architecture/sectors.md): turns off Fabric's hit
+  // testing so nothing underneath reacts. Read through a ref + its own tiny
+  // effect below, NOT folded into the creation/reconcile effects, so
+  // toggling it never tears down the canvas or touches their dep arrays.
+  interactive = true,
 ) {
   const canvasRef = useRef<Canvas | null>(null);
   const objectsRef = useRef<Map<string, ManagedObject>>(new Map());
@@ -157,7 +192,31 @@ export function useFabricCanvas(
   const bringTokenToFront = useCampaignStore((s) => s.bringTokenToFront);
   const tiles = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId)?.map.tiles);
   const tokens = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId)?.map.tokens);
+  const sectors = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId)?.map.sectors);
   tilesRef.current = tiles ?? [];
+  // Rasterized sector shapes (fill + dashed border), a single non-interactive
+  // Fabric image kept stacked directly ABOVE the tiles and BELOW the tokens
+  // (see restackSectors) - tokens must cover the dashes. The sector NAMES
+  // aren't in here: they're MapEditor's HTML SectorOverlay layer="labels"
+  // above the whole canvas, so they stay over the tokens. Not a ManagedObject
+  // and not in objectsRef, so the reconcile effect never sees or removes it.
+  const sectorImageRef = useRef<FabricImage | null>(null);
+
+  // Restacks to tiles (bottom) -> sector image -> tokens, keeping each
+  // group's own relative order. Called after every reconcile pass and every
+  // sector-image swap. Explicitly sinks every tile rather than just moving the
+  // image to index `tileCount`: reconcile's token stacking
+  // (`tiles.length + token.order`) knows nothing about this extra object,
+  // and tiles load asynchronously and `canvas.add` appends at the TOP - so a
+  // tile can finish loading after the image and land above it (seen in
+  // browser verification: one tile drawn over its sector).
+  function restackSectors(canvas: Canvas) {
+    const img = sectorImageRef.current;
+    if (!img) return;
+    const tileObjs = canvas.getObjects().filter((o) => (o as ManagedObject).zcbKind === 'tile');
+    tileObjs.forEach((obj, i) => canvas.moveObjectTo(obj, i));
+    canvas.moveObjectTo(img, tileObjs.length);
+  }
 
   useEffect(() => {
     if (!canvasEl) return;
@@ -174,30 +233,34 @@ export function useFabricCanvas(
     canvas.on('object:moving', (e) => {
       const obj = e.target as ManagedObject;
       if (obj.zcbKind === 'tile') {
-        const gx = Math.round(((obj.left ?? 0) - GRID_SIZE / 2) / GRID_SIZE);
-        const gy = Math.round(((obj.top ?? 0) - GRID_SIZE / 2) / GRID_SIZE);
-        const clampedX = Math.min(Math.max(gx, 0), MAP_GRID_CELLS - 1);
-        const clampedY = Math.min(Math.max(gy, 0), MAP_GRID_CELLS - 1);
+        const rotation = normalizeRotation(obj.angle ?? 0);
+        const { gx: clampedX, gy: clampedY } = snapTileCenter(obj.zcbName, rotation, obj.left ?? 0, obj.top ?? 0);
         const cellCenterX = clampedX * GRID_SIZE + GRID_SIZE / 2;
         const cellCenterY = clampedY * GRID_SIZE + GRID_SIZE / 2;
         const { widthRatio, heightRatio } = tileSizeRatio(obj.zcbName);
+        let subLane: -1 | 0 | 1 = 0;
         if (widthRatio === 1 && heightRatio === 1) {
           obj.set({ left: cellCenterX, top: cellCenterY });
-          return;
+        } else {
+          // Narrow (non-square) tile: instead of forcing dead-center, snap the
+          // perpendicular-axis deviation to the nearest of the 3 lane
+          // positions for continuous live-preview snapping during the drag.
+          // Which axis is "perpendicular" depends on the tile's *current*
+          // angle, not its rotation at drag-start (rotation and move are
+          // separate gestures, but reconciling against the live angle keeps
+          // this correct regardless).
+          const rawDx = (obj.left ?? 0) - cellCenterX;
+          const rawDy = (obj.top ?? 0) - cellCenterY;
+          subLane = nearestLane(rotation, rawDx, rawDy);
+          const { dx, dy } = tileLaneOffset(obj.zcbName, rotation, subLane);
+          obj.set({ left: cellCenterX + dx, top: cellCenterY + dy });
         }
-        // Narrow (non-square) tile: instead of forcing dead-center, snap the
-        // perpendicular-axis deviation to the nearest of the 3 lane
-        // positions for continuous live-preview snapping during the drag.
-        // Which axis is "perpendicular" depends on the tile's *current*
-        // angle, not its rotation at drag-start (rotation and move are
-        // separate gestures, but reconciling against the live angle keeps
-        // this correct regardless).
-        const rotation = normalizeRotation(obj.angle ?? 0);
-        const rawDx = (obj.left ?? 0) - cellCenterX;
-        const rawDy = (obj.top ?? 0) - cellCenterY;
-        const subLane = nearestLane(rotation, rawDx, rawDy);
-        const { dx, dy } = tileLaneOffset(obj.zcbName, rotation, subLane);
-        obj.set({ left: cellCenterX + dx, top: cellCenterY + dy });
+        // Live "can't drop here" feedback - the store is only written (or
+        // rejected) on mouse-up in object:modified, this just previews it.
+        setOverlapFeedback(
+          obj,
+          tileOverlaps(tilesRef.current, { id: obj.zcbId, tileName: obj.zcbName, gridX: clampedX, gridY: clampedY, rotation, subLane }, obj.zcbId),
+        );
         return;
       }
 
@@ -246,9 +309,8 @@ export function useFabricCanvas(
       const currentMissionId = missionIdRef.current;
       const angle = obj.angle ?? 0;
       if (obj.zcbKind === 'tile') {
-        const gx = Math.round(((obj.left ?? 0) - GRID_SIZE / 2) / GRID_SIZE);
-        const gy = Math.round(((obj.top ?? 0) - GRID_SIZE / 2) / GRID_SIZE);
         const rotation = normalizeRotation(angle);
+        const { gx, gy } = snapTileCenter(obj.zcbName, rotation, obj.left ?? 0, obj.top ?? 0);
         const { widthRatio, heightRatio } = tileSizeRatio(obj.zcbName);
         let subLane: -1 | 0 | 1 | undefined;
         if (!(widthRatio === 1 && heightRatio === 1)) {
@@ -257,6 +319,26 @@ export function useFabricCanvas(
           const rawDx = (obj.left ?? 0) - cellCenterX;
           const rawDy = (obj.top ?? 0) - cellCenterY;
           subLane = nearestLane(rotation, rawDx, rawDy);
+        }
+        const candidate: PlacedTile = { id: obj.zcbId, tileName: obj.zcbName, gridX: gx, gridY: gy, rotation, subLane: subLane ?? 0 };
+        setOverlapFeedback(obj, false);
+        if (tileOverlaps(tilesRef.current, candidate, obj.zcbId)) {
+          // Rejected: put the Fabric object back where the store says the
+          // tile is. The reconcile effect won't do it for us - nothing in
+          // the store changed, so it never re-runs - hence the manual
+          // restore (incl. lane offset, and setCoords for the hit region).
+          const stored = tilesRef.current.find((t) => t.id === obj.zcbId);
+          if (stored) {
+            const { dx, dy } = tileLaneOffset(stored.tileName, stored.rotation, stored.subLane ?? 0);
+            obj.set({
+              left: stored.gridX * GRID_SIZE + GRID_SIZE / 2 + dx,
+              top: stored.gridY * GRID_SIZE + GRID_SIZE / 2 + dy,
+              angle: stored.rotation,
+            });
+            obj.setCoords();
+          }
+          canvasRef.current?.requestRenderAll();
+          return;
         }
         updateTilePosition(currentMissionId, obj.zcbId, gx, gy, rotation, subLane);
       } else {
@@ -271,10 +353,23 @@ export function useFabricCanvas(
     return () => {
       canvas.dispose();
       canvasRef.current = null;
+      sectorImageRef.current = null;
       objects.clear();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [canvasEl]);
+
+  // Runs after the creation effect above (declaration order), so on the
+  // render where canvasEl first becomes valid canvasRef.current is set.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    canvas.skipTargetFind = !interactive;
+    if (!interactive) {
+      canvas.discardActiveObject();
+      canvas.requestRenderAll();
+    }
+  }, [interactive, canvasEl]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -398,6 +493,7 @@ export function useFabricCanvas(
         canvas!.setActiveObject(lastCreated);
       }
 
+      restackSectors(canvas!);
       if (!cancelled) canvas!.requestRenderAll();
     }
 
@@ -415,6 +511,52 @@ export function useFabricCanvas(
     // get created against the now-valid canvas.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tiles, tokens, canvasEl]);
+
+  // Sector shapes -> one Fabric image (see sectorImageRef). Rasterized at
+  // 2x the canvas's own on-screen resolution (EDITOR_ZOOM) so it stays crisp
+  // under the editor zoom and on HiDPI screens. Rebuilt whenever the store's
+  // sectors change (each painted cell); the old image is only swapped out
+  // once the new one has loaded, so painting never flickers.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let cancelled = false;
+    const pixelScale = EDITOR_ZOOM * 2;
+    const svg = sectorShapesSvgDocument(sectors ?? [], MAP_CANVAS_SIZE, MAP_CANVAS_SIZE, pixelScale);
+    const swap = (next: FabricImage | null) => {
+      if (sectorImageRef.current) canvas.remove(sectorImageRef.current);
+      sectorImageRef.current = next;
+      if (next) {
+        canvas.add(next);
+        restackSectors(canvas);
+      }
+      canvas.requestRenderAll();
+    };
+    if (!svg) {
+      swap(null);
+      return;
+    }
+    FabricImage.fromURL(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`).then((img) => {
+      if (cancelled || canvasRef.current !== canvas) return;
+      img.set({
+        originX: 'left',
+        originY: 'top',
+        left: 0,
+        top: 0,
+        scaleX: 1 / pixelScale,
+        scaleY: 1 / pixelScale,
+        selectable: false,
+        evented: false,
+      });
+      swap(img);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // canvasEl for the same reason as the reconcile effect above: the canvas
+    // only becomes valid on the render after the <canvas> ref callback.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sectors, canvasEl]);
 
   return canvasRef;
 }

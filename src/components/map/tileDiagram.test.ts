@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import {
-  buildTileDiagram,
   clampPointToTiles,
   getInlineTileDiagramRect,
   getLargestEmptyRect,
   getMapEdgeSpans,
   getMapOutlineSegments,
   getTileBounds,
+  getTileDiagramChips,
   legalLegendSides,
   requiredTileNames,
   resolveLegendPosition,
+  tileOverlaps,
+  tileRect,
 } from './tileDiagram';
 import type { PlacedTile } from '../../data/types';
 import { GRID_SIZE } from '../../data/mapGeometry';
@@ -20,14 +22,14 @@ function tile(id: string, tileName: string, gridX: number, gridY: number): Place
 
 describe('tileDiagram', () => {
   it('returns an empty diagram when there are no tiles', () => {
-    expect(buildTileDiagram([])).toEqual([]);
+    expect(getTileDiagramChips([])).toEqual({ chips: [], widthCells: 0, heightCells: 0 });
     expect(getTileBounds([])).toBeNull();
     expect(requiredTileNames([])).toEqual([]);
   });
 
   it('trims a single tile down to a 1x1 diagram', () => {
     const tiles = [tile('a', '5R', 2, 2)];
-    expect(buildTileDiagram(tiles)).toEqual([['5R']]);
+    expect(getTileDiagramChips(tiles)).toEqual({ chips: [{ name: '5R', x: 0, y: 0 }], widthCells: 1, heightCells: 1 });
     expect(requiredTileNames(tiles)).toEqual(['5R']);
   });
 
@@ -37,29 +39,39 @@ describe('tileDiagram', () => {
       tile('b', '2V', 1, 2),
       tile('c', '3R', 2, 2),
     ];
-    const diagram = buildTileDiagram(tiles);
-    expect(diagram).toEqual([
-      ['1R', null],
-      ['2V', '3R'],
-    ]);
-    expect(requiredTileNames(tiles).sort()).toEqual(['1R', '2V', '3R']);
+    expect(getTileDiagramChips(tiles)).toEqual({
+      chips: [
+        { name: '1R', x: 0, y: 0 },
+        { name: '2V', x: 0, y: 1 },
+        { name: '3R', x: 1, y: 1 },
+      ],
+      widthCells: 2,
+      heightCells: 2,
+    });
+    expect(requiredTileNames(tiles)).toEqual(['1R', '2V', '3R']);
+  });
+
+  it('mirrors half-cell offsets in the chip positions', () => {
+    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0), tile('c', '3R', 0.5, 1)];
+    expect(getTileDiagramChips(tiles)).toEqual({
+      chips: [
+        { name: '1R', x: 0, y: 0 },
+        { name: '2R', x: 1, y: 0 },
+        { name: '3R', x: 0.5, y: 1 },
+      ],
+      widthCells: 2,
+      heightCells: 2,
+    });
+  });
+
+  it('lists required tile names in reading order (row, then column)', () => {
+    const tiles = [tile('a', '3R', 1, 1), tile('b', '1R', 0, 0), tile('c', '2R', 1, 0)];
+    expect(requiredTileNames(tiles)).toEqual(['1R', '2R', '3R']);
   });
 
   it('computes bounds spanning all placed tiles', () => {
     const tiles = [tile('a', '1R', 0, 4), tile('b', '2R', 3, 1)];
     expect(getTileBounds(tiles)).toEqual({ minX: 0, minY: 1, maxX: 3, maxY: 4 });
-  });
-
-  it('ignores tiles placed outside the visible grid when building the matrix, but still uses them for trimming bounds', () => {
-    // Defensive case: if a tile somehow has out-of-range coordinates, it
-    // should not throw, and in-range tiles should still render correctly.
-    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 10, 10)];
-    expect(() => buildTileDiagram(tiles)).not.toThrow();
-  });
-
-  it('last tile wins when two tiles share the same grid cell, matching the old overwrite behavior', () => {
-    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0, 0)];
-    expect(buildTileDiagram(tiles)).toEqual([['2R']]);
   });
 
   it('resolves an explicit legend position unchanged', () => {
@@ -471,5 +483,120 @@ describe('tileDiagram', () => {
     it('passes a point through unchanged when there are no tiles', () => {
       expect(clampPointToTiles([], 500, 500)).toEqual({ x: 500, y: 500 });
     });
+  });
+});
+
+describe('half-cell tile positions', () => {
+  it('traces the outline of a tile at gridX 0.5 on the shifted edges', () => {
+    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0.5, 1)];
+    const segs = getMapOutlineSegments(tiles);
+    // Bounding box origin is (0,0); the lower tile spans x 64..192, y 128..256.
+    const has = (x1: number, y1: number, x2: number, y2: number) =>
+      segs.some((s) => s.x1 === x1 && s.y1 === y1 && s.x2 === x2 && s.y2 === y2);
+    expect(has(64, 256, 192, 256)).toBe(true); // bottom edge of the offset tile
+    expect(has(64, 128, 128, 128)).toBe(false); // covered by the top tile above, not exposed
+    expect(has(128, 128, 192, 128)).toBe(true); // exposed top-right part of the offset tile
+    expect(has(0, 128, 64, 128)).toBe(true); // underside of the top tile, left of the offset tile
+    expect(has(64, 128, 64, 256)).toBe(true); // left edge of the offset tile
+    expect(has(192, 128, 192, 256)).toBe(true); // right edge of the offset tile
+    // Every coordinate is exact - no sub-cell float drift.
+    for (const s of segs) for (const v of [s.x1, s.y1, s.x2, s.y2]) expect(Number.isInteger(v)).toBe(true);
+  });
+
+  it('computes exact edge spans with a half-cell offset', () => {
+    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0.5, 1)];
+    const spans = getMapEdgeSpans(tiles);
+    expect(spans.bottom).toEqual({ start: 64, length: GRID_SIZE });
+    expect(spans.top).toEqual({ start: 0, length: GRID_SIZE });
+    // A half-cell setback (3 sub-cells) is inside EDGE_FLUSH_SLACK_SUBCELLS,
+    // so the offset tile still counts as flush with the top tile's side.
+    expect(spans.right).toEqual({ start: 0, length: 2 * GRID_SIZE });
+    expect(spans.left).toEqual({ start: 0, length: 2 * GRID_SIZE });
+  });
+
+  it('keeps the map outline and spans exact for whole-cell maps after the sub-cell change', () => {
+    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 1, 0)];
+    expect(getMapEdgeSpans(tiles).top).toEqual({ start: 0, length: 2 * GRID_SIZE });
+    expect(getMapOutlineSegments(tiles)).toContainEqual({ x1: 0, y1: 0, x2: 2 * GRID_SIZE, y2: 0 });
+  });
+
+  describe('clampPointToTiles', () => {
+    it('leaves a point inside a half-offset tile unchanged', () => {
+      const tiles = [tile('a', '1R', 0.5, 0)];
+      expect(clampPointToTiles(tiles, 100, 50)).toEqual({ x: 100, y: 50 });
+    });
+
+    it('pulls a point into the nearest half-offset tile square', () => {
+      const tiles = [tile('a', '1R', 0.5, 0)];
+      // Tile square is x 64..192, y 0..128; (10, 50) is left of it.
+      expect(clampPointToTiles(tiles, 10, 50)).toEqual({ x: 64, y: 50 });
+    });
+
+    it('treats the notch beside a half-offset tile as unoccupied', () => {
+      const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0.5, 1)];
+      // (10, 200) is below the top tile's left half but left of the offset tile.
+      expect(clampPointToTiles(tiles, 10, 200)).toEqual({ x: 64, y: 200 });
+    });
+  });
+
+  describe('tileRect / tileOverlaps', () => {
+    it('sizes a normal tile as its full cell, at a half-cell position', () => {
+      expect(tileRect(tile('a', '1R', 0.5, 1))).toEqual({ left: 64, top: 128, right: 192, bottom: 256 });
+    });
+
+    it('does not count an edge-touching pair as overlapping', () => {
+      const tiles = [tile('a', '1R', 0, 0)];
+      expect(tileOverlaps(tiles, tile('b', '2R', 1, 0))).toBe(false);
+      expect(tileOverlaps(tiles, tile('b', '2R', 0, 1))).toBe(false);
+      expect(tileOverlaps(tiles, tile('b', '2R', 0.5, 1))).toBe(false);
+    });
+
+    it('counts a half-offset pair as overlapping', () => {
+      const tiles = [tile('a', '1R', 0, 0)];
+      expect(tileOverlaps(tiles, tile('b', '2R', 0.5, 0))).toBe(true);
+      expect(tileOverlaps(tiles, tile('b', '2R', 0.5, 0.5))).toBe(true);
+      expect(tileOverlaps(tiles, tile('b', '2R', 0, 0))).toBe(true);
+    });
+
+    it('ignores the candidate tile itself via ignoreId', () => {
+      const tiles = [tile('a', '1R', 0, 0)];
+      expect(tileOverlaps(tiles, tile('a', '1R', 0.5, 0), 'a')).toBe(false);
+    });
+
+    it('uses the real rendered rect for narrow train-car tiles (rotation swap and lane offset)', () => {
+      const car = (id: string, rotation: 0 | 90, subLane: -1 | 0 | 1): PlacedTile => ({
+        id,
+        tileName: 'western-base-10R',
+        gridX: 0,
+        gridY: 0,
+        rotation,
+        subLane,
+      });
+      // Three lanes of one cell sit side by side without overlapping.
+      expect(tileOverlaps([car('a', 0, -1)], car('b', 0, 0))).toBe(false);
+      expect(tileOverlaps([car('a', 0, -1)], car('b', 0, 1))).toBe(false);
+      expect(tileOverlaps([car('a', 0, 0)], car('b', 0, 0))).toBe(true);
+      // A rotated car crosses a horizontal one in the same cell.
+      expect(tileOverlaps([car('a', 0, 0)], car('b', 90, 0))).toBe(true);
+      // A full tile's square covers the whole cell, strip included.
+      expect(tileOverlaps([car('a', 0, 0)], tile('c', '1R', 0, 0))).toBe(true);
+      // A bottom-lane strip does not reach a full tile one cell above.
+      expect(tileOverlaps([car('a', 0, 1)], tile('c', '1R', 0, -1))).toBe(false);
+    });
+  });
+
+  it('finds the largest empty rect using half-cell resolution', () => {
+    // Top tile at x 0..128, lower tile at x 64..192 (y 128..256): the empty
+    // notch is 64 wide x 128 tall at the lower-left, and mirrored at upper-right.
+    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0.5, 1)];
+    const rect = getLargestEmptyRect(tiles);
+    expect(rect).not.toBeNull();
+    expect(rect!.width * rect!.height).toBe(64 * 128);
+    expect(Number.isInteger(rect!.left) && Number.isInteger(rect!.top)).toBe(true);
+  });
+
+  it('does not treat a half-offset layout as a solid rectangle when resolving the legend side', () => {
+    const tiles = [tile('a', '1R', 0, 0), tile('b', '2R', 0.5, 1)];
+    expect(['top', 'right', 'bottom', 'left']).toContain(resolveLegendPosition('auto', tiles));
   });
 });

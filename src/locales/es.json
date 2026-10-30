@@ -101,6 +101,8 @@
   "mapModal": {
     "title": "Editar Mapa",
     "clear": "Vaciar",
+    "confirmClearTitle": "¿Vaciar el mapa?",
+    "confirmClear": "Esto elimina todas las losetas, marcadores y sectores del mapa de esta misión. No se puede deshacer.",
     "deleteSelected": "Eliminar Selección"
   },
   "missionPage": {
@@ -132,12 +134,33 @@
   "changelog": {
     "title": "Historial de Cambios"
   },
+  "license": {
+    "button": "Licencia",
+    "title": "Licencia y Aviso Legal",
+    "intro": "Esta herramienta es gratuita, sin fines comerciales, y está hecha por aficionados para jugadores de Zombicide.",
+    "purpose": "Existe únicamente para ayudar a los jugadores a diseñar, imprimir y compartir sus propias campañas y misiones de Zombicide con la comunidad. Nada de esto se vende, y no se obtiene ningún beneficio económico.",
+    "rights": "Todas las ilustraciones, losetas, fichas y marcas registradas de Zombicide pertenecen a sus titulares originales (CMON / Guillotine Games y los respectivos ilustradores). El autor de esta herramienta no posee ni reclama ningún derecho sobre ese material — se utiliza aquí únicamente para que los propietarios de Zombicide puedan maquetar e imprimir materiales para su uso personal y no comercial.",
+    "affiliation": "Este proyecto es no oficial y hecho por aficionados. No está afiliado, respaldado ni patrocinado por CMON, Guillotine Games, ni ningún titular de derechos de Zombicide.",
+    "removal": "Si algún titular de derechos desea que se retire algún material, por favor póngase en contacto y se eliminará con prontitud."
+  },
   "appSettings": {
     "title": "Configuración de la Aplicación",
     "button": "Configuración",
     "materialsGrouping": "Agrupación de Material Necesario",
     "materialsGroupingExpansion": "Por juego y expansión",
-    "materialsGroupingGame": "Solo por juego"
+    "materialsGroupingGame": "Solo por juego",
+    "sectorGridDivisions": "Cuadrícula de pintura de sectores (celdas por lado de loseta)"
+  },
+  "sectors": {
+    "defaultPrefix": "Sector",
+    "openEditor": "Editar sectores",
+    "closeEditor": "Terminar sectores",
+    "title": "Sectores",
+    "add": "Añadir sector",
+    "hint": "Haz clic o arrastra para pintar el sector activo. Si empiezas a arrastrar sobre una celda pintada, se borra. Arrastra el control rojo sobre la etiqueta del sector activo para moverla.",
+    "resetLabel": "Restablecer posición de la etiqueta",
+    "delete": "Eliminar sector",
+    "nameLabel": "Nombre del sector"
   },
   "tokens": {
     "gameLabel": "Juego",

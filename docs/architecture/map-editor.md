@@ -91,3 +91,37 @@ new object's center. Requires `canvasScale` threaded down from
 `MapEditor` as a prop, since the picker itself has no reason to otherwise
 know the canvas's current fit-to-viewport scale.
 
+**Half-cell snapping and overlap rejection.** Tiles snap to steps of half a
+cell on both axes (`SNAP_STEP = 0.5`, `snapGridCoord(px)` in
+`src/data/mapGeometry.ts`), so a tile can sit centered over the seam between
+two others; `PlacedTile.gridX/gridY` are therefore multiples of 0.5. The same
+helper is used by `object:moving`, `object:modified` (both in
+`useFabricCanvas.ts`) and `MapEditor.handleDrop`, so a dropped tile lands
+exactly where a dragged one would. Exception: a narrow Western "train car"
+tile's *lane axis* (y at 0/180, x at 90/270) still snaps to whole cells
+(`snapTileCenter`) - its lane offset is a third of a cell, which a half-cell
+step would round up to a full half-cell jump and re-snap the tile off its
+lane (`object:moving` writes the offset into `left/top`, `object:modified`
+snaps that value again). Overlaps are **blocked in the UI only**:
+`tileOverlaps(tiles, candidate, ignoreId)` (`tileDiagram.ts`, built on
+`tileRect`, which uses the tile's real rendered rect - ratio swap at 90/270
+plus lane offset - not its full cell) is checked in `object:moving` (live
+feedback: `setOverlapFeedback` dims the tile and thickens a red border),
+`object:modified` (on overlap the store is *not* written and the Fabric
+object is restored from `tilesRef` incl. lane offset + `setCoords()` +
+`requestRenderAll()` - the reconcile effect won't do this because nothing in
+the store changed, so it never re-runs) and `handleDrop` (a drop onto an
+occupied spot adds nothing). Rotation goes through the same check, since a
+narrow tile can start overlapping after rotating. `campaignStore.addTile/
+updateTilePosition` deliberately don't enforce it, so imported data with
+overlaps still loads. Edge-touching tiles are not overlaps (0.5px epsilon).
+Downstream consumers of tile positions (`tileDiagram.ts`'s outline/spans
+now trace on a 6-per-cell sub-grid, `TileDiagramView`'s absolutely
+positioned chips) are covered in `legend-sizing.md` / `print.md`.
+
+**Sectors mode.** `MapEditor` takes a `sectorMode` prop, toggled by the "Edit sectors" button in `MapEditModal`'s footer;
+`useFabricCanvas` takes an `interactive` flag (own small effect toggling
+`skipTargetFind`, reconcile deps untouched) and a `SectorOverlay` (names only)
+sits above the canvas. The sector shapes are a Fabric image kept between the
+tiles and the tokens (`restackSectors`, called at the end of every reconcile
+pass) - see `sectors.md`.

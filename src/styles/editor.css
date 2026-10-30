@@ -149,11 +149,11 @@ textarea::placeholder {
        space inside the normal scrollable flow instead, so a too-narrow
        window scrolls to reveal the toolbars rather than permanently hiding
        part of them. Needs to clear the wider panel (artwork, currently
-       --artwork-toolbar-width in .floating-toolbars-left, 291px) plus its
+       --artwork-toolbar-width in .floating-toolbars-left, ~304px) plus its
        24px margin-right, with a little slack - recheck this if that width
        ever changes (e.g. another column added). Zeroed out for print
        (print.css). */
-    padding: 2em 340px;
+    padding: 2em 350px;
 }
 
 .sidebar-actions {
@@ -1001,6 +1001,10 @@ textarea::placeholder {
     max-width: 500px;
 }
 
+.license-panel {
+    max-width: 560px;
+}
+
 /* The base .modal-panel's 1100px max-width suits the map/mission editors,
    not a one-line confirm/alert - clamp it down to something dialog-sized. */
 .confirm-panel {
@@ -1097,7 +1101,7 @@ textarea::placeholder {
    stay independent of each other's drag state. This wrapper still needs an
    explicit width since its children are now individually absolutely
    positioned (and so no longer contribute to an auto-sized parent) - sized
-   to the wider of the two panels (artwork, 216px) so `right: 100%` still
+   to the wider of the two panels (artwork, ~304px) so `right: 100%` still
    pins the same visual gutter position as before. */
 .floating-toolbars-left {
     position: absolute;
@@ -1107,8 +1111,15 @@ textarea::placeholder {
     /* Shared with .artwork-toolbar below via this custom property so the
        two widths can't drift apart - this wrapper's own width has to match
        the wider panel (artwork) for `right: 100%` to pin the same gutter
-       position its children actually occupy. */
-    --artwork-toolbar-width: calc(5 * 51px + 4 * 4px + 1.5em + 2px);
+       position its children actually occupy. The trailing +24px isn't part
+       of the column math - it's clearance for .artwork-picker-grid's own
+       vertical scrollbar (always present, see its comment), which is
+       "classic" (space-reserving, not overlay) on Windows Chrome/Edge and
+       otherwise eats straight into the row width flex-wrap uses to decide
+       when to wrap, silently dropping 3 columns to 2. Windows scrollbars
+       are typically ~17px, so this is deliberately a few px past that
+       rather than cutting it exactly to the edge. */
+    --artwork-toolbar-width: calc(3 * 84px + 2 * 4px + 1.5em + 2px + 24px);
     width: var(--artwork-toolbar-width);
 }
 
@@ -1132,7 +1143,7 @@ textarea::placeholder {
 
 /* Each panel's width is sized to its own grid content - snug against
    exactly the target column count for its own thumbnail size and gap, not
-   shared between the two panels, since the artwork (51px) and stain (30px)
+   shared between the two panels, since the artwork (84px) and stain (30px)
    thumbnails are different sizes and a one-size-fits-all width left one of
    them with wasted trailing space. Expressed as calc() off the grid math
    (n * item + (n-1) * gap, plus this box's own padding/border since it's
@@ -1140,7 +1151,10 @@ textarea::placeholder {
    pixel constant, so it stays exact if the item size, gap, or padding ever
    change instead of silently drifting back out of sync with the grid. */
 .artwork-toolbar {
-    /* 5 columns @ 51px + 4px gaps - see --artwork-toolbar-width above */
+    /* 3 columns @ 84px + 4px gaps, capped to 4 visible rows with the rest
+       scrollable (see .artwork-picker-grid's max-height) - the library grew
+       too long for 5 columns of small swatches to stay legible. See
+       --artwork-toolbar-width above. */
     width: var(--artwork-toolbar-width);
     top: 0;
 }
@@ -1393,7 +1407,8 @@ textarea::placeholder {
 
 .layout-drop-zone {
     position: absolute;
-    z-index: 5;
+    /* Above .tile-diagram-free (z-index 5) in print.css. */
+    z-index: 6;
     border: 2px dashed #4590b0;
     background: rgba(69, 144, 176, 0.15);
     pointer-events: none;
@@ -1447,6 +1462,11 @@ textarea::placeholder {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
+    /* Capped to 4 rows @ 84px + 4px gaps, with the rest reachable by
+       scrolling - the Armory pack pushed the library past 80 entries, far
+       too many to lay out unbounded (see artwork-items.md). */
+    max-height: calc(4 * 84px + 3 * 4px);
+    overflow-y: auto;
 }
 
 .artwork-picker-item {
@@ -1454,8 +1474,8 @@ textarea::placeholder {
 }
 
 .artwork-picker-option {
-    width: 51px;
-    height: 51px;
+    width: 84px;
+    height: 84px;
     padding: 3px;
     display: flex;
     align-items: center;
@@ -1498,3 +1518,140 @@ textarea::placeholder {
     align-items: center;
     justify-content: center;
 }
+
+/* Sectors mode (MapEditor / SectorPanel / SectorOverlay) - editor-only
+   chrome; the sector artwork itself is styled in print.css. */
+/* Footer toggle that switches MapEditor into sector mode. */
+.sector-mode-btn.active {
+    background: #4590b0;
+    color: #fff;
+}
+
+.map-canvas-scale-box > .map-sector-overlay {
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+}
+
+/* Capture mode: swallow pointer events (Fabric underneath is also told to
+   skipTargetFind) and stop touch scrolling from stealing a paint drag. */
+.map-sector-overlay.editing {
+    pointer-events: auto;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.map-sector-label-grip {
+    cursor: move;
+}
+
+.map-sector-label-grip circle {
+    fill: #ed1c24;
+    stroke: #fff;
+    stroke-width: 1.5px;
+}
+
+.map-sector-label-grip text {
+    fill: #fff;
+    font-size: 10px;
+    user-select: none;
+}
+
+.map-sector-hover {
+    fill: rgba(69, 144, 176, 0.35);
+    stroke: #4590b0;
+    stroke-width: 1px;
+    pointer-events: none;
+}
+
+.sector-panel {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    width: 280px;
+    gap: 8px;
+    min-height: 0;
+    overflow-y: auto;
+    /* Explicit px, not em: the modal body's own base size is small, and
+       this list is read at a glance while painting. */
+    font-size: 15px;
+}
+
+.sector-panel-title {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.sector-panel-hint {
+    margin: 0;
+    color: #444;
+    font-size: 0.9em;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.sector-panel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Compact row: the row itself is the active-sector selector, highlighted
+   with the same yellow as the sector dashes. */
+.sector-panel-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 2px 2px 6px;
+    border-left: 4px solid transparent;
+    cursor: pointer;
+}
+
+.sector-panel-row:hover {
+    background: #f2f2f2;
+}
+
+.sector-panel-row.active {
+    border-left-color: #f5c400;
+    background: #fff6cc;
+}
+
+.sector-panel-row input[type='text'] {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 4px 6px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border: 1px solid transparent;
+    background: transparent;
+}
+
+.sector-panel-row input[type='text']:hover,
+.sector-panel-row input[type='text']:focus {
+    border-color: #bbb;
+    background: #fff;
+}
+
+.sector-panel-delete {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #888;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.sector-panel-delete:hover {
+    color: #ed1c24;
+}
+
+.sector-panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+

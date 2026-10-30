@@ -12,12 +12,14 @@ import type {
   PlacedArtwork,
   PlacedTile,
   PlacedToken,
+  SectorRect,
   SpecialRule,
   TileRotation,
 } from '../data/types';
 import { createArtwork, createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from '../data/factories';
 import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from '../data/assetManifest';
 import { nanoid } from 'nanoid';
+import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
 
 // Which single placed stain/artwork (identified by its own mission, since
 // any visible page's items can be clicked regardless of which mission is
@@ -109,6 +111,14 @@ interface CampaignStoreState {
   bringTokenToFront: (missionId: string, tokenId: string) => void;
   removeToken: (missionId: string, tokenId: string) => void;
   clearMap: (missionId: string) => void;
+
+  // Map sectors (see docs/architecture/sectors.md). `namePrefix` is the
+  // localized "Sector" word - the store has no i18n access.
+  addSector: (missionId: string, namePrefix: string) => string;
+  renameSector: (missionId: string, sectorId: string, name: string) => void;
+  removeSector: (missionId: string, sectorId: string) => void;
+  paintSectorCell: (missionId: string, sectorId: string, cell: SectorRect, mode: 'add' | 'remove') => void;
+  setSectorLabelPosition: (missionId: string, sectorId: string, x: number | null, y: number | null) => void;
 
   addBloodStain: (missionId: string, overrides?: Partial<Omit<BloodStain, 'id'>>) => string;
   updateBloodStain: (missionId: string, stainId: string, patch: Partial<Omit<BloodStain, 'id'>>) => void;
@@ -415,6 +425,58 @@ export const useCampaignStore = create<CampaignStoreState>()(
         if (!mission) return;
         mission.map.tiles = [];
         mission.map.tokens = [];
+        mission.map.sectors = [];
+      }),
+
+    addSector: (missionId, namePrefix) => {
+      const id = nanoid();
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        const sectors = (mission.map.sectors ??= []);
+        sectors.push({ id, name: nextSectorName(sectors, namePrefix), rects: [] });
+      });
+      return id;
+    },
+
+    renameSector: (missionId, sectorId, name) =>
+      set((state) => {
+        const sector = findMission(state.campaign, missionId)?.map.sectors?.find((s) => s.id === sectorId);
+        if (sector) sector.name = name;
+      }),
+
+    removeSector: (missionId, sectorId) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (mission?.map.sectors) mission.map.sectors = mission.map.sectors.filter((s) => s.id !== sectorId);
+      }),
+
+    paintSectorCell: (missionId, sectorId, cell, mode) =>
+      set((state) => {
+        const sectors = findMission(state.campaign, missionId)?.map.sectors;
+        const target = sectors?.find((s) => s.id === sectorId);
+        if (!sectors || !target) return;
+        target.rects = applyCell(target.rects, cell, mode);
+        // Sectors are exclusive: painting into one steals the cell from any
+        // other that held it. Emptied sectors are kept (still renameable).
+        if (mode === 'add') {
+          for (const other of sectors) {
+            if (other.id !== sectorId && other.rects.length > 0) other.rects = applyCell(other.rects, cell, 'remove');
+          }
+        }
+      }),
+
+    setSectorLabelPosition: (missionId, sectorId, x, y) =>
+      set((state) => {
+        const sector = findMission(state.campaign, missionId)?.map.sectors?.find((s) => s.id === sectorId);
+        if (!sector) return;
+        if (x === null || y === null) {
+          delete sector.labelX;
+          delete sector.labelY;
+        } else {
+          sector.labelX = x;
+          sector.labelY = y;
+        }
       }),
 
     addBloodStain: (missionId, overrides) => {

@@ -10,6 +10,38 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.8.0',
+    date: '2026-10-31',
+    changes: [
+      'Added map sectors: an "Edit sectors" button in the map editor\'s footer switches to painting named sector areas (Sector A, B, C...) onto the tiles, drawn with the official yellow-and-black dashed border, a darkened fill and a big sector name, like the printed mission maps.',
+      'Sectors are painted cell by cell over a grid on each tile (5x5 by default, adjustable from 2x2 to 10x10 in Settings) - drag to paint, start a drag on a painted cell to erase, and painting over another sector takes those cells from it, so sectors never overlap.',
+      'Each sector can be renamed or deleted from a compact list in the map editor, and its name can be moved by dragging the small red handle above it.',
+      'Sector borders always have L-shaped dashes on their corners, and two neighbouring sectors show two parallel borders.',
+      'Tokens are drawn on top of the sector borders but behind the sector names, both in the map editor and in the printed booklet.',
+      'Each sector gets its own entry in the map legend, shown as a small dashed sector chip with its name.',
+      'The map editor\'s Clear button is now red, sits next to Done, and asks for confirmation before wiping the map.',
+    ],
+  },
+  {
+    version: '1.7.0',
+    date: '2026-10-30',
+    changes: [
+      'Map tiles can now be placed in half-tile steps in the map editor, so a tile can sit centered across the seam between two others.',
+      'Tiles can no longer be placed overlapping each other - a tile dragged over another one fades out and jumps back when released, and dropping a new tile onto an occupied spot does nothing.',
+      'The printed required-tiles diagram now mirrors half-tile offsets, and the map outline and legend placement follow the new half-offset shapes.',
+      'The required-tiles diagram now always sits on top of the map, so the map\'s empty space around its tiles can no longer cover it and block dragging it.',
+    ],
+  },
+  {
+    version: '1.6.0',
+    date: '2026-09-06',
+    changes: [
+      'Added ~75 new placeable item illustrations (weapons, ammo, supplies) to the Artwork picker.',
+      'The Artwork picker now shows larger 3-per-row thumbnails in a scrollable panel instead of a small 5-per-row grid, to stay usable with the larger library.',
+      'Added a License button next to Settings in the sidebar, opening a disclaimer that this tool is a free, non-commercial fan project and does not own the Zombicide artwork it uses.',
+    ],
+  },
+  {
     version: '1.5.0',
     date: '2026-09-06',
     changes: [

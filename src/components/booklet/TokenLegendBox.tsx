@@ -1,17 +1,23 @@
 import type { ReactNode } from 'react';
 import { tokenImageUrl } from '../../data/assetManifest';
-import type { LegendPosition, PlacedToken } from '../../data/types';
+import type { LegendPosition, MapSector, PlacedToken } from '../../data/types';
+import { nonEmptySectors } from '../map/sectorGeometry';
+import { SectorChip } from '../map/SectorOverlay';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { tokenDisplayName } from '../../i18n/tokenNames';
 
 export function TokenLegendBox({
   tokens,
+  sectors,
   position,
   columns,
   alongOffset,
   editHandles,
 }: {
   tokens: PlacedToken[];
+  /** One extra legend entry per non-empty sector (MissionPage adds the
+   * same count to the solver's entryCount). */
+  sectors?: MapSector[];
   position: Exclude<LegendPosition, 'auto'>;
   /** Resolved column count (see missionLayout.ts's resolveLegendGrid) - the
    * solver owns ALL column/row math now, this component no longer derives
@@ -34,7 +40,8 @@ export function TokenLegendBox({
     counts.set(token.tokenName, (counts.get(token.tokenName) ?? 0) + 1);
   }
   const entries = [...counts.entries()];
-  if (entries.length === 0) return null;
+  const sectorEntries = nonEmptySectors(sectors);
+  if (entries.length === 0 && sectorEntries.length === 0) return null;
 
   const isHorizontal = position === 'top' || position === 'bottom';
   const alongStyle = isHorizontal ? { marginLeft: alongOffset } : { marginTop: alongOffset };
@@ -72,6 +79,14 @@ export function TokenLegendBox({
             </div>
           );
         })}
+        {sectorEntries.map((sector) => (
+          <div className="token-legend-item" key={sector.id}>
+            <div className="token-legend-icon-row">
+              <SectorChip name={sector.name} />
+            </div>
+            <span className="token-legend-label">{sector.name}</span>
+          </div>
+        ))}
       </div>
       {editHandles}
     </div>

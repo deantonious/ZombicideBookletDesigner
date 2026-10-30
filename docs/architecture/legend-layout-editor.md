@@ -1097,31 +1097,22 @@ because there were two separate places the map used to lose:
   | selector | z-index |
   |---|---|
   | `.background-stain`, `.placed-artwork` | 1 |
-  | `.tile-diagram-free` | 2 |
   | `.page main` | 3 (was 2) |
   | `.map-and-legend-free` | 4 (was 1) |
+  | `.tile-diagram-free` | 5 (was 2) |
 
-  `.map-and-legend-free` going to 4 is the actual fix — nothing on the
-  page can out-rank it now. `.page main` going from 2 to 3 is what lets
-  the IN-FLOW map (nested inside `main`, so it can never out-stack a
-  sibling of `main` like `.tile-diagram-free` on its own, no matter what
-  z-index `.map-diagram` itself carries) beat a freely-dragged tile
-  diagram too.
+  `.map-and-legend-free` going to 4 is the actual fix for the map. `.page
+  main` going from 2 to 3 lets the IN-FLOW map (nested inside `main`) beat
+  stains/artwork.
 
-  **Accepted, deliberate trade, recorded here rather than silently
-  worked around: raising `.page main` above `.tile-diagram-free` also
-  puts a freely-dragged required-tiles diagram BEHIND the mission text
-  columns, where it used to paint in front of them.** The map winning
-  is what was actually asked for, and the two outcomes can't both hold
-  without portalling the in-flow map block out of `main` entirely (out of
-  scope for this change - `.map-and-legend`'s own in-flow `z-index: 1`
-  above is a much lower bar than this: it only has to beat the
-  mission-text columns it's a DOM-order sibling of within `main`, not
-  out-rank `main`'s own stacking context, which only the FREE wrapper
-  needs to do). The single knob to revert just this one trade, if it ever
-  turns out to matter more than the map-wins case: `.tile-diagram-free`'s
-  own z-index, `2 → 4`, which restores the diagram-in-front-of-text
-  behavior at the cost of the diagram covering the in-flow map again.
+  **The earlier "accepted trade" (free diagram behind mission text) was
+  reverted on user request:** `.tile-diagram-free` is now `z-index: 5`,
+  always on top, so the map's empty bounding-box space can never cover it
+  and block dragging it. Cost: a free diagram paints over the mission text
+  and the map. The in-flow diagram gets `.page main .tile-diagram { z-index:
+  2 }` (and `.map-and-legend-free .tile-diagram` likewise) so it beats
+  `.map-and-legend` / `.map-diagram` (both z-index 1). The editor's
+  `.layout-drop-zone` is `z-index: 6` to stay above it.
 
 **Triangles are a tiled SVG `background-image`, not discrete DOM elements**,
 so they repeat to fill however long the strip renders (more triangles on a

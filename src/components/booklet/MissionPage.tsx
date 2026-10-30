@@ -1,3 +1,4 @@
+import { nonEmptySectors } from '../map/sectorGeometry';
 import { useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Page } from './Page';
 import { SideStrip } from './SideStrip';
@@ -211,7 +212,12 @@ export function MissionPage({
   const legendIsSide = legendPosition === 'left' || legendPosition === 'right';
   const measuredLegendAlong = useMeasuredLegendAlong(mapSectionRef, legendIsSide);
 
-  const entryCount = useMemo(() => new Set(mission.map.tokens.map((token) => token.tokenName)).size, [mission.map.tokens]);
+  // Distinct token kinds plus one entry per non-empty sector (TokenLegendBox
+  // appends a chip item for each) - the solver only consumes the count.
+  const entryCount = useMemo(
+    () => new Set(mission.map.tokens.map((token) => token.tokenName)).size + nonEmptySectors(mission.map.sectors).length,
+    [mission.map.tokens, mission.map.sectors],
+  );
   // A manually disabled legend (LegendEnabledToggle) reclaims its space in
   // the map-sizing math too, not just its own rendering - the solver
   // decides whether to allocate room for a legend purely from
@@ -413,6 +419,7 @@ export function MissionPage({
       {hasLegend && (
         <TokenLegendBox
           tokens={mission.map.tokens}
+          sectors={mission.map.sectors}
           position={legendPosition}
           columns={layout.legendColumns}
           alongOffset={layout.legendAlongOffset}

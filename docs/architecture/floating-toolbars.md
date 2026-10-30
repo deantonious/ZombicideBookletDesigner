@@ -25,11 +25,26 @@ descendants same as `relative` does, so no extra wrapper is needed. Each
 panel's `width` (`.artwork-toolbar` / `.stains-toolbar` modifier classes on
 top of the shared `.stain-toolbar` base) is sized independently to snugly
 fit its own picker grid at one more column than the base width would allow
-- not shared between the two, since the artwork thumbnails (51px) and stain
+- not shared between the two, since the artwork thumbnails (84px) and stain
 glyphs (30px) are different sizes and a single shared width leaves one of
 them with wasted trailing space. Recompute by hand (`columns × itemSize +
 (columns-1) × gap`) if either thumbnail size, gap, or desired column count
-changes. The
+changes - also recheck `.app-main`'s horizontal `padding` (editor.css),
+which reserves gutter space sized off this same width. The artwork grid
+itself (`.artwork-picker-grid`) is capped to 4 visible rows via
+`max-height` + `overflow-y: auto` rather than growing unbounded, since the
+built-in library (`ITEM_NAMES` - see `artwork-items.md`) plus any
+user-uploaded custom artworks can run well past what fits on screen. **The
+grid's own scrollbar has to be budgeted into `--artwork-toolbar-width`
+separately from the column math** (`+24px` in the calc) - the grid always
+overflows (80+ built-in items alone exceed 4 rows), and on a "classic"
+(space-reserving, not overlay) scrollbar - the default on Windows
+Chrome/Edge - that scrollbar eats straight into the row width `flex-wrap`
+uses to decide when to wrap, silently dropping 3 columns to 2 with dead
+space on the right. Headless Chromium (e.g. a disposable Playwright
+verification script - see `testing-approach.md`) defaults to overlay
+scrollbars and won't reproduce this; it has to be checked in a real
+desktop browser. The
 anchor also needs an explicit `z-index` (10): `position: sticky` always
 opens its own stacking context, so without a positive z-index on the
 context root itself, a `.page` later in the DOM (position: relative,

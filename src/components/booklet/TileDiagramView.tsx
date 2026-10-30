@@ -1,5 +1,5 @@
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
-import { buildTileDiagram } from '../map/tileDiagram';
+import { getTileDiagramChips } from '../map/tileDiagram';
 import { tileDisplayCode } from '../../data/tileDisplay';
 import { gameAndExpansionForTile } from '../map/useGameSelector';
 import { gameColor } from '../../data/gameColors';
@@ -25,8 +25,8 @@ export function TileDiagramView({
    * editor.css) instead of a small corner dot. */
   onMovePointerDown?: (e: ReactPointerEvent<HTMLDivElement>) => void;
 }) {
-  const diagram = buildTileDiagram(tiles);
-  if (diagram.length === 0) return null;
+  const { chips, widthCells, heightCells } = getTileDiagramChips(tiles);
+  if (chips.length === 0) return null;
 
   function chipTextColor(tileName: string): CSSProperties | undefined {
     const location = gameAndExpansionForTile(tileName);
@@ -38,19 +38,20 @@ export function TileDiagramView({
     <div
       className={onMovePointerDown ? 'tile-diagram tile-diagram-draggable' : 'tile-diagram'}
       onPointerDown={onMovePointerDown}
+      style={{ '--diagram-w': widthCells, '--diagram-h': heightCells } as CSSProperties}
       // Suppresses the synthetic click a mouse-type pointerup fires after
       // any drag (however small) from bubbling to the page's click-to-add
       // stain/artwork handler underneath - same reasoning as every other
       // MissionLayoutEditor handle's onClick stopPropagation.
       onClick={onMovePointerDown ? (e) => e.stopPropagation() : undefined}
     >
-      {diagram.map((row, y) => (
-        <div className="tile-row" key={y}>
-          {row.map((cell, x) => (
-            <div key={x} className={cell ? 'tile' : 'tile empty'} style={cell ? chipTextColor(cell) : undefined}>
-              {cell && tileDisplayCode(cell)}
-            </div>
-          ))}
+      {chips.map((chip, i) => (
+        <div
+          key={i}
+          className="tile"
+          style={{ '--chip-x': chip.x, '--chip-y': chip.y, ...chipTextColor(chip.name) } as CSSProperties}
+        >
+          {tileDisplayCode(chip.name)}
         </div>
       ))}
       {onMovePointerDown && <span className="tile-diagram-drag-icon no-print" aria-hidden="true" />}

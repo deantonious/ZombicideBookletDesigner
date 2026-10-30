@@ -5,6 +5,8 @@ export function AppSettingsModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const materialsGrouping = useAppSettingsStore((s) => s.materialsGrouping);
   const setMaterialsGrouping = useAppSettingsStore((s) => s.setMaterialsGrouping);
+  const sectorGridDivisions = useAppSettingsStore((s) => s.sectorGridDivisions);
+  const setSectorGridDivisions = useAppSettingsStore((s) => s.setSectorGridDivisions);
 
   return (
     <div className="modal-overlay no-print" onClick={onClose}>
@@ -22,6 +24,20 @@ export function AppSettingsModal({ onClose }: { onClose: () => void }) {
             >
               <option value="expansion">{t('appSettings.materialsGroupingExpansion')}</option>
               <option value="game">{t('appSettings.materialsGroupingGame')}</option>
+            </select>
+          </div>
+          <div className="input-group">
+            <label htmlFor="app-settings-sector-divisions">{t('appSettings.sectorGridDivisions')}</label>
+            <select
+              id="app-settings-sector-divisions"
+              value={sectorGridDivisions}
+              onChange={(e) => setSectorGridDivisions(Number(e.target.value))}
+            >
+              {Array.from({ length: 9 }, (_, i) => i + 2).map((n) => (
+                <option key={n} value={n}>
+                  {n} x {n}
+                </option>
+              ))}
             </select>
           </div>
         </div>

@@ -279,6 +279,24 @@ export const BLOOD_STAIN_GLYPHS: string[] = [
 // (see ArtworkPicker / ArtworkOverlay) alongside user-uploaded custom images.
 export const ITEM_NAMES: string[] = [
   'axe', 'chainsaw', 'crowbar', 'food', 'knife', 'pistol', 'rifle', 'shotgun', 'toolkit',
+  // Armory pack - see docs/architecture/artwork-items.md. 'chainsaw'/'crowbar'
+  // already existed above with different art, so this pack's own versions of
+  // those two are suffixed '_2' to avoid overwriting the originals.
+  'advanced_night_vision_goggles', 'ak_47', 'ak_47_2', 'assault_rifle',
+  'assault_rifle_with_scope', 'automatic_shotgun', 'bag_of_rice', 'bloody_clothes',
+  'breaching_shotgun', 'bread_rations', 'c4_explosive', 'canned_food', 'chainsaw_2',
+  'claw_hammer', 'combat_knife', 'compact_pistol', 'concrete_saw', 'crossbow', 'crowbar_2',
+  'cutlass', 'desert_eagle', 'energy_drink', 'engraved_revolver', 'evil_twins', 'fire_axe',
+  'flashbang', 'flashlight', 'folding_shovel', 'gas_can', 'glock_pistol', 'gold_ak_47',
+  'heavy_machete', 'hk416_assault_rifle', 'katana', 'katana_2', 'king_nail_bat', 'kukri',
+  'lead_pipe', 'm1911_pistol', 'm4_assault_rifle_2', 'machete', 'molotov',
+  'mp5k_submachine_gun', 'mre', 'nail_bat', 'nail_bat_2', 'nail_board',
+  'night_vision_goggles', 'p90_submachine_gun', 'painkillers', 'pickaxe',
+  'pink_m4_assault_rifle', 'pistol_ammo', 'pump_shotgun', 'pump_shotgun_2', 'revolver',
+  'revolver_gunblade', 'rifle_ammo', 'riot_shield', 'rope', 'sawed_off_with_machete',
+  'sawed_off_with_machete_3', 'scar_assault_rifle', 'shotgun_shells', 'smoke_grenade',
+  'sniper_rifle', 'sniper_rifle_2', 'tactical_axe', 'tire', 'toolbox',
+  'ump_submachine_gun', 'uzi_submachine_gun', 'wakizashi', 'water', 'zombie_brass_knuckles',
 ];
 
 export function itemImageUrl(itemName: string): string {

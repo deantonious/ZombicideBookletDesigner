@@ -14,6 +14,11 @@ export type MaterialsGroupingMode = 'game' | 'expansion';
 interface AppSettingsState {
   materialsGrouping: MaterialsGroupingMode;
   setMaterialsGrouping: (mode: MaterialsGroupingMode) => void;
+  // Sector brush resolution: each placed tile is split into N x N paint
+  // cells. Only affects the editor brush - sectors are stored as world-px
+  // rects, never as grid indices.
+  sectorGridDivisions: number;
+  setSectorGridDivisions: (n: number) => void;
 }
 
 export const useAppSettingsStore = create<AppSettingsState>()(
@@ -21,6 +26,8 @@ export const useAppSettingsStore = create<AppSettingsState>()(
     (set) => ({
       materialsGrouping: 'game',
       setMaterialsGrouping: (mode) => set({ materialsGrouping: mode }),
+      sectorGridDivisions: 5,
+      setSectorGridDivisions: (n) => set({ sectorGridDivisions: Math.min(10, Math.max(2, Math.round(n))) }),
     }),
     { name: 'zc-app-settings' },
   ),

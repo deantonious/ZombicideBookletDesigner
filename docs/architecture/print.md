@@ -49,3 +49,13 @@ helper for the print flow below.
   `.no-print` to the anchor div itself, not just its children - confirmed
   fixed (4 pages, all correctly sized) after.
 
+- **The required-tiles diagram (`TileDiagramView`) positions chips
+  absolutely**, not in flex rows: `getTileDiagramChips(tiles)` returns
+  `{ chips: {name, x, y}[], widthCells, heightCells }` with `x/y` in cells
+  from the bounding box's top-left (fractional for half-cell tiles), and
+  `print.css` places each `.tile` at `calc(var(--chip-x) * var(--tile-pitch))`
+  inside a `.tile-diagram` sized `--diagram-w/h` pitches (pitch = 26pt chip +
+  1px margin each side, same as the old rows, so whole-cell maps look
+  identical). The old empty-cell placeholders were transparent and are gone.
+  `TILE_DIAGRAM_CHIP_PX` in `tileDiagram.ts` is the rounded-up px estimate of
+  the same pitch.

@@ -72,12 +72,22 @@ reaches the right edge, so a right legend may not extend down beside rows
 `getMapOutlineSegments` traces the map's own silhouette outline on — so the
 drawn outline and the legend's permitted extent can never disagree,
 including for a narrow Western "train car" tile (see the Non-square tiles
-paragraph in `multi-game-tile-catalog.md`). `EDGE_FLUSH_SLACK_SUBCELLS` (`= OUTLINE_SUBDIVS -
-1`) lets any tile within the same outermost grid cell still count as
-edge-flush — a no-op for ordinary square tiles (every shortfall there is
-already a multiple of a full sub-cell run), it only exists to stop one
-narrow/rotated tile from disqualifying the full-size tiles sharing its row
-or column. `resolveLegendPosition`'s irregular-layout branch (the `'auto'`
+paragraph in `multi-game-tile-catalog.md`). `OUTLINE_SUBDIVS` is **6** (was 3): the lowest common multiple of 2 (tiles
+snap to half-cell positions, so `gridX * 6` is always whole) and 3 (the
+narrow-tile `LANE_STEP`). Px conversion must stay integer-first —
+`(n * gridSize) / OUTLINE_SUBDIVS` — because 128/6 isn't exactly
+representable and the outline merge compares segment ends by exact
+equality. `EDGE_FLUSH_SLACK_SUBCELLS` (`= OUTLINE_SUBDIVS -
+1` = 5) lets any tile within the same outermost grid cell still count as
+edge-flush — a no-op for ordinary whole-cell square tiles (every shortfall
+there is a multiple of 6), and a half-cell-offset tile (3 short) also still
+counts as flush; it exists to stop one narrow/rotated tile from
+disqualifying the full-size tiles sharing its row or column. The other
+helpers in `tileDiagram.ts` that used to assume integer cells now work on
+real geometry: `clampPointToTiles` (distance to each tile's `GRID_SIZE`
+square), `getLargestEmptyRect` and `resolveLegendPosition`'s "solid" check
+(a half-cell occupancy grid; "solid" still counts a narrow tile as filling
+its whole cell, as before). `resolveLegendPosition`'s irregular-layout branch (the `'auto'`
 resolution mentioned above, for a bounding box with gaps in it) was
 refounded on these spans instead of raw row/column run-lengths — the side
 with the longest span wins, ties broken left/right over top/bottom, then
@@ -602,3 +612,6 @@ fixed at this construction site, not by reintroducing quantization into
 the live-reproduced regression (a 7-entry `right` legend dragged to one
 column) that keeps it that way.
 
+
+The legend `entryCount` fed to the solver now also includes one entry per
+non-empty map sector (see `sectors.md`); the solver itself is unchanged.

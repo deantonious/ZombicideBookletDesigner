@@ -36,39 +36,46 @@ export function getMapPixelSize(tiles: PlacedTile[]): { width: number; height: n
   };
 }
 
-/**
- * Builds a trimmed grid of tile names for the "required tiles" diagram,
- * dropping fully-empty rows/columns around the placed tiles. Mirrors the
- * old prototype's test()/removeEmpty() behavior but operates on plain data
- * instead of scanning Fabric canvas objects.
- */
-export function buildTileDiagram(tiles: PlacedTile[], gridSize = MAP_GRID_SIZE): (string | null)[][] {
-  const bounds = getTileBounds(tiles);
-  if (!bounds) return [];
-
-  const matrix: (string | null)[][] = Array.from({ length: gridSize }, () => Array(gridSize).fill(null));
-  for (const tile of tiles) {
-    if (tile.gridX >= 0 && tile.gridX < gridSize && tile.gridY >= 0 && tile.gridY < gridSize) {
-      matrix[tile.gridY][tile.gridX] = tile.tileName;
-    }
-  }
-
-  const { minX, minY, maxX, maxY } = bounds;
-  const trimmed: (string | null)[][] = [];
-  for (let y = minY; y <= maxY; y++) {
-    const row: (string | null)[] = [];
-    for (let x = minX; x <= maxX; x++) {
-      row.push(matrix[y]?.[x] ?? null);
-    }
-    trimmed.push(row);
-  }
-  return trimmed;
+export interface TileDiagramChip {
+  name: string;
+  /** Chip offset from the diagram's top-left, in cells - fractional when
+   * the tile sits at a half-cell position on the map. */
+  x: number;
+  y: number;
 }
 
+export interface TileDiagramLayout {
+  chips: TileDiagramChip[];
+  widthCells: number;
+  heightCells: number;
+}
+
+/**
+ * Lays out the "required tiles" diagram: one chip per placed tile, offset
+ * from the top-left of the tiles' bounding box in cell units. Tiles snap to
+ * half-cell positions on the map (see mapGeometry.ts's snapGridCoord), so
+ * chips are positioned absolutely at these (possibly fractional) offsets
+ * rather than slotted into an integer matrix - that way a tile centered
+ * over two others is drawn centered over their chips too. Empty
+ * rows/columns around the placed tiles are trimmed implicitly (offsets are
+ * relative to the bounds' min corner).
+ */
+export function getTileDiagramChips(tiles: PlacedTile[]): TileDiagramLayout {
+  const bounds = getTileBounds(tiles);
+  if (!bounds) return { chips: [], widthCells: 0, heightCells: 0 };
+  const { minX, minY, maxX, maxY } = bounds;
+  return {
+    chips: tiles.map((t) => ({ name: t.tileName, x: t.gridX - minX, y: t.gridY - minY })),
+    widthCells: maxX - minX + 1,
+    heightCells: maxY - minY + 1,
+  };
+}
+
+/** Required tile names in reading order (top-to-bottom, then left-to-right). */
 export function requiredTileNames(tiles: PlacedTile[]): string[] {
-  return buildTileDiagram(tiles)
-    .flat()
-    .filter((name): name is string => name !== null);
+  return [...tiles]
+    .sort((a, b) => a.gridY - b.gridY || a.gridX - b.gridX)
+    .map((t) => t.tileName);
 }
 
 export interface OutlineSegment {
@@ -78,17 +85,19 @@ export interface OutlineSegment {
   y2: number;
 }
 
-// Sub-cell grid the outline is actually traced on - 3 so it lines up exactly
-// with tileShapeOverrides.ts's LANE_STEP (GRID_SIZE/3), the granularity a
-// narrow "train car" tile's own rendered footprint and lane offset are
-// already defined in. A normal square tile just occupies all 9 of its
-// cell's sub-cells, so tracing at this finer grid reproduces the exact same
-// 4-edges-per-cell outline as before for every ordinary map (just as 3
-// collinear sub-segments instead of 1 long one - visually identical, only
-// slightly more SVG segments); a narrow tile instead only occupies the 1x3
-// or 3x1 strip of sub-cells its actual art covers, so the traced outline
-// hugs that strip instead of the full cell square.
-const OUTLINE_SUBDIVS = 3;
+// Sub-cell grid the outline is actually traced on - 6, the lowest common
+// multiple of 2 (tiles snap to half-cell positions, see mapGeometry.ts's
+// SNAP_STEP, so gridX * 6 is always a whole number) and 3 (tileShapeOverrides.ts's
+// LANE_STEP = GRID_SIZE/3, the granularity a narrow "train car" tile's own
+// rendered footprint and lane offset are defined in). A normal square tile
+// just occupies all 36 of its cell's sub-cells, so tracing at this finer
+// grid reproduces the exact same 4-edges-per-cell outline as before for
+// every ordinary map (just as 6 collinear sub-segments instead of 1 long
+// one, merged back together below - visually identical); a narrow tile
+// instead only occupies the 2x6 or 6x2 strip of sub-cells its actual art
+// covers, so the traced outline hugs that strip instead of the full cell
+// square.
+const OUTLINE_SUBDIVS = 6;
 
 /**
  * Occupied-sub-cell bookkeeping shared by getMapOutlineSegments (the
@@ -112,7 +121,7 @@ export interface SubCellOccupancy {
    * sub-cells unoccupied. */
   originSubX: number;
   originSubY: number;
-  /** gridSize / OUTLINE_SUBDIVS. */
+  /** gridSize / OUTLINE_SUBDIVS (not exactly representable for the default 128 / 6 - convert to px integer-first, (n * gridSize) / OUTLINE_SUBDIVS). */
   subSize: number;
   /** Inclusive extents of the OCCUPIED sub-cells (absolute coords) - the
    * map's real silhouette edges. */
@@ -144,8 +153,10 @@ export function getTileSubCells(tiles: PlacedTile[], gridSize = GRID_SIZE): SubC
     const { dx, dy } = tileLaneOffset(tile.tileName, tile.rotation, tile.subLane ?? 0);
     const centerSubX = OUTLINE_SUBDIVS / 2 + dx / subSize;
     const centerSubY = OUTLINE_SUBDIVS / 2 + dy / subSize;
-    const startSubX = tile.gridX * OUTLINE_SUBDIVS + Math.round(centerSubX - subW / 2);
-    const startSubY = tile.gridY * OUTLINE_SUBDIVS + Math.round(centerSubY - subH / 2);
+    // Math.round: gridX is a multiple of 0.5 and OUTLINE_SUBDIVS is even, so
+    // the product is already whole - this only guards float noise.
+    const startSubX = Math.round(tile.gridX * OUTLINE_SUBDIVS) + Math.round(centerSubX - subW / 2);
+    const startSubY = Math.round(tile.gridY * OUTLINE_SUBDIVS) + Math.round(centerSubY - subH / 2);
     for (let iy = 0; iy < subH; iy++) {
       for (let ix = 0; ix < subW; ix++) {
         const sx = startSubX + ix;
@@ -160,14 +171,64 @@ export function getTileSubCells(tiles: PlacedTile[], gridSize = GRID_SIZE): SubC
   }
   return {
     cells,
-    originSubX: bounds.minX * OUTLINE_SUBDIVS,
-    originSubY: bounds.minY * OUTLINE_SUBDIVS,
+    originSubX: Math.round(bounds.minX * OUTLINE_SUBDIVS),
+    originSubY: Math.round(bounds.minY * OUTLINE_SUBDIVS),
     subSize,
     minSubX,
     maxSubX,
     minSubY,
     maxSubY,
   };
+}
+
+export interface PxRect {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/**
+ * A tile's actual rendered, axis-aligned rectangle in map pixel space - the
+ * same footprint getTileSubCells computes in sub-cells, but in px: a narrow
+ * "train car" tile (tileShapeOverrides.ts) is only its 1/3-thick strip, not
+ * the full GRID_SIZE cell it logically occupies, with width/height swapped
+ * at 90/270 and shifted by its lane offset. A normal tile is the full cell
+ * square at (gridX, gridY) - which may be a half-cell position.
+ */
+export function tileRect(tile: PlacedTile, gridSize = GRID_SIZE): PxRect {
+  const { widthRatio, heightRatio } = tileSizeRatio(tile.tileName);
+  const swapped = tile.rotation === 90 || tile.rotation === 270;
+  const w = (swapped ? heightRatio : widthRatio) * gridSize;
+  const h = (swapped ? widthRatio : heightRatio) * gridSize;
+  const { dx, dy } = tileLaneOffset(tile.tileName, tile.rotation, tile.subLane ?? 0);
+  const cx = tile.gridX * gridSize + gridSize / 2 + dx;
+  const cy = tile.gridY * gridSize + gridSize / 2 + dy;
+  return { left: cx - w / 2, top: cy - h / 2, right: cx + w / 2, bottom: cy + h / 2 };
+}
+
+// Px tolerance for tileOverlaps: tiles that merely share an edge (or whose
+// lane/half-cell math lands a hair past it through float noise) must not
+// count as overlapping.
+const OVERLAP_EPS = 0.5;
+
+/**
+ * True when `candidate`'s rendered rect strictly intersects any tile in
+ * `tiles` (skipping the one whose id equals `ignoreId` - the tile being
+ * moved/rotated itself, which is still in `tiles` at its old position).
+ * Enforced by the map editor UI only (a rejected drag/drop); the store
+ * itself doesn't check, so imported data with overlaps still loads.
+ */
+export function tileOverlaps(tiles: PlacedTile[], candidate: PlacedTile, ignoreId?: string, gridSize = GRID_SIZE): boolean {
+  const c = tileRect(candidate, gridSize);
+  for (const other of tiles) {
+    if (other.id === ignoreId) continue;
+    const o = tileRect(other, gridSize);
+    const overlapX = Math.min(c.right, o.right) - Math.max(c.left, o.left);
+    const overlapY = Math.min(c.bottom, o.bottom) - Math.max(c.top, o.top);
+    if (overlapX > OVERLAP_EPS && overlapY > OVERLAP_EPS) return true;
+  }
+  return false;
 }
 
 /**
@@ -187,9 +248,14 @@ export function getTileSubCells(tiles: PlacedTile[], gridSize = GRID_SIZE): SubC
 export function getMapOutlineSegments(tiles: PlacedTile[], gridSize = GRID_SIZE): OutlineSegment[] {
   const occ = getTileSubCells(tiles, gridSize);
   if (!occ) return [];
-  const { cells: subCells, originSubX, originSubY, subSize } = occ;
+  const { cells: subCells, originSubX, originSubY } = occ;
+  // Integer-first (n * gridSize) / OUTLINE_SUBDIVS, NOT n * (gridSize /
+  // OUTLINE_SUBDIVS): 128 / 6 is not exactly representable, so multiplying
+  // back up drifts and the merge below compares segment ends by exact
+  // equality.
+  const toPx = (subUnits: number) => (subUnits * gridSize) / OUTLINE_SUBDIVS;
   // Collected in sub-cell integer coordinates first, then merged (below)
-  // before ever multiplying by subSize - a run of several unit edges along
+  // before ever converting to px (toPx, below) - a run of several unit edges along
   // an ordinary square tile's side (or several square tiles in a row) is
   // combined back into one long segment exactly like the old whole-cell
   // version produced, rather than leaving it as visually-identical but
@@ -213,11 +279,11 @@ export function getMapOutlineSegments(tiles: PlacedTile[], gridSize = GRID_SIZE)
     runs.sort((a, b) => a.x1 - b.x1);
     for (const run of runs) {
       const last = segments[segments.length - 1];
-      if (last && last.y1 === (y - originSubY) * subSize && last.x2 === (run.x1 - originSubX) * subSize) {
-        last.x2 = (run.x2 - originSubX) * subSize;
+      if (last && last.y1 === toPx(y - originSubY) && last.x2 === toPx(run.x1 - originSubX)) {
+        last.x2 = toPx(run.x2 - originSubX);
       } else {
-        const py = (y - originSubY) * subSize;
-        segments.push({ x1: (run.x1 - originSubX) * subSize, y1: py, x2: (run.x2 - originSubX) * subSize, y2: py });
+        const py = toPx(y - originSubY);
+        segments.push({ x1: toPx(run.x1 - originSubX), y1: py, x2: toPx(run.x2 - originSubX), y2: py });
       }
     }
   }
@@ -230,11 +296,11 @@ export function getMapOutlineSegments(tiles: PlacedTile[], gridSize = GRID_SIZE)
     runs.sort((a, b) => a.y1 - b.y1);
     for (const run of runs) {
       const last = vSegments[vSegments.length - 1];
-      if (last && last.x1 === (x - originSubX) * subSize && last.y2 === (run.y1 - originSubY) * subSize) {
-        last.y2 = (run.y2 - originSubY) * subSize;
+      if (last && last.x1 === toPx(x - originSubX) && last.y2 === toPx(run.y1 - originSubY)) {
+        last.y2 = toPx(run.y2 - originSubY);
       } else {
-        const px = (x - originSubX) * subSize;
-        vSegments.push({ x1: px, y1: (run.y1 - originSubY) * subSize, x2: px, y2: (run.y2 - originSubY) * subSize });
+        const px = toPx(x - originSubX);
+        vSegments.push({ x1: px, y1: toPx(run.y1 - originSubY), x2: px, y2: toPx(run.y2 - originSubY) });
       }
     }
   }
@@ -255,7 +321,8 @@ export interface EdgeSpan {
 /**
  * OUTLINE_SUBDIVS - 1. Lets any tile within the same outermost GRID cell
  * count as edge-flush: for ordinary square tiles every shortfall is a
- * multiple of 3 sub-cells, so this is a no-op there; it only stops a single
+ * multiple of 6 sub-cells (a half-cell-offset tile is 3 short, still within
+ * the slack), so this is a no-op there; it only stops a single
  * narrow/rotated 1/3-size tile from disqualifying the full-size tiles
  * sharing its row or column.
  */
@@ -421,8 +488,13 @@ export function resolveLegendPosition(
   const widthCells = maxX - minX + 1;
   const heightCells = maxY - minY + 1;
 
-  const cells = new Set(tiles.map((t) => `${t.gridX},${t.gridY}`));
-  if (cells.size === widthCells * heightCells) {
+  // "Solid" = the tiles' full cell squares cover the whole bounding box with
+  // no gap, judged on the half-cell grid so a half-offset tile (which leaves
+  // notches) is correctly irregular. Deliberately full squares, not
+  // getTileSubCells' rendered footprint: a narrow train-car tile has always
+  // counted as occupying its whole cell here.
+  const halfGrid = getHalfCellOccupancy(tiles);
+  if (halfGrid && halfGrid.filled === halfGrid.width * halfGrid.height) {
     const preferred: MapSide = widthCells > heightCells ? 'bottom' : 'right';
     if (legalSides.includes(preferred)) return preferred;
     // Degenerate case (see this function's own doc comment): a "solid"
@@ -450,38 +522,32 @@ export function resolveLegendPosition(
 }
 
 /**
- * Clamps a point to the union of placed tiles' own grid cells, not just
- * their rectangular bounding box - so a token can't rest in an unoccupied
- * notch of an irregular (L-shaped/staircase) layout, which the old
- * bounding-box-only clamp allowed (see useFabricCanvas.ts). If the point
- * already falls within an occupied cell it's returned unchanged; otherwise
- * it's pulled into whichever occupied cell is nearest (by grid distance)
- * and clamped to that cell's own pixel bounds.
+ * Clamps a point to the union of placed tiles' own full GRID_SIZE squares
+ * (at their possibly half-cell positions), not just their rectangular
+ * bounding box - so a token can't rest in an unoccupied notch of an
+ * irregular (L-shaped/staircase) layout, which the old bounding-box-only
+ * clamp allowed (see useFabricCanvas.ts). If the point already falls within
+ * a tile's square it's returned unchanged; otherwise it's pulled into
+ * whichever square is nearest (by distance from the point to the square)
+ * and clamped to that square's own pixel bounds.
  */
 export function clampPointToTiles(tiles: PlacedTile[], x: number, y: number, gridSize = GRID_SIZE): { x: number; y: number } {
   if (tiles.length === 0) return { x, y };
-  const gx = Math.floor(x / gridSize);
-  const gy = Math.floor(y / gridSize);
-  const cells = new Set(tiles.map((t) => `${t.gridX},${t.gridY}`));
-  if (cells.has(`${gx},${gy}`)) return { x, y };
-
-  let nearest = tiles[0];
+  let best = { x, y };
   let bestDist = Infinity;
   for (const tile of tiles) {
-    const dx = tile.gridX - gx;
-    const dy = tile.gridY - gy;
-    const dist = dx * dx + dy * dy;
+    const minX = tile.gridX * gridSize;
+    const minY = tile.gridY * gridSize;
+    const cx = Math.min(Math.max(x, minX), minX + gridSize);
+    const cy = Math.min(Math.max(y, minY), minY + gridSize);
+    const dist = (cx - x) ** 2 + (cy - y) ** 2;
+    if (dist === 0) return { x, y };
     if (dist < bestDist) {
       bestDist = dist;
-      nearest = tile;
+      best = { x: cx, y: cy };
     }
   }
-  const minX = nearest.gridX * gridSize;
-  const minY = nearest.gridY * gridSize;
-  return {
-    x: Math.min(Math.max(x, minX), minX + gridSize),
-    y: Math.min(Math.max(y, minY), minY + gridSize),
-  };
+  return best;
 }
 
 export interface EmptyRect {
@@ -492,20 +558,41 @@ export interface EmptyRect {
 }
 
 /**
- * Largest axis-aligned rectangle of unoccupied cells within the tile
+ * Occupancy of the tiles' full cell squares on a half-cell grid (each tile
+ * marks its 2x2 half-cells), over the tile bounding box. Half-cell
+ * resolution is exactly what the editor's snapping allows (SNAP_STEP).
+ * Returns null for no tiles.
+ */
+function getHalfCellOccupancy(tiles: PlacedTile[]) {
+  const bounds = getTileBounds(tiles);
+  if (!bounds) return null;
+  const { minX, minY, maxX, maxY } = bounds;
+  const width = Math.round((maxX - minX) * 2) + 2;
+  const height = Math.round((maxY - minY) * 2) + 2;
+  const occupied = new Set<number>();
+  for (const t of tiles) {
+    const hx = Math.round((t.gridX - minX) * 2);
+    const hy = Math.round((t.gridY - minY) * 2);
+    for (let dy = 0; dy < 2; dy++) {
+      for (let dx = 0; dx < 2; dx++) occupied.add((hy + dy) * width + hx + dx);
+    }
+  }
+  return { width, height, occupied, filled: occupied.size };
+}
+
+/**
+ * Largest axis-aligned rectangle of unoccupied space within the tile
  * bounding box, in the same pixel coordinate space MapDiagramView uses
- * for placed tiles (origin at the bounds' top-left corner). Returns null
+ * for placed tiles (origin at the bounds' top-left corner). Scanned on a
+ * half-cell grid so a half-offset tile's notches are found. Returns null
  * when there are no tiles, or the bounding box is fully occupied (a solid
  * rectangle has no empty space to reclaim). Classic "largest rectangle in
  * a binary matrix" via a per-row largest-rectangle-in-histogram scan.
  */
 export function getLargestEmptyRect(tiles: PlacedTile[], gridSize = GRID_SIZE): EmptyRect | null {
-  const bounds = getTileBounds(tiles);
-  if (!bounds) return null;
-  const { minX, minY, maxX, maxY } = bounds;
-  const widthCells = maxX - minX + 1;
-  const heightCells = maxY - minY + 1;
-  const cells = new Set(tiles.map((t) => `${t.gridX},${t.gridY}`));
+  const grid = getHalfCellOccupancy(tiles);
+  if (!grid) return null;
+  const { width: widthCells, height: heightCells, occupied } = grid;
 
   const heights = new Array(widthCells).fill(0);
   let best: { x: number; y: number; width: number; height: number } | null = null;
@@ -513,7 +600,7 @@ export function getLargestEmptyRect(tiles: PlacedTile[], gridSize = GRID_SIZE): 
 
   for (let y = 0; y < heightCells; y++) {
     for (let x = 0; x < widthCells; x++) {
-      heights[x] = cells.has(`${minX + x},${minY + y}`) ? 0 : heights[x] + 1;
+      heights[x] = occupied.has(y * widthCells + x) ? 0 : heights[x] + 1;
     }
     const stack: number[] = [];
     for (let x = 0; x <= widthCells; x++) {
@@ -534,11 +621,12 @@ export function getLargestEmptyRect(tiles: PlacedTile[], gridSize = GRID_SIZE): 
   }
 
   if (!best) return null;
+  // Integer-first: each half-cell is gridSize / 2 px.
   return {
-    left: best.x * gridSize,
-    top: best.y * gridSize,
-    width: best.width * gridSize,
-    height: best.height * gridSize,
+    left: (best.x * gridSize) / 2,
+    top: (best.y * gridSize) / 2,
+    width: (best.width * gridSize) / 2,
+    height: (best.height * gridSize) / 2,
   };
 }
 
@@ -554,7 +642,7 @@ export const TILE_DIAGRAM_CHIP_PX = 40;
 /**
  * Where to render the "required tiles" diagram *inside* the map's own
  * empty space instead of as a separate block above it - the diagram is
- * the same shape as the map (see buildTileDiagram) but at a much smaller
+ * the same shape as the map (see getTileDiagramChips) but at a much smaller
  * scale (~40px/cell vs. the map's own GRID_SIZE), so it often fits inside
  * a single empty region of an irregular (non-rectangular) layout. Returns
  * null - meaning "render the diagram above the map as usual" - when the

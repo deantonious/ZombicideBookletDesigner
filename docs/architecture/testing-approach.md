@@ -3,11 +3,12 @@
 _Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
 
 Permanent test suite is `vitest` unit tests only — pure-function/store-logic
-coverage, no DOM. 124 tests across 6 files:
+coverage, no DOM. 174 tests across 7 files:
 - `store/campaignStore.test.ts` — store actions
 - `components/map/tileDiagram.test.ts` — tile-bounds/diagram math,
   `resolveLegendPosition`, and the `getMapEdgeSpans`/`getTileSubCells`
-  edge-flush span geometry (see `legend-sizing.md`)
+  edge-flush span geometry (see `legend-sizing.md`), plus the half-cell
+  suite (`tileRect`/`tileOverlaps`, chips, clamp, empty rect, outline)
 - `components/booklet/missionLayout.test.ts` — `solveMissionLayout`'s scale
   scan, legend sizing/clamping (`solveLegendBox`/`fitLegend`), the
   edge-span-cap regression test (postage-stamp map bug, see
