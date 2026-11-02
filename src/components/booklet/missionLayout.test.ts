@@ -2240,3 +2240,75 @@ describe('decideMapOwnPage', () => {
     expect(hasManualMapLayout({})).toBe(false);
   });
 });
+
+describe('free legend / legendSize (free legend placement + free 2-D resize)', () => {
+  const shared: Partial<LayoutInput> = { contentWidth: 644, availableHeight: 500, legendEntryCount: 7, legendPosition: 'right' };
+
+  it('a free legend reserves no space: the map is as big as with no legend, and legend info is still reported', () => {
+    const none = solveMissionLayout(baseInput({ ...shared, legendEntryCount: 0 }));
+    const attached = solveMissionLayout(baseInput(shared));
+    const free = solveMissionLayout(baseInput({ ...shared, overrides: { legendFreePosition: { x: 100, y: 300 } } }));
+    expect(attached.mapScale).toBeLessThan(none.mapScale);
+    expect(free.mapScale).toBeCloseTo(none.mapScale, 6);
+    expect(free.legendPlacement).toBe('free');
+    expect(free.legendFreePosition).toEqual({ x: 100, y: 300 });
+    expect(free.legendWidth).toBeGreaterThan(0);
+    expect(free.legendHeight).toBeGreaterThan(0);
+    expect(attached.legendPlacement).toBe('attached');
+    expect(attached.legendFreePosition).toBeNull();
+    expect(attached.legendBoxSize).toBeNull();
+  });
+
+  it('clamps a free legend position into the page margin box using the legend box size', () => {
+    const r = solveMissionLayout(
+      baseInput({ ...shared, overrides: { legendSize: { w: 200, h: 150 }, legendFreePosition: { x: 5000, y: 5000 } } }),
+    );
+    expect(r.legendFreePosition).toEqual({ x: 794 - DEFAULT_PAGE_MARGINS.right - 200, y: 1123 - DEFAULT_PAGE_MARGINS.bottom - 150 });
+    const low = solveMissionLayout(
+      baseInput({ ...shared, overrides: { legendSize: { w: 200, h: 150 }, legendFreePosition: { x: -50, y: -50 } } }),
+    );
+    expect(low.legendFreePosition).toEqual({ x: DEFAULT_PAGE_MARGINS.left, y: DEFAULT_PAGE_MARGINS.top });
+  });
+
+  it('honours a legendSize larger than the map edge span, bounded only by the margin box', () => {
+    const input = baseInput({ ...shared, availableHeight: 900, mapNativeWidth: 256, mapNativeHeight: 256, edgeSpansNative: fullSpans(256, 256) });
+    const r = solveMissionLayout({ ...input, overrides: { legendSize: { w: 220, h: 700 } } });
+    expect(r.legendPinned).toBe(true);
+    expect(r.legendBoxSize).toEqual({ w: 220, h: 700 });
+    expect(r.legendWidth).toBe(220);
+    expect(r.legendHeight).toBe(700);
+    expect(r.legendHeight).toBeGreaterThan(r.mapHeight);
+    // No legend-driven floor: the map is not forced to grow to cover the legend.
+    expect(r.minMapScale).toBeLessThan((700 / 256) * 0.99);
+    const huge = solveMissionLayout({ ...input, overrides: { legendSize: { w: 5000, h: 5000 } } });
+    expect(huge.legendWidth).toBe(794 - DEFAULT_PAGE_MARGINS.left - DEFAULT_PAGE_MARGINS.right);
+    expect(huge.legendHeight).toBe(1123 - DEFAULT_PAGE_MARGINS.top - DEFAULT_PAGE_MARGINS.bottom);
+    const tiny = solveMissionLayout({ ...input, overrides: { legendSize: { w: 1, h: 1 } } });
+    expect(tiny.legendWidth).toBeGreaterThan(1);
+    expect(tiny.legendHeight).toBeGreaterThan(1);
+  });
+
+  it('lets a legendSize legend overhang the map span at both ends (min 24px overlap)', () => {
+    const r = solveMissionLayout(
+      baseInput({ ...shared, availableHeight: 900, overrides: { legendSize: { w: 200, h: 300 }, legendAlongOffset: -10000 } }),
+    );
+    const spanStart = r.edgeSpans.right.start;
+    const spanLen = r.edgeSpans.right.length;
+    expect(r.legendAlongOffsetMin).toBe(spanStart - 300 + 24);
+    expect(r.legendAlongOffsetMax).toBe(spanStart + spanLen - 24);
+    expect(r.legendAlongOffset).toBe(r.legendAlongOffsetMin);
+    expect(r.legendAlongOffset).toBeLessThan(spanStart);
+    const far = solveMissionLayout(
+      baseInput({ ...shared, availableHeight: 900, overrides: { legendSize: { w: 200, h: 300 }, legendAlongOffset: 10000 } }),
+    );
+    expect(far.legendAlongOffset).toBe(far.legendAlongOffsetMax);
+  });
+
+  it('keeps the legacy legendWidth-only path unchanged (no legendSize fields, span-bounded offsets)', () => {
+    const r = solveMissionLayout(baseInput({ ...shared, overrides: { legendWidth: 200 } }));
+    expect(r.legendPinned).toBe(true);
+    expect(r.legendBoxSize).toBeNull();
+    expect(r.legendPlacement).toBe('attached');
+    expect(r.legendAlongOffsetMin).toBe(r.edgeSpans.right.start);
+  });
+});

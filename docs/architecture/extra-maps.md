@@ -10,7 +10,11 @@ version had "floors" linked by Trapdoors, a `kind: 'floor' | 'map'` field and a 
 ## Data model
 
 ```ts
-interface ExtraMap { id: string; label: string; map: MapState }
+interface ExtraMap {
+  id: string; label: string; map: MapState;
+  layout?: MissionLayoutOverrides;   // own layout overrides (same semantics as Mission.layout)
+  legendPosition?: LegendPosition;   // own legend side (default 'auto')
+}
 // on Mission:
 extraMaps?: ExtraMap[];   // maps after the main one, in print order
 mapLabel?: string;        // main map's caption (default: translated "Map 1")
@@ -24,8 +28,12 @@ the type and is simply ignored (it stays in the object until `cloneExtraMaps` dr
 
 Helpers in `src/data/extraMaps.ts`: `missionExtraMaps`, `mapById(mission, mapId?)`, `missionMaps` (main first, as
 `MapRef { id: string | null, label, map }`), `cloneExtraMaps(extraMaps, newId)` (deep copy with fresh ids, drops legacy
-`kind`; for a future "duplicate mission"), `missionPageCount`. Per-map layout overrides do not exist: `Mission.layout`
-(legend position/size, map placement, own-page mode, diagram) belongs to the main map; extra maps are always auto-laid-out.
+`kind`; for a future "duplicate mission"), `missionPageCount`, and `layoutTarget(mission, mapId?)` -> `{ layout,
+legendPosition }` (the mission's for the main map, the extra map's for an extra; unknown id -> empty defaults, read-only
+view). Layout is per map: `Mission.layout`/`legendPosition` belong to the main map, each `ExtraMap` has its own
+`layout`/`legendPosition` (legend side/size/free position, map scale/offset/position). `mapOwnPage` and the diagram
+overrides are main-map-only (extra maps always get their own page and have no diagram). Both fields are optional, no
+`schemaVersion` bump (`data-model.md`).
 
 Labels: a blank label shows the translated default `maps.mapN` ("Map {n}"): main = Map 1, extras = Map 2, Map 3... by
 position (so reordering renumbers blank ones). The editor adds maps with a blank label; the generator and the library
@@ -46,6 +54,11 @@ store explicit labels ("Map 2", "Catacombs"...).
   `updateTokenTransform(missionId, id, patch, mapId?)`, `bringTokenToFront`, `removeToken`, `clearMap`, `addSector`,
   `renameSector`, `removeSector`, `paintSectorCell`, `setSectorLabelPosition`.
 
+Layout actions take the same optional trailing `mapId`: `updateMissionLayout(missionId, patch, mapId?)`,
+`resetMissionLayout(missionId, mapId?)` (clears that map's `layout` and sets its `legendPosition` to `'auto'`) and
+`setLegendPosition(missionId, pos, mapId?)`. They route to the extra map when `mapId` is set (no-op for an unknown id)
+and to the mission otherwise; the shared `layoutTarget` helper is the read side.
+
 There is no undo history in the store, so nothing extra there; autosave watches the whole campaign.
 
 ## Editor (`MapTabs.tsx`, `.map-tabs` in `editor.css`)
@@ -62,6 +75,9 @@ blank-labelled map and selects it. A mission with only the main map still shows 
 - Many tabs: `.map-tabs-scroll` scrolls horizontally (thin scrollbar), the "+" stays pinned after it; the active tab is
   scrolled into view. Delete/Backspace on a focused tab `stopPropagation`s so the editor's delete-selected-tile shortcut
   (a window listener) does not fire.
+- Footer **Clear**, **Reset layout** and **Autosize legend** act on the selected tab's map (`ResetLayoutButton`/
+  `AutosizeLegendButton` take `mapId`). The diagram toggle and the own-page select are hidden for extra maps (they have
+  no diagram and always get their own page); the legend on/off toggle stays mission-wide.
 - Footer **Clear** clears only the selected map. Clicking an extra map's page in the booklet opens the editor on it
   (`onEditMap(missionId, mapId?)`, `AppShell.mapModalMapId`). `MapEditor` is keyed by map so each gets a fresh Fabric
   canvas. See `map-editor.md`, `modals.md`.
@@ -72,8 +88,12 @@ blank-labelled map and selects it. A mission with only the main map still shows 
 `ExtraMapPage` per extra map. An extra page is a `.mission-page-row` (same `data-mission-id`, plus `data-map-page`,
 `data-map-id`) with a `.map-page-header` ("Mission name - Map label"), the map and its own `TokenLegendBox` (that map's
 tokens/sectors, honouring `mission.legendEnabled`). Its size comes from `solveMissionLayout` with the own-page budget
-(page height - margins - `OWN_PAGE_HEADER_HEIGHT`), no diagram, no overrides, auto legend position. Extra maps always get
-their own page. The main map gets the caption `mapLabel || "Map 1"` only when extra maps exist (in the own-page header, or
+(page height - margins - `OWN_PAGE_HEADER_HEIGHT`), no diagram, with the extra map's own `layout` overrides and
+`legendPosition` (auto when unset). Extra maps always get their own page. `ExtraMapPage` runs the full layout editor
+(`useMissionLayoutEditor({ mapId: extra.id, ... })`: map resize/move, legend resize/move/unsnap, free legend) and renders
+through the shared `MapLegendBlock`/`FreeLegend`, with its own `useMeasuredLegendAlong` measurement; see
+`legend-layout-editor.md`. The map in flow is now centred like the main map (`marginLeft: layout.mapOffsetX`, auto right
+margin) instead of being left-aligned. The main map gets the caption `mapLabel || "Map 1"` only when extra maps exist (in the own-page header, or
 as a zero-height `.map-caption-inline` in the map section's padding so the solver budget is untouched). "Material needed"
 lists every map's tiles (main first); the required-tiles diagram stays main-map-only. Each sheet has the side strip;
 nothing numbers pages, so no counter changed. `contentWidthFor` lives in `missionLayout.ts`. A 2x1 map fills the content

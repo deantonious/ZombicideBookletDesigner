@@ -42,8 +42,8 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/map-editor.md`](docs/architecture/map-editor.md) | `src/components/map/useFabricCanvas.ts` — tile/token placement, rotation control, drag-ghost sizing |
 | [`docs/architecture/empty-map-placeholder.md`](docs/architecture/empty-map-placeholder.md) | `MapDiagramView.tsx`'s no-tiles-yet click-to-create button |
 | [`docs/architecture/modals.md`](docs/architecture/modals.md) | `MissionEditModal`, `MapEditModal`, `ConfirmModal`, `dialogStore.ts` |
-| [`docs/architecture/legend-sizing.md`](docs/architecture/legend-sizing.md) | `missionLayout.ts`'s `solveMissionLayout` — legend/map/diagram auto-sizing and position math |
-| [`docs/architecture/legend-layout-editor.md`](docs/architecture/legend-layout-editor.md) | `MissionLayoutEditor.tsx` — drag handles, legend pinning, resize corners, manual overrides |
+| [`docs/architecture/legend-sizing.md`](docs/architecture/legend-sizing.md) | `missionLayout.ts`'s `solveMissionLayout` — legend/map/diagram auto-sizing and position math, `legendSize`/free legend, content fit |
+| [`docs/architecture/legend-layout-editor.md`](docs/architecture/legend-layout-editor.md) | `MissionLayoutEditor.tsx` — drag handles, legend move/unsnap/free placement, 4-corner legend resize (`legendSize`), legend pinning, manual overrides |
 | [`docs/architecture/tile-road-connectivity.md`](docs/architecture/tile-road-connectivity.md) | `tileMetadata.ts`, `rotatedRoadEdges`, street/boulevard tile pairing |
 | [`docs/architecture/multi-game-tile-catalog.md`](docs/architecture/multi-game-tile-catalog.md) | `scripts/import-tiles.mjs`, `gameManifest.generated.ts`, adding/re-running the multi-game import |
 | [`docs/architecture/example-campaign.md`](docs/architecture/example-campaign.md) | `exampleCampaign.ts` / "Load Example" |
@@ -56,7 +56,7 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/testing-approach.md`](docs/architecture/testing-approach.md) | writing/running tests, the disposable-Playwright-script workflow |
 | [`docs/architecture/objectives-and-rules.md`](docs/architecture/objectives-and-rules.md) | `ObjectivesEditor`/`SpecialRulesEditor`/`RepeatableListEditor`, the Ordered/Unordered flag, objective drag-reordering, rule-title punctuation |
 | [`docs/architecture/sectors.md`](docs/architecture/sectors.md) | `SectorOverlay`, `sectorGeometry.ts`, `SectorPanel`, `MapState.sectors`, the editor's Sectors mode, sector legend chips |
-| [`docs/architecture/extra-maps.md`](docs/architecture/extra-maps.md) | `Mission.extraMaps`/`mapLabel`, `data/extraMaps.ts`, map store actions, `MapTabs` (editor tab strip), `ExtraMapPage` (extra maps as own booklet pages) |
+| [`docs/architecture/extra-maps.md`](docs/architecture/extra-maps.md) | `Mission.extraMaps`/`mapLabel`, `data/extraMaps.ts`, map store actions, `MapTabs` (editor tab strip), `ExtraMapPage` (extra maps as own booklet pages with their own layout/legend + `mapId`-routed layout editing) |
 | [`docs/architecture/mission-generator.md`](docs/architecture/mission-generator.md) | `src/generator/*`, `scripts/missions/*`, `missionLibrary*`, `CampaignGeneratorWizard` - the random-campaign wizard, the imported mission library and its offline pipeline |
 | [`docs/architecture/tile-annotations.md`](docs/architecture/tile-annotations.md) | `src/data/tileAnnotations/*`, `tools/tile-annotator/`, `scripts/tiles/*` (proposals, reviews, build), `src/generator/annotations.ts` - the AI-proposed / human-reviewed per-face zone, doorway and anchor data |
 

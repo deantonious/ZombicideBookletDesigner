@@ -7,6 +7,7 @@ import type {
   Difficulty,
   MapState,
   Mission,
+  LegendPosition,
   MissionLayoutOverrides,
   Objective,
   PageSize,
@@ -93,8 +94,9 @@ interface CampaignStoreState {
       >
     >,
   ) => void;
-  updateMissionLayout: (missionId: string, patch: Partial<MissionLayoutOverrides>) => void;
-  resetMissionLayout: (missionId: string) => void;
+  updateMissionLayout: (missionId: string, patch: Partial<MissionLayoutOverrides>, mapId?: string | null) => void;
+  resetMissionLayout: (missionId: string, mapId?: string | null) => void;
+  setLegendPosition: (missionId: string, pos: LegendPosition, mapId?: string | null) => void;
 
   addObjective: (missionId: string) => void;
   updateObjective: (missionId: string, objectiveId: string, text: string) => void;
@@ -316,25 +318,41 @@ export const useCampaignStore = create<CampaignStoreState>()(
     // A patch key explicitly set to undefined deletes that key (rather than
     // storing `key: undefined`) so exported JSON only ever contains keys the
     // user actually overrode.
-    updateMissionLayout: (missionId, patch) =>
+    // mapId routes to an extra map's own layout (null/undefined = main map).
+    updateMissionLayout: (missionId, patch, mapId) =>
       set((state) => {
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
-        const layout: MissionLayoutOverrides = { ...(mission.layout ?? {}) };
+        const extra = mapId == null ? undefined : missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (mapId != null && !extra) return;
+        const target = extra ?? mission;
+        const layout: MissionLayoutOverrides = { ...(target.layout ?? {}) };
         for (const key of Object.keys(patch) as Array<keyof MissionLayoutOverrides>) {
           const value = patch[key];
           if (value === undefined) delete layout[key];
           else (layout as Record<string, unknown>)[key] = value;
         }
-        mission.layout = layout;
+        target.layout = layout;
       }),
 
-    resetMissionLayout: (missionId) =>
+    resetMissionLayout: (missionId, mapId) =>
       set((state) => {
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
-        mission.layout = {};
-        mission.legendPosition = 'auto';
+        const extra = mapId == null ? undefined : missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (mapId != null && !extra) return;
+        const target = extra ?? mission;
+        target.layout = {};
+        target.legendPosition = 'auto';
+      }),
+
+    setLegendPosition: (missionId, pos, mapId) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        const extra = mapId == null ? undefined : missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (mapId != null && !extra) return;
+        (extra ?? mission).legendPosition = pos;
       }),
 
     addObjective: (missionId) =>

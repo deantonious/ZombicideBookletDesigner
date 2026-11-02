@@ -1,10 +1,17 @@
-import type { ReactNode } from 'react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { tokenImageUrl } from '../../data/assetManifest';
 import type { LegendPosition, MapSector, PlacedToken } from '../../data/types';
 import { nonEmptySectors } from '../map/sectorGeometry';
 import { SectorChip } from '../map/SectorOverlay';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { tokenDisplayName } from '../../i18n/tokenNames';
+import {
+  fitLegendGrid,
+  LEGEND_BORDER,
+  LEGEND_GAP,
+  LEGEND_GRID_PADDING,
+  useLegendItemSize,
+} from './useLegendFit';
 
 export function TokenLegendBox({
   tokens,
@@ -13,6 +20,8 @@ export function TokenLegendBox({
   columns,
   alongOffset,
   editHandles,
+  size,
+  free,
 }: {
   tokens: PlacedToken[];
   /** One extra legend entry per non-empty sector (MissionPage adds the
@@ -33,6 +42,14 @@ export function TokenLegendBox({
   /** Layout-editor drag handles (MissionLayoutEditor) - rendered last so
    * they overlay the legend regardless of its pos-* flex direction. */
   editHandles?: ReactNode;
+  /** Explicit rendered box size in px (Overrides.legendSize). null/undefined
+   * keeps the "always hug" behaviour above byte-for-byte. When set, the
+   * outer box gets this inline width/height (border-box) and its items are
+   * auto-arranged and scaled to fit it - `columns` is then ignored. */
+  size?: { w: number; h: number } | null;
+  /** The legend is unsnapped from the map (class `free` only; callers pass
+   * position='right' so the strip sits on the left). */
+  free?: boolean;
 }) {
   const { t } = useTranslation();
   const counts = new Map<string, number>();
@@ -41,33 +58,46 @@ export function TokenLegendBox({
   }
   const entries = [...counts.entries()];
   const sectorEntries = nonEmptySectors(sectors);
+  const isHorizontal = position === 'top' || position === 'bottom';
+  const sized = !!size;
+  const probeRef = useRef<HTMLDivElement | null>(null);
+  const stripRef = useRef<HTMLDivElement | null>(null);
+  // Strip lies on the horizontal axis for pos-left/right, vertical for top/bottom.
+  const measured = useLegendItemSize(sized, !isHorizontal, probeRef, stripRef);
   if (entries.length === 0 && sectorEntries.length === 0) return null;
 
-  const isHorizontal = position === 'top' || position === 'bottom';
   const alongStyle = isHorizontal ? { marginLeft: alongOffset } : { marginTop: alongOffset };
 
-  // No `width`/`height` prop, ever, on purpose - "always hug, both axes":
-  // the box carries no explicit inline size at all, so CSS `width:
-  // fit-content` (print.css) and natural block-flow height size it from its
-  // own items alone. A corner drag (MissionLayoutEditor) chooses the COLUMN
-  // count (`columns`, resolved by missionLayout.ts's resolveLegendGrid) and
-  // the box then renders at exactly that grid's content size - there is no
-  // way for the box to be bigger than its items on any side, which is what
-  // makes a structural "no dead space" guarantee instead of an arithmetic
-  // one that a drifted constant could quietly break again. This replaced a
-  // "free (continuous) sizing" feature (raw dragged px, `sized`/`.sized`
-  // packing to soak up the leftover) that always left a blank band along the
-  // box's bottom/far edge, by construction (fixed-size items can't fill an
-  // arbitrary px height/width) - see legend-sizing.md / legend-layout-
-  // editor.md for the full history of both the old feature and this reversal.
-  return (
-    <div className={`token-legend pos-${position}`} style={alongStyle}>
-      <div className="token-legend-strip" aria-hidden="true" />
-      <div
-        className="token-legend-grid"
-        style={{ gridTemplateColumns: `repeat(${columns}, 70px)` }}
-      >
-        {entries.map(([tokenName, count]) => {
+  // Two render paths:
+  // 1. No `size` (the default, incl. legacy `legendWidth`-only saves): "always
+  //    hug, both axes". The box carries no inline width/height; CSS `width:
+  //    fit-content` and block-flow height size it from its own items, and the
+  //    solver's `columns` (resolveLegendGrid) picks the grid shape. Nothing
+  //    can hold the box open past its content, so there is structurally no
+  //    dead space.
+  // 2. `size` (Overrides.legendSize, from the 2-D corner resize): the box gets
+  //    that exact inline width/height and its items are re-arranged and
+  //    uniformly scaled to fill it (`fit` below: measured natural item size
+  //    from the hidden probe -> fitLegendGrid -> --legend-item-scale, slack
+  //    spread by space-evenly in print.css `.token-legend.sized`). `columns`
+  //    is ignored. See legend-sizing.md / legend-layout-editor.md.
+  let fit: { columns: number; scale: number } | null = null;
+  if (size) {
+    const innerW = size.w - LEGEND_BORDER - LEGEND_GRID_PADDING - (isHorizontal ? 0 : measured.strip);
+    const innerH = size.h - LEGEND_BORDER - LEGEND_GRID_PADDING - (isHorizontal ? measured.strip : 0);
+    fit = fitLegendGrid(
+      entries.length + sectorEntries.length,
+      measured.itemW,
+      measured.itemH,
+      innerW,
+      innerH,
+      LEGEND_GAP,
+    );
+  }
+
+  const renderItems = () => (
+    <>
+      {entries.map(([tokenName, count]) => {
           const label = tokenDisplayName(tokenName, t);
           return (
             <div className="token-legend-item" key={tokenName}>
@@ -87,7 +117,38 @@ export function TokenLegendBox({
             <span className="token-legend-label">{sector.name}</span>
           </div>
         ))}
+    </>
+  );
+
+  const boxStyle: CSSProperties =
+    size && fit
+      ? ({
+          ...alongStyle,
+          width: size.w,
+          height: size.h,
+          '--legend-item-scale': fit.scale,
+        } as unknown as CSSProperties)
+      : alongStyle;
+  const gridStyle: CSSProperties =
+    size && fit
+      ? {
+          gridTemplateColumns: `repeat(${fit.columns}, calc(70px * var(--legend-item-scale)))`,
+          gridAutoRows: `calc(${measured.itemH}px * var(--legend-item-scale))`,
+        }
+      : { gridTemplateColumns: `repeat(${columns}, 70px)` };
+  const className = `token-legend pos-${position}${sized ? ' sized' : ''}${free ? ' free' : ''}`;
+
+  return (
+    <div className={className} style={boxStyle}>
+      <div className="token-legend-strip" aria-hidden="true" ref={stripRef} />
+      <div className="token-legend-grid" style={gridStyle}>
+        {renderItems()}
       </div>
+      {sized && (
+        <div className="token-legend-probe" aria-hidden="true" ref={probeRef}>
+          {renderItems()}
+        </div>
+      )}
       {editHandles}
     </div>
   );

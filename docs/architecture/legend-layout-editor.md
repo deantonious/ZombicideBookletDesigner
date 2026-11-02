@@ -2,6 +2,11 @@
 
 _Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
 
+**Read "Legend move, resize and free placement" (further down) first for how the legend is dragged,
+resized and unsnapped TODAY.** The pinning/SCAN-vs-RENDER material directly below is still accurate for the
+`legendWidth` (column-count) path; `legendSize` (explicit 2-D box) is layered on top of it and described in that
+section and in `legend-sizing.md`.
+
 **Legend pinning: moving OR resizing the map leaves an already-sized
 legend completely alone, and the map's own resize/move is bounded by
 whatever the legend's CURRENT fixed footprint actually is.** Previously
@@ -628,7 +633,7 @@ line is independent mission text and stays either way.
 
 **Per-mission manual overrides** (`Mission.layout: MissionLayoutOverrides`
 — post-release field, read as `mission.layout ?? {}` everywhere):
-`mapScale`, `legendWidth`, `legendHeight`, `diagramPlacement`,
+`mapScale`, `legendWidth`, `legendHeight`, `legendSize`, `legendFreePosition`, `diagramPlacement`,
 `diagramPosition`, `mapPosition`, `mapOffsetX`, `mapOffsetY`,
 `legendAlongOffset`, all optional; absent = auto. **`legendHeight` has
 joined `legendColumnGap` (next) in the "kept but dead" category** —
@@ -653,27 +658,16 @@ is `useMissionLayoutEditor` (`MissionLayoutEditor.tsx`): hover-revealed
 corner resize — both corners of whichever edge faces away from the map,
 legend move, diagram move) following the `StainSelectionHandles` pointer
 idiom — including the `onClick` stopPropagation on every handle. The
-**legend** move grip combines two behaviors in one center-icon drag: as
-long as the pointer stays near the side the legend is already attached
-to, dragging live-writes `legendAlongOffset`, sliding the legend along
-that edge; dropping near a *different* side's drop zone
-(`.layout-drop-zone`, now sized to that side's real edge-flush span
-rather than the map's full rect — see the edge-flush spans note in `legend-sizing.md`)
-instead writes `legendPosition` via `updateMissionMeta` and resets
-`legendAlongOffset`/`legendWidth`/`legendHeight` (a value measured on the
-old axis is meaningless on the new one) — this drag is still the *only*
-way to set legend position anywhere in the app (see `legend-sizing.md`).
+**legend** grips are four corner resize grips plus a centre move grip (see "Legend move, resize and free placement").
 `legendZones` (`MissionLayoutEditor.tsx`) only ever emits a drop zone for a
 side in `tileDiagram.ts`'s `legalLegendSides(tiles)` — a side whose
 edge-flush span is shorter than one tile (the Western "train car" case, see
-`multi-game-tile-catalog.md`) offers no drop zone at all, so `pickZone`/
-`nearestZone` can never snap the legend onto a side `resolveLegendPosition`
-itself would never choose. `MissionPage` computes the legal set with a
-`useMemo` right next to its existing `edgeSpansNative` one (both are pure
-functions of `mission.map.tiles` alone) and threads it into
-`useMissionLayoutEditor` as a new `legalSides` prop. If only one side ends
-up legal, the along-slide still works exactly as always — the drop just
-never has anywhere else to go.
+`multi-game-tile-catalog.md`) offers no drop zone at all, and the move handler's candidate sides are the legal ones
+plus the legend's own start side, so the legend never snaps onto a side `resolveLegendPosition`
+itself would never choose. `MissionPage`/`ExtraMapPage` compute the legal set with a
+`useMemo` (a pure function of the map's tiles) and pass it to
+`useMissionLayoutEditor` as `legalSides`. This drag is still the *only*
+way to set legend position anywhere in the app (see `legend-sizing.md`).
 The **diagram** move grip is unchanged: a free drag (no zones,
 `BloodStainOverlay`-style delta drag) writing `layout.diagramPosition`
 (page-relative top-left px, clamped on read against the page's own
@@ -684,6 +678,82 @@ an absolutely-positioned `.tile-diagram-free` child of `<Page>`, real
 printed content, NOT `.no-print`) and the map auto-grows into the freed
 space. The **map** move grip now works identically — see "Map free
 placement" below.
+
+## Legend move, resize and free placement
+
+Current model (replaces the old nearest-zone-centroid move and the width-only two-corner resize). All in
+`useMissionLayoutEditor` (`MissionLayoutEditor.tsx`), which takes `mapId` (null/undefined = main map) and routes every
+write through `updateMissionLayout(missionId, patch, mapId)` / `setLegendPosition(missionId, pos, mapId)`, so an extra
+map's page edits its own `layout`/`legendPosition` (see `extra-maps.md`). `MissionPage` and `ExtraMapPage` both render
+the block through `MapLegendBlock` (flow or `.map-and-legend-free`) plus `FreeLegend` (below).
+
+**Corner resize (`handleLegendCornerResizePointerDown`).** All four corners (`LEGEND_RESIZE_CORNERS`), attached or free,
+resize the box in 2-D and write `legendSize: { w, h }` (the legend's rendered border-box px). The size is
+`start + pointer delta * sign` per axis, clamped against `legendMinWidth`/`legendMaxWidthBound`/`legendMinHeight`/
+`legendMaxHeightBound` read LIVE from `layoutRef` (never tighter than the starting size, so a legend already past a
+bound doesn't jump). The corner opposite the grabbed one stays anchored: growing left/up compensates
+`legendAlongOffset` (attached; along axis only, because an attached legend's near edge stays flush against the map, so
+for a side legend the horizontal drag always grows the box away from the map) or `legendFreePosition` (free; both
+axes). `pinMapOverrides()` freezes the map so it neither rescales nor re-centres. Pointer capture is fine here (nothing
+remounts when an unsized legend becomes sized). Writes are coalesced per frame (`createFrameThrottled`) with a flush on
+`pointerup`.
+
+**Move / re-attach / unsnap (`handleLegendMovePointerDown`), centre grip.** The target is decided from the POINTER
+against a FRESH rect of the map (queried on every event, not captured at pointerdown): each legal side scores the
+pointer's distance beyond that map edge (negative inside the map). A side is "in band" when the pointer is within the
+legend's thickness + `SNAP_DISTANCE` (60px) of that edge, not past the map's opposite edge, and (along the edge) not
+more than `SNAP_DISTANCE` outside the map's extent (the start side gets the legend's own along length as extra slack).
+The best in-band side wins, but the CURRENT target keeps it unless another side beats it by `SWITCH_HYSTERESIS`
+(24px); outside every band the target is `'free'` (unsnap). So the legend can be pulled off the map anywhere and
+re-attached to any legal side by approaching it.
+
+- Target == where the drag started (its own side, or free): live write, throttled. Attached: only `legendAlongOffset`
+  slides (delta from the start, clamped to the live along bounds). Free: `legendFreePosition` follows the pointer,
+  keeping the grab point under the cursor. The live along-slide happens ONLY on the start side.
+- Any other target: NOTHING is written mid-drag. A dashed `.layout-legend-ghost` (`.no-print`, rendered by the editor
+  next to `dropZoneOverlay`, style in `editor.css`) shows the landing rect (flush against the target side at
+  `MAP_LEGEND_GAP`, along/cross position following the pointer and the grab fraction; w/h swap when the orientation
+  changes), and the drop zones highlight the active target.
+- Drop writes ONCE, at the ghost position (re-evaluated at the `pointerup` event). To `'free'`: `legendFreePosition`
+  (page-relative top-left), `legendAlongOffset` cleared, and the rendered size pinned as `legendSize` (unless it already
+  had one) so it keeps its size when detaching. To a side: `setLegendPosition`, then `legendFreePosition`/
+  `legendWidth`/`legendHeight` cleared, `legendAlongOffset` = ghost position relative to the map rect, and an existing
+  `legendSize` swapped to the ghost's w/h when the orientation changed. The map is pinned (`pinMapOverrides()`) in the
+  same patch so a legend change never resizes/re-centres it.
+- A press-release without movement (< 3px) writes nothing.
+- Window `pointermove`/`pointerup` listeners, no pointer capture: the legend remounts into a different wrapper when it
+  goes free or attached (same gotcha as `handleMapMovePointerDown`/`handleDiagramMovePointerDown`).
+
+**Free legend.** `overrides.legendFreePosition` makes `LayoutResult.legendPlacement` `'free'`: the legend is rendered by
+`FreeLegend` (`MapLegendBlock.tsx`) as an absolutely positioned page-level `.token-legend-free` wrapper (real printed
+content, a sibling of `<main>` like `.map-and-legend-free`) at `layout.legendFreePosition` (clamped on read into the
+page margin box using the legend's own size), and `MapLegendBlock` stops rendering the attached `TokenLegendBox`. It
+reserves NO space in any map-fit computation (`legend-sizing.md`), so the map grows into the vacated side. The
+`TokenLegendBox` gets `free` + `position="right"` (strip on the left). Re-attaching is dragging it back into a band.
+
+**Overhang.** A legend with `legendSize` is bounded only by the page margin box, not the map's edge span, so while
+attached it may slide past the map's span in either direction as long as at least `LEGEND_MIN_OVERLAP` (24px) of it
+still overlaps the span (`legendAlongOffsetMin/Max`). Overhang BEFORE the start (above a side legend, left of a
+top/bottom one) is drawn outside the block's box (negative margin from `legendAlongOffset`); overhang past the END is
+included in `blockWidth`/`blockHeight` so the free-space and page-fit maths still see it. A legacy `legendWidth`-only
+legend keeps the old rule (never past the span).
+
+**Bugs this replaced (do not reintroduce).**
+- Centroid-based `pickZone`: the target was the zone whose CENTROID was nearest the pointer, so with a large legend
+  the choice flipped between sides while the pointer barely moved, including on a plain press-release (a click moved
+  the legend to another side). Now: pointer-vs-fresh-map-rect distances, hysteresis, and no-move = no write.
+- Sliding along the OLD edge while the pointer aimed at another side: the live `legendAlongOffset` write ran for any
+  drag until drop. Now the live slide happens only when the target is the start side; otherwise a ghost previews.
+- Along offset reset to the edge start on a side change (the legend always jumped to a corner of the new side): the
+  drop now uses the ghost position, so it lands where it was previewed.
+- No cursor feedback during the drag: the dashed ghost + highlighted zone are the feedback.
+- Stale zones: drop zones were computed once at pointerdown; `legendZones(...)` is now rebuilt from the live map rect
+  and `layoutRef.current.edgeSpans` on every move.
+
+**Known limit.** Pinning the map is a desired value like every override, clamped on read. If a legend change leaves too
+little room on the page (a big attached legend, or a page-fit that cannot be satisfied), the solver still shrinks the
+map to keep the page valid even though `mapScale` was pinned. The pin protects against the auto-resize feedback loop,
+not against the page physically running out of room.
 
 ## Map free placement
 
@@ -879,114 +949,16 @@ its absolute position, exactly what `shift = startOffsetY - mapOffsetY`
 legend's `mapOffsetX` via the `tl`/`bl` (grow left) vs. `tr`/`br` (don't)
 grips.
 
-**Resizing the LEGEND holds the map's scale AND position — the pin is now
-two-directional.** The map-resize pin (`pinLegend`, above) only ever solved
-half the "auto-resize while dragging" bug: resizing the legend still (a)
-shrank an un-overridden auto `mapScale` to make room for the now-pinned
-legend (since `evaluate()` sizes the map around whatever legend footprint
-is currently in force), and (b) re-centred the map, since an unset
-`overrides.mapOffsetX` defaults to `leftoverW / 2` and `leftoverW` changes
-the instant the legend's width changes. `handleLegendCornerResizePointerDown`
-now mirrors the `pinLegend` idiom in the other direction: `pinMap`, captured
-once at pointerdown, spreads whichever of `mapScale`/`mapOffsetX`/
-`mapOffsetY` DON'T already carry an override (a user who already
-hand-positioned/sized the map keeps whatever they set — the same
-never-override-an-existing-override rule `pinLegend` follows) into EVERY
-throttled patch of the gesture, so the very first frame is already pinned.
-Deliberately NOT added to `handleLegendMovePointerDown` (the along-slide) —
-`legendAlongOffset` feeds no sizing decision at all, and a side-change drop
-on release already deliberately resets `legendWidth`/`legendHeight`/
-`legendAlongOffset`. The existing post-solve safety clamps (`mapScale =
-clamp(overrides.mapScale, sMin, maxMapScale)`, `mapOffsetX` clamped to `[0,
-leftoverW]` — see `solveMissionLayout`) are left exactly as they are: they
-are the never-produce-an-overflowing-page net, and "don't resize the map
-while dragging the legend" does not override the page having to stay
-physically valid — a legend grown enormous enough to violate that will
-still, as a last resort, perturb the pinned map rather than render off the
-page.
-
-**The legend resizes from BOTH corners of the edge facing away from the
-map** (`legendResizeCorners`: `right` → `tr`/`br`, `left` → `tl`/`bl`,
-`top` → `tl`/`tr`, `bottom` → `bl`/`br`) — dragging `legendWidth` ALONE
-now (there is no `legendHeight` write anywhere in this file any more, see
-below), from either corner of the pair. **Only the HORIZONTAL (X)
-component of the drag is used, for EITHER orientation** — `legendWidth`
-is always the box's real CSS width regardless of side vs. top/bottom, so
-`legendSignX` (which already accounts for which physical direction
-"wider" is, for either orientation) is the only per-corner sign function
-left; its counterpart `legendSignY`, which used to compute the sign for a
-`legendHeight` drag, is DELETED along with the height write itself, not
-merely left unused. **A purely VERTICAL component of the drag does
-nothing by itself, for either orientation** — accepted, deliberate: there
-is no height input left to drive with it. The user drags wider/narrower
-to change the column (and therefore row) count instead — fewer columns
-→ more rows → taller; more columns → fewer rows → shorter.
-
-The corner nearer the along-axis START (`legendCompensatingCorner`
-— `tr` for `right`, `tl` for `left`/`top`, `bl` for `bottom`) also writes a
-compensated `legendAlongOffset` in the same patch — but what it's
-compensating FOR has changed along with the drag input. Before, it
-compensated for a REQUESTED along-size change (dragging that corner
-along its own along axis directly). Now, with no along-axis drag input
-on a side legend at all, it compensates for an along-extent change that
-happens as a SIDE EFFECT of the width/column change: growing the box
-from THAT corner (a width drag that crosses a column-count boundary,
-changing the row count and therefore the along-extent) is meant to grow
-it backward (up for a side legend, left for a top/bottom one) with its
-far edge held fixed — without compensation the box would instead slide
-forward, since `legendAlongOffset` anchors the box's start edge, not
-whichever corner the user happens to be dragging. The other corner of
-the pair needs no compensation; its own drag direction already agrees
-with which way the start edge stays fixed. **Critically, the
-compensation is still computed from the legend's re-measured RENDERED
-size each frame (a fresh `legendEl.getBoundingClientRect()`), not a
-requested along-size delta** — this predates free (continuous) sizing
-(see `legend-sizing.md`'s history of both reversals) and is STILL
-correct now, for a narrower reason than either predecessor: under
-"always hug," the box always hugs whatever grid the requested WIDTH
-resolves to, so the along-extent (height for a side legend, width for a
-horizontal one) can only change when the width drag actually crosses a
-column-count boundary — re-measuring is what stays correct across that
-snap without duplicating `resolveLegendGrid`'s own column math in this
-file, and it also still covers the (now rarer) case where the request
-gets CLAMPED (`legendMinWidth`/`legendMaxWidthBound` — most commonly the
-along axis pinned against the map's own edge span). Bug this originally
-fixed, reproduced live BEFORE either sizing rewrite existed, back when
-every override was grid-quantized: a `right` legend, 5 entries in 1
-column (real rendered height 316px), `legendAlongOffset` 120, dragged up
-120px from `tr` — the drag requested `legendHeight` 436 (in bounds, since
-the along cap had escalated), but the grid still resolved to the same
-1-column/5-row layout, so the REAL rendered height never left 316px. The
-old requested-size compensation computed `120 − (436 − 316) = 0`, sliding
-the legend's whole box up 120px for growth that never happened (top
-674→554, bottom 990→870). The measured-delta compensation (`316 − 316 =
-0`) fixed that then, covered the free-sizing-era clamped case the same
-way next, and covers "always hug"'s width-crosses-a-column-boundary case
-the same way now — `legendAlongOffset` correctly stays put (or shifts by
-exactly the real along-extent change) in all three eras. **Observed, not
-a defect**: a `top`/`bottom` legend's corners often have almost no usable
-width range to drag through — its width floor already sits at whatever
-keeps its rows within the vertical room actually left beside the map, and
-its ceiling is the map's own edge span (see the along-axis cap in
-`legend-sizing.md`), and that window can be narrower than a single column
-(75px, `H_LEGEND_ITEM`) — so dragging its corners legitimately changes
-nothing in that case; it isn't a bug in the compensation logic above,
-just a legend with no width left to give.
-
-**There is no `legendHeight` write anywhere in this file any more — not
-just "a height drag no longer re-columns a side legend," the height drag
-itself is gone.** This supersedes what used to be documented here as the
-"no row or column constraint" fix (`colsH` dropped, but a height-only
-drag still existed and still changed blank space below a fixed grid).
-Under "always hug" (`legend-sizing.md`), `resolveLegendGrid` doesn't take
-a height parameter at all, so there is nothing left for a height drag to
-feed even in principle — `handleLegendCornerResizePointerDown` computes
-only `width` (`Math.round(clamp(startWidth + (moveEvent.clientX -
-startX) * signX, bounds.legendMinWidth, bounds.legendMaxWidthBound))`)
-and writes only `legendWidth` in its patch. To make a side legend render
-with fewer rows, the user drags it WIDER (more columns → fewer rows →
-shorter) — that is now the ONLY lever for changing height, on either
-orientation, not merely the most direct one.
+**Resizing (or re-attaching/unsnapping) the LEGEND holds the map's scale AND position, so the pin is two-directional.**
+The map-resize pin (`pinLegend`, above) only solved half the "auto-resize while dragging" bug: changing the legend
+would also shrink an un-overridden auto `mapScale` (since `evaluate()` sizes the map around the legend footprint in
+force) and re-centre the map (an unset `mapOffsetX` defaults to `leftoverW / 2`). `pinMapOverrides()` in
+`MissionLayoutEditor.tsx` spreads whichever of `mapScale`/`mapOffsetX`/`mapOffsetY` do NOT already carry an override
+(never overriding one the user set) into every patch of the legend resize gesture and into the single drop write of a
+legend move. The along-slide of an already-attached legend does not need it (it feeds no sizing decision). The
+solver's post-solve safety clamps stay as the never-overflow net: a legend grown so large the page cannot hold it
+will still, as a last resort, perturb the pinned map. `pinLegend` (map resize) is skipped when the legend already
+carries `legendWidth`, `legendSize` or `legendFreePosition`.
 
 **Every drag handler in this file reads its clamp bounds LIVE during the
 gesture, not once at `pointerdown`.** `layoutRef` (`MissionLayoutEditor.tsx`)
@@ -994,12 +966,9 @@ is a ref kept in sync with the latest solved `layout` on every render; each
 pointermove closure reads bounds (`mapOffsetXMax`, `mapOffsetYMin`/`Max`,
 `minMapScale`/`maxMapScale`, `legendMinWidth`/`legendMaxWidthBound`,
 `legendAlongOffsetMin`/`Max`) off `layoutRef.current` instead of a value
-closed over at pointerdown. **`legendMinHeight`/`legendMaxHeightBound`
-used to be in this list too** — dropped once the legend corner-resize
-handle stopped reading a height bound at all ("always hug," above; the
-fields themselves still exist on `LayoutResult`, still computed by
-`legendAlongCap` inside `missionLayout.ts` for its own internal along-axis
-math, just no longer consumed by any drag handler in THIS file). Only the
+closed over at pointerdown. `legendMinHeight`/`legendMaxHeightBound` are
+live-read again too, by the 2-D legend corner resize (they are loose, page-margin-box bounds once the legend has a
+`legendSize`). Only the
 BOUNDS are live this way — every `start*` anchor (`startScale`,
 `startOffsetX`/`Y`, `startWidth`/`Height`, `startAlongOffset`) and the raw
 pointer delta are still captured once at pointerdown, so the desired value

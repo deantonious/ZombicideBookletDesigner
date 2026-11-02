@@ -1,4 +1,4 @@
-import type { ExtraMap, MapState, Mission } from './types';
+import type { ExtraMap, LegendPosition, MapState, Mission, MissionLayoutOverrides } from './types';
 
 /**
  * Additional maps of a mission (docs/architecture/extra-maps.md): `mission.map` is always the first/main map,
@@ -16,6 +16,19 @@ export function missionExtraMaps(mission: Pick<Mission, 'extraMaps'>): ExtraMap[
 export function mapById(mission: Mission, mapId?: string | null): MapState | undefined {
   if (mapId == null) return mission.map;
   return missionExtraMaps(mission).find((f) => f.id === mapId)?.map;
+}
+
+/**
+ * The layout overrides + legend side a map uses: the mission's own for the main map, the extra map's for an extra.
+ * Unknown id -> empty defaults. Read-only view: the objects may be the live ones (or fresh empties), don't mutate.
+ */
+export function layoutTarget(
+  mission: Pick<Mission, 'layout' | 'legendPosition' | 'extraMaps'>,
+  mapId?: string | null,
+): { layout: MissionLayoutOverrides; legendPosition: LegendPosition } {
+  if (mapId == null) return { layout: mission.layout ?? {}, legendPosition: mission.legendPosition ?? 'auto' };
+  const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+  return { layout: extra?.layout ?? {}, legendPosition: extra?.legendPosition ?? 'auto' };
 }
 
 export interface MapRef {

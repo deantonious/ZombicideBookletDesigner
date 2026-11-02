@@ -39,3 +39,5 @@ imports without it still load. See `sectors.md`.
 `Mission.layout.mapOwnPage?` (`'auto'|'on'|'off'`) was added later - read as `layout.mapOwnPage ?? 'auto'`, no schema bump. See `legend-sizing.md`.
 
 `Mission.extraMaps?: ExtraMap[]` (further maps, each `{ id, label, map: MapState }`) and `Mission.mapLabel?` (the main map's caption) were added later - read via `missionExtraMaps(mission)` (`src/data/extraMaps.ts`), no schema bump, absent in single-map missions and old imports. Old saves may carry a legacy `kind` on extra maps; it is ignored. See `extra-maps.md`.
+
+`MissionLayoutOverrides.legendSize?: { w, h }` (explicit legend box px, from the 2-D corner resize) and `legendFreePosition?: { x, y }` (page-relative top-left of an unsnapped legend) were added later, as were `ExtraMap.layout?: MissionLayoutOverrides` and `ExtraMap.legendPosition?: LegendPosition` (per-map layout for extra maps). All optional, read defensively (`layout ?? {}`, `layoutTarget()`), no `schemaVersion` bump; old saves/imports without them load unchanged. See `legend-sizing.md`, `legend-layout-editor.md`, `extra-maps.md`.

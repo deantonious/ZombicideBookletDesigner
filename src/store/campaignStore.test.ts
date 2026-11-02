@@ -284,6 +284,32 @@ describe('campaignStore', () => {
     expect('mapScale' in mission.layout).toBe(false);
   });
 
+  it('routes layout / legend position writes to an extra map when mapId is given', () => {
+    const { addMission, addMap, updateMissionLayout, setLegendPosition, resetMissionLayout } = useCampaignStore.getState();
+    const missionId = addMission();
+    const extraId = addMap(missionId);
+    updateMissionLayout(missionId, { mapScale: 0.5 });
+    updateMissionLayout(missionId, { mapScale: 0.8, legendSize: { w: 200, h: 120 } }, extraId);
+    setLegendPosition(missionId, 'left', extraId);
+    setLegendPosition(missionId, 'top');
+    let mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.layout).toEqual({ mapScale: 0.5 });
+    expect(mission.legendPosition).toBe('top');
+    expect(mission.extraMaps![0].layout).toEqual({ mapScale: 0.8, legendSize: { w: 200, h: 120 } });
+    expect(mission.extraMaps![0].legendPosition).toBe('left');
+    updateMissionLayout(missionId, { mapScale: undefined }, extraId);
+    expect(useCampaignStore.getState().campaign.missions[0].extraMaps![0].layout).toEqual({ legendSize: { w: 200, h: 120 } });
+    // unknown id is a no-op
+    updateMissionLayout(missionId, { mapScale: 0.1 }, 'nope');
+    expect(useCampaignStore.getState().campaign.missions[0].layout).toEqual({ mapScale: 0.5 });
+    resetMissionLayout(missionId, extraId);
+    mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.extraMaps![0].layout).toEqual({});
+    expect(mission.extraMaps![0].legendPosition).toBe('auto');
+    expect(mission.layout).toEqual({ mapScale: 0.5 });
+    expect(mission.legendPosition).toBe('top');
+  });
+
   it('updateMissionLayout round-trips the nested diagramPosition object', () => {
     const { addMission, updateMissionLayout } = useCampaignStore.getState();
     const missionId = addMission();

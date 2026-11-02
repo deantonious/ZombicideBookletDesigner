@@ -56,25 +56,21 @@ chosen count of random stains, avoiding the mission's own text and map so
 nothing gets covered. Uploaded artwork is added to a campaign-wide library
 (with its own remove button) so it can be reused on any mission page.
 
-Each mission's map also shows a legend box attached to one side of the map
-(top/right/bottom/left), listing the distinct token types actually placed
-with their count — no manual upkeep needed. It can't be detached into its
-own floating spot; it's always bounded by the tiles that actually reach
-that side of the map, and grows away from the map rather than past its own
-ends. Hovering the map in the booklet preview reveals drag handles: a move
-handle on the legend lets you drop it into one of four zones around the
-map to choose which side it attaches to (left alone, it defaults to below
-a map that's wider than it is tall, and to the side otherwise); the map
-can be resized from any of its four corners; the legend can be resized
-from the two corners on the side facing away from the map, which lays its
-icons out into more or fewer columns — the box itself always hugs those
-icons exactly, so it never carries empty space on its far edge or its
-bottom (drag it wider for fewer, longer rows, narrower for more); and when one of
-the two mission-text columns has unused space, the whole map+legend block
-can be dragged up into that empty space, letting the map grow larger to
-fill the freed space. All of this manual positioning/sizing can be undone
-per mission with the map modal's Auto (reset layout) button if you'd
-rather have the automatic layout.
+Each mission's map also shows a legend box listing the distinct token
+types actually placed with their count — no manual upkeep needed. Hovering
+the map in the booklet preview reveals drag handles. The legend's move
+handle snaps it to whichever side of the map you drag it to (a dashed
+outline follows the cursor and it lands where you drop it); drag it well
+away from the map to unsnap it and place it anywhere on the page, and back
+next to an edge to snap it on again (left alone, it defaults to below a map
+that's wider than it is tall, and to the side otherwise). The legend can be
+resized freely from any of its four corners, even past the map's own edge,
+and its icons rearrange and scale to fill the box with minimal gaps. The
+map can be resized from any of its four corners and dragged anywhere on
+the page. Extra maps (Map 2, Map 3...) get the same controls on their own
+pages. All of this manual positioning/sizing can be undone per map with the
+map modal's Auto (reset layout) button, which acts on the selected map tab,
+if you'd rather have the automatic layout.
 
 Use **Load Example** (sidebar) to load a complete 3-mission sample campaign
 — a good way to see a finished booklet, or a starting point to copy from.

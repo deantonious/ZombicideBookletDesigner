@@ -10,6 +10,17 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.10.0',
+    date: '2026-11-02',
+    changes: [
+      'Moving the legend is much more reliable: a dashed outline follows the cursor, it snaps to the side of the map you drag it to, lands where you drop it, and a simple click no longer flips it to another side.',
+      'The legend can be unsnapped from the map: drag it away to place it anywhere on the page, and back next to the map to snap it on again.',
+      'The legend can be resized freely from any of its four corners, even beyond the map\'s edge; its icons rearrange and scale to fill the box with minimal gaps.',
+      'Extra maps (Map 2, Map 3...) can now be moved and resized on their pages, with their own movable and resizable legend, just like the main map.',
+      'The map editor\'s Auto (reset layout) and legend autosize buttons now act on the selected map tab.',
+    ],
+  },
+  {
     version: '1.9.0',
     date: '2026-11-02',
     changes: [

@@ -900,6 +900,109 @@
     overflow-wrap: break-word;
 }
 
+/* Explicitly sized legend (TokenLegendBox `size` prop -> class `sized`).
+   TokenLegendBox sets inline width/height (border-box) and
+   --legend-item-scale (from useLegendFit's fitLegendGrid); everything below
+   is the unsized rule above x that scale, via calc() - no transform/zoom, so
+   text and images stay crisp in print. The grid fills what's left of the box
+   after the strip and spreads any slack with space-evenly on both axes, so
+   there is never a single blank band (the failure of the old free sizing).
+   Unsized rules are untouched. */
+.token-legend.sized {
+    --legend-item-scale: 1;
+    position: relative;
+}
+
+.token-legend.sized .token-legend-grid {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 0;
+    box-sizing: border-box;
+    gap: 3px;
+    justify-content: space-evenly;
+    align-content: space-evenly;
+    overflow: hidden;
+}
+
+.token-legend.sized .token-legend-item {
+    width: calc(70px * var(--legend-item-scale));
+}
+
+.token-legend.sized .token-legend-icon-row {
+    height: calc(32px * var(--legend-item-scale));
+    gap: calc(3px * var(--legend-item-scale));
+}
+
+.token-legend.sized .token-legend-icon-row img {
+    width: calc(28px * var(--legend-item-scale));
+    height: calc(28px * var(--legend-item-scale));
+}
+
+.token-legend.sized .token-legend-count,
+.token-legend.sized .token-legend-label {
+    font-size: calc(9pt * var(--legend-item-scale));
+}
+
+.token-legend.sized .token-legend-label {
+    margin-top: calc(2px * var(--legend-item-scale));
+    /* Wrap at word boundaries only: the unsized rule's overflow-wrap would
+       split a long word mid-word at large scales. The fit uses the measured
+       natural item size, so a long word fits its column; hyphens:auto is a
+       fallback (index.html pins lang=en, so it only helps English). */
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
+}
+
+.token-legend.sized .token-legend-sector-chip {
+    width: calc(64px * var(--legend-item-scale));
+    height: calc(28px * var(--legend-item-scale));
+}
+
+.token-legend.sized .token-legend-sector-chip-name {
+    font-size: calc(10px * var(--legend-item-scale));
+}
+
+/* Hidden natural-size probe (useLegendItemSize): the same items at scale 1,
+   used only to measure itemW/itemH. Zero-size + clipped so it never affects
+   layout or scroll extent, and it pins the scale to 1 regardless of the
+   box's own --legend-item-scale. Block (not flex/grid) flow so the items
+   keep their fixed 70px width. */
+.token-legend-probe {
+    --legend-item-scale: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    display: block;
+}
+
+.token-legend-probe .token-legend-item {
+    width: 70px;
+}
+
+/* The legend unsnapped from the map (layout.legendPlacement 'free', MapLegendBlock's FreeLegend): a page-level
+   absolutely positioned wrapper, real printed content. Same z-level as .map-and-legend-free (4) but later in DOM,
+   so it paints over a free map block. Outside <main>, so it re-states what `.page main .token-legend` gives the
+   in-flow one: pointer-events and position:relative (the containing block for its .layout-handle children). */
+.token-legend-free {
+    position: absolute;
+    z-index: 4;
+    pointer-events: auto;
+    font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
+    font-weight: 300;
+}
+
+.token-legend-free .token-legend {
+    margin: 0;
+    pointer-events: auto;
+    position: relative;
+}
+
 .rules .rule {
     margin: 10px 0;
 }

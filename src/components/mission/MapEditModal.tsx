@@ -55,15 +55,19 @@ export function MapEditModal({
               {sectorMode ? t('sectors.closeEditor') : t('sectors.openEditor')}
             </button>
             <div className="input-row map-footer-legend-controls">
-              <ResetLayoutButton missionId={missionId} />
-              <AutosizeLegendButton missionId={missionId} />
+              <ResetLayoutButton missionId={missionId} mapId={mapId} />
+              <AutosizeLegendButton missionId={missionId} mapId={mapId} />
               <div className="input-group reset-layout-group">
                 <LegendEnabledToggle missionId={missionId} />
               </div>
-              <div className="input-group reset-layout-group">
-                <DiagramEnabledToggle missionId={missionId} />
-              </div>
-              <MapOwnPageSelect missionId={missionId} />
+              {mapId == null && (
+                <>
+                  <div className="input-group reset-layout-group">
+                    <DiagramEnabledToggle missionId={missionId} />
+                  </div>
+                  <MapOwnPageSelect missionId={missionId} />
+                </>
+              )}
             </div>
           </div>
           {/* Next to Done rather than with the editing actions on the left,

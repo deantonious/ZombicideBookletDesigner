@@ -1,10 +1,12 @@
-import { useMemo, type MouseEvent } from 'react';
+import { useMemo, useRef, type MouseEvent } from 'react';
 import { Page } from './Page';
 import { SideStrip } from './SideStrip';
 import { MapDiagramView } from './MapDiagramView';
-import { TokenLegendBox } from './TokenLegendBox';
+import { MapLegendBlock, FreeLegend } from './MapLegendBlock';
+import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
+import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { nonEmptySectors } from '../map/sectorGeometry';
-import { getMapEdgeSpans, getMapPixelSize, resolveLegendPosition } from '../map/tileDiagram';
+import { getMapEdgeSpans, getMapPixelSize, legalLegendSides, resolveLegendPosition } from '../map/tileDiagram';
 import { getEditionTheme } from '../../data/editionThemes';
 import {
   OWN_PAGE_HEADER_HEIGHT,
@@ -16,13 +18,16 @@ import {
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { missionExtraMaps } from '../../data/extraMaps';
-import type { ExtraMap, Mission, PageSize } from '../../data/types';
+import type { ExtraMap, Mission, MissionLayoutOverrides, PageSize } from '../../data/types';
+
+const NO_OVERRIDES: MissionLayoutOverrides = {};
 
 /**
  * One extra map (Mission.extraMaps entry) on its own booklet page: the
  * mission name + map label header, the map and its own legend,
- * sized by the same solver as a map-on-its-own-page (no diagram, no layout
- * overrides - those belong to the main map). See extra-maps.md.
+ * sized by the same solver as a map-on-its-own-page (no diagram). Its layout
+ * overrides / legend side live on the ExtraMap itself and are edited with the
+ * same useMissionLayoutEditor as the main map. See extra-maps.md.
  */
 export function ExtraMapPage({
   mission,
@@ -48,13 +53,21 @@ export function ExtraMapPage({
   const pageMargins = useMemo(() => getEditionTheme(campaignGame).pageMargins, [campaignGame]);
   const mapSize = useMemo(() => getMapPixelSize(map.tiles), [map.tiles]);
   const edgeSpans = useMemo(() => getMapEdgeSpans(map.tiles), [map.tiles]);
-  const legendPosition = resolveLegendPosition('auto', map.tiles);
-  const entryCount =
-    new Set(map.tokens.map((token) => token.tokenName)).size + nonEmptySectors(map.sectors).length;
+  const overrides = extra.layout ?? NO_OVERRIDES;
+  const legendPosition = resolveLegendPosition(extra.legendPosition ?? 'auto', map.tiles);
+  const legalSides = useMemo(() => legalLegendSides(map.tiles), [map.tiles]);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const mapSectionRef = useRef<HTMLDivElement>(null);
+  const measuredLegendAlong = useMeasuredLegendAlong(
+    mapSectionRef,
+    legendPosition === 'left' || legendPosition === 'right',
+  );
+  const entryCount = new Set(map.tokens.map((token) => token.tokenName)).size + nonEmptySectors(map.sectors).length;
   const effectiveEntryCount = (mission.legendEnabled ?? true) ? entryCount : 0;
+  const hasLegend = effectiveEntryCount > 0;
 
-  const layout = useMemo(() => {
-    const input: LayoutInput = {
+  const layoutInput = useMemo<LayoutInput>(
+    () => ({
       contentWidth: contentWidthFor(pageSize, pageMargins),
       availableHeight: Math.max(
         0,
@@ -75,11 +88,34 @@ export function ExtraMapPage({
       edgeSpansNative: edgeSpans,
       columnTextRightOfLeft: null,
       columnTextLeftOfRight: null,
-      measuredLegendAlong: null,
-      overrides: {},
-    };
-    return solveMissionLayout(input);
-  }, [pageSize, pageMargins, mapSize.width, mapSize.height, effectiveEntryCount, legendPosition, edgeSpans]);
+      measuredLegendAlong,
+      overrides,
+    }),
+    [
+      pageSize,
+      pageMargins,
+      mapSize.width,
+      mapSize.height,
+      effectiveEntryCount,
+      legendPosition,
+      edgeSpans,
+      measuredLegendAlong,
+      overrides,
+    ],
+  );
+  const layout = useMemo(() => solveMissionLayout(layoutInput), [layoutInput]);
+
+  const { mapResizeHandle, mapMoveHandle, legendEditHandles, dropZoneOverlay } = useMissionLayoutEditor({
+    missionId: mission.id,
+    mapId: extra.id,
+    pageRef,
+    layout,
+    layoutInput,
+    legendPosition,
+    hasLegend,
+    hasDiagram: false,
+    legalSides,
+  });
 
   function handleMapClick(e: MouseEvent<HTMLDivElement>) {
     if (addMode) return;
@@ -89,9 +125,33 @@ export function ExtraMapPage({
 
   const extraIdx = missionExtraMaps(mission).findIndex((f) => f.id === extra.id);
   const label = extra.label.trim() || t('maps.mapN', { n: extraIdx + 2 });
+  const mapNode = (
+    <MapDiagramView
+      map={map}
+      onClick={handleMapClick}
+      inlineTileDiagramRect={null}
+      displayScale={layout.mapScale}
+      resizeHandle={mapResizeHandle}
+      moveHandle={mapMoveHandle}
+      campaignGame={campaignGame}
+    />
+  );
+  const blockProps = {
+    layout,
+    legendPosition,
+    hasLegend,
+    map,
+    mapNode,
+    legendEditHandles,
+  };
+  const flowStyle = {
+    marginLeft: layout.mapOffsetX,
+    marginRight: 'auto',
+    marginTop: 10 + layout.mapOffsetY,
+  };
   return (
     <div className="mission-page-row" data-mission-id={mission.id} data-map-page="true" data-map-id={extra.id}>
-      <Page size={pageSize} onClick={() => clearSelection()}>
+      <Page ref={pageRef} size={pageSize} onClick={() => clearSelection()}>
         <main>
           <div className="map-page-header">
             <h1>
@@ -99,27 +159,13 @@ export function ExtraMapPage({
               {label && <span className="map-caption"> - {label}</span>}
             </h1>
           </div>
-          <div className="mission-map-section">
-            <div className={`map-and-legend pos-${legendPosition}`} style={{ marginTop: 10, marginRight: 'auto' }}>
-              <MapDiagramView
-                map={map}
-                onClick={handleMapClick}
-                inlineTileDiagramRect={null}
-                displayScale={layout.mapScale}
-                campaignGame={campaignGame}
-              />
-              {effectiveEntryCount > 0 && (
-                <TokenLegendBox
-                  tokens={map.tokens}
-                  sectors={map.sectors}
-                  position={legendPosition}
-                  columns={layout.legendColumns}
-                  alongOffset={layout.legendAlongOffset}
-                />
-              )}
-            </div>
+          <div className="mission-map-section" ref={mapSectionRef}>
+            <MapLegendBlock {...blockProps} placement="flow" flowStyle={flowStyle} />
           </div>
         </main>
+        {dropZoneOverlay}
+        <MapLegendBlock {...blockProps} placement="free" />
+        <FreeLegend layout={layout} hasLegend={hasLegend} map={map} legendEditHandles={legendEditHandles} />
         <SideStrip docType={docType} edition={ribbonEdition} />
       </Page>
     </div>

@@ -83,6 +83,10 @@ export interface ExtraMap {
   id: string;
   label: string;
   map: MapState;
+  // Per-map layout overrides and legend side - same semantics as
+  // Mission.layout / Mission.legendPosition (read via layoutTarget()).
+  layout?: MissionLayoutOverrides;
+  legendPosition?: LegendPosition;
 }
 
 export interface BloodStain {
@@ -134,6 +138,14 @@ export interface MissionLayoutOverrides {
   // in older autosaves/exports; it is simply never read. Don't reuse the
   // name for anything with different semantics.
   legendHeight?: number;
+  // The legend box's rendered px size, set by the free 2-D corner resize.
+  // Wins over legendWidth when present; bounded only by the page margin box
+  // (not the map's edge span). See missionLayout.ts / legend-sizing.md.
+  legendSize?: { w: number; h: number };
+  // Page-relative px top-left of the legend once unsnapped from the map
+  // (free placement; mirrors diagramPosition). Clamped on read to the page
+  // margin box. The legend then reserves no space next to the map.
+  legendFreePosition?: { x: number; y: number };
   diagramPlacement?: 'above' | 'beside' | 'inline';
   // Page-relative px of the required-tiles diagram's top-left corner, once
   // dragged free of the map/legend flow entirely - set together with (and

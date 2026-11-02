@@ -154,6 +154,9 @@ const EPS = 0.01;
  * more hand-mirrored CSS constants for at most 20px of extra travel. */
 const COLUMN_GAP_SAFETY = 8;
 
+/** Min px of a legendSize legend that must still overlap the map's edge span when slid along it. */
+const LEGEND_MIN_OVERLAP = 24;
+
 function clamp(value: number, min: number, max: number): number {
   if (max < min) return min;
   return Math.min(max, Math.max(min, value));
@@ -815,6 +818,17 @@ export interface LayoutResult {
    * recolumns as mapScale changes, matching pre-existing behavior for any
    * mission that has never had its legend individually resized. */
   legendPinned: boolean;
+  /** 'free' once overrides.legendFreePosition is set (and there is a legend): the legend has left the map's
+   * side entirely and reserves NO space in any map-fit/scale computation (the map grows into it). 'attached'
+   * otherwise (including when there is no legend at all). */
+  legendPlacement: 'attached' | 'free';
+  /** overrides.legendFreePosition clamped into the page margin box using the legend's box size (legendWidth x
+   * legendHeight); null unless legendPlacement === 'free'. Same clamp convention as mapPosition/diagramPosition. */
+  legendFreePosition: { x: number; y: number } | null;
+  /** The explicit legend box size in force (overrides.legendSize clamped to [min, margin box]); non-null ONLY
+   * when overrides.legendSize is set and there is a legend. legendWidth/legendHeight equal it exactly. The
+   * renderer passes it as TokenLegendBox's explicit box size. */
+  legendBoxSize: { w: number; h: number } | null;
   /** 'free' once overrides.mapPosition is set - the map(+legend) block has
    * left .mission-map-section's flow entirely, mirroring diagramPlacement
    * 'free' exactly. MissionPage renders it inside an absolutely-positioned
@@ -1079,7 +1093,28 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // legendHeight is dropped from this condition entirely (see
   // types.ts's own note on that field) - a lone stale `legendHeight`
   // override left over from before "always hug" no longer pins anything.
-  const legendPinned = hasLegend && overrides.legendWidth != null;
+  // Free legend (overrides.legendFreePosition): unsnapped from the map, so it has NO footprint in any
+  // scan/block computation below (`attachedLegend` replaces `hasLegend` there) - the map grows into its space.
+  // Its box size is still resolved (for the result) from page-sized limits, never the map's.
+  const legendFree = hasLegend && overrides.legendFreePosition != null;
+  const attachedLegend = hasLegend && !legendFree;
+  // Free 2-D legend resize (overrides.legendSize): bounded only by the page margin box, not the edge span.
+  const legendMinBoxW = Math.min(legendIsSide ? MIN_SIDE_LEGEND_WIDTH : MIN_H_LEGEND_WIDTH, marginBoxWidth);
+  const legendMinBoxH = Math.min(
+    legendIsSide ? ITEM_ROW_HEIGHT : ITEM_ROW_HEIGHT + LEGEND_CHROME_HEIGHT,
+    marginBoxHeight,
+  );
+  const legendBoxSize: { w: number; h: number } | null =
+    hasLegend && overrides.legendSize != null
+      ? {
+          w: clamp(overrides.legendSize.w, legendMinBoxW, marginBoxWidth),
+          h: clamp(overrides.legendSize.h, legendMinBoxH, marginBoxHeight),
+        }
+      : null;
+  // Flag reported to callers (the legend is a fixed box that doesn't track mapScale).
+  const legendPinned = hasLegend && (overrides.legendWidth != null || legendBoxSize != null);
+  // Pinned AND actually taking part in the map's layout.
+  const legendPinnedAttached = legendPinned && attachedLegend;
   const legendPageAlong = legendIsSide ? H : W;
   // The pinned footprint collapses to a single resolveLegendGrid call now -
   // the old height-known/width-missing back-derivation (the colsH-mirror
@@ -1141,6 +1176,17 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // map" is the user's own explicit ask for that axis.
   function fillPinnedLegendBox(): LegendBox {
     if (entryCount === 0) return { columns: 0, rows: 0, width: 0, height: 0 };
+    if (legendBoxSize) {
+      // The scan footprint of a legendSize box: exact size, except the ALONG axis is capped at the page's
+      // budget (same crush-prevention as below) - the RENDERED box is never capped by it.
+      const cols = resolveLegendGrid(entryCount, legendPageAlong, legendIsSide, legendBoxSize.w);
+      return {
+        columns: cols.columns,
+        rows: cols.rows,
+        width: legendIsSide ? legendBoxSize.w : Math.min(legendBoxSize.w, legendPageAlong),
+        height: legendIsSide ? Math.min(legendBoxSize.h, legendPageAlong) : legendBoxSize.h,
+      };
+    }
     const grid = resolveLegendGrid(entryCount, legendPageAlong, legendIsSide, overrides.legendWidth!);
     return {
       columns: grid.columns,
@@ -1149,7 +1195,7 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
       height: legendIsSide ? Math.min(grid.height, legendPageAlong) : grid.height,
     };
   }
-  const pinnedLegendBox: LegendBox | null = legendPinned ? fillPinnedLegendBox() : null;
+  const pinnedLegendBox: LegendBox | null = legendPinnedAttached ? fillPinnedLegendBox() : null;
 
   // MAP-SIDE OF THE INVARIANT (new: "the map may never be dragged shorter
   // than the legend on that axis"). `pinnedAlong` is the along-axis extent a
@@ -1171,7 +1217,8 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // guaranteed no-op below (legendFloorScale 0 never raises sFloor above
   // sMin/whatever maxMapScale already allows).
   const pinnedAlong = pinnedLegendBox ? (legendIsSide ? pinnedLegendBox.height : pinnedLegendBox.width) : 0;
-  const legendFloorScale = pinnedAlong > 0 ? pinnedAlong / alongSpanNative : 0;
+  // A legendSize legend may overhang the map's span (no edge-span cap), so it forces no floor on the map.
+  const legendFloorScale = pinnedAlong > 0 && !legendBoxSize ? pinnedAlong / alongSpanNative : 0;
 
   const sMin = Math.min(1, MIN_MAP_RENDER_SIZE / Math.max(nativeW, nativeH));
   // No upper cap at native resolution (1) - a small map should be allowed
@@ -1245,18 +1292,18 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     let width = mapW + besideExtra;
     let height = mapH;
 
-    if (hasLegend) {
+    if (attachedLegend) {
       if (legendIsSide) {
         const awayRoom = widthBudget - mapW - MAP_LEGEND_GAP - besideExtra;
-        const legend = legendPinned
-          ? pinnedLegendBox!
+        const legend = pinnedLegendBox
+          ? pinnedLegendBox
           : fitLegend(entryCount, alongSpanNative * s, nativeH * s, budget, awayRoom, true, allowPageEscalation).box;
         width = mapW + MAP_LEGEND_GAP + legend.width + besideExtra;
         height = Math.max(mapH, legend.height);
       } else {
         const awayRoom = budget - mapH - MAP_LEGEND_GAP - (placement === 'above' ? diagH + MAP_LEGEND_GAP : 0);
-        const legend = legendPinned
-          ? pinnedLegendBox!
+        const legend = pinnedLegendBox
+          ? pinnedLegendBox
           : fitLegend(entryCount, alongSpanNative * s, nativeW * s, widthBudget, awayRoom, false, allowPageEscalation).box;
         width = mapW + besideExtra;
         height = mapH + MAP_LEGEND_GAP + legend.height;
@@ -1553,7 +1600,13 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   let legendMinHeight = 0;
   let legendMaxHeightBound = 0;
 
-  if (hasLegend) {
+  if (hasLegend && (legendBoxSize || legendFree)) {
+    // Loose bounds (legendSize / free legend): only the page margin box limits the box, on both axes.
+    legendMinWidth = legendMinBoxW;
+    legendMaxWidthBound = marginBoxWidth;
+    legendMinHeight = legendMinBoxH;
+    legendMaxHeightBound = marginBoxHeight;
+  } else if (hasLegend) {
     if (legendIsSide) {
       legendMaxHeightBound = legendAlongCap;
       legendMinHeight = Math.min(ITEM_ROW_HEIGHT, legendMaxHeightBound);
@@ -1604,14 +1657,19 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   const wantW = hasLegend && overrides.legendWidth != null ? clamp(overrides.legendWidth, legendMinWidth, legendMaxWidthBound) : null;
 
   const grid = hasLegend
-    ? resolveLegendGrid(entryCount, legendAlongCap, legendIsSide, wantW)
+    ? resolveLegendGrid(
+        entryCount,
+        legendFree || legendBoxSize ? legendPageAlong : legendAlongCap,
+        legendIsSide,
+        legendBoxSize ? legendBoxSize.w : wantW,
+      )
     : { columns: 0, rows: 0, width: 0, height: 0 };
   const legendColumns = grid.columns;
-  const legendHeight = grid.height;
+  const legendHeight = legendBoxSize ? legendBoxSize.h : grid.height;
   // Always `grid.width` now, never `undefined` - see this field's own doc
   // comment on LayoutResult for why the old un-overridden-SIDE-legend
   // exception no longer applies.
-  const legendWidth: number = grid.width;
+  const legendWidth: number = legendBoxSize ? legendBoxSize.w : grid.width;
 
   // How far the legend can slide along the map's edge it's attached to
   // (MissionLayoutEditor's legend move handle) - measured from the
@@ -1636,8 +1694,16 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // can never feed back into sizing (legendHeight/legendWidth/legendColumns
   // above are already fixed by this point), so this stays loop-safe.
   const clampAlong = hasLegend ? (input.measuredLegendAlong ?? renderedAlong) : renderedAlong;
-  const legendAlongOffsetMin = hasLegend ? spanStart : 0;
-  const legendAlongOffsetMax = hasLegend ? Math.max(spanStart, spanStart + spanLen - clampAlong) : 0;
+  // A legendSize legend (attached) may overhang the map's span at either end, as long as LEGEND_MIN_OVERLAP px
+  // of it still overlaps the span; its real size is exact, so no measurement is needed.
+  const legendOverhang = attachedLegend && legendBoxSize != null;
+  const overlap = Math.min(LEGEND_MIN_OVERLAP, renderedAlong, spanLen);
+  const legendAlongOffsetMin = hasLegend ? (legendOverhang ? spanStart - renderedAlong + overlap : spanStart) : 0;
+  const legendAlongOffsetMax = hasLegend
+    ? legendOverhang
+      ? spanStart + spanLen - overlap
+      : Math.max(spanStart, spanStart + spanLen - clampAlong)
+    : 0;
   const legendAlongOffset = hasLegend
     ? clamp(overrides.legendAlongOffset ?? spanStart, legendAlongOffsetMin, legendAlongOffsetMax)
     : 0;
@@ -1653,17 +1719,22 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   let blockWidth: number;
   let blockHeight: number;
   if (legendIsSide) {
-    blockWidth = mapW + besideExtra + (hasLegend ? MAP_LEGEND_GAP + legendWidth : 0);
+    blockWidth = mapW + besideExtra + (attachedLegend ? MAP_LEGEND_GAP + legendWidth : 0);
     // .map-and-legend uses align-items: flex-start (print.css), so the row's
     // real rendered height is whichever of the two is taller, not the map's
     // alone - matters more now that a PINNED legend can hold a fixed height
     // that no longer shrinks alongside the map (see evaluate()'s own use of
     // pinnedLegendBox above, which already sizes height this same way for
     // the scale-scan itself).
-    blockHeight = hasLegend ? Math.max(mapH, legendHeight) : mapH;
+    blockHeight = attachedLegend
+      ? Math.max(mapH, legendOverhang ? legendAlongOffset + legendHeight : legendHeight)
+      : mapH;
   } else {
-    blockWidth = Math.max(mapW + besideExtra, hasLegend ? legendWidth : 0);
-    blockHeight = mapH + (hasLegend ? MAP_LEGEND_GAP + legendHeight : 0);
+    blockWidth = Math.max(
+      mapW + besideExtra,
+      attachedLegend ? (legendOverhang ? legendAlongOffset + legendWidth : legendWidth) : 0,
+    );
+    blockHeight = mapH + (attachedLegend ? MAP_LEGEND_GAP + legendHeight : 0);
   }
   // 'above' is its own block outside .map-and-legend entirely (rendered
   // before it in .mission-map-section - see MissionPage), already excluded
@@ -1772,7 +1843,7 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // the map (blockWidth = max of the two), which is exactly the case the
   // whole-block fallback got wrong.
   const elements: BlockElement[] = [];
-  if (legendIsSide && hasLegend) {
+  if (legendIsSide && attachedLegend) {
     const renderedLegendWidth = legendWidth;
     if (legendPosition === 'right') {
       elements.push({ relLeft: 0, relRight: mapW, topOffset: 0 });
@@ -1791,10 +1862,10 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
         topOffset: 0,
       });
     }
-  } else if (legendPosition === 'top' && hasLegend) {
+  } else if (legendPosition === 'top' && attachedLegend) {
     elements.push({ relLeft: legendAlongOffset, relRight: legendAlongOffset + renderedAlong, topOffset: 0 });
     elements.push({ relLeft: 0, relRight: mapW + besideExtra, topOffset: legendHeight + MAP_LEGEND_GAP });
-  } else if (legendPosition === 'bottom' && hasLegend) {
+  } else if (legendPosition === 'bottom' && attachedLegend) {
     elements.push({ relLeft: 0, relRight: mapW + besideExtra, topOffset: 0 });
     elements.push({ relLeft: legendAlongOffset, relRight: legendAlongOffset + renderedAlong, topOffset: mapH + MAP_LEGEND_GAP });
   } else {
@@ -1883,6 +1954,17 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   }
   const mapPlacement: 'flow' | 'free' = mapPosition ? 'free' : 'flow';
 
+  // Free legend: clamp into the margin box using its own box size (clamp() min-wins when inverted).
+  let legendFreePosition: { x: number; y: number } | null = null;
+  if (legendFree) {
+    const maxX = Math.max(marginBox.left, marginBox.right - legendWidth);
+    const maxY = Math.max(marginBox.top, marginBox.bottom - legendHeight);
+    legendFreePosition = {
+      x: clamp(overrides.legendFreePosition!.x, marginBox.left, maxX),
+      y: clamp(overrides.legendFreePosition!.y, marginBox.top, maxY),
+    };
+  }
+
   return {
     mapScale,
     mapWidth: Math.round(mapW),
@@ -1910,6 +1992,9 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     mapOffsetYMax,
     mapOffsetYMin,
     legendPinned,
+    legendPlacement: legendFree ? 'free' : 'attached',
+    legendFreePosition,
+    legendBoxSize,
     blockFreeSpace,
     mapPlacement,
     mapPosition,

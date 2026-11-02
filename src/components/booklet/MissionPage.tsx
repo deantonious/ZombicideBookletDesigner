@@ -4,7 +4,7 @@ import { Page } from './Page';
 import { SideStrip } from './SideStrip';
 import { TileDiagramView } from './TileDiagramView';
 import { MapDiagramView } from './MapDiagramView';
-import { TokenLegendBox } from './TokenLegendBox';
+import { MapLegendBlock, FreeLegend } from './MapLegendBlock';
 import { BloodStainOverlay } from './BloodStainOverlay';
 import { StainSelectionHandles } from './StainSelectionHandles';
 import { ArtworkOverlay } from './ArtworkOverlay';
@@ -346,6 +346,7 @@ export function MissionPage({
       hasLegend,
       hasDiagram,
       legalSides,
+      mapId: null,
     });
 
   // Add-mode/selection is shared app-wide (one floating toolbar, not one
@@ -418,12 +419,8 @@ export function MissionPage({
       ? (artworks.find((a) => a.id === selectedArtwork.artworkId) ?? null)
       : null;
 
-  // The map(+legend) block's own contents, identical whether rendered
-  // in-flow (inside .mission-map-section) or free (inside the absolutely-
-  // positioned .map-and-legend-free, a sibling of <main> - see the two
-  // `.map-and-legend` render sites below) - factored out once so the two
-  // branches can never drift apart from each other.
-  const mapAndLegendChildren = (
+  // The map itself (plus the 'beside' diagram row); the attached legend is added by MapLegendBlock.
+  const mapNode = (
     <>
       {layout.diagramPlacement === 'beside' ? (
         <div className="map-row">
@@ -454,18 +451,9 @@ export function MissionPage({
           campaignGame={campaignGame}
         />
       )}
-      {hasLegend && (
-        <TokenLegendBox
-          tokens={mission.map.tokens}
-          sectors={mission.map.sectors}
-          position={legendPosition}
-          columns={layout.legendColumns}
-          alongOffset={layout.legendAlongOffset}
-          editHandles={legendEditHandles}
-        />
-      )}
     </>
   );
+  const blockProps = { layout, legendPosition, hasLegend, map: mission.map, mapNode, legendEditHandles };
 
   // The map section (diagram above + map/legend), rendered either under the
   // text columns on the mission page or alone on the map page.
@@ -481,23 +469,12 @@ export function MissionPage({
           onMovePointerDown={onDiagramMovePointerDown}
         />
       )}
-      {/* Rendered in-flow (inside .mission-map-section, positioned via
-              the mapOffsetX/mapOffsetY margin - see the 'free' branch
-              below `</main>` for the alternative) whenever
-              layout.mapPlacement is 'flow' - today's only behavior for any
-              mission that has never had its map dragged fully free. */}
-      {layout.mapPlacement === 'flow' && (
-        <div
-          className={`map-and-legend pos-${legendPosition}`}
-          style={{
-            marginLeft: layout.mapOffsetX,
-            marginRight: 'auto',
-            marginTop: 10 + layout.mapOffsetY,
-          }}
-        >
-          {mapAndLegendChildren}
-        </div>
-      )}
+      {/* In-flow whenever layout.mapPlacement is 'flow'; the 'free' counterpart is in mapPageExtras. */}
+      <MapLegendBlock
+        placement="flow"
+        {...blockProps}
+        flowStyle={{ marginLeft: layout.mapOffsetX, marginRight: 'auto', marginTop: 10 + layout.mapOffsetY }}
+      />
     </div>
   );
 
@@ -519,11 +496,8 @@ export function MissionPage({
             EXACTLY ONE of the two branches (flow above, free here) - never
             both, and never neither, since layout.mapPlacement is always
             exactly one of 'flow'/'free'. */}
-      {layout.mapPlacement === 'free' && layout.mapPosition && (
-        <div className="map-and-legend-free" style={{ left: layout.mapPosition.x, top: layout.mapPosition.y }}>
-          <div className={`map-and-legend pos-${legendPosition}`}>{mapAndLegendChildren}</div>
-        </div>
-      )}
+      <MapLegendBlock placement="free" {...blockProps} />
+      <FreeLegend layout={layout} hasLegend={hasLegend} map={mission.map} legendEditHandles={legendEditHandles} />
 
       {layout.diagramPlacement === 'free' && layout.diagramPosition && (
         <div

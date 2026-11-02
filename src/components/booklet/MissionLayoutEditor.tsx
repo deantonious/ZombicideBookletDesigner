@@ -1,6 +1,7 @@
 import { useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import type { LegendPosition } from '../../data/types';
+import { MAP_LEGEND_GAP } from './missionLayout';
 import { TILE_DIAGRAM_CHIP_PX, type EdgeSpan, type MapSide } from '../map/tileDiagram';
 import type { LayoutInput, LayoutResult } from './missionLayout';
 
@@ -13,6 +14,27 @@ import type { LayoutInput, LayoutResult } from './missionLayout';
 const ZONE_THICKNESS = 56;
 const ZONE_GAP = 10;
 
+/** How far past a side's band (legend thickness + this) the pointer may stray before the legend unsnaps. */
+const SNAP_DISTANCE = 60;
+/** Another side must beat the current target's pointer distance by this much to take over (anti-flicker). */
+const SWITCH_HYSTERESIS = 24;
+
+/** All four corners carry a legend resize grip, attached or free. */
+const LEGEND_RESIZE_CORNERS: readonly Corner[] = ['tl', 'tr', 'bl', 'br'];
+
+type LegendTarget = LegendSide | 'free';
+
+const OPPOSITE_SIDE: Record<LegendSide, LegendSide> = {
+  left: 'right',
+  right: 'left',
+  top: 'bottom',
+  bottom: 'top',
+};
+
+function isHorizontalSide(side: LegendSide): boolean {
+  return side === 'top' || side === 'bottom';
+}
+
 type LegendSide = Exclude<LegendPosition, 'auto'>;
 
 /** One of the four corners a resize handle can be grabbed from. */
@@ -20,70 +42,17 @@ type Corner = 'tl' | 'tr' | 'bl' | 'br';
 
 /** The corner diagonally opposite a given one - the map-resize anchor is
  * always the corner the user did NOT grab (see handleMapResizePointerDown). */
-const OPPOSITE_CORNER: Record<Corner, Corner> = { tl: 'br', tr: 'bl', bl: 'tr', br: 'tl' };
+const OPPOSITE_CORNER: Record<Corner, Corner> = {
+  tl: 'br',
+  tr: 'bl',
+  bl: 'tr',
+  br: 'tl',
+};
 
 /** All four map-resize grips render unconditionally (unlike the legend's
  * two, which depend on legendPosition) - the map can always be grown from
  * any of its own corners regardless of where the legend sits. */
 const MAP_RESIZE_CORNERS: readonly Corner[] = ['tl', 'tr', 'bl', 'br'];
-
-/** Which two corners sit on the edge that faces away from the map for a
- * given legend position - e.g. a right-side legend's far edge is its own
- * right edge, so its two resize grips live at 'tr'/'br'. Mirrors the
- * row/column pos-* symmetry documented in CLAUDE.md's Legend section: the
- * "away edge" is always perpendicular to the map/legend flex-direction. */
-function legendResizeCorners(position: LegendSide): [Corner, Corner] {
-  switch (position) {
-    case 'right':
-      return ['tr', 'br'];
-    case 'left':
-      return ['tl', 'bl'];
-    case 'top':
-      return ['tl', 'tr'];
-    case 'bottom':
-      return ['bl', 'br'];
-  }
-}
-
-/** Of a legend position's two resize corners, the one nearer the along-axis
- * START (the edge legendAlongOffset is measured from - top for a side
- * legend, left for a top/bottom one). Dragging THIS corner grows the legend
- * backward along that axis, which would otherwise silently push the whole
- * box forward (see handleLegendCornerResizePointerDown) unless
- * legendAlongOffset is compensated by the same amount the box grew. The
- * other corner of the pair grows forward, which needs no compensation - the
- * box's start edge never moves. */
-function legendCompensatingCorner(position: LegendSide): Corner {
-  switch (position) {
-    case 'right':
-      return 'tr';
-    case 'left':
-      return 'tl';
-    case 'top':
-      return 'tl';
-    case 'bottom':
-      return 'bl';
-  }
-}
-
-/**
- * Per-corner drag sign for the legend corner-resize handle, feeding the
- * existing `start + (clientNow - clientStart) * sign` formula. `legendWidth`
- * is always the box's real CSS width for EITHER orientation ("always hug"
- * dropped the height axis entirely - see handleLegendCornerResizePointerDown's
- * own doc comment), so this is the only sign function left: for left/right
- * (side) legends the width IS the AWAY axis and its sign is constant for
- * both corners of a pair (both sit on the same left/right edge); for
- * top/bottom legends the width IS the ALONG axis and its sign differs by the
- * pair's left vs. right corner. A `legendSignY` counterpart used to exist
- * alongside this for the now-removed height drag - deleted along with the
- * height write itself, not merely unused.
- */
-function legendSignX(position: LegendSide, corner: Corner): number {
-  if (position === 'left') return -1;
-  if (position === 'right') return 1;
-  return corner === 'tl' || corner === 'bl' ? -1 : 1;
-}
 
 interface Rect {
   left: number;
@@ -99,7 +68,9 @@ interface DropZone<K extends string> {
 
 interface ActiveDrag {
   zones: DropZone<string>[];
-  activeZone: string | null;
+  activeZone: LegendTarget;
+  /** Where the legend would land if released now (page-relative); null when the real legend is the preview. */
+  ghost: Rect | null;
 }
 
 function clamp(value: number, min: number, max: number): number {
@@ -153,29 +124,6 @@ function createFrameThrottled<A extends unknown[]>(fn: (...args: A) => void) {
   };
 }
 
-function pointInRect(x: number, y: number, rect: Rect): boolean {
-  return x >= rect.left && x <= rect.left + rect.width && y >= rect.top && y <= rect.top + rect.height;
-}
-
-function nearestZone<K extends string>(zones: DropZone<K>[], x: number, y: number): DropZone<K> {
-  let best = zones[0];
-  let bestDist = Infinity;
-  for (const zone of zones) {
-    const cx = zone.rect.left + zone.rect.width / 2;
-    const cy = zone.rect.top + zone.rect.height / 2;
-    const dist = Math.hypot(cx - x, cy - y);
-    if (dist < bestDist) {
-      bestDist = dist;
-      best = zone;
-    }
-  }
-  return best;
-}
-
-function pickZone<K extends string>(zones: DropZone<K>[], x: number, y: number): DropZone<K> {
-  return zones.find((zone) => pointInRect(x, y, zone.rect)) ?? nearestZone(zones, x, y);
-}
-
 /** `.map-diagram-scale`'s box, in page-relative coordinates - there's
  * exactly one per page (see MapDiagramView), so this is the one stable
  * reference point every drop zone is measured from. */
@@ -185,7 +133,12 @@ function getMapRect(pageEl: HTMLElement | null): Rect | null {
   if (!mapEl) return null;
   const pageBox = pageEl.getBoundingClientRect();
   const mapBox = mapEl.getBoundingClientRect();
-  return { left: mapBox.left - pageBox.left, top: mapBox.top - pageBox.top, width: mapBox.width, height: mapBox.height };
+  return {
+    left: mapBox.left - pageBox.left,
+    top: mapBox.top - pageBox.top,
+    width: mapBox.width,
+    height: mapBox.height,
+  };
 }
 
 /** One corner of a rect, in whatever coordinate space the rect is already
@@ -199,22 +152,9 @@ function cornerPoint(rect: Rect, corner: Corner): { x: number; y: number } {
 }
 
 /**
- * Each drop zone hugs the attached side's real edge-flush span
- * (missionLayout.ts's edgeSpans, already in SCALED px) instead of the map's
- * full rect, so the preview visibly shows the same along-axis constraint
- * the solver enforces (an irregular map's legend can't run past the tiles
- * that actually reach that edge). pickZone/nearestZone need no change -
- * centroid distance now naturally biases against a side with a tiny span,
- * which is desirable (a sliver of edge-flush tiles is a worse drop target
- * than a side with a long one).
- *
- * Restricted to `legalSides` (tileDiagram.ts's `legalLegendSides`) - a side
- * whose edge-flush span is shorter than one tile (the Western "train car"
- * case) offers no drop zone at all, so pickZone/nearestZone can never snap
- * the legend onto a side resolveLegendPosition itself would never choose.
- * If only one side ends up legal, this still returns a one-element array -
- * the along-slide (handleLegendMovePointerDown) works exactly as before,
- * the drop just never changes which side the legend is attached to.
+ * Drop-zone strips for the legal sides, each hugging that side's edge-flush span (missionLayout.ts's edgeSpans,
+ * already scaled px) so the preview shows the same along-axis constraint the solver enforces. Rebuilt from a
+ * fresh map rect on every pointermove. Sides outside `legalSides` get no zone.
  */
 function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>, legalSides: MapSide[]): DropZone<LegendSide>[] {
   const zones: Record<LegendSide, DropZone<LegendSide>> = {
@@ -277,6 +217,7 @@ function legendZones(mapRect: Rect, spans: Record<MapSide, EdgeSpan>, legalSides
  */
 export function useMissionLayoutEditor({
   missionId,
+  mapId,
   pageRef,
   layout,
   layoutInput,
@@ -286,6 +227,8 @@ export function useMissionLayoutEditor({
   legalSides,
 }: {
   missionId: string;
+  /** null/undefined = the mission's main map, else an ExtraMap id (layout + legend side are per map). */
+  mapId?: string | null;
   pageRef: RefObject<HTMLDivElement | null>;
   layout: LayoutResult;
   layoutInput: LayoutInput;
@@ -307,7 +250,7 @@ export function useMissionLayoutEditor({
   dropZoneOverlay: ReactNode;
 } {
   const updateMissionLayout = useCampaignStore((s) => s.updateMissionLayout);
-  const updateMissionMeta = useCampaignStore((s) => s.updateMissionMeta);
+  const setLegendPosition = useCampaignStore((s) => s.setLegendPosition);
   const [activeDrag, setActiveDrag] = useState<ActiveDrag | null>(null);
 
   // Every drag handler below reads its CLAMP BOUNDS (mapOffsetXMax,
@@ -396,7 +339,12 @@ export function useMissionLayoutEditor({
     target.setPointerCapture(e.pointerId);
     const pageBox = pageEl.getBoundingClientRect();
     const anchor = cornerPoint(
-      { left: pageBox.left + mapRect.left, top: pageBox.top + mapRect.top, width: mapRect.width, height: mapRect.height },
+      {
+        left: pageBox.left + mapRect.left,
+        top: pageBox.top + mapRect.top,
+        width: mapRect.width,
+        height: mapRect.height,
+      },
       OPPOSITE_CORNER[corner],
     );
     const startDist = Math.hypot(e.clientX - anchor.x, e.clientY - anchor.y) || 1;
@@ -441,7 +389,11 @@ export function useMissionLayoutEditor({
     // inline `width` at all any more regardless - the box always hugs its
     // content structurally, so there is no "forces an inline width" failure
     // mode left to avoid in the first place.
-    const pinLegend = hasLegend && layoutInput.overrides.legendWidth == null ? { legendWidth: layout.legendWidth } : null;
+    const ovr = layoutInput.overrides;
+    const pinLegend =
+      hasLegend && ovr.legendWidth == null && ovr.legendSize == null && ovr.legendFreePosition == null
+        ? { legendWidth: layout.legendWidth }
+        : null;
     // FRAME-ONE FLOOR (see missionLayout.ts's pinnedAlong/legendFloorScale/
     // minMapScale): on the very first pointermove, `layoutRef.current` (what
     // `valuesFor` below reads its bounds from) is still the PRE-pin solve -
@@ -466,7 +418,8 @@ export function useMissionLayoutEditor({
     // exactly like today (0 is never > bounds.maxMapScale, so it always
     // takes the Math.max(bounds.minMapScale, 0) branch).
     const nativeSpan = layout.mapScale > 0 ? layout.edgeSpans[legendPosition].length / layout.mapScale : 0;
-    const pinnedFloor = pinLegend && nativeSpan > 0 ? (isSideLegend ? layout.legendHeight : layout.legendWidth) / nativeSpan : 0;
+    const pinnedFloor =
+      pinLegend && nativeSpan > 0 ? (isSideLegend ? layout.legendHeight : layout.legendWidth) / nativeSpan : 0;
     const throttled = createFrameThrottled(
       (patch: {
         mapScale: number;
@@ -474,7 +427,7 @@ export function useMissionLayoutEditor({
         mapOffsetY: number;
         legendWidth?: number;
         legendAlongOffset?: number;
-      }) => updateMissionLayout(missionId, patch),
+      }) => updateMissionLayout(missionId, patch, mapId),
     );
 
     function valuesFor(moveEvent: PointerEvent) {
@@ -518,8 +471,10 @@ export function useMissionLayoutEditor({
       // handleLegendCornerResizePointerDown's own non-compensating corner
       // already relies on).
       const shift = isSideLegend ? startOffsetY - mapOffsetY : startOffsetX - mapOffsetX;
-      if (hasLegend && shift !== 0) {
-        patch.legendAlongOffset = Math.round(clamp(startAlongOffset + shift, bounds.legendAlongOffsetMin, bounds.legendAlongOffsetMax));
+      if (hasLegend && shift !== 0 && layout.legendPlacement !== 'free') {
+        patch.legendAlongOffset = Math.round(
+          clamp(startAlongOffset + shift, bounds.legendAlongOffsetMin, bounds.legendAlongOffsetMax),
+        );
       }
       return patch;
     }
@@ -605,7 +560,7 @@ export function useMissionLayoutEditor({
     const startClientY = e.clientY;
     const pinScale = layoutInput.overrides.mapScale == null ? { mapScale: layout.mapScale } : null;
     const throttled = createFrameThrottled((x: number, y: number) =>
-      updateMissionLayout(missionId, { mapPosition: { x, y }, ...pinScale }),
+      updateMissionLayout(missionId, { mapPosition: { x, y }, ...pinScale }, mapId),
     );
 
     // Deliberately NOT locally clamped to the page's margin box the way
@@ -635,67 +590,25 @@ export function useMissionLayoutEditor({
     window.addEventListener('pointerup', handleUp);
   }
 
+  /** Freezes the map's current scale/offsets (only the ones not already overridden) so a legend change can't
+   * resize or re-centre it. */
+  function pinMapOverrides() {
+    const ov = layoutInput.overrides;
+    const l = layoutRef.current;
+    return {
+      ...(ov.mapScale == null ? { mapScale: l.mapScale } : {}),
+      ...(ov.mapPosition == null && ov.mapOffsetX == null ? { mapOffsetX: l.mapOffsetX } : {}),
+      ...(ov.mapPosition == null && ov.mapOffsetY == null ? { mapOffsetY: l.mapOffsetY } : {}),
+    };
+  }
+
   /**
-   * Diagonal drag setting `legendWidth` alone (see missionLayout.ts's
-   * "always hug" rewrite of `resolveLegendGrid`) - there is no `legendHeight`
-   * write any more, anywhere in this file. The drag picks a COLUMN count
-   * (from the horizontal component of the pointer delta - `legendSignX`
-   * already accounts for which physical direction "wider" is, for either
-   * orientation, since `legendWidth` is always the box's real CSS width
-   * regardless of side vs. top/bottom), and the box then hugs exactly that
-   * grid's content on BOTH axes - the row count, and therefore the
-   * rendered height, simply falls out of `entryCount`/`columns`. **A
-   * purely VERTICAL component of the drag does nothing by itself, for
-   * either orientation** - accepted, deliberate: there is no height input
-   * left to drive with it. The user drags wider/narrower to change the row
-   * count instead (fewer columns -> more rows -> taller; more columns ->
-   * fewer rows -> shorter).
-   *
-   * BOTH corners on whichever edge pair faces away from the map are
-   * draggable (legendResizeCorners) - grabbing either one always grows the
-   * box, but only one of the pair (legendCompensatingCorner) sits nearer
-   * the along-axis START (top for a side legend, left for a top/bottom
-   * one): a width drag that changes the row count can shrink or grow the
-   * box's ALONG-axis extent as a side effect, which would otherwise
-   * silently move that corner's own start edge (since legendAlongOffset
-   * anchors the box's start edge, not whichever corner the user happens to
-   * be dragging), so that corner also writes a compensated
-   * legendAlongOffset in the same store update, shifting the anchored
-   * start edge back by exactly how much the along-axis size changed. The
-   * other corner needs no compensation - its drag direction already agrees
-   * with which way the box's start edge stays fixed, so legendAlongOffset
-   * is left out of that patch entirely (not written as undefined -
-   * updateMissionLayout deletes any key present in the patch even when its
-   * value is undefined, so omitting the key is what "don't touch this"
-   * means here, not passing undefined for it).
-   *
-   * Bounds (`legendMinWidth`/`legendMaxWidthBound`, and the along-offset
-   * clamp) are read live from layoutRef every frame - see its doc comment
-   * above.
-   *
-   * Part C: resizing the LEGEND must not resize or re-centre the MAP. The
-   * pin was previously one-directional (map resize pins the legend, see
-   * pinLegend above) - resizing the legend still (a) shrank an un-overridden
-   * auto mapScale to make room for the now-pinned legend, since evaluate()
-   * (missionLayout.ts) sizes around whatever legend footprint is in force,
-   * and (b) re-centred the map, since an unset overrides.mapOffsetX defaults
-   * to leftoverW / 2 and leftoverW changes the instant the legend's width
-   * changes. `pinMap` below mirrors the existing pinLegend idiom in the
-   * other direction: capture the map's CURRENT mapScale/mapOffsetX/
-   * mapOffsetY once at pointerdown (only for whichever of the three don't
-   * already carry an override - a user who already hand-positioned/sized the
-   * map keeps whatever they set) and spread it into every throttled patch of
-   * this gesture, so the very first frame is already pinned. The post-solve
-   * safety clamps (`mapScale = clamp(overrides.mapScale, sMin, maxMapScale)`,
-   * mapOffsetX clamped to [0, leftoverW] - see solveMissionLayout) are left
-   * exactly as they are: they're the never-produce-an-overflowing-page net,
-   * and the user's "don't resize the map" rule does not override the page
-   * having to stay physically valid - a legend grown enormous enough to
-   * violate that will still, as a last resort, perturb the pinned map rather
-   * than render off the page. Deliberately NOT added to
-   * handleLegendMovePointerDown (the along-slide, below) - legendAlongOffset
-   * feeds no sizing decision at all, and a side-change drop on release
-   * already deliberately resets legendWidth/legendAlongOffset.
+   * 2-D corner resize of the legend box (attached or free): writes `legendSize` {w, h} from the legend's live
+   * rect, bounds read live from layoutRef. The corner opposite the grabbed one stays put: growing left/up
+   * compensates legendAlongOffset (attached) or legendFreePosition (free) by the amount the box grew. An
+   * attached legend's near edge stays flush against the map, so for a side legend the horizontal drag grows the
+   * box away from the map regardless of which side's corner is held. The map is pinned so it doesn't resize or
+   * re-centre. Pointer capture is fine here: nothing remounts when an unsized legend becomes sized.
    */
   function handleLegendCornerResizePointerDown(e: ReactPointerEvent<HTMLSpanElement>, corner: Corner) {
     if (e.button !== 0) return;
@@ -703,101 +616,47 @@ export function useMissionLayoutEditor({
     e.stopPropagation();
     const target = e.currentTarget;
     target.setPointerCapture(e.pointerId);
-    const legendEl = target.closest('.token-legend');
-    const legendRect = legendEl?.getBoundingClientRect();
-    // The TRUE rendered width now (the box always hugs its content, so a
-    // freshly-measured rect and layout.legendWidth already agree except for
-    // the one frame before the very first measurement lands) - falls back to
-    // layout.legendWidth alone, no longer a legendMinWidth chain, since
-    // legendWidth is always a real number now (never undefined - see its own
-    // doc comment on LayoutResult). Re-anchoring from the live rect each
-    // gesture is what lets successive drags re-anchor exactly instead of
-    // drifting from a stale start point.
-    const startWidth = legendRect?.width ?? layout.legendWidth;
-    // Still needed as `startAlongSize` below for a SIDE legend (height is no
-    // longer a drag input, but the compensation math still needs to know
-    // what the along-extent WAS before this drag, to compare against what it
-    // becomes after). layout.legendHeight is always exact now ("always hug"),
-    // so it's a fine fallback for the one frame before legendRect exists.
-    const startHeight = legendRect?.height ?? layout.legendHeight;
+    const startLayout = layoutRef.current;
+    const legendRect = target.closest('.token-legend')?.getBoundingClientRect();
+    const startW = legendRect?.width ?? startLayout.legendWidth;
+    const startH = legendRect?.height ?? startLayout.legendHeight;
     const startX = e.clientX;
-    // Only the horizontal (X) component of the drag is used - see this
-    // function's own doc comment: legendWidth is always the box's real CSS
-    // width for EITHER orientation, so a purely vertical drag has no input
-    // left to feed at all now that there is no legendHeight write.
-    const signX = legendSignX(legendPosition, corner);
-    const isSideLegend = legendPosition === 'left' || legendPosition === 'right';
-    const startAlongSize = isSideLegend ? startHeight : startWidth;
-    const startAlongOffset = layout.legendAlongOffset;
-    const compensates = corner === legendCompensatingCorner(legendPosition);
-    // PIN the map for the whole gesture (see this function's own doc
-    // comment) - only for whatever isn't already manually set, same
-    // never-override-an-existing-override rule pinLegend (above) follows.
-    const pinMap = {
-      ...(layoutInput.overrides.mapScale == null ? { mapScale: layout.mapScale } : {}),
-      ...(layoutInput.overrides.mapOffsetX == null ? { mapOffsetX: layout.mapOffsetX } : {}),
-      ...(layoutInput.overrides.mapOffsetY == null ? { mapOffsetY: layout.mapOffsetY } : {}),
-    };
-    const throttled = createFrameThrottled(
-      (patch: {
-        legendWidth: number;
-        legendAlongOffset?: number;
-        mapScale?: number;
-        mapOffsetX?: number;
-        mapOffsetY?: number;
-      }) => updateMissionLayout(missionId, patch),
+    const startY = e.clientY;
+    const sx = corner === 'tl' || corner === 'bl' ? -1 : 1;
+    const sy = corner === 'tl' || corner === 'tr' ? -1 : 1;
+    const isFree = startLayout.legendPlacement === 'free' && startLayout.legendFreePosition != null;
+    const startFreePos = startLayout.legendFreePosition;
+    const startAlongOffset = startLayout.legendAlongOffset;
+    const horizontal = isHorizontalSide(legendPosition);
+    const pins = pinMapOverrides();
+    const throttled = createFrameThrottled((patch: Record<string, unknown>) =>
+      updateMissionLayout(missionId, patch, mapId),
     );
 
-    function valuesFor(moveEvent: PointerEvent): {
-      legendWidth: number;
-      legendAlongOffset?: number;
-      mapScale?: number;
-      mapOffsetX?: number;
-      mapOffsetY?: number;
-    } {
-      const bounds = layoutRef.current;
-      const width = Math.round(
-        clamp(startWidth + (moveEvent.clientX - startX) * signX, bounds.legendMinWidth, bounds.legendMaxWidthBound),
+    function valuesFor(moveEvent: PointerEvent) {
+      const b = layoutRef.current;
+      const w = Math.round(
+        clamp(
+          startW + (moveEvent.clientX - startX) * sx,
+          Math.min(b.legendMinWidth, startW),
+          Math.max(b.legendMaxWidthBound, startW),
+        ),
       );
-      const patch: {
-        legendWidth: number;
-        legendAlongOffset?: number;
-        mapScale?: number;
-        mapOffsetX?: number;
-        mapOffsetY?: number;
-      } = {
-        ...pinMap,
-        legendWidth: width,
-      };
-      if (compensates) {
-        // Compensate by how much the legend's RENDERED along-size actually
-        // changed as a SIDE EFFECT of the width/column change, not a
-        // requested along-size delta (there is none any more - see this
-        // function's own doc comment). The box always hugs its content now
-        // ("always hug, both axes"), so the along-extent (height for a side
-        // legend, width for a horizontal one) can only change when the width
-        // drag actually crosses a column-count boundary - re-measuring here
-        // (rather than trying to predict the new row count inline) is what
-        // stays correct across that snap without duplicating
-        // resolveLegendGrid's own column math in this file. Re-measuring
-        // legendEl here means this read reflects the previous frame's solve
-        // (one frame lagged, same as every other layoutRef-derived bound in
-        // this file), which is fine: it converges the same way.
-        const rect = legendEl?.getBoundingClientRect();
-        // Fallback (rect unavailable, e.g. the very first frame before this
-        // gesture's legendEl is found): for a horizontal legend `width` IS
-        // the along axis, so the just-requested value is the best available
-        // guess; a side legend no longer has any requested along value at
-        // all (height isn't dragged), so "no change yet" (startAlongSize) is
-        // the only honest fallback there.
-        const renderedAlong = rect ? (isSideLegend ? rect.height : rect.width) : isSideLegend ? startAlongSize : width;
-        patch.legendAlongOffset = Math.round(
-          clamp(
-            startAlongOffset - (renderedAlong - startAlongSize),
-            bounds.legendAlongOffsetMin,
-            bounds.legendAlongOffsetMax,
-          ),
-        );
+      const h = Math.round(
+        clamp(
+          startH + (moveEvent.clientY - startY) * sy,
+          Math.min(b.legendMinHeight, startH),
+          Math.max(b.legendMaxHeightBound, startH),
+        ),
+      );
+      const patch: Record<string, unknown> = { ...pins, legendSize: { w, h } };
+      if (isFree && startFreePos) {
+        patch.legendFreePosition = {
+          x: sx < 0 ? startFreePos.x - (w - startW) : startFreePos.x,
+          y: sy < 0 ? startFreePos.y - (h - startH) : startFreePos.y,
+        };
+      } else if (horizontal ? sx < 0 : sy < 0) {
+        patch.legendAlongOffset = Math.round(startAlongOffset - (horizontal ? w - startW : h - startH));
       }
       return patch;
     }
@@ -815,96 +674,214 @@ export function useMissionLayoutEditor({
   }
 
   /**
-   * Combines the legend's two "move" behaviors into one center-icon drag:
-   * dropping near a different side's zone still snaps legendPosition there
-   * on release (same drop-zone mechanic as before), but as long as the
-   * pointer stays near the CURRENT side, the along-axis component of the
-   * drag instead live-writes legendAlongOffset (missionLayout.ts) - sliding
-   * the legend along whichever edge of the map it's already attached to
-   * (vertically for a side legend, horizontally for a top/bottom one).
-   * legendAlongOffset resets to undefined the moment the side actually
-   * changes on release, since a value measured along the old axis has no
-   * valid meaning on the new one.
+   * Move / re-attach / unsnap the legend with one drag. The target is decided from the POINTER relative to the
+   * map's current rect (not zone centroids): each legal side scores the pointer's distance beyond its edge
+   * (negative inside the map) and the legend targets the best side whose band (legend thickness + SNAP_DISTANCE)
+   * the pointer is in, with SWITCH_HYSTERESIS to avoid flicker; outside every band the target is 'free'.
+   * - Target = where the legend started (its own side, or free): the real legend follows live (along-offset
+   *   slide / free position).
+   * - Any other target: nothing is written mid-drag; a dashed ghost previews the landing spot and the drop writes
+   *   once (side + along offset from the ghost, or legendFreePosition), pinning the map so it doesn't jump.
+   * - A press-release without movement changes nothing.
+   * Window listeners, no pointer capture: the legend remounts into a different wrapper when it goes free or
+   * attached (same gotcha as handleMapMovePointerDown).
    */
   function handleLegendMovePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {
     if (e.button !== 0) return;
     e.preventDefault();
     e.stopPropagation();
-    const target = e.currentTarget;
     const pageEl = pageRef.current;
-    const mapRect = getMapRect(pageEl);
-    if (!pageEl || !mapRect) return;
-    target.setPointerCapture(e.pointerId);
-    const pageBox = pageEl.getBoundingClientRect();
-    const zones = legendZones(mapRect, layout.edgeSpans, legalSides);
-    setActiveDrag({ zones, activeZone: legendPosition });
-
-    const isHorizontal = legendPosition === 'top' || legendPosition === 'bottom';
-    const startAlongOffset = layout.legendAlongOffset;
+    const legendEl = e.currentTarget.closest('.token-legend');
+    if (!pageEl || !legendEl || !getMapRect(pageEl)) return;
+    const startLayout = layoutRef.current;
+    const startSide: LegendSide | null = startLayout.legendPlacement === 'free' ? null : legendPosition;
+    const startTarget: LegendTarget = startSide ?? 'free';
+    const lb = legendEl.getBoundingClientRect();
+    const startW = lb.width;
+    const startH = lb.height;
+    const grabFx = startW > 0 ? (e.clientX - lb.left) / startW : 0.5;
+    const grabFy = startH > 0 ? (e.clientY - lb.top) / startH : 0.5;
+    const startHorizontal = startSide ? isHorizontalSide(startSide) : startW > startH;
     const startClientX = e.clientX;
     const startClientY = e.clientY;
-    // layout.legendAlongOffsetMax is now itself derived from a real DOM
-    // measurement (MissionPage's useMeasuredLegendAlong feeds
-    // missionLayout.ts's `measuredLegendAlong`, see that field's own doc
-    // comment) rather than the solver's deliberately-conservative SIZING
-    // estimate (ITEM_ROW_HEIGHT etc. - still used for map-fit purposes, see
-    // missionLayout.ts's LEGEND_CHROME_HEIGHT comment), so it should already
-    // reach the map's own bottom/right edge without any extra help here.
-    // This local re-derivation (matching handleLegendCornerResizePointerDown's
-    // own getBoundingClientRect() use) is kept as a belt-and-braces
-    // fallback only - it stays correct even for the one render before
-    // useMeasuredLegendAlong's first measurement has landed, or the rare
-    // case the legend element can't be found mid-remount (which falls back
-    // to layout.legendAlongOffsetMax directly, below).
-    const legendRect = target.closest('.token-legend')?.getBoundingClientRect();
-    const realAlong = legendRect ? (isHorizontal ? legendRect.width : legendRect.height) : 0;
-    const throttled = createFrameThrottled((alongOffset: number) =>
-      updateMissionLayout(missionId, { legendAlongOffset: alongOffset }),
-    );
+    const startAlongOffset = startLayout.legendAlongOffset;
+    const hadBoxSize = startLayout.legendBoxSize;
+    const pins = pinMapOverrides();
+    const sides = [...new Set<LegendSide>([...(startSide ? [startSide] : []), ...(legalSides as LegendSide[])])];
+    let target: LegendTarget = startTarget;
+    let moved = false;
+    const throttled = createFrameThrottled((patch: Record<string, unknown>) => {
+      if (target === startTarget) updateMissionLayout(missionId, patch, mapId);
+    });
 
-    // alongMin/alongMax are recomputed here (live from layoutRef) rather
-    // than once at pointerdown, same reasoning as every other bound in this
-    // file (see layoutRef's doc comment) - only realAlong (the one-time DOM
-    // measurement above) stays fixed for the whole gesture.
-    function alongOffsetFor(moveEvent: PointerEvent): number {
-      const bounds = layoutRef.current;
-      const alongMin = bounds.legendAlongOffsetMin;
-      const alongMax =
-        realAlong > 0 ? Math.max(alongMin, alongMin + bounds.legendAlongExtent - realAlong) : bounds.legendAlongOffsetMax;
-      const delta = isHorizontal ? moveEvent.clientX - startClientX : moveEvent.clientY - startClientY;
-      return Math.round(clamp(startAlongOffset + delta, alongMin, alongMax));
+    /** Legend box dimensions if it lands on `t` (w/h swap when the orientation changes). */
+    function dimsFor(t: LegendTarget) {
+      const horizontal = t === 'free' ? startHorizontal : isHorizontalSide(t);
+      return horizontal === startHorizontal ? { w: startW, h: startH } : { w: startH, h: startW };
     }
+
+    function evaluate(ev: PointerEvent) {
+      const el = pageRef.current;
+      const mr = el ? getMapRect(el) : null;
+      if (!el || !mr) return null;
+      const pb = el.getBoundingClientRect();
+      const px = ev.clientX - pb.left;
+      const py = ev.clientY - pb.top;
+      const right = mr.left + mr.width;
+      const bottom = mr.top + mr.height;
+      const dist: Record<LegendSide, number> = {
+        right: px - right,
+        left: mr.left - px,
+        bottom: py - bottom,
+        top: mr.top - py,
+      };
+      const inBand = sides.filter((s) => {
+        const d = dimsFor(s);
+        const horizontal = isHorizontalSide(s);
+        const alongOutside = horizontal ? Math.max(0, mr.left - px, px - right) : Math.max(0, mr.top - py, py - bottom);
+        // The pointer must not be beyond the map's opposite edge either (far on the wrong side of the map).
+        if (dist[OPPOSITE_SIDE[s]] > 0) return false;
+        return (
+          dist[s] <= (horizontal ? d.h : d.w) + SNAP_DISTANCE &&
+          alongOutside <= SNAP_DISTANCE + (s === startSide ? (horizontal ? d.w : d.h) : 0)
+        );
+      });
+      let next: LegendTarget = 'free';
+      if (inBand.length > 0) {
+        const best = inBand.reduce((a, c) => (dist[c] > dist[a] ? c : a));
+        next =
+          target !== 'free' && inBand.includes(target) && dist[best] <= dist[target] + SWITCH_HYSTERESIS
+            ? target
+            : best;
+      }
+      const d = dimsFor(next);
+      const gx = grabFx * d.w;
+      const gy = grabFy * d.h;
+      let ghost: Rect;
+      if (next === 'free') ghost = { left: px - gx, top: py - gy, width: d.w, height: d.h };
+      else if (next === 'right')
+        ghost = {
+          left: right + MAP_LEGEND_GAP,
+          top: py - gy,
+          width: d.w,
+          height: d.h,
+        };
+      else if (next === 'left')
+        ghost = {
+          left: mr.left - MAP_LEGEND_GAP - d.w,
+          top: py - gy,
+          width: d.w,
+          height: d.h,
+        };
+      else if (next === 'bottom')
+        ghost = {
+          left: px - gx,
+          top: bottom + MAP_LEGEND_GAP,
+          width: d.w,
+          height: d.h,
+        };
+      else
+        ghost = {
+          left: px - gx,
+          top: mr.top - MAP_LEGEND_GAP - d.h,
+          width: d.w,
+          height: d.h,
+        };
+      return { next, ghost, mapRect: mr, px, py, gx, gy };
+    }
+
+    /** The live (non-ghost) write for the start target: along slide, or free-position follow. */
+    function liveValuesFor(ev: PointerEvent, info: { px: number; py: number; gx: number; gy: number }) {
+      if (startSide) {
+        const b = layoutRef.current;
+        const delta = isHorizontalSide(startSide) ? ev.clientX - startClientX : ev.clientY - startClientY;
+        return {
+          legendAlongOffset: Math.round(
+            clamp(startAlongOffset + delta, b.legendAlongOffsetMin, b.legendAlongOffsetMax),
+          ),
+        };
+      }
+      return {
+        legendFreePosition: {
+          x: Math.round(info.px - info.gx),
+          y: Math.round(info.py - info.gy),
+        },
+      };
+    }
+
     function handleMove(moveEvent: PointerEvent) {
-      const x = moveEvent.clientX - pageBox.left;
-      const y = moveEvent.clientY - pageBox.top;
-      setActiveDrag({ zones, activeZone: pickZone(zones, x, y).kind });
-      throttled.call(alongOffsetFor(moveEvent));
+      if (!moved && Math.hypot(moveEvent.clientX - startClientX, moveEvent.clientY - startClientY) < 3) return;
+      moved = true;
+      const info = evaluate(moveEvent);
+      if (!info) return;
+      target = info.next;
+      const live = target === startTarget;
+      setActiveDrag({
+        zones: legendZones(info.mapRect, layoutRef.current.edgeSpans, legalSides),
+        activeZone: target,
+        ghost: live ? null : info.ghost,
+      });
+      if (live) throttled.call(liveValuesFor(moveEvent, info));
     }
     function handleUp(upEvent: PointerEvent) {
-      const x = upEvent.clientX - pageBox.left;
-      const y = upEvent.clientY - pageBox.top;
-      const zone = pickZone(zones, x, y);
-      throttled.flush(alongOffsetFor(upEvent));
-      if (zone.kind !== legendPosition) {
-        updateMissionMeta(missionId, { legendPosition: zone.kind });
-        // A width/height measured on the old side's axis is meaningless on
-        // the new one - a side legend's width and a horizontal legend's
-        // width mean different things (COLUMN_WIDTH-based vs.
-        // H_LEGEND_ITEM-based), and under the new hard along-axis cap a
-        // stale override could actively overflow the new side's span
-        // instead of just looking a little off. legendAlongOffset resets
-        // for the same reason: it's measured from the newly-attached
-        // side's own span start, which the old side's offset has no
-        // relationship to.
-        updateMissionLayout(missionId, { legendAlongOffset: undefined, legendWidth: undefined, legendHeight: undefined });
-      }
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
       setActiveDrag(null);
-      target.removeEventListener('pointermove', handleMove);
-      target.removeEventListener('pointerup', handleUp);
-      target.releasePointerCapture(e.pointerId);
+      if (!moved) return;
+      const info = evaluate(upEvent);
+      if (!info) return;
+      target = info.next;
+      if (target === startTarget) {
+        throttled.flush(liveValuesFor(upEvent, info));
+        return;
+      }
+      const { ghost, mapRect } = info;
+      if (target === 'free') {
+        updateMissionLayout(
+          missionId,
+          {
+            legendFreePosition: {
+              x: Math.round(ghost.left),
+              y: Math.round(ghost.top),
+            },
+            legendAlongOffset: undefined,
+            // Pin the rendered box so it keeps its size when it detaches.
+            ...(hadBoxSize
+              ? {}
+              : {
+                  legendSize: { w: Math.round(startW), h: Math.round(startH) },
+                }),
+            ...pins,
+          },
+          mapId,
+        );
+        return;
+      }
+      const horizontal = isHorizontalSide(target);
+      const swapped = horizontal !== startHorizontal;
+      setLegendPosition(missionId, target, mapId);
+      updateMissionLayout(
+        missionId,
+        {
+          legendFreePosition: undefined,
+          legendAlongOffset: Math.round(horizontal ? ghost.left - mapRect.left : ghost.top - mapRect.top),
+          legendWidth: undefined,
+          legendHeight: undefined,
+          ...(hadBoxSize && swapped
+            ? {
+                legendSize: {
+                  w: Math.round(ghost.width),
+                  h: Math.round(ghost.height),
+                },
+              }
+            : {}),
+          ...pins,
+        },
+        mapId,
+      );
     }
-    target.addEventListener('pointermove', handleMove);
-    target.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
   }
 
   /**
@@ -976,7 +953,7 @@ export function useMissionLayoutEditor({
     const maxX = Math.max(minX, layoutInput.pageWidth - marginRight - diagW);
     const maxY = Math.max(minY, layoutInput.pageHeight - marginBottom - diagH);
     const throttled = createFrameThrottled((x: number, y: number) =>
-      updateMissionLayout(missionId, { diagramPosition: { x, y } }),
+      updateMissionLayout(missionId, { diagramPosition: { x, y } }, mapId),
     );
 
     function positionFor(moveEvent: PointerEvent): [number, number] {
@@ -1032,13 +1009,10 @@ export function useMissionLayoutEditor({
     />
   );
 
-  // Both corners on the edge facing away from the map are draggable (see
-  // legendResizeCorners/handleLegendCornerResizePointerDown) - e.g. a
-  // right-side legend gets grips at 'tr' and 'br', either of which can grow
-  // the box.
+  // Four corner grips (2-D resize) plus the centre move handle, for attached and free legends alike.
   const legendEditHandles: ReactNode = hasLegend ? (
     <>
-      {legendResizeCorners(legendPosition).map((corner) => (
+      {LEGEND_RESIZE_CORNERS.map((corner) => (
         <span
           key={corner}
           className={`layout-handle layout-corner-handle legend-corner-resize-handle corner-${corner} no-print`}
@@ -1051,22 +1025,46 @@ export function useMissionLayoutEditor({
         className="layout-handle legend-move-handle-center no-print"
         onPointerDown={handleLegendMovePointerDown}
         onClick={(e) => e.stopPropagation()}
-        title="Drag to move or reattach the legend"
+        title="Drag to move, re-attach or unsnap the legend"
       />
     </>
   ) : null;
 
   const onDiagramMovePointerDown = hasDiagram ? handleDiagramMovePointerDown : undefined;
 
-  const dropZoneOverlay: ReactNode = activeDrag
-    ? activeDrag.zones.map((zone) => (
+  const dropZoneOverlay: ReactNode = activeDrag ? (
+    <>
+      {activeDrag.zones.map((zone) => (
         <div
           key={zone.kind}
           className={`layout-drop-zone no-print${zone.kind === activeDrag.activeZone ? ' active' : ''}`}
-          style={{ left: zone.rect.left, top: zone.rect.top, width: zone.rect.width, height: zone.rect.height }}
+          style={{
+            left: zone.rect.left,
+            top: zone.rect.top,
+            width: zone.rect.width,
+            height: zone.rect.height,
+          }}
         />
-      ))
-    : null;
+      ))}
+      {activeDrag.ghost && (
+        <div
+          className="layout-legend-ghost no-print"
+          style={{
+            left: activeDrag.ghost.left,
+            top: activeDrag.ghost.top,
+            width: activeDrag.ghost.width,
+            height: activeDrag.ghost.height,
+          }}
+        />
+      )}
+    </>
+  ) : null;
 
-  return { mapResizeHandle, mapMoveHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay };
+  return {
+    mapResizeHandle,
+    mapMoveHandle,
+    legendEditHandles,
+    onDiagramMovePointerDown,
+    dropZoneOverlay,
+  };
 }

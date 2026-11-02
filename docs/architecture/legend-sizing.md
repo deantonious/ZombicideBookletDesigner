@@ -386,6 +386,8 @@ across several column counts: pre-fix, dead space was 12-38px on the far
 edge and 64-170px at the bottom at every step of every drag; post-fix,
 0px on all four sides at every step, both orientations.
 
+**Superseded for explicitly sized legends: see "Explicit legend size (`legendSize`)" at the end of this file. "Always hug" still holds for every legend WITHOUT `legendSize` (including legacy `legendWidth`-only saves).**
+
 **The decision, made after the trade-offs were shown explicitly: ALWAYS
 HUG, BOTH AXES.** A corner drag chooses the COLUMN count; the row count,
 and therefore the height, fall out of that; the box then renders at
@@ -615,6 +617,53 @@ column) that keeps it that way.
 
 The legend `entryCount` fed to the solver now also includes one entry per
 non-empty map sector (see `sectors.md`); the solver itself is unchanged.
+
+## Explicit legend size (`legendSize`) and the free legend
+
+`overrides.legendSize = { w, h }` (written by the legend's 2-D corner resize, `legend-layout-editor.md`) supersedes
+"always hug" for that legend: the box is exactly `w x h` (border-box), clamped to
+`[legendMinBoxW/H, page margin box]`, exposed as `LayoutResult.legendBoxSize` (non-null only when the override is set
+and there is a legend) with `legendWidth`/`legendHeight` equal to it. A legend with only the legacy `legendWidth` (or
+nothing) still hugs its grid exactly as described above. `legendSize` wins over `legendWidth` when both exist.
+
+Solver differences for a `legendSize` legend (all in `solveMissionLayout`):
+- Bounded only by the page margin box (`marginBoxWidth/Height`), NOT the map's edge span or `legendAlongCap`: the
+  `legendMin*/legendMax*Bound` outputs are the loose box bounds. It may therefore overhang the map's span while
+  attached (min overlap `LEGEND_MIN_OVERLAP` = 24px; see the editor doc); `blockWidth`/`blockHeight` include the
+  overhang past the end.
+- `legendPinned` is true (it is a fixed box that doesn't track `mapScale`), and `fillPinnedLegendBox` returns the exact
+  size for the SCAN (only the ALONG axis is capped at `legendPageAlong`, the usual crush-prevention), so the map still
+  shrinks to make room for it. The legend floor scale (`legendFloorScale`, "the map may not be shrunk below the pinned
+  legend's span") is SKIPPED for `legendSize`: an overhanging legend must not force the map bigger.
+- A **free** legend (`overrides.legendFreePosition`, `legendPlacement: 'free'`) is excluded from everything the map
+  fits around (`attachedLegend` replaces `hasLegend` in the scan, `evaluate`, block size and top-profile elements): it
+  reserves NO space, so the map grows into the vacated side. Its box size is still resolved (loose page bounds) and its
+  position is clamped into the margin box on read (`legendFreePosition` in the result).
+
+**Content fit (`useLegendFit.ts`, `TokenLegendBox` `size` prop).** A sized box has arbitrary dimensions, so its items
+are laid out and scaled to fill it rather than hugged:
+- `TokenLegendBox` renders a hidden zero-size `.token-legend-probe` (same items, `--legend-item-scale: 1`) and
+  `useLegendItemSize` measures the natural item size (`itemW` x `itemH`, the max over children, so wrapped labels are
+  counted) and the strip thickness (`ResizeObserver` + `document.fonts.ready`). Measuring at scale 1 never depends on
+  the scale chosen from it, so there is no feedback loop.
+- `fitLegendGrid(n, itemW, itemH, innerW, innerH)` picks the column count with the largest uniform scale (ties: least
+  empty cells, then fewer columns). Inner area = box minus `LEGEND_BORDER` (4), `LEGEND_GRID_PADDING` (8) and the
+  strip on the strip axis. Scale is clamped to `[LEGEND_MIN_SCALE 0.4, LEGEND_MAX_SCALE 1.25]`; slack beyond 1.25 is
+  not scaled up (larger scales made labels huge relative to icons and broke words mid-word) but spread by
+  `space-evenly` on both axes.
+- The scale is written as `--legend-item-scale` on `.token-legend.sized`; every size in the `.sized` rules in
+  `print.css` (item width, icon row height/gap, icon img, count/label font size, label margin, sector chip) is the
+  unsized value times that variable via `calc()`, so proportions stay identical to the unsized legend at any scale (no
+  transform/zoom, crisp in print). Grid tracks are `repeat(columns, calc(70px * scale))` with `gridAutoRows` from the
+  measured row height. In `.sized`, labels wrap at word boundaries only (`overflow-wrap: normal; word-break: normal;
+  hyphens: auto`; `index.html` pins `lang="en"` and nothing updates it per locale, so hyphenation is English-only).
+
+**Why this does not reintroduce the old blank-band bug** (state (2) above: a raw-px box with fixed-size items packed at
+one corner left dead space). Dead space is allowed to exist inside a sized box on purpose, but it is never packed into
+one corner: items scale up to the 1.25 cap and the remainder is distributed evenly (`space-evenly`) between and around
+the items on both axes, so there is no single blank band. The size is also the user's explicit choice rather than a
+side effect of a column-count drag, and nothing computed from the fit (columns, scale) feeds back into the solver,
+which only sees `legendSize`.
 
 ## Map on its own page (`Mission.layout.mapOwnPage`)
 

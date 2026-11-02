@@ -1346,11 +1346,10 @@ textarea::placeholder {
     cursor: grabbing;
 }
 
-/* Legend corner-resize handle - drags legendWidth+legendHeight together
-   (see handleLegendCornerResizePointerDown), TWO of them rendered per
-   mission at whichever pair of corners faces away from the map
-   (legendResizeCorners in MissionLayoutEditor.tsx) - position/cursor per
-   corner come from .layout-corner-handle above, this class only sets size. */
+/* Legend corner-resize handle - drags legendSize {w,h} (see
+   handleLegendCornerResizePointerDown); all four corners render, attached or
+   free - position/cursor per corner come from .layout-corner-handle above,
+   this class only sets size. */
 .legend-corner-resize-handle {
     width: 12px;
     height: 12px;
@@ -1411,6 +1410,17 @@ textarea::placeholder {
     z-index: 6;
     border: 2px dashed #4590b0;
     background: rgba(69, 144, 176, 0.15);
+    pointer-events: none;
+}
+
+.layout-legend-ghost {
+    position: absolute;
+    z-index: 7;
+    box-sizing: border-box;
+    border: 2px dashed #000;
+    outline: 2px dashed #fecc00;
+    outline-offset: -4px;
+    background: rgba(254, 204, 0, 0.25);
     pointer-events: none;
 }
 
