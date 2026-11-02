@@ -18,6 +18,11 @@ const KNOWN_BAD = new Set<string>([
   'wm-46 26V@270 bottom / 27V@270',
   'wm-46 25V@90 bottom / 23V@0',
   'wm-46 27V@270 bottom / 7R@270',
+  // udo-*: faithful transcriptions of Hall-of-Fame sheets, whose generator places tiles without checking street/building seams.
+  // Rotations were verified by correlation (>= 0.95 on both tiles); the printed seam is the mismatch.
+  'udo-02 23V@180 right / 2R@90',
+  'udo-02 24R@90 right / 3V@270',
+  'udo-07 17R@180 right / 16R@270',
 ]);
 
 describe('edgesCompatible', () => {

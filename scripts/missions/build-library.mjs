@@ -544,7 +544,7 @@ function applyRawOverride(id, raw) {
 }
 
 // --- overrides, tags, arcs, ordering ----------------------------------------
-const SOURCE_ORDER = { wm: 0, kvm: 1, kvmgn: 2, dd: 3, fanmade: 4 };
+const SOURCE_ORDER = { wm: 0, kvm: 1, kvmgn: 2, dd: 3, fanmade: 4, udo: 5 };
 const sortKey = (m) => {
   const mm = /^(\w+?)-(\d+)([a-z]?)$/.exec(m.id);
   return [SOURCE_ORDER[m.source], Number(mm[2]), mm[3] ?? ''];
@@ -898,6 +898,73 @@ for (const r of list) {
   m.extraMaps = kept;
 }
 
+// --- adapted missions (scripts/missions/adapted/udo-NN.json -> source 'udo') -----------------------------------------
+// Our own rewrites of Udo's 3D World Hall-of-Fame sheets: the map (tile cell + rotation, verified against the sheet with
+// scripts/hof/map-from-sheet.py) and the printed tokens (scripts/hof/sheet-tokens.py, then reviewed by eye) are stored in
+// tile units of the whole map (1 = one tile, 0,0 = top-left corner); text and reference are ours. Everything is validated
+// here: catalog tiles, one box per physical tile number, no shared cell, tokens on a tile, known token names.
+const ADAPTED_DIR = path.join(HERE, 'adapted');
+if (fs.existsSync(ADAPTED_DIR)) {
+  const tokenNames = new Set();
+  for (const d of ['tokens', 'objectives', 'survivors', 'zombies']) {
+    const dir = path.join(HERE, '..', '..', 'public', 'images', d);
+    if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith('.png')) tokenNames.add(f.slice(0, -4));
+  }
+  for (const f of fs.readdirSync(ADAPTED_DIR).filter((x) => /^udo-[0-9]+\.json$/.test(x)).sort()) {
+    const a = JSON.parse(fs.readFileSync(path.join(ADAPTED_DIR, f), 'utf8'));
+    const problems = [];
+    const tiles = a.map.tiles.map((t) => ({ tileName: t.tileName, gridX: t.col, gridY: t.row, rotation: t.rotation, confidence: 1 }));
+    const nums = new Set();
+    const cells = new Set();
+    for (const t of tiles) {
+      if (!TILE_NAMES.has(t.tileName)) problems.push(`unknown tile ${t.tileName}`);
+      const n = physicalTile(t.tileName);
+      if (nums.has(n)) problems.push(`tile ${n} used twice`);
+      nums.add(n);
+      const c = `${t.gridX},${t.gridY}`;
+      if (cells.has(c)) problems.push(`cell ${c} used twice`);
+      cells.add(c);
+      if (![0, 90, 180, 270].includes(t.rotation)) problems.push(`bad rotation on ${t.tileName}`);
+    }
+    const tokens = (a.tokens ?? []).map((t) => {
+      const tok = { tokenName: t.tokenName, x: r2(t.x * GRID), y: r2(t.y * GRID), rotation: t.rotation ?? 0, confidence: 1 };
+      if (t.scale) tok.scale = t.scale;
+      if (!tokenNames.has(t.tokenName)) problems.push(`unknown token ${t.tokenName}`);
+      if (!tiles.some((u) => t.x >= u.gridX && t.x < u.gridX + 1 && t.y >= u.gridY && t.y < u.gridY + 1)) problems.push(`token ${t.tokenName} at (${t.x}, ${t.y}) lies outside every tile`);
+      return tok;
+    });
+    if (problems.length) {
+      note(a.id, 'warning', `adapted mission skipped: ${problems.join('; ')}`);
+      continue;
+    }
+    const mats = new Set(tiles.map((t) => tileExpansion(t.tileName)));
+    missions.push({
+      id: a.id,
+      source: 'udo',
+      code: a.code,
+      title: a.title,
+      author: a.author,
+      difficulty: a.difficulty,
+      difficultyLabel: a.difficultyLabel,
+      survivors: a.survivors,
+      durationMin: a.durationMin,
+      durationMax: a.durationMax,
+      materials: EXPANSION_ORDER.filter((e) => mats.has(e)),
+      intro: a.intro,
+      objectives: a.objectives,
+      objectivesOrdered: a.objectivesOrdered,
+      specialRules: a.specialRules,
+      tiles,
+      mapReady: true,
+      tags: [...new Set(['adapted', ...(a.tags ?? [])])].sort(),
+      tokens,
+      tokensPartial: true,
+      reference: a.reference,
+    });
+    note(a.id, 'info', `adapted from ${a.reference.url} (${a.reference.version}); ${tiles.length} tiles, ${tokens.length} tokens`);
+  }
+}
+
 missions.sort((a, b) => {
   const ka = sortKey(a);
   const kb = sortKey(b);
@@ -908,7 +975,7 @@ missions.sort((a, b) => {
 const KEY_ORDER = [
   'id', 'source', 'code', 'title', 'author', 'difficulty', 'difficultyLabel', 'survivors', 'survivorNames',
   'durationMin', 'durationMax', 'materials', 'intro', 'objectives', 'objectivesOrdered', 'specialRules',
-  'tiles', 'mapReady', 'tags', 'arc', 'tokens', 'tokensPartial', 'mapLabel', 'extraMaps',
+  'tiles', 'mapReady', 'tags', 'arc', 'tokens', 'tokensPartial', 'reference', 'mapLabel', 'extraMaps',
 ];
 const ordered = missions.map((m) => {
   const o = {};

@@ -27,7 +27,7 @@ Moving parts:
 `materials` (expansion ids from `tileExpansion()`: `base/zc/fh/rio/pariz/cbe2/sg`),
 `intro`, `objectives: string[]`, `objectivesOrdered`, `specialRules[]`,
 `tiles[] {tileName, gridX, gridY, rotation, confidence}`, `mapReady`, `tags`,
-`arc? {id, part}` (multi-part story arcs), `mapLabel?` + `extraMaps?` (second printed map(s), see "Extra maps" below).
+`arc? {id, part}` (multi-part story arcs), `mapLabel?` + `extraMaps?` (second printed map(s), see "Extra maps" below), `reference? {url, version, note?}` (adapted missions only).
 
 Sources (`LibrarySource`):
 
@@ -35,6 +35,7 @@ Sources (`LibrarySource`):
 - `kvm` - Kvm fan missions (19)
 - `kvmgn` - Kvm Gaming Nights (9; arcs `kvmgn-on-the-road`, `kvmgn-switch-city`)
 - `dd` - DD missions (4)
+- `udo` - adapted missions: our own rewrites of sheets from Udo's 3D World Zombicide Mission Generator Hall of Fame (8; see "Adapted missions (`udo`)" at the end; wizard default ON)
 - `fanmade` - (kept in the type for compatibility, but not offered by the wizard and dropped from stored settings by `migrateSettings`) a compilation that is **all duplicates** of the above. It is never
   emitted into the library (the wizard still lists the source, count 0); it is
   only used by the build script to cross-check/rebuild kvm/kvmgn/dd records.
@@ -44,7 +45,7 @@ Arcs currently: `a-new-dawn` (wm-19/20/21/30/31/32), `kvm-haunted-house`
 seasonal, long, short, multi-board, ...).
 
 `libraryMissionToMission` (`librarySelector.ts`) turns a library entry into an
-editable `Mission`: description = intro + `Source: <code>[ - by <author>]`,
+editable `Mission`: description = intro + `Source: <code>[ - by <author>]` (`librarySourceLine`; with a `reference`: `Source: UDO-01 v1 - adapted from <url> (<author>)`),
 survivors clamped to the mission's range, duration = mean of min/max,
 tokens empty unless `includeTokens` (the wizard passes `settings.libraryTokens` from `planCampaign`/`rerollSlot`), tiles get fresh nanoid ids.
 
@@ -749,3 +750,41 @@ wm-50 is map-ready (tiles 8V r180, 5V, 36V, 37R, 38V, 39R; `overrides.json` `til
 3x2 tiles of 170.04 pt; door art +270; the vector Survivor Starting Zone comes from the detector). The 6 red objectives include the facedown White one.
 `sg` appears in the wizard's expansion list because a library mission needs it; WM50 is only selectable when `sg` is owned. The sg
 tile faces are `LIBRARY_ONLY_TILES` (not in the procedural pool).
+
+## Adapted missions (`udo`)
+
+Source `udo` holds missions adapted from the 542 sheets of Udo's 3D World Zombicide Mission Generator Hall of Fame
+(https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/). The app is open source and non-commercial; each adapted mission keeps the
+original's map and idea and credits the sheet, but the text is our own rewrite (setup the sheet left implicit, explicit counts, car rules, ordered
+objectives, survivors, difficulty, duration). Nothing of Udo's is committed: no sheet images and no raw extracted text (those stay in the
+git-ignored `scripts/hof/`, see its README); the committed data are our transcription of the map (tile cell + rotation, token positions) and our text.
+
+* Data: `scripts/missions/adapted/udo-NN.json` (`id`, `code` `UDO-NN vN`, `title`, `author` "Udo's 3D World Zombicide Mission Generator", difficulty,
+  survivors, duration, intro, objectives, specialRules, `tags`, `reference {url (original sheet jpg), version, note}`, `map.tiles[] {tileName, col, row,
+  rotation, score}` (score = correlation with the sheet, provenance only) and `tokens[] {tokenName, x, y, rotation, scale?}` where x/y are in tile units of the
+  whole map, 0,0 = top-left corner, so library px = unit x 128 and rotation is the app's own clockwise token angle - no door/car offsets).
+* `build-library.mjs` (block "adapted missions", after the extra-map split) validates (catalog tiles, one box per physical tile number, no shared cell,
+  tokens on a tile, known token names; a failure is a `review.md` warning and the mission is skipped) and emits `source: 'udo'`, `mapReady: true`,
+  `tokensPartial: true`, materials from `tileExpansion`, tags `adapted` + motif and the `reference`. They have no review proposals
+  (`missionReview.test.ts` counts the non-udo missions) and are skipped by the "official joins" statistics.
+* Versioning: `code` carries the adaptation version (`UDO-01 v1`) and `reference.version` the same; bump both when the rules or map of an adapted mission
+  change. The sheet URL is the only link to the original.
+* Map transcription (`scripts/hof/map-from-sheet.py`): sheets draw the official tile art at 250 px per tile starting under the title, so the map rect is
+  found as the non-white block, cut into 250 px cells and each cell correlated (inner 60 %, grey, 96 px, like `tile-correlate.py`) against all 2E faces
+  (1R-35V) in 4 clockwise rotations with a one-box-per-tile-number assignment. Scores are 0.75-1.00 (0.38-0.67 on a few dark or faded cells), margins to the
+  runner-up 0.22-0.74; cross-checked against the sheet by eye and its "Needed Tiles" list.
+* Tokens (`scripts/hof/sheet-tokens.py`, `sheet-grid.py`): the sheet prints the app's own token art 1:1, so template matching at scale 1 in 4 rotations
+  finds spawns/start/exit/objectives/cars (0.9-0.99) and doors (0.72-0.74, per-kind cut-off); every sheet was checked on a coordinate overlay and doors hidden
+  under cars or panels were added by hand. Survivor/zombie icons and items drawn only as tile art are not placed.
+* Interpretation: red-dashed black tokens = Objective-Red (survivor spots / building materials), coloured dashes = Objective-Blue/Green, red squares =
+  Door-Closed-Red, the numbered red skull = Spawn-StartingSpawn, cyan skulls = Spawn-Blue (inactive until a rule activates it). The sheets' "hidden spawn
+  cards on unrevealed tiles" mechanic is dropped: all printed tiles are on the table, every red spawn is active, only blue ones wait for a trigger.
+* Known caveats: the generator that made the sheets does not check street/building seams, so udo-02 (23V|2R, 24R|3V) and udo-07 (17R|16R) have joins the
+  connector rule rejects (listed in `connections.test.ts` `KNOWN_BAD`; `annotationJoins.test.ts` / `edgeBuildingRule.test.ts` skip `udo`). The barricade
+  missions (udo-03, udo-08) define the entrances as the doors / open doorways of the building with the green marker (udo-08: the 5 door tokens of the two joined
+  buildings); for udo-03 the doorway list was not derivable from the tokens alone. udo-05 has no start token on the sheet where a portrait sits half hidden
+  under the blue spawn panel; a Survivor Starting Zone was placed there. The map of udo-05 and udo-08 comes from faded sheet renders.
+* Wizard: 5th entry in `SOURCES`, default ON (`DEFAULT_GENERATOR_SETTINGS.sources`); `SETTINGS_VERSION` 7 appends `udo` to a stored `sources` list from an
+  older blob (version < 7); a later untick persists because the blob is then saved as v7. Labels `generator.source.udo` (en/es/fr).
+* Skipped candidates: "Last Family" (20260814065156163997) lists 2e-7R twice (impossible with one box); near-duplicate "A new / Our last Family" rescue
+  sheets; "The end of our Journey" (dogs as survivors: no dog tokens); no "food" motif exists among the supported-tile sheets.

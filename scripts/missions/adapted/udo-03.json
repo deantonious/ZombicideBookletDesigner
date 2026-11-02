@@ -1,0 +1,208 @@
+{
+ "id": "udo-03",
+ "code": "UDO-03 v1",
+ "title": "Holding the Block",
+ "author": "Udo's 3D World Zombicide Mission Generator",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 4,
+  "max": 6
+ },
+ "durationMin": 60,
+ "durationMax": 90,
+ "intro": "One big building in the north-east corner of the map is the only safe place left. Gather materials from the workshops across the street, build real barricades on every way in and get everyone inside before the horde from the east arrives. Tiles: 1V, 2R, 3R, 4R, 5R, 6R, 7V, 9R (2nd Edition).",
+ "objectives": [
+  "Fortify the building marked with the green objective: every entrance of that building - each door and each open doorway in its outside walls - must carry a completed barricade.",
+  "Win when all entrances are barricaded, all survivors are inside the building and there is no zombie inside it."
+ ],
+ "objectivesOrdered": false,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "The survivors start in the start zone (south, on the 9R tile). Resolve one spawn card in the starting spawn zone (east edge) before the first turn. There is only that one spawn zone."
+  },
+  {
+   "title": "Building materials",
+   "description": "The two red objective tokens are material stacks and are never used up. A survivor in a stack zone may spend one action to pick up building materials; they occupy one inventory slot and a survivor can carry only one set."
+  },
+  {
+   "title": "Barricades",
+   "description": "A survivor carrying materials stands in a building entrance and spends all 3 actions of one turn to place a half-built barricade (use any token or marker) on the inner side. A later turn of 3 actions completes it. Building uses up the materials. Every survivor who took part in a construction earns 5 experience, once per barricade."
+  },
+  {
+   "title": "Entrances",
+   "description": "Doors count as entrances even when closed. A barricaded door can no longer be opened by anyone; survivors must be inside before the last entrance is sealed, or they cannot get in."
+  },
+  {
+   "title": "Police cars",
+   "description": "A police car can be searched as often as you like. Each search costs one action: draw cards until a weapon turns up, keep it and discard everything else. An Aaahh! card still spawns a Walker as usual and ends that search."
+  },
+  {
+   "title": "Cars",
+   "description": "Cars may be driven and used with the normal 2nd Edition car rules."
+  }
+ ],
+ "tags": [
+  "barricade"
+ ],
+ "reference": {
+  "url": "https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/ZombicideMapRequest_20250613061712293596.jpg",
+  "version": "v1",
+  "note": "Adapted from the Hall of Fame sheet \"Longing for a Road\" (tiles 2e-1V 2e-2R 2e-3R 2e-4R 2e-5R 2e-6R 2e-7V 2e-9R): same map and token layout, rules rewritten and completed."
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "2R",
+    "col": 0,
+    "row": 0,
+    "rotation": 0,
+    "score": 0.874
+   },
+   {
+    "tileName": "4R",
+    "col": 1,
+    "row": 0,
+    "rotation": 270,
+    "score": 0.988
+   },
+   {
+    "tileName": "1V",
+    "col": 2,
+    "row": 0,
+    "rotation": 180,
+    "score": 0.992
+   },
+   {
+    "tileName": "7V",
+    "col": 3,
+    "row": 0,
+    "rotation": 90,
+    "score": 0.999
+   },
+   {
+    "tileName": "3R",
+    "col": 0,
+    "row": 1,
+    "rotation": 90,
+    "score": 0.99
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 1,
+    "rotation": 180,
+    "score": 0.839
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 1,
+    "rotation": 0,
+    "score": 0.977
+   },
+   {
+    "tileName": "6R",
+    "col": 3,
+    "row": 1,
+    "rotation": 0,
+    "score": 0.962
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 0.5,
+   "y": 0.104,
+   "rotation": 270,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.148,
+   "y": 0.246,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.246,
+   "y": 0.152,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.246,
+   "y": 0.152,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.5,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 3.0,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.246,
+   "y": 0.852,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 3.946,
+   "y": 1.0,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 0.104,
+   "y": 1.5,
+   "rotation": 0,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.246,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.5,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 3.75,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.5,
+   "y": 1.75,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.25,
+   "y": 1.852,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.5,
+   "y": 1.922,
+   "rotation": 0
+  }
+ ]
+}

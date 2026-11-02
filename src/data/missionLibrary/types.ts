@@ -1,7 +1,16 @@
 import type { Difficulty, TileRotation } from '../types';
 
 /** Where a curated library mission comes from (official lines + fan-made). */
-export type LibrarySource = 'wm' | 'kvm' | 'kvmgn' | 'dd' | 'fanmade';
+export type LibrarySource = 'wm' | 'kvm' | 'kvmgn' | 'dd' | 'fanmade' | 'udo';
+
+/** The original a library mission was adapted from (`udo` source): a versioned pointer, not a copy. */
+export interface LibraryReference {
+  /** Public page / image of the original (e.g. the Hall of Fame sheet). */
+  url: string;
+  /** Version of THIS adaptation relative to the original, e.g. 'v1'. Bumped when the adaptation changes. */
+  version: string;
+  note?: string;
+}
 
 export interface LibraryTile {
   tileName: string;
@@ -39,6 +48,8 @@ export interface LibraryMission {
   tokens?: LibraryToken[];
   /** Always true when `tokens` is present: objectives/crates drawn as art are missing. */
   tokensPartial?: boolean;
+  /** Set for adapted missions (`source: 'udo'`): where the original came from. Carried into the created Mission's description. */
+  reference?: LibraryReference;
   /** Caption of the main map when the mission has extra maps (e.g. 'Map 1', 'Bastille'); default is the app's own caption. */
   mapLabel?: string;
   /**

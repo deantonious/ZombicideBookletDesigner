@@ -650,7 +650,8 @@
       "wm": "Misiones semanales oficiales",
       "kvm": "Misiones de fans Kvm",
       "kvmgn": "Noches de juego Kvm",
-      "dd": "DD"
+      "dd": "DD",
+      "udo": "Salón de la Fama de Udo (adaptadas)"
     },
     "map": {
       "title": "Opciones del mapa aleatorio",

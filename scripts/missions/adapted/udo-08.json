@@ -1,0 +1,262 @@
+{
+ "id": "udo-08",
+ "code": "UDO-08 v1",
+ "title": "Build the Wall",
+ "author": "Udo's 3D World Zombicide Mission Generator",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 4,
+  "max": 6
+ },
+ "durationMin": 60,
+ "durationMax": 90,
+ "intro": "The two buildings in the south-east, with the green marker between them, are the only walls that still stand. The materials are on the far side of the map and three spawn zones sit on your supply line. Build real barricades on all five doors before the horde does it for you. Tiles: 1R, 2V, 3R, 4R, 5R, 6R, 7R, 8R, 9R (2nd Edition).",
+ "objectives": [
+  "Fortify the two joined buildings marked by the green objective: all 5 of their doors must carry a completed barricade.",
+  "Win when all 5 doors are barricaded, all survivors are inside the buildings and there is no zombie inside them."
+ ],
+ "objectivesOrdered": false,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "The survivors start in the start zone on the east edge. Resolve one spawn card in the starting spawn zone (west edge) before the first turn. The three red spawn zones on the south edge are active."
+  },
+  {
+   "title": "Building materials",
+   "description": "The two red objective tokens (far west) are material stacks and are never used up. A survivor in a stack zone may spend one action to pick up building materials; they occupy one inventory slot and a survivor can carry only one set."
+  },
+  {
+   "title": "Barricades",
+   "description": "A survivor carrying materials stands in a door zone of the target buildings and spends all 3 actions of one turn to place a half-built barricade on the inner side. A later turn of 3 actions completes it. Building uses up the materials. Every survivor who took part in a construction earns 5 experience, once per barricade."
+  },
+  {
+   "title": "Doors",
+   "description": "Doors count as entrances even when closed. A barricaded door can no longer be opened by anyone; survivors must be inside before the last door is sealed, or they cannot get in."
+  },
+  {
+   "title": "Police cars",
+   "description": "A police car can be searched as often as you like. Each search costs one action: draw cards until a weapon turns up, keep it and discard everything else. An Aaahh! card still spawns a Walker as usual and ends that search."
+  },
+  {
+   "title": "Pimpmobile",
+   "description": "The pimpmobile can be searched only once. The search yields one Pimpmobile card drawn at random."
+  },
+  {
+   "title": "Cars",
+   "description": "Nobody may drive the cars on this map. They stay in place as obstacles and can still be searched."
+  }
+ ],
+ "tags": [
+  "barricade"
+ ],
+ "reference": {
+  "url": "https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/ZombicideMapRequest_20250816074344577550.jpg",
+  "version": "v1",
+  "note": "Adapted from the Hall of Fame sheet \"The end of our Road\" (tiles 2e-1R 2e-2V 2e-3R 2e-4R 2e-5R 2e-6R 2e-7R 2e-8R 2e-9R): same map and token layout, rules rewritten and completed."
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "1R",
+    "col": 0,
+    "row": 0,
+    "rotation": 270,
+    "score": 0.666
+   },
+   {
+    "tileName": "7R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90,
+    "score": 0.878
+   },
+   {
+    "tileName": "2V",
+    "col": 2,
+    "row": 0,
+    "rotation": 180,
+    "score": 0.831
+   },
+   {
+    "tileName": "8R",
+    "col": 0,
+    "row": 1,
+    "rotation": 180,
+    "score": 0.998
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 1,
+    "rotation": 0,
+    "score": 0.899
+   },
+   {
+    "tileName": "6R",
+    "col": 2,
+    "row": 1,
+    "rotation": 180,
+    "score": 0.811
+   },
+   {
+    "tileName": "9R",
+    "col": 0,
+    "row": 2,
+    "rotation": 0,
+    "score": 0.705
+   },
+   {
+    "tileName": "3R",
+    "col": 1,
+    "row": 2,
+    "rotation": 270,
+    "score": 0.787
+   },
+   {
+    "tileName": "4R",
+    "col": 2,
+    "row": 2,
+    "rotation": 270,
+    "score": 0.763
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 0.5,
+   "y": 0.104,
+   "rotation": 270,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 1.5,
+   "y": 0.104,
+   "rotation": 90,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.5,
+   "y": 0.2,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.246,
+   "y": 0.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.246,
+   "y": 0.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.5,
+   "y": 0.8,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.054,
+   "y": 1.0,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Car-PimpMobile",
+   "x": 1.5,
+   "y": 1.0,
+   "rotation": 270,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.92,
+   "y": 0.998,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.246,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.246,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.75,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.75,
+   "y": 1.852,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 2.5,
+   "y": 2.0,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.5,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.75,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.75,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.5,
+   "y": 2.75,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.1,
+   "y": 2.946,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.0,
+   "y": 2.946,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.0,
+   "y": 2.946,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.246,
+   "y": 2.852,
+   "rotation": 180
+  }
+ ]
+}

@@ -50,6 +50,8 @@ describe('connector join rule on the proposals (--include-proposed data)', () =>
         if (!edgesCompatibleAnnotated(A, a.aEdge, B, a.bEdge, a.offset, faces)) {
           // wm-46 (Rio open-field park, map-ready via the vision pass): printed seams are continuous, the Rio faces carry no street/room spans there
           if (m.id === 'wm-46') continue;
+          // udo-*: adapted from randomly generated sheets that do not follow the street/building join rule (see connections.test.ts)
+          if (m.source === 'udo') continue;
           bad.push(`${m.id} ${A.tileName}@${A.rotation} ${a.aEdge} / ${B.tileName}@${B.rotation}`);
         }
       }

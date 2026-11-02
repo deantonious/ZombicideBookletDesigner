@@ -38,7 +38,7 @@ import { MapThumbnail } from './MapThumbnail';
 import { PickDialog } from './PickDialog';
 import { HowItWorksModal } from './HowItWorksModal';
 
-const SOURCES: LibrarySource[] = ['wm', 'kvm', 'kvmgn', 'dd'];
+const SOURCES: LibrarySource[] = ['wm', 'kvm', 'kvmgn', 'dd', 'udo'];
 const CURVES: GeneratorSettings['difficultyCurve'][] = ['easy', 'medium', 'hard', 'ramp', 'random'];
 const MODES: GeneratorSettings['mode'][] = ['curated', 'procedural', 'mixed'];
 const STEP_KEYS = ['collection', 'players', 'difficulty', 'map', 'preview'] as const;

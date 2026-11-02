@@ -80,7 +80,7 @@ export const DEFAULT_GENERATOR_SETTINGS: GeneratorSettings = {
   difficultyCurve: 'ramp',
   mode: 'mixed',
   mixedProceduralRatio: 0.5,
-  sources: ['wm', 'kvm', 'kvmgn', 'dd'],
+  sources: ['wm', 'kvm', 'kvmgn', 'dd', 'udo'],
   includeTags: [],
   excludeTags: [],
   keepArcs: true,

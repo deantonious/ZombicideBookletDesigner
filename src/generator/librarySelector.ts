@@ -45,6 +45,12 @@ export interface LibraryToMissionOptions {
   includeTokens?: boolean;
 }
 
+/** `Source: WM12 - by Author`, or for adapted missions `Source: UDO-01 v1 - adapted from <url> (Author)`. */
+export function librarySourceLine(lm: LibraryMission): string {
+  if (lm.reference) return `Source: ${lm.code} - adapted from ${lm.reference.url}${lm.author ? ` (${lm.author})` : ''}`;
+  return `Source: ${lm.code}${lm.author ? ` - by ${lm.author}` : ''}`;
+}
+
 /** Convert a curated library mission into an editable Mission (tokens are left empty unless `includeTokens`). */
 export function libraryMissionToMission(lm: LibraryMission, wizardSurvivors?: number, options: LibraryToMissionOptions = {}): Mission {
   const desired = wizardSurvivors ?? (lm.survivors ? lm.survivors.min : 4);
@@ -54,7 +60,7 @@ export function libraryMissionToMission(lm: LibraryMission, wizardSurvivors?: nu
     difficulty: lm.difficulty,
     survivors,
     duration: Math.round((lm.durationMin + lm.durationMax) / 2),
-    description: `${lm.intro}\n\nSource: ${lm.code}${lm.author ? ` - by ${lm.author}` : ''}`,
+    description: `${lm.intro}\n\n${librarySourceLine(lm)}`,
     objectives: lm.objectives.map((text) => createObjective({ text })),
     specialRules: lm.specialRules.map((r) => createSpecialRule({ title: r.title, description: r.description })),
     objectivesOrdered: lm.objectivesOrdered,

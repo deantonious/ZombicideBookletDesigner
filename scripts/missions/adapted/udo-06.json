@@ -1,0 +1,223 @@
+{
+ "id": "udo-06",
+ "code": "UDO-06 v1",
+ "title": "Armoury Run",
+ "author": "Udo's 3D World Zombicide Mission Generator",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 4,
+  "max": 6
+ },
+ "durationMin": 60,
+ "durationMax": 90,
+ "intro": "The district's old armoury is in the northern blocks. Arm yourselves from it - and then deal with the consequences: the noise has opened a second spawn and the only way to be safe is to close every breach and clear the board. Tiles: 1V, 2V, 3V, 4V, 5V, 6R, 7V, 8V, 9R (2nd Edition).",
+ "objectives": [
+  "Empty the weapon storage (the blue objective): take all 6 weapons from the weapon cache.",
+  "Close every spawn zone, the blue one included: a survivor in a spawn zone with no zombie in it may spend one action to remove its token. The game is won when all spawn zones are closed and no zombie is left on the board."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "The survivors start in the start zone (south-east). Resolve one spawn card in the starting spawn zone (north-east) before the first turn. The red spawn zone on the west edge is active as well; the blue spawn zone (north-west corner) is inactive."
+  },
+  {
+   "title": "Weapon cache",
+   "description": "Before the game, draw cards from the equipment deck until you have set aside 6 weapons, replacing any weapon that is also a starting equipment of the survivors. These 6 cards form the weapon cache."
+  },
+  {
+   "title": "Taking weapons",
+   "description": "A survivor in the weapon storage zone with no zombies in it may spend one action to draw one card from the weapon cache and keep it. The very first card drawn activates the blue spawn zone."
+  },
+  {
+   "title": "Police cars",
+   "description": "A police car can be searched as often as you like. Each search costs one action: draw cards until a weapon turns up, keep it and discard everything else. An Aaahh! card still spawns a Walker as usual and ends that search."
+  },
+  {
+   "title": "Pimpmobile",
+   "description": "The pimpmobile can be searched only once. The search yields one Pimpmobile card drawn at random."
+  },
+  {
+   "title": "Cars",
+   "description": "Nobody may drive the cars on this map. They stay in place as obstacles and can still be searched."
+  }
+ ],
+ "tags": [
+  "supply-run",
+  "hunt"
+ ],
+ "reference": {
+  "url": "https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/ZombicideMapRequest_20250414035859543759.jpg",
+  "version": "v1",
+  "note": "Adapted from the Hall of Fame sheet \"A new Family\" (tiles 2e-1V 2e-2V 2e-3V 2e-4V 2e-5V 2e-6R 2e-7V 2e-8V 2e-9R): same map and token layout, rules rewritten and completed."
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "6R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90,
+    "score": 0.965
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 0,
+    "rotation": 180,
+    "score": 0.976
+   },
+   {
+    "tileName": "2V",
+    "col": 2,
+    "row": 0,
+    "rotation": 90,
+    "score": 0.971
+   },
+   {
+    "tileName": "3V",
+    "col": 0,
+    "row": 1,
+    "rotation": 180,
+    "score": 0.994
+   },
+   {
+    "tileName": "1V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0,
+    "score": 0.999
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 1,
+    "rotation": 270,
+    "score": 0.965
+   },
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 2,
+    "rotation": 180,
+    "score": 0.975
+   },
+   {
+    "tileName": "5V",
+    "col": 1,
+    "row": 2,
+    "rotation": 180,
+    "score": 0.966
+   },
+   {
+    "tileName": "4V",
+    "col": 2,
+    "row": 2,
+    "rotation": 90,
+    "score": 0.993
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 0.1,
+   "y": 0.054,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.9,
+   "y": 0.054,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.5,
+   "y": 0.246,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 1.5,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.5,
+   "y": 0.75,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 2.896,
+   "y": 1.0,
+   "rotation": 0,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.852,
+   "y": 1.246,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Car-PimpMobile",
+   "x": 2.0,
+   "y": 1.5,
+   "rotation": 0,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.246,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.92,
+   "y": 1.998,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.852,
+   "y": 2.246,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.054,
+   "y": 2.5,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.25,
+   "y": 2.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.75,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 2.0,
+   "y": 2.5,
+   "rotation": 0,
+   "scale": 0.48
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.75,
+   "y": 2.852,
+   "rotation": 0
+  }
+ ]
+}

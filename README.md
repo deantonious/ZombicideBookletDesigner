@@ -84,7 +84,7 @@ builds a whole campaign for you: pick the expansions you own, the number of
 survivors, the campaign length (a number of missions or total play time), the
 difficulty curve and the mission style (owned expansions include Squid Game: its tiles and tokens are in the map editor and WM50 is in the library, but the random map generator does not use them). Missions can come from a bundled
 library of 82 published and fan-made missions (original text, tiles and
-rotations; story arcs such as *A New Dawn* stay together in order), from
+rotations; plus 8 missions adapted from Udo's 3D World Zombicide Mission Generator Hall of Fame, rewritten with a credit and a link to the original sheet; story arcs such as *A New Dawn* stay together in order), from
 randomly generated maps with composed objectives, special rules and tokens
 (spawns, start zone, exit, crates, doors, cars), or from a mix of both. The
 preview lets you reroll single missions or re-plan from the same seed before

@@ -63,7 +63,7 @@ describe('migrateSettings', () => {
   });
 
   it("drops the 'fanmade' source", () => {
-    expect(migrateSettings({ sources: ['wm', 'fanmade', 'dd'] }, base).sources).toEqual(['wm', 'dd']);
+    expect(migrateSettings({ sources: ['wm', 'fanmade', 'dd'] }, base).sources).toEqual(['wm', 'dd', 'udo']); // v1 blob: 'udo' is appended by the v7 migration
   });
 
   it('defaults: 30-120 minutes, no fanmade, partial maps allowed', () => {
