@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-42",
+ "title": "Mutant Zombies Must Fall",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.6; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "9R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-2",
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "8R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 16.5,
+   "y": 241.3,
+   "rotation": 0,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Objective-Red",
+   "x": 50.1,
+   "y": 77.2,
+   "rotation": 90,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Objective-Red",
+   "x": 244.1,
+   "y": 15.2,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Objective-Red",
+   "x": 182.8,
+   "y": 193.7,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Objective-Red",
+   "x": 53.1,
+   "y": 175.6,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Pimweapon Crate",
+   "x": 9.5,
+   "y": 204.3,
+   "rotation": 90,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 7.3,
+   "y": 128,
+   "rotation": 90,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Pimweapon Crate",
+   "x": 206.6,
+   "y": 182.9,
+   "rotation": 270,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Pimweapon Crate",
+   "x": 247.8,
+   "y": 77.2,
+   "rotation": 270,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Pimweapon Crate",
+   "x": 77.9,
+   "y": 59.7,
+   "rotation": 270,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Spawn-Red",
+   "x": 250.4,
+   "y": 127.8,
+   "rotation": 270,
+   "confidence": 0.81
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Spawn-Green",
+   "x": 240.9,
+   "y": 249.6,
+   "rotation": 0,
+   "confidence": 0.81
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Spawn-Blue",
+   "x": 15.2,
+   "y": 6.6,
+   "rotation": 0,
+   "confidence": 0.76
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 256
+  }
+ ]
+}

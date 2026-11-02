@@ -1,0 +1,68 @@
+{
+  "id": "dd-04",
+  "source": "dd",
+  "code": "DD4",
+  "title": "A Shopping Experience",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide 2nd Edi’on",
+    "Toxic City Mall"
+  ],
+  "intro": "Time to leave! This place is overrun with Zombies, so the group has decided to move on.\nFirst though, we need to find some food and supplies for our trip. Guess we’re going to the Mall…",
+  "objectives": [
+    "Find supplies. Collect all Objec’ve tokens.",
+    "Stock Up! Each Survivor must have a food (Rice, Canned Goods, Water) or supply (Flashlight, Ammo) in their backpack.",
+    "Race you! A’er collec’ng all objec’ves and when each Survivor has a required item, you may Exit the map in the appropriate Zone by ending your turn there with no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Draw from the Spawn deck to spawn Orange level Walkers on each Spawn Zone in the Mall. Then reshuffle the Spawn deck. These Spawn zones spawn normally during the game."
+    },
+    {
+      "title": "What’s this?",
+      "description": "Each Objec’ve gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Sweet loot",
+      "description": "Each Pimpweapon Crate gives a random\nPimpweapon, among those s’ll available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Luxury Apartments",
+      "description": "The doors separa’ng the interior rooms isolate them from each other. Each area is considered a\nseparate building for Zombie spawning purposes only."
+    }
+  ],
+  "tiles": [],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\DD4_-_A_Shopping_Experience.pdf",
+  "warnings": [
+    "no title line found in text layer; code and title taken from filename",
+    "no tile diagram labels found",
+    "no tile layout; map = largest image"
+  ],
+  "objectivesPreamble": "Accomplish the Objectives in any order to win the game:",
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "4V",
+    "5R",
+    "6R",
+    "1M",
+    "2M",
+    "3M",
+    "4M"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    205.6,
+    182.1,
+    596.4,
+    634.6
+  ],
+  "mapFile": "map.png"
+}

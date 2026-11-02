@@ -1,0 +1,194 @@
+{
+  "id": "wm-38",
+  "source": "wm",
+  "code": "WM38",
+  "title": "Caught by the Jewelry",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: Rio Z Janeiro"
+  ],
+  "intro": "They say that zombies retain some traits from when they were still alive. Right now, I’m beginning to believe it because of that weird clown that has been chasing us for miles! Peculiarly, he takes a special interest in shiny objects. We shoot him full of bullets whenever he’s distracted, but it’s never enough to put him down for good. New plan: we’re going to find and use the fanciest necklace in Rio as bait to trap this clown in a place where he won’t be doing any more stalking. I bet that Uruguaiana Street has what we are looking for. Let’s check it out!",
+  "objectives": [
+    "Find the Jewelry (Green Objective).",
+    "Collect at least 2 Metal bars (Red Objectives).",
+    "Attract the Shiny Seeker (see Special Rules).",
+    "Capture the Shiny Seeker (see Special Rules)."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- \u0007Shuffle the Green Objective randomly among the Red Objectives, facedown.\n- \u0007Place the Shiny Seeker Zombie (Clown Walker) as indicated on the map."
+    },
+    {
+      "title": "Solid wall",
+      "description": "The Blue Door cannot be opened."
+    },
+    {
+      "title": "Metal bars",
+      "description": "Each Red Objective gives 5 AP to the Survivor who takes it. The Objective token is placed on the Survivor’s dashboard. It does not take up space in their inventory and may be traded like an Equipment card."
+    },
+    {
+      "title": "The jewelry",
+      "description": "When the Green Objective is taken, ALL Survivors gain 5 AP. Keep this Objective next to the Survivor who took it as a marker. It does not take up space in their inventory and may be traded like an Equipment card."
+    },
+    {
+      "title": "Separate blocks",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "Security stock",
+      "description": "Each Epic Weapon Crate gives a random Epic Weapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Shiny Seeker",
+      "description": "The Shiny Seeker Zombie (Clown Walker) follows the same Activation rules as a Walker, but has the following additional rules:\n- It cannot be eliminated.\n- \u0007It follows and targets the Survivor with the Green Objective (if any)."
+    },
+    {
+      "title": "Setting the trap",
+      "description": "If the Survivor with the Green Objective is in the highlighted Zone, they may spend an Action to place the Green Objective in that Zone. From then on, The Shiny Seeker Zombie will target this Zone if there are no Survivors in its Line of Sight. When the Shiny Seekers reaches the Zone with the Green Objective, remove the Green Objective from the game. The Shiny Seeker Zombie now returns to its regular Walker behavior. If it moves out from the highlighted Zone, the Mission is lost."
+    },
+    {
+      "title": "Lock him up!",
+      "description": "A Survivor standing in the street Zone adjacent to the highlighted Zone may spend an Action to discard 2 Red Objectives and place the Gate token to isolate the Highlighted Zone from the rest of the board. If the Shiny Seeker Zombie is alone in the Highlighted Zone, the Mission is won!\nSurvivor\nYellow Starting\nHighlighted Zone\nZone"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "28R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.581,
+      "confidence": 0.601,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.622,
+      "confidence": 0.696,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "23R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.553,
+      "confidence": 0.689,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "24V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.68,
+      "confidence": 0.972,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "26R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.685,
+      "confidence": 0.773,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "22R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.429,
+      "confidence": 0.878,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM38_Caught-By-The-Jewelry.pdf",
+  "warnings": [
+    "objectives mix 'any order' and ordered groups - objectivesOrdered left false"
+  ],
+  "credits": [
+    "Design and Development: Toi VON GLEHN, Rodrigo SONNESSO, and Henrique GARRIGÓS."
+  ],
+  "objectivesPreamble": "Stayin’ Alive! Accomplish these Objectives in any order:\nThen, accomplish these Objectives in order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        251.5,
+        540.5,
+        593.0
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        29.7,
+        252.1,
+        539.8,
+        592.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        326.2,
+        33.2,
+        597.5,
+        446.2
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        303.3,
+        84.2,
+        522.9,
+        202.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "8R",
+    "22R",
+    "23R",
+    "24V",
+    "26R",
+    "28R"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    251.5,
+    540.5,
+    593.0
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.592,
+    "inset": 0.0
+  }
+}

@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-green-horde-15R",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Green Horde 15R: a north-west building (one room) and a south building (one room, x 0.355-1), a grass strip (open) at the north-east, the street band across the middle and the south-west corner. Doors are guesses. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.36],
+    [0.66, 0.36],
+    [0.66, 0.0],
+    [0.0, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.355, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.64],
+    [0.355, 0.64]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "grass",
+   "kind": "open",
+   "poly": [
+    [0.66, 0.64],
+    [1.0, 0.64],
+    [1.0, 0.0],
+    [0.66, 0.0]
+   ]
+  },
+  {
+   "id": "s-mid",
+   "kind": "street",
+   "poly": [
+    [0.0, 0.36],
+    [0.0, 0.64],
+    [0.66, 0.64],
+    [0.66, 0.36]
+   ]
+  },
+  {
+   "id": "s-sw",
+   "kind": "street",
+   "poly": [
+    [0.355, 1.0],
+    [0.355, 0.64],
+    [0.0, 0.64],
+    [0.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.25, 0.36],
+   "b": [0.35, 0.36],
+   "zones": [
+    "room-A",
+    "s-mid"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.55, 0.64],
+   "b": [0.45, 0.64],
+   "zones": [
+    "room-B",
+    "s-mid"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 0.36],
+    [0.66, 0.36],
+    [0.66, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.36]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.355, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.64],
+    [0.355, 0.64],
+    [0.355, 1.0]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.176, 1.0],
+   "zone": "s-sw"
+  },
+  {
+   "id": "spawn-1",
+   "kind": "spawn",
+   "at": [0.176, 0.95],
+   "zone": "s-sw"
+  },
+  {
+   "id": "exit-1",
+   "kind": "exit",
+   "at": [0.256, 0.95],
+   "zone": "s-sw"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [0.0, 0.681],
+   "zone": "s-sw"
+  },
+  {
+   "id": "spawn-2",
+   "kind": "spawn",
+   "at": [0.05, 0.681],
+   "zone": "s-sw"
+  },
+  {
+   "id": "exit-2",
+   "kind": "exit",
+   "at": [0.05, 0.761],
+   "zone": "s-sw"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-sw"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.18, 0.18],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.82, 0.82],
+   "zone": "room-B"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.465, 0.181],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.33, 0.5],
+   "zone": "s-mid"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.662,
+    "kind": "room"
+   },
+   {
+    "from": 0.662,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.638,
+    "kind": "open"
+   },
+   {
+    "from": 0.638,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.352,
+    "kind": "street"
+   },
+   {
+    "from": 0.352,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.362,
+    "kind": "room"
+   },
+   {
+    "from": 0.362,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

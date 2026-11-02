@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-21",
+ "title": "A New Dawn – Part III",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.6; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "8V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "4R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "3R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "2V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 0
+  },
+  {
+   "id": "tile-6",
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 127.3,
+   "y": 255.8,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 127.3,
+   "y": 128.2,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Exit",
+   "x": 235.1,
+   "y": 191.6,
+   "rotation": 270,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Blue",
+   "x": 70.5,
+   "y": 160.6,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 13.4,
+   "y": 255.6,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Green",
+   "x": 50.8,
+   "y": 222.7,
+   "rotation": 90,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Car-PimpMobile",
+   "x": 126.9,
+   "y": 365.9,
+   "rotation": 90,
+   "scale": 0.48,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Red",
+   "x": 13.8,
+   "y": 127.7,
+   "rotation": 270,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 185.8,
+   "y": 223.4,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Car-PimpMobile",
+   "x": 235.3,
+   "y": 127.9,
+   "rotation": 180,
+   "scale": 0.48,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Spawn-Green",
+   "x": 182.7,
+   "y": 191.6,
+   "rotation": 270,
+   "confidence": 0.91
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

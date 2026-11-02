@@ -1,0 +1,121 @@
+{
+  "id": "wm-15",
+  "source": "wm",
+  "code": "WM15",
+  "title": "Saint Sylvester Marathon",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "If there’s a bad place to be during a Zombie apocalypse, it’s on the streets during a marathon full of really fit Zombies. We need to be faster than them to grab all the isotonic drinks. We’ll need them waaaay more than our Zombie competitors.\n“ Ma, ” Ned’s mother, used to watch the Brazilian Saint Sylvester Marathon. I guess she even took part once or twice. She taught her son a trick or two. Let’s put them to good use.",
+  "objectives": [
+    "Take all Objectives.",
+    "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn, as long as there are no Zombies in it and no Abominations on the map."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Place an Abomination and Runners in their indicated Zones on the map."
+    },
+    {
+      "title": "Isotonic drinks",
+      "description": "Each Objective token gives 5 AP to all Survivors."
+    },
+    {
+      "title": "How does it goes so fast!?",
+      "description": "Abominations move 2 Zones instead of 1."
+    },
+    {
+      "title": "Run, Zombie, run!",
+      "description": "After each Spawn Step, place an additional Runner in each Spawn Zone."
+    },
+    {
+      "title": "Runner award!",
+      "description": "Runners consider the Exit Zone as their target Zone. They are removed from the game as soon as they reach it and are set in a pile. If 6 or more Runners escape the board this way, the Mission is lost."
+    },
+    {
+      "title": "Where’s my gold Molotov, I mean, medal?",
+      "description": "The Survivor who takes the last objective may take any card from the Equipment deck, then reorganize their inventory for free. Shuffle the deck afterwards."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.757,
+      "confidence": 0.73,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.619,
+      "confidence": 0.681,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.456,
+      "confidence": 0.643,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.904,
+      "confidence": 0.716,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM15-Saint-Sylvester-Marathon.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Get out! Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.6,
+        384.7,
+        335.7,
+        690.9
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "2R",
+    "3V",
+    "5R",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.6,
+    384.7,
+    335.7,
+    690.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.684,
+    "inset": 0.007
+  }
+}

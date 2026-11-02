@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-47",
+ "title": "No Kings, Only the Dead",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "AI pass (phase 4): looked at work/wm-47/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nThe main board is the 2x2 of the diagram (9V, 35V / 2R, 1R); the red-striped \"Too Crowded\" street ring hides the tile borders, which is why the importer scored 1R at 0.10. 9V 270, 35V 180 and 2R 180 are the best matches; 1R changed from 90 to 270 because the central plaza needs its rounded corner at the top-left of the bottom-right tile (the correlation is inconclusive: 0.17 for 1V 270, 0.09 for 1R 270, -0.03 for 1R 90) - PLEASE CHECK this tile. The second board is the catacomb tile 31V. 32V and 33V (\"Tiles needed\") are catacomb tiles drawn during play and appear on no map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "9V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "35V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "1R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-5",
+   "tileName": "31V",
+   "gridX": 3,
+   "gridY": 0,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 192.1,
+   "y": 12.1,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 191.2,
+   "y": 60.7,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Green",
+   "x": 205,
+   "y": 191.7,
+   "rotation": 90,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Blue",
+   "x": 64.1,
+   "y": 12.1,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Objective-Red",
+   "x": 52,
+   "y": 143.6,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Objective-Red",
+   "x": 147.3,
+   "y": 200.7,
+   "rotation": 180,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Trapdoor",
+   "x": 127.7,
+   "y": 128.3,
+   "rotation": 0,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Objective-Red",
+   "x": 51.6,
+   "y": 113.7,
+   "rotation": 90,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Pimweapon Crate",
+   "x": 77.9,
+   "y": 113.5,
+   "rotation": 90,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Pimweapon Crate",
+   "x": 177.7,
+   "y": 142.7,
+   "rotation": 90,
+   "confidence": 0.82
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Objective-Red",
+   "x": 491.6,
+   "y": 28.8,
+   "rotation": 180,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Objective-Red",
+   "x": 404.2,
+   "y": 29,
+   "rotation": 180,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Objective-Red",
+   "x": 404.2,
+   "y": 98.4,
+   "rotation": 180,
+   "confidence": 0.87
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Objective-Red",
+   "x": 491.4,
+   "y": 98.4,
+   "rotation": 180,
+   "confidence": 0.87
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 256
+  },
+  {
+   "file": "map-2.png",
+   "x": 384,
+   "y": 0,
+   "w": 128,
+   "h": 128
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "wm-23",
+  "source": "wm",
+  "code": "WM23",
+  "title": "The Agatha-pocalypse",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Based on an Mission by Lliane Louet\nRaising a kid properly is already a challenge in itself, and even more so during a zombie apocalypse. As we were crossing the suburbs to reach our shelter, we stumbled across a little girl named Agatha, asking if we had seen her favorite plushie and pacifier. At first, we wondered if we were hallucinating. But no, she was there, too small to carry a weapon, yet sporting a Zombicide spirit matching ours.\nHer dad was away, she said, and we had to help her finding her treasures, otherwise she would cry and the big bad cop would come. You know what that means?\nYes. We had to start searching!",
+  "objectives": [
+    "Take the Blue and the Green Objectives.",
+    "Eliminate the Abominacop in the meat grinder’s Zone (see Special Rules)."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Remove the Abominacop from the Abomination deck.\n- Remove a Molotov card from the Equipment deck. Set it in the Pimpmobile, replacing the Pimpweapon.\n- Note the Blue Objective on tile 2V.\n- Note the Green Objective on tile 3V. Note that it is not in the Objective Zone. The latter stays empty.\n- A Survivor starts with a Noise token set on their Dashboard, representing Agatha. Agatha does not take up space in their inventory and can be traded like an Equipment card. The Survivor holding Agatha counts as an additional Noise token and has the Taunt Skill.\n- Set 2 counters (of any kind) apart, called the Agatha counters, to create a pool."
+    },
+    {
+      "title": "Agatha-pocalypse!",
+      "description": "Remove an Agatha counter during each End Phase. As soon as the reserve is empty, no additional counters can be gained. Agatha starts crying! Apply the following effects:\n- The Survivor holding Agatha must use the Taunt Skill once during each of their Turns, if possible.\n- Remove any Abomination from the board (no AP gained) and place the Abominacop in the Police Car’s Zone.\n- The Blue Spawn Zone becomes active."
+    },
+    {
+      "title": "It’s bath time!",
+      "description": "Once during the game, a Survivor holding Agatha and standing in the indicated bathtub Zone\nspend 1 Action. Add 3 Agatha counters to the pool."
+    },
+    {
+      "title": "What do we have here? Toys!",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it. It also adds 1 Agatha counter to the pool.\nAs soon as both the Blue and the Green Objectives are taken, Agatha counters can no longer be lost or gained (the Blue Spawn Zone can stay permanently inactive this way). If the Abominacop is not on the board, remove any Abomination from the board and place the Abominacop in the Police Car’s Zone."
+    },
+    {
+      "title": "A huge meat grinder",
+      "description": "A huge meat grinder stands in the marked diner Zone\n. Any Survivor standing in this Zone can spend 1 Action and eliminate all Zombies standing in it, gaining all related AP. Using the meat grinder is the only way to eliminate the Abominacop."
+    },
+    {
+      "title": "Reinforced doors",
+      "description": "The only doors Survivors can open are marked with Door tokens."
+    },
+    {
+      "title": "Sweet child o’mine",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon among those still available to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Cars",
+      "description": "- The Police Car cannot be driven until the Abominacop has been placed on the board. When searching it, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search.\n- The Pimpmobile cannot be driven. It does not hold a Pimpweapon. The first Survivor Searching it takes the hidden Molotov instead. They can reorganize then their inventory for free.\nTHE SAMARITAN’S DAUGHTER\nPlayers may use the Survivor called Gabriel,\nfeatured as a Kickstarter exclusive for Zombicide: 2nd Edition. In that case, Gabriel must carry\nAgatha for the duration of the game."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.666,
+      "confidence": 0.644,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.463,
+      "confidence": 0.8,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.65,
+      "confidence": 0.762,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.558,
+      "confidence": 0.696,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.543,
+      "confidence": 0.663,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.49,
+      "confidence": 0.856,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM23_The_Agatha-pocalypse.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Make Agatha’s day. Accomplish the Objectives in this order to win the game.",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.6,
+        349.3,
+        275.6,
+        717.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        30.3,
+        350.0,
+        274.9,
+        717.0
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        331.7,
+        144.0,
+        578.3,
+        681.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "2V",
+    "3V",
+    "4R",
+    "5R",
+    "6V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.6,
+    349.3,
+    275.6,
+    717.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.562,
+    "inset": 0.0
+  }
+}

@@ -1,0 +1,159 @@
+{
+ "schemaVersion": 1,
+ "face": "scifi-base-18V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Two rooms (red room and central lab) in the middle row; everything else void. Method: every Invader tile is a 3x3 block of cells with walls at 0.3 / 0.7 on both axes (confirmed by an edge-gradient profile over all 42 faces); each cell was classified by eye (room / corridor / open surface / void) from the in-app art only (550px, washed out), cells that read as one space are merged. Void (space around a hull fragment) is modelled as blocked. Doorways are NOT read from the art: one is placed mid-wall between every pair of adjacent indoor zones (plus the airlock doors named above); treat door positions as guesses. Walls are zone outlines minus doorway gaps and the tile border. Anchors are machine-placed (objective per room, crate in the biggest room, start in corridor/open, spawn/exit candidates on corridor/open edge spans).",
+ "zones": [
+  {
+   "id": "void-abcfghi",
+   "kind": "blocked",
+   "poly": [
+    [0.0, 0.3],
+    [0.7, 0.3],
+    [0.7, 0.7],
+    [0.0, 0.7],
+    [0.0, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.0, 0.0]
+   ]
+  },
+  {
+   "id": "room-d",
+   "kind": "room",
+   "poly": [
+    [0.3, 0.3],
+    [0.3, 0.7],
+    [0.0, 0.7],
+    [0.0, 0.3]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-e",
+   "kind": "room",
+   "poly": [
+    [0.7, 0.3],
+    [0.7, 0.7],
+    [0.3, 0.7],
+    [0.3, 0.3]
+   ],
+   "building": "b1"
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.3, 0.45],
+   "b": [0.3, 0.55],
+   "zones": [
+    "room-d",
+    "room-e"
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.3, 0.3],
+    [0.3, 0.45]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.3, 0.55],
+    [0.3, 0.7],
+    [0.002, 0.7]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.002, 0.3],
+    [0.3, 0.3]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [0.7, 0.3],
+    [0.7, 0.7],
+    [0.3, 0.7],
+    [0.3, 0.55]
+   ]
+  },
+  {
+   "id": "wall-5",
+   "pts": [
+    [0.3, 0.45],
+    [0.3, 0.3],
+    [0.7, 0.3]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.15, 0.45],
+   "zone": "room-d"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.5, 0.5],
+   "zone": "room-e"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.38, 0.38],
+   "zone": "room-e"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.3,
+    "to": 0.7,
+    "kind": "room"
+   },
+   {
+    "from": 0.7,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ]
+ }
+}

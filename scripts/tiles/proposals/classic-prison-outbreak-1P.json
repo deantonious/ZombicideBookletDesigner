@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-prison-outbreak-1P",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Prison yard: concrete yard (open, x 0.1-0.6, y 0.35-1) fenced by razor wire (blocked, an L band along the top y 0.27-0.35 and the right x 0.6-0.7); street on top (y 0-0.27), right (x 0.7-1) and the pale strip on the left (x 0-0.1). No buildings. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "x-wire",
+   "kind": "blocked",
+   "poly": [
+    [0.1, 0.35],
+    [0.6, 0.35],
+    [0.6, 1.0],
+    [0.7, 1.0],
+    [0.7, 0.27],
+    [0.1, 0.27]
+   ]
+  },
+  {
+   "id": "o-yard",
+   "kind": "open",
+   "poly": [
+    [0.1, 1.0],
+    [0.6, 1.0],
+    [0.6, 0.35],
+    [0.1, 0.35]
+   ]
+  },
+  {
+   "id": "s-street",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.0],
+    [0.0, 0.0],
+    [0.0, 1.0],
+    [0.1, 1.0],
+    [0.1, 0.27],
+    [0.7, 0.27],
+    [0.7, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.05, 1.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.85, 1.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-5",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-street"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.832, 0.168],
+   "zone": "s-street"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.85, 0.5],
+   "zone": "s-street",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.1,
+    "kind": "street"
+   },
+   {
+    "from": 0.1,
+    "to": 0.598,
+    "kind": "open"
+   },
+   {
+    "from": 0.598,
+    "to": 0.7,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.7,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

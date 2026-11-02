@@ -1,0 +1,361 @@
+[
+ {
+  "tokenName": "Exit",
+  "x": 16.7,
+  "y": 8.7,
+  "rotation": 0,
+  "score": 0.983,
+  "board": 0,
+  "sizePx": [
+   89,
+   45
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.131,
+   "fy": 0.068,
+   "row": 0,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 383.3,
+  "y": 64.4,
+  "rotation": 0,
+  "score": 0.982,
+  "board": 0,
+  "sizePx": [
+   77,
+   79
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.497,
+   "fy": 0.994,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 383.5,
+  "y": 9.4,
+  "rotation": 0,
+  "score": 0.973,
+  "board": 0,
+  "sizePx": [
+   98,
+   49
+  ],
+  "scaleRel": 0.94,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.926,
+   "fy": 0.996,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 191.9,
+  "y": 8.7,
+  "rotation": 0,
+  "score": 0.964,
+  "board": 0,
+  "sizePx": [
+   88,
+   45
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "3R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.499,
+   "fy": 0.068,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Objective-Blue",
+  "x": 19.3,
+  "y": 75.6,
+  "rotation": 0,
+  "score": 0.955,
+  "board": 0,
+  "sizePx": [
+   81,
+   58
+  ],
+  "scaleRel": 0.94,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.15,
+   "fy": 0.591,
+   "row": 1,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 383.3,
+  "y": 119.1,
+  "rotation": 180,
+  "score": 0.951,
+  "board": 0,
+  "sizePx": [
+   89,
+   46
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.07,
+   "fy": 0.994,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 64.6,
+  "y": 32.6,
+  "rotation": 0,
+  "score": 0.951,
+  "board": 0,
+  "sizePx": [
+   63,
+   57
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.505,
+   "fy": 0.255,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Blue",
+  "x": 96.0,
+  "y": 112.5,
+  "rotation": 90,
+  "score": 0.949,
+  "board": 0,
+  "sizePx": [
+   55,
+   61
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.75,
+   "fy": 0.879,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 191.7,
+  "y": 95.0,
+  "rotation": 180,
+  "score": 0.943,
+  "board": 0,
+  "sizePx": [
+   61,
+   55
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "3R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.498,
+   "fy": 0.742,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Green",
+  "x": 121.2,
+  "y": 64.0,
+  "rotation": 270,
+  "score": 0.942,
+  "board": 0,
+  "sizePx": [
+   55,
+   61
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.947,
+   "fy": 0.5,
+   "row": 1,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Car-PoliceCar",
+  "x": 131.4,
+  "y": 115.0,
+  "rotation": 0,
+  "score": 0.923,
+  "board": 0,
+  "sizePx": [
+   128,
+   65
+  ],
+  "scaleRel": 0.8,
+  "tile": {
+   "tileName": "3R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.027,
+   "fy": 0.898,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Spawn-Green",
+  "x": 64.3,
+  "y": 118.2,
+  "rotation": 180,
+  "score": 0.905,
+  "board": 0,
+  "sizePx": [
+   101,
+   51
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.502,
+   "fy": 0.923,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Objective-Green",
+  "x": 485.9,
+  "y": 51.5,
+  "rotation": 0,
+  "score": 0.902,
+  "board": 0,
+  "sizePx": [
+   83,
+   59
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 3,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.597,
+   "fy": 0.796,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ }
+]

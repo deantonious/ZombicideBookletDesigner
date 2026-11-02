@@ -1157,3 +1157,28 @@
     text-shadow: 0 0 2px #000;
     overflow: hidden;
 }
+
+/* Title row of a map-only booklet page (MissionPage ownPage). Its height is
+   budgeted by OWN_PAGE_HEADER_HEIGHT in missionLayout.ts (h1 line + 10px
+   padding each side) - keep the two in sync. */
+.map-page-header {
+    padding: 10px;
+}
+
+/* Extra maps (docs/architecture/extra-maps.md): the map
+   label next to the title on a map page, and for the main map on the text
+   page a zero-height caption that overflows upward into the map section's
+   own padding, so it never changes the solver's height budget. */
+.map-caption {
+    font-weight: normal;
+}
+
+.map-caption-inline {
+    height: 0;
+    overflow: visible;
+    position: relative;
+    top: -12px;
+    font-size: 10pt;
+    font-weight: bold;
+    line-height: 1;
+}

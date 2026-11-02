@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-12",
+ "title": "Ostara’s Flash Mob",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.67; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-5",
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 270
+  },
+  {
+   "id": "tile-6",
+   "tileName": "4V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 90
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-Blue",
+   "x": 64,
+   "y": 13.7,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-Green",
+   "x": 191.3,
+   "y": 13.7,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Survivor Starting Zone",
+   "x": 103.5,
+   "y": 370.7,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 134,
+   "y": 374.1,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Survivor Starting Zone",
+   "x": 12.9,
+   "y": 277.3,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Survivor Starting Zone",
+   "x": 242.3,
+   "y": 277.3,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-Red",
+   "x": 247,
+   "y": 247.9,
+   "rotation": 90,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Pimweapon Crate",
+   "x": 64.2,
+   "y": 271.1,
+   "rotation": 0,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Pimweapon Crate",
+   "x": 128.6,
+   "y": 208.1,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Spawn-Red",
+   "x": 8.2,
+   "y": 247.1,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Pimweapon Crate",
+   "x": 176.1,
+   "y": 246,
+   "rotation": 90,
+   "confidence": 0.89
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

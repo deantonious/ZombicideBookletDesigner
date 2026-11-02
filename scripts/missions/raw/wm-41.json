@@ -1,0 +1,143 @@
+{
+  "id": "wm-41",
+  "source": "wm",
+  "code": "WM41",
+  "title": "Trapped in the Haunted Manor",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "It was supposed to be a joke. Just one night in the old manor on the hill - the one everyone whispers about after dark. We dared each other, laughed at the thought of ghosts, and pushed the front door open like it was nothing.\nThen it slammed shut behind us. Locked.\nSince then, the halls have been alive with things we can’t explain. Shadows move when there’s no light. The walls creak like they’re whispering our names. Every step feels like the house is watching. They say clues to escape are hidden inside, but each room hides something that wants us to stay. What started as a prank is now a fight to survive the night... if we’re lucky enough to see morning.",
+  "objectives": [
+    "Lift the Curse. Explore the manor and destroy all 6 Haunted Objects (see Special Rules).",
+    "Let’s get out of here! Reach the Exit with all Survivors. A Survivor may escape through the Exit Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the Green Objective randomly among the Red Objectives, facedown. Note that there is no Objective token on tile 5V.\n- The Manor Hall (tiles 5V and 6V) is considered open. Do not draw Zombie cards for them.\n- Choose Two Survivors to start the game with a Flashlight.\n- The Manor Front Door (Green Door) is locked and cannot be opened. All other doors that give access to the street Zones cannot be opened and should be treated as walls."
+    },
+    {
+      "title": "Closed rooms",
+      "description": "Doors inside buildings isolate parts of the building. Isolated parts are considered to be separate buildings for Zombie spawning purposes only."
+    },
+    {
+      "title": "Haunted Objects",
+      "description": "Red and Green Objectives represents the Haunted Objects, a Survivor in the same Zone with a Haunted Object may spend 1 Action to reveal and destroy it, each Red Haunted Object (Red Objective) gives 5 AP to the Survivor who destroys it, then roll a die and immediately apply the result:\nRESULT\nHAUNTED EFFECT\nAHHH GHOSTS! Spawn 2 Walkers\nin this Zone.\nPoltergeist. Discard 1 of your\nEquipment cards if possible.\nSpooked! Open all closed Door\ntokens in this Tile if possible.\nWhispers in the Walls. Place 4\nNoise tokens on this Zone.\nCurse Lifted! Draw 1 Equipment\n5-6\ncard from the Equipment deck\nand gain +1 Action this turn."
+    },
+    {
+      "title": "You infuriated the Dead",
+      "description": "When the Green Haunted Object (Green Objective) is revealed and destroyed, all Survivors gain 5 AP and the Survivor who destroyed it draws 1 Epic Weapon card. Then the Green Spawn Zone becomes active."
+    },
+    {
+      "title": "It’s finally over",
+      "description": "After the final Haunted Object is destroyed, the Manor Front Door opens (flip the Green Door to its open side), granting access to the Exit Zone."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.764,
+      "confidence": 0.661,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.464,
+      "confidence": 0.681,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.692,
+      "confidence": 0.641,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.636,
+      "confidence": 0.896,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.445,
+      "confidence": 0.686,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.679,
+      "confidence": 0.718,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM41-Trapped-In-The-Haunted-Manor.pdf",
+  "warnings": [],
+  "credits": [
+    "By Ken Kelvin OLIVEIRA"
+  ],
+  "objectivesPreamble": "Escape the Haunted Manor! Complete the following objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        71.4,
+        390.5,
+        582.8,
+        731.8
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "4V",
+    "5V",
+    "6V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    71.4,
+    390.5,
+    582.8,
+    731.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.613,
+    "inset": 0.0
+  }
+}

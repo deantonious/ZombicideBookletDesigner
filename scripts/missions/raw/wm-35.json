@@ -1,0 +1,137 @@
+{
+  "id": "wm-35",
+  "source": "wm",
+  "code": "WM35",
+  "title": "The Annoying Parrot",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [],
+  "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nFrom time to time, we’ll find ourselves in a rich neighborhood with all kinds of bizzare things left behind, hidden in some weird corner. So, what did we find this time? A very annoying but very cute parrot. Damn, we can’t leave it behind. Having a moral compass during a zombie apocalypse is always troublesome.",
+  "objectives": [
+    "Take all Objectives.",
+    "Destroy the First Spawn Zone, revealing the Exit.",
+    "\u0007Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Green and Blue Objectives randomly among the Red Objectives, facedown.\n- Place a Walker, a Runner, and a Brute as indicated on the map."
+    },
+    {
+      "title": "Looting",
+      "description": "Red Objectives give 5 AP to the Survivor who takes it. Blue and Green Objectives give 5 AP to ALL Survivors."
+    },
+    {
+      "title": "Rich neighbors",
+      "description": "All 3 Spawn Zones are active at the beginning of the mission."
+    },
+    {
+      "title": "“Catch the thief! Catch the thief! Squawk!”",
+      "description": "Each time a Search Action is performed, the Survivor rolls 1 die:\n- \u0007On results 1-4: Place 1 Zombie of the same type as the last drawn Zombie card in the First Spawn Zone. If the Zombie discard pile is empty, ignore this rule. If there are no more miniatures, this rule triggers extra Activations.\n- On results 5-6: Nothing happens."
+    },
+    {
+      "title": "Toy boxes",
+      "description": "Each Epic Weapon Crate gives a random Epic Weapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "“Go away! Go away! Squawk!”",
+      "description": "Each time an Epic Weapon is taken, immediately draw 1 Zombie card for the Blue Spawn Zone."
+    },
+    {
+      "title": "“Over here! Over here! Squawk!”",
+      "description": "Each time an Objective is taken, immediately draw 1 Zombie card for the Green Spawn Zone."
+    },
+    {
+      "title": "How do we leave?",
+      "description": "To find the Exit, a Survivor must use a Molotov targeting the First Spawn Zone. Remove the First Spawn Zone token and replace it with the Exit token (only after all Objectives are taken)."
+    },
+    {
+      "title": "Separate blocks",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purposes only."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.58,
+      "confidence": 0.663,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.764,
+      "confidence": 0.846,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.491,
+      "confidence": 0.706,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.734,
+      "confidence": 0.78,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM35_The_annoying_Parrot.pdf",
+  "warnings": [
+    "no 'Materials needed' line"
+  ],
+  "objectivesPreamble": "Open the gate and run away! Accomplish these Objectives in order:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        293.9,
+        488.1,
+        540.5,
+        734.6
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "3V",
+    "5R",
+    "6V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    293.9,
+    488.1,
+    540.5,
+    734.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.642,
+    "inset": 0.007
+  }
+}

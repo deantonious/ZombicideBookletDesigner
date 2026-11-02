@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "face": "aotd-base-1V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Attack of the Dead tile (in-app art). Container yard seen from above: road strip on top (y 0-0.3, buried in a corpse pile on both sides of a central lane) and at the bottom (y 0.78-1, white tarp over the road) are street; the central lane x 0.4-0.6 is street; the two fenced pits (x 0-0.4 and x 0.6-1, y 0.3-0.78) hold corpse piles and shipping containers and are modelled as open ground with fence walls (containers not made blocked: judgement call). Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "pit-left",
+   "kind": "open",
+   "poly": [
+    [0.0, 0.3],
+    [0.0, 0.78],
+    [0.4, 0.78],
+    [0.4, 0.3]
+   ]
+  },
+  {
+   "id": "pit-right",
+   "kind": "open",
+   "poly": [
+    [1.0, 0.78],
+    [1.0, 0.3],
+    [0.6, 0.3],
+    [0.6, 0.78]
+   ]
+  },
+  {
+   "id": "street",
+   "kind": "street",
+   "poly": [
+    [0.0, 0.0],
+    [0.0, 0.3],
+    [0.4, 0.3],
+    [0.4, 0.78],
+    [0.0, 0.78],
+    [0.0, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.78],
+    [0.6, 0.78],
+    [0.6, 0.3],
+    [1.0, 0.3],
+    [1.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [
+  {
+   "id": "fence-1",
+   "pts": [
+    [0.4, 0.3],
+    [0.4, 0.78]
+   ]
+  },
+  {
+   "id": "fence-2",
+   "pts": [
+    [0.6, 0.3],
+    [0.6, 0.78]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.15],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [1.0, 0.89],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.5, 1.0],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-5",
+   "kind": "street-mouth",
+   "at": [0.0, 0.15],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-6",
+   "kind": "street-mouth",
+   "at": [0.0, 0.89],
+   "zone": "street"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "street"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "street"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "street"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "street"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.498, 0.166],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-1",
+   "kind": "spawn",
+   "at": [0.333, 0.05],
+   "zone": "street"
+  },
+  {
+   "id": "exit-1",
+   "kind": "exit",
+   "at": [0.667, 0.05],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-2",
+   "kind": "spawn",
+   "at": [0.95, 0.1],
+   "zone": "street"
+  },
+  {
+   "id": "exit-2",
+   "kind": "exit",
+   "at": [0.95, 0.2],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-3",
+   "kind": "spawn",
+   "at": [0.95, 0.853],
+   "zone": "street"
+  },
+  {
+   "id": "exit-3",
+   "kind": "exit",
+   "at": [0.95, 0.927],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-4",
+   "kind": "spawn",
+   "at": [0.333, 0.95],
+   "zone": "street"
+  },
+  {
+   "id": "exit-4",
+   "kind": "exit",
+   "at": [0.667, 0.95],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-5",
+   "kind": "spawn",
+   "at": [0.05, 0.1],
+   "zone": "street"
+  },
+  {
+   "id": "exit-5",
+   "kind": "exit",
+   "at": [0.05, 0.2],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-6",
+   "kind": "spawn",
+   "at": [0.05, 0.853],
+   "zone": "street"
+  },
+  {
+   "id": "exit-6",
+   "kind": "exit",
+   "at": [0.05, 0.927],
+   "zone": "street"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 0.78,
+    "kind": "open"
+   },
+   {
+    "from": 0.78,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 0.78,
+    "kind": "open"
+   },
+   {
+    "from": 0.78,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

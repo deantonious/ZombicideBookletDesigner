@@ -1,0 +1,23 @@
+{
+  "id": "wm-09",
+  "source": "wm",
+  "code": "WM9",
+  "title": "The Great Fire",
+  "difficultyLabel": null,
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": null,
+  "durationMax": null,
+  "materials": [],
+  "intro": "",
+  "objectives": [],
+  "objectivesOrdered": false,
+  "specialRules": [],
+  "tiles": [],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM9-The-Great-Fire.pdf",
+  "warnings": [
+    "no title line found in text layer; code and title taken from filename",
+    "PDF has (almost) no text layer - image only; nothing extracted"
+  ],
+  "imageOnly": true
+}

@@ -1915,3 +1915,137 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     mapPosition,
   };
 }
+
+// --- Map on its own page ------------------------------------------------
+
+/** Height reserved for the mission-title header on a map-only page (an h1 at
+ * 16pt plus its wrapper's 10px vertical padding - see `.map-page-header` in
+ * print.css). Hand-tuned like the other constants in this file. */
+export const OWN_PAGE_HEADER_HEIGHT = 48;
+
+/** AUTO threshold: the map moves to its own page when, beside the text, it
+ * would render below this fraction of its native size. Native is 128px per
+ * tile cell (GRID_SIZE), so 0.75 = 96 CSS px (~2.5cm) per cell: below that
+ * the tile art and the token icons on it become hard to read at print size. */
+export const OWN_PAGE_MIN_SCALE = 0.75;
+
+/** ...and only when a page of its own actually helps: the map must be able to
+ * grow by at least this factor, otherwise spending a whole extra sheet for a
+ * marginal gain (e.g. a very wide map limited by page WIDTH either way) is
+ * not worth it. */
+export const OWN_PAGE_MIN_GAIN = 1.25;
+
+export interface MapOwnPageDecision {
+  ownPage: boolean;
+  /** Map scale beside the text on the mission page (no manual overrides). */
+  singleScale: number;
+  /** Map scale on a map-only page. */
+  ownScale: number;
+  /** availableHeight handed to the solver for the map-only page. */
+  ownAvailableHeight: number;
+  /** 'bottom' when, on the map page, putting the (automatically placed) legend below the map gives a larger map; else null. */
+  ownLegendPosition: 'bottom' | null;
+}
+
+/**
+ * Decides whether a mission's map gets its own page. Pure function of the
+ * static inputs plus the measured text height: it solves the layout twice
+ * with NO overrides and no measured column gaps/legend extents (those only
+ * affect drag ranges, never the auto scale), so the decision cannot flip
+ * depending on which page the map currently renders on (no feedback loop).
+ *
+ * - mode 'on': always (if the mission has a map).
+ * - mode 'off': never.
+ * - mode 'auto' / undefined: never when `hasManualMapLayout` (the user has
+ *   hand-tuned the map/legend position or size in the single-page layout -
+ *   those offsets are meaningless on another page, so we don't second-guess
+ *   them); otherwise when singleScale < OWN_PAGE_MIN_SCALE and a page of its
+ *   own lets the map grow by at least OWN_PAGE_MIN_GAIN.
+ */
+export function decideMapOwnPage(
+  input: LayoutInput,
+  mode: 'auto' | 'on' | 'off' | undefined,
+  hasTiles: boolean,
+  hasManualMapLayout: boolean,
+  /** The legend side is automatic (not chosen by the user) and 'bottom' is a legal side: the map page may move it there. */
+  legendMayGoBottom = false,
+): MapOwnPageDecision {
+  const ownAvailableHeight = Math.max(
+    0,
+    input.pageHeight - input.pageMargins.top - input.pageMargins.bottom - OWN_PAGE_HEADER_HEIGHT,
+  );
+  const neutral: LayoutInput = {
+    ...input,
+    columnGapLeft: null,
+    columnGapRight: null,
+    columnTextRightOfLeft: null,
+    columnTextLeftOfRight: null,
+    measuredLegendAlong: null,
+    overrides: {},
+  };
+  const m = mode ?? 'auto';
+  if (!hasTiles || m === 'off' || (m === 'auto' && hasManualMapLayout)) {
+    return { ownPage: false, singleScale: 0, ownScale: 0, ownAvailableHeight, ownLegendPosition: null };
+  }
+  const singleScale = solveMissionLayout(neutral).mapScale;
+  const ownInput: LayoutInput = { ...neutral, availableHeight: ownAvailableHeight };
+  let ownScale = solveMissionLayout(ownInput).mapScale;
+  // A side legend (left/right) shares the page WIDTH with the map; a big board is then width-limited. Below the map it
+  // can span the page, so take that when it gives a clearly larger map (only for an automatic legend side).
+  let ownLegendPosition: 'bottom' | null = null;
+  if (legendMayGoBottom && input.legendPosition !== 'bottom') {
+    const bottomScale = solveMissionLayout({ ...ownInput, legendPosition: 'bottom', measuredLegendAlong: null }).mapScale;
+    if (bottomScale > ownScale * 1.05) {
+      ownScale = bottomScale;
+      ownLegendPosition = 'bottom';
+    }
+  }
+  const ownPage = m === 'on' || (singleScale < OWN_PAGE_MIN_SCALE && ownScale >= singleScale * OWN_PAGE_MIN_GAIN);
+  return { ownPage, singleScale, ownScale, ownAvailableHeight, ownLegendPosition: ownPage ? ownLegendPosition : null };
+}
+
+/** True when the mission carries hand-tuned map/legend/diagram layout
+ * overrides (anything but `mapOwnPage` itself). */
+export function hasManualMapLayout(overrides: MissionLayoutOverrides): boolean {
+  return Object.entries(overrides).some(([key, value]) => key !== 'mapOwnPage' && value !== undefined);
+}
+
+// .mission-map-section's own 10px x2 side padding (print.css) - the second
+// term contentWidthFor subtracts, after the theme's own left/right page
+// margins.
+const SECTION_SIDE_PADDING = 20;
+
+// Horizontal space the map-and-legend row must fit into: the actual CSS
+// content box of `.mission-map-section` (`.map-and-legend`'s own
+// `margin: 0 auto` centers the row *within that box*, not within `main` or
+// the page) - page CSS width minus `main`'s own left/right padding (the
+// active EditionTheme's `pageMargins`, NOT a hardcoded per-PageSize table
+// any more - see editionThemes.ts/side-strip-ribbon.md) minus
+// `.mission-map-section`'s own 20px combined side padding.
+//
+// This used to be a hand-computed literal table (622/702), derived from the
+// SAME arithmetic below but with the pre-theme hardcoded 90/60px margins
+// baked in by hand:
+//   A4: 793.7 - 150 - 20 = 623.7 -> 622
+//   Zombicide: 872.9 - 150 - 20 = 702.9 -> 702
+// Deriving it from the theme's own `pageMargins` instead (rather than
+// hardcoding a second copy of 90/60 here) is what lets a future theme with
+// a differently-sized ribbon change this budget without a matching code
+// edit in this file - `pageMargins` is the one source of truth, not two
+// that could silently drift apart. PAGE_WIDTH_CM_PX (missionLayout.ts) is
+// the *fractional* cm-to-px page width, not the already-rounded PAGE_PX -
+// flooring an already-rounded value would silently lose up to ~1px of the
+// conservative slack this constant has always relied on (a row wider than
+// its own container silently breaks `margin: 0 auto` centering, pinning the
+// row to the left edge and overhanging the right - previously measured as
+// leaving only ~9px next to the .side-strip ribbon instead of the required
+// >=15px clearance). A4's derived value comes out 1px larger than the old
+// hand-tuned 622 (623) - the old worked example above already carried
+// ~1px of undocumented extra slack beyond a plain floor of the fractional
+// width; re-verified this still clears the ribbon by a comfortable margin
+// (still well past the 15px minimum) for both page sizes, so the 1px shift
+// is harmless. Zombicide's derived value (702) matches the old literal
+// exactly.
+export function contentWidthFor(pageSize: PageSize, pageMargins: { left: number; right: number }): number {
+  return Math.floor(PAGE_WIDTH_CM_PX[pageSize] - pageMargins.left - pageMargins.right - SECTION_SIDE_PADDING);
+}

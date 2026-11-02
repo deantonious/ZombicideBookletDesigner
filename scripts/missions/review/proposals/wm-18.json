@@ -1,0 +1,130 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-18",
+ "title": "Wanda, an Origin Story",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "AI pass (phase 4): looked at work/wm-18/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nAll five tiles agree with the picture (9R 270, 5R 90, 2R 270, 3V 270, 4R 270). The library only flagged 4R at 0.49 because a car token and the starting zone sit on it (4R 90 scores 0.45 vs 0.52 for 270, and the buildings match visually in the annotator). No change to the tile layout - the mission was text-only only because of that one low-confidence score. The yellow zombie markers (x1/x2) printed on the map are not catalog tokens.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "9R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "5R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-3",
+   "tileName": "2R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 270
+  },
+  {
+   "id": "tile-5",
+   "tileName": "4R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Car-PimpMobile",
+   "x": 238.6,
+   "y": 251.2,
+   "rotation": 0,
+   "scale": 0.48,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 12.4,
+   "y": 255.2,
+   "rotation": 270,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Exit",
+   "x": 64.2,
+   "y": 63.9,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Open-Red",
+   "x": 222.5,
+   "y": 326.2,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Red",
+   "x": 94.9,
+   "y": 61.9,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 242.9,
+   "y": 146.2,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-Green",
+   "x": 13.7,
+   "y": 21.6,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Survivor Starting Zone",
+   "x": 191.4,
+   "y": 275.4,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 191.4,
+   "y": 248.6,
+   "rotation": 270,
+   "confidence": 0.93
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

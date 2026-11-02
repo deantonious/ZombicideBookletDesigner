@@ -1,0 +1,636 @@
+/* Random campaign generator wizard (CampaignGeneratorWizard.tsx). Reuses
+   the shared .modal-* chrome from editor.css; everything here is scoped
+   under .gen-* so it can't leak into other modals. */
+.gen-panel {
+    max-width: 820px;
+}
+
+.gen-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin: 0 0 1em;
+    padding: 0;
+    list-style: none;
+}
+
+.gen-step {
+    flex: 1 1 0;
+    min-width: 5.5em;
+    padding: 4px 6px;
+    border: 1px solid #000;
+    font-size: 9pt;
+    text-transform: uppercase;
+    text-align: center;
+    background: #fff;
+    color: #888;
+}
+
+.gen-step.is-active {
+    background: #000;
+    color: #fecc00;
+}
+
+.gen-step.is-done {
+    color: #000;
+    background: #f1e4a6;
+}
+
+.gen-step.is-skipped {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+.gen-section {
+    margin-bottom: 1.25em;
+}
+
+.gen-section h3 {
+    margin: 0 0 0.4em;
+    font-size: 11pt;
+    text-transform: uppercase;
+}
+
+.gen-help {
+    margin: 0 0 0.6em;
+    font-size: 10pt;
+    color: #555;
+}
+
+.gen-summary {
+    padding: 6px 10px;
+    border: 1px solid #000;
+    background: #f1e4a6;
+    font-size: 10pt;
+    margin-bottom: 1em;
+}
+
+.gen-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em 1em;
+    margin-bottom: 0.6em;
+}
+
+.gen-row label {
+    font-weight: bold;
+}
+
+.gen-row .btn,
+.gen-actions .btn,
+.gen-stepper .btn,
+.gen-reroll {
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 9pt;
+}
+
+.gen-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-bottom: 0.6em;
+}
+
+.gen-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.gen-stepper .gen-stepper-value {
+    min-width: 2.5em;
+    text-align: center;
+    font-weight: bold;
+}
+
+.gen-number {
+    width: 5em;
+}
+
+.gen-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-bottom: 0.25em;
+}
+
+.gen-choices-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.2em;
+}
+
+.gen-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.gen-chip {
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    padding: 2px 7px;
+    font-size: 9pt;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.gen-chip:hover {
+    background: #eee;
+}
+
+.gen-chip.is-include {
+    background: #cfeacb;
+    border-color: #2f7a28;
+}
+
+.gen-chip.is-exclude {
+    background: #fbdcdc;
+    border-color: #be1e2d;
+    text-decoration: line-through;
+}
+
+.gen-tile-preview {
+    float: right;
+    width: 110px;
+    height: 110px;
+    margin: 0 0 0.5em 0.5em;
+    border: 1px solid #000;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8pt;
+    color: #777;
+    text-align: center;
+}
+
+.gen-tile-preview img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.gen-error {
+    padding: 8px 10px;
+    border: 2px solid #be1e2d;
+    background: #fbdcdc;
+    color: #8a1520;
+    margin-bottom: 1em;
+}
+
+.gen-slots {
+    list-style: none;
+    margin: 0 0 1em;
+    padding: 0;
+}
+
+.gen-slot {
+    display: grid;
+    grid-template-columns: 2em auto minmax(0, 1fr) auto;
+    gap: 4px 0.8em;
+    padding: 6px 0;
+    border-bottom: 1px solid #ccc;
+    align-items: start;
+}
+
+.gen-slot-index {
+    font-weight: bold;
+    grid-row: 1 / span 4;
+}
+
+.gen-slot-title {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.gen-slot-meta {
+    grid-column: 3;
+    font-size: 9pt;
+    color: #444;
+    overflow-wrap: anywhere;
+}
+
+.gen-slot-note {
+    grid-column: 3;
+    font-size: 9pt;
+    font-style: italic;
+    color: #8a5a00;
+}
+
+.gen-slot-title {
+    grid-column: 3;
+}
+
+.gen-slot-actions {
+    grid-column: 4;
+    grid-row: 1 / span 4;
+    max-width: 16em;
+    padding-bottom: 4px; /* room for the buttons' drop shadow */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.3em;
+}
+
+.gen-slot .gen-reroll.is-on {
+    background: #fecc00;
+    font-weight: bold;
+}
+
+.gen-slot .gen-reroll:disabled {
+    opacity: 0.45;
+}
+
+.gen-slot.is-locked {
+    background: rgba(254, 204, 0, 0.12);
+}
+
+.gen-thumb-btn {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    padding: 0;
+    border: 1px solid #999;
+    background: #eee;
+    cursor: zoom-in;
+    line-height: 0;
+    align-self: start;
+}
+
+.gen-thumb-btn:disabled {
+    cursor: default;
+}
+
+.gen-thumb {
+    display: block;
+    max-width: 100%;
+}
+
+.gen-thumb-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 8pt;
+    line-height: 1.2;
+    color: #777;
+}
+
+.gen-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em;
+}
+
+.gen-lightbox-body {
+    background: #fff;
+    padding: 0.8em;
+    max-width: 96vw;
+    max-height: 96vh;
+    overflow: auto;
+    line-height: 0;
+}
+
+.gen-lightbox-body .gen-thumb {
+    max-width: 100%;
+    height: auto !important;
+}
+
+.gen-lightbox-caption {
+    margin-top: 0.4em;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.gen-pick {
+    background: #fff;
+    width: min(46em, 96vw);
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.gen-pick-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em 0.8em;
+    padding: 0.7em;
+    border-bottom: 2px solid #000;
+}
+
+.gen-pick-head input[type='search'] {
+    flex: 1 1 12em;
+}
+
+.gen-pick-head .btn {
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 9pt;
+}
+
+.gen-pick-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+}
+
+.gen-pick-row {
+    display: grid;
+    grid-template-columns: 5.5em 1fr;
+    gap: 2px 0.6em;
+    width: 100%;
+    text-align: left;
+    padding: 6px 0.7em;
+    border: 0;
+    border-bottom: 1px solid #ccc;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.gen-pick-row:hover:not(:disabled) {
+    background: #fff3cd;
+}
+
+.gen-pick-row:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.gen-pick-title {
+    font-weight: bold;
+}
+
+.gen-pick-meta,
+.gen-pick-tags {
+    grid-column: 2;
+    font-size: 9pt;
+    color: #444;
+}
+
+.gen-pick-tags {
+    font-style: italic;
+}
+
+.gen-badge {
+    display: inline-block;
+    padding: 0 6px;
+    margin-right: 0.4em;
+    border: 1px solid #000;
+    font-size: 8pt;
+    text-transform: uppercase;
+    background: #000;
+    color: #fecc00;
+}
+
+.gen-badge.is-random {
+    background: #fff;
+    color: #000;
+}
+
+.gen-totals {
+    font-weight: bold;
+}
+
+.gen-wide {
+    width: 100%;
+    max-width: 24em;
+}
+
+@media (max-width: 600px) {
+    .modal-overlay:has(.gen-panel) {
+        padding: 0.5em;
+    }
+    .gen-tile-preview {
+        display: none;
+    }
+    .gen-panel .modal-footer {
+        flex-wrap: wrap;
+    }
+}
+
+.gen-size-pair {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 1.2em;
+}
+
+.gen-size-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.gen-shape-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    max-width: 26em;
+    margin-bottom: 0.8em;
+}
+
+.gen-shape-slider input[type='range'] {
+    width: 100%;
+}
+
+.gen-shape-ends {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.gen-shape-readout {
+    text-align: center;
+}
+
+.gen-shape-slider .gen-help {
+    margin: 0;
+}
+
+.gen-badge.is-warn {
+    background: #fff3cd;
+    color: #6b4a00;
+    border-color: #b8860b;
+    text-transform: none;
+}
+
+.gen-slot-badges {
+    grid-column: 3;
+}
+
+.gen-over-max {
+    color: #8a5a00;
+    font-weight: bold;
+    cursor: help;
+}
+
+.gen-score {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 0.4em;
+    font-size: 8pt;
+    font-weight: bold;
+    border: 1px solid #000;
+    padding: 0 4px;
+    background: #fff;
+}
+
+.gen-score-bar {
+    display: inline-block;
+    width: 34px;
+    height: 6px;
+    border: 1px solid #000;
+    background: #fff;
+}
+
+.gen-score-bar > span {
+    display: block;
+    height: 100%;
+    background: #fecc00;
+}
+
+.gen-score[data-band='hard'] .gen-score-bar > span {
+    background: #c0392b;
+}
+
+.gen-score[data-band='easy'] .gen-score-bar > span {
+    background: #7fb069;
+}
+
+/* "How it works" explainer (HowItWorksModal.tsx) - stacks over the wizard. */
+.gen-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+}
+
+.gen-howto-btn {
+    flex: none;
+    font: inherit;
+    font-size: 9pt;
+    font-weight: bold;
+    color: #fecc00;
+    background: none;
+    border: 2px solid #fecc00;
+    padding: 2px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.gen-howto-btn:hover,
+.gen-howto-btn:focus-visible {
+    background: #fecc00;
+    color: #000;
+}
+
+.gen-howto-overlay {
+    z-index: 120;
+}
+
+.gen-howto-panel {
+    max-width: 700px;
+}
+
+.gen-howto-lead {
+    margin: 0 0 1em;
+    color: #555;
+}
+
+.gen-howto-section {
+    margin-bottom: 1.25em;
+}
+
+.gen-howto-section h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0 0 0.4em;
+    padding: 4px 8px;
+    background: #000;
+    color: #fecc00;
+    font-size: 11pt;
+    text-transform: uppercase;
+    font-style: italic;
+}
+
+.gen-howto-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: #fecc00;
+    color: #000;
+    font-size: 9pt;
+    font-style: normal;
+}
+
+.gen-howto-icons {
+    margin-left: auto;
+    display: inline-flex;
+    gap: 4px;
+}
+
+.gen-howto-icons img {
+    height: 24px;
+    width: auto;
+    max-width: 34px;
+    background: #fff;
+    border-radius: 3px;
+    padding: 1px;
+}
+
+.gen-howto-section p {
+    margin: 0 0 0.4em;
+}
+
+.gen-howto-section ul {
+    margin: 0;
+    padding-left: 1.3em;
+}
+
+.gen-howto-section li {
+    margin-bottom: 0.35em;
+}
+
+.gen-howto-link {
+    display: block;
+    margin: -0.25em 0 0.5em;
+    padding: 0;
+    font: inherit;
+    font-size: 9pt;
+    text-align: left;
+    color: #000;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline dotted;
+}
+
+.gen-howto-link:hover {
+    color: #be1e2d;
+}
+
+@media (max-width: 600px) {
+    .gen-howto-overlay {
+        padding: 0.5em;
+    }
+    .gen-header .title {
+        font-size: 10.5pt;
+    }
+}

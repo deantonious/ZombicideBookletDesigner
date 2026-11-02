@@ -1,0 +1,186 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-31",
+ "title": "A New Dawn - Part V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.7; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-3",
+   "tileName": "9V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "5V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 192.4,
+   "y": 14.1,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 192.4,
+   "y": 241.9,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 127.6,
+   "y": 246.3,
+   "rotation": 180,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Blue",
+   "x": 17.5,
+   "y": 9.2,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Exit",
+   "x": 10.5,
+   "y": 128,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Green",
+   "x": 36.3,
+   "y": 192.1,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Blue",
+   "x": 36.3,
+   "y": 63.2,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Green",
+   "x": 17.3,
+   "y": 246.6,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Spawn-Red",
+   "x": 128.2,
+   "y": 9.9,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Closed-Red",
+   "x": 134.8,
+   "y": 198.1,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Door-Closed-Red",
+   "x": 107.9,
+   "y": 120.8,
+   "rotation": 270,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Door-Closed-Red",
+   "x": 223.5,
+   "y": 120.8,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Door-Closed-Red",
+   "x": 134.8,
+   "y": 109.4,
+   "rotation": 0,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Door-Closed-Red",
+   "x": 63.6,
+   "y": 134.8,
+   "rotation": 90,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-15",
+   "tokenName": "Door-Closed-Red",
+   "x": 120.8,
+   "y": 148.1,
+   "rotation": 180,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-16",
+   "tokenName": "Door-Closed-Red",
+   "x": 161.7,
+   "y": 134.8,
+   "rotation": 90,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-17",
+   "tokenName": "Door-Closed-Red",
+   "x": 120.8,
+   "y": 59.4,
+   "rotation": 180,
+   "confidence": 0.91
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": -1.82,
+   "y": -1.82,
+   "w": 259.63,
+   "h": 259.63
+  }
+ ]
+}

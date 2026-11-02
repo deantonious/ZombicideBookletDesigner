@@ -1,0 +1,234 @@
+{
+ "schemaVersion": 1,
+ "face": "27V",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "medium",
+ "notes": "Open lawn with two buildings: left column x 0-0.245 (A top y 0-0.485, B bottom) and right shack x 0.74-1 (C top y 0.245-0.49, D bottom y 0.49-0.745). Doorways: A|B gap x 0.08-0.16, C|D gap x 0.82-0.9, D|lawn bottom door x 0.83-0.91 and A|lawn right-wall door y~0.12. In-app art only. Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.485],
+    [0.245, 0.485],
+    [0.245, 0.0],
+    [0.0, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.485],
+    [0.0, 1.0],
+    [0.245, 1.0],
+    [0.245, 0.485]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [0.74, 0.49],
+    [1.0, 0.49],
+    [1.0, 0.245],
+    [0.74, 0.245]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "room-D",
+   "kind": "room",
+   "poly": [
+    [0.74, 0.745],
+    [1.0, 0.745],
+    [1.0, 0.49],
+    [0.74, 0.49]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "o-lawn",
+   "kind": "open",
+   "poly": [
+    [0.245, 0.0],
+    [0.245, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.745],
+    [0.74, 0.745],
+    [0.74, 0.245],
+    [1.0, 0.245],
+    [1.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.08, 0.485],
+   "b": [0.16, 0.485],
+   "zones": [
+    "room-A",
+    "room-B"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.82, 0.49],
+   "b": [0.9, 0.49],
+   "zones": [
+    "room-C",
+    "room-D"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.83, 0.745],
+   "b": [0.91, 0.745],
+   "zones": [
+    "room-D",
+    "o-lawn"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.245, 0.16],
+   "b": [0.245, 0.08],
+   "zones": [
+    "room-A",
+    "o-lawn"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 0.485],
+    [0.245, 0.485],
+    [0.245, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.485]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.0, 0.485],
+    [0.0, 1.0],
+    [0.245, 1.0],
+    [0.245, 0.485],
+    [0.0, 0.485]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.74, 0.49],
+    [1.0, 0.49],
+    [1.0, 0.245],
+    [0.74, 0.245],
+    [0.74, 0.49]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [0.74, 0.745],
+    [1.0, 0.745],
+    [1.0, 0.49],
+    [0.74, 0.49],
+    [0.74, 0.745]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.123, 0.362],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.123, 0.877],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.863, 0.367],
+   "zone": "room-C"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [0.873, 0.617],
+   "zone": "room-D"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.123, 0.631],
+   "zone": "room-B"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.246,
+    "kind": "room"
+   },
+   {
+    "from": 0.246,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.244,
+    "kind": "open"
+   },
+   {
+    "from": 0.244,
+    "to": 0.746,
+    "kind": "room"
+   },
+   {
+    "from": 0.746,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.246,
+    "kind": "room"
+   },
+   {
+    "from": 0.246,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

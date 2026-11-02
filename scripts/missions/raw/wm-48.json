@@ -1,0 +1,151 @@
+{
+  "id": "wm-48",
+  "source": "wm",
+  "code": "WM48",
+  "title": "The Deadagonal Alley",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "The Survivors were scavenging the old commercial district, chasing rumors of supplies still hidden in the area. Weapons, gear... maybe even a magic wand, if you believe the rumors. Things you don’t find just anywhere. That’s when they found it: A diagonal alley cutting straight through the city blocks. Hidden, narrow... and full of the dead. One moment it seemed like it wasn’t there. The next, like a cheap magic trick, there it was. Maybe the alley holds what the Survivors need. Grab everything and get out, before this shortcut turns into a DEAD end.",
+  "objectives": [
+    "Leave Nothing Behind.Take all Red Objectives and the Magic Wand (Green Objective).",
+    "Get Aboard. Exit from the Platform 3/4 (Exit Zone). A Survivor can attempt to escape through this Zone at the end of their turn as long as there are no Zombies in it (see Platform 3/4 Special Rule below)."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– The Map tiles are placed as shown.\n– Place the Red Objectives, Green Objective (face up), Epic Crates, closed Red and Blue doors and Spawn Zones as shown on the map."
+    },
+    {
+      "title": "Magic Tricks",
+      "description": "The Red Objectives give 5 AP to the Survivor who takes it. The Green Objective give 10 AP to ALL Survivors."
+    },
+    {
+      "title": "Colored Magical Things",
+      "description": "The Blue and Green Spawn Zones are inactive at the start of the game. When a Blue or Green door is opened, immediately resolve a Spawn in the matching-colored Zones. That Spawn Zone is flipped and then become active for the rest of the game. Blue and Green doors may be opened normally."
+    },
+    {
+      "title": "AvaZa Zedrava",
+      "description": ". The Green Objective represents the Magic Wand. It does not take up an Inventory slot and may be traded as a regular Equipment. A Survivor carrying the Magic Wand may cast a powerful spell: By spending 2 Actions, they may target a Zone at Range 1 and roll 3 dice. If at least one die shows a 6, resolve a Molotov effect in that Zone."
+    },
+    {
+      "title": "Platform 3/4",
+      "description": "To attempt to exit the map, a Survivor in the Exit Zone must spend 1 Action to roll 6 dice. The Survivor succeeds with at least 3 dice results of 4 or higher. If they fail, they may reroll all failed results by spending an Action. The Survivor may keep spending Actions to reroll until they succeed or run out of Actions."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "3R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.422,
+      "confidence": 0.614,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 0.5,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.505,
+      "confidence": 0.678,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.394,
+      "confidence": 0.761,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM48-The-DEADagonal-Alley.pdf",
+  "warnings": [
+    "half-cell offsets in tile diagram"
+  ],
+  "credits": [
+    "Design and Development: Rodrigo SONNESSO"
+  ],
+  "objectivesPreamble": "Like Magic! Complete these objectives in the following order:",
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        59.8,
+        60.4,
+        509.7,
+        734.4
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        60.9,
+        61.4,
+        508.8,
+        733.5
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        252.5,
+        544.1,
+        580.7,
+        771.5
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        159.0,
+        483.1,
+        500.2,
+        739.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        74.8,
+        494.2,
+        388.9,
+        850.0
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "3R",
+    "4R",
+    "7R"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    59.8,
+    60.4,
+    509.7,
+    734.4
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.44,
+    "inset": 0.0
+  }
+}

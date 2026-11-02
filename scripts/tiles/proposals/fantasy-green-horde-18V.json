@@ -1,0 +1,333 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-green-horde-18V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Green Horde 18V: a north-centre stone room, hedge rows (blocked) separating garden plots (open) in the corners and west, with a street column in the middle (x 0.34-0.65, y 0.345-1) and an east band. Hedge/garden extents approximate; one door guessed. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.34, 0.345],
+    [0.65, 0.345],
+    [0.65, 0.0],
+    [0.34, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "hedge-tl",
+   "kind": "blocked",
+   "poly": [
+    [0.0, 0.3],
+    [0.0, 0.34],
+    [0.34, 0.34],
+    [0.34, 0.3]
+   ]
+  },
+  {
+   "id": "hedge-tr",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 0.345],
+    [1.0, 0.3],
+    [0.65, 0.3],
+    [0.65, 0.345]
+   ]
+  },
+  {
+   "id": "hedge-l",
+   "kind": "blocked",
+   "poly": [
+    [0.0, 0.34],
+    [0.0, 0.7],
+    [0.05, 0.7],
+    [0.05, 0.34]
+   ]
+  },
+  {
+   "id": "hedge-ml",
+   "kind": "blocked",
+   "poly": [
+    [0.05, 0.65],
+    [0.05, 0.7],
+    [0.34, 0.7],
+    [0.34, 0.65]
+   ]
+  },
+  {
+   "id": "hedge-v1",
+   "kind": "blocked",
+   "poly": [
+    [0.31, 1.0],
+    [0.34, 1.0],
+    [0.34, 0.7],
+    [0.31, 0.7]
+   ]
+  },
+  {
+   "id": "hedge-v2",
+   "kind": "blocked",
+   "poly": [
+    [0.64, 1.0],
+    [0.68, 1.0],
+    [0.68, 0.65],
+    [0.64, 0.65]
+   ]
+  },
+  {
+   "id": "hedge-mr",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 0.65],
+    [0.68, 0.65],
+    [0.68, 0.7],
+    [1.0, 0.7]
+   ]
+  },
+  {
+   "id": "g-nw",
+   "kind": "open",
+   "poly": [
+    [0.34, 0.3],
+    [0.34, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.3]
+   ]
+  },
+  {
+   "id": "g-ne",
+   "kind": "open",
+   "poly": [
+    [1.0, 0.3],
+    [1.0, 0.0],
+    [0.65, 0.0],
+    [0.65, 0.3]
+   ]
+  },
+  {
+   "id": "g-w",
+   "kind": "open",
+   "poly": [
+    [0.34, 0.65],
+    [0.34, 0.34],
+    [0.05, 0.34],
+    [0.05, 0.65]
+   ]
+  },
+  {
+   "id": "g-sw",
+   "kind": "open",
+   "poly": [
+    [0.0, 0.7],
+    [0.0, 1.0],
+    [0.31, 1.0],
+    [0.31, 0.7]
+   ]
+  },
+  {
+   "id": "g-se",
+   "kind": "open",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.7],
+    [0.68, 0.7],
+    [0.68, 1.0]
+   ]
+  },
+  {
+   "id": "s-center",
+   "kind": "street",
+   "poly": [
+    [0.34, 0.345],
+    [0.34, 1.0],
+    [0.64, 1.0],
+    [0.64, 0.65],
+    [0.65, 0.65],
+    [0.65, 0.345]
+   ]
+  },
+  {
+   "id": "s-e",
+   "kind": "street",
+   "poly": [
+    [0.65, 0.345],
+    [0.65, 0.65],
+    [1.0, 0.65],
+    [1.0, 0.345]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.44, 0.345],
+   "b": [0.56, 0.345],
+   "zones": [
+    "room-A",
+    "s-center"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.34, 0.345],
+    [0.65, 0.345],
+    [0.65, 0.0],
+    [0.34, 0.0],
+    [0.34, 0.345]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [1.0, 0.498],
+   "zone": "s-e"
+  },
+  {
+   "id": "spawn-1",
+   "kind": "spawn",
+   "at": [0.95, 0.498],
+   "zone": "s-e"
+  },
+  {
+   "id": "exit-1",
+   "kind": "exit",
+   "at": [0.95, 0.578],
+   "zone": "s-e"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [0.49, 1.0],
+   "zone": "s-center"
+  },
+  {
+   "id": "spawn-2",
+   "kind": "spawn",
+   "at": [0.49, 0.95],
+   "zone": "s-center"
+  },
+  {
+   "id": "exit-2",
+   "kind": "exit",
+   "at": [0.57, 0.95],
+   "zone": "s-center"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.495, 0.19],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.591, 0.061],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.496, 0.52],
+   "zone": "s-center"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.338,
+    "kind": "open"
+   },
+   {
+    "from": 0.338,
+    "to": 0.652,
+    "kind": "room"
+   },
+   {
+    "from": 0.652,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.298,
+    "kind": "open"
+   },
+   {
+    "from": 0.298,
+    "to": 0.348,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.348,
+    "to": 0.648,
+    "kind": "street"
+   },
+   {
+    "from": 0.648,
+    "to": 0.702,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.702,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.308,
+    "kind": "open"
+   },
+   {
+    "from": 0.308,
+    "to": 0.34,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.34,
+    "to": 0.64,
+    "kind": "street"
+   },
+   {
+    "from": 0.64,
+    "to": 0.682,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.682,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.298,
+    "kind": "open"
+   },
+   {
+    "from": 0.298,
+    "to": 0.702,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.702,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ }
+}

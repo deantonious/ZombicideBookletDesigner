@@ -1,0 +1,104 @@
+{
+  "id": "fanmade-29",
+  "source": "fanmade",
+  "code": "DD1",
+  "title": "All Your Base",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "We found a new shelter, but the area is infested. Taking out the zombies around the area isn't a problem, but it could take days. Here's hoping we can find enough supplies and weapons to last...",
+  "objectives": [
+    "Survive the horde. Cycle through the Zombie Card deck at least once.",
+    "Barricade the doors. Close all doors leading to a Street Zone.",
+    "Clear the building. No Zombies are left in the building."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "What was that?",
+      "description": "When the last card is drawn from the Zombie Deck, before resolving the card, all doors open. This could cause additional spawns if the area wasn't opened by Survivors yet."
+    },
+    {
+      "title": "Close the gates!",
+      "description": "After the Zombie Deck has cycled, any Survivor may use an Action to close a door leading to a Street Zone."
+    },
+    {
+      "title": "What's this?",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Sweet loot.",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Compartmentalized.",
+      "description": "The doors separating the interior rooms isolate them from each other. Each area is considered a separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "Who designed this place?",
+      "description": "When a door is opened, all doors in the area leading to a Street Zone are also opened."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "6V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "8V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    34
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Appears as a standalone DD mission page; duplicated by the separate DD*.pdf files. Page is faded/semi-transparent image.",
+    "Book intro: 'Accomplish the Objectives in this order to win the game.' Author credit not given on page (KristovM credit assumed from compilation).",
+    "Survivor count not stated.",
+    "Legend: 6x Objectives (5 AP), 6x Pimpweapon Crates."
+  ]
+}

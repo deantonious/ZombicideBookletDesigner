@@ -21,12 +21,21 @@ import {
 import { tileDisplayCode } from '../../data/tileDisplay';
 import { gameColor } from '../../data/gameColors';
 import { GAME_TABS, expansionLabelKeyFor, gameAndExpansionForTile, type AnyGameId } from '../map/useGameSelector';
-import { PAGE_PX, PAGE_WIDTH_CM_PX, solveMissionLayout, type LayoutInput } from './missionLayout';
+import {
+  PAGE_PX,
+  contentWidthFor,
+  decideMapOwnPage,
+  hasManualMapLayout,
+  solveMissionLayout,
+  type LayoutInput,
+} from './missionLayout';
 import { getEditionTheme } from '../../data/editionThemes';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
 import { useColumnGaps } from './useColumnGaps';
 import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
+import { ExtraMapPage } from './ExtraMapPage';
+import { missionExtraMaps } from '../../data/extraMaps';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useAppSettingsStore } from '../../store/appSettingsStore';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -38,46 +47,6 @@ const DIFFICULTY_KEY: Record<Difficulty, string> = {
   medium: 'mission.difficultyMedium',
   hard: 'mission.difficultyHard',
 };
-
-// .mission-map-section's own 10px x2 side padding (print.css) - the second
-// term contentWidthFor subtracts, after the theme's own left/right page
-// margins.
-const SECTION_SIDE_PADDING = 20;
-
-// Horizontal space the map-and-legend row must fit into: the actual CSS
-// content box of `.mission-map-section` (`.map-and-legend`'s own
-// `margin: 0 auto` centers the row *within that box*, not within `main` or
-// the page) - page CSS width minus `main`'s own left/right padding (the
-// active EditionTheme's `pageMargins`, NOT a hardcoded per-PageSize table
-// any more - see editionThemes.ts/side-strip-ribbon.md) minus
-// `.mission-map-section`'s own 20px combined side padding.
-//
-// This used to be a hand-computed literal table (622/702), derived from the
-// SAME arithmetic below but with the pre-theme hardcoded 90/60px margins
-// baked in by hand:
-//   A4: 793.7 - 150 - 20 = 623.7 -> 622
-//   Zombicide: 872.9 - 150 - 20 = 702.9 -> 702
-// Deriving it from the theme's own `pageMargins` instead (rather than
-// hardcoding a second copy of 90/60 here) is what lets a future theme with
-// a differently-sized ribbon change this budget without a matching code
-// edit in this file - `pageMargins` is the one source of truth, not two
-// that could silently drift apart. PAGE_WIDTH_CM_PX (missionLayout.ts) is
-// the *fractional* cm-to-px page width, not the already-rounded PAGE_PX -
-// flooring an already-rounded value would silently lose up to ~1px of the
-// conservative slack this constant has always relied on (a row wider than
-// its own container silently breaks `margin: 0 auto` centering, pinning the
-// row to the left edge and overhanging the right - previously measured as
-// leaving only ~9px next to the .side-strip ribbon instead of the required
-// >=15px clearance). A4's derived value comes out 1px larger than the old
-// hand-tuned 622 (623) - the old worked example above already carried
-// ~1px of undocumented extra slack beyond a plain floor of the fractional
-// width; re-verified this still clears the ribbon by a comfortable margin
-// (still well past the 15px minimum) for both page sizes, so the 1px shift
-// is harmless. Zombicide's derived value (702) matches the old literal
-// exactly.
-function contentWidthFor(pageSize: PageSize, pageMargins: { left: number; right: number }): number {
-  return Math.floor(PAGE_WIDTH_CM_PX[pageSize] - pageMargins.left - pageMargins.right - SECTION_SIDE_PADDING);
-}
 
 // Generous fallback for the solver's availableHeight input during the one
 // render before useAvailableMapSectionHeight has measured anything (see
@@ -115,12 +84,18 @@ export function MissionPage({
   // AnyGameId) so this file doesn't need to import a map-editor-specific
   // type just to compare it.
   campaignGame: string;
-  onEditMap: (missionId: string) => void;
+  onEditMap: (missionId: string, mapId?: string | null) => void;
 }) {
   const { t } = useTranslation();
   const missionId = mission.id;
   const survivorKey = mission.survivors > 1 ? 'missionPage.survivors' : 'missionPage.survivor';
-  const requiredTiles = requiredTileNames(mission.map.tiles);
+  // Extra maps (extra-maps.md): the "Material needed" list covers
+  // every map's tiles, main map first; the diagram below stays main-map-only.
+  const extraMaps = missionExtraMaps(mission);
+  const requiredTiles = [
+    ...requiredTileNames(mission.map.tiles),
+    ...extraMaps.flatMap((extra) => requiredTileNames(extra.map.tiles)),
+  ];
   // "Material needed" is one bullet per (game, expansion) pair actually
   // used on the map, in first-seen order - including the campaign's own
   // edition, not just "other" games (a campaign can mix tiles from more
@@ -138,11 +113,18 @@ export function MissionPage({
       // imported campaign JSON only) is attributed to the campaign's own
       // edition rather than dropped, so it doesn't silently vanish from
       // the list.
-      const location = gameAndExpansionForTile(tileName) ?? { game: campaignGame, expansion: 'base' };
+      const location = gameAndExpansionForTile(tileName) ?? {
+        game: campaignGame,
+        expansion: 'base',
+      };
       const key = `${location.game}::${location.expansion}`;
       let group = groupsByKey.get(key);
       if (!group) {
-        group = { game: location.game, expansion: location.expansion, tiles: [] };
+        group = {
+          game: location.game,
+          expansion: location.expansion,
+          tiles: [],
+        };
         groupsByKey.set(key, group);
         materialGroups.push(group);
       }
@@ -162,17 +144,26 @@ export function MissionPage({
   const gameOnlyGroups: { game: string; tiles: string[] }[] = Array.from(
     materialGroups
       .reduce((acc, g) => {
-        const entry = acc.get(g.game) ?? { game: g.game, tiles: [] as string[] };
+        const entry = acc.get(g.game) ?? {
+          game: g.game,
+          tiles: [] as string[],
+        };
         entry.tiles.push(...g.tiles);
         acc.set(g.game, entry);
         return acc;
       }, new Map<string, { game: string; tiles: string[] }>())
       .values(),
   );
-  const gameExpansionGroups: { game: string; expansions: { expansion: string; tiles: string[] }[] }[] = Array.from(
+  const gameExpansionGroups: {
+    game: string;
+    expansions: { expansion: string; tiles: string[] }[];
+  }[] = Array.from(
     materialGroups
       .reduce((acc, g) => {
-        const entry = acc.get(g.game) ?? { game: g.game, expansions: [] as { expansion: string; tiles: string[] }[] };
+        const entry = acc.get(g.game) ?? {
+          game: g.game,
+          expansions: [] as { expansion: string; tiles: string[] }[],
+        };
         entry.expansions.push({ expansion: g.expansion, tiles: g.tiles });
         acc.set(g.game, entry);
         return acc;
@@ -189,7 +180,7 @@ export function MissionPage({
     const labelKey = expansionLabelKeyFor(game as AnyGameId, expansionId);
     return labelKey ? t(labelKey) : expansionId;
   }
-  const legendPosition = resolveLegendPosition(mission.legendPosition, mission.map.tiles);
+  const baseLegendPosition = resolveLegendPosition(mission.legendPosition, mission.map.tiles);
   const mapSize = getMapPixelSize(mission.map.tiles);
   // When the map itself has enough unused space (an L-shape, a staircase,
   // ...) the required-tiles diagram can be drawn inside that empty area
@@ -207,15 +198,18 @@ export function MissionPage({
   const columnsRef = useRef<HTMLDivElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const mapSectionRef = useRef<HTMLDivElement>(null);
+  // Only attached when the map lives on its own second page (see ownPage).
+  const mapPageRef = useRef<HTMLDivElement>(null);
   const measuredHeight = useAvailableMapSectionHeight(pageRef, columnsRef, pageSize);
   const columnGaps = useColumnGaps(columnsRef, mapSectionRef);
-  const legendIsSide = legendPosition === 'left' || legendPosition === 'right';
+  const legendIsSide = baseLegendPosition === 'left' || baseLegendPosition === 'right';
   const measuredLegendAlong = useMeasuredLegendAlong(mapSectionRef, legendIsSide);
 
   // Distinct token kinds plus one entry per non-empty sector (TokenLegendBox
   // appends a chip item for each) - the solver only consumes the count.
   const entryCount = useMemo(
-    () => new Set(mission.map.tokens.map((token) => token.tokenName)).size + nonEmptySectors(mission.map.sectors).length,
+    () =>
+      new Set(mission.map.tokens.map((token) => token.tokenName)).size + nonEmptySectors(mission.map.sectors).length,
     [mission.map.tokens, mission.map.sectors],
   );
   // A manually disabled legend (LegendEnabledToggle) reclaims its space in
@@ -270,7 +264,7 @@ export function MissionPage({
       mapNativeWidth: mapSize.width,
       mapNativeHeight: mapSize.height,
       legendEntryCount: effectiveEntryCount,
-      legendPosition,
+      legendPosition: baseLegendPosition,
       diagramCols: effectiveDiagramCols,
       diagramRows: effectiveDiagramRows,
       inlineRectNative: diagramEnabled ? inlineTileDiagramRect : null,
@@ -290,7 +284,7 @@ export function MissionPage({
       mapSize.width,
       mapSize.height,
       effectiveEntryCount,
-      legendPosition,
+      baseLegendPosition,
       effectiveDiagramCols,
       effectiveDiagramRows,
       diagramEnabled,
@@ -301,20 +295,58 @@ export function MissionPage({
       layoutOverrides,
     ],
   );
-  const layout = useMemo(() => solveMissionLayout(layoutInput), [layoutInput]);
+  // Map on its own page? (decideMapOwnPage: pure, override-free, so it can't
+  // flip with where the map currently renders - see missionLayout.ts and
+  // legend-sizing.md "Map on its own page".)
+  const mapOwnPageMode = layoutOverrides.mapOwnPage;
+  const ownPageDecision = useMemo(
+    () =>
+      decideMapOwnPage(
+        layoutInput,
+        mapOwnPageMode,
+        mission.map.tiles.length > 0,
+        hasManualMapLayout(layoutOverrides),
+        // The legend may drop below the map on the map page only when its side is automatic and 'bottom' is legal.
+        (mission.legendPosition ?? 'auto') === 'auto' && legalSides.includes('bottom'),
+      ),
+    [layoutInput, mapOwnPageMode, mission.map.tiles.length, mission.legendPosition, legalSides, layoutOverrides],
+  );
+  const ownPage = ownPageDecision.ownPage;
+  // On the map page an automatic legend side may move to the bottom so the map can use the full page width.
+  const legendPosition = ownPage && ownPageDecision.ownLegendPosition ? ownPageDecision.ownLegendPosition : baseLegendPosition;
+  // On the map page there are no text columns, so the whole printable box
+  // below the title header is the budget and the column-gap drag room is gone.
+  const activeLayoutInput = useMemo<LayoutInput>(
+    () =>
+      ownPage
+        ? {
+            ...layoutInput,
+            availableHeight: ownPageDecision.ownAvailableHeight,
+            legendPosition,
+            measuredLegendAlong: ownPageDecision.ownLegendPosition ? null : layoutInput.measuredLegendAlong,
+            columnGapLeft: null,
+            columnGapRight: null,
+            columnTextRightOfLeft: null,
+            columnTextLeftOfRight: null,
+          }
+        : layoutInput,
+    [ownPage, ownPageDecision.ownAvailableHeight, ownPageDecision.ownLegendPosition, legendPosition, layoutInput],
+  );
+  const layout = useMemo(() => solveMissionLayout(activeLayoutInput), [activeLayoutInput]);
   const hasLegend = effectiveEntryCount > 0;
   const hasDiagram = layout.diagramPlacement !== 'none';
 
-  const { mapResizeHandle, mapMoveHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay } = useMissionLayoutEditor({
-    missionId,
-    pageRef,
-    layout,
-    layoutInput,
-    legendPosition,
-    hasLegend,
-    hasDiagram,
-    legalSides,
-  });
+  const { mapResizeHandle, mapMoveHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay } =
+    useMissionLayoutEditor({
+      missionId,
+      pageRef: ownPage ? mapPageRef : pageRef,
+      layout,
+      layoutInput: activeLayoutInput,
+      legendPosition,
+      hasLegend,
+      hasDiagram,
+      legalSides,
+    });
 
   // Add-mode/selection is shared app-wide (one floating toolbar, not one
   // per mission page) - see FloatingToolbars.tsx.
@@ -382,7 +414,9 @@ export function MissionPage({
       ? (mission.bloodStains.find((s) => s.id === selectedStain.stainId) ?? null)
       : null;
   const activeArtwork =
-    selectedArtwork?.missionId === missionId ? (artworks.find((a) => a.id === selectedArtwork.artworkId) ?? null) : null;
+    selectedArtwork?.missionId === missionId
+      ? (artworks.find((a) => a.id === selectedArtwork.artworkId) ?? null)
+      : null;
 
   // The map(+legend) block's own contents, identical whether rendered
   // in-flow (inside .mission-map-section) or free (inside the absolutely-
@@ -402,7 +436,11 @@ export function MissionPage({
             moveHandle={mapMoveHandle}
             campaignGame={campaignGame}
           />
-          <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
+          <TileDiagramView
+            tiles={mission.map.tiles}
+            campaignGame={campaignGame}
+            onMovePointerDown={onDiagramMovePointerDown}
+          />
         </div>
       ) : (
         <MapDiagramView
@@ -429,124 +467,47 @@ export function MissionPage({
     </>
   );
 
-  return (
-    <div className="mission-page-row" data-mission-id={missionId}>
-      <Page
-        ref={pageRef}
-        size={pageSize}
-        className={addMode ? 'stain-add-mode' : undefined}
-        onClick={handlePageClick}
-      >
-        <main>
-          <div className="mission-columns" ref={columnsRef}>
-            <section className="column">
-              <h1>{mission.name}</h1>
-              <div className={`features difficulty-${mission.difficulty}`}>
-                {t(DIFFICULTY_KEY[mission.difficulty])} / {mission.survivors} {t(survivorKey)} / {mission.duration}{' '}
-                {t('missionPage.minutes')}
-              </div>
-              {mission.description && <div className="mission-description">{mission.description}</div>}
-              {materialGroups.length > 0 ? (
-                <>
-                  <div>{t('missionPage.materialNeeded')}</div>
-                  {materialsGrouping === 'game' ? (
-                    <ul className="material-needed-list">
-                      {gameOnlyGroups.map((group) => (
-                        <li key={group.game}>
-                          <strong>{gameLabel(group.game)}</strong>:{' '}
-                          <span style={group.game === campaignGame ? undefined : { color: gameColor(group.game) }}>
-                            {group.tiles.map(tileDisplayCode).join(', ')}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <ul className="material-needed-list">
-                      {gameExpansionGroups.map((group) => (
-                        <li key={group.game}>
-                          <strong>{gameLabel(group.game)}</strong>
-                          <ul>
-                            {group.expansions.map((exp) => (
-                              <li key={exp.expansion}>
-                                <strong>{expansionLabel(group.game, exp.expansion)}</strong>:{' '}
-                                <span
-                                  style={group.game === campaignGame ? undefined : { color: gameColor(group.game) }}
-                                >
-                                  {exp.tiles.map(tileDisplayCode).join(', ')}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </>
-              ) : (
-                <div>
-                  {t('missionPage.materialNeeded')} <span className="required-materials">{edition}</span>.
-                </div>
-              )}
+  // The map section (diagram above + map/legend), rendered either under the
+  // text columns on the mission page or alone on the map page.
+  const mapSection = (
+    <div className="mission-map-section" ref={mapSectionRef}>
+      {extraMaps.length > 0 && !ownPage && (
+        <div className="map-caption-inline">{mission.mapLabel?.trim() || t('maps.mapN', { n: 1 })}</div>
+      )}
+      {layout.diagramPlacement === 'above' && (
+        <TileDiagramView
+          tiles={mission.map.tiles}
+          campaignGame={campaignGame}
+          onMovePointerDown={onDiagramMovePointerDown}
+        />
+      )}
+      {/* Rendered in-flow (inside .mission-map-section, positioned via
+              the mapOffsetX/mapOffsetY margin - see the 'free' branch
+              below `</main>` for the alternative) whenever
+              layout.mapPlacement is 'flow' - today's only behavior for any
+              mission that has never had its map dragged fully free. */}
+      {layout.mapPlacement === 'flow' && (
+        <div
+          className={`map-and-legend pos-${legendPosition}`}
+          style={{
+            marginLeft: layout.mapOffsetX,
+            marginRight: 'auto',
+            marginTop: 10 + layout.mapOffsetY,
+          }}
+        >
+          {mapAndLegendChildren}
+        </div>
+      )}
+    </div>
+  );
 
-              {mission.objectives.length > 0 && (
-                <>
-                  <h2>{t('objectives.title')}</h2>
-                  <div className="objectives">
-                    {t(objectivesOrdered ? 'objectives.introOrdered' : 'objectives.introUnordered')}
-                    <ObjectivesListTag>
-                      {mission.objectives.map((objective) => (
-                        <li key={objective.id}>{objective.text}</li>
-                      ))}
-                    </ObjectivesListTag>
-                  </div>
-                </>
-              )}
-            </section>
+  // Free-placed map/diagram blocks and the editor's drop zones are
+  // page-relative, so they follow the map to whichever page it is on.
+  const mapPageExtras = (
+    <>
+      {dropZoneOverlay}
 
-            <section className="column">
-              {mission.specialRules.length > 0 && (
-                <>
-                  <h2>{t('specialRules.title')}</h2>
-                  <div className="rules">
-                    {mission.specialRules.map((rule) => (
-                      <div className="rule" key={rule.id}>
-                        {rule.title.trim() && (
-                          <>
-                            <span className="title">{withTerminalPeriod(rule.title)}</span>{' '}
-                          </>
-                        )}
-                        <span className="description">{rule.description}</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </section>
-          </div>
-
-          <div className="mission-map-section" ref={mapSectionRef}>
-            {layout.diagramPlacement === 'above' && (
-              <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
-            )}
-            {/* Rendered in-flow (inside .mission-map-section, positioned via
-                the mapOffsetX/mapOffsetY margin - see the 'free' branch
-                below `</main>` for the alternative) whenever
-                layout.mapPlacement is 'flow' - today's only behavior for any
-                mission that has never had its map dragged fully free. */}
-            {layout.mapPlacement === 'flow' && (
-              <div
-                className={`map-and-legend pos-${legendPosition}`}
-                style={{ marginLeft: layout.mapOffsetX, marginRight: 'auto', marginTop: 10 + layout.mapOffsetY }}
-              >
-                {mapAndLegendChildren}
-              </div>
-            )}
-          </div>
-        </main>
-
-        {dropZoneOverlay}
-
-        {/* The map(+legend) block dragged fully free of the
+      {/* The map(+legend) block dragged fully free of the
             .mission-map-section flow (layout.mapPlacement === 'free', see
             missionLayout.ts) - mirrors .tile-diagram-free below exactly:
             positioned page-relative via inline left/top (clamped to the
@@ -558,56 +519,206 @@ export function MissionPage({
             EXACTLY ONE of the two branches (flow above, free here) - never
             both, and never neither, since layout.mapPlacement is always
             exactly one of 'flow'/'free'. */}
-        {layout.mapPlacement === 'free' && layout.mapPosition && (
-          <div className="map-and-legend-free" style={{ left: layout.mapPosition.x, top: layout.mapPosition.y }}>
-            <div className={`map-and-legend pos-${legendPosition}`}>{mapAndLegendChildren}</div>
-          </div>
-        )}
+      {layout.mapPlacement === 'free' && layout.mapPosition && (
+        <div className="map-and-legend-free" style={{ left: layout.mapPosition.x, top: layout.mapPosition.y }}>
+          <div className={`map-and-legend pos-${legendPosition}`}>{mapAndLegendChildren}</div>
+        </div>
+      )}
 
-        {layout.diagramPlacement === 'free' && layout.diagramPosition && (
-          <div className="tile-diagram-free" style={{ left: layout.diagramPosition.x, top: layout.diagramPosition.y }}>
-            <TileDiagramView tiles={mission.map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
-          </div>
-        )}
-
-        {mission.bloodStains.map((stain) => (
-          <BloodStainOverlay
-            key={stain.id}
-            missionId={missionId}
-            stain={stain}
-            selected={activeStain?.id === stain.id}
-            onSelect={() => handleSelectStain(stain)}
+      {layout.diagramPlacement === 'free' && layout.diagramPosition && (
+        <div
+          className="tile-diagram-free"
+          style={{
+            left: layout.diagramPosition.x,
+            top: layout.diagramPosition.y,
+          }}
+        >
+          <TileDiagramView
+            tiles={mission.map.tiles}
+            campaignGame={campaignGame}
+            onMovePointerDown={onDiagramMovePointerDown}
           />
-        ))}
+        </div>
+      )}
+    </>
+  );
 
-        {activeStain && <StainSelectionHandles missionId={missionId} stain={activeStain} pageRef={pageRef} />}
+  return (
+    <>
+      <div className="mission-page-row" data-mission-id={missionId}>
+        <Page
+          ref={pageRef}
+          size={pageSize}
+          className={addMode ? 'stain-add-mode' : undefined}
+          onClick={handlePageClick}
+        >
+          <main>
+            <div className="mission-columns" ref={columnsRef}>
+              <section className="column">
+                <h1>{mission.name}</h1>
+                <div className={`features difficulty-${mission.difficulty}`}>
+                  {t(DIFFICULTY_KEY[mission.difficulty])} / {mission.survivors} {t(survivorKey)} / {mission.duration}{' '}
+                  {t('missionPage.minutes')}
+                </div>
+                {mission.description && <div className="mission-description">{mission.description}</div>}
+                {materialGroups.length > 0 ? (
+                  <>
+                    <div>{t('missionPage.materialNeeded')}</div>
+                    {materialsGrouping === 'game' ? (
+                      <ul className="material-needed-list">
+                        {gameOnlyGroups.map((group) => (
+                          <li key={group.game}>
+                            <strong>{gameLabel(group.game)}</strong>:{' '}
+                            <span style={group.game === campaignGame ? undefined : { color: gameColor(group.game) }}>
+                              {group.tiles.map(tileDisplayCode).join(', ')}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <ul className="material-needed-list">
+                        {gameExpansionGroups.map((group) => (
+                          <li key={group.game}>
+                            <strong>{gameLabel(group.game)}</strong>
+                            <ul>
+                              {group.expansions.map((exp) => (
+                                <li key={exp.expansion}>
+                                  <strong>{expansionLabel(group.game, exp.expansion)}</strong>:{' '}
+                                  <span
+                                    style={group.game === campaignGame ? undefined : { color: gameColor(group.game) }}
+                                  >
+                                    {exp.tiles.map(tileDisplayCode).join(', ')}
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                ) : (
+                  <div>
+                    {t('missionPage.materialNeeded')} <span className="required-materials">{edition}</span>.
+                  </div>
+                )}
 
-        {artworks.map((artwork) => (
-          <ArtworkOverlay
-            key={artwork.id}
-            missionId={missionId}
-            artwork={artwork}
-            selected={activeArtwork?.id === artwork.id}
-            onSelect={() => handleSelectArtwork(artwork)}
-            onAspectRatio={(ratio) => setArtworkAspects((prev) => ({ ...prev, [artwork.id]: ratio }))}
-          />
-        ))}
+                {mission.objectives.length > 0 && (
+                  <>
+                    <h2>{t('objectives.title')}</h2>
+                    <div className="objectives">
+                      {t(objectivesOrdered ? 'objectives.introOrdered' : 'objectives.introUnordered')}
+                      <ObjectivesListTag>
+                        {mission.objectives.map((objective) => (
+                          <li key={objective.id}>{objective.text}</li>
+                        ))}
+                      </ObjectivesListTag>
+                    </div>
+                  </>
+                )}
+              </section>
 
-        {activeArtwork && (
-          <ArtworkSelectionHandles
-            missionId={missionId}
-            artwork={activeArtwork}
-            aspectRatio={artworkAspects[activeArtwork.id] ?? 1}
-            pageRef={pageRef}
-          />
-        )}
+              <section className="column">
+                {mission.specialRules.length > 0 && (
+                  <>
+                    <h2>{t('specialRules.title')}</h2>
+                    <div className="rules">
+                      {mission.specialRules.map((rule) => (
+                        <div className="rule" key={rule.id}>
+                          {rule.title.trim() && (
+                            <>
+                              <span className="title">{withTerminalPeriod(rule.title)}</span>{' '}
+                            </>
+                          )}
+                          <span className="description">{rule.description}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </section>
+            </div>
 
-        {/* Ribbon uses ribbonEdition, NOT edition - `edition` stays reserved
+            {!ownPage && mapSection}
+          </main>
+
+          {!ownPage && mapPageExtras}
+
+          {mission.bloodStains.map((stain) => (
+            <BloodStainOverlay
+              key={stain.id}
+              missionId={missionId}
+              stain={stain}
+              selected={activeStain?.id === stain.id}
+              onSelect={() => handleSelectStain(stain)}
+            />
+          ))}
+
+          {activeStain && <StainSelectionHandles missionId={missionId} stain={activeStain} pageRef={pageRef} />}
+
+          {artworks.map((artwork) => (
+            <ArtworkOverlay
+              key={artwork.id}
+              missionId={missionId}
+              artwork={artwork}
+              selected={activeArtwork?.id === artwork.id}
+              onSelect={() => handleSelectArtwork(artwork)}
+              onAspectRatio={(ratio) => setArtworkAspects((prev) => ({ ...prev, [artwork.id]: ratio }))}
+            />
+          ))}
+
+          {activeArtwork && (
+            <ArtworkSelectionHandles
+              missionId={missionId}
+              artwork={activeArtwork}
+              aspectRatio={artworkAspects[activeArtwork.id] ?? 1}
+              pageRef={pageRef}
+            />
+          )}
+
+          {/* Ribbon uses ribbonEdition, NOT edition - `edition` stays reserved
             for the "Material needed: ..." fallback line above, which must
             keep showing the real game name regardless of any ribbon
             override. Don't "simplify" this back to one shared prop. */}
-        <SideStrip docType={docType} edition={ribbonEdition} />
-      </Page>
-    </div>
+          <SideStrip docType={docType} edition={ribbonEdition} />
+        </Page>
+      </div>
+      {ownPage && (
+        <div className="mission-page-row" data-mission-id={missionId} data-map-page="true">
+          <Page
+            ref={mapPageRef}
+            size={pageSize}
+            className={addMode ? 'stain-add-mode' : undefined}
+            onClick={handlePageClick}
+          >
+            <main>
+              <div className="map-page-header">
+                <h1>
+                  {mission.name}
+                  {extraMaps.length > 0 && (
+                    <span className="map-caption"> - {mission.mapLabel?.trim() || t('maps.mapN', { n: 1 })}</span>
+                  )}
+                </h1>
+              </div>
+              {mapSection}
+            </main>
+            {mapPageExtras}
+            <SideStrip docType={docType} edition={ribbonEdition} />
+          </Page>
+        </div>
+      )}
+      {extraMaps.map((extra) => (
+        <ExtraMapPage
+          key={extra.id}
+          mission={mission}
+          extra={extra}
+          pageSize={pageSize}
+          docType={docType}
+          ribbonEdition={ribbonEdition}
+          campaignGame={campaignGame}
+          onEditMap={onEditMap}
+        />
+      ))}
+    </>
   );
 }

@@ -1,0 +1,95 @@
+{
+ "schemaVersion": 1,
+ "missionId": "kvm-17",
+ "title": "Gozer’s Return",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "AI pass (phase 4): looked at work/kvm-17/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nFloor 1 (6V 0, 5V 180, 4V 0, 3V 0) matches the picture (0.78-0.89). Floors 2 (1V, 7V) and 3 (9R) have no map picture in the PDF; their rotations come only from the fan-made transcription and are unverified. The three floors are laid out with gap rows on purpose (they are not adjacent on the table).",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "6V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "5V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-4",
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 3,
+   "rotation": 180
+  },
+  {
+   "id": "tile-6",
+   "tileName": "7V",
+   "gridX": 1,
+   "gridY": 3,
+   "rotation": 90
+  },
+  {
+   "id": "tile-7",
+   "tileName": "9R",
+   "gridX": 0,
+   "gridY": 5,
+   "rotation": 90
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 126.7,
+   "y": 239.4,
+   "rotation": 0,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 56,
+   "y": 4.5,
+   "rotation": 0,
+   "confidence": 0.81
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 200,
+   "y": 4.9,
+   "rotation": 0,
+   "confidence": 0.74
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": -1.82,
+   "y": -1.82,
+   "w": 259.63,
+   "h": 259.63
+  }
+ ]
+}

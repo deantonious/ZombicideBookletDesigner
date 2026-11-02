@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-45",
+ "title": "The Great End-of-the-world Egg Hunt",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "AI pass (phase 4): looked at work/wm-45/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nAll six tiles agree (2R 90, 8R 180, 1R 180, 4V 180, 9R 270, 3V 180; correlations 0.53-0.75; 2R was the 0.48 one that kept the mission text-only). Layout unchanged. The many red objective frames and yellow crates on this map are only partly detected - compare in the overlay.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "8R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "1R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-5",
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-6",
+   "tileName": "3V",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 180
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 191.9,
+   "y": 244,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 191.7,
+   "y": 192.6,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Door-Open-Red",
+   "x": 222.9,
+   "y": 192.3,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 371.4,
+   "y": 128.8,
+   "rotation": 90,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Red",
+   "x": 13.1,
+   "y": 128.5,
+   "rotation": 270,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Objective-Red",
+   "x": 369.3,
+   "y": 222.6,
+   "rotation": 180,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Objective-Red",
+   "x": 74.1,
+   "y": 177.5,
+   "rotation": 180,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Red",
+   "x": 46,
+   "y": 18.9,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 364.3,
+   "y": 46.3,
+   "rotation": 90,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Objective-Red",
+   "x": 12.7,
+   "y": 72.4,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Door-Open-Red",
+   "x": 160.3,
+   "y": 192.1,
+   "rotation": 180,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Objective-Red",
+   "x": 20,
+   "y": 19,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Objective-Red",
+   "x": 364.3,
+   "y": 19,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Pimweapon Crate",
+   "x": 182.5,
+   "y": 13.6,
+   "rotation": 0,
+   "confidence": 0.87
+  },
+  {
+   "id": "token-15",
+   "tokenName": "Objective-Red",
+   "x": 204.4,
+   "y": 57.6,
+   "rotation": 90,
+   "confidence": 0.87
+  },
+  {
+   "id": "token-16",
+   "tokenName": "Pimweapon Crate",
+   "x": 53.1,
+   "y": 50.7,
+   "rotation": 180,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-17",
+   "tokenName": "Pimweapon Crate",
+   "x": 324.5,
+   "y": 243.6,
+   "rotation": 180,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-18",
+   "tokenName": "Objective-Red",
+   "x": 310,
+   "y": 19,
+   "rotation": 0,
+   "confidence": 0.85
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 256
+  }
+ ]
+}

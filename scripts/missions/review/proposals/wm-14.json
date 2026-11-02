@@ -1,0 +1,130 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-14",
+ "title": "The Ultimate Christmas Dinner",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.61; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-2",
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 127.6,
+   "y": 241.9,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Door-Open-Red",
+   "x": 17,
+   "y": 209.8,
+   "rotation": 270,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Door-Closed-Red",
+   "x": 94.8,
+   "y": 15.3,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 126.3,
+   "y": 7.3,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Exit",
+   "x": 249.3,
+   "y": 130.1,
+   "rotation": 90,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Objective-Green",
+   "x": 63.3,
+   "y": 245.1,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-Green",
+   "x": 16.8,
+   "y": 247.2,
+   "rotation": 180,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 238.6,
+   "y": 247.6,
+   "rotation": 180,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Green",
+   "x": 93.6,
+   "y": 191.2,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Closed-Blue",
+   "x": 62.5,
+   "y": 223.1,
+   "rotation": 90,
+   "confidence": 0.88
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": -1.82,
+   "y": -1.82,
+   "w": 259.63,
+   "h": 259.63
+  }
+ ]
+}

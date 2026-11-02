@@ -1,0 +1,202 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-23",
+ "title": "The Agatha-pocalypse",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.64; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "2V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "5R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-4",
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-5",
+   "tileName": "4R",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 90
+  },
+  {
+   "id": "tile-6",
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128.9,
+   "y": 129.2,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 13.3,
+   "y": 128.6,
+   "rotation": 270,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Car-PimpMobile",
+   "x": 184.9,
+   "y": 111.9,
+   "rotation": 90,
+   "scale": 0.48,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Objective-Blue",
+   "x": 106.1,
+   "y": 22.5,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Red",
+   "x": 191.6,
+   "y": 81.6,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Blue",
+   "x": 108.5,
+   "y": 370.7,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 94.9,
+   "y": 192.4,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Car-PoliceCar",
+   "x": 142,
+   "y": 253.1,
+   "rotation": 0,
+   "scale": 0.48,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 135.1,
+   "y": 20.8,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Closed-Red",
+   "x": 120.7,
+   "y": 64.5,
+   "rotation": 180,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Door-Closed-Red",
+   "x": 95.1,
+   "y": 333.2,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Door-Closed-Red",
+   "x": 160.6,
+   "y": 318.2,
+   "rotation": 180,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Spawn-Red",
+   "x": 244,
+   "y": 129.2,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Spawn-Red",
+   "x": 146.9,
+   "y": 370.9,
+   "rotation": 180,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-15",
+   "tokenName": "Door-Closed-Red",
+   "x": 185.3,
+   "y": 262.7,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-16",
+   "tokenName": "Door-Closed-Red",
+   "x": 236.2,
+   "y": 262.3,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-17",
+   "tokenName": "Objective-Green",
+   "x": 236,
+   "y": 188.6,
+   "rotation": 0,
+   "confidence": 0.91
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

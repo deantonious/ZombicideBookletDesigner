@@ -1,0 +1,175 @@
+{
+  "id": "wm-30",
+  "source": "wm",
+  "code": "WM30",
+  "title": "A New Dawn - Part IV",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nDear diary,\nI’ve finally found the entrance to the Locust shelter. And to top it off, I’ve found some awesome allies along the way. Ones that share the same goals and ideals as me, unlike Rod. Our plan was to “ negotiate ” with ‘The Locusts’ and turn their place into our new hideout, but to our immense surprise, we were greeted by a huge procession of Zombies instead. The worst has come to pass. These fiends discovered the entrance to the shelter before us and turned everyone inside into undead. Well, there goes our plan.We must split up to clear the whole area quickly. At least we know there is no need to “ negotiate ” with zombies!",
+  "objectives": [
+    "Take all Red Objectives.",
+    "Take both Green and Blue Objectives.",
+    "The game is won as soon as there are no Zombies left on both maps at the end of a Player’s Phase."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- The game is made played on 2 separate boards. There is no connection or Line of sight between them.\n- Place 3 Survivors in each Survivor Starting Zone in each map (players choose). Both groups must start with a Fire Axe from the starting and regular Equipment decks.\n- Place 8 Walkers and 4 Runners as indicated in the map."
+    },
+    {
+      "title": "This can help!",
+      "description": "- Red Objectives give 5 AP to the Survivor who takes it.\n- Each Epic Weapon Crate gives a random Epic Weapon among those still available to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Locust’s resistance",
+      "description": "The Blue and Green Spawn Zones are active at the start of the game."
+    },
+    {
+      "title": "Open sesame!",
+      "description": "- The Blue Door cannot be opened until all Red Objectives in its map have been taken.\nMap 01\nMap 02\n- The Green Door cannot be opened until all Red Objectives in its map have been taken.\n- The Red Door can’t be opened."
+    },
+    {
+      "title": "Cleaning up the Locust’s shelter",
+      "description": "When a Red Objective is taken, immediately draw a Zombie Card for any Red Spawn Zone on the other map. Then, remove that Zombie Spawn token from the game. When the Blue or Green Objective is taken, immediately draw a Zombie Card for the Spawn Zone of the same color. Then, remove that Zombie Spawn token from the game."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.587,
+      "confidence": 0.83,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.542,
+      "confidence": 0.645,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.636,
+      "confidence": 0.643,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM30_A_New_Dawn_Pt4.pdf",
+  "warnings": [
+    "multi-board mission: 2 separate boards in the tile diagram (tiles = largest board, others in 'extraBoards')"
+  ],
+  "objectivesPreamble": "Exterminate the infected Locust gang!\nAccomplish these Objectives in order:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        294.1,
+        353.1,
+        540.3,
+        599.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        294.2,
+        60.5,
+        540.5,
+        306.7
+      ]
+    }
+  ],
+  "extraBoards": [
+    {
+      "tiles": [
+        {
+          "tileName": "7R",
+          "gridX": 0,
+          "gridY": 0,
+          "rotation": 90,
+          "score": 0.563,
+          "confidence": 0.782,
+          "faceMismatch": false
+        },
+        {
+          "tileName": "8R",
+          "gridX": 1,
+          "gridY": 0,
+          "rotation": 270,
+          "score": 0.634,
+          "confidence": 0.693,
+          "faceMismatch": false
+        },
+        {
+          "tileName": "3V",
+          "gridX": 1,
+          "gridY": 1,
+          "rotation": 180,
+          "score": 0.445,
+          "confidence": 0.783,
+          "faceMismatch": false
+        }
+      ],
+      "mapPage": 0,
+      "mapRect": [
+        294.2,
+        60.5,
+        540.5,
+        306.7
+      ],
+      "mapFile": "map-2.png",
+      "mapGrid": {
+        "cols": 2,
+        "rows": 2
+      },
+      "rotationDetection": {
+        "orientation": "none",
+        "meanScore": 0.547,
+        "inset": 0.007
+      }
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "6R",
+    "7R",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    294.1,
+    353.1,
+    540.3,
+    599.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.588,
+    "inset": 0.0
+  }
+}

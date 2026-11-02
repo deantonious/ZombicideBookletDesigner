@@ -1,0 +1,156 @@
+{
+ "schemaVersion": 1,
+ "face": "aotd-base-2V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Attack of the Dead tile (in-app art). Crashed-helicopter rooftop/yard: slab ground y 0-0.74 = one open zone (the helicopter wreck is not modelled as blocked); two rooms at the bottom, left tiled room A (x 0-0.3) and dark room B (x 0.3-1), both y 0.74-1. Doorways: A|open at x 0.15 and B|open at the wide gap x 0.47 (wall pieces at the top of B leave a gap between x 0.35 and 0.63). Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.0, 1.0],
+    [0.3, 1.0],
+    [0.3, 0.74],
+    [0.0, 0.74]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.74],
+    [0.3, 0.74],
+    [0.3, 1.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "yard",
+   "kind": "open",
+   "poly": [
+    [0.0, 0.0],
+    [0.0, 0.74],
+    [1.0, 0.74],
+    [1.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.2, 0.74],
+   "b": [0.1, 0.74],
+   "zones": [
+    "room-A",
+    "yard"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.57, 0.74],
+   "b": [0.37, 0.74],
+   "zones": [
+    "room-B",
+    "yard"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.3, 0.92],
+   "b": [0.3, 0.84],
+   "zones": [
+    "room-A",
+    "room-B"
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 1.0],
+    [0.3, 1.0],
+    [0.3, 0.74],
+    [0.0, 0.74],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [1.0, 1.0],
+    [1.0, 0.74],
+    [0.3, 0.74],
+    [0.3, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.13, 0.87],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.87, 0.87],
+   "zone": "room-B"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.463, 0.869],
+   "zone": "room-B"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.738,
+    "kind": "open"
+   },
+   {
+    "from": 0.738,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.738,
+    "kind": "open"
+   },
+   {
+    "from": 0.738,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

@@ -1,0 +1,893 @@
+#!/usr/bin/env node
+// Builds src/data/missionLibrary.generated.ts from scripts/missions/raw/*.json
+// (+ overrides.json), and writes scripts/missions/review.md.
+//
+//   npm run missions:build
+//
+// Pure Node, no dependencies. See scripts/missions/README.md ("Library build").
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { applyMissionReviews } from '../../src/data/missionReview/merge.ts';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const RAW = path.join(HERE, 'raw');
+const OUT_TS = path.join(HERE, '..', '..', 'src', 'data', 'missionLibrary.generated.ts');
+const OUT_REVIEW = path.join(HERE, 'review.md');
+const OVERRIDES = JSON.parse(fs.readFileSync(path.join(HERE, 'overrides.json'), 'utf8'));
+
+// ---------------------------------------------------------------------------
+// Tile catalog (mirrors src/data/assetManifest.ts: TILE_NAMES + tileExpansion)
+// ---------------------------------------------------------------------------
+const TILE_NAMES = new Set();
+for (let i = 1; i <= 35; i++) {
+  TILE_NAMES.add(`${i}R`);
+  TILE_NAMES.add(`${i}V`);
+}
+for (let i = 1; i <= 4; i++) {
+  TILE_NAMES.add(`${i}SR`);
+  TILE_NAMES.add(`${i}SV`);
+}
+function tileExpansion(tileName) {
+  const match = /^(\d+)(S?)[RV]$/.exec(tileName);
+  if (!match) return 'base';
+  if (match[2] === 'S') return 'cbe2';
+  const n = Number(match[1]);
+  if (n <= 9) return 'base';
+  if (n <= 15) return 'zc';
+  if (n <= 21) return 'fh';
+  if (n <= 28) return 'rio';
+  return 'pariz';
+}
+const EXPANSION_ORDER = ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2'];
+const physicalTile = (name) => name.replace(/[RV]$/, '');
+
+/** Expansion ids implied by the PDF's free-text "Material needed" lines. */
+function expansionsFromMaterials(materials) {
+  const out = new Set();
+  for (const m of materials ?? []) {
+    const s = String(m).toLowerCase();
+    if (/2nd|2e\b|2e /.test(s)) out.add('base');
+    if (/fort hendrix/.test(s)) out.add('fh');
+    if (/washington/.test(s)) out.add('zc');
+    if (/rio z/.test(s)) out.add('rio');
+    if (/pariz/.test(s)) out.add('pariz');
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+const readRaw = (id) => JSON.parse(fs.readFileSync(path.join(RAW, `${id}.json`), 'utf8'));
+const r2 = (n) => Math.round(n * 100) / 100;
+
+const reviewNotes = []; // { id, kind, text }
+const note = (id, kind, text) => reviewNotes.push({ id, kind, text });
+const fixLog = []; // text-cleanup report: { id, field, from, to }
+
+/** Words whose "ti"/"ft"/"ll" ligature was lost and replaced by a right quote. */
+const LIGATURE_FIXES = [
+  [/\bA’er\b/g, 'After'],
+  [/\bEdi’on\b/g, 'Edition'],
+  [/\bObjec’ves\b/g, 'Objectives'],
+  [/\bObjec’ve\b/g, 'Objective'],
+  [/\bobjec’ves\b/g, 'objectives'],
+  [/\bobjec’ve\b/g, 'objective'],
+  [/\bs’ll\b/g, 'still'],
+  [/\bsepara’ng\b/g, 'separating'],
+  [/\bcollec’ng\b/g, 'collecting'],
+];
+
+let cosmeticFixes = 0;
+function cleanText(id, field, text) {
+  if (typeof text !== 'string') return text;
+  let s = text.replace(/\r\n?/g, '\n');
+  const raw = s;
+  for (const [from, to] of OVERRIDES[id]?.textFixes ?? []) s = s.split(from).join(to);
+  // Control characters are bullet glyphs of the PDF font (U+0007); map legend labels leaked into rules.
+  s = s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
+  s = s
+    .split('\n')
+    .filter((l) => !/^(Survivor Starting Zone|(?:SECTOR|Sector) [A-D](?: (?:SECTOR|Sector) [A-D])*)$/.test(l.trim()))
+    .join('\n');
+  // U+FFFD between letters is a lost apostrophe; anywhere else it is dropped.
+  s = s.replace(/(\p{L})\uFFFD(\p{L})/gu, '$1’$2').replace(/\uFFFD/g, '');
+  for (const [re, to] of LIGATURE_FIXES) s = s.replace(re, to);
+  const significant = s !== raw;
+  // Cosmetic: straight apostrophes between letters -> typographic, "Hush !" -> "Hush!", whitespace.
+  const before = s;
+  s = s.replace(/(\p{L})'(\p{L})/gu, '$1’$2');
+  s = s.replace(/[ \t]+\n/g, '\n').replace(/[ \t]{2,}/g, ' ');
+  s = s.replace(/[ \t]+([!?])/g, '$1');
+  s = s.trim();
+  if (s !== before.trim()) cosmeticFixes++;
+  if (significant) fixLog.push({ id, field, from: raw.trim(), to: s });
+  return s;
+}
+
+const capitalise = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/** Tidy a transcribed objective line (fan-made sources: "leave..", lower-case starts). */
+function tidyObjective(s) {
+  let t = s.replace(/(?<!\.)\.\.(?!\.)/g, '.').trim();
+  return capitalise(t);
+}
+
+function tidyRuleTitle(s) {
+  // withTerminalPeriod() re-adds the period at render time, so store it without.
+  return s.replace(/(?<!\.)\.$/, '').trim();
+}
+
+function titleCaseCaps(s) {
+  return s.replace(/\b[A-ZÀ-Ý]{2,}\b/g, (w) => w[0] + w.slice(1).toLowerCase());
+}
+
+function cleanAuthor(credits) {
+  if (!credits || credits.length === 0) return undefined;
+  let s = credits.join(' ').trim();
+  s = s.replace(/^(Design and Development:|By)\s*/i, '').replace(/\.$/, '');
+  return titleCaseCaps(s);
+}
+
+// ---------------------------------------------------------------------------
+// Tiles
+// ---------------------------------------------------------------------------
+function normaliseBoard(rawTiles) {
+  if (rawTiles.length === 0) return [];
+  const minX = Math.min(...rawTiles.map((t) => t.gridX));
+  const minY = Math.min(...rawTiles.map((t) => t.gridY));
+  return rawTiles.map((t) => ({ ...t, gridX: t.gridX - minX, gridY: t.gridY - minY }));
+}
+
+/** raw tile list (main board + extra boards) -> { tiles, dropped, boards } */
+function layoutTiles(raw) {
+  const boardsRaw = [raw.tiles ?? [], ...(raw.extraBoards ?? []).map((b) => b.tiles ?? [])].filter((b) => b.length);
+  const out = [];
+  const boards = [];
+  let offset = 0;
+  for (const b of boardsRaw) {
+    const nb = normaliseBoard(b);
+    const width = Math.max(...nb.map((t) => t.gridX)) + 1;
+    const list = nb.map((t) => ({
+      tileName: t.tileName,
+      gridX: t.gridX + offset,
+      gridY: t.gridY,
+      rotation: t.rotation,
+      confidence: t.confidence,
+      faceMismatch: !!t.faceMismatch,
+      unknown: !!t.unknownTile,
+    }));
+    boards.push(list);
+    out.push(...list);
+    offset += Math.ceil(width) + 1;
+  }
+  return { tiles: out, boards };
+}
+
+function isKnown(t) {
+  return TILE_NAMES.has(t.tileName) && !t.unknown && [0, 90, 180, 270].includes(t.rotation);
+}
+
+// ---------------------------------------------------------------------------
+// Difficulty / tags
+// ---------------------------------------------------------------------------
+function adrenalineLevel(raw) {
+  const hay = [raw.intro, ...(raw.specialRules ?? []).flatMap((r) => [r.title, r.description])].join('\n');
+  const m =
+    /\b(blue|yellow|orange|red)\b[^.\n]{0,25}adrenaline|adrenaline[^.\n]{0,25}\b(blue|yellow|orange|red)\b/i.exec(hay);
+  const level = m && (m[1] || m[2]);
+  return level ? level.toLowerCase() : null;
+}
+
+function mapDifficulty(raw) {
+  const label = (raw.difficultyLabel ?? '').trim();
+  switch (label.toLowerCase()) {
+    case 'easy':
+      return { difficulty: 'easy', label };
+    case 'medium':
+      return { difficulty: 'medium', label };
+    case 'hard':
+    case 'very hard':
+    case 'nightmare':
+      return { difficulty: 'hard', label };
+  }
+  const lvl = adrenalineLevel(raw);
+  if (lvl) {
+    return {
+      difficulty: lvl === 'red' ? 'hard' : lvl === 'orange' ? 'medium' : 'easy',
+      label: `${capitalise(lvl)} level`,
+    };
+  }
+  return { difficulty: 'medium', label: label || 'Medium' };
+}
+
+const SEASONS = [
+  ['christmas', /\b(santa|christmas|xmas|claus|hellpers|reindeer)\b/i],
+  ['easter', /\b(easter|ostara|bunny|bunnies|bunnylympics|egg hunt)\b/i],
+  ['halloween', /\b(halloween|haunted|trick or treat|pumpkin)\b/i],
+  ['thanksgiving', /\b(thanksgiving|turkey)\b/i],
+  ['new-year', /\b(sylvester|new year)\b/i],
+  ['valentine', /\b(valentine)\b/i],
+];
+
+function autoTags(m, raw) {
+  const tags = new Set();
+  const title = m.title;
+  const hay = `${title}\n${m.intro}`;
+  if (/origin story/i.test(title)) tags.add('origin-story');
+  if (m.survivors && m.survivors.max <= 1) tags.add('solo');
+  if (m.survivors && m.survivors.max === 2) tags.add('duo');
+  for (const [tag, re] of SEASONS) {
+    // Title first; intro only as a weaker signal.
+    if (re.test(title) || re.test(m.intro)) {
+      tags.add(tag);
+      tags.add('seasonal');
+    }
+  }
+  if (m.source === 'kvmgn') tags.add('gaming-night');
+  if ((raw.extraBoards ?? []).length > 0) tags.add('multi-board');
+  if (m.durationMin >= 120) tags.add('long');
+  if (m.durationMax <= 30) tags.add('short');
+  void hay;
+  return [...tags].sort();
+}
+
+function autoArc(m) {
+  let x;
+  if ((x = /^A New Dawn\s*[–-]\s*Part\s+([IVX]+)/i.exec(m.title))) {
+    const roman = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 };
+    return { id: 'a-new-dawn', part: roman[x[1].toUpperCase()] };
+  }
+  if (m.source === 'kvmgn') {
+    const mm = /^KvmGN(\d)-(\d)/.exec(m.code);
+    if (mm) return { id: mm[1] === '2' ? 'kvmgn-on-the-road' : 'kvmgn-switch-city', part: Number(mm[2]) };
+  }
+  if (m.id === 'kvm-11') return { id: 'kvm-haunted-house', part: 1 };
+  if (m.id === 'kvm-19') return { id: 'kvm-haunted-house', part: 2 };
+  return undefined;
+}
+
+// ---------------------------------------------------------------------------
+// Raw record -> LibraryMission
+// ---------------------------------------------------------------------------
+function build(raw, { id, source, code, tilesOverride, authorDefault, title }) {
+  const warnings = [];
+  const { difficulty, label } = mapDifficulty(raw);
+
+  let durationMin = raw.durationMin;
+  let durationMax = raw.durationMax;
+  if (!(durationMin > 0) || !(durationMax > 0)) {
+    durationMin = 60;
+    durationMax = 60;
+    warnings.push('duration missing in source - defaulted to 60/60');
+    note(id, 'warning', 'duration missing in source - defaulted to 60/60 min');
+  }
+
+  // --- objectives -----------------------------------------------------------
+  let objectives = [];
+  const rawObjs = (raw.objectives ?? []).map((o) => tidyObjective(cleanText(id, 'objective', o))).filter(Boolean);
+  for (let i = 0; i < rawObjs.length; i++) {
+    const o = rawObjs[i];
+    // Stage marker on its own line ("AND ONLY THEN:") belongs with the next objective.
+    if (/^and only then:?$/i.test(o) && i + 1 < rawObjs.length) {
+      objectives.push(`Only then: ${rawObjs[i + 1]}`);
+      i++;
+    } else objectives.push(o);
+  }
+  let ordered = !!raw.objectivesOrdered;
+  if ((raw.objectivesNotes ?? []).some((n) => /^then$/i.test(String(n).trim()))) ordered = true;
+  for (const n of raw.objectivesNotes ?? []) {
+    if (!/^then$/i.test(String(n).trim())) note(id, 'info', `objectivesNotes entry not mapped: "${n}"`);
+  }
+
+  const specialRules = (raw.specialRules ?? [])
+    .map((r) => ({
+      title: tidyRuleTitle(cleanText(id, 'rule title', r.title ?? '')),
+      description: cleanText(id, 'rule description', r.description ?? ''),
+    }))
+    .filter((r) => r.title || r.description);
+
+  const m = {
+    id,
+    source,
+    code,
+    title: cleanText(id, 'title', title ?? raw.title),
+    difficulty,
+    difficultyLabel: label,
+    survivors: raw.survivors ? { min: raw.survivors.min, max: raw.survivors.max } : null,
+    durationMin,
+    durationMax,
+    materials: [],
+    intro: cleanText(id, 'intro', raw.intro ?? ''),
+    objectives,
+    objectivesOrdered: ordered,
+    specialRules,
+    tiles: [],
+    mapReady: false,
+    tags: [],
+  };
+  const names = (raw.survivorNames ?? []).map((s) => s.trim()).filter(Boolean);
+  if (names.length) m.survivorNames = names;
+  const author = authorDefault ?? cleanAuthor(raw.credits);
+  if (author) m.author = author;
+
+  // --- tiles ----------------------------------------------------------------
+  const lay = tilesOverride ?? layoutTiles(raw);
+  const known = [];
+  const dropped = [];
+  for (const t of lay.tiles) (isKnown(t) ? known : dropped).push(t);
+  m.tiles = known.map((t) => ({
+    tileName: t.tileName,
+    gridX: t.gridX,
+    gridY: t.gridY,
+    rotation: t.rotation,
+    confidence: r2(t.confidence ?? 0),
+  }));
+
+  const problems = [];
+  if (lay.tiles.length === 0) problems.push('no tile layout in the source');
+  if (dropped.length) problems.push(`tiles not in the catalog (dropped): ${dropped.map((t) => t.tileName).join(', ')}`);
+  const low = known.filter((t) => r2(t.confidence ?? 0) < 0.5);
+  if (low.length) problems.push(`low-confidence tiles (<0.5): ${low.map((t) => `${t.tileName}@${r2(t.confidence)}`).join(', ')}`);
+  const faced = known.filter((t) => t.faceMismatch);
+  if (faced.length) problems.push(`R/V face mismatch: ${faced.map((t) => t.tileName).join(', ')}`);
+  for (const [bi, board] of lay.boards.entries()) {
+    const seen = new Set();
+    for (const t of board) {
+      const p = physicalTile(t.tileName);
+      if (seen.has(p)) {
+        problems.push(`board ${bi + 1} uses physical tile ${p} twice`);
+        break;
+      }
+      seen.add(p);
+    }
+  }
+  if (lay.boards.length > 1) {
+    const all = new Map();
+    for (const t of lay.tiles) {
+      const p = physicalTile(t.tileName);
+      all.set(p, (all.get(p) ?? 0) + 1);
+    }
+    const reused = [...all].filter(([, n]) => n > 1).map(([p]) => p);
+    if (reused.length) problems.push(`multi-board mission reuses tile number(s) ${reused.join(', ')} (boards must be played sequentially)`);
+  }
+  if (!tilesOverride && Array.isArray(raw.tilesNeeded) && raw.tilesNeeded.length) {
+    const have = new Set(lay.tiles.map((t) => t.tileName));
+    const need = new Set(raw.tilesNeeded);
+    if (have.size !== need.size || [...have].some((n) => !need.has(n)))
+      problems.push(`tile list (${[...have].sort().join(',')}) differs from the PDF's "Tiles needed" (${[...need].sort().join(',')})`);
+  }
+  const cells = new Set();
+  for (const t of known) {
+    const k = `${t.gridX},${t.gridY}`;
+    if (cells.has(k)) {
+      problems.push(`two tiles share cell ${k}`);
+      break;
+    }
+    cells.add(k);
+  }
+  m.mapReady = problems.length === 0;
+  for (const p of problems) note(id, 'unmapped', p);
+
+  // --- materials ------------------------------------------------------------
+  const mats = new Set(known.map((t) => tileExpansion(t.tileName)));
+  for (const e of expansionsFromMaterials(raw.materials)) mats.add(e);
+  if (mats.size === 0) mats.add('base');
+  m.materials = EXPANSION_ORDER.filter((e) => mats.has(e));
+
+  return { m, raw, warnings };
+}
+
+// ---------------------------------------------------------------------------
+// Cross-check kvm-NN against fanmade-NN (same mission, independent tile read)
+// ---------------------------------------------------------------------------
+function crossCheck(id, rawKvm, rawFan) {
+  const a = layoutTiles(rawKvm);
+  const b = layoutTiles(rawFan);
+  const A = a.tiles.filter(isKnown);
+  const B = b.tiles.filter(isKnown);
+  const key = (t) => t.tileName;
+  const mapA = new Map(A.map((t) => [key(t), t]));
+  const mapB = new Map(B.map((t) => [key(t), t]));
+  if (A.length === 0) return a;
+  const sameNames = mapA.size === mapB.size && [...mapA.keys()].every((k) => mapB.has(k));
+  const mean = (l) => (l.length ? l.reduce((s, t) => s + (t.confidence ?? 0), 0) / l.length : 0);
+  const fmt = (t) => `${t.tileName}(${t.gridX},${t.gridY}) r${t.rotation} c${r2(t.confidence ?? 0)}`;
+
+  if (!sameNames) {
+    const needed = new Set(rawKvm.tilesNeeded ?? []);
+    const matchesNeeded = (map) => needed.size > 0 && map.size === needed.size && [...map.keys()].every((k) => needed.has(k));
+    let pick = a; // default: primary
+    let why = 'kept kvm (primary)';
+    if (!matchesNeeded(mapA) && matchesNeeded(mapB)) {
+      pick = b;
+      why = 'used fanmade (its tile set matches the PDF "Tiles needed" list)';
+    } else if (!matchesNeeded(mapA) && !matchesNeeded(mapB) && B.length > A.length) {
+      note(id, 'crosscheck', 'neither tile set matches "Tiles needed"; kept kvm');
+    }
+    note(
+      id,
+      'crosscheck',
+      `tile SETS differ: kvm [${A.map(fmt).join('; ')}] vs fanmade [${B.map(fmt).join('; ')}] - ${why}`,
+    );
+    return pick;
+  }
+
+  const samePos = [...mapA].every(([k, t]) => {
+    const u = mapB.get(k);
+    return u.gridX === t.gridX && u.gridY === t.gridY;
+  });
+
+  // Same names, different positions -> choose one whole layout (mixing would collide).
+  if (!samePos) {
+    const useB = mean(B) > mean(a.tiles.filter(isKnown));
+    note(
+      id,
+      'crosscheck',
+      `tile POSITIONS differ: kvm [${A.map(fmt).join('; ')}] vs fanmade [${B.map(fmt).join('; ')}] - kept ${useB ? 'fanmade' : 'kvm'} (higher mean confidence)`,
+    );
+    return useB ? b : a;
+  }
+
+  const outTiles = a.tiles.filter((t) => !isKnown(t));
+  for (const t of A) {
+    const u = mapB.get(key(t));
+    if (!(u.confidence > 0)) {
+      outTiles.push(t); // fan-made record carries no rotation data for this tile
+    } else if (u.rotation === t.rotation) {
+      outTiles.push({ ...t, confidence: Math.max(t.confidence ?? 0, 0.9) });
+    } else {
+      const pickU = (u.confidence ?? 0) > (t.confidence ?? 0);
+      note(
+        id,
+        'crosscheck',
+        `rotation disagrees for ${t.tileName}: kvm r${t.rotation} (c${r2(t.confidence ?? 0)}) vs fanmade r${u.rotation} (c${r2(u.confidence ?? 0)}) - kept ${pickU ? 'fanmade' : 'kvm'}`,
+      );
+      outTiles.push(pickU ? { ...t, rotation: u.rotation, confidence: u.confidence } : t);
+    }
+  }
+  return { tiles: outTiles, boards: a.boards.length > 1 ? a.boards : [outTiles] };
+}
+
+// ---------------------------------------------------------------------------
+// Assemble
+// ---------------------------------------------------------------------------
+const list = [];
+const push = (res) => list.push(res);
+const files = fs.readdirSync(RAW).filter((f) => f.endsWith('.json'));
+const ids = files.map((f) => f.replace(/\.json$/, ''));
+
+// WM
+for (const id of ids.filter((i) => /^wm-\d+$/.test(i)).sort()) {
+  const raw = readRaw(id);
+  if (raw.duplicateOf) continue;
+  const n = Number(id.slice(3));
+  push(build(applyRawOverride(id, raw), { id, source: 'wm', code: `WM${n}` }));
+}
+
+// Kvm (+ fanmade cross-check)
+for (const id of ids.filter((i) => /^kvm-\d+$/.test(i)).sort()) {
+  const n = Number(id.slice(4));
+  const raw = readRaw(id);
+  const fanId = `fanmade-${String(n).padStart(2, '0')}`;
+  let tilesOverride;
+  if (ids.includes(fanId)) {
+    const fan = readRaw(fanId);
+    tilesOverride = crossCheck(id, raw, fan);
+  }
+  push(
+    build(applyRawOverride(id, raw), {
+      id,
+      source: 'kvm',
+      code: `Kvm${String(n).padStart(2, '0')}`,
+      tilesOverride,
+      authorDefault: 'KristovM',
+    }),
+  );
+}
+
+// KvmGN (rebuilt from the fan-made transcriptions)
+const GN = [
+  ['kvmgn-2a', 20, 'KvmGN2-1'],
+  ['kvmgn-2b', 21, 'KvmGN2-2'],
+  ['kvmgn-2c', 22, 'KvmGN2-3'],
+  ['kvmgn-3a', 23, 'KvmGN3-1'],
+  ['kvmgn-3b', 24, 'KvmGN3-2'],
+  ['kvmgn-3c', 25, 'KvmGN3-3'],
+  ['kvmgn-3d', 26, 'KvmGN3-4'],
+  ['kvmgn-3e', 27, 'KvmGN3-5'],
+  ['kvmgn-3f', 28, 'KvmGN3-6'],
+];
+for (const [id, fan, code] of GN) {
+  const raw = readRaw(`fanmade-${fan}`);
+  push(build(applyRawOverride(id, raw), { id, source: 'kvmgn', code, authorDefault: 'KristovM' }));
+}
+
+// DD1-3 from fanmade-29..31; DD4 = dd-04 text + fanmade-32 tiles
+for (const [id, fan, code] of [
+  ['dd-01', 29, 'DD1'],
+  ['dd-02', 30, 'DD2'],
+  ['dd-03', 31, 'DD3'],
+]) {
+  push(build(applyRawOverride(id, readRaw(`fanmade-${fan}`)), { id, source: 'dd', code, authorDefault: 'KristovM' }));
+}
+{
+  const raw = readRaw('dd-04');
+  const fan = readRaw('fanmade-32');
+  const merged = { ...raw, tiles: fan.tiles, extraBoards: [] };
+  push(build(applyRawOverride('dd-04', merged), { id: 'dd-04', source: 'dd', code: 'DD4', authorDefault: 'KristovM' }));
+}
+
+/** Overrides may replace any *raw* field first (used for wm-09, which is image-only). */
+function applyRawOverride(id, raw) {
+  const o = OVERRIDES[id]?.raw;
+  return o ? { ...raw, ...o } : raw;
+}
+
+// --- overrides, tags, arcs, ordering ----------------------------------------
+const SOURCE_ORDER = { wm: 0, kvm: 1, kvmgn: 2, dd: 3, fanmade: 4 };
+const sortKey = (m) => {
+  const mm = /^(\w+?)-(\d+)([a-z]?)$/.exec(m.id);
+  return [SOURCE_ORDER[m.source], Number(mm[2]), mm[3] ?? ''];
+};
+const missions = list.map((r) => r.m);
+for (const r of list) {
+  const m = r.m;
+  m.tags = autoTags(m, r.raw);
+  const arc = autoArc(m);
+  if (arc) m.arc = arc;
+  const o = OVERRIDES[m.id];
+  if (o) {
+    for (const [k, v] of Object.entries(o)) {
+      if (k === 'tokens' || k === 'tokensDrop' || k === 'tokensAdd' || k === 'tileConfidence' || k === 'extraMapsMeta' || k === 'raw' || k === 'why' || k === 'textFixes' || k === 'addTags' || k === 'removeTags' || k === '_comment') continue;
+      if (v === null) delete m[k];
+      else m[k] = v;
+    }
+    // overrides.tileConfidence {tileName: 0..1}: a human checked the tile against the printed map (detector confidence is low on near-symmetric art)
+    if (o.tileConfidence) for (const t of m.tiles) if (o.tileConfidence[t.tileName] !== undefined) t.confidence = o.tileConfidence[t.tileName];
+    if (o.why) note(m.id, o.mapReady === false ? 'unmapped' : 'info', `override: ${o.why}`);
+    if (o.addTags) m.tags = [...new Set([...m.tags, ...o.addTags])].sort();
+    if (o.removeTags) m.tags = m.tags.filter((t) => !o.removeTags.includes(t));
+    if (o.addTags?.some((t) => ['christmas', 'easter', 'halloween', 'thanksgiving', 'new-year', 'valentine'].includes(t)) && !m.tags.includes('seasonal'))
+      m.tags = [...m.tags, 'seasonal'].sort();
+    // Re-derive materials when tiles were overridden and materials weren't.
+    if (o.tiles && !o.materials) {
+      const mats = new Set(m.tiles.map((t) => tileExpansion(t.tileName)));
+      m.materials = EXPANSION_ORDER.filter((e) => mats.has(e));
+    }
+  }
+}
+// --- tokens (scripts/missions/tokens/<id>.json from detect-tokens.py) ---------------
+const TOKEN_DIR = path.join(HERE, 'tokens');
+const GRID = 128;
+// Catalog token names we import (all exist in assetManifest.ts). Spawns / start zone / exit / doors are reliable
+// (precision ~97-100%, see tokens-report.md). Objectives and crates are often drawn as art rather than tokens, so
+// only hits >= TOKEN_WEAK_MIN_SCORE are kept (a partial list; `tokensPartial` is always true).
+const TOKEN_RELIABLE = new Set([
+  'Spawn-Red', 'Spawn-Blue', 'Spawn-Green', 'Spawn-StartingSpawn', 'Survivor Starting Zone', 'Exit',
+  'Door-Closed-Red', 'Door-Closed-Green', 'Door-Closed-Blue', 'Door-Open-Red', 'Door-Open-Blue', 'Door-Open_Green',
+  // cars: 24/24 detections checked by eye (scores >= 0.92), the printed car cards are distinctive
+  'Car-PoliceCar', 'Car-PimpMobile',
+]);
+const TOKEN_WEAK = new Set(['Objective-Red', 'Objective-Green', 'Objective-Blue', 'Pimweapon Crate', 'Trapdoor']);
+const TOKEN_WEAK_MIN_SCORE = 0.82; // was 0.9: all 102 detections in 0.82-0.9 were checked by eye on the maps and are real objectives/crates (0 false positives)
+const TOKEN_WEAK_MIN = { Trapdoor: 0.85 }; // the one hit (wm-47 plaza grate, 0.863) is right; art-like tokens need more proof
+// PlacedToken.scale where the printed size differs from defaultTokenScale (see mission-generator.md, "Library tokens").
+// Keyed by exact token name or by the colour-less family ("Door-Closed").
+const TOKEN_SCALE = { 'Car-PoliceCar': 0.48, 'Car-PimpMobile': 0.48 }; // printed car cards are ~0.39 tile long, the 52x100 art is 0.35 at the default scale
+// Our Door-Closed art is drawn with its bar on the left at rotation 0, the detection templates have it at the bottom.
+const DOOR_ROT_OFFSET = 270;
+// Car templates are horizontal: the police car faces right at template angle 0 (app art: nose up -> +90), the pimp mobile faces left (+270).
+const CAR_ROT_OFFSET = { 'Car-PoliceCar': 90, 'Car-PimpMobile': 270 };
+/** Per detected board: raw tile min (normalisation) and the x offset build-library gave that board (layoutTiles). */
+function boardFrames(raw) {
+  const lists = [raw.tiles ?? [], ...(raw.extraBoards ?? []).map((b) => b.tiles ?? [])].filter((b) => b.length);
+  const frames = [];
+  let offset = 0;
+  for (const l of lists) {
+    const minX = Math.min(...l.map((t) => t.gridX));
+    const minY = Math.min(...l.map((t) => t.gridY));
+    const width = Math.max(...l.map((t) => t.gridX - minX)) + 1;
+    frames.push({ minX, minY, offset });
+    offset += Math.ceil(width) + 1;
+  }
+  return frames;
+}
+/** Library-coordinate tokens of mission `m` from tokens/<id>.json (or the overrides). `ignoreReady` = proposals. */
+function libraryTokens(m, rawRec, ignoreReady) {
+  const file = path.join(TOKEN_DIR, `${m.id}.json`);
+  const o = OVERRIDES[m.id] ?? {};
+  if ((!m.mapReady && !ignoreReady) || o.tokensDrop === true) return [];
+  if (Array.isArray(o.tokens)) return o.tokens; // already in library coordinates: replaces detection
+  if (!fs.existsSync(file)) return [];
+  const frames = boardFrames(rawRec);
+  const drop = new Set(Array.isArray(o.tokensDrop) ? o.tokensDrop : []); // indexes into tokens/<id>.json
+  const toks = [];
+  JSON.parse(fs.readFileSync(file, 'utf8')).forEach((t, idx) => {
+    if (drop.has(idx)) return;
+    const keep = TOKEN_RELIABLE.has(t.tokenName) || (TOKEN_WEAK.has(t.tokenName) && t.score >= (TOKEN_WEAK_MIN[t.tokenName] ?? TOKEN_WEAK_MIN_SCORE));
+    const f = frames[t.board];
+    if (!keep || !f) return;
+    const x = t.x - f.minX * GRID + f.offset * GRID;
+    const y = t.y - f.minY * GRID;
+    const gx = x / GRID;
+    const gy = y / GRID;
+    if (!m.tiles.some((u) => gx >= u.gridX && gx < u.gridX + 1 && gy >= u.gridY && gy < u.gridY + 1)) {
+      note(m.id, 'warning', `token ${t.tokenName} at (${r2(x)}, ${r2(y)}) lies outside every tile - dropped`);
+      return;
+    }
+    const tok = { tokenName: t.tokenName, x: r2(x), y: r2(y), rotation: (((Math.round(t.rotation) + (t.tokenName.startsWith('Door-') ? DOOR_ROT_OFFSET : CAR_ROT_OFFSET[t.tokenName] ?? 0)) % 360) + 360) % 360, confidence: r2(t.score) };
+    const sc = TOKEN_SCALE[t.tokenName] ?? TOKEN_SCALE[t.tokenName.replace(/[-_](Red|Green|Blue)$/, '')];
+    if (sc) tok.scale = sc;
+    toks.push(tok);
+  });
+  // overrides.tokensAdd: hand-placed tokens {tokenName, board (0-based), x, y (board-local world px, 128/tile, board's tile min = 0,0), rotation?, scale?}
+  for (const a of o.tokensAdd ?? []) {
+    const f = frames[a.board ?? 0];
+    if (!f) continue;
+    const tok = { tokenName: a.tokenName, x: r2(a.x + f.offset * GRID), y: r2(a.y), rotation: a.rotation ?? 0, confidence: 1 };
+    if (a.scale) tok.scale = a.scale;
+    toks.push(tok);
+  }
+  return toks;
+}
+const tokenTotals = {};
+let tokenMissions = 0;
+for (const r of list) {
+  const m = r.m;
+  const o = OVERRIDES[m.id] ?? {};
+  if (!m.mapReady || o.tokensDrop === true) continue;
+  const toks = Array.isArray(o.tokens) || fs.existsSync(path.join(TOKEN_DIR, `${m.id}.json`)) ? libraryTokens(m, Array.isArray(o.tokens) ? null : readRaw(m.id), false) : [];
+  if (toks.length === 0) continue;
+  m.tokens = toks;
+  m.tokensPartial = true;
+  tokenMissions++;
+  for (const t of toks) tokenTotals[t.tokenName] = (tokenTotals[t.tokenName] ?? 0) + 1;
+}
+console.log(`Tokens: ${tokenMissions} missions; ` + Object.entries(tokenTotals).sort().map(([k, v]) => `${k} ${v}`).join(', '));
+
+// --- mission reviews (scripts/missions/review/{proposals,reviews}; see review/README.md) ---------------------------
+// Approved (with --include-reviewed also reviewed) reconstructions replace tiles + tokens, highest priority.
+const REVIEW_DIR = path.join(HERE, 'review');
+const CLI = process.argv.slice(2);
+function readJsonDir(dir) {
+  const res = {};
+  if (!fs.existsSync(dir)) return res;
+  for (const f of fs.readdirSync(dir)) {
+    if (f.endsWith('.json')) res[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+  }
+  return res;
+}
+const reviewProposals = readJsonDir(path.join(REVIEW_DIR, 'proposals'));
+const reviewReviews = readJsonDir(path.join(REVIEW_DIR, 'reviews'));
+/** Token names of the app catalog = the art files (tokens/objectives/survivors/zombies). */
+const TOKEN_NAME_SET = new Set();
+for (const d of ['tokens', 'objectives', 'survivors', 'zombies']) {
+  const dir = path.join(HERE, '..', '..', 'public', 'images', d);
+  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith('.png')) TOKEN_NAME_SET.add(f.slice(0, -4));
+}
+const reviewResult = applyMissionReviews(missions, reviewProposals, reviewReviews, {
+  accept: CLI.includes('--include-reviewed') ? ['approved', 'reviewed'] : ['approved'],
+  tileNames: TILE_NAMES,
+  tokenNames: TOKEN_NAME_SET,
+  tileExpansion,
+  expansionOrder: EXPANSION_ORDER,
+});
+for (const p of reviewResult.problems) note(p.id, p.severity === 'info' ? 'review' : p.severity === 'error' ? 'unmapped' : 'warning', `mission review: ${p.message}`);
+if (reviewResult.applied.length) console.log(`Mission reviews applied: ${reviewResult.applied.join(', ')}`);
+
+// --- proposals: node scripts/missions/build-library.mjs --proposals [--force] [id ...] ----------------------------
+// Writes review/proposals/<id>.json (the editable reconstruction the annotator's mission mode shows) from the same
+// data the library is built from: tiles after overrides + tokens (reliable detections, also for missions that are not
+// map-ready) + the position of the official map picture in library coordinates. Never overwrites unless --force.
+function pngSize(file) {
+  try {
+    const b = fs.readFileSync(file);
+    if (b.length > 24 && b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  } catch {
+    /* missing */
+  }
+  return null;
+}
+/** Official map picture(s) placed in library world px (same maths as detect-tokens.py grid_info / to_world). */
+function imageFrames(rawRec, id) {
+  const boards = [rawRec, ...(rawRec.extraBoards ?? [])].filter((b) => (b.tiles ?? []).length);
+  const frames = boardFrames(rawRec);
+  const out = [];
+  boards.forEach((b, bi) => {
+    const file = b.mapFile;
+    const size = file && pngSize(path.join(HERE, 'work', id, file));
+    if (!size || !frames[bi]) return;
+    const [W, H] = size;
+    const ex = Math.max(...b.tiles.map((t) => t.gridX)) + 1;
+    const ey = Math.max(...b.tiles.map((t) => t.gridY)) + 1;
+    const inset = (b.rotationDetection ?? rawRec.rotationDetection ?? {}).inset ?? 0;
+    const ix = W * inset;
+    const iy = H * inset;
+    const cw = (W - 2 * ix) / ex;
+    const ch = (H - 2 * iy) / ey;
+    const f = frames[bi];
+    out.push({
+      file,
+      x: r2((-ix / cw) * GRID - f.minX * GRID + f.offset * GRID),
+      y: r2((-iy / ch) * GRID - f.minY * GRID),
+      w: r2((W / cw) * GRID),
+      h: r2((H / ch) * GRID),
+    });
+  });
+  return out;
+}
+if (CLI.includes('--proposals')) {
+  const force = CLI.includes('--force');
+  const only = CLI.filter((a) => !a.startsWith('--'));
+  fs.mkdirSync(path.join(REVIEW_DIR, 'proposals'), { recursive: true });
+  let written = 0;
+  for (const r of list) {
+    const m = r.m;
+    if (only.length && !only.includes(m.id)) continue;
+    const file = path.join(REVIEW_DIR, 'proposals', `${m.id}.json`);
+    if (fs.existsSync(file) && !force) continue;
+    const noteCount = reviewNotes.length;
+    const toks = libraryTokens(m, Array.isArray((OVERRIDES[m.id] ?? {}).tokens) ? null : fs.existsSync(path.join(TOKEN_DIR, `${m.id}.json`)) ? readRaw(m.id) : null, true);
+    reviewNotes.length = noteCount; // libraryTokens re-notes dropped tokens already reported by the library pass
+    const mine = reviewNotes.filter((n) => n.id === m.id && ['unmapped', 'crosscheck', 'warning', 'info'].includes(n.kind)).map((n) => `${n.kind}: ${n.text}`);
+    const minConf = m.tiles.length ? Math.min(...m.tiles.map((t) => t.confidence)) : 0;
+    const prop = {
+      schemaVersion: 1,
+      missionId: m.id,
+      title: m.title,
+      status: 'proposed',
+      revision: 1,
+      confidence: m.mapReady && minConf >= 0.7 ? 'medium' : 'low',
+      notes: [
+        `Auto-generated from the importer (tiles: rotation detection, min confidence ${r2(minConf)}; tokens: template-matching detector, reliable families plus objectives/crates >= ${TOKEN_WEAK_MIN_SCORE}).`,
+        'Objectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.',
+        ...(m.mapReady ? [] : ['Not map-ready: the library currently treats this mission as text-only.']),
+        ...mine,
+      ].join('\n'),
+      tiles: m.tiles.map((t, i) => ({ id: `tile-${i + 1}`, tileName: t.tileName, gridX: t.gridX, gridY: t.gridY, rotation: t.rotation })),
+      tokens: toks.map((t, i) => ({ id: `token-${i + 1}`, tokenName: t.tokenName, x: t.x, y: t.y, rotation: t.rotation, ...(t.scale ? { scale: t.scale } : {}), confidence: t.confidence })),
+      images: imageFrames(r.raw, m.id),
+    };
+    const dropped = (reviewNotes.find((n) => n.id === m.id && /tiles not in the catalog/.test(n.text))?.text ?? '').replace(/^.*\): /, '');
+    if (dropped) prop.missingTiles = dropped.split(',').map((x) => x.trim());
+    fs.writeFileSync(file, JSON.stringify(prop, null, 1) + '\n');
+    written++;
+  }
+  console.log(`Proposals written: ${written} (existing ones kept${force ? ' unless matched by --force' : ''})`);
+}
+
+// --- extra maps: split the flat multi-board layout (boards side by side, one-cell gap) into LibraryMission.extraMaps ---
+// Everything above (detection, cross-checks, reviews, proposals) works on the flat layout; the generated file stores the
+// main map in tiles/tokens and each further printed map in extraMaps[] with its own local origin.
+// overrides[id].extraMapsMeta = [{ label }] per extra map (default label 'Map N').
+for (const r of list) {
+  const m = r.m;
+  const frames = r.raw ? boardFrames(r.raw) : [];
+  if (frames.length < 2) continue;
+  const boardOf = (gx) => {
+    let b = 0;
+    frames.forEach((f, i) => {
+      if (gx >= f.offset - 0.5 + 0.01) b = i;
+    });
+    return b;
+  };
+  const meta = OVERRIDES[m.id]?.extraMapsMeta ?? [];
+  const mainTiles = [];
+  const extras = frames.slice(1).map((f, i) => ({ label: meta[i]?.label ?? `Map ${i + 2}`, tiles: [], tokens: [], mapReady: m.mapReady }));
+  for (const t of m.tiles) {
+    const b = boardOf(t.gridX);
+    if (b === 0) mainTiles.push(t);
+    else extras[b - 1].tiles.push({ ...t, gridX: t.gridX - frames[b].offset });
+  }
+  const mainTokens = [];
+  for (const t of m.tokens ?? []) {
+    const b = boardOf(t.x / GRID);
+    if (b === 0) mainTokens.push(t);
+    else extras[b - 1].tokens.push({ ...t, x: r2(t.x - frames[b].offset * GRID) });
+  }
+  const kept = extras.filter((e) => e.tiles.length > 0);
+  if (kept.length === 0) continue;
+  m.tiles = mainTiles;
+  if (m.tokens) {
+    if (mainTokens.length) m.tokens = mainTokens;
+    else delete m.tokens;
+  }
+  for (const e of kept) if (e.tokens.length === 0) delete e.tokens;
+  m.extraMaps = kept;
+}
+
+missions.sort((a, b) => {
+  const ka = sortKey(a);
+  const kb = sortKey(b);
+  return ka[0] - kb[0] || ka[1] - kb[1] || (ka[2] < kb[2] ? -1 : ka[2] > kb[2] ? 1 : 0);
+});
+
+// --- key order for stable output -----------------------------------------------
+const KEY_ORDER = [
+  'id', 'source', 'code', 'title', 'author', 'difficulty', 'difficultyLabel', 'survivors', 'survivorNames',
+  'durationMin', 'durationMax', 'materials', 'intro', 'objectives', 'objectivesOrdered', 'specialRules',
+  'tiles', 'mapReady', 'tags', 'arc', 'tokens', 'tokensPartial', 'mapLabel', 'extraMaps',
+];
+const ordered = missions.map((m) => {
+  const o = {};
+  for (const k of KEY_ORDER) if (m[k] !== undefined) o[k] = m[k];
+  for (const k of Object.keys(m)) if (!(k in o)) o[k] = m[k];
+  return o;
+});
+
+// Arc sanity
+const arcs = {};
+for (const m of ordered) if (m.arc) (arcs[m.arc.id] ??= []).push(m.arc.part);
+for (const [a, parts] of Object.entries(arcs)) {
+  const s = [...parts].sort((x, y) => x - y);
+  if (s.some((p, i) => p !== i + 1)) note(a, 'warning', `arc parts not contiguous: ${s.join(',')}`);
+}
+
+const ts =
+  `// GENERATED by scripts/missions/build-library.mjs — do not edit\n` +
+  `import type { LibraryMission } from './missionLibrary/types';\n\n` +
+  `export const MISSION_LIBRARY: LibraryMission[] = ${JSON.stringify(ordered, null, 2)};\n`;
+fs.writeFileSync(OUT_TS, ts);
+
+// ---------------------------------------------------------------------------
+// review.md
+// ---------------------------------------------------------------------------
+const byId = new Map(ordered.map((m) => [m.id, m]));
+const counts = {};
+for (const m of ordered) {
+  counts[m.source] ??= { total: 0, ready: 0 };
+  counts[m.source].total++;
+  if (m.mapReady) counts[m.source].ready++;
+}
+const lines = [];
+lines.push('# Mission library review', '');
+lines.push('Generated by `build-library.mjs` - do not edit by hand (fix via `overrides.json`).', '');
+lines.push(`${ordered.length} missions, ${ordered.filter((m) => m.mapReady).length} map-ready.`, '');
+lines.push('| source | missions | map-ready |', '|---|---|---|');
+for (const [s, c] of Object.entries(counts)) lines.push(`| ${s} | ${c.total} | ${c.ready} |`);
+lines.push('');
+
+const section = (title, kind, intro) => {
+  const items = reviewNotes.filter((n) => n.kind === kind);
+  lines.push(`## ${title}`, '');
+  if (intro) lines.push(intro, '');
+  if (items.length === 0) lines.push('_none_', '');
+  else {
+    for (const n of items) lines.push(`- **${n.id}**${byId.has(n.id) ? ` (${byId.get(n.id).title})` : ''}: ${n.text}`);
+    lines.push('');
+  }
+};
+section('mapReady = false', 'unmapped', 'These missions are text-only in the generator (tiles with unknown names are dropped from `tiles`; no extra material ids are invented for them).');
+section('Cross-check disagreements (kvm vs fanmade transcription)', 'crosscheck');
+section('Warnings', 'warning');
+section('Other notes', 'info');
+if (reviewNotes.some((n) => n.kind === 'review')) section('Mission reviews applied', 'review', 'Reconstructions from `scripts/missions/review/` that replaced tiles + tokens.');
+
+lines.push('## Low-confidence tiles (map-ready missions, 0.5 <= confidence < 0.7)', '');
+let anyLow = false;
+for (const m of ordered) {
+  const low = [...m.tiles, ...(m.extraMaps ?? []).flatMap((e) => e.tiles)].filter((t) => t.confidence < 0.7);
+  if (m.mapReady && low.length) {
+    anyLow = true;
+    lines.push(`- **${m.id}** (${m.title}): ${low.map((t) => `${t.tileName}@${t.confidence}`).join(', ')}`);
+  }
+}
+if (!anyLow) lines.push('_none_');
+lines.push('');
+
+lines.push('## Text clean-up applied', '');
+lines.push(`Plus ${cosmeticFixes} cosmetic fixes (straight -> typographic apostrophes, "Hush !" -> "Hush!", whitespace).`, '');
+if (fixLog.length === 0) lines.push('_none_');
+for (const f of fixLog) {
+  const a = f.from.length > 90 ? f.from.slice(0, 90) + '...' : f.from;
+  const b = f.to.length > 90 ? f.to.slice(0, 90) + '...' : f.to;
+  lines.push(`- ${f.id} ${f.field}: \`${a.replace(/\n/g, ' ')}\` -> \`${b.replace(/\n/g, ' ')}\``);
+}
+lines.push('');
+fs.writeFileSync(OUT_REVIEW, lines.join('\n'));
+
+console.log(`Wrote ${ordered.length} missions to ${path.relative(process.cwd(), OUT_TS)}`);
+for (const [s, c] of Object.entries(counts)) console.log(`  ${s}: ${c.total} (map-ready ${c.ready})`);

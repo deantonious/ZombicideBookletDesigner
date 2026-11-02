@@ -1,0 +1,169 @@
+[
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 239.6,
+  "y": 128.7,
+  "rotation": 0,
+  "score": 0.984,
+  "board": 0,
+  "sizePx": [
+   74,
+   76
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.994,
+   "fy": 0.872,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 128.2,
+  "y": 12.2,
+  "rotation": 0,
+  "score": 0.969,
+  "board": 0,
+  "sizePx": [
+   85,
+   43
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "7R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.095,
+   "fy": 0.999,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 127.6,
+  "y": 370.5,
+  "rotation": 180,
+  "score": 0.935,
+  "board": 0,
+  "sizePx": [
+   86,
+   44
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.997,
+   "fy": 0.895,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 12.7,
+  "y": 315.5,
+  "rotation": 270,
+  "score": 0.935,
+  "board": 0,
+  "sizePx": [
+   44,
+   86
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.099,
+   "fy": 0.465,
+   "row": 1,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Green",
+  "x": 11.8,
+  "y": 128.2,
+  "rotation": 270,
+  "score": 0.932,
+  "board": 0,
+  "sizePx": [
+   49,
+   97
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "2V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.999,
+   "fy": 0.092,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "unknown-Abomination",
+  "x": 126.9,
+  "y": 32.2,
+  "rotation": 0,
+  "score": 0.828,
+  "board": 0,
+  "sizePx": [
+   66,
+   66
+  ],
+  "scaleRel": 0.8,
+  "tile": {
+   "tileName": "8R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.749,
+   "fy": 0.991,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ }
+]

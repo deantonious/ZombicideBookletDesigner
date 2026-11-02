@@ -32,3 +32,4 @@ maps, crates/objectives inside rooms, no play-state tokens) are documented
 in a comment block in `exampleCampaign.ts` itself — read it before editing
 the missions; only the street-pairing rule is machine-checked.
 
+The reusable placement helpers (`makeTile`, `createTokenFactory`, `roadPoint`, `streetMouth`, `roomPoint`, `spawnRotationForEdge`) and the map-design rules comment live in `src/data/mapPlacement.ts`.

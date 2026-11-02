@@ -1,0 +1,146 @@
+{
+  "id": "wm-06",
+  "source": "wm",
+  "code": "WM6",
+  "title": "The Bunnylympics",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Bunny G challenged his friends to a game he called the Bunnylympics. He has a secret list with secret tasks fit for real heroes. He will reveal the list... as soon as he remembers what he wrote, because he lost the list. And the key to the shelter, too! (Don’t tell Ned.) ”",
+  "objectives": [
+    "Bunny challenges. Accomplish at least 3 Bunny challenges by taking Red Objectives (see Special Rules). NOTE: For the extra tough, heavy metal Bunnies, you can increase this Mission’s difficulty by tackling 4 or even 5 Bunny challenges!",
+    "Time for a snack! Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place a Red Objective in the building on tile 1R. Then, place the Blue Objective randomly among the remaining Red Objectives, facedown.\n- Notice the Blue, Green, and Red Doors on tile 1R."
+    },
+    {
+      "title": "I’m a conceptual driver",
+      "description": "The Police Car can be driven. When searching it, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Everybody loves surprises!",
+      "description": "Roll a die each time a Survivor takes a Pimpweapon crate. This die can be re-rolled once if the Survivor has the Lucky Skill. The new result replaces the previous one.\n- The Survivor gets a Molotov taken either from the Equipment deck (shuffle it afterwards), or the discard pile, among those still available. They can then reorganize their inventory for free.\n- The Survivor gets a random Pimpweapon among those still available. They can then reorganize their inventory for free.\n- The Survivor gets a Skill of their choice among those remaining on their ID Card, no matter the Danger Level."
+    },
+    {
+      "title": "Is that an electric guitar?",
+      "description": "Taking the Blue Objective grants 5 Adrenaline Points to the Survivor who takes it. The Blue Spawn Zone then becomes active and the Blue Door can be opened. Throwing a Molotov on the active Blue Spawn Zone disables it. Remove the Blue Zombie Spawn token from the board."
+    },
+    {
+      "title": "Bunny challenges!",
+      "description": "Taking a Red Objective assigns a Bunny challenge to the team. Roll a die to know which one players get. Each challenge be done only once: tick the corresponding box when it is accomplished. Re-roll if necessary. Several Bunny challenges may be ongoing at the same time. Taking a Red Objective does not grant Adrenaline Points. Instead, accomplishing a Bunny challenge grants 5 Adrenaline Points to all Survivors.\n- Fight injustice. If there is already an Abomination on the board, replace it with an Abominacop. Then, it gets an extra Activation. If there is no Abominacop on the board, spawn an Abominacop on the nearest Spawn Zone (if several are at the same distance, players choose). This Bunny challenge is accomplished when the Abominacop is eliminated.\n- Help a friend. Place a random Survivor that the players didn’t choose in the nearest Zone containing an Objective token (if several are at the same distance, players choose). If all Objectives are taken, place them on the Survivor Starting Zone instead. They are a Companion to rally. This Bunny challenge is accomplished when the Companion is rallied. If the Companion is eliminated, the game is not lost and this Bunny challenge can be rolled again.\n- Pedal to the metal. Eliminate 10 Zombies (no matter the type) with the Police Car. Set the eliminated Zombie miniatures aside to keep the count until this Bunny challenge is accomplished. When it is done, the miniatures go back to the miniature reserve.\n- Clean my room. Set 10 tokens of player’s choosing in the nearest Zone containing a Pimpweapon Crate (if several are at the same distance, players choose). If all Pimweapon Crates are taken, place them in the building Zone on tile 9R instead. A Survivor standing in the Zone may spend Actions to remove these tokens on a 1-for-1 basis. This Bunny challenge is accomplished when all tokens are removed.\n- Hoard plushies. This Bunny challenge is accomplished when all Survivors’ inventories are full.\n- I didn’t lose the key! Mommy just hasn’t looked for it yet. Roll a die each time a Runner is eliminated. On a 6, place the Green Objective in the Runner’s Zone. This Bunny challenge is accomplished when the Green Objective is taken. From then on, the Green Door can be opened."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.383,
+      "confidence": 0.684,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.728,
+      "confidence": 0.649,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.73,
+      "confidence": 0.695,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.75,
+      "confidence": 0.822,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.816,
+      "confidence": 0.786,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.727,
+      "confidence": 0.608,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM6-The-Bunnylympics.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Follow the Bunny. Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.1,
+        393.2,
+        540.0,
+        733.9
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        364.9,
+        345.5,
+        583.7,
+        756.0
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3V",
+    "6V",
+    "8R",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.1,
+    393.2,
+    540.0,
+    733.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.689,
+    "inset": 0.0
+  }
+}

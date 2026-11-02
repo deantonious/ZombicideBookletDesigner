@@ -1,0 +1,258 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-prison-outbreak-14P",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Prison showers/cells: shower rooms TL and TR on top (y 0-0.3), cells BL (x 0-0.33) and BR (x 0.65-1) below, joined by the T-shaped corridor (kind corridor: bar y 0.3-0.65 plus the stem x 0.33-0.65 to the bottom edge). Doors guessed from wall gaps. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "room-TL",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.3],
+    [0.5, 0.3],
+    [0.5, 0.0],
+    [0.0, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-TR",
+   "kind": "room",
+   "poly": [
+    [0.5, 0.3],
+    [1.0, 0.3],
+    [1.0, 0.0],
+    [0.5, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-BL",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.65],
+    [0.0, 1.0],
+    [0.33, 1.0],
+    [0.33, 0.65]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-BR",
+   "kind": "room",
+   "poly": [
+    [0.65, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.65],
+    [0.65, 0.65]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "cor-1",
+   "kind": "corridor",
+   "poly": [
+    [1.0, 0.3],
+    [0.0, 0.3],
+    [0.0, 0.65],
+    [0.33, 0.65],
+    [0.33, 1.0],
+    [0.65, 1.0],
+    [0.65, 0.65],
+    [1.0, 0.65]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.2, 0.3],
+   "b": [0.3, 0.3],
+   "zones": [
+    "room-TL",
+    "cor-1"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.7, 0.3],
+   "b": [0.8, 0.3],
+   "zones": [
+    "room-TR",
+    "cor-1"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.33, 0.85],
+   "b": [0.33, 0.75],
+   "zones": [
+    "room-BL",
+    "cor-1"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.65, 0.75],
+   "b": [0.65, 0.85],
+   "zones": [
+    "room-BR",
+    "cor-1"
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 0.3],
+    [0.5, 0.3],
+    [0.5, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.3]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.5, 0.3],
+    [1.0, 0.3],
+    [1.0, 0.0],
+    [0.5, 0.0],
+    [0.5, 0.3]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.0, 0.65],
+    [0.0, 1.0],
+    [0.33, 1.0],
+    [0.33, 0.65],
+    [0.0, 0.65]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [0.65, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.65],
+    [0.65, 0.65],
+    [0.65, 1.0]
+   ]
+  },
+  {
+   "id": "wall-5",
+   "pts": [
+    [1.0, 0.3],
+    [0.0, 0.3],
+    [0.0, 0.65],
+    [0.33, 0.65],
+    [0.33, 1.0],
+    [0.65, 1.0],
+    [0.65, 0.65],
+    [1.0, 0.65],
+    [1.0, 0.3]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.15, 0.15],
+   "zone": "room-TL"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.85, 0.15],
+   "zone": "room-TR"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.165, 0.835],
+   "zone": "room-BL"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [0.825, 0.825],
+   "zone": "room-BR"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.375, 0.155],
+   "zone": "room-TL"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "room"
+   },
+   {
+    "from": 0.3,
+    "to": 0.65,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.65,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.33,
+    "kind": "room"
+   },
+   {
+    "from": 0.33,
+    "to": 0.65,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.65,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "room"
+   },
+   {
+    "from": 0.3,
+    "to": 0.65,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.65,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-50",
+ "title": "The Squid Trials",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "AI pass (phase 4): looked at work/wm-50/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nOnly 8V (180, 0.69) and 5V (0, 0.43) are in our catalog. The rest of the 3x2 board is tiles 36V, 37R, 38V and 39V/39R, which have no art in public/images/tiles and no entry in gameManifest.generated.ts, so they cannot be placed: this is a partial board (left column) and the mission stays text-only until that art exists. The PDF names 39V in one place and 39R in another. Tokens inside the missing tiles are omitted.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "8V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-2",
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Exit",
+   "x": 12,
+   "y": 127.6,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Pimweapon Crate",
+   "x": 60.8,
+   "y": 63.5,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Objective-Red",
+   "x": 100.8,
+   "y": 231.1,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Objective-Red",
+   "x": 93.8,
+   "y": 46.2,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Pimweapon Crate",
+   "x": 54.2,
+   "y": 211,
+   "rotation": 180,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Blue",
+   "x": 56.3,
+   "y": 154,
+   "rotation": 270,
+   "confidence": 0.83
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 256
+  }
+ ],
+ "missingTiles": [
+  "36V",
+  "37R",
+  "38V",
+  "39V"
+ ]
+}

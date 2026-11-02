@@ -1,0 +1,790 @@
+{
+ "schemaVersion": 1,
+ "face": "12V",
+ "status": "proposed",
+ "revision": 4,
+ "confidence": "medium",
+ "notes": "Revised (rev 2): zones follow the real walls in the hi-res art instead of thirds. Top row B/C/D split at x 0.31 and 0.565, bottom of the top row at y 0.41; the corridor A is the band y 0.41-0.58 across the whole tile; bottom row: E (x<0.345), the small closet H (x 0.345-0.5, y 0.58-0.78, new zone), the L-shaped blue room F (x 0.5-0.63 down from the corridor, plus x 0.345-0.63 below y 0.78) and kitchen G (x>0.63). Interior tile, all edges room. Doorways re-snapped to the shared walls; door-10 (H|A, the closet is open to the corridor on its top side) added. Confidence medium; the door gaps of D|A and G|A on the right are the least certain. Revision 3: border doorways -> interior (2). Revision 4: human review folded in as the new default (doorways added: door-11, door-12, door-13, door-14, door-15, door-16, door-17).",
+ "zones": [
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     0.31,
+     0
+    ],
+    [
+     0.31,
+     0.41
+    ],
+    [
+     0,
+     0.41
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [
+     0.31,
+     0
+    ],
+    [
+     0.565,
+     0
+    ],
+    [
+     0.565,
+     0.41
+    ],
+    [
+     0.31,
+     0.41
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-D",
+   "kind": "room",
+   "poly": [
+    [
+     0.565,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0.41
+    ],
+    [
+     0.565,
+     0.41
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     0.41
+    ],
+    [
+     1,
+     0.41
+    ],
+    [
+     1,
+     0.58
+    ],
+    [
+     0,
+     0.58
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-E",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     0.58
+    ],
+    [
+     0.345,
+     0.58
+    ],
+    [
+     0.345,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-F",
+   "kind": "room",
+   "poly": [
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.63,
+     0.58
+    ],
+    [
+     0.63,
+     1
+    ],
+    [
+     0.345,
+     1
+    ],
+    [
+     0.345,
+     0.78
+    ],
+    [
+     0.5,
+     0.78
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-G",
+   "kind": "room",
+   "poly": [
+    [
+     0.63,
+     0.58
+    ],
+    [
+     1,
+     0.58
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0.63,
+     1
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-H",
+   "kind": "room",
+   "poly": [
+    [
+     0.345,
+     0.58
+    ],
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.5,
+     0.78
+    ],
+    [
+     0.345,
+     0.78
+    ]
+   ],
+   "building": "b1"
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.475,
+    0.41
+   ],
+   "b": [
+    0.425,
+    0.41
+   ],
+   "zones": [
+    "room-C",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.525,
+    0.58
+   ],
+   "b": [
+    0.605,
+    0.58
+   ],
+   "zones": [
+    "room-F",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [
+    0,
+    0.53
+   ],
+   "b": [
+    0,
+    0.45
+   ],
+   "zones": [
+    "room-A",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [
+    1,
+    0.45
+   ],
+   "b": [
+    1,
+    0.53
+   ],
+   "zones": [
+    "room-A",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-5",
+   "a": [
+    0.12,
+    0.41
+   ],
+   "b": [
+    0.02,
+    0.41
+   ],
+   "zones": [
+    "room-B",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-6",
+   "a": [
+    0.02,
+    0.58
+   ],
+   "b": [
+    0.12,
+    0.58
+   ],
+   "zones": [
+    "room-E",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-7",
+   "a": [
+    0.31,
+    0.105
+   ],
+   "b": [
+    0.31,
+    0.155
+   ],
+   "zones": [
+    "room-B",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-8",
+   "a": [
+    0.88,
+    0.58
+   ],
+   "b": [
+    0.98,
+    0.58
+   ],
+   "zones": [
+    "room-G",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-9",
+   "a": [
+    0.97,
+    0.41
+   ],
+   "b": [
+    0.89,
+    0.41
+   ],
+   "zones": [
+    "room-D",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-10",
+   "a": [
+    0.36,
+    0.58
+   ],
+   "b": [
+    0.48,
+    0.58
+   ],
+   "zones": [
+    "room-H",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-11",
+   "a": [
+    0,
+    0.0424
+   ],
+   "b": [
+    0,
+    0.1326
+   ],
+   "zones": [
+    "room-B",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-12",
+   "a": [
+    0.0426,
+    1
+   ],
+   "b": [
+    0.1389,
+    1
+   ],
+   "zones": [
+    "room-E",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-13",
+   "a": [
+    0,
+    0.863
+   ],
+   "b": [
+    0,
+    0.9552
+   ],
+   "zones": [
+    "room-E",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-14",
+   "a": [
+    0.8591,
+    1
+   ],
+   "b": [
+    0.9604,
+    1
+   ],
+   "zones": [
+    "room-G",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-15",
+   "a": [
+    0.0436,
+    0
+   ],
+   "b": [
+    0.1389,
+    0
+   ],
+   "zones": [
+    "room-B",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-16",
+   "a": [
+    1,
+    0.0445
+   ],
+   "b": [
+    1,
+    0.1296
+   ],
+   "zones": [
+    "room-D",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-17",
+   "a": [
+    0.8632,
+    0
+   ],
+   "b": [
+    0.9716,
+    0
+   ],
+   "zones": [
+    "room-D",
+    null
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     0.31,
+     0
+    ],
+    [
+     0.31,
+     0.41
+    ],
+    [
+     0,
+     0.41
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     0.31,
+     0
+    ],
+    [
+     0.565,
+     0
+    ],
+    [
+     0.565,
+     0.41
+    ],
+    [
+     0.31,
+     0.41
+    ],
+    [
+     0.31,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [
+     0.565,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0.41
+    ],
+    [
+     0.565,
+     0.41
+    ],
+    [
+     0.565,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [
+     0,
+     0.41
+    ],
+    [
+     1,
+     0.41
+    ],
+    [
+     1,
+     0.58
+    ],
+    [
+     0,
+     0.58
+    ],
+    [
+     0,
+     0.41
+    ]
+   ]
+  },
+  {
+   "id": "wall-5",
+   "pts": [
+    [
+     0,
+     0.58
+    ],
+    [
+     0.345,
+     0.58
+    ],
+    [
+     0.345,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0.58
+    ]
+   ]
+  },
+  {
+   "id": "wall-6",
+   "pts": [
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.63,
+     0.58
+    ],
+    [
+     0.63,
+     1
+    ],
+    [
+     0.345,
+     1
+    ],
+    [
+     0.345,
+     0.78
+    ],
+    [
+     0.5,
+     0.78
+    ],
+    [
+     0.5,
+     0.58
+    ]
+   ]
+  },
+  {
+   "id": "wall-7",
+   "pts": [
+    [
+     0.63,
+     0.58
+    ],
+    [
+     1,
+     0.58
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0.63,
+     1
+    ],
+    [
+     0.63,
+     0.58
+    ]
+   ]
+  },
+  {
+   "id": "wall-8",
+   "pts": [
+    [
+     0.345,
+     0.58
+    ],
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.5,
+     0.78
+    ],
+    [
+     0.345,
+     0.78
+    ],
+    [
+     0.345,
+     0.58
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.17,
+    0.2
+   ],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.43,
+    0.2
+   ],
+   "zone": "room-C"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [
+    0.8,
+    0.17
+   ],
+   "zone": "room-D"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [
+    0.5,
+    0.495
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-5",
+   "kind": "objective",
+   "at": [
+    0.17,
+    0.78
+   ],
+   "zone": "room-E"
+  },
+  {
+   "id": "objective-6",
+   "kind": "objective",
+   "at": [
+    0.5,
+    0.9
+   ],
+   "zone": "room-F"
+  },
+  {
+   "id": "objective-7",
+   "kind": "objective",
+   "at": [
+    0.83,
+    0.85
+   ],
+   "zone": "room-G"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.6,
+    0.495
+   ],
+   "zone": "room-A"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

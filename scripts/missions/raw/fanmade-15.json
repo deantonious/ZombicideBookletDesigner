@@ -1,0 +1,93 @@
+{
+  "id": "fanmade-15",
+  "source": "fanmade",
+  "code": "Kvm15",
+  "title": "When routine sets in...",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "There is a slackening in the group, the routine settles down... difficult to remain vigilant, attentive constantly, and then we needed to relax after all this time. Let's go for a little outing!\nWe do not forget the gestures which save: we remain grouped, we share the equipment, we keep the eye on all that moves, and, especially on what does not move.",
+  "objectives": [
+    "Take all the Objectives.",
+    "Reach the red adrenaline level with at least one Survivor."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Upgrade...",
+      "description": "only Survivors who have reached the yellow adrenaline level (or higher) can take Objectives.\n- each Objective gives 5 adrenaline points to the Survivor who takes it.\n- a Survivor can only pick up one Objective, keep this token on the Survivor Identity Card, it does not take up any space in the inventory and cannot be exchanged."
+    },
+    {
+      "title": "Wrecked car!",
+      "description": "He Police Car cannot be driven.\nWhen Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Make some noise!",
+      "description": "The police car's flashing light can be turned on / off for 1 Action.\n- When activated: place 5 Noise Chits on the police car. The blue Invasion Zone becomes active.\n- when it is off: remove the Noise Chips, the blue Invasion Zone is inactive."
+    },
+    {
+      "title": "Big Guns.",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "8R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    17
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Survivor count not stated. Rules section is headed 'SPECIALES RULES' in the book.",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

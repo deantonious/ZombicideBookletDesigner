@@ -1,0 +1,135 @@
+{
+  "id": "wm-03",
+  "source": "wm",
+  "code": "WM3",
+  "title": "Doug, an Origin Story",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 1,
+    "max": 1
+  },
+  "survivorNames": [
+    "Doug"
+  ],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "After his office gets surrounded by zombies, Doug has only one plan in mind: save his client, hopefully find more survivors, and get out of the building alive.",
+  "objectives": [
+    "Wait, did you hear that? Take all Objectives.",
+    "Leave the building! Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the Blue Objective randomly among the Red Objectives, facedown.\n- Tile 9V receives no Pimpweapon Crate.\n- Place open and closed doors in the indicated Zones.\n- Doug starts with a Sub-MG and a Fire Axe instead of a regular Starting Equipment.\n- Add Walkers on the indicated zones.\nPick a random Survivor ID Card (except Doug’s, obviously). The indicated Survivor is placed in the Survivor Starting Zone. They are now a Companion, and Doug becomes their Leader."
+    },
+    {
+      "title": "Closed rooms",
+      "description": "Closed doors isolate parts of the building. These parts are considered like separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "Hey! Are you OK?!",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it. The Blue Objective adds a new Survivor to the game. Pick a random Survivor ID Card and add their miniature in the Zone. From now on, the player controls both Survivors. The new Survivor starts with no Equipment. Doug can immediately do a Trade Action with them, for free."
+    },
+    {
+      "title": "Sweet loot",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "The client is our priority",
+      "description": "Doug’s Companion is called the Client. The Client’s Leader has these additional rules:\n- They cannot perform the Move Action more than 2 times per Turn.\n- They may draw 2 cards when Searching, choose 1 of them, and discard the other. However, 1 Walker immediately spawns in the Zone afterwards."
+    },
+    {
+      "title": "Falling down",
+      "description": "Each time Doug performs a Ranged Action with a Sub-MG killing at least 1 Zombie, he immediately gains 1 free Melee Action to use before the end of his Turn. This is cumulative. Doug may gain several free Melee Actions this way."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.382,
+      "confidence": 0.867,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.239,
+      "confidence": 0.757,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.805,
+      "confidence": 0.743,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.8,
+      "confidence": 0.77,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM3-Doug-an-origin-story.pdf",
+  "warnings": [],
+  "objectivesPreamble": "This is a solo Mission, played with Doug. Accomplish the objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.0,
+        456.1,
+        306.8,
+        734.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        29.7,
+        456.8,
+        306.1,
+        733.4
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "5V",
+    "8R",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.0,
+    456.1,
+    306.8,
+    734.0
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.556,
+    "inset": 0.0
+  }
+}

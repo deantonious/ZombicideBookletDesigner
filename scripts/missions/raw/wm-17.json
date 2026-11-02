@@ -1,0 +1,209 @@
+{
+  "id": "wm-17",
+  "source": "wm",
+  "code": "WM17",
+  "title": "Elle, an Origin Story",
+  "difficultyLabel": "Very Hard",
+  "survivors": {
+    "min": 1,
+    "max": 1
+  },
+  "survivorNames": [
+    "Elle"
+  ],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Where did that kid go? I can’t believe they decided to hide in the part of town where most of the dead ends are! Rumors say there is a secret lair around here. I could seize the occasion and check for myself... Such a place could be of great help, if it even exists! Now, it’s time to look for shorty.",
+  "objectives": [
+    "Find the Companion (Green Objective).",
+    "Find the Exit Zone. Then, reach the Exit with Elle and the Companion. They may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Elle starts the Mission with a Fire Axe and a Pistol.\n- Choose any Kid Survivor, take their corresponding miniature and ID card, and set them aside. They will be a Companion in this Mission.\n- Shuffle the Green and Blue Objectives randomly among the Red Objectives, facedown."
+    },
+    {
+      "title": "Growing up!",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it."
+    },
+    {
+      "title": "From the shadows",
+      "description": "During each Spawn Step, roll a die for each Spawn Zone before drawing a Zombie card for it:\n1-2: Draw a Zombie card as usual.\n3+: This Spawn Zone don’t spawn Zombies. If this tile’s building has been opened, spawn 1 Walker in each of its Dark Zones."
+    },
+    {
+      "title": "I found the secret lair",
+      "description": "When the second Red Objective is taken, place the Exit token in that Zone."
+    },
+    {
+      "title": "Friends forever",
+      "description": "When the Green Objective is taken, place the Kid Survivor in that Zone. They are a Companion and Elle becomes their Leader (See Companion rules)."
+    },
+    {
+      "title": "Extra firepower!",
+      "description": "The Blue Objective gives either a Plenty Of Bullets or Plenty Of Shells card from the Equipment Deck to Elle (the player chooses). Elle may then reorganize their inventory for free. Shuffle the Equipment deck afterwards."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.557,
+      "confidence": 0.889,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.511,
+      "confidence": 0.719,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.729,
+      "confidence": 0.753,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.112,
+      "confidence": 0.076,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM17-Elle-an-Origin-Story.pdf",
+  "warnings": [
+    "diagram tiles ['1R', '3R', '3V', '8R'] differ from 'Tiles needed' ['1R', '3V', '4V', '8R'] (diagram is used)"
+  ],
+  "objectivesPreamble": "This is a solo Mission, played with Elle. Accomplish the Objectives in any order:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.0,
+        469.0,
+        398.2,
+        715.5
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        271.5,
+        514.5,
+        438.5,
+        621.8
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        403.0,
+        -0.6,
+        542.9,
+        95.9
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        339.6,
+        376.7,
+        476.2,
+        480.9
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        297.2,
+        574.6,
+        397.8,
+        715.1
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        98.7,
+        320.8,
+        231.9,
+        421.1
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        237.9,
+        -0.6,
+        510.5,
+        211.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        104.9,
+        443.0,
+        336.3,
+        564.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        339.9,
+        210.9,
+        442.3,
+        387.5
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        152.3,
+        469.5,
+        275.1,
+        564.8
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "3V",
+    "4V",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.0,
+    469.0,
+    398.2,
+    715.5
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.477,
+    "inset": 0.007
+  }
+}

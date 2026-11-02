@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-friends-and-foes-21V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Friends and Foes 21V: a hedge-edged garden tile with a central stone room (x 0.31-0.66, y 0.35-0.67); hedge rows (blocked) at the east edge, the north-west and the south; crop field in the north, east crops, west soil and south gravel as open ground. No street. Approximate. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.66, 0.67],
+    [0.66, 0.35],
+    [0.31, 0.35],
+    [0.31, 0.67]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "h-l",
+   "kind": "blocked",
+   "poly": [
+    [0.0, 0.28],
+    [0.0, 0.33],
+    [0.31, 0.33],
+    [0.31, 0.28]
+   ]
+  },
+  {
+   "id": "h-r",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 0.68],
+    [1.0, 0.0],
+    [0.95, 0.0],
+    [0.95, 0.68]
+   ]
+  },
+  {
+   "id": "h-sv",
+   "kind": "blocked",
+   "poly": [
+    [0.66, 1.0],
+    [0.7, 1.0],
+    [0.7, 0.68],
+    [0.66, 0.68]
+   ]
+  },
+  {
+   "id": "h-sh",
+   "kind": "blocked",
+   "poly": [
+    [0.0, 0.665],
+    [0.0, 0.7],
+    [0.3, 0.7],
+    [0.3, 0.665]
+   ]
+  },
+  {
+   "id": "field-n",
+   "kind": "open",
+   "poly": [
+    [0.31, 0.28],
+    [0.31, 0.33],
+    [0.0, 0.33],
+    [0.0, 0.35],
+    [0.95, 0.35],
+    [0.95, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.28]
+   ]
+  },
+  {
+   "id": "east-crops",
+   "kind": "open",
+   "poly": [
+    [0.95, 0.68],
+    [0.95, 0.35],
+    [0.66, 0.35],
+    [0.66, 0.68]
+   ]
+  },
+  {
+   "id": "garden-w",
+   "kind": "open",
+   "poly": [
+    [0.0, 0.35],
+    [0.0, 0.665],
+    [0.31, 0.665],
+    [0.31, 0.35]
+   ]
+  },
+  {
+   "id": "south",
+   "kind": "open",
+   "poly": [
+    [0.0, 0.7],
+    [0.0, 1.0],
+    [0.66, 1.0],
+    [0.66, 0.7]
+   ]
+  },
+  {
+   "id": "se",
+   "kind": "open",
+   "poly": [
+    [1.0, 0.68],
+    [0.7, 0.68],
+    [0.7, 1.0],
+    [1.0, 1.0]
+   ]
+  },
+  {
+   "id": "se-2",
+   "kind": "open",
+   "poly": [
+    [0.66, 0.7],
+    [0.66, 0.67],
+    [0.31, 0.67],
+    [0.31, 0.665],
+    [0.3, 0.665],
+    [0.3, 0.7]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.31, 0.45],
+   "b": [0.31, 0.55],
+   "zones": [
+    "room-A",
+    "garden-w"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.66, 0.55],
+   "b": [0.66, 0.45],
+   "zones": [
+    "room-A",
+    "east-crops"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.55, 0.35],
+   "b": [0.45, 0.35],
+   "zones": [
+    "room-A",
+    "field-n"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.66, 0.67],
+    [0.66, 0.35],
+    [0.31, 0.35],
+    [0.31, 0.67],
+    [0.66, 0.67]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.5, 0.51],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.372, 0.413],
+   "zone": "room-A"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.95,
+    "kind": "open"
+   },
+   {
+    "from": 0.95,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.682,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.682,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.658,
+    "kind": "open"
+   },
+   {
+    "from": 0.658,
+    "to": 0.702,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.702,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.28,
+    "kind": "open"
+   },
+   {
+    "from": 0.28,
+    "to": 0.33,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.33,
+    "to": 0.662,
+    "kind": "open"
+   },
+   {
+    "from": 0.662,
+    "to": 0.702,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.702,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ }
+}

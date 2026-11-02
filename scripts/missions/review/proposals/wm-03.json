@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-03",
+ "title": "Doug, an Origin Story",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.74; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "8R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "5V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 128,
+   "y": 244.9,
+   "rotation": 180,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Exit",
+   "x": 66.7,
+   "y": 10.9,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 191.8,
+   "y": 10.9,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 11.4,
+   "y": 63.8,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Open-Red",
+   "x": 197.5,
+   "y": 32.7,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Red",
+   "x": 235.1,
+   "y": 120.7,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Open-Red",
+   "x": 160.1,
+   "y": 106.6,
+   "rotation": 180,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Red",
+   "x": 185.8,
+   "y": 120.7,
+   "rotation": 270,
+   "confidence": 0.92
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 256
+  }
+ ]
+}

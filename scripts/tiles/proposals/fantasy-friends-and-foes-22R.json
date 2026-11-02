@@ -1,0 +1,264 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-friends-and-foes-22R",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Friends and Foes 22R: a north-west building (two rooms split at x 0.35) and a south-east building (two rooms split at x 0.65) in an open grassy yard; no street is drawn. Doors are guesses. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.36],
+    [0.35, 0.36],
+    [0.35, 0.0],
+    [0.0, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.35, 0.38],
+    [0.68, 0.38],
+    [0.68, 0.0],
+    [0.35, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [0.34, 0.63],
+    [0.34, 1.0],
+    [0.65, 1.0],
+    [0.65, 0.63]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "room-D",
+   "kind": "room",
+   "poly": [
+    [0.65, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.63],
+    [0.65, 0.63]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "g-east",
+   "kind": "open",
+   "poly": [
+    [0.68, 0.63],
+    [1.0, 0.63],
+    [1.0, 0.0],
+    [0.68, 0.0]
+   ]
+  },
+  {
+   "id": "g-main",
+   "kind": "open",
+   "poly": [
+    [0.34, 1.0],
+    [0.34, 0.63],
+    [0.68, 0.63],
+    [0.68, 0.38],
+    [0.35, 0.38],
+    [0.35, 0.36],
+    [0.0, 0.36],
+    [0.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.35, 0.3],
+   "b": [0.35, 0.2],
+   "zones": [
+    "room-A",
+    "room-B"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.65, 0.85],
+   "b": [0.65, 0.75],
+   "zones": [
+    "room-C",
+    "room-D"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.1, 0.36],
+   "b": [0.2, 0.36],
+   "zones": [
+    "room-A",
+    "g-main"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.45, 0.38],
+   "b": [0.55, 0.38],
+   "zones": [
+    "room-B",
+    "g-main"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-5",
+   "a": [0.34, 0.75],
+   "b": [0.34, 0.85],
+   "zones": [
+    "room-C",
+    "g-main"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-6",
+   "a": [0.85, 0.63],
+   "b": [0.75, 0.63],
+   "zones": [
+    "room-D",
+    "g-east"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 0.36],
+    [0.35, 0.36],
+    [0.35, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.36]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.35, 0.38],
+    [0.68, 0.38],
+    [0.68, 0.0],
+    [0.35, 0.0],
+    [0.35, 0.38]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.34, 0.63],
+    [0.34, 1.0],
+    [0.65, 1.0],
+    [0.65, 0.63],
+    [0.34, 0.63]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [0.65, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.63],
+    [0.65, 0.63],
+    [0.65, 1.0]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.175, 0.185],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.515, 0.215],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.495, 0.845],
+   "zone": "room-C"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [0.825, 0.825],
+   "zone": "room-D"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.933, 0.697],
+   "zone": "room-D"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.682,
+    "kind": "room"
+   },
+   {
+    "from": 0.682,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.628,
+    "kind": "open"
+   },
+   {
+    "from": 0.628,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.34,
+    "kind": "open"
+   },
+   {
+    "from": 0.34,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.36,
+    "kind": "room"
+   },
+   {
+    "from": 0.36,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ }
+}

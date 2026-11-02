@@ -1,0 +1,252 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-wulfsburg-10V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Wulfsburg 10V: open cobbled street along the top (y 0-0.35); below it a crenellated castle block with a wooden-floor hall (x 0.09-0.6) and a stair block on the east (x 0.65-0.93) that is open to the street at its top. Parapet rings are blocked. Doorway positions are guesses. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "room-hall",
+   "kind": "room",
+   "poly": [
+    [0.09, 0.42],
+    [0.09, 1.0],
+    [0.6, 1.0],
+    [0.6, 0.42]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-stairs",
+   "kind": "room",
+   "poly": [
+    [0.66, 0.36],
+    [0.66, 1.0],
+    [0.93, 1.0],
+    [0.93, 0.36]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-top",
+   "kind": "street",
+   "poly": [
+    [0.0, 0.36],
+    [1.0, 0.36],
+    [1.0, 0.0],
+    [0.0, 0.0]
+   ]
+  },
+  {
+   "id": "rampart",
+   "kind": "blocked",
+   "poly": [
+    [0.66, 0.36],
+    [0.0, 0.36],
+    [0.0, 1.0],
+    [0.09, 1.0],
+    [0.09, 0.42],
+    [0.6, 0.42],
+    [0.6, 1.0],
+    [0.66, 1.0]
+   ]
+  },
+  {
+   "id": "rampart-2",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 0.36],
+    [0.93, 0.36],
+    [0.93, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.88, 0.36],
+   "b": [0.72, 0.36],
+   "zones": [
+    "room-stairs",
+    "s-top"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.09, 0.42],
+    [0.09, 1.0],
+    [0.6, 1.0],
+    [0.6, 0.42],
+    [0.09, 0.42]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.66, 0.36],
+    [0.66, 1.0],
+    [0.93, 1.0],
+    [0.93, 0.36],
+    [0.66, 0.36]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "s-top"
+  },
+  {
+   "id": "spawn-1",
+   "kind": "spawn",
+   "at": [0.5, 0.05],
+   "zone": "s-top"
+  },
+  {
+   "id": "exit-1",
+   "kind": "exit",
+   "at": [0.58, 0.05],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.181],
+   "zone": "s-top"
+  },
+  {
+   "id": "spawn-2",
+   "kind": "spawn",
+   "at": [0.95, 0.181],
+   "zone": "s-top"
+  },
+  {
+   "id": "exit-2",
+   "kind": "exit",
+   "at": [0.95, 0.261],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.0, 0.18],
+   "zone": "s-top"
+  },
+  {
+   "id": "spawn-3",
+   "kind": "spawn",
+   "at": [0.05, 0.18],
+   "zone": "s-top"
+  },
+  {
+   "id": "exit-3",
+   "kind": "exit",
+   "at": [0.05, 0.26],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-top"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.345, 0.745],
+   "zone": "room-hall"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.795, 0.865],
+   "zone": "room-stairs"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.222, 0.55],
+   "zone": "room-hall"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.5, 0.18],
+   "zone": "s-top"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.362,
+    "kind": "street"
+   },
+   {
+    "from": 0.362,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.09,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.09,
+    "to": 0.6,
+    "kind": "room"
+   },
+   {
+    "from": 0.6,
+    "to": 0.66,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.66,
+    "to": 0.932,
+    "kind": "room"
+   },
+   {
+    "from": 0.932,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.36,
+    "kind": "street"
+   },
+   {
+    "from": 0.36,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ]
+ }
+}

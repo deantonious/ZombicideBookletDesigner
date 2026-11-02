@@ -1,0 +1,125 @@
+{
+  "id": "wm-14",
+  "source": "wm",
+  "code": "WM14",
+  "title": "The Ultimate Christmas Dinner",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Today is December the 24th. To keep a sense of normalcy in this nightmare we’re living in, we’re just going to focus on preparing a huge Christmas feast for everyone! I’m pretty sure Uncle Clay’s Butchery (rest his poor soul) had some frozen turkeys stocked in his locked freezer before all of this started. It’s time to go shopping for some turkey!",
+  "objectives": [
+    "Take the Green Objective (a frozen turkey!).",
+    "Find a Bag of Rice card and a Canned Food card.",
+    "Get out! Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Blue Objective among the Red Objectives, facedown.\n- Remove all Bag of Rice and all Canned Food cards from the Equipment deck. Then, set aside 1 Bag of Rice card, 1 Canned Food card, and 2 Ahhh!!! cards to form the Christmas Gifts deck."
+    },
+    {
+      "title": "We’ll need that!",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it. The Survivor then draws the top card from the Christmas Gifts Deck as if they had just Searched the Zone (for free, even if they already Searched this Turn). The Christmas Gift takes up a slot in the Backpack (even the Aaahh!! Cards), and cannot be removed from there or traded."
+    },
+    {
+      "title": "Uncle Clay is awake!",
+      "description": "The first time an Aaahh! card is drawn, place a Walker in the Zone as usual. Then, place an Abomination on the Spawn Start."
+    },
+    {
+      "title": "Unexpected guests!",
+      "description": "When the Red Door is opened (5V), the Green Spawn Zone becomes active."
+    },
+    {
+      "title": "Fridge assault",
+      "description": "The Blue door cannot be opened until the Blue Objective is taken."
+    },
+    {
+      "title": "There is our turkey!",
+      "description": "The Green door cannot be opened until the Green Objective is taken. The Green Objective token occupies an Inventory Slot and can be traded like an Equipment card."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.738,
+      "confidence": 0.77,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.859,
+      "confidence": 0.649,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.416,
+      "confidence": 0.608,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.557,
+      "confidence": 0.635,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM14-The-Ultimate-Christmas-Dinner.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Shopping! Accomplish these Objectives in any order:",
+  "objectivesNotes": [
+    "THEN"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.6,
+        468.8,
+        275.6,
+        714.9
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "5V",
+    "7V",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.6,
+    468.8,
+    275.6,
+    714.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.642,
+    "inset": 0.007
+  }
+}

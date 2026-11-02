@@ -1,0 +1,166 @@
+{
+  "id": "wm-32",
+  "source": "wm",
+  "code": "WM32",
+  "title": "A New Dawn - Part VI",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 75,
+  "durationMax": 75,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nDear diary,\nRod’s going to have to pay for what he did back there. It is our turn to go on the offensive! We spent the rest of the night coming up with a grand plan to capture Rod. Since he tried to trap us in that warehouse, figured we should return the favor and let him have a taste of his own medicine. We are going to lure all the zombies Rod has for “ security ” and lock them all in the warehouse. The plan is to lock all the access doors to the streets, spread some homemade traps around the warehouse, capture Rod, and lock him in the inner courtyard. Let’s see how he likes it when the zombies are a little too close for his comfort.",
+  "objectives": [
+    "Move Rod into the highlighted Zone (see below).",
+    "Lock the Green and Blue Doors, trapping Rod (see below)."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Green and Blue Objectives randomly among the Red Objectives, facedown.\n- Set aside any Survivor miniature (without color base) to represent Rod.\n- The entire building is already opened. Place the Zombies as indicated on the map.\n- Draw 1 Zombie card for the Blue and Green Spawn Zones, respectively."
+    },
+    {
+      "title": "Part of our plan",
+      "description": "Printed doors cannot be opened. Survivors cannot access any Street Zone, except the highlighted zone."
+    },
+    {
+      "title": "Rod’s undead “friends”",
+      "description": "Place 3 walkers in the highlighted Zone at the beginning of every Spawn step."
+    },
+    {
+      "title": "Constructing traps",
+      "description": "Objectives give 5 AP to the Survivor who takes it. When a Red Objective is taken, the Survivor who takes it keeps it next to their dashboard. It does not take up space in their inventory.\nA Survivor standing on a Red Spawn Zone (including the first one) may spend 1 Action and discard a Red Objective to remove that Zombie Spawn token from the game."
+    },
+    {
+      "title": "Swarming locusts",
+      "description": "The Blue and Green Spawn Zones are active. All Red Spawn Zones are inactive, including the First Spawn Zone.\nRoll a die during each End Phase. Place Rod’s miniature in the Zone with the corresponding number. Rod cannot be attacked and he is never targeted by Zombies. Epic Weapon Crates and Objectives cannot be taken while he is in the same Zone.\nThen, resolve a Zombie spawn in that Zone at 1 Danger Level higher than the current Danger Level (max: Red). If there is no Zombie Spawn token in the designated Zone, place Rod in the highlighted Zone instead."
+    },
+    {
+      "title": "Capture him!",
+      "description": "The Blue and the Green Door can be closed when the Blue and the Green Objectives have been taken and Rod is in the highlighted Zone. To do so, a Survivor must stand in a colored Door’s Zone while there are no Zombies in it and spend 1 Action to close the corresponding door. It cannot be opened again.\nThe game is won as soon as Rod stands in the highlighted Zone with both colored Doors closed at the end of any Player’s Phase."
+    },
+    {
+      "title": "Warehouse’s weaponry",
+      "description": "Each Epic Weapon Crate gives a random Epic Weapon among those still available to the Survivor who takes it. They can then reorganize their inventory for free. Survivor"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.403,
+      "confidence": 0.843,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.266,
+      "confidence": 0.721,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.469,
+      "confidence": 0.596,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.337,
+      "confidence": 0.432,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.255,
+      "confidence": 0.48,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.502,
+      "confidence": 0.663,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM32_A_New_Dawn_Pt6.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Trap Rod! Accomplish these Objectives in order:",
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        377.9,
+        540.5,
+        719.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        -1.0,
+        350.5,
+        331.3,
+        729.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        40.9,
+        61.5,
+        348.2,
+        196.4
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3V",
+    "4V",
+    "7V",
+    "9V"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    377.9,
+    540.5,
+    719.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.372,
+    "inset": 0.0
+  }
+}

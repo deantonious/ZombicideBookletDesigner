@@ -1,0 +1,144 @@
+{
+  "id": "kvm-15",
+  "source": "kvm",
+  "code": "KVM15",
+  "title": "When routine sets in...",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [],
+  "intro": "There is a slackening in the group, the routine settles down... difficult to remain vigilant, attentive constantly, and then we needed to relax after all this time. Let's go for a little outing!\nWe do not forget the gestures which save: we remain grouped, we share the equipment, we keep the eye on all that moves, and, especially on what does not move.",
+  "objectives": [
+    "take all the Objectives.",
+    "reach the red adrenaline level with at least one Survivor."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Upgrade...",
+      "description": "only Survivors who have reached the yellow adrenaline level (or higher) can take Objectives.\n- each Objective gives 5 adrenaline points to the Survivor who takes it.\n- a Survivor can only pick up one Objective, keep this token on the Survivor Identity Card, it does not take up any space in the inventory and cannot be exchanged."
+    },
+    {
+      "title": "Wrecked car!",
+      "description": "He Police Car cannot be driven.\nWhen Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Make some noise!",
+      "description": "The police car's flashing light can be turned on / off for 1 Action.\n- When activated: place 5 Noise Chits on the police car. The blue Invasion Zone becomes active.\n- when it is off: remove the Noise Chips, the blue Invasion Zone is inactive."
+    },
+    {
+      "title": "Big Guns",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.783,
+      "confidence": 0.628,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.749,
+      "confidence": 0.701,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.748,
+      "confidence": 0.743,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.711,
+      "confidence": 0.707,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.504,
+      "confidence": 0.645,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.751,
+      "confidence": 0.672,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm15 - When routine sets in.pdf",
+  "warnings": [
+    "rule title guessed by sentence split (no bold lead): 'Upgrade...'",
+    "rule title guessed by sentence split (no bold lead): 'Wrecked car!'",
+    "rule title guessed by sentence split (no bold lead): 'Make some noise!'",
+    "rule title guessed by sentence split (no bold lead): 'Big Guns.'"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        33.2,
+        546.1,
+        416.0,
+        801.2
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        33.1,
+        545.8,
+        416.6,
+        804.5
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2R",
+    "3V",
+    "4V",
+    "7V",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    33.2,
+    546.1,
+    416.0,
+    801.2
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.708,
+    "inset": 0.0
+  }
+}

@@ -1,0 +1,169 @@
+[
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 13.9,
+  "y": 128.2,
+  "rotation": 0,
+  "score": 0.988,
+  "board": 0,
+  "sizePx": [
+   73,
+   75
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.001,
+   "fy": 0.891,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 247.8,
+  "y": 128.2,
+  "rotation": 90,
+  "score": 0.96,
+  "board": 0,
+  "sizePx": [
+   43,
+   85
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.064,
+   "fy": 0.999,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Spawn-Blue",
+  "x": 17.5,
+  "y": 8.0,
+  "rotation": 0,
+  "score": 0.951,
+  "board": 0,
+  "sizePx": [
+   84,
+   42
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.863,
+   "fy": 0.937,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Green",
+  "x": 8.2,
+  "y": 238.1,
+  "rotation": 270,
+  "score": 0.947,
+  "board": 0,
+  "sizePx": [
+   43,
+   86
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.86,
+   "fy": 0.936,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 135.0,
+  "y": 21.8,
+  "rotation": 90,
+  "score": 0.927,
+  "board": 0,
+  "sizePx": [
+   55,
+   61
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.829,
+   "fy": 0.055,
+   "row": 0,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 121.0,
+  "y": 72.2,
+  "rotation": 270,
+  "score": 0.915,
+  "board": 0,
+  "sizePx": [
+   55,
+   61
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.055,
+   "fy": 0.436,
+   "row": 1,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ }
+]

@@ -1,0 +1,140 @@
+{
+  "id": "wm-29",
+  "source": "wm",
+  "code": "WM29",
+  "title": "The Santa Hellpers",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Oh no! All of Santa Claus’ reindeer have turned into horrible zombies and the jolly, old man won’t be able to deliver gifts to the world’s good children before dawn! How about we prove to him that we’ve been nice guys all year and help him now by delivering all his toys to the kids, like Santa’s good helpers? He’ll definitely be very grateful and we’ll guarantee our Christmas gifts for decades! Do you think I would fit in that chimney across the street?",
+  "objectives": [
+    "Deliver 6 Christmas Gifts (Red Objectives).",
+    "Reach the Exit Zone with all Survivors (see Special Rules). Any Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it (but before this, each one must give a huge Christmas hug to Santa Claus! If there is no Santa Claus at the table, they can hug the player to their left)."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Do not place any Objective tokens on the board. Instead, each Survivor starts the game with 1 Red Objective next to their Dashboards. It cannot be traded.\n- Do not place any Epic Weapon Crate tokens on the board or in the Muscle Car.\n- Remove all Aaahh!! cards from the Epic Weapon deck."
+    },
+    {
+      "title": "This is for you",
+      "description": "A Survivor may spend 1 Action to place their Red Objective in an Objective Zone with no Objective and no Zombie in it. They gain 5 AP. The Objective cannot be taken."
+    },
+    {
+      "title": "Santa’s gifts",
+      "description": "As long as Epic Weapons are available, roll a die at the end of each End Phase. Place 1 random Epic Weapon card in the Zone marked with the corresponding number. It can be taken in the same way as an Objective.\nRoll the die 1 last time when Epic Weapons are no longer available and place the Exit token this way instead."
+    },
+    {
+      "title": "Modern sled",
+      "description": "The Muscle Car can be driven. There is no Epic Weapon Crate on it."
+    },
+    {
+      "title": "The sun is rising",
+      "description": "To increase the mission difficulty, players may choose to apply this rule to the game. During the End Phase, while Santa’s Gifts Special Rule is active, if there are no Epic Weapon cards to draw, the game is lost."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.852,
+      "confidence": 0.802,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.742,
+      "confidence": 0.575,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.825,
+      "confidence": 0.784,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.583,
+      "confidence": 0.68,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.748,
+      "confidence": 0.839,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.887,
+      "confidence": 0.742,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM29-The-Santa-HELLpers.pdf",
+  "warnings": [],
+  "credits": [
+    "By Rodrigo Sonnesso and Toi Von Glehn"
+  ],
+  "objectivesPreamble": "Helping Santa! Accomplish these Objectives in order:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        293.7,
+        348.5,
+        540.6,
+        718.2
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3V",
+    "4V",
+    "5R",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    293.7,
+    348.5,
+    540.6,
+    718.2
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.773,
+    "inset": 0.0
+  }
+}

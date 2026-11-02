@@ -9,6 +9,7 @@ import type { MapSector } from '../../data/types';
  */
 export function SectorPanel({
   missionId,
+  mapId = null,
   sectors,
   activeId,
   onActiveChange,
@@ -16,6 +17,7 @@ export function SectorPanel({
   onResetLabel,
 }: {
   missionId: string;
+  mapId?: string | null;
   sectors: MapSector[];
   activeId: string | null;
   onActiveChange: (id: string) => void;
@@ -45,7 +47,7 @@ export function SectorPanel({
               value={sector.name}
               aria-label={t('sectors.nameLabel')}
               onFocus={() => onActiveChange(sector.id)}
-              onChange={(e) => renameSector(missionId, sector.id, e.target.value)}
+              onChange={(e) => renameSector(missionId, sector.id, e.target.value, mapId)}
             />
             <button
               type="button"
@@ -54,7 +56,7 @@ export function SectorPanel({
               aria-label={t('sectors.delete')}
               onClick={(e) => {
                 e.stopPropagation();
-                removeSector(missionId, sector.id);
+                removeSector(missionId, sector.id, mapId);
               }}
             >
               ×

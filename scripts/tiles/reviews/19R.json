@@ -1,0 +1,552 @@
+{
+ "schema": "tile-review/1",
+ "face": "19R",
+ "proposalRevision": 4,
+ "reviewedAt": "2026-11-01T21:27:04.457Z",
+ "status": "approved",
+ "comment": " [AI QA: no changes]",
+ "items": [
+  {
+   "id": "door-5",
+   "type": "doorway",
+   "verdict": "added",
+   "after": {
+    "id": "door-5",
+    "a": [
+     0,
+     0.4588
+    ],
+    "b": [
+     0,
+     0.5408
+    ],
+    "zones": [
+     "room-A",
+     null
+    ],
+    "kind": "interior"
+   }
+  },
+  {
+   "id": "door-6",
+   "type": "doorway",
+   "verdict": "added",
+   "after": {
+    "id": "door-6",
+    "a": [
+     1,
+     0.4618
+    ],
+    "b": [
+     1,
+     0.5368
+    ],
+    "zones": [
+     "room-C",
+     null
+    ],
+    "kind": "interior"
+   }
+  },
+  {
+   "id": "door-4",
+   "type": "doorway",
+   "verdict": "deleted",
+   "before": {
+    "id": "door-4",
+    "a": [
+     0.475,
+     0.8
+    ],
+    "b": [
+     0.525,
+     0.8
+    ],
+    "zones": [
+     "room-B",
+     "s-bottom"
+    ],
+    "kind": "exterior"
+   }
+  }
+ ],
+ "annotation": {
+  "schemaVersion": 1,
+  "face": "19R",
+  "status": "approved",
+  "revision": 4,
+  "confidence": "medium",
+  "notes": "Three offices side by side (x 0-0.32, 0.32-0.66, 0.66-1) between the top and bottom roads. Interior doors in the gaps of the dividing walls at y~0.49; street doors top (x~0.43-0.5) and bottom (x~0.5). Side doors on the tile border (y 0.45-0.54) are not representable. The street bands run right up to the building walls (y 0.2 / 0.8). Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors). Revision 3: human review folded in as the new default (doorways added: door-5, door-6; doorways removed: door-4).",
+  "zones": [
+   {
+    "id": "room-A",
+    "kind": "room",
+    "poly": [
+     [
+      0.32,
+      0.2
+     ],
+     [
+      0,
+      0.2
+     ],
+     [
+      0,
+      0.8
+     ],
+     [
+      0.32,
+      0.8
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "room-B",
+    "kind": "room",
+    "poly": [
+     [
+      0.66,
+      0.8
+     ],
+     [
+      0.66,
+      0.2
+     ],
+     [
+      0.32,
+      0.2
+     ],
+     [
+      0.32,
+      0.8
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "room-C",
+    "kind": "room",
+    "poly": [
+     [
+      0.66,
+      0.8
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      1,
+      0.2
+     ],
+     [
+      0.66,
+      0.2
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "s-top",
+    "kind": "street",
+    "poly": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      0.2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "s-bottom",
+    "kind": "street",
+    "poly": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      0,
+      0.8
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  ],
+  "doorways": [
+   {
+    "id": "door-1",
+    "a": [
+     0.32,
+     0.54
+    ],
+    "b": [
+     0.32,
+     0.44
+    ],
+    "zones": [
+     "room-A",
+     "room-B"
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-2",
+    "a": [
+     0.66,
+     0.54
+    ],
+    "b": [
+     0.66,
+     0.44
+    ],
+    "zones": [
+     "room-B",
+     "room-C"
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-3",
+    "a": [
+     0.505,
+     0.2
+    ],
+    "b": [
+     0.425,
+     0.2
+    ],
+    "zones": [
+     "room-B",
+     "s-top"
+    ],
+    "kind": "exterior"
+   },
+   {
+    "id": "door-5",
+    "a": [
+     0,
+     0.4588
+    ],
+    "b": [
+     0,
+     0.5408
+    ],
+    "zones": [
+     "room-A",
+     null
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-6",
+    "a": [
+     1,
+     0.4618
+    ],
+    "b": [
+     1,
+     0.5368
+    ],
+    "zones": [
+     "room-C",
+     null
+    ],
+    "kind": "interior"
+   }
+  ],
+  "walls": [
+   {
+    "id": "wall-1",
+    "pts": [
+     [
+      0.32,
+      0.2
+     ],
+     [
+      0,
+      0.2
+     ],
+     [
+      0,
+      0.8
+     ],
+     [
+      0.32,
+      0.8
+     ],
+     [
+      0.32,
+      0.2
+     ]
+    ]
+   },
+   {
+    "id": "wall-2",
+    "pts": [
+     [
+      0.66,
+      0.8
+     ],
+     [
+      0.66,
+      0.2
+     ],
+     [
+      0.32,
+      0.2
+     ],
+     [
+      0.32,
+      0.8
+     ],
+     [
+      0.66,
+      0.8
+     ]
+    ]
+   },
+   {
+    "id": "wall-3",
+    "pts": [
+     [
+      0.66,
+      0.8
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      1,
+      0.2
+     ],
+     [
+      0.66,
+      0.2
+     ],
+     [
+      0.66,
+      0.8
+     ]
+    ]
+   }
+  ],
+  "anchors": [
+   {
+    "id": "street-mouth-1",
+    "kind": "street-mouth",
+    "at": [
+     0.5,
+     0
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-mouth-2",
+    "kind": "street-mouth",
+    "at": [
+     1,
+     0.099
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-mouth-3",
+    "kind": "street-mouth",
+    "at": [
+     1,
+     0.901
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "street-mouth-4",
+    "kind": "street-mouth",
+    "at": [
+     0.5,
+     1
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "street-mouth-5",
+    "kind": "street-mouth",
+    "at": [
+     0,
+     0.099
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-mouth-6",
+    "kind": "street-mouth",
+    "at": [
+     0,
+     0.901
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "street-corner-1",
+    "kind": "street-corner",
+    "at": [
+     0.03,
+     0.03
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-corner-2",
+    "kind": "street-corner",
+    "at": [
+     0.97,
+     0.03
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-corner-3",
+    "kind": "street-corner",
+    "at": [
+     0.97,
+     0.97
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "street-corner-4",
+    "kind": "street-corner",
+    "at": [
+     0.03,
+     0.97
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "objective-1",
+    "kind": "objective",
+    "at": [
+     0.16,
+     0.64
+    ],
+    "zone": "room-A"
+   },
+   {
+    "id": "objective-2",
+    "kind": "objective",
+    "at": [
+     0.49,
+     0.37
+    ],
+    "zone": "room-B"
+   },
+   {
+    "id": "objective-3",
+    "kind": "objective",
+    "at": [
+     0.83,
+     0.63
+    ],
+    "zone": "room-C"
+   },
+   {
+    "id": "crate-1",
+    "kind": "crate",
+    "at": [
+     0.49,
+     0.635
+    ],
+    "zone": "room-B"
+   },
+   {
+    "id": "start-1",
+    "kind": "start",
+    "at": [
+     0.5,
+     0.1
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "car-1",
+    "kind": "car",
+    "at": [
+     0.5,
+     0.1
+    ],
+    "zone": "s-top",
+    "rotation": 90
+   }
+  ],
+  "edges": {
+   "top": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "right": [
+    {
+     "from": 0,
+     "to": 0.198,
+     "kind": "street"
+    },
+    {
+     "from": 0.198,
+     "to": 0.802,
+     "kind": "room"
+    },
+    {
+     "from": 0.802,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "bottom": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "left": [
+    {
+     "from": 0,
+     "to": 0.198,
+     "kind": "street"
+    },
+    {
+     "from": 0.198,
+     "to": 0.802,
+     "kind": "room"
+    },
+    {
+     "from": 0.802,
+     "to": 1,
+     "kind": "street"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+  "id": "wm-10",
+  "source": "wm",
+  "code": "WM10",
+  "title": "Josh, an Origin Story",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 1,
+    "max": 1
+  },
+  "survivorNames": [
+    "Josh"
+  ],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Josh cursed as he realized his friends were caught by the cops and he was the only one to escape the Subway station. Life was never easy on them. Now, he was on his way to the police station to figure out what bogus charges the cops would pin on his friends, but he quickly realized that while the streets were filled with people, none of whom were alive. Never, ever easy...",
+  "objectives": [
+    "Find and take the Green Objective.",
+    "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it. Survivor"
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Prepare a Dashboard with a Survivor of the player’s choice. Set it aside, along with its miniature and ID Cards. The Survivor is equipped with a Baseball Bat.\n- Shuffle the Green and Blue Objectives among the Red Objectives, facedown.\n- Josh starts the Mission with a Fire Axe and a Pistol."
+    },
+    {
+      "title": "Critically wrecked",
+      "description": "The Police Car blocks Lines of Sight and Movement in its Zone. The car cannot be driven or searched."
+    },
+    {
+      "title": "Loot!",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it."
+    },
+    {
+      "title": "Finding your friend",
+      "description": "The Green Spawn Zone activates as soon as the Green Objective is taken. Place the miniature of the Survivor (that was previously set aside) in the Zone where the Green Objective was taken. From now on, the player controls both Survivors."
+    },
+    {
+      "title": "Take a breath",
+      "description": "The Blue Spawn Zone is active from the start of the game. It becomes inactive as soon as the Blue Objective is taken."
+    },
+    {
+      "title": "Zombie cops",
+      "description": "Zombies can trace their route to their destination Zone through doors. All Zombies standing in the same Zone as a door at the start of their activation, and whose route goes through it, spends an Action opening that door. If a building is opened that way for the first time, Dark Zones within spawn at 1 Danger Level higher than the current one (max: Red Danger Level)."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.459,
+      "confidence": 0.729,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.426,
+      "confidence": 0.625,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.74,
+      "confidence": 0.617,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.755,
+      "confidence": 0.832,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM10-Josh-an-Origin-Story.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Where are my friends? Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        239.7,
+        456.7,
+        540.5,
+        757.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        271.9,
+        -0.6,
+        510.5,
+        245.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        19.0,
+        73.6,
+        220.8,
+        276.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        264.0,
+        336.6,
+        403.7,
+        479.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        271.5,
+        335.2,
+        374.2,
+        441.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        373.7,
+        370.2,
+        476.2,
+        476.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        63.9,
+        320.8,
+        161.8,
+        420.9
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        109.0,
+        443.0,
+        240.7,
+        561.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        381.1,
+        131.2,
+        477.4,
+        248.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        29.1,
+        538.8,
+        197.4,
+        757.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "5R",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    239.7,
+    456.7,
+    540.5,
+    757.4
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.595,
+    "inset": 0.007
+  }
+}

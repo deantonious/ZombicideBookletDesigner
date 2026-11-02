@@ -1,0 +1,108 @@
+{
+ "schemaVersion": 1,
+ "face": "21V",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "medium",
+ "notes": "Helicopter crash on an open crossroads: crosswalks on all four edges, rotors and fuselage lie over asphalt and crates/objective tokens sit on the wreck, so the whole tile is ONE street zone (the wreck is not modelled as blocked: the art shows objectives on it). Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+ "zones": [
+  {
+   "id": "s11",
+   "kind": "street",
+   "poly": [
+    [0.0, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "s11"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s11"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.5, 1.0],
+   "zone": "s11"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s11"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s11"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s11"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s11"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s11"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.5, 0.5],
+   "zone": "s11"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

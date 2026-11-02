@@ -1,0 +1,181 @@
+{
+  "id": "wm-39",
+  "source": "wm",
+  "code": "WM39",
+  "title": "When the Saints Go Marching In",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: Rio Z Janeiro"
+  ],
+  "intro": "SONNESSO and Toi VON GLEHN\nNothing is as important as Carnaval to Brazilians. Despite the apocalypse, it is not a tradition we are willing to forget! So bring your instruments, put on your best costume, and join us on our way to the parade. This year, we got a great King Momo! All the other zombies are jealous of him, but nothing will stop us from winning the contest for parade of the year!",
+  "objectives": [
+    "Get a ride. Move the Parade Car to the Exit Zone.",
+    "\u0007Let’s party! Reach the Exit Zone with all Survivors AND the Parade Car. Any Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Green Objective randomly among the Red Objectives, facedown.\n- Set the Black Opala in the designated Zone. It is referred to as the Parade Car for this Mission.\n- Set the Rio Z Janeiro Brute on the Parade Car. This Brute is referred to as King Momo for this Mission."
+    },
+    {
+      "title": "Colorful costumes",
+      "description": "The Green Objective gives 5 Adrenaline Points to ALL Survivors when taken. Keep this Objective next to the Survivor’s dashboard. It doesn’t take a slot in the inventory, and may be traded like an Equipment card."
+    },
+    {
+      "title": "Musical instruments",
+      "description": "Each Red Objective gives 5 Adrenaline Points to the Survivor who takes it. Keep this Objective next to their dashboard. It doesn’t take a slot in the inventory, and may be traded like an Equipment card."
+    },
+    {
+      "title": "The spirit of Carnaval",
+      "description": "Despite its appearance, King Momo is considered a Survivor. It is played by no one, has no Action of its own, cannot be targeted by Survivor Skills (ex: Lifesaver), and is always targeted first by Zombies. King Momo just stands in the car, waiting to reach the Exit. Any Zombies in its Zone will perfowrm an Attack against it when possible. King Momo is eliminated upon taking 1 Wound."
+    },
+    {
+      "title": "Move to the rhythm",
+      "description": "A Survivor holding any Objective in the Parade Car’s Zone may spend 1 Action to discard it and push the Parade Car, along with King Momo, 1 Zone towards the Exit Zone."
+    },
+    {
+      "title": "Let it happen naturally",
+      "description": ". Whenever Zombies would move, they always move towards the Parade Car."
+    },
+    {
+      "title": "Don’t let the samba die",
+      "description": "If King Momo is eliminated, the Mission is lost."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "6R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.732,
+      "confidence": 0.776,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.826,
+      "confidence": 0.651,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "23V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.433,
+      "confidence": 0.617,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.931,
+      "confidence": 0.807,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.611,
+      "confidence": 0.699,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.748,
+      "confidence": 0.791,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "28R",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 0,
+      "score": 0.392,
+      "confidence": 0.767,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "24V",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 180,
+      "score": 0.499,
+      "confidence": 0.977,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM39_When_the_saints_go_marching_in.pdf",
+  "warnings": [],
+  "credits": [
+    "Design and Development: Henrique GARRIGÓS, Rodrigo"
+  ],
+  "objectivesPreamble": "It’s Carnaval! Accomplish the Objectives in this order:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        336.4,
+        242.8,
+        583.0,
+        734.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        354.6,
+        63.8,
+        564.8,
+        217.0
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "3V",
+    "5V",
+    "6R",
+    "8R",
+    "23V",
+    "24V",
+    "28R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    336.4,
+    242.8,
+    583.0,
+    734.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 4
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.646,
+    "inset": 0.0
+  }
+}

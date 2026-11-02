@@ -25,3 +25,10 @@ dist-ssr
 
 # graphify knowledge graph (local-only, rebuild with `graphify update .`)
 graphify-out/
+
+# mission import pipeline renders (large; raw/ and report.md stay tracked)
+scripts/missions/work/
+scripts/missions/__pycache__/
+
+# tile annotator build output (dev tool, never shipped)
+dist-annotator/

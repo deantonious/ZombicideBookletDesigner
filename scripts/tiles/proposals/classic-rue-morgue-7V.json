@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-rue-morgue-7V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Rue Morgue: a muddy vacant lot (x 0.2-1, y 0-0.8) as open ground; street strip on the left (x 0-0.2) and bottom (y 0.8-1) with crosswalks. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "o-lot",
+   "kind": "open",
+   "poly": [
+    [1.0, 0.8],
+    [1.0, 0.0],
+    [0.2, 0.0],
+    [0.2, 0.8]
+   ]
+  },
+  {
+   "id": "s-street",
+   "kind": "street",
+   "poly": [
+    [0.0, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.8],
+    [0.2, 0.8],
+    [0.2, 0.0],
+    [0.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.099, 0.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.901],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.5, 1.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-street"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.117, 0.883],
+   "zone": "s-street"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.1, 0.5],
+   "zone": "s-street",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.198,
+    "kind": "street"
+   },
+   {
+    "from": 0.198,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.802,
+    "kind": "open"
+   },
+   {
+    "from": 0.802,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

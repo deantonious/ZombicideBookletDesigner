@@ -1,0 +1,117 @@
+{
+ "schemaVersion": 1,
+ "face": "33R",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "medium",
+ "notes": "Park: street strip x 0-0.3 (road plus the paved sidewalk with benches and bins, which belongs to the street) next to an open lawn x 0.3-1. In-app art only (550 px). Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+ "zones": [
+  {
+   "id": "s-left",
+   "kind": "street",
+   "poly": [
+    [0.3, 1.0],
+    [0.3, 0.0],
+    [0.0, 0.0],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "o-lawn",
+   "kind": "open",
+   "poly": [
+    [1.0, 0.0],
+    [0.3, 0.0],
+    [0.3, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.151, 0.0],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [0.151, 1.0],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-left"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.15, 0.15],
+   "zone": "s-left"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.1, 0.5],
+   "zone": "s-left",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.302,
+    "kind": "street"
+   },
+   {
+    "from": 0.302,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.302,
+    "kind": "street"
+   },
+   {
+    "from": 0.302,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

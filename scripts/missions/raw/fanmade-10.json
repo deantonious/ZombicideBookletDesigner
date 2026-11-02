@@ -1,0 +1,81 @@
+{
+  "id": "fanmade-10",
+  "source": "fanmade",
+  "code": "Kvm10",
+  "title": "The Subway",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Easy",
+  "survivors": {
+    "min": 4,
+    "max": 4
+  },
+  "survivorNames": [],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "The subway stopped like everything else when the big breakdown happened, suddenly. In the panic that followed, people left their things behind... Here we are, looking for a pair of mittens, a can of coke, a scarf, a bar of chocolate,...",
+  "objectives": [
+    "Take all objectives",
+    "Reach the Exit"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "We take all!",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "Emergency doors.",
+      "description": "Only the colored doors (blue and green) can be opened in this mission."
+    },
+    {
+      "title": "Get Out!",
+      "description": "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+    },
+    {
+      "title": "Surprise!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "4R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "1R",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 0,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    12
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

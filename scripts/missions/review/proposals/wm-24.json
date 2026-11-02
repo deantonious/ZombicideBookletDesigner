@@ -1,0 +1,182 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-24",
+ "title": "The Last Passage",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.65; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "8V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "3R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-3",
+   "tileName": "7V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-5",
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-6",
+   "tileName": "4V",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-7",
+   "tileName": "5R",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 0
+  },
+  {
+   "id": "tile-8",
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 0
+  },
+  {
+   "id": "tile-9",
+   "tileName": "2V",
+   "gridX": 2,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 255.7,
+   "y": 64.5,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Car-PimpMobile",
+   "x": 115.6,
+   "y": 128.5,
+   "rotation": 0,
+   "scale": 0.48,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Blue",
+   "x": 255.7,
+   "y": 13.6,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Green",
+   "x": 70.7,
+   "y": 333.8,
+   "rotation": 270,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Objective-Blue",
+   "x": 34.9,
+   "y": 86.3,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Open-Red",
+   "x": 192,
+   "y": 288.1,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Exit",
+   "x": 64.2,
+   "y": 371.1,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Objective-Green",
+   "x": 366.7,
+   "y": 370.9,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 126.2,
+   "y": 371.2,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Closed-Blue",
+   "x": 95.4,
+   "y": 319.5,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Spawn-Green",
+   "x": 371.2,
+   "y": 256,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Spawn-Red",
+   "x": 126.3,
+   "y": 13.3,
+   "rotation": 0,
+   "confidence": 0.94
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 384
+  }
+ ]
+}

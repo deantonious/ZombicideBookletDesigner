@@ -1,0 +1,375 @@
+{
+ "schemaVersion": 1,
+ "face": "25R",
+ "status": "proposed",
+ "revision": 5,
+ "confidence": "low",
+ "notes": "Top building A (x 0.3-1, y 0-0.305), tall left building B (x 0-0.3, y 0.31-1), a rubble lot (open) in the rest, and a paved street corner top-left (x 0-0.3, y 0-0.31, includes the kerb arc and sidewalk). Doorways: A|lot at x~0.84 (from legacy data) and B|lot at x 0.3, y~0.45 (a lighter wall block in the art) are low-confidence. In-app art only. Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors). Revision 3: closed round street corner (tl, radius 0.21, read from the in-app 250px art; based on the proposal): the street zone s-corner is now the quarter disc with a curved kerb edge and the region outside the kerb is the open zone s-corner-out; the two edges' connectors stay street along the whole bend and the pavement strip beyond it (it meets the neighbour's sidewalk, which is street). Revision 4: the region outside the kerb of corner corner-1 (was open zone s-corner-out) is street (pavement): left as its own street zone s-corner-out on the tile edge; the bend zone s-corner stays separate. Revision 5: human review folded in as the new default (doorways adjusted: door-1; doorways added: door-3; anchors added: crate-2).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0.3,
+     0.305
+    ],
+    [
+     1,
+     0.305
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0.3,
+     0
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     0.31
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.3,
+     1
+    ],
+    [
+     0.3,
+     0.31
+    ]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "s-corner",
+   "kind": "street",
+   "poly": [
+    [
+     0,
+     0.21
+    ],
+    [
+     0.21,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bulge": [
+    -0.41421356237309503,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s-corner-out",
+   "kind": "street",
+   "poly": [
+    [
+     0,
+     0.21
+    ],
+    [
+     0,
+     0.31
+    ],
+    [
+     0.3,
+     0.31
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0.21,
+     0
+    ]
+   ],
+   "bulge": [
+    0,
+    0,
+    0,
+    0,
+    0.41421356237309503
+   ],
+   "note": "Outside the kerb of corner corner-1: pavement / sidewalk up to the buildings (street, but not part of the bend zone)."
+  },
+  {
+   "id": "o-lot",
+   "kind": "open",
+   "poly": [
+    [
+     1,
+     0.305
+    ],
+    [
+     0.3,
+     0.305
+    ],
+    [
+     0.3,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.8355,
+    0.306
+   ],
+   "b": [
+    0.9155,
+    0.306
+   ],
+   "zones": [
+    "room-A",
+    "o-lot"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.3,
+    0.49
+   ],
+   "b": [
+    0.3,
+    0.41
+   ],
+   "zones": [
+    "room-B",
+    "o-lot"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [
+    0.0811,
+    0.31
+   ],
+   "b": [
+    0.1541,
+    0.31
+   ],
+   "zones": [
+    "room-B",
+    "s-corner-out"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.3,
+     0.305
+    ],
+    [
+     1,
+     0.305
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0.3,
+     0.305
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     0,
+     0.31
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.3,
+     1
+    ],
+    [
+     0.3,
+     0.31
+    ],
+    [
+     0,
+     0.31
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [
+    0.149,
+    0
+   ],
+   "zone": "s-corner"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [
+    0,
+    0.154
+   ],
+   "zone": "s-corner"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [
+    0.03,
+    0.03
+   ],
+   "zone": "s-corner"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.453,
+    0.152
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.15,
+    0.85
+   ],
+   "zone": "room-B"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.826,
+    0.151
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [
+    0.15,
+    0.153
+   ],
+   "zone": "s-corner"
+  },
+  {
+   "id": "crate-2",
+   "kind": "crate",
+   "at": [
+    0.1895,
+    0.3916
+   ],
+   "zone": "room-B"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.298,
+    "kind": "street"
+   },
+   {
+    "from": 0.298,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.308,
+    "kind": "room"
+   },
+   {
+    "from": 0.308,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.302,
+    "kind": "room"
+   },
+   {
+    "from": 0.302,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.308,
+    "kind": "street"
+   },
+   {
+    "from": 0.308,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ },
+ "corners": [
+  {
+   "id": "corner-1",
+   "corner": "tl",
+   "kind": "closed-round",
+   "radius": 0.21,
+   "zone": "s-corner",
+   "edges": [
+    "top",
+    "left"
+   ],
+   "kerb": 0.02
+  }
+ ]
+}

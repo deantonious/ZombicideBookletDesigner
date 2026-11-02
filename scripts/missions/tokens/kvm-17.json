@@ -1,0 +1,86 @@
+[
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 126.7,
+  "y": 239.4,
+  "rotation": 0,
+  "score": 0.862,
+  "board": 0,
+  "sizePx": [
+   55,
+   56
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.99,
+   "fy": 0.871,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 56.0,
+  "y": 4.5,
+  "rotation": 0,
+  "score": 0.805,
+  "board": 0,
+  "sizePx": [
+   66,
+   33
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.438,
+   "fy": 0.035,
+   "row": 0,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 200.0,
+  "y": 4.9,
+  "rotation": 0,
+  "score": 0.739,
+  "board": 0,
+  "sizePx": [
+   66,
+   33
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.438,
+   "fy": 0.962,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ }
+]

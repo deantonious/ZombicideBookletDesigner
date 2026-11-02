@@ -1,0 +1,1032 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-angry-neighbors-10V",
+ "status": "proposed",
+ "revision": 3,
+ "confidence": "low",
+ "notes": "Angry Neighbors collapsed building: two closed round road corners at the top (tl and tr, r 0.3), the sinkhole in the middle as a BLOCKED octagon, the wooden hall T on top (kind corridor) and BM below the pit (corridor), side rooms W (left) and E (right) and bottom rooms BL and BR. Doors guessed from wall gaps (BL|BM, BM|BR, W|BL, E|BR at the y 0.68 walls) and from the open walls toward the road corners. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed. Revision 2: the region outside the kerb of corner corner-tl (was open zone o-corner-tl) is street (pavement): left as its own street zone o-corner-tl on the tile edge; the bend zone s-corner-tl stays separate. Revision 2: the region outside the kerb of corner corner-tr (was open zone o-corner-tr) is street (pavement): left as its own street zone o-corner-tr on the tile edge; the bend zone s-corner-tr stays separate. Revision 3: human review folded in as the new default (zones adjusted: x-pit; zones removed: s-rest). Face comment kept for the next pass: \"[AI QA: merged the stray 0.04 street sliver s-rest (inside the building, beside the pit) into x-pit]\".",
+ "zones": [
+  {
+   "id": "room-W",
+   "kind": "room",
+   "poly": [
+    [
+     0.33,
+     0.3
+    ],
+    [
+     0,
+     0.3
+    ],
+    [
+     0,
+     0.68
+    ],
+    [
+     0.33,
+     0.68
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-E",
+   "kind": "room",
+   "poly": [
+    [
+     0.65,
+     0.68
+    ],
+    [
+     1,
+     0.68
+    ],
+    [
+     1,
+     0.3
+    ],
+    [
+     0.65,
+     0.3
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-BL",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     0.68
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.33,
+     1
+    ],
+    [
+     0.33,
+     0.68
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-BR",
+   "kind": "room",
+   "poly": [
+    [
+     0.67,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0.68
+    ],
+    [
+     0.67,
+     0.68
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-corner-tl",
+   "kind": "street",
+   "poly": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bulge": [
+    -0.4142,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "o-corner-tl",
+   "kind": "street",
+   "poly": [
+    [
+     0.299,
+     0.029
+    ],
+    [
+     0.297,
+     0.044
+    ],
+    [
+     0.294,
+     0.059
+    ],
+    [
+     0.291,
+     0.073
+    ],
+    [
+     0.287,
+     0.087
+    ],
+    [
+     0.282,
+     0.101
+    ],
+    [
+     0.277,
+     0.115
+    ],
+    [
+     0.271,
+     0.128
+    ],
+    [
+     0.265,
+     0.141
+    ],
+    [
+     0.249,
+     0.167
+    ],
+    [
+     0.241,
+     0.179
+    ],
+    [
+     0.232,
+     0.19
+    ],
+    [
+     0.222,
+     0.201
+    ],
+    [
+     0.212,
+     0.212
+    ],
+    [
+     0.201,
+     0.222
+    ],
+    [
+     0.19,
+     0.232
+    ],
+    [
+     0.179,
+     0.241
+    ],
+    [
+     0.167,
+     0.249
+    ],
+    [
+     0.141,
+     0.265
+    ],
+    [
+     0.128,
+     0.271
+    ],
+    [
+     0.115,
+     0.277
+    ],
+    [
+     0.101,
+     0.282
+    ],
+    [
+     0.087,
+     0.287
+    ],
+    [
+     0.073,
+     0.291
+    ],
+    [
+     0.059,
+     0.294
+    ],
+    [
+     0.044,
+     0.297
+    ],
+    [
+     0.029,
+     0.299
+    ],
+    [
+     0.015,
+     0.3
+    ],
+    [
+     0.3,
+     0.3
+    ],
+    [
+     0.3,
+     0.015
+    ]
+   ],
+   "note": "Outside the kerb of corner corner-tl: pavement / sidewalk up to the buildings (street, but not part of the bend zone)."
+  },
+  {
+   "id": "s-corner-tr",
+   "kind": "street",
+   "poly": [
+    [
+     1,
+     0.3
+    ],
+    [
+     0.7,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "bulge": [
+    0.4142,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "o-corner-tr",
+   "kind": "street",
+   "poly": [
+    [
+     0.985,
+     0.3
+    ],
+    [
+     0.971,
+     0.299
+    ],
+    [
+     0.956,
+     0.297
+    ],
+    [
+     0.941,
+     0.294
+    ],
+    [
+     0.927,
+     0.291
+    ],
+    [
+     0.913,
+     0.287
+    ],
+    [
+     0.899,
+     0.282
+    ],
+    [
+     0.885,
+     0.277
+    ],
+    [
+     0.859,
+     0.265
+    ],
+    [
+     0.833,
+     0.249
+    ],
+    [
+     0.821,
+     0.241
+    ],
+    [
+     0.81,
+     0.232
+    ],
+    [
+     0.788,
+     0.212
+    ],
+    [
+     0.778,
+     0.201
+    ],
+    [
+     0.768,
+     0.19
+    ],
+    [
+     0.759,
+     0.179
+    ],
+    [
+     0.751,
+     0.167
+    ],
+    [
+     0.735,
+     0.141
+    ],
+    [
+     0.729,
+     0.128
+    ],
+    [
+     0.723,
+     0.115
+    ],
+    [
+     0.718,
+     0.101
+    ],
+    [
+     0.713,
+     0.087
+    ],
+    [
+     0.709,
+     0.073
+    ],
+    [
+     0.706,
+     0.059
+    ],
+    [
+     0.703,
+     0.044
+    ],
+    [
+     0.701,
+     0.029
+    ],
+    [
+     0.7,
+     0.015
+    ],
+    [
+     0.7,
+     0.3
+    ]
+   ],
+   "note": "Outside the kerb of corner corner-tr: pavement / sidewalk up to the buildings (street, but not part of the bend zone)."
+  },
+  {
+   "id": "x-pit",
+   "kind": "blocked",
+   "poly": [
+    [
+     0.55,
+     0.68
+    ],
+    [
+     0.65,
+     0.62
+    ],
+    [
+     0.65,
+     0.34
+    ],
+    [
+     0.607,
+     0.34
+    ],
+    [
+     0.6,
+     0.33
+    ],
+    [
+     0.33,
+     0.33
+    ],
+    [
+     0.33,
+     0.6
+    ],
+    [
+     0.4,
+     0.68
+    ]
+   ]
+  },
+  {
+   "id": "cor-T",
+   "kind": "corridor",
+   "poly": [
+    [
+     0.3,
+     0.3
+    ],
+    [
+     0.33,
+     0.3
+    ],
+    [
+     0.33,
+     0.33
+    ],
+    [
+     0.6,
+     0.33
+    ],
+    [
+     0.607,
+     0.34
+    ],
+    [
+     0.65,
+     0.34
+    ],
+    [
+     0.65,
+     0.3
+    ],
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.7,
+     0
+    ],
+    [
+     0.3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "cor-BM",
+   "kind": "corridor",
+   "poly": [
+    [
+     0.33,
+     1
+    ],
+    [
+     0.67,
+     1
+    ],
+    [
+     0.67,
+     0.68
+    ],
+    [
+     0.65,
+     0.68
+    ],
+    [
+     0.65,
+     0.62
+    ],
+    [
+     0.55,
+     0.68
+    ],
+    [
+     0.4,
+     0.68
+    ],
+    [
+     0.33,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.2,
+    0.68
+   ],
+   "b": [
+    0.1,
+    0.68
+   ],
+   "zones": [
+    "room-BL",
+    "room-W"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.9,
+    0.68
+   ],
+   "b": [
+    0.8,
+    0.68
+   ],
+   "zones": [
+    "room-BR",
+    "room-E"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [
+    0.33,
+    0.9
+   ],
+   "b": [
+    0.33,
+    0.8
+   ],
+   "zones": [
+    "room-BL",
+    "cor-BM"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [
+    0.67,
+    0.8
+   ],
+   "b": [
+    0.67,
+    0.9
+   ],
+   "zones": [
+    "room-BR",
+    "cor-BM"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-5",
+   "a": [
+    0.2,
+    0.3
+   ],
+   "b": [
+    0.1,
+    0.3
+   ],
+   "zones": [
+    "room-W",
+    "o-corner-tl"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-6",
+   "a": [
+    0.9,
+    0.3
+   ],
+   "b": [
+    0.8,
+    0.3
+   ],
+   "zones": [
+    "room-E",
+    "o-corner-tr"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-7",
+   "a": [
+    0.3,
+    0.1
+   ],
+   "b": [
+    0.3,
+    0.2
+   ],
+   "zones": [
+    "cor-T",
+    "o-corner-tl"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-8",
+   "a": [
+    0.7,
+    0.2
+   ],
+   "b": [
+    0.7,
+    0.1
+   ],
+   "zones": [
+    "cor-T",
+    "o-corner-tr"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.33,
+     0.3
+    ],
+    [
+     0,
+     0.3
+    ],
+    [
+     0,
+     0.68
+    ],
+    [
+     0.33,
+     0.68
+    ],
+    [
+     0.33,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     0.65,
+     0.68
+    ],
+    [
+     1,
+     0.68
+    ],
+    [
+     1,
+     0.3
+    ],
+    [
+     0.65,
+     0.3
+    ],
+    [
+     0.65,
+     0.68
+    ]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [
+     0,
+     0.68
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.33,
+     1
+    ],
+    [
+     0.33,
+     0.68
+    ],
+    [
+     0,
+     0.68
+    ]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [
+     0.67,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0.68
+    ],
+    [
+     0.67,
+     0.68
+    ],
+    [
+     0.67,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "wall-5",
+   "pts": [
+    [
+     0.3,
+     0.3
+    ],
+    [
+     0.33,
+     0.3
+    ],
+    [
+     0.33,
+     0.33
+    ],
+    [
+     0.6,
+     0.33
+    ],
+    [
+     0.607,
+     0.34
+    ],
+    [
+     0.65,
+     0.34
+    ],
+    [
+     0.65,
+     0.3
+    ],
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.7,
+     0
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0.3,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "wall-6",
+   "pts": [
+    [
+     0.33,
+     1
+    ],
+    [
+     0.67,
+     1
+    ],
+    [
+     0.67,
+     0.68
+    ],
+    [
+     0.65,
+     0.68
+    ],
+    [
+     0.65,
+     0.62
+    ],
+    [
+     0.55,
+     0.68
+    ],
+    [
+     0.4,
+     0.68
+    ],
+    [
+     0.33,
+     0.6
+    ],
+    [
+     0.33,
+     1
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [
+    0.15,
+    0
+   ],
+   "zone": "s-corner-tl"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [
+    0.85,
+    0
+   ],
+   "zone": "s-corner-tr"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [
+    1,
+    0.15
+   ],
+   "zone": "s-corner-tr"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [
+    0,
+    0.15
+   ],
+   "zone": "s-corner-tl"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [
+    0.03,
+    0.03
+   ],
+   "zone": "s-corner-tl"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [
+    0.97,
+    0.03
+   ],
+   "zone": "s-corner-tr"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.165,
+    0.465
+   ],
+   "zone": "room-W"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.825,
+    0.505
+   ],
+   "zone": "room-E"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [
+    0.16,
+    0.84
+   ],
+   "zone": "room-BL"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [
+    0.84,
+    0.84
+   ],
+   "zone": "room-BR"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.722,
+    0.371
+   ],
+   "zone": "room-E"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [
+    0.124,
+    0.124
+   ],
+   "zone": "s-corner-tl"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 0.7,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.7,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.33,
+    "kind": "room"
+   },
+   {
+    "from": 0.33,
+    "to": 0.67,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.67,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ },
+ "corners": [
+  {
+   "id": "corner-tl",
+   "corner": "tl",
+   "kind": "closed-round",
+   "radius": 0.3,
+   "zone": "s-corner-tl",
+   "edges": [
+    "top",
+    "left"
+   ]
+  },
+  {
+   "id": "corner-tr",
+   "corner": "tr",
+   "kind": "closed-round",
+   "radius": 0.3,
+   "zone": "s-corner-tr",
+   "edges": [
+    "top",
+    "right"
+   ]
+  }
+ ]
+}

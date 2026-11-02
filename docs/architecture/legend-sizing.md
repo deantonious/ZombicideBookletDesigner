@@ -615,3 +615,47 @@ column) that keeps it that way.
 
 The legend `entryCount` fed to the solver now also includes one entry per
 non-empty map sector (see `sectors.md`); the solver itself is unchanged.
+
+## Map on its own page (`Mission.layout.mapOwnPage`)
+
+Big maps used to render tiny because intro/objectives/rules eat the page.
+`decideMapOwnPage` (`missionLayout.ts`) decides per mission, and `MissionPage`
+then renders TWO `.mission-page-row`s: page 1 = title, intro, materials,
+objectives, rules; page 2 = a title header (`.map-page-header`, reserved as
+`OWN_PAGE_HEADER_HEIGHT`) plus the whole map section (required-tiles diagram,
+map, legend), sized by the same solver with `availableHeight` = page height -
+theme top/bottom margins - header.
+
+- **Modes**: `mapOwnPage?: 'auto' | 'on' | 'off'`, absent = auto; read via
+  `layout.mapOwnPage ?? 'auto'`, no schema bump. UI: `MapOwnPageSelect` in the
+  map modal footer (stores `undefined` for auto). `resetMissionLayout`
+  clears it with the rest of `layout`.
+- **Auto threshold**: own page iff the map beside the text would render below
+  `OWN_PAGE_MIN_SCALE` = 0.75 (96 CSS px, ~2.5cm, per 128px native tile cell:
+  smaller and tile art/tokens are hard to read in print) AND a page of its own
+  lets it grow by `OWN_PAGE_MIN_GAIN` = 1.25x (don't burn a sheet for nothing,
+  e.g. a very wide map limited by page width either way). Never for a map with
+  no tiles.
+- **No feedback loop**: the decision solves the layout twice with NO overrides
+  and null column gaps / measured legend extents (they only affect drag
+  ranges), from `useAvailableMapSectionHeight`'s measurement, which always
+  comes from page 1's text columns whichever page the map is on.
+- **Manual layouts**: in auto mode a mission with ANY hand-tuned map/legend/
+  diagram override (`hasManualMapLayout`) stays single-page - those offsets
+  were authored against the single-page flow. 'on' applies the overrides on
+  the map page (the layout editor then binds to the map page's `pageRef`/
+  solved layout; column-gap drag room is null there, so the map can't be
+  dragged up).
+- **Legend below on the map page**: a left/right legend shares the page WIDTH with the map, so a 5x5 board came out at ~0.45 scale (~37% of the
+  page width) and auto mode did not even move it to its own page. When the mission's legend side is automatic (`legendPosition` auto/unset)
+  and 'bottom' is legal, `decideMapOwnPage(..., legendMayGoBottom)` also solves the map page with the legend at the bottom and, if that map is
+  > 5% larger, uses it (`MapOwnPageDecision.ownLegendPosition`, applied by `MissionPage` only while `ownPage`; single-page layout and explicit
+  legend positions are untouched). The 5x5 map goes ~0.45 -> ~0.69 and auto now puts it on its own page. The required-tiles diagram above the
+  map is still what limits the height.
+- **Legend placement**: the legend stays with the map on page 2 - it is a key
+  to the tokens/sectors drawn on the map and is physically attached to a map
+  edge by the solver, so splitting them would leave page 2 un-readable.
+- Blood stains/artwork stay on page 1 (page-relative to the text page);
+  free-placed map/diagram blocks and the editor drop-zone overlay go with the
+  map. Both rows carry `data-mission-id` (scrollspy/scroll-to use the first);
+  page 2 also `data-map-page`.

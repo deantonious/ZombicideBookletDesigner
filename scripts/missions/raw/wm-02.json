@@ -1,0 +1,143 @@
+{
+  "id": "wm-02",
+  "source": "wm",
+  "code": "WM2",
+  "title": "Burn the Alley!",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "You found something rather unusual. It doesn’t matter how many zombies you kill, more and more keep coming from the same street. Maybe a bomb will block the alley so you can avoid being overwhelmed.",
+  "objectives": [
+    "Burn the alley! Destroy the Green Spawn Zone using the firebomb (see Special Rules).",
+    "Tango Down. Kill an Abomination (or more).",
+    "Loot the Area. Take all the Red Objectives."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Place an Abomination of your choosing in the indicated Zone."
+    },
+    {
+      "title": "Never-ending spawn",
+      "description": "Every time a Zombie is killed, place it beside the board, near the Green Spawn Zone. These Zombies form a reserve on their own. During the ensuing Spawn Phase, before the regular Spawn, perform these steps in order:\n1- Count the number of Zombies in the special reserve.\n2- The Green Spawn Zone spawns Walkers equal to half the number of Zombies in this special reserve. After the Walkers have been placed, empty this special reserve back into the regular Zombie reserve.\n3- The Green Spawn Zone will still spawn normally during the Spawn Phase."
+    },
+    {
+      "title": "The firebomb",
+      "description": "A Survivor taking a Red Objective may receive either 5 Adrenaline Point OR remove up to 5 Zombies from the Green Spawn Zone’s reserve (see above).\nThe Green Objective represents a firebomb. Any Survivor taking it places the token on their Dashboard. It does not take up space in their inventory and may be traded like an Equipment card. A Survivor holding the Green Objective may discard it, for free, within Range 0-1 of the Green Spawn Zone. The Spawn Zone is then removed permanently. The Never-ending spawn rule (see above) no longer applies."
+    },
+    {
+      "title": "Prestige weapons",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "8R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.674,
+      "confidence": 0.735,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.673,
+      "confidence": 0.61,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.737,
+      "confidence": 0.657,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.825,
+      "confidence": 0.804,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.509,
+      "confidence": 0.704,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.817,
+      "confidence": 0.677,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM2-Burn-the-alley.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Accomplish the Objectives in any order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        28.9,
+        361.2,
+        275.4,
+        730.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        29.5,
+        361.8,
+        274.8,
+        729.8
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "4V",
+    "7R",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    28.9,
+    361.2,
+    275.4,
+    730.4
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.706,
+    "inset": 0.0
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "fanmade-19",
+  "source": "fanmade",
+  "code": "Kvm19",
+  "title": "Haunted House II",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Nightmare",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 80,
+  "durationMax": 80,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "10 Barnes Street has always had a reputation as a haunted house, my grandmother used to say that even in her day people crossed the street to take the sidewalk in front of it ...\nThe little country house of the late Dr. Willett, looking deceptively peaceful, its doors slamming timidly in the wind ...",
+  "objectives": [
+    "Clean up the haunted house. You win the game as soon as there are no more zombies in the haunted house."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the blue and the Green Objectives randomly among the Red Objectives, facedown.\n- Place the red doors as shown.\n- roll a die: on a result of 1 place an Abomination (determined randomly) in 1V, in the red Objective Area.\non a result of 2 place an Abomination (determined randomly) in 2V, in the red Objective Area.\non a result of 3 place an Abomination (determined randomly) in 3V\n..."
+    },
+    {
+      "title": "You are not welcome.",
+      "description": "In this mission, doors cannot be opened by a Survivor."
+    },
+    {
+      "title": "Spirit, are you there ?",
+      "description": "Starting with the 2nd turn, at the beginning of each Player Phase roll a die: on a result of 1 all doors (not barricaded) on the 1V tile open immediately.\nOn a result of 2 all doors (not barricaded) on the 2V tile open immediately.\nOn a result of 3 all the doors of the 3V tile ...\n- Each time doors are opened, generate Zombies in the whole building as if the doors were opened for the first time."
+    },
+    {
+      "title": "Prankster spirit.",
+      "description": "At the beginning of each Zombie Phase, close all the doors in the haunted house."
+    },
+    {
+      "title": "Barricades.",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it.\nKeep this token on the Survivor's Identity Card. It does not take up space in the inventory, and can be traded like normal Equipment.\n- A Survivor may spend 1 Action to discard an Objective Marker / flip a colored (green / blue) Objective Marker to its red side in the Door Zone: remove the Door. The door is now barricaded: it cannot be opened."
+    },
+    {
+      "title": "Boards, nails...",
+      "description": "The Blue and Green Objectives represent a sufficient quantity of materials to build two barricades.\n(Note: on the first use, turn the token over to its red side; on the second use, discard the token)"
+    },
+    {
+      "title": "Not even afraid !",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "4V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    21
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Survivor count not stated. The single objective is printed as '. Clean up the haunted house. You win the game as soon as ...' (title + text kept in one string).",
+    "Setup die rule ends with '...' in the book (3V placement text truncated).",
+    "Possible inconsistency in book: Setup mentions 'red Objective Area' for 1V/2V.",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

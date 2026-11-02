@@ -1,0 +1,120 @@
+{
+  "id": "fanmade-01",
+  "source": "fanmade",
+  "code": "Kvm01",
+  "title": "John Doe",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: Black Plague (optional, Necromancer miniature)"
+  ],
+  "intro": "- Hello ! Can't you hear me ?! Oh eh !...\nWeird guy ? The infected people seem to totally ignore him, and he, he walks like that in the street among the dead who seem to get up ...\n- Oh eh ! Wait for me !",
+  "objectives": [
+    "Prepare for the worst: take all the Objectives.",
+    "To take in tail: follow \"John Doe\" to the Exit.\nThe mission is won when \"John Doe\" activates from the Exit area, and all Objectives have been taken.\nThe mission fails if \"John Doe\" activates from the Exit Zone and all Objectives have not been taken."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- The Blue Zombie Spawn Zone is inactive.\n- Take an unused Survivor miniature to represent \"John Doe\" (if you have Zombicide Black Plague, its Necromancer is the perfect miniature to represent \"John Doe\"...)"
+    },
+    {
+      "title": "Surprise!",
+      "description": "In this Mission, the Zombies have the initiative. Take an Zombie Spawn Phase Step before the first Survivors' turn."
+    },
+    {
+      "title": "That's powerful!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "It's good for morale.",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Police car.",
+      "description": "It cannot be driven.\n- When Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! Card triggers the appearance of a Walker as usual and interrupts the Search.\nAlarm: \"A hand lands on the hood of the car... Iiiii Iiiii Iiiii , the alarm went off.\"\n- As soon as a Survivor or \"John Doe\" enters the area of the police car: The Blue Zombie Spawn Zone becomes Active."
+    },
+    {
+      "title": "\"John Doe\".",
+      "description": "At the beginning of the Zombie Phase, he moves 1 Zone on the street toward the Exit Area.\n- Zombies ignore \"John Doe\" completely.\n- During a Remote Attack \"John Doe\" has the last priority (after all zombies, before the Survivors.). If he dies the mission is a failure.\n- As soon as a Survivor enters the \"John Doe\" zone: interrupt the activation of the Survivor, \"John Doe\" immediately moves 1 Zone in the street towards the Exit zone. If this movement does not bring him to a zone empty of any Survivor, the mission is a failure."
+    },
+    {
+      "title": "To take in tail.",
+      "description": "Reminder: At the beginning of each Zombie Phase: \"John Doe\" moves from 1 Zone on the street towards the Exit Zone.\n- Survivors must always keep \"John Doe\" in sight. At each End Phase make sure he is in line of sight of at least one Survivor. If Survivors lose sight of \"John Doe\" (no Survivor has him in his line of sight) the mission is a failure."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "6R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "1R",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5R",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    3
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Survivor count not stated in the book.",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

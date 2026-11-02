@@ -1,0 +1,144 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-37",
+ "title": "The Forgotten Warehouse",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.61; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-3",
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "1R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "8R",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 90
+  },
+  {
+   "id": "tile-6",
+   "tileName": "4R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 9.8,
+   "y": 256,
+   "rotation": 90,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Exit",
+   "x": 234.9,
+   "y": 12.8,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Blue",
+   "x": 242.6,
+   "y": 321.9,
+   "rotation": 90,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Objective-Green",
+   "x": 182.2,
+   "y": 52.1,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Green",
+   "x": 49,
+   "y": 328.6,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Blue",
+   "x": 221.5,
+   "y": 324.8,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128,
+   "y": 366.9,
+   "rotation": 0,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Red",
+   "x": 63.8,
+   "y": 121.5,
+   "rotation": 270,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 191.1,
+   "y": 248.7,
+   "rotation": 270,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Spawn-Green",
+   "x": 128,
+   "y": 12.5,
+   "rotation": 0,
+   "confidence": 0.9
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

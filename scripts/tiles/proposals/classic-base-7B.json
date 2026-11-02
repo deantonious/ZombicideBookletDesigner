@@ -1,0 +1,178 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-base-7B",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Base: a single electrical room x 0.3-0.7, y 0.3-0.7 inside a street block (street all around). Entrance not drawn: guess on the bottom wall. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.7, 0.7],
+    [0.7, 0.3],
+    [0.3, 0.3],
+    [0.3, 0.7]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-street",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.5],
+    [0.3, 0.5],
+    [0.3, 0.3],
+    [0.7, 0.3],
+    [0.7, 0.5],
+    [1.0, 0.5]
+   ]
+  },
+  {
+   "id": "s-street-2",
+   "kind": "street",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.5],
+    [0.7, 0.5],
+    [0.7, 0.7],
+    [0.3, 0.7],
+    [0.3, 0.5],
+    [0.0, 0.5],
+    [0.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.7, 0.5],
+   "b": [0.7, 0.41],
+   "zones": [
+    "room-A",
+    "s-street"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.7, 0.7],
+    [0.7, 0.3],
+    [0.3, 0.3],
+    [0.3, 0.7],
+    [0.7, 0.7]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.5, 1.0],
+   "zone": "s-street-2"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-street-2"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-street-2"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.5, 0.5],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.375, 0.375],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.824, 0.176],
+   "zone": "s-street"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.14, 0.5],
+   "zone": "s-street",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

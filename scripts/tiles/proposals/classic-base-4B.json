@@ -1,0 +1,273 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-base-4B",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Base: a building x 0-0.72 full height: NW office (y 0-0.565), SW meeting room, NE tiled bathroom (x 0.45-0.72, y 0-0.4) and the east room E. Street = the right strip x 0.72-1. Doors are guesses from wall gaps: NW|SW at x~0.365, NW|NE y~0.15, SW|E y~0.8, NE|E x~0.6, street door on E (right wall y~0.6). Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "room-NW",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.565],
+    [0.45, 0.565],
+    [0.45, 0.0],
+    [0.0, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-SW",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.565],
+    [0.0, 1.0],
+    [0.45, 1.0],
+    [0.45, 0.565]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-NE",
+   "kind": "room",
+   "poly": [
+    [0.45, 0.4],
+    [0.72, 0.4],
+    [0.72, 0.0],
+    [0.45, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-E",
+   "kind": "room",
+   "poly": [
+    [0.45, 0.4],
+    [0.45, 1.0],
+    [0.72, 1.0],
+    [0.72, 0.4]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-right",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.0],
+    [0.72, 0.0],
+    [0.72, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.325, 0.565],
+   "b": [0.405, 0.565],
+   "zones": [
+    "room-NW",
+    "room-SW"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.45, 0.19],
+   "b": [0.45, 0.11],
+   "zones": [
+    "room-NW",
+    "room-NE"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.45, 0.85],
+   "b": [0.45, 0.75],
+   "zones": [
+    "room-SW",
+    "room-E"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.56, 0.4],
+   "b": [0.64, 0.4],
+   "zones": [
+    "room-NE",
+    "room-E"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-5",
+   "a": [0.72, 0.65],
+   "b": [0.72, 0.55],
+   "zones": [
+    "room-E",
+    "s-right"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 0.565],
+    [0.45, 0.565],
+    [0.45, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.565]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.0, 0.565],
+    [0.0, 1.0],
+    [0.45, 1.0],
+    [0.45, 0.565],
+    [0.0, 0.565]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.45, 0.4],
+    [0.72, 0.4],
+    [0.72, 0.0],
+    [0.45, 0.0],
+    [0.45, 0.4]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [0.45, 0.4],
+    [0.45, 1.0],
+    [0.72, 1.0],
+    [0.72, 0.4],
+    [0.45, 0.4]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.861, 0.0],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.861, 1.0],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-right"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.225, 0.34],
+   "zone": "room-NW"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.218, 0.782],
+   "zone": "room-SW"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.585, 0.265],
+   "zone": "room-NE"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [0.585, 0.865],
+   "zone": "room-E"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.13, 0.13],
+   "zone": "room-NW"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.86, 0.7],
+   "zone": "s-right"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.86, 0.5],
+   "zone": "s-right",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.722,
+    "kind": "room"
+   },
+   {
+    "from": 0.722,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.722,
+    "kind": "room"
+   },
+   {
+    "from": 0.722,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

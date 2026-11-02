@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-16",
+ "title": "Red Light, Green Light!",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.67; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "8V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-4",
+   "tileName": "5V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "6V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 180
+  },
+  {
+   "id": "tile-6",
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128.2,
+   "y": 349.7,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 128,
+   "y": 372.6,
+   "rotation": 180,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Exit",
+   "x": 242.9,
+   "y": 19.1,
+   "rotation": 90,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Red",
+   "x": 233.2,
+   "y": 120.9,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Red",
+   "x": 233.2,
+   "y": 248.4,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Red",
+   "x": 191.6,
+   "y": 33.2,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 22.8,
+   "y": 248.4,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Red",
+   "x": 64.4,
+   "y": 120.9,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 70,
+   "y": 248.4,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Closed-Red",
+   "x": 181.7,
+   "y": 248.6,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Door-Closed-Red",
+   "x": 22.8,
+   "y": 120.9,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Door-Closed-Red",
+   "x": 191.8,
+   "y": 121.1,
+   "rotation": 270,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Spawn-Blue",
+   "x": 13.8,
+   "y": 18.9,
+   "rotation": 270,
+   "confidence": 0.94
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

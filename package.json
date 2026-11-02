@@ -1,7 +1,7 @@
 {
   "name": "zombicide-campaign-builder",
   "private": true,
-  "version": "1.8.0",
+  "version": "1.9.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "verify": "tsc -b && oxlint --quiet -f agent && vitest run --reporter=agent",
-    "import-tiles": "node scripts/import-tiles.mjs"
+    "import-tiles": "node scripts/import-tiles.mjs",
+    "missions:build": "node scripts/missions/build-library.mjs",
+    "annotator": "vite --config tools/tile-annotator/vite.config.ts",
+    "tiles:build": "node scripts/tiles/build-annotations.mjs",
+    "tiles:seed": "node scripts/tiles/seed-proposals.mjs"
   },
   "dependencies": {
     "fabric": "^7.4.0",

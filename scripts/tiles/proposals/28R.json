@@ -1,0 +1,200 @@
+{
+ "schemaVersion": 1,
+ "face": "28R",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "medium",
+ "notes": "Rio seafront: road (y 0-0.2) plus the mosaic promenade (y 0.2-0.37, a sidewalk so street), sand (open, y 0.37-0.775), sea (blocked, y>0.775). The beach hut A (x 0.295-0.69, y 0.3-0.565) overlaps the promenade strip; its walls win, so the street runs right up to them. Hut doors: top (x~0.5) and bottom (x~0.5), both visible as plank gaps. In-app art only. Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.69, 0.565],
+    [0.69, 0.3],
+    [0.295, 0.3],
+    [0.295, 0.565]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-top",
+   "kind": "street",
+   "poly": [
+    [0.295, 0.37],
+    [0.295, 0.3],
+    [0.69, 0.3],
+    [0.69, 0.37],
+    [1.0, 0.37],
+    [1.0, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.37]
+   ]
+  },
+  {
+   "id": "x-sea",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.775],
+    [0.0, 0.775],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "o-sand",
+   "kind": "open",
+   "poly": [
+    [0.69, 0.37],
+    [0.69, 0.565],
+    [0.295, 0.565],
+    [0.295, 0.37],
+    [0.0, 0.37],
+    [0.0, 0.775],
+    [1.0, 0.775],
+    [1.0, 0.37]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.535, 0.3],
+   "b": [0.465, 0.3],
+   "zones": [
+    "room-A",
+    "s-top"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.46, 0.565],
+   "b": [0.54, 0.565],
+   "zones": [
+    "room-A",
+    "o-sand"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.69, 0.565],
+    [0.69, 0.3],
+    [0.295, 0.3],
+    [0.295, 0.565],
+    [0.69, 0.565]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.185],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.0, 0.185],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-top"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.557, 0.432],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.379, 0.48],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.821, 0.178],
+   "zone": "s-top"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.5, 0.1],
+   "zone": "s-top",
+   "rotation": 90
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.37,
+    "kind": "street"
+   },
+   {
+    "from": 0.37,
+    "to": 0.774,
+    "kind": "open"
+   },
+   {
+    "from": 0.774,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.37,
+    "kind": "street"
+   },
+   {
+    "from": 0.37,
+    "to": 0.774,
+    "kind": "open"
+   },
+   {
+    "from": 0.774,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ]
+ }
+}

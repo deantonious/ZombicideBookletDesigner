@@ -1,0 +1,219 @@
+{
+  "id": "wm-46",
+  "source": "wm",
+  "code": "WM46",
+  "title": "Apocalypse Kickoff",
+  "difficultyLabel": "Very Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: Rio Z Janeiro"
+  ],
+  "intro": "The world ended in the middle of the World Cup. Stadiums fell, cities burned, but the tournament goes on.\nNey technically is still an active professional although most fans already consider him “ almost retired. ” Between his dramatic dives, selective injuries, and showing up slightly above “ match fitness ” weight, his call-up never came. He insists he’s fine with it. Completely fine. Absolutely unbothered.\nSo, if he’s not playing... he hosts soccer events. Tonight’s plan: a VIP watch party in a luxury skybox at the Maracanã.\nOur tasks: Find his Parças, secure the drinks, recover the sound system and reach the Maracanã alive!\nWhile Ney didn’t make it to play the World Cup, he’s still determined to steal the spotlight. Do you have what it takes to become the newest Ney’s Parça?\nParça (Brazilian slang): a close friend or trusted buddy. Your ride-or-die companion, especially in good times, bad decisions, and unforgettable parties.",
+  "objectives": [
+    "Find all hidden Parças. (Red Objectives).",
+    "Grab the Essentials. Find the Sound System and Drinks (Green and Blue Objectives).",
+    "Reach the “Camarote” in Maracanã Stadium. Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Shuffle the Blue and the Green Objectives randomly among the Red Objectives, facedown.\n– One Survivor starts with Ney as a Companion (see Zombicide 2nd Edition, p. 33).\n– Replace the Zombicide: 2nd Edition’s Equipment, Starting Equipment, and Epic Weapon decks with the corresponding decks from Zombicide: Rio Z Janeiro.\n– Place the Wound deck next to the board."
+    },
+    {
+      "title": "Save the Boy!",
+      "description": "The game is lost if Ney is eliminated."
+    },
+    {
+      "title": "Injured",
+      "description": "For each Wound a Survivor suffers, they must also immediately draw a card from the Wound deck and apply its effects."
+    },
+    {
+      "title": "Parças",
+      "description": "Red Objectives represent Ney’s Parças. Each Red Objective gives 5 AP to the Survivor who takes it."
+    },
+    {
+      "title": "Zombie Fans",
+      "description": "The Blue Spawn Zone is inactive and becomes active as soon as the Blue Objective or the Green Objective is taken."
+    },
+    {
+      "title": "Bring the Noise",
+      "description": "The Green Objective represents the Sound System. When the Green Objective is taken, ALL Survivors gain 5 AP. Then, draw a Zombie card for each Spawn Zone."
+    },
+    {
+      "title": "Secure the Beverages",
+      "description": "The Blue Objective represents the Drinks. When the Blue Objective is taken, ALL Survivors gain 5 AP. Then, spawn 1 Walker in each Surprise Spawn Zone."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "28V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.583,
+      "confidence": 0.919,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "26V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.37,
+      "confidence": 0.753,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "25V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.522,
+      "confidence": 0.656,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "27V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.537,
+      "confidence": 0.788,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "23V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.307,
+      "confidence": 0.492,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.572,
+      "confidence": 0.641,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM46-Apocalypse-Kickoff.pdf",
+  "warnings": [
+    "board 1: map is 2x3 but diagram is 3x2 - diagram is rotated 90 deg relative to the map (detect-rotation resolves cw/ccw)"
+  ],
+  "credits": [
+    "Design and Development: Toi VON GLEHN."
+  ],
+  "objectivesPreamble": "Become a Ney’s Parça. Accomplish the Objectives in this order to win the game:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        60.5,
+        370.5,
+        571.9
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        29.8,
+        61.1,
+        369.9,
+        571.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        287.5,
+        57.0,
+        613.1,
+        724.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        318.0,
+        509.0,
+        547.2,
+        739.0
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "7R",
+    "23V",
+    "25V",
+    "26V",
+    "27V",
+    "28V"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    60.5,
+    370.5,
+    571.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "diagramTransposed": true,
+  "diagramTiles": [
+    {
+      "tileName": "23V",
+      "gridX": 0,
+      "gridY": 0
+    },
+    {
+      "tileName": "25V",
+      "gridX": 1,
+      "gridY": 0
+    },
+    {
+      "tileName": "28V",
+      "gridX": 2,
+      "gridY": 0
+    },
+    {
+      "tileName": "7R",
+      "gridX": 0,
+      "gridY": 1
+    },
+    {
+      "tileName": "27V",
+      "gridX": 1,
+      "gridY": 1
+    },
+    {
+      "tileName": "26V",
+      "gridX": 2,
+      "gridY": 1
+    }
+  ],
+  "rotationDetection": {
+    "orientation": "ccw",
+    "meanScore": 0.482,
+    "inset": 0.0,
+    "note": "diagram grid transformed (ccw) to match the map image"
+  }
+}

@@ -71,6 +71,20 @@ export interface MapState {
   sectors?: MapSector[];
 }
 
+/**
+ * An additional map of a mission: a separate board with no connection or line
+ * of sight to the others, played at the same time by a split group (e.g. WM30
+ * "A New Dawn - Part IV"). Added after the initial release: always read
+ * through `missionExtraMaps(mission)` (`mission.extraMaps ?? []`), no
+ * schemaVersion bump. Old saves may carry a `kind: 'floor' | 'map'` field from
+ * a removed feature; it is ignored. See docs/architecture/extra-maps.md.
+ */
+export interface ExtraMap {
+  id: string;
+  label: string;
+  map: MapState;
+}
+
 export interface BloodStain {
   id: string;
   type: string;
@@ -177,6 +191,12 @@ export interface MissionLayoutOverrides {
   // changes meaning), so a stale offset from the old side never
   // misapplies to the new one.
   legendAlongOffset?: number;
+  // Whether the map(+legend, +tile diagram) moves onto its own second booklet
+  // page, as large as that page allows. Absent = 'auto': the solver decides
+  // (missionLayout.ts decideMapOwnPage) from how small the map would
+  // otherwise render beside the text. Added after the initial release - read
+  // as `layout.mapOwnPage ?? 'auto'`, no schema bump (see data-model.md).
+  mapOwnPage?: 'auto' | 'on' | 'off';
 }
 
 export interface Mission {
@@ -189,6 +209,12 @@ export interface Mission {
   objectives: Objective[];
   specialRules: SpecialRule[];
   map: MapState;
+  // Further maps, in print order, after `map` (the main/first map).
+  // Optional and possibly undefined at runtime - read via
+  // `missionExtraMaps()`. `mapLabel` is the main map's caption, shown only
+  // when extra maps exist (default: the translated "Map 1").
+  extraMaps?: ExtraMap[];
+  mapLabel?: string;
   bloodStains: BloodStain[];
   // Added after the initial release - same undefined-at-runtime caveat as
   // Campaign.docType/coverPage applies to a mission imported/autosaved

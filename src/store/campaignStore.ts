@@ -5,6 +5,7 @@ import type {
   Campaign,
   CoverPage,
   Difficulty,
+  MapState,
   Mission,
   MissionLayoutOverrides,
   Objective,
@@ -19,6 +20,7 @@ import type {
 import { createArtwork, createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from '../data/factories';
 import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from '../data/assetManifest';
 import { nanoid } from 'nanoid';
+import { mapById, missionExtraMaps } from '../data/extraMaps';
 import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
 
 // Which single placed stain/artwork (identified by its own mission, since
@@ -69,6 +71,7 @@ interface CampaignStoreState {
   updateCoverPage: (patch: Partial<CoverPage>) => void;
 
   addMission: () => string;
+  appendMissions: (missions: Mission[]) => void;
   removeMission: (missionId: string) => void;
   reorderMission: (missionId: string, direction: -1 | 1) => void;
   selectMission: (missionId: string | null) => void;
@@ -102,23 +105,39 @@ interface CampaignStoreState {
   updateSpecialRule: (missionId: string, ruleId: string, patch: Partial<Pick<SpecialRule, 'title' | 'description'>>) => void;
   removeSpecialRule: (missionId: string, ruleId: string) => void;
 
-  addTile: (missionId: string, tileName: string, gridX?: number, gridY?: number) => string;
-  updateTilePosition: (missionId: string, tileId: string, gridX: number, gridY: number, rotation: TileRotation, subLane?: -1 | 0 | 1) => void;
-  removeTile: (missionId: string, tileId: string) => void;
+  addTile: (missionId: string, tileName: string, gridX?: number, gridY?: number, mapId?: string | null) => string;
+  updateTilePosition: (missionId: string, tileId: string, gridX: number, gridY: number, rotation: TileRotation, subLane?: -1 | 0 | 1, mapId?: string | null) => void;
+  removeTile: (missionId: string, tileId: string, mapId?: string | null) => void;
 
-  addToken: (missionId: string, tokenName: string, x?: number, y?: number) => string;
-  updateTokenTransform: (missionId: string, tokenId: string, patch: Partial<Pick<PlacedToken, 'x' | 'y' | 'rotation' | 'scale'>>) => void;
-  bringTokenToFront: (missionId: string, tokenId: string) => void;
-  removeToken: (missionId: string, tokenId: string) => void;
-  clearMap: (missionId: string) => void;
+  addToken: (missionId: string, tokenName: string, x?: number, y?: number, mapId?: string | null) => string;
+  updateTokenTransform: (missionId: string, tokenId: string, patch: Partial<Pick<PlacedToken, 'x' | 'y' | 'rotation' | 'scale'>>, mapId?: string | null) => void;
+  bringTokenToFront: (missionId: string, tokenId: string, mapId?: string | null) => void;
+  removeToken: (missionId: string, tokenId: string, mapId?: string | null) => void;
+  clearMap: (missionId: string, mapId?: string | null) => void;
 
   // Map sectors (see docs/architecture/sectors.md). `namePrefix` is the
   // localized "Sector" word - the store has no i18n access.
-  addSector: (missionId: string, namePrefix: string) => string;
-  renameSector: (missionId: string, sectorId: string, name: string) => void;
-  removeSector: (missionId: string, sectorId: string) => void;
-  paintSectorCell: (missionId: string, sectorId: string, cell: SectorRect, mode: 'add' | 'remove') => void;
-  setSectorLabelPosition: (missionId: string, sectorId: string, x: number | null, y: number | null) => void;
+  addSector: (missionId: string, namePrefix: string, mapId?: string | null) => string;
+  renameSector: (missionId: string, sectorId: string, name: string, mapId?: string | null) => void;
+  removeSector: (missionId: string, sectorId: string, mapId?: string | null) => void;
+  paintSectorCell: (missionId: string, sectorId: string, cell: SectorRect, mode: 'add' | 'remove', mapId?: string | null) => void;
+  setSectorLabelPosition: (missionId: string, sectorId: string, x: number | null, y: number | null, mapId?: string | null) => void;
+
+  // Additional maps (docs/architecture/extra-maps.md). The main map
+  // (Mission.map) is map null; the others are Mission.extraMaps. Every map
+  // action above takes an optional trailing `mapId` (omitted/null = main
+  // map). `map` defaults to an empty MapState. Returns the new map id ('' if
+  // the mission doesn't exist).
+  addMap: (missionId: string, label?: string, map?: MapState) => string;
+  removeMap: (missionId: string, mapId: string) => void;
+  renameMap: (missionId: string, mapId: string | null, label: string) => void;
+  // Moves an EXTRA map one place earlier (-1) / later (+1) among the extras
+  // (the main map always stays first).
+  reorderMap: (missionId: string, mapId: string, direction: -1 | 1) => void;
+  // Moves an EXTRA map to position `toIndex` among the extras (0 = right after the main map); clamped.
+  moveMap: (missionId: string, mapId: string, toIndex: number) => void;
+  // Replaces a map's whole MapState (mapId null = main map).
+  setExtraMap: (missionId: string, mapId: string | null, map: MapState) => void;
 
   addBloodStain: (missionId: string, overrides?: Partial<Omit<BloodStain, 'id'>>) => string;
   updateBloodStain: (missionId: string, stainId: string, patch: Partial<Omit<BloodStain, 'id'>>) => void;
@@ -139,6 +158,13 @@ interface CampaignStoreState {
 
 function findMission(campaign: Campaign, missionId: string): Mission | undefined {
   return campaign.missions.find((m) => m.id === missionId);
+}
+
+// The MapState an edit targets: the mission's main map, or the extra map
+// `mapId` names (null/undefined = main). See data/extraMaps.ts.
+function mapOf(campaign: Campaign, missionId: string, mapId?: string | null): MapState | undefined {
+  const mission = findMission(campaign, missionId);
+  return mission ? mapById(mission, mapId) : undefined;
 }
 
 export const useCampaignStore = create<CampaignStoreState>()(
@@ -233,6 +259,17 @@ export const useCampaignStore = create<CampaignStoreState>()(
       });
       return mission.id;
     },
+
+    // Adds ready-made missions after the existing ones (the generator's
+    // "Append to current campaign"). Like addMission, there is no undo
+    // history in this store; campaign title/settings stay untouched and the
+    // first appended mission becomes the selected one.
+    appendMissions: (missions) =>
+      set((state) => {
+        if (missions.length === 0) return;
+        state.campaign.missions.push(...missions);
+        state.selectedMissionId = missions[0].id;
+      }),
 
     removeMission: (missionId) =>
       set((state) => {
@@ -357,19 +394,19 @@ export const useCampaignStore = create<CampaignStoreState>()(
         mission.specialRules = mission.specialRules.filter((r: SpecialRule) => r.id !== ruleId);
       }),
 
-    addTile: (missionId, tileName, gridX = 0, gridY = 0) => {
+    addTile: (missionId, tileName, gridX = 0, gridY = 0, mapId) => {
       const id = nanoid();
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        mission?.map.tiles.push({ id, tileName, gridX, gridY, rotation: 0 });
+        const map = mapOf(state.campaign, missionId, mapId);
+        map?.tiles.push({ id, tileName, gridX, gridY, rotation: 0 });
       });
       return id;
     },
 
-    updateTilePosition: (missionId, tileId, gridX, gridY, rotation, subLane) =>
+    updateTilePosition: (missionId, tileId, gridX, gridY, rotation, subLane, mapId) =>
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        const tile = mission?.map.tiles.find((t: PlacedTile) => t.id === tileId);
+        const map = mapOf(state.campaign, missionId, mapId);
+        const tile = map?.tiles.find((t: PlacedTile) => t.id === tileId);
         if (tile) {
           tile.gridX = gridX;
           tile.gridY = gridY;
@@ -378,82 +415,82 @@ export const useCampaignStore = create<CampaignStoreState>()(
         }
       }),
 
-    removeTile: (missionId, tileId) =>
+    removeTile: (missionId, tileId, mapId) =>
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        if (!mission) return;
-        mission.map.tiles = mission.map.tiles.filter((t: PlacedTile) => t.id !== tileId);
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (!map) return;
+        map.tiles = map.tiles.filter((t: PlacedTile) => t.id !== tileId);
       }),
 
-    addToken: (missionId, tokenName, x = 64, y = 64) => {
+    addToken: (missionId, tokenName, x = 64, y = 64, mapId) => {
       const id = nanoid();
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        if (!mission) return;
-        const order = mission.map.tokens.length;
-        mission.map.tokens.push({ id, tokenName, x, y, rotation: 0, scale: defaultTokenScale(tokenName), order });
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (!map) return;
+        const order = map.tokens.length;
+        map.tokens.push({ id, tokenName, x, y, rotation: 0, scale: defaultTokenScale(tokenName), order });
       });
       return id;
     },
 
-    updateTokenTransform: (missionId, tokenId, patch) =>
+    updateTokenTransform: (missionId, tokenId, patch, mapId) =>
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        const token = mission?.map.tokens.find((t: PlacedToken) => t.id === tokenId);
+        const map = mapOf(state.campaign, missionId, mapId);
+        const token = map?.tokens.find((t: PlacedToken) => t.id === tokenId);
         if (token) Object.assign(token, patch);
       }),
 
-    bringTokenToFront: (missionId, tokenId) =>
+    bringTokenToFront: (missionId, tokenId, mapId) =>
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        if (!mission) return;
-        const maxOrder = Math.max(-1, ...mission.map.tokens.map((t: PlacedToken) => t.order));
-        const token = mission.map.tokens.find((t: PlacedToken) => t.id === tokenId);
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (!map) return;
+        const maxOrder = Math.max(-1, ...map.tokens.map((t: PlacedToken) => t.order));
+        const token = map.tokens.find((t: PlacedToken) => t.id === tokenId);
         if (token) token.order = maxOrder + 1;
       }),
 
-    removeToken: (missionId, tokenId) =>
+    removeToken: (missionId, tokenId, mapId) =>
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        if (!mission) return;
-        mission.map.tokens = mission.map.tokens.filter((t: PlacedToken) => t.id !== tokenId);
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (!map) return;
+        map.tokens = map.tokens.filter((t: PlacedToken) => t.id !== tokenId);
       }),
 
-    clearMap: (missionId) =>
+    clearMap: (missionId, mapId) =>
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        if (!mission) return;
-        mission.map.tiles = [];
-        mission.map.tokens = [];
-        mission.map.sectors = [];
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (!map) return;
+        map.tiles = [];
+        map.tokens = [];
+        map.sectors = [];
       }),
 
-    addSector: (missionId, namePrefix) => {
+    addSector: (missionId, namePrefix, mapId) => {
       const id = nanoid();
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        if (!mission) return;
-        const sectors = (mission.map.sectors ??= []);
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (!map) return;
+        const sectors = (map.sectors ??= []);
         sectors.push({ id, name: nextSectorName(sectors, namePrefix), rects: [] });
       });
       return id;
     },
 
-    renameSector: (missionId, sectorId, name) =>
+    renameSector: (missionId, sectorId, name, mapId) =>
       set((state) => {
-        const sector = findMission(state.campaign, missionId)?.map.sectors?.find((s) => s.id === sectorId);
+        const sector = mapOf(state.campaign, missionId, mapId)?.sectors?.find((s) => s.id === sectorId);
         if (sector) sector.name = name;
       }),
 
-    removeSector: (missionId, sectorId) =>
+    removeSector: (missionId, sectorId, mapId) =>
       set((state) => {
-        const mission = findMission(state.campaign, missionId);
-        if (mission?.map.sectors) mission.map.sectors = mission.map.sectors.filter((s) => s.id !== sectorId);
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (map?.sectors) map.sectors = map.sectors.filter((s) => s.id !== sectorId);
       }),
 
-    paintSectorCell: (missionId, sectorId, cell, mode) =>
+    paintSectorCell: (missionId, sectorId, cell, mode, mapId) =>
       set((state) => {
-        const sectors = findMission(state.campaign, missionId)?.map.sectors;
+        const sectors = mapOf(state.campaign, missionId, mapId)?.sectors;
         const target = sectors?.find((s) => s.id === sectorId);
         if (!sectors || !target) return;
         target.rects = applyCell(target.rects, cell, mode);
@@ -466,9 +503,9 @@ export const useCampaignStore = create<CampaignStoreState>()(
         }
       }),
 
-    setSectorLabelPosition: (missionId, sectorId, x, y) =>
+    setSectorLabelPosition: (missionId, sectorId, x, y, mapId) =>
       set((state) => {
-        const sector = findMission(state.campaign, missionId)?.map.sectors?.find((s) => s.id === sectorId);
+        const sector = mapOf(state.campaign, missionId, mapId)?.sectors?.find((s) => s.id === sectorId);
         if (!sector) return;
         if (x === null || y === null) {
           delete sector.labelX;
@@ -477,6 +514,77 @@ export const useCampaignStore = create<CampaignStoreState>()(
           sector.labelX = x;
           sector.labelY = y;
         }
+      }),
+
+    addMap: (missionId, label = '', map) => {
+      const id = nanoid();
+      let added = false;
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        (mission.extraMaps ??= []).push({ id, label, map: map ?? { tiles: [], tokens: [] } });
+        added = true;
+      });
+      return added ? id : '';
+    },
+
+    removeMap: (missionId, mapId) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission?.extraMaps) return;
+        mission.extraMaps = mission.extraMaps.filter((f) => f.id !== mapId);
+        // Back to a single-map mission: drop the (now unused) main label and
+        // the empty array so exported JSON stays identical to a pre-extra-maps one.
+        if (mission.extraMaps.length === 0) {
+          delete mission.extraMaps;
+          delete mission.mapLabel;
+        }
+      }),
+
+    renameMap: (missionId, mapId, label) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        if (mapId === null) {
+          if (label) mission.mapLabel = label;
+          else delete mission.mapLabel;
+          return;
+        }
+        const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (extra) extra.label = label;
+      }),
+
+    reorderMap: (missionId, mapId, direction) =>
+      set((state) => {
+        const extras = findMission(state.campaign, missionId)?.extraMaps;
+        if (!extras) return;
+        const idx = extras.findIndex((f) => f.id === mapId);
+        const target = idx + direction;
+        if (idx === -1 || target < 0 || target >= extras.length) return;
+        const [moved] = extras.splice(idx, 1);
+        extras.splice(target, 0, moved);
+      }),
+
+    moveMap: (missionId, mapId, toIndex) =>
+      set((state) => {
+        const extras = findMission(state.campaign, missionId)?.extraMaps;
+        if (!extras) return;
+        const idx = extras.findIndex((f) => f.id === mapId);
+        if (idx === -1) return;
+        const [moved] = extras.splice(idx, 1);
+        extras.splice(Math.max(0, Math.min(extras.length, Math.round(toIndex))), 0, moved);
+      }),
+
+    setExtraMap: (missionId, mapId, map) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        if (mapId === null) {
+          mission.map = map;
+          return;
+        }
+        const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (extra) extra.map = map;
       }),
 
     addBloodStain: (missionId, overrides) => {

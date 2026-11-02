@@ -1,0 +1,237 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-prison-outbreak-17P",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Prison 17P: street tile with two small rooms: T (x 0.3-0.7, y 0-0.17) at the top and B (x 0.3-0.7, y 0.78-1) at the bottom; everything else is street (the yellow barrier lines are painted). Doors guessed on the walls facing the street. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "room-T",
+   "kind": "room",
+   "poly": [
+    [0.3, 0.17],
+    [0.7, 0.17],
+    [0.7, 0.0],
+    [0.3, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.3, 0.78],
+    [0.3, 1.0],
+    [0.7, 1.0],
+    [0.7, 0.78]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "s-street",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.0],
+    [0.7, 0.0],
+    [0.7, 0.17],
+    [0.3, 0.17],
+    [0.3, 0.0],
+    [0.0, 0.0],
+    [0.0, 1.0],
+    [0.3, 1.0],
+    [0.3, 0.78],
+    [0.7, 0.78],
+    [0.7, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.45, 0.17],
+   "b": [0.55, 0.17],
+   "zones": [
+    "room-T",
+    "s-street"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.55, 0.78],
+   "b": [0.45, 0.78],
+   "zones": [
+    "room-B",
+    "s-street"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.3, 0.17],
+    [0.7, 0.17],
+    [0.7, 0.0],
+    [0.3, 0.0],
+    [0.3, 0.17]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.3, 0.78],
+    [0.3, 1.0],
+    [0.7, 1.0],
+    [0.7, 0.78],
+    [0.3, 0.78]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.15, 0.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [0.85, 0.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.15, 1.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-5",
+   "kind": "street-mouth",
+   "at": [0.85, 1.0],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-6",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-street"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.385, 0.085],
+   "zone": "room-T"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.41, 0.89],
+   "zone": "room-B"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.605, 0.895],
+   "zone": "room-B"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.5, 0.475],
+   "zone": "s-street"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.5, 0.5],
+   "zone": "s-street",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 0.7,
+    "kind": "room"
+   },
+   {
+    "from": 0.7,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 0.7,
+    "kind": "room"
+   },
+   {
+    "from": 0.7,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

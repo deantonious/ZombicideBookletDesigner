@@ -1,0 +1,116 @@
+{
+  "id": "fanmade-30",
+  "source": "fanmade",
+  "code": "DD2",
+  "title": "Survive the Night",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "We've heard jets flying over the city but they seem to be targeting other areas. If we can communicate with them they may help us clear this area out! But first we need to find a radio...",
+  "objectives": [
+    "Repair the Radios. Fix the radios and call in help!",
+    "Clear the city. At the end of a round there are no Zombies on the map."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "What's this?",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Sweet loot.",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "What's wrong with these?",
+      "description": "The Blue and Green doors can not be opened like normal."
+    },
+    {
+      "title": "Repair the radios.",
+      "description": "When a Survivor takes the Green or Blue Objective token, in addition to gaining 5 AP, the same colored door opens and the Survivor must place the Objective on their dashboard. This is an item that can be traded but does not take up space. A Survivor with one of these Objectives can use an Action in the Arcade (red X) to scavenge for parts and fix the radio. When a radio is fixed, roll a die and place it on the matching color spawn point. Each time the spawn point activates, lower the die value by 1. When it hits 0 help has arrived! Remove the spawn point from the map."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "1V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "8V",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    35
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Appears as a standalone DD mission page; duplicated by the separate DD*.pdf files. Page is faded/semi-transparent image.",
+    "Book intro: 'Accomplish the Objectives in this order to win the game.'",
+    "Survivor count not stated.",
+    "Legend: 7x red Objectives, 1x green, 1x blue (5 AP); 9x Pimpweapon Crates; blue and green spawn zones."
+  ]
+}

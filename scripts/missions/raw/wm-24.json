@@ -1,0 +1,163 @@
+{
+  "id": "wm-24",
+  "source": "wm",
+  "code": "WM24",
+  "title": "The Last Passage",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide 2nd Edition"
+  ],
+  "intro": "Based on a Mission by Elwyn Pidoux-Le Pessec\nThe city overflows with zombies. We’ve been working with other survivor groups in the region to get rid of these infected. We managed to gather most of them into a single, gigantic horde and lured them to a district we previously enclosed with everything we could find. Soon, we will be able to join together with the other groups to get rid of the horde in a single assault of epic proportions, including explosives.\nThere is an issue, though. We cannot find our friends and no one is answering our talkie-walkie calls. We are on our own and the horde is hot on our tail.\nThe only exit is the only passage we left out. It is closed with reinforced, electrical doors. We need to gather enough fuel to start the generators, open these doors, and get out!",
+  "objectives": [
+    "Open the doors! Take the Blue and Green Objectives.",
+    "Push through! Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Note the Blue Objective on tile 8V.\n- Note the Green Objective on tile 2V."
+    },
+    {
+      "title": "Down to business",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Filling the generators",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it. Place the Objective token on the Survivor’s Dashboard. It doesn’t take an inventory slot and can be traded like an Equipment card.\n- The Blue and the Green Objectives represent generators to fill with gas. Only Survivors carrying 3 (or more) Red Objectives may take them. The Survivor discards 3 Red Objectives while taking them.\n- The Blue Spawn Zone becomes active as soon as the Blue Objective is taken. The Blue door can only be opened when the Blue Objective has been taken.\n- The Green Spawn Zone becomes active as soon as the Green Objective is taken. The Green door can only be opened when the Green Objective has been taken."
+    },
+    {
+      "title": "A noisy time bomb",
+      "description": "The Pimpmobile can be driven. It contains a single Pimpweapon. Place a Pimpweapon Crate on top of it. The Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free.\nAs soon as an Action is spent to interact with the Pimpmobile (taking the Pimpweapon Crate or Getting in), place 4 Noise tokens on the Pimpmobile. They move along with it as it moves. Remove 1 of these Noise token during each End Phase. The Pimpmobile explodes as soon as the last of these Noise tokens is removed. Resolve a Molotov effect in the Pimpmobile’s Zone. Then, remove its token."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "8V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.656,
+      "confidence": 0.653,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.605,
+      "confidence": 0.706,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.691,
+      "confidence": 0.714,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.839,
+      "confidence": 0.66,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.913,
+      "confidence": 0.881,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.813,
+      "confidence": 0.781,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.559,
+      "confidence": 0.736,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.639,
+      "confidence": 0.649,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.733,
+      "confidence": 0.672,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM24-The-Last-Passage.pdf",
+  "warnings": [],
+  "objectivesPreamble": "It’s a trap! Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        128.5,
+        360.7,
+        539.5,
+        771.6
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3R",
+    "4V",
+    "5R",
+    "6R",
+    "7V",
+    "8V",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    128.5,
+    360.7,
+    539.5,
+    771.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.716,
+    "inset": 0.0
+  }
+}

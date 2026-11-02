@@ -1,0 +1,548 @@
+{
+ "schemaVersion": 1,
+ "face": "4SV",
+ "status": "proposed",
+ "revision": 3,
+ "confidence": "low",
+ "notes": "Promo tile (no street). Marble plaza (open): suite x 0.28-1, y 0.31-0.82 with a blue bedroom A (NW), cream bedroom B (NE) and three bottom rooms C, D, E; a wooden gangplank (open) on the left at the bottom crosses a blocked band (tyre fenders y 0.82-0.9) to the open quay. Doors guessed from wall gaps. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street). Revision 2: human review folded in as the new default (zones adjusted: room-C; zones removed: room-D; doorways adjusted: door-3, door-4; doorways removed: door-5, door-8; anchors removed: objective-4; walls adjusted: wall-3, wall-4). Face comment kept for the next pass: \"remap room walls and doors\". Revision 3: human review folded in as the new default (zones adjusted: room-A, room-B, room-C, room-E, gangway, water, plaza; doorways adjusted: door-1, door-3, door-4; doorways added: door-9; doorways removed: door-2, door-6, door-7; walls adjusted: wall-1, wall-2, wall-3, wall-4, wall-5; walls added: wall-6; edges changed). Face comment kept for the next pass: \"remap room walls and doors [AI: re-fitted the whole suite to the printed walls (centre lines: left x=0.271, middle x=0.647, top y=0.259, middle y=0.537, bottom y=0.762; the old grid was 0.03-0.06 off, e.g. bottom 0.82); 4 rooms A/B/C/E (the bathroom pillar in the bottom-left room is a partial partition, so there is no room-D). Doors now follow the printed gaps: the two door gaps in the top wall (door-1 A|plaza x 0.41-0.50, new door-9 B|plaza x 0.82-0.91), A|C x 0.41-0.505, B|E x 0.78-0.88. Removed door-2 (A|B), door-6 (the dead room-D|E one, error) and door-7 (C|plaza): the middle and left walls are solid in the art. Neighbouring plaza/water/gangway zones and the right-edge spans follow the new building outline]\".",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0.647,
+     0.259
+    ],
+    [
+     0.271,
+     0.259
+    ],
+    [
+     0.271,
+     0.537
+    ],
+    [
+     0.647,
+     0.537
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [
+     1,
+     0.537
+    ],
+    [
+     1,
+     0.259
+    ],
+    [
+     0.647,
+     0.259
+    ],
+    [
+     0.647,
+     0.537
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [
+     0.647,
+     0.537
+    ],
+    [
+     0.271,
+     0.537
+    ],
+    [
+     0.271,
+     0.762
+    ],
+    [
+     0.647,
+     0.762
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-E",
+   "kind": "room",
+   "poly": [
+    [
+     1,
+     0.762
+    ],
+    [
+     1,
+     0.537
+    ],
+    [
+     0.647,
+     0.537
+    ],
+    [
+     0.647,
+     0.762
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "gangway",
+   "kind": "open",
+   "poly": [
+    [
+     0.21,
+     0.762
+    ],
+    [
+     0.1,
+     0.762
+    ],
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.21,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "water",
+   "kind": "blocked",
+   "poly": [
+    [
+     1,
+     0.762
+    ],
+    [
+     0.21,
+     0.762
+    ],
+    [
+     0.21,
+     0.9
+    ],
+    [
+     1,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "water-2",
+   "kind": "blocked",
+   "poly": [
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.82
+    ],
+    [
+     0,
+     0.82
+    ],
+    [
+     0,
+     0.9
+    ]
+   ]
+  },
+  {
+   "id": "plaza",
+   "kind": "open",
+   "poly": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.82
+    ],
+    [
+     0.1,
+     0.82
+    ],
+    [
+     0.1,
+     0.762
+    ],
+    [
+     0.271,
+     0.762
+    ],
+    [
+     0.271,
+     0.259
+    ],
+    [
+     1,
+     0.259
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "plaza-2",
+   "kind": "open",
+   "poly": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0.9
+    ],
+    [
+     0,
+     0.9
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.411,
+    0.259
+   ],
+   "b": [
+    0.5,
+    0.259
+   ],
+   "zones": [
+    "room-A",
+    "plaza"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [
+    0.411,
+    0.537
+   ],
+   "b": [
+    0.505,
+    0.537
+   ],
+   "zones": [
+    "room-A",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [
+    0.784,
+    0.537
+   ],
+   "b": [
+    0.882,
+    0.537
+   ],
+   "zones": [
+    "room-B",
+    "room-E"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-9",
+   "a": [
+    0.824,
+    0.259
+   ],
+   "b": [
+    0.912,
+    0.259
+   ],
+   "zones": [
+    "room-B",
+    "plaza"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.647,
+     0.259
+    ],
+    [
+     0.271,
+     0.259
+    ],
+    [
+     0.271,
+     0.537
+    ],
+    [
+     0.647,
+     0.537
+    ],
+    [
+     0.647,
+     0.259
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     1,
+     0.537
+    ],
+    [
+     1,
+     0.259
+    ],
+    [
+     0.647,
+     0.259
+    ],
+    [
+     0.647,
+     0.537
+    ],
+    [
+     1,
+     0.537
+    ]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [
+     0.647,
+     0.537
+    ],
+    [
+     0.271,
+     0.537
+    ],
+    [
+     0.271,
+     0.762
+    ],
+    [
+     0.647,
+     0.762
+    ],
+    [
+     0.647,
+     0.537
+    ]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [
+     1,
+     0.762
+    ],
+    [
+     1,
+     0.537
+    ],
+    [
+     0.647,
+     0.537
+    ],
+    [
+     0.647,
+     0.762
+    ],
+    [
+     1,
+     0.762
+    ]
+   ]
+  },
+  {
+   "id": "wall-5",
+   "pts": [
+    [
+     1,
+     0.762
+    ],
+    [
+     0.21,
+     0.762
+    ],
+    [
+     0.21,
+     0.9
+    ],
+    [
+     1,
+     0.9
+    ],
+    [
+     1,
+     0.762
+    ]
+   ]
+  },
+  {
+   "id": "wall-6",
+   "pts": [
+    [
+     0.1,
+     0.9
+    ],
+    [
+     0.1,
+     0.82
+    ],
+    [
+     0,
+     0.82
+    ],
+    [
+     0,
+     0.9
+    ],
+    [
+     0.1,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.41,
+    0.44
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.87,
+    0.44
+   ],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [
+    0.38,
+    0.67
+   ],
+   "zone": "room-C"
+  },
+  {
+   "id": "objective-5",
+   "kind": "objective",
+   "at": [
+    0.875,
+    0.695
+   ],
+   "zone": "room-E"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.576,
+    0.386
+   ],
+   "zone": "room-A"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.259,
+    "kind": "open"
+   },
+   {
+    "from": 0.259,
+    "to": 0.762,
+    "kind": "room"
+   },
+   {
+    "from": 0.762,
+    "to": 0.9,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.9,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.82,
+    "kind": "open"
+   },
+   {
+    "from": 0.82,
+    "to": 0.902,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.902,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-green-horde-12V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Green Horde 12V: a long west hall (one room, x 0-0.34), a cabbage field (north), a white street band across the middle and a wheat field (south); the hedge rows border the fields and are included in them. Door position is a guess. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.0, 1.0],
+    [0.34, 1.0],
+    [0.34, 0.0],
+    [0.0, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "field-n",
+   "kind": "open",
+   "poly": [
+    [1.0, 0.38],
+    [1.0, 0.0],
+    [0.34, 0.0],
+    [0.34, 0.38]
+   ]
+  },
+  {
+   "id": "s-mid",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.65],
+    [1.0, 0.38],
+    [0.34, 0.38],
+    [0.34, 0.65]
+   ]
+  },
+  {
+   "id": "field-s",
+   "kind": "open",
+   "poly": [
+    [1.0, 0.65],
+    [0.34, 0.65],
+    [0.34, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.34, 0.55],
+   "b": [0.34, 0.45],
+   "zones": [
+    "room-A",
+    "s-mid"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 1.0],
+    [0.34, 1.0],
+    [0.34, 0.0],
+    [0.0, 0.0],
+    [0.0, 1.0]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [1.0, 0.517],
+   "zone": "s-mid"
+  },
+  {
+   "id": "spawn-1",
+   "kind": "spawn",
+   "at": [0.95, 0.517],
+   "zone": "s-mid"
+  },
+  {
+   "id": "exit-1",
+   "kind": "exit",
+   "at": [0.95, 0.597],
+   "zone": "s-mid"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.17, 0.83],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.17, 0.365],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.865, 0.515],
+   "zone": "s-mid"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.342,
+    "kind": "room"
+   },
+   {
+    "from": 0.342,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.382,
+    "kind": "open"
+   },
+   {
+    "from": 0.382,
+    "to": 0.652,
+    "kind": "street"
+   },
+   {
+    "from": 0.652,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.342,
+    "kind": "room"
+   },
+   {
+    "from": 0.342,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

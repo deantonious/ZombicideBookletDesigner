@@ -1,0 +1,114 @@
+[
+ {
+  "tokenName": "Exit",
+  "x": 236.6,
+  "y": 12.8,
+  "rotation": 0,
+  "score": 0.985,
+  "board": 0,
+  "sizePx": [
+   88,
+   44
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.9,
+   "fy": 0.848,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 128.0,
+  "y": 10.1,
+  "rotation": 0,
+  "score": 0.969,
+  "board": 0,
+  "sizePx": [
+   87,
+   44
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.921,
+   "fy": 0.0,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 9.4,
+  "y": 60.9,
+  "rotation": 270,
+  "score": 0.934,
+  "board": 0,
+  "sizePx": [
+   45,
+   88
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.074,
+   "fy": 0.476,
+   "row": 1,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 127.9,
+  "y": 245.4,
+  "rotation": 180,
+  "score": 0.929,
+  "board": 0,
+  "sizePx": [
+   88,
+   45
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.083,
+   "fy": 0.999,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ }
+]

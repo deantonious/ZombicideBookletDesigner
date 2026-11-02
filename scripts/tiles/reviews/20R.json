@@ -1,0 +1,405 @@
+{
+ "schema": "tile-review/1",
+ "face": "20R",
+ "proposalRevision": 2,
+ "reviewedAt": "2026-11-01T21:27:57.124Z",
+ "status": "approved",
+ "comment": " [AI QA: no changes]",
+ "items": [],
+ "annotation": {
+  "schemaVersion": 1,
+  "face": "20R",
+  "status": "approved",
+  "revision": 2,
+  "confidence": "medium",
+  "notes": "Single building x 0.2-0.8, y 0.2-0.8 split into two rooms by the wall at y 0.5 (gap x 0.46-0.54); doors in the top and bottom walls at x 0.46-0.54. Everything around it, including the light-blue patch at the left and the jeep on the right, is street (kerb/sidewalk belongs to street). Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+  "zones": [
+   {
+    "id": "room-A",
+    "kind": "room",
+    "poly": [
+     [
+      0.8,
+      0.5
+     ],
+     [
+      0.8,
+      0.2
+     ],
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.2,
+      0.5
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "room-B",
+    "kind": "room",
+    "poly": [
+     [
+      0.8,
+      0.8
+     ],
+     [
+      0.8,
+      0.5
+     ],
+     [
+      0.2,
+      0.5
+     ],
+     [
+      0.2,
+      0.8
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "s-top",
+    "kind": "street",
+    "poly": [
+     [
+      0,
+      0.2
+     ],
+     [
+      1,
+      0.2
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "id": "s-bottom",
+    "kind": "street",
+    "poly": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      0,
+      0.8
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "s-left",
+    "kind": "street",
+    "poly": [
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0,
+      0.2
+     ],
+     [
+      0,
+      0.8
+     ],
+     [
+      0.2,
+      0.8
+     ]
+    ]
+   },
+   {
+    "id": "s-right",
+    "kind": "street",
+    "poly": [
+     [
+      0.8,
+      0.2
+     ],
+     [
+      0.8,
+      0.8
+     ],
+     [
+      1,
+      0.8
+     ],
+     [
+      1,
+      0.2
+     ]
+    ]
+   }
+  ],
+  "doorways": [
+   {
+    "id": "door-1",
+    "a": [
+     0.46,
+     0.5
+    ],
+    "b": [
+     0.54,
+     0.5
+    ],
+    "zones": [
+     "room-A",
+     "room-B"
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-2",
+    "a": [
+     0.54,
+     0.2
+    ],
+    "b": [
+     0.46,
+     0.2
+    ],
+    "zones": [
+     "room-A",
+     "s-top"
+    ],
+    "kind": "exterior"
+   },
+   {
+    "id": "door-3",
+    "a": [
+     0.46,
+     0.8
+    ],
+    "b": [
+     0.54,
+     0.8
+    ],
+    "zones": [
+     "room-B",
+     "s-bottom"
+    ],
+    "kind": "exterior"
+   }
+  ],
+  "walls": [
+   {
+    "id": "wall-1",
+    "pts": [
+     [
+      0.8,
+      0.5
+     ],
+     [
+      0.8,
+      0.2
+     ],
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.2,
+      0.5
+     ],
+     [
+      0.8,
+      0.5
+     ]
+    ]
+   },
+   {
+    "id": "wall-2",
+    "pts": [
+     [
+      0.8,
+      0.8
+     ],
+     [
+      0.8,
+      0.5
+     ],
+     [
+      0.2,
+      0.5
+     ],
+     [
+      0.2,
+      0.8
+     ],
+     [
+      0.8,
+      0.8
+     ]
+    ]
+   }
+  ],
+  "anchors": [
+   {
+    "id": "street-mouth-1",
+    "kind": "street-mouth",
+    "at": [
+     0.5,
+     0
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-mouth-2",
+    "kind": "street-mouth",
+    "at": [
+     1,
+     0.5
+    ],
+    "zone": "s-right"
+   },
+   {
+    "id": "street-mouth-3",
+    "kind": "street-mouth",
+    "at": [
+     0.5,
+     1
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "street-mouth-4",
+    "kind": "street-mouth",
+    "at": [
+     0,
+     0.5
+    ],
+    "zone": "s-left"
+   },
+   {
+    "id": "street-corner-1",
+    "kind": "street-corner",
+    "at": [
+     0.03,
+     0.03
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-corner-2",
+    "kind": "street-corner",
+    "at": [
+     0.97,
+     0.03
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "street-corner-3",
+    "kind": "street-corner",
+    "at": [
+     0.97,
+     0.97
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "street-corner-4",
+    "kind": "street-corner",
+    "at": [
+     0.03,
+     0.97
+    ],
+    "zone": "s-bottom"
+   },
+   {
+    "id": "objective-1",
+    "kind": "objective",
+    "at": [
+     0.65,
+     0.35
+    ],
+    "zone": "room-A"
+   },
+   {
+    "id": "objective-2",
+    "kind": "objective",
+    "at": [
+     0.65,
+     0.65
+    ],
+    "zone": "room-B"
+   },
+   {
+    "id": "crate-1",
+    "kind": "crate",
+    "at": [
+     0.379,
+     0.649
+    ],
+    "zone": "room-B"
+   },
+   {
+    "id": "start-1",
+    "kind": "start",
+    "at": [
+     0.5,
+     0.1
+    ],
+    "zone": "s-top"
+   },
+   {
+    "id": "car-1",
+    "kind": "car",
+    "at": [
+     0.9,
+     0.5
+    ],
+    "zone": "s-right",
+    "rotation": 0
+   }
+  ],
+  "edges": {
+   "top": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "right": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "bottom": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "left": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "street"
+    }
+   ]
+  }
+ }
+}

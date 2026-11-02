@@ -1,0 +1,176 @@
+{
+  "id": "kvm-16",
+  "source": "kvm",
+  "code": "KVM16",
+  "title": "Last Shopping",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [],
+  "intro": "- It was a good idea but it is not going to hold them any more a long time man, it is necessary to move and to leave without dragging too much.\n- Let's get some supplies and head for the airport.\n- No, to the hospital I tell you, we already discussed that\n- Yes, yes... We'll see...",
+  "objectives": [
+    "Take all the objectives.",
+    "Escape!"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "do not place an Exit Zone when setting up (see special rules)."
+    },
+    {
+      "title": "Surprise!",
+      "description": "In this Mission, the Zombies have the initiative.\nTake an Zombie Spawn Phase Step before the first Survivors' turn.\nEach Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "This way!",
+      "description": "No, this way! When the last objective is retrieved, the location of the Exit Zone is designated, roll 1 die:\nto the airport\nto the hopital"
+    },
+    {
+      "title": "Police car",
+      "description": "it cannot be driven.\nWhen Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! Card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Escape!",
+      "description": "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+    },
+    {
+      "title": "It’s powerful!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.714,
+      "confidence": 0.842,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.608,
+      "confidence": 0.827,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.614,
+      "confidence": 0.701,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.742,
+      "confidence": 0.668,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.728,
+      "confidence": 0.676,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.575,
+      "confidence": 0.629,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.794,
+      "confidence": 0.711,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.61,
+      "confidence": 0.747,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.511,
+      "confidence": 0.731,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm16 - Last Shopping - EN.pdf",
+  "warnings": [
+    "rule title taken from a bare bullet: 'Setup'",
+    "rule title guessed by sentence split (no bold lead): 'Surprise!'",
+    "untitled bullet appended to rule 'Surprise!': 'Each Objective gives 5 Adrenaline Points'",
+    "rule title guessed by sentence split (no bold lead): 'This way!'",
+    "rule title guessed by sentence split (no bold lead): 'Police car.'",
+    "rule title guessed by sentence split (no bold lead): 'Escape!'",
+    "rule title guessed by sentence split (no bold lead): 'It’s powerful!'"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        37.0,
+        418.1,
+        420.5,
+        803.5
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3R",
+    "4R",
+    "5R",
+    "6R",
+    "7R",
+    "8R",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    37.0,
+    418.1,
+    420.5,
+    803.5
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.655,
+    "inset": 0.007
+  }
+}

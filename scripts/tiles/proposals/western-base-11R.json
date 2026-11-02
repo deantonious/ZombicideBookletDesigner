@@ -1,0 +1,180 @@
+{
+ "schemaVersion": 1,
+ "face": "western-base-11R",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Train tile (550x198, size set). Freight car: two rooms along the train, the wheel/gear end A (x 0.02-0.3) and the boxcar B (x 0.3-0.97); open ground strips above and below. A|B door and side doors guessed. No street. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.3, 0.12],
+    [0.02, 0.12],
+    [0.02, 0.88],
+    [0.3, 0.88]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.97, 0.12],
+    [0.3, 0.12],
+    [0.3, 0.88],
+    [0.97, 0.88]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "ground",
+   "kind": "open",
+   "poly": [
+    [0.02, 0.0],
+    [0.02, 0.12],
+    [0.97, 0.12],
+    [0.97, 0.0]
+   ]
+  },
+  {
+   "id": "ground-2",
+   "kind": "open",
+   "poly": [
+    [0.97, 1.0],
+    [0.97, 0.88],
+    [0.02, 0.88],
+    [0.02, 1.0]
+   ]
+  },
+  {
+   "id": "ground-3",
+   "kind": "open",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.97, 0.0],
+    [0.97, 1.0]
+   ]
+  },
+  {
+   "id": "ground-4",
+   "kind": "open",
+   "poly": [
+    [0.02, 1.0],
+    [0.02, 0.0],
+    [0.0, 0.0],
+    [0.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.3, 0.62],
+   "b": [0.3, 0.38],
+   "zones": [
+    "room-A",
+    "room-B"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.66, 0.12],
+   "b": [0.54, 0.12],
+   "zones": [
+    "room-B",
+    "ground"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.54, 0.88],
+   "b": [0.66, 0.88],
+   "zones": [
+    "room-B",
+    "ground-2"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.3, 0.12],
+    [0.02, 0.12],
+    [0.02, 0.88],
+    [0.3, 0.88],
+    [0.3, 0.12]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.97, 0.12],
+    [0.3, 0.12],
+    [0.3, 0.88],
+    [0.97, 0.88],
+    [0.97, 0.12]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.16, 0.26],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.635, 0.455],
+   "zone": "room-B"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.783, 0.696],
+   "zone": "room-B"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ },
+ "size": {
+  "w": 550,
+  "h": 198
+ }
+}

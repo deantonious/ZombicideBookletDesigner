@@ -1,0 +1,143 @@
+{
+ "schemaVersion": 1,
+ "face": "western-base-12R",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Train tile (550x198, size set). Flat/open freight car with pipes and a platform: one room x 0.02-0.97, y 0.12-0.88; open ground strips above and below. Side doors guessed. No street. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.97, 0.12],
+    [0.02, 0.12],
+    [0.02, 0.88],
+    [0.97, 0.88]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "ground",
+   "kind": "open",
+   "poly": [
+    [0.02, 0.0],
+    [0.02, 0.12],
+    [0.97, 0.12],
+    [0.97, 0.0]
+   ]
+  },
+  {
+   "id": "ground-2",
+   "kind": "open",
+   "poly": [
+    [0.97, 1.0],
+    [0.97, 0.88],
+    [0.02, 0.88],
+    [0.02, 1.0]
+   ]
+  },
+  {
+   "id": "ground-3",
+   "kind": "open",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.97, 0.0],
+    [0.97, 1.0]
+   ]
+  },
+  {
+   "id": "ground-4",
+   "kind": "open",
+   "poly": [
+    [0.02, 1.0],
+    [0.02, 0.0],
+    [0.0, 0.0],
+    [0.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.56, 0.12],
+   "b": [0.44, 0.12],
+   "zones": [
+    "room-A",
+    "ground"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.44, 0.88],
+   "b": [0.56, 0.88],
+   "zones": [
+    "room-A",
+    "ground-2"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.97, 0.12],
+    [0.02, 0.12],
+    [0.02, 0.88],
+    [0.97, 0.88],
+    [0.97, 0.12]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.4, 0.5],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.722, 0.369],
+   "zone": "room-A"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ },
+ "size": {
+  "w": 550,
+  "h": 198
+ }
+}

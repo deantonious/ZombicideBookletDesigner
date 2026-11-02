@@ -1,0 +1,142 @@
+{
+  "id": "wm-12",
+  "source": "wm",
+  "code": "WM12",
+  "title": "Ostara’s Flash Mob",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd edition"
+  ],
+  "intro": "“We MUST go! It’s huge! Full of BOXES! Full of... of... things! No one ever goes there. Everybody was turned into zombies in the first hours. Can you imagine what we could find in a warehouse that big, from the big, big, big e-commerce Am... ”\n“ OK, Ostara. We’ll go. But remember, other survivors have tried and were forced to retreat, leaving everything behind ... ”\n“ Even better! More things for us! Imagine... We plan this like... a flash mob! We appear suddenly, rush for the boxes, and get away before the zombies react. It’s a plan! Let’s go! Let’s Go! LET’S GOOOOO!! ”",
+  "objectives": [
+    "Get all Pimpweapon Crates.",
+    "Exit with all Survivors. Any Survivor may escape through any eligible street Zone (See Flash Mob Exit Special Rules below) at the end of their Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Split the Survivors as evenly as possible between the 3 Starting Zones."
+    },
+    {
+      "title": "The Storage Alarm is still Working",
+      "description": "The U-shaped building represents a storage building. As soon as a door leading inside this building is opened:\n- ALL other doors of this building also open.\n- The green and the blue Spawn Zones become active."
+    },
+    {
+      "title": "The Cars are Out of Order",
+      "description": "The cars can’t be driven. Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Flash Mob Exit",
+      "description": "Once all the Pimpweapon Crates have been taken, any street Zone on the edge of the board is considered an Exit Zone."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.502,
+      "confidence": 0.732,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.457,
+      "confidence": 0.94,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.66,
+      "confidence": 0.673,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.457,
+      "confidence": 0.741,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.499,
+      "confidence": 0.732,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.63,
+      "confidence": 0.777,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM12-Ostaras-Flash-Mob.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Flash mob. Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        294.5,
+        183.0,
+        540.5,
+        551.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        97.7,
+        311.7,
+        204.7,
+        402.6
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "4V",
+    "7V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    294.5,
+    183.0,
+    540.5,
+    551.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.534,
+    "inset": 0.0
+  }
+}

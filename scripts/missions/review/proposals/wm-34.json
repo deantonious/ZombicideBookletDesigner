@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-34",
+ "title": "Playground Time",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.66; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "5R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-4",
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-5",
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-6",
+   "tileName": "8R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-7",
+   "tileName": "9V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 0
+  },
+  {
+   "id": "tile-8",
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 90
+  },
+  {
+   "id": "tile-9",
+   "tileName": "7V",
+   "gridX": 2,
+   "gridY": 2,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 368.1,
+   "y": 128.4,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 255.6,
+   "y": 10.7,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 372.7,
+   "y": 255.7,
+   "rotation": 90,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 10.8,
+   "y": 255.5,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Car-PoliceCar",
+   "x": 240.9,
+   "y": 127.7,
+   "rotation": 0,
+   "scale": 0.48,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Red",
+   "x": 135.2,
+   "y": 312.8,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 135.2,
+   "y": 359.6,
+   "rotation": 0,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Red",
+   "x": 90.9,
+   "y": 64.1,
+   "rotation": 0,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 329.6,
+   "y": 91.7,
+   "rotation": 90,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Closed-Red",
+   "x": 52.9,
+   "y": 90.3,
+   "rotation": 90,
+   "confidence": 0.9
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 384
+  }
+ ]
+}

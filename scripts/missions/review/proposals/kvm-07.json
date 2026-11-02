@@ -1,0 +1,190 @@
+{
+ "schemaVersion": 1,
+ "missionId": "kvm-07",
+ "title": "The Gym",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "AI pass (phase 4): looked at work/kvm-07/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nThe pyramid layout (4R on top; 1R 3R 2R; 5V 9V 6R 7V 8V) matches the picture cell by cell and every tile correlates 0.57-0.90 (4R 0, 1R 270, 3R 0, 2R 0, 5V 90, 9V 90, 6R 180, 7V 270, 8V 270). The old override says the real map is irregular/overlapping; in the picture I only see whole adjacent cells, so all tiles are on whole-cell positions - if a tile is really offset by half a cell, move it in the annotator. Please confirm and approve if right.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "4R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "1R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-3",
+   "tileName": "3R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-4",
+   "tileName": "2R",
+   "gridX": 3,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 90
+  },
+  {
+   "id": "tile-6",
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 90
+  },
+  {
+   "id": "tile-7",
+   "tileName": "6R",
+   "gridX": 2,
+   "gridY": 2,
+   "rotation": 180
+  },
+  {
+   "id": "tile-8",
+   "tileName": "7V",
+   "gridX": 3,
+   "gridY": 2,
+   "rotation": 270
+  },
+  {
+   "id": "tile-9",
+   "tileName": "8V",
+   "gridX": 4,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Car-PoliceCar",
+   "x": 319.8,
+   "y": 142,
+   "rotation": 90,
+   "scale": 0.48,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Door-Closed-Red",
+   "x": 449.1,
+   "y": 258.5,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Door-Closed-Red",
+   "x": 190.4,
+   "y": 260.2,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Open-Red",
+   "x": 316,
+   "y": 219.4,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Open-Red",
+   "x": 164.5,
+   "y": 192,
+   "rotation": 180,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 135.3,
+   "y": 190.5,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Open-Red",
+   "x": 475.3,
+   "y": 188.1,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Exit",
+   "x": 320.2,
+   "y": 8.6,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Open-Red",
+   "x": 320.7,
+   "y": 161.7,
+   "rotation": 270,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Spawn-Red",
+   "x": 256.3,
+   "y": 377.2,
+   "rotation": 0,
+   "confidence": 0.79
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Survivor Starting Zone",
+   "x": 319.6,
+   "y": 254.5,
+   "rotation": 0,
+   "confidence": 0.79
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Spawn-Red",
+   "x": 384.6,
+   "y": 377.2,
+   "rotation": 0,
+   "confidence": 0.79
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Spawn-Red",
+   "x": 504.7,
+   "y": 189.6,
+   "rotation": 270,
+   "confidence": 0.76
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 640,
+   "h": 384
+  }
+ ]
+}

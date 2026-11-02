@@ -1,0 +1,374 @@
+{
+ "schemaVersion": 1,
+ "face": "29R",
+ "status": "proposed",
+ "revision": 3,
+ "confidence": "low",
+ "notes": "PariZ Eiffel base. Street on the left (road + sidewalk, x 0-0.3, also the shadowed road under the arch); the lattice tower legs and arch are BLOCKED (iron structure, decision to review); steps (open) across the top x 0.43-1, y 0-0.28; cream paved walkway x 0.56-0.7 (open); blue hall A at the right (x 0.7-1, y 0.28-1) entered through a wall gap at y~0.63-0.7 (guess). In-app art only; tower outline approximate. Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors). Revision 3: human review folded in as the new default (doorways adjusted: door-1; doorways added: door-2).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0.28
+    ],
+    [
+     0.7,
+     0.28
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "x-tower",
+   "kind": "blocked",
+   "poly": [
+    [
+     0.35,
+     0.5
+    ],
+    [
+     0.4,
+     0.6
+    ],
+    [
+     0.43,
+     0.75
+    ],
+    [
+     0.46,
+     0.9
+    ],
+    [
+     0.48,
+     1
+    ],
+    [
+     0.56,
+     1
+    ],
+    [
+     0.56,
+     0.28
+    ],
+    [
+     0.43,
+     0.28
+    ],
+    [
+     0.43,
+     0
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0.3,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "o-stairs",
+   "kind": "open",
+   "poly": [
+    [
+     0.43,
+     0.28
+    ],
+    [
+     1,
+     0.28
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0.43,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o-walk",
+   "kind": "open",
+   "poly": [
+    [
+     0.56,
+     1
+    ],
+    [
+     0.7,
+     1
+    ],
+    [
+     0.7,
+     0.28
+    ],
+    [
+     0.56,
+     0.28
+    ]
+   ]
+  },
+  {
+   "id": "s-left",
+   "kind": "street",
+   "poly": [
+    [
+     0,
+     1
+    ],
+    [
+     0.48,
+     1
+    ],
+    [
+     0.46,
+     0.9
+    ],
+    [
+     0.43,
+     0.75
+    ],
+    [
+     0.4,
+     0.6
+    ],
+    [
+     0.35,
+     0.5
+    ],
+    [
+     0.3,
+     0.4
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.7,
+    0.6006
+   ],
+   "b": [
+    0.7,
+    0.7
+   ],
+   "zones": [
+    "room-A",
+    "o-walk"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.8601,
+    1
+   ],
+   "b": [
+    0.9523,
+    1
+   ],
+   "zones": [
+    "room-A",
+    null
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.7,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0.28
+    ],
+    [
+     0.7,
+     0.28
+    ],
+    [
+     0.7,
+     1
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [
+    0.15,
+    0
+   ],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [
+    0.24,
+    1
+   ],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [
+    0,
+    0.5
+   ],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [
+    0.03,
+    0.03
+   ],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [
+    0.03,
+    0.97
+   ],
+   "zone": "s-left"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.85,
+    0.85
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.85,
+    0.515
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [
+    0.216,
+    0.778
+   ],
+   "zone": "s-left"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [
+    0.1,
+    0.5
+   ],
+   "zone": "s-left",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.3,
+    "kind": "street"
+   },
+   {
+    "from": 0.3,
+    "to": 0.432,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.432,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.278,
+    "kind": "open"
+   },
+   {
+    "from": 0.278,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.48,
+    "kind": "street"
+   },
+   {
+    "from": 0.48,
+    "to": 0.564,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.564,
+    "to": 0.698,
+    "kind": "open"
+   },
+   {
+    "from": 0.698,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

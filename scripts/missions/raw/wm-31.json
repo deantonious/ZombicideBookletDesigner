@@ -1,0 +1,128 @@
+{
+  "id": "wm-31",
+  "source": "wm",
+  "code": "WM31",
+  "title": "A New Dawn - Part V",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nDear diary,\nWe heard rumors about an abandoned warehouse filled with supplies and decided to check it out. We are running low anyway, and there’s no harm to gather more for our new base. And guess who we came across. I can’t believe it, but Rod is still alive and well... Turns out, he was a traitor all along, big surprise. We were led here by him, and we are now trapped inside with a bunch of zombies. Worst part is we have no idea where he has gone off to. But he can wait. We need to find a way to get out of here in one piece first!",
+  "objectives": [
+    "Retrieve the Survivors’ belongings (take both Red Objectives).",
+    "Gain access to the Exit Zone by opening the Blue or Green Door (or both).",
+    "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Green and Blue Objectives randomly among the Red Objectives, facedown.\n- Place 3 Survivors in each Survivor Starting Zone. One group must have the Fire Axe starting Equipment and another the Crowbar starting Equipment.\n- Set aside any Survivor miniature (without a colored base) to represent Rod and place it in Zone 1."
+    },
+    {
+      "title": "Closed rooms",
+      "description": "Doors inside buildings isolate parts of the building. Isolated parts are considered to be separate buildings for Zombie spawning purposes only."
+    },
+    {
+      "title": "Here it is!",
+      "description": "Each Objective gives 5 AP to all Survivors."
+    },
+    {
+      "title": "The only way out",
+      "description": "The Blue and Green Spawns Zones are inactive at the start of the game. When the Blue or Green Objective is taken, immediately open the door of the corresponding color and draw a Zombie Card for the corresponding Spawn Zone. From now on, this Spawn Zone is active."
+    },
+    {
+      "title": "Rod’s trap",
+      "description": "Rod cannot be attacked, is not considered a Noise token, and is never targeted by Zombies. Epic Weapons Crates and Objectives cannot be taken while he is in the same Zone. Survivors starting their Activation on the same tile as Rod have -1 Action during their Turn.\nRoll a die during each End Phase:\n1-4: Place Rod in the corresponding numbered Zone. Then, spawn a Zombie Card at the Blue Danger Level in that Zone. 5-6: Remove Rod from the map. He may return later!"
+    },
+    {
+      "title": "Locusts’ arsenal",
+      "description": "Each Epic Weapon Crate gives a random Epic Weapon among those still available to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.561,
+      "confidence": 0.698,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.58,
+      "confidence": 0.86,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.538,
+      "confidence": 0.819,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.498,
+      "confidence": 0.773,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM31_A_New_Dawn_Pt5.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Stayin’ Alive! Accomplish these Objectives in any order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        294.1,
+        312.7,
+        540.3,
+        558.9
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "5V",
+    "6V",
+    "7V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    294.1,
+    312.7,
+    540.3,
+    558.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.544,
+    "inset": 0.007
+  }
+}

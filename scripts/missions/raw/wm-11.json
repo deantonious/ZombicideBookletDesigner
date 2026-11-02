@@ -1,0 +1,147 @@
+{
+  "id": "wm-11",
+  "source": "wm",
+  "code": "WM11",
+  "title": "A Stupid Trick",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd edition"
+  ],
+  "intro": "Last Halloween, we built traps in this abandoned house, luring zombies to their doom in hilarious ways. Setting their pants on fire, coconuts dropped from heights, lighting fireworks up their... let’s just say we had lots of fun that week!\nThen, we started noticing a problem. An unusual number of crawling, mutilated walkers started appearing. These crawlers tend to blend in with corpse piles, making it hard to spot until it’s too late. Apparently, our bear traps don’t kill zombies. Their limbs just get stuck until they rot off. So, before this Halloween swings around, let’s clean up by removing the traps and killing these nasty things.",
+  "objectives": [
+    "Recover all Traps. Take all Objectives (see Special Rules).",
+    "Clean the Houses. There must be no Walkers in the buildings (other Zombie types are ignored).",
+    "Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Place the Blue and the Green Objectives randomly among the Objectives, facedown."
+    },
+    {
+      "title": "Recovering the traps",
+      "description": "Each Objective grants 5 Adrenaline Points (AP) to the Survivor who takes it."
+    },
+    {
+      "title": "The triggered traps",
+      "description": "The Red Objectives represent traps that have been triggered. Roll a die when a Survivor takes a Red Objective.\n- Odd result: Nothing happens. The Zombies are long gone.\n- Even result: Some Zombies are left! Place Walkers equal to the die’s result, laying them down to represent Crawlers. They cannot Move, but can still Attack. Their presence hinders Survivor Move Actions as usual."
+    },
+    {
+      "title": "These ones weren’t triggered... until now",
+      "description": "The Blue and the Green Objectives represent traps that haven’t been triggered by the Zombies. A Survivor taking a colored Objective earns 5 AP and triggers the luring mechanism, attracting Zombies! Immediately resolve a Spawn in each Spawn Zone. Then, resume the Survivor’s Turn."
+    },
+    {
+      "title": "Oh, I thought I lost this!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "3R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.824,
+      "confidence": 0.672,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.798,
+      "confidence": 0.649,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.819,
+      "confidence": 0.83,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.49,
+      "confidence": 0.662,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.775,
+      "confidence": 0.669,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.8,
+      "confidence": 0.707,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM11_A_Stupid_Trick.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Clean up the mess. Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        294.5,
+        396.9,
+        540.5,
+        765.2
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        295.2,
+        397.6,
+        539.8,
+        764.5
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "2R",
+    "3R",
+    "4R",
+    "5R",
+    "6R",
+    "7V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    294.5,
+    396.9,
+    540.5,
+    765.2
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.751,
+    "inset": 0.0
+  }
+}

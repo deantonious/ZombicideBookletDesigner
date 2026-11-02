@@ -1,0 +1,3690 @@
+[
+ {
+  "file": "t000.png",
+  "size": [
+   100,
+   50
+  ],
+  "count": 33,
+  "missions": [
+   "wm-01",
+   "wm-03",
+   "wm-04",
+   "wm-05"
+  ],
+  "labels": [
+   "Exit",
+   "Exit Zone",
+   "Exit Zone (placed after the"
+  ]
+ },
+ {
+  "file": "t001.png",
+  "size": [
+   83,
+   59
+  ],
+  "count": 46,
+  "missions": [
+   "wm-01",
+   "wm-02",
+   "wm-03",
+   "wm-04"
+  ],
+  "labels": [
+   "Epic Weapon Crates",
+   "Epic Weapon Runner Crates",
+   "Epic Weapon Secret Crates"
+  ]
+ },
+ {
+  "file": "t002.png",
+  "size": [
+   83,
+   59
+  ],
+  "count": 48,
+  "missions": [
+   "wm-01",
+   "wm-02",
+   "wm-03",
+   "wm-04"
+  ],
+  "labels": [
+   "1x",
+   "3x 1x Objectives",
+   "5x 1x Objectives"
+  ]
+ },
+ {
+  "file": "t003.png",
+  "size": [
+   119,
+   120
+  ],
+  "count": 1,
+  "missions": [
+   "wm-01"
+  ],
+  "labels": [
+   "Amy Starting Zone"
+  ]
+ },
+ {
+  "file": "t004.png",
+  "size": [
+   85,
+   85
+  ],
+  "count": 1,
+  "missions": [
+   "wm-01"
+  ],
+  "labels": [
+   "Amy Starting Zone"
+  ]
+ },
+ {
+  "file": "t005.png",
+  "size": [
+   99,
+   50
+  ],
+  "count": 62,
+  "missions": [
+   "wm-01",
+   "wm-01",
+   "wm-02",
+   "wm-03"
+  ],
+  "labels": [
+   "",
+   "1x",
+   "1x 2x"
+  ]
+ },
+ {
+  "file": "t006.png",
+  "size": [
+   131,
+   66
+  ],
+  "count": 2,
+  "missions": [
+   "wm-01",
+   "wm-40"
+  ],
+  "labels": [
+   "Muscle Car (cannot be driven)",
+   "Pimpmobile"
+  ]
+ },
+ {
+  "file": "t007.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 2,
+  "missions": [
+   "wm-01",
+   "wm-18"
+  ],
+  "labels": [
+   "Walkers"
+  ]
+ },
+ {
+  "file": "t008.png",
+  "size": [
+   77,
+   77
+  ],
+  "count": 1,
+  "missions": [
+   "wm-01"
+  ],
+  "labels": [
+   "Walkers"
+  ]
+ },
+ {
+  "file": "t009.png",
+  "size": [
+   99,
+   50
+  ],
+  "count": 25,
+  "missions": [
+   "wm-02",
+   "wm-03",
+   "wm-06",
+   "wm-07"
+  ],
+  "labels": [
+   "",
+   "1x Exit",
+   "2x"
+  ]
+ },
+ {
+  "file": "t010.png",
+  "size": [
+   82,
+   82
+  ],
+  "count": 2,
+  "missions": [
+   "wm-02",
+   "wm-16"
+  ],
+  "labels": [
+   "Abomination"
+  ]
+ },
+ {
+  "file": "t011.png",
+  "size": [
+   83,
+   59
+  ],
+  "count": 23,
+  "missions": [
+   "wm-02",
+   "wm-08",
+   "wm-13",
+   "wm-14"
+  ],
+  "labels": [
+   "",
+   "1x",
+   "3x 1x 1x Objectives (5xp)"
+  ]
+ },
+ {
+  "file": "t012.png",
+  "size": [
+   100,
+   50
+  ],
+  "count": 21,
+  "missions": [
+   "wm-02",
+   "wm-07",
+   "wm-08",
+   "wm-10"
+  ],
+  "labels": [
+   "",
+   "1x",
+   "Spawn Epic Zones"
+  ]
+ },
+ {
+  "file": "t013.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-03"
+  ],
+  "labels": [
+   "Walkers"
+  ]
+ },
+ {
+  "file": "t014.png",
+  "size": [
+   77,
+   77
+  ],
+  "count": 1,
+  "missions": [
+   "wm-03"
+  ],
+  "labels": [
+   "Walkers"
+  ]
+ },
+ {
+  "file": "t015.png",
+  "size": [
+   63,
+   57
+  ],
+  "count": 6,
+  "missions": [
+   "wm-03",
+   "wm-14",
+   "wm-14",
+   "wm-18"
+  ],
+  "labels": [
+   "Doors",
+   "Open Door",
+   "Open Doors x2"
+  ]
+ },
+ {
+  "file": "t016.png",
+  "size": [
+   63,
+   57
+  ],
+  "count": 28,
+  "missions": [
+   "wm-03",
+   "wm-04",
+   "wm-05",
+   "wm-06"
+  ],
+  "labels": [
+   "",
+   "1x",
+   "Closed"
+  ]
+ },
+ {
+  "file": "t017.png",
+  "size": [
+   120,
+   120
+  ],
+  "count": 1,
+  "missions": [
+   "wm-03"
+  ],
+  "labels": [
+   "Doug Starting Zone"
+  ]
+ },
+ {
+  "file": "t018.png",
+  "size": [
+   84,
+   76
+  ],
+  "count": 1,
+  "missions": [
+   "wm-03"
+  ],
+  "labels": [
+   "Doug Starting Zone"
+  ]
+ },
+ {
+  "file": "t019.png",
+  "size": [
+   99,
+   50
+  ],
+  "count": 19,
+  "missions": [
+   "wm-06",
+   "wm-07",
+   "wm-08",
+   "wm-12"
+  ],
+  "labels": [
+   "",
+   "1x",
+   "4x"
+  ]
+ },
+ {
+  "file": "t020.png",
+  "size": [
+   63,
+   57
+  ],
+  "count": 20,
+  "missions": [
+   "wm-06",
+   "wm-06",
+   "wm-08",
+   "wm-08"
+  ],
+  "labels": [
+   "",
+   "Closed Door",
+   "Closed Doors"
+  ]
+ },
+ {
+  "file": "t021.png",
+  "size": [
+   77,
+   153
+  ],
+  "count": 1,
+  "missions": [
+   "wm-06"
+  ],
+  "labels": [
+   "Police Car (can be driven)"
+  ]
+ },
+ {
+  "file": "t022.png",
+  "size": [
+   153,
+   77
+  ],
+  "count": 5,
+  "missions": [
+   "wm-07",
+   "wm-08",
+   "wm-10",
+   "wm-13"
+  ],
+  "labels": [
+   "Police Car",
+   "Police Car (can be driven with",
+   "Police Car (can be driven)"
+  ]
+ },
+ {
+  "file": "t023.png",
+  "size": [
+   153,
+   77
+  ],
+  "count": 8,
+  "missions": [
+   "wm-08",
+   "wm-12",
+   "wm-18",
+   "wm-21"
+  ],
+  "labels": [
+   "Muscle Car",
+   "Muscle car Zone (can\u2019t be driven)",
+   "Pimpmobile"
+  ]
+ },
+ {
+  "file": "t024.png",
+  "size": [
+   82,
+   59
+  ],
+  "count": 18,
+  "missions": [
+   "wm-08",
+   "wm-13",
+   "wm-17",
+   "wm-23"
+  ],
+  "labels": [
+   "",
+   "(Special)",
+   "1x"
+  ]
+ },
+ {
+  "file": "t025.png",
+  "size": [
+   97,
+   100
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "Exit Zone"
+  ]
+ },
+ {
+  "file": "t026.png",
+  "size": [
+   191,
+   99
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "doors. All Zombies standing start of their activation, and",
+   "the game: take the Green Objective."
+  ]
+ },
+ {
+  "file": "t027.png",
+  "size": [
+   191,
+   100
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "Zone at the end of their Turn in it."
+  ]
+ },
+ {
+  "file": "t028.png",
+  "size": [
+   97,
+   100
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t029.png",
+  "size": [
+   191,
+   197
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t030.png",
+  "size": [
+   97,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t031.png",
+  "size": [
+   106,
+   24
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "are my friends?"
+  ]
+ },
+ {
+  "file": "t032.png",
+  "size": [
+   102,
+   26
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t033.png",
+  "size": [
+   146,
+   56
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t034.png",
+  "size": [
+   166,
+   176
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t035.png",
+  "size": [
+   182,
+   187
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t036.png",
+  "size": [
+   183,
+   95
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "5R 5R 8R 8R"
+  ]
+ },
+ {
+  "file": "t037.png",
+  "size": [
+   92,
+   94
+  ],
+  "count": 3,
+  "missions": [
+   "wm-10",
+   "wm-17",
+   "wm-17"
+  ],
+  "labels": [
+   "",
+   "2R 2R 2R"
+  ]
+ },
+ {
+  "file": "t038.png",
+  "size": [
+   163,
+   24
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "Where are my friends?"
+  ]
+ },
+ {
+  "file": "t039.png",
+  "size": [
+   194,
+   180
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-17"
+  ],
+  "labels": [
+   "",
+   "choice. The"
+  ]
+ },
+ {
+  "file": "t040.png",
+  "size": [
+   99,
+   91
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "and Blue Objectives"
+  ]
+ },
+ {
+  "file": "t041.png",
+  "size": [
+   86,
+   68
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "Objective is taken."
+  ]
+ },
+ {
+  "file": "t042.png",
+  "size": [
+   68,
+   58
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "cops. Zombies"
+  ]
+ },
+ {
+  "file": "t043.png",
+  "size": [
+   42,
+   26
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "start of the game. Objective is taken."
+  ]
+ },
+ {
+  "file": "t044.png",
+  "size": [
+   99,
+   201
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t045.png",
+  "size": [
+   41,
+   26
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "the"
+  ]
+ },
+ {
+  "file": "t046.png",
+  "size": [
+   175,
+   162
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t047.png",
+  "size": [
+   183,
+   199
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "Where are my friends? order to win the game:"
+  ]
+ },
+ {
+  "file": "t048.png",
+  "size": [
+   184,
+   199
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "my friends? Accomplish h the game:"
+  ]
+ },
+ {
+  "file": "t049.png",
+  "size": [
+   184,
+   199
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "Accomplish h the the Object Objectives cti in"
+  ]
+ },
+ {
+  "file": "t050.png",
+  "size": [
+   133,
+   77
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t051.png",
+  "size": [
+   112,
+   24
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "Material al needed: needed: Zombicide: Zombicide: Z"
+  ]
+ },
+ {
+  "file": "t052.png",
+  "size": [
+   114,
+   27
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "Material al needed: needed: Zombicide: Zombicide: Z"
+  ]
+ },
+ {
+  "file": "t053.png",
+  "size": [
+   97,
+   24
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "are my friends?"
+  ]
+ },
+ {
+  "file": "t054.png",
+  "size": [
+   25,
+   25
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t055.png",
+  "size": [
+   136,
+   25
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "Objective."
+  ]
+ },
+ {
+  "file": "t056.png",
+  "size": [
+   207,
+   189
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "OBJECTIVES CTIVES IVES"
+  ]
+ },
+ {
+  "file": "t057.png",
+  "size": [
+   189,
+   116
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "Accomplish h the the Object Objectives cti"
+  ]
+ },
+ {
+  "file": "t058.png",
+  "size": [
+   77,
+   86
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   "2R 2R 2R 1R"
+  ]
+ },
+ {
+  "file": "t059.png",
+  "size": [
+   77,
+   156
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t060.png",
+  "size": [
+   60,
+   113
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t061.png",
+  "size": [
+   77,
+   140
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t062.png",
+  "size": [
+   48,
+   27
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "2R 2R 2R 1R"
+  ]
+ },
+ {
+  "file": "t063.png",
+  "size": [
+   35,
+   27
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "2R 2R 2R 1R"
+  ]
+ },
+ {
+  "file": "t064.png",
+  "size": [
+   47,
+   27
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   "2R 2R 2R 1R"
+  ]
+ },
+ {
+  "file": "t065.png",
+  "size": [
+   32,
+   26
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t066.png",
+  "size": [
+   27,
+   26
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t067.png",
+  "size": [
+   38,
+   26
+  ],
+  "count": 2,
+  "missions": [
+   "wm-10",
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t068.png",
+  "size": [
+   101,
+   51
+  ],
+  "count": 1,
+  "missions": [
+   "wm-10"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t069.png",
+  "size": [
+   31,
+   51
+  ],
+  "count": 1,
+  "missions": [
+   "wm-15"
+  ],
+  "labels": [
+   "Runners"
+  ]
+ },
+ {
+  "file": "t070.png",
+  "size": [
+   39,
+   56
+  ],
+  "count": 1,
+  "missions": [
+   "wm-15"
+  ],
+  "labels": [
+   "Abomination"
+  ]
+ },
+ {
+  "file": "t071.png",
+  "size": [
+   192,
+   101
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "usual. spawn Zombies. If this tile\u2019s"
+  ]
+ },
+ {
+  "file": "t072.png",
+  "size": [
+   97,
+   100
+  ],
+  "count": 2,
+  "missions": [
+   "wm-17",
+   "wm-17"
+  ],
+  "labels": [
+   "",
+   "the second Red that Zone."
+  ]
+ },
+ {
+  "file": "t073.png",
+  "size": [
+   97,
+   197
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "Elle may then reorganize Equipment deck"
+  ]
+ },
+ {
+  "file": "t074.png",
+  "size": [
+   96,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "chooses). Elle may then Shuffle the Equipment"
+  ]
+ },
+ {
+  "file": "t075.png",
+  "size": [
+   191,
+   100
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t076.png",
+  "size": [
+   97,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t077.png",
+  "size": [
+   192,
+   98
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "\u2022 Friends forever. When the Kid Survivor in that"
+  ]
+ },
+ {
+  "file": "t078.png",
+  "size": [
+   97,
+   98
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "the Green Objective that Zone. They are"
+  ]
+ },
+ {
+  "file": "t079.png",
+  "size": [
+   191,
+   98
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "with Elle and the Companion. Zone at the end of their"
+  ]
+ },
+ {
+  "file": "t080.png",
+  "size": [
+   97,
+   98
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t081.png",
+  "size": [
+   192,
+   194
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t082.png",
+  "size": [
+   109,
+   24
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "is a solo Mission,"
+  ]
+ },
+ {
+  "file": "t083.png",
+  "size": [
+   94,
+   94
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t084.png",
+  "size": [
+   199,
+   24
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "This is a solo Mission,"
+  ]
+ },
+ {
+  "file": "t085.png",
+  "size": [
+   64,
+   44
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t086.png",
+  "size": [
+   99,
+   91
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "card, and set them Mission."
+  ]
+ },
+ {
+  "file": "t087.png",
+  "size": [
+   86,
+   68
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "Friends forever. When"
+  ]
+ },
+ {
+  "file": "t088.png",
+  "size": [
+   68,
+   58
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "forever. When Survivor in that"
+  ]
+ },
+ {
+  "file": "t089.png",
+  "size": [
+   42,
+   26
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "taken, place the"
+  ]
+ },
+ {
+  "file": "t090.png",
+  "size": [
+   195,
+   101
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "Zone"
+  ]
+ },
+ {
+  "file": "t091.png",
+  "size": [
+   195,
+   101
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t092.png",
+  "size": [
+   91,
+   154
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "a solo Mission,"
+  ]
+ },
+ {
+  "file": "t093.png",
+  "size": [
+   92,
+   154
+  ],
+  "count": 2,
+  "missions": [
+   "wm-17",
+   "wm-17"
+  ],
+  "labels": [
+   "played with Elle."
+  ]
+ },
+ {
+  "file": "t094.png",
+  "size": [
+   92,
+   77
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "Mission, played with"
+  ]
+ },
+ {
+  "file": "t095.png",
+  "size": [
+   91,
+   77
+  ],
+  "count": 2,
+  "missions": [
+   "wm-17",
+   "wm-17"
+  ],
+  "labels": [
+   "with Elle. Accomplish"
+  ]
+ },
+ {
+  "file": "t096.png",
+  "size": [
+   46,
+   118
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t097.png",
+  "size": [
+   182,
+   79
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t098.png",
+  "size": [
+   91,
+   156
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t099.png",
+  "size": [
+   182,
+   79
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t100.png",
+  "size": [
+   182,
+   79
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "a solo Mission, played with"
+  ]
+ },
+ {
+  "file": "t101.png",
+  "size": [
+   180,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t102.png",
+  "size": [
+   181,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t103.png",
+  "size": [
+   180,
+   94
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t104.png",
+  "size": [
+   181,
+   94
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t105.png",
+  "size": [
+   180,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   "OBJECTIVES VES"
+  ]
+ },
+ {
+  "file": "t106.png",
+  "size": [
+   181,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-17"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t107.png",
+  "size": [
+   77,
+   77
+  ],
+  "count": 1,
+  "missions": [
+   "wm-18"
+  ],
+  "labels": [
+   "Walkers"
+  ]
+ },
+ {
+  "file": "t108.png",
+  "size": [
+   63,
+   57
+  ],
+  "count": 4,
+  "missions": [
+   "wm-20",
+   "wm-21",
+   "wm-31",
+   "wm-33"
+  ],
+  "labels": [
+   "1x Closed Doors",
+   "Closed Doors",
+   "Closed x6 Door"
+  ]
+ },
+ {
+  "file": "t109.png",
+  "size": [
+   30,
+   30
+  ],
+  "count": 2,
+  "missions": [
+   "wm-23",
+   "wm-23"
+  ],
+  "labels": [
+   "Bathtub Zone",
+   "Meat grinder Zone"
+  ]
+ },
+ {
+  "file": "t110.png",
+  "size": [
+   51,
+   51
+  ],
+  "count": 1,
+  "missions": [
+   "wm-27"
+  ],
+  "labels": [
+   "Shooter Walkers"
+  ]
+ },
+ {
+  "file": "t111.png",
+  "size": [
+   51,
+   51
+  ],
+  "count": 1,
+  "missions": [
+   "wm-27"
+  ],
+  "labels": [
+   "Elite Soldier"
+  ]
+ },
+ {
+  "file": "t112.png",
+  "size": [
+   51,
+   51
+  ],
+  "count": 1,
+  "missions": [
+   "wm-28"
+  ],
+  "labels": [
+   "Secret Agent Companions"
+  ]
+ },
+ {
+  "file": "t113.png",
+  "size": [
+   51,
+   51
+  ],
+  "count": 1,
+  "missions": [
+   "wm-28"
+  ],
+  "labels": [
+   "Secret Agent Companions"
+  ]
+ },
+ {
+  "file": "t114.png",
+  "size": [
+   47,
+   47
+  ],
+  "count": 4,
+  "missions": [
+   "wm-28",
+   "wm-28",
+   "wm-31",
+   "wm-32"
+  ],
+  "labels": [
+   "",
+   "Numbered Exit Zones",
+   "Numbered Zones"
+  ]
+ },
+ {
+  "file": "t115.png",
+  "size": [
+   46,
+   47
+  ],
+  "count": 3,
+  "missions": [
+   "wm-28",
+   "wm-31",
+   "wm-32"
+  ],
+  "labels": [
+   "",
+   "Numbered Exit Zones",
+   "Numbered Zones"
+  ]
+ },
+ {
+  "file": "t116.png",
+  "size": [
+   47,
+   46
+  ],
+  "count": 4,
+  "missions": [
+   "wm-28",
+   "wm-29",
+   "wm-31",
+   "wm-32"
+  ],
+  "labels": [
+   "",
+   "Numbered Zones"
+  ]
+ },
+ {
+  "file": "t117.png",
+  "size": [
+   63,
+   57
+  ],
+  "count": 1,
+  "missions": [
+   "wm-29"
+  ],
+  "labels": [
+   "Closed Doors"
+  ]
+ },
+ {
+  "file": "t118.png",
+  "size": [
+   126,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   "Weapon Runner x4"
+  ]
+ },
+ {
+  "file": "t119.png",
+  "size": [
+   126,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   "Walker x8 Zone"
+  ]
+ },
+ {
+  "file": "t120.png",
+  "size": [
+   108,
+   81
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t121.png",
+  "size": [
+   96,
+   173
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t122.png",
+  "size": [
+   107,
+   81
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   "x4 Map"
+  ]
+ },
+ {
+  "file": "t123.png",
+  "size": [
+   97,
+   172
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t124.png",
+  "size": [
+   108,
+   81
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t125.png",
+  "size": [
+   96,
+   182
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t126.png",
+  "size": [
+   108,
+   81
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t127.png",
+  "size": [
+   96,
+   182
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t128.png",
+  "size": [
+   108,
+   81
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t129.png",
+  "size": [
+   96,
+   182
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t130.png",
+  "size": [
+   107,
+   81
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   "\u201d"
+  ]
+ },
+ {
+  "file": "t131.png",
+  "size": [
+   97,
+   183
+  ],
+  "count": 1,
+  "missions": [
+   "wm-30"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t132.png",
+  "size": [
+   52,
+   52
+  ],
+  "count": 2,
+  "missions": [
+   "wm-31",
+   "wm-32"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t133.png",
+  "size": [
+   63,
+   56
+  ],
+  "count": 1,
+  "missions": [
+   "wm-32"
+  ],
+  "labels": [
+   "Open Doors"
+  ]
+ },
+ {
+  "file": "t134.png",
+  "size": [
+   63,
+   57
+  ],
+  "count": 1,
+  "missions": [
+   "wm-32"
+  ],
+  "labels": [
+   "Open Doors"
+  ]
+ },
+ {
+  "file": "t135.png",
+  "size": [
+   52,
+   53
+  ],
+  "count": 2,
+  "missions": [
+   "wm-32",
+   "wm-32"
+  ],
+  "labels": [
+   "Numbered Zones"
+  ]
+ },
+ {
+  "file": "t136.png",
+  "size": [
+   83,
+   82
+  ],
+  "count": 1,
+  "missions": [
+   "wm-32"
+  ],
+  "labels": [
+   "Runner x2"
+  ]
+ },
+ {
+  "file": "t137.png",
+  "size": [
+   82,
+   82
+  ],
+  "count": 1,
+  "missions": [
+   "wm-32"
+  ],
+  "labels": [
+   "Walker x10"
+  ]
+ },
+ {
+  "file": "t138.png",
+  "size": [
+   82,
+   82
+  ],
+  "count": 1,
+  "missions": [
+   "wm-32"
+  ],
+  "labels": [
+   "Brute x3"
+  ]
+ },
+ {
+  "file": "t139.png",
+  "size": [
+   161,
+   199
+  ],
+  "count": 1,
+  "missions": [
+   "wm-32"
+  ],
+  "labels": [
+   "Epic Weapon Zone Crates"
+  ]
+ },
+ {
+  "file": "t140.png",
+  "size": [
+   116,
+   116
+  ],
+  "count": 2,
+  "missions": [
+   "wm-32",
+   "wm-38"
+  ],
+  "labels": [
+   "Highlighted Zone",
+   "Yellow Highlighted"
+  ]
+ },
+ {
+  "file": "t141.png",
+  "size": [
+   179,
+   180
+  ],
+  "count": 2,
+  "missions": [
+   "wm-32",
+   "wm-38"
+  ],
+  "labels": [
+   "",
+   "Highlighted Zone"
+  ]
+ },
+ {
+  "file": "t142.png",
+  "size": [
+   53,
+   46
+  ],
+  "count": 3,
+  "missions": [
+   "wm-33",
+   "wm-33",
+   "wm-33"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t143.png",
+  "size": [
+   198,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Police Car (can be driven)"
+  ]
+ },
+ {
+  "file": "t144.png",
+  "size": [
+   93,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Bunny G"
+  ]
+ },
+ {
+  "file": "t145.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Bunny G"
+  ]
+ },
+ {
+  "file": "t146.png",
+  "size": [
+   85,
+   34
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Bunny G"
+  ]
+ },
+ {
+  "file": "t147.png",
+  "size": [
+   93,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Odin"
+  ]
+ },
+ {
+  "file": "t148.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Odin"
+  ]
+ },
+ {
+  "file": "t149.png",
+  "size": [
+   59,
+   34
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Odin"
+  ]
+ },
+ {
+  "file": "t150.png",
+  "size": [
+   93,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Lou"
+  ]
+ },
+ {
+  "file": "t151.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Lou"
+  ]
+ },
+ {
+  "file": "t152.png",
+  "size": [
+   56,
+   34
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Lou"
+  ]
+ },
+ {
+  "file": "t153.png",
+  "size": [
+   93,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Ostara"
+  ]
+ },
+ {
+  "file": "t154.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Ostara"
+  ]
+ },
+ {
+  "file": "t155.png",
+  "size": [
+   77,
+   34
+  ],
+  "count": 1,
+  "missions": [
+   "wm-34"
+  ],
+  "labels": [
+   "Ostara"
+  ]
+ },
+ {
+  "file": "t156.png",
+  "size": [
+   93,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "x1 Walker x1"
+  ]
+ },
+ {
+  "file": "t157.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "x1 Walker x1"
+  ]
+ },
+ {
+  "file": "t158.png",
+  "size": [
+   78,
+   76
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "Walker x1"
+  ]
+ },
+ {
+  "file": "t159.png",
+  "size": [
+   93,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "x1 Brute x1"
+  ]
+ },
+ {
+  "file": "t160.png",
+  "size": [
+   83,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "x1 Brute x1"
+  ]
+ },
+ {
+  "file": "t161.png",
+  "size": [
+   78,
+   64
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "x1 Brute x1"
+  ]
+ },
+ {
+  "file": "t162.png",
+  "size": [
+   93,
+   93
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "Runner x1"
+  ]
+ },
+ {
+  "file": "t163.png",
+  "size": [
+   84,
+   84
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "Runner x1"
+  ]
+ },
+ {
+  "file": "t164.png",
+  "size": [
+   78,
+   78
+  ],
+  "count": 1,
+  "missions": [
+   "wm-35"
+  ],
+  "labels": [
+   "Runner x1"
+  ]
+ },
+ {
+  "file": "t165.png",
+  "size": [
+   83,
+   82
+  ],
+  "count": 1,
+  "missions": [
+   "wm-38"
+  ],
+  "labels": [
+   "Clown Walker"
+  ]
+ },
+ {
+  "file": "t166.png",
+  "size": [
+   59,
+   58
+  ],
+  "count": 1,
+  "missions": [
+   "wm-38"
+  ],
+  "labels": [
+   "Clown Walker"
+  ]
+ },
+ {
+  "file": "t167.png",
+  "size": [
+   57,
+   57
+  ],
+  "count": 2,
+  "missions": [
+   "wm-38",
+   "wm-46"
+  ],
+  "labels": [
+   "Suprise Spawn"
+  ]
+ },
+ {
+  "file": "t168.png",
+  "size": [
+   100,
+   50
+  ],
+  "count": 1,
+  "missions": [
+   "wm-38"
+  ],
+  "labels": [
+   "Gate"
+  ]
+ },
+ {
+  "file": "t169.png",
+  "size": [
+   198,
+   100
+  ],
+  "count": 1,
+  "missions": [
+   "wm-39"
+  ],
+  "labels": [
+   "Opala Car (cannot be driven)"
+  ]
+ },
+ {
+  "file": "t170.png",
+  "size": [
+   104,
+   104
+  ],
+  "count": 1,
+  "missions": [
+   "wm-39"
+  ],
+  "labels": [
+   "Brute (King Momo)"
+  ]
+ },
+ {
+  "file": "t171.png",
+  "size": [
+   78,
+   69
+  ],
+  "count": 1,
+  "missions": [
+   "wm-39"
+  ],
+  "labels": [
+   "Brute (King Momo)"
+  ]
+ },
+ {
+  "file": "t172.png",
+  "size": [
+   121,
+   121
+  ],
+  "count": 1,
+  "missions": [
+   "wm-42"
+  ],
+  "labels": [
+   "Brute with the Survivor"
+  ]
+ },
+ {
+  "file": "t173.png",
+  "size": [
+   79,
+   73
+  ],
+  "count": 2,
+  "missions": [
+   "wm-42",
+   "wm-44"
+  ],
+  "labels": [
+   "Brute",
+   "Brute with the Survivor"
+  ]
+ },
+ {
+  "file": "t174.png",
+  "size": [
+   104,
+   103
+  ],
+  "count": 3,
+  "missions": [
+   "wm-42",
+   "wm-44",
+   "wm-51"
+  ],
+  "labels": [
+   "Walkers",
+   "Walkers with color"
+  ]
+ },
+ {
+  "file": "t175.png",
+  "size": [
+   78,
+   73
+  ],
+  "count": 12,
+  "missions": [
+   "wm-42",
+   "wm-44",
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   "",
+   "Walkers",
+   "Walkers Zombie"
+  ]
+ },
+ {
+  "file": "t176.png",
+  "size": [
+   121,
+   121
+  ],
+  "count": 1,
+  "missions": [
+   "wm-42"
+  ],
+  "labels": [
+   "Runner with the Survivor"
+  ]
+ },
+ {
+  "file": "t177.png",
+  "size": [
+   78,
+   79
+  ],
+  "count": 3,
+  "missions": [
+   "wm-42",
+   "wm-44",
+   "wm-51"
+  ],
+  "labels": [
+   "Runner with the Survivor",
+   "Runners"
+  ]
+ },
+ {
+  "file": "t178.png",
+  "size": [
+   104,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-43"
+  ],
+  "labels": [
+   "Closed Doors Zone"
+  ]
+ },
+ {
+  "file": "t179.png",
+  "size": [
+   57,
+   52
+  ],
+  "count": 5,
+  "missions": [
+   "wm-43",
+   "wm-44",
+   "wm-45",
+   "wm-47"
+  ],
+  "labels": [
+   "1x 1x Closed",
+   "4x 1x Closed",
+   "5x 1x Closed"
+  ]
+ },
+ {
+  "file": "t180.png",
+  "size": [
+   104,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-43"
+  ],
+  "labels": [
+   "Closed Doors"
+  ]
+ },
+ {
+  "file": "t181.png",
+  "size": [
+   58,
+   52
+  ],
+  "count": 6,
+  "missions": [
+   "wm-43",
+   "wm-43",
+   "wm-44",
+   "wm-44"
+  ],
+  "labels": [
+   "1x 1x 1x Closed Doors",
+   "1x 1x Doors",
+   "1x 1x Doors (placed"
+  ]
+ },
+ {
+  "file": "t182.png",
+  "size": [
+   104,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-43"
+  ],
+  "labels": [
+   "Closed Doors (placed Feast"
+  ]
+ },
+ {
+  "file": "t183.png",
+  "size": [
+   157,
+   113
+  ],
+  "count": 1,
+  "missions": [
+   "wm-43"
+  ],
+  "labels": [
+   "Kitchen Zone"
+  ]
+ },
+ {
+  "file": "t184.png",
+  "size": [
+   131,
+   104
+  ],
+  "count": 1,
+  "missions": [
+   "wm-43"
+  ],
+  "labels": [
+   "Kitchen Zone"
+  ]
+ },
+ {
+  "file": "t185.png",
+  "size": [
+   194,
+   167
+  ],
+  "count": 1,
+  "missions": [
+   "wm-43"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t186.png",
+  "size": [
+   104,
+   103
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Brute"
+  ]
+ },
+ {
+  "file": "t187.png",
+  "size": [
+   104,
+   103
+  ],
+  "count": 2,
+  "missions": [
+   "wm-44",
+   "wm-51"
+  ],
+  "labels": [
+   "Runners"
+  ]
+ },
+ {
+  "file": "t188.png",
+  "size": [
+   151,
+   205
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Equipment Epic Card"
+  ]
+ },
+ {
+  "file": "t189.png",
+  "size": [
+   151,
+   214
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Card"
+  ]
+ },
+ {
+  "file": "t190.png",
+  "size": [
+   99,
+   83
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "You may re-roll all Attacks with weapons once. The new result takes the place of the previous one. May be used in the Backpack."
+  ]
+ },
+ {
+  "file": "t191.png",
+  "size": [
+   149,
+   79
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Card"
+  ]
+ },
+ {
+  "file": "t192.png",
+  "size": [
+   150,
+   205
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Epic Weapon Card"
+  ]
+ },
+ {
+  "file": "t193.png",
+  "size": [
+   150,
+   214
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Card"
+  ]
+ },
+ {
+  "file": "t194.png",
+  "size": [
+   135,
+   126
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "1-4 2 3+ 2 one. Sniper. Epic Weapon"
+  ]
+ },
+ {
+  "file": "t195.png",
+  "size": [
+   148,
+   59
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Card"
+  ]
+ },
+ {
+  "file": "t196.png",
+  "size": [
+   23,
+   33
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Sniper. Epic Weapon Card"
+  ]
+ },
+ {
+  "file": "t197.png",
+  "size": [
+   26,
+   34
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Sniper. Epic Weapon Card"
+  ]
+ },
+ {
+  "file": "t198.png",
+  "size": [
+   23,
+   32
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Sniper. Epic Weapon Card"
+  ]
+ },
+ {
+  "file": "t199.png",
+  "size": [
+   26,
+   35
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Sniper. Epic Weapon Card"
+  ]
+ },
+ {
+  "file": "t200.png",
+  "size": [
+   24,
+   33
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Sniper. Epic Weapon Card"
+  ]
+ },
+ {
+  "file": "t201.png",
+  "size": [
+   27,
+   36
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "Sniper. Epic Weapon Card"
+  ]
+ },
+ {
+  "file": "t202.png",
+  "size": [
+   41,
+   24
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "1-4 2 3+ 2 Sniper."
+  ]
+ },
+ {
+  "file": "t203.png",
+  "size": [
+   24,
+   23
+  ],
+  "count": 1,
+  "missions": [
+   "wm-44"
+  ],
+  "labels": [
+   "1-4 2 3+ 2 Sniper."
+  ]
+ },
+ {
+  "file": "t204.png",
+  "size": [
+   104,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-45"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t205.png",
+  "size": [
+   104,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-45"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t206.png",
+  "size": [
+   57,
+   52
+  ],
+  "count": 1,
+  "missions": [
+   "wm-45"
+  ],
+  "labels": [
+   "Opened Doors"
+  ]
+ },
+ {
+  "file": "t207.png",
+  "size": [
+   184,
+   150
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t208.png",
+  "size": [
+   117,
+   84
+  ],
+  "count": 8,
+  "missions": [
+   "wm-47",
+   "wm-47",
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t209.png",
+  "size": [
+   142,
+   131
+  ],
+  "count": 4,
+  "missions": [
+   "wm-47",
+   "wm-47",
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t210.png",
+  "size": [
+   185,
+   150
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t211.png",
+  "size": [
+   142,
+   131
+  ],
+  "count": 4,
+  "missions": [
+   "wm-47",
+   "wm-47",
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t212.png",
+  "size": [
+   151,
+   126
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   "Walkers Zombie Antoinette"
+  ]
+ },
+ {
+  "file": "t213.png",
+  "size": [
+   71,
+   72
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   "Trapdoors"
+  ]
+ },
+ {
+  "file": "t214.png",
+  "size": [
+   99,
+   99
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   "Guillotine Token"
+  ]
+ },
+ {
+  "file": "t215.png",
+  "size": [
+   82,
+   82
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   "Exploration Tokens"
+  ]
+ },
+ {
+  "file": "t216.png",
+  "size": [
+   151,
+   165
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t217.png",
+  "size": [
+   80,
+   80
+  ],
+  "count": 6,
+  "missions": [
+   "wm-47",
+   "wm-47",
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t218.png",
+  "size": [
+   128,
+   145
+  ],
+  "count": 4,
+  "missions": [
+   "wm-47",
+   "wm-47",
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t219.png",
+  "size": [
+   151,
+   165
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t220.png",
+  "size": [
+   151,
+   165
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t221.png",
+  "size": [
+   128,
+   145
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t222.png",
+  "size": [
+   139,
+   138
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t223.png",
+  "size": [
+   184,
+   201
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t224.png",
+  "size": [
+   207,
+   223
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t225.png",
+  "size": [
+   137,
+   137
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t226.png",
+  "size": [
+   184,
+   201
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t227.png",
+  "size": [
+   139,
+   116
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t228.png",
+  "size": [
+   140,
+   117
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t229.png",
+  "size": [
+   140,
+   116
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t230.png",
+  "size": [
+   140,
+   116
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t231.png",
+  "size": [
+   140,
+   116
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t232.png",
+  "size": [
+   140,
+   117
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t233.png",
+  "size": [
+   140,
+   116
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t234.png",
+  "size": [
+   140,
+   116
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t235.png",
+  "size": [
+   140,
+   115
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t236.png",
+  "size": [
+   67,
+   66
+  ],
+  "count": 2,
+  "missions": [
+   "wm-47",
+   "wm-47"
+  ],
+  "labels": [
+   "",
+   "Zombie Marie Antoinette"
+  ]
+ },
+ {
+  "file": "t237.png",
+  "size": [
+   151,
+   126
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   "Walkers Zombie Marie Antoinette"
+  ]
+ },
+ {
+  "file": "t238.png",
+  "size": [
+   125,
+   133
+  ],
+  "count": 1,
+  "missions": [
+   "wm-47"
+  ],
+  "labels": [
+   ""
+  ]
+ },
+ {
+  "file": "t239.png",
+  "size": [
+   124,
+   63
+  ],
+  "count": 1,
+  "missions": [
+   "wm-50"
+  ],
+  "labels": [
+   "Spawn Zones"
+  ]
+ },
+ {
+  "file": "t240.png",
+  "size": [
+   97,
+   97
+  ],
+  "count": 1,
+  "missions": [
+   "wm-50"
+  ],
+  "labels": [
+   "Worker (Green"
+  ]
+ },
+ {
+  "file": "t241.png",
+  "size": [
+   97,
+   97
+  ],
+  "count": 1,
+  "missions": [
+   "wm-50"
+  ],
+  "labels": [
+   "The Doll (Green Light)"
+  ]
+ },
+ {
+  "file": "t242.png",
+  "size": [
+   76,
+   69
+  ],
+  "count": 1,
+  "missions": [
+   "wm-50"
+  ],
+  "labels": [
+   "4x"
+  ]
+ },
+ {
+  "file": "t243.png",
+  "size": [
+   83,
+   59
+  ],
+  "count": 1,
+  "missions": [
+   "wm-50"
+  ],
+  "labels": [
+   "5x 1x Objectives"
+  ]
+ },
+ {
+  "file": "t244.png",
+  "size": [
+   98,
+   88
+  ],
+  "count": 1,
+  "missions": [
+   "wm-51"
+  ],
+  "labels": [
+   "Noise tokens 2x"
+  ]
+ },
+ {
+  "file": "t245.png",
+  "size": [
+   104,
+   103
+  ],
+  "count": 1,
+  "missions": [
+   "wm-52"
+  ],
+  "labels": [
+   "Chupacabra Abomination"
+  ]
+ },
+ {
+  "file": "t246.png",
+  "size": [
+   68,
+   78
+  ],
+  "count": 1,
+  "missions": [
+   "wm-52"
+  ],
+  "labels": [
+   "Chupacabra Abomination"
+  ]
+ },
+ {
+  "file": "t247.png",
+  "size": [
+   161,
+   113
+  ],
+  "count": 4,
+  "missions": [
+   "wm-52",
+   "wm-52",
+   "wm-52",
+   "wm-52"
+  ],
+  "labels": [
+   "Sector A",
+   "Sector B",
+   "Sector C"
+  ]
+ },
+ {
+  "file": "t248.png",
+  "size": [
+   131,
+   104
+  ],
+  "count": 4,
+  "missions": [
+   "wm-52",
+   "wm-52",
+   "wm-52",
+   "wm-52"
+  ],
+  "labels": [
+   "Sector A",
+   "Sector B",
+   "Sector C"
+  ]
+ },
+ {
+  "file": "t249.png",
+  "size": [
+   194,
+   167
+  ],
+  "count": 4,
+  "missions": [
+   "wm-52",
+   "wm-52",
+   "wm-52",
+   "wm-52"
+  ],
+  "labels": [
+   ""
+  ]
+ }
+]

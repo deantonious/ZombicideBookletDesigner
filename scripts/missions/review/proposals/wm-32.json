@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-32",
+ "title": "A New Dawn - Part VI",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "AI pass (phase 4): looked at work/wm-32/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nLayout and rotations kept: 1R 270, 9V 0, 3V 270, 2R 180, 7V 180, 4V 270 (inner-cell correlations 0.32/0.41/0.76/0.35/0.38/0.69). The two flagged tiles (2R, 7V) score low because the sector numbers, spawn markers and zombies cover them; 7V 180 (0.38) vs 7R 90 (0.30) is the one real ambiguity - check the plaza building in the overlay. The numbered squares 1-6 and the dashed start area are markers, not catalog tokens.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "3V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-5",
+   "tileName": "7V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-6",
+   "tileName": "4V",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 63.6,
+   "y": 77.5,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-Blue",
+   "x": 127.9,
+   "y": 10.6,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128,
+   "y": 128,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 278.7,
+   "y": 204,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Red",
+   "x": 321.2,
+   "y": 116,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 63.5,
+   "y": 204,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-Red",
+   "x": 147.7,
+   "y": 204.8,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Red",
+   "x": 235.9,
+   "y": 77.2,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Spawn-Green",
+   "x": 255.5,
+   "y": 242.8,
+   "rotation": 180,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Open-Red",
+   "x": 266.8,
+   "y": 222.2,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Door-Open-Red",
+   "x": 111.9,
+   "y": 34.8,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Door-Open_Green",
+   "x": 173.5,
+   "y": 142.8,
+   "rotation": 0,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Door-Open-Blue",
+   "x": 173.5,
+   "y": 112.9,
+   "rotation": 0,
+   "confidence": 0.91
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 256
+  }
+ ]
+}

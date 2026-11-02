@@ -1,0 +1,295 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-rue-morgue-1V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Rue Morgue hospital (no street): top wards NW (x 0-0.35), N (0.35-0.67), NE (0.67-1) above the orange corridor (y 0.37-0.65 plus the leg x 0.4-0.67 down to the bottom edge, kind corridor), bottom wards SW and SE. Corridor and wards reach the tile edges. Doors are guesses from wall gaps. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "room-NW",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.37],
+    [0.35, 0.37],
+    [0.35, 0.0],
+    [0.0, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-N",
+   "kind": "room",
+   "poly": [
+    [0.35, 0.37],
+    [0.67, 0.37],
+    [0.67, 0.0],
+    [0.35, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-NE",
+   "kind": "room",
+   "poly": [
+    [0.67, 0.37],
+    [1.0, 0.37],
+    [1.0, 0.0],
+    [0.67, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-SW",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.65],
+    [0.0, 1.0],
+    [0.4, 1.0],
+    [0.4, 0.65]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-SE",
+   "kind": "room",
+   "poly": [
+    [0.67, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.65],
+    [0.67, 0.65]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "cor-1",
+   "kind": "corridor",
+   "poly": [
+    [1.0, 0.37],
+    [0.0, 0.37],
+    [0.0, 0.65],
+    [0.4, 0.65],
+    [0.4, 1.0],
+    [0.67, 1.0],
+    [0.67, 0.65],
+    [1.0, 0.65]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.205, 0.37],
+   "b": [0.295, 0.37],
+   "zones": [
+    "room-NW",
+    "cor-1"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.455, 0.37],
+   "b": [0.545, 0.37],
+   "zones": [
+    "room-N",
+    "cor-1"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.755, 0.37],
+   "b": [0.845, 0.37],
+   "zones": [
+    "room-NE",
+    "cor-1"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.245, 0.65],
+   "b": [0.155, 0.65],
+   "zones": [
+    "room-SW",
+    "cor-1"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-5",
+   "a": [0.67, 0.755],
+   "b": [0.67, 0.845],
+   "zones": [
+    "room-SE",
+    "cor-1"
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 0.37],
+    [0.35, 0.37],
+    [0.35, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.37]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.35, 0.37],
+    [0.67, 0.37],
+    [0.67, 0.0],
+    [0.35, 0.0],
+    [0.35, 0.37]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.67, 0.37],
+    [1.0, 0.37],
+    [1.0, 0.0],
+    [0.67, 0.0],
+    [0.67, 0.37]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [0.0, 0.65],
+    [0.0, 1.0],
+    [0.4, 1.0],
+    [0.4, 0.65],
+    [0.0, 0.65]
+   ]
+  },
+  {
+   "id": "wall-5",
+   "pts": [
+    [0.67, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.65],
+    [0.67, 0.65],
+    [0.67, 1.0]
+   ]
+  },
+  {
+   "id": "wall-6",
+   "pts": [
+    [1.0, 0.37],
+    [0.0, 0.37],
+    [0.0, 0.65],
+    [0.4, 0.65],
+    [0.4, 1.0],
+    [0.67, 1.0],
+    [0.67, 0.65],
+    [1.0, 0.65],
+    [1.0, 0.37]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.175, 0.195],
+   "zone": "room-NW"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.51, 0.21],
+   "zone": "room-N"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.835, 0.205],
+   "zone": "room-NE"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [0.175, 0.825],
+   "zone": "room-SW"
+  },
+  {
+   "id": "objective-5",
+   "kind": "objective",
+   "at": [0.835, 0.835],
+   "zone": "room-SE"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.323, 0.727],
+   "zone": "room-SW"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.37,
+    "kind": "room"
+   },
+   {
+    "from": 0.37,
+    "to": 0.65,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.65,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.4,
+    "kind": "room"
+   },
+   {
+    "from": 0.4,
+    "to": 0.67,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.67,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.37,
+    "kind": "room"
+   },
+   {
+    "from": 0.37,
+    "to": 0.65,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.65,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

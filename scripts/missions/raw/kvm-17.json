@@ -1,0 +1,164 @@
+{
+  "id": "kvm-17",
+  "source": "kvm",
+  "code": "KVM17",
+  "title": "Gozer’s Return",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 4
+  },
+  "survivorNames": [],
+  "durationMin": 70,
+  "durationMax": 70,
+  "materials": [
+    "Ghosbusters pack 01",
+    "02 (optional : pack 03)"
+  ],
+  "intro": "22222\n- Ghostbusters! Janine speaking. ...\n- Yes, well Mr. Mayor, you have done the right number, I send you our best team. ...\n- Hey! Where does this staircase go up?\n- Above Ray",
+  "objectives": [
+    "Destroy the electro-cosmic portal.",
+    "save the world"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Do not place Pimpweapon Crate or Objective in the Electro- Cosmic Portal Area (9R).\n- Place the blue and the Green Objectives randomly among the Red Objectives, facedown.\nStairs. An Actor may spend an Action to move quickly from one open door (representing stairs leading from one floor to another) to another open door connected to it.\n- No line of sight can be drawn between two staircases.\n- opening a staircase door immediately opens its \"twin\" (the door connected to it).\nis connected to is connected to"
+    },
+    {
+      "title": "The electo-cosmic portal",
+      "description": "It is inactive at the beginning of the game. becomes active as soon as a Survivor reaches Yellow Danger Level (07AP).\nThis Invasion Zone is the last one to be activated during the Zombies Phase."
+    },
+    {
+      "title": "It could be useful …",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "Protons boost ø12",
+      "description": "The blue and green Objectives are Protons-magnetostatic boosts: keep this token on the Survivor's Identity Card. It does not take up any space in the inventory and can be traded.\nA Survivor with a Proton Pack + Protons Booster has the capacity of his Proton Pack increased: the damage of this one is now 2."
+    },
+    {
+      "title": "By the will of Gozer",
+      "description": "As long as the Gozer abomination is in play the survivors cannot destroy the electro-cosmic portal."
+    },
+    {
+      "title": "Destroy the electro-cosmic portal",
+      "description": "Crossing the streams in boosted mode to close the electro-cosmic energy portal.\n- To cross the streams in boosted mode: during the same game round 2 different Survivors must deal 1 or more Damage 3 hits to the Zone containing the portal using a boosted Proton Pack (see Protons boost ø12)"
+    },
+    {
+      "title": "Save the world",
+      "description": "the mission is accomplished when the electro-cosmic portal is destroyed and no Abomination is present in the game."
+    },
+    {
+      "title": "Fire away!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free.\nSecond floor\nfloor"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "6V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.774,
+      "confidence": 0.823,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.788,
+      "confidence": 0.772,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.792,
+      "confidence": 0.743,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.786,
+      "confidence": 0.868,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm17 - Gozer's return.pdf",
+  "warnings": [
+    "diagram tiles ['3V', '4V', '5V', '6V'] differ from 'Tiles needed' ['1V', '3V', '4V', '5V', '6V', '7V', '9R'] (diagram is used)"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        33.1,
+        544.9,
+        277.0,
+        788.8
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        360.8,
+        661.2,
+        482.8,
+        783.1
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        32.6,
+        543.8,
+        277.9,
+        789.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        467.5,
+        13.4,
+        571.7,
+        105.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "3V",
+    "4V",
+    "5V",
+    "6V",
+    "1V",
+    "7V",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    33.1,
+    544.9,
+    277.0,
+    788.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.785,
+    "inset": 0.007
+  }
+}

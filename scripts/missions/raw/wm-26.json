@@ -1,0 +1,121 @@
+{
+  "id": "wm-26",
+  "source": "wm",
+  "code": "WM26",
+  "title": "A Quiet Place",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nAmazingly, the streets on this side of town are strangely quiet and deserted. It looks like all this zombie apocalypse madness hasn’t arrived here yet. The houses are mostly intact. There must be valuable supplies still inside. Hey, wait. I think I heard something coming from over there... In fact, they were the ones who heard us! And there are hundreds! I spoke too soon!",
+  "objectives": [
+    "Get rare supplies. Take all Objectives.",
+    "Exit in a quiet and polite manner (or not). Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Closed rooms",
+      "description": "The door straddling tiles 1R and 7R isolates rooms of the building. They are considered to be separate buildings for Zombie spawning purpose."
+    },
+    {
+      "title": "Fresh clothes, meds, and SOAP!",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it. Place the Objective token on the Survivor’s Dashboard. Each token occupies an Equipment slot. If the Survivor’s inventory is full, the player discards an Equipment card of their choosing to make room for the supplies."
+    },
+    {
+      "title": "Be quiet!",
+      "description": "Whenever a Survivor makes noise, put a Noise token beside the closest Red Zombie Spawn token that does not already have a Noise token. If all of them have a Noise token, ignore this rule. These Noise tokens are ignored to determine Zombies’ routes.\nDuring the ensuing Zombies’ Phase, draw Zombie Cards for the Green Spawn Zone and for each Red Spawn Zone with a Noise token.\nThen, remove the Noise tokens during the following End Phase."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.703,
+      "confidence": 0.755,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.604,
+      "confidence": 0.833,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.647,
+      "confidence": 0.715,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.579,
+      "confidence": 0.666,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM26-A-Quiet-Place.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Get out… but silently! Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        294.2,
+        360.7,
+        540.5,
+        606.9
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        129.2,
+        564.3,
+        428.6,
+        805.4
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "3V",
+    "4V",
+    "7R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    294.2,
+    360.7,
+    540.5,
+    606.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.633,
+    "inset": 0.007
+  }
+}

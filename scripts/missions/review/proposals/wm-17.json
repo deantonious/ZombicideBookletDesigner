@@ -1,0 +1,82 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-17",
+ "title": "Elle, an Origin Story",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "AI pass (phase 4): looked at work/wm-17/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nThe book's diagram prints \"3R\" for the bottom-right tile but the PDF's \"Tiles needed\" says 4V and the map cell correlates 0.69 with 4V rotation 0 (3R 0.19, 3V 0.39): the diagram is mislabelled (physical tile 3 would also be used twice). Changed tile-4 from 3R to 4V. 1R (180), 3V (270), 8R (0) agree with the map. The top-left and top-right cells of the picture are decoration (tile legend, blood splash), not tiles. Tokens come from the detector run on this map; objectives/crates are not printed on it.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "1R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-2",
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-3",
+   "tileName": "8R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-4",
+   "tileName": "4V",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 192,
+   "y": 128.2,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 10.2,
+   "y": 149,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 150.9,
+   "y": 10.3,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 372.3,
+   "y": 235.3,
+   "rotation": 90,
+   "confidence": 0.89
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": -2.73,
+   "y": -1.82,
+   "w": 389.45,
+   "h": 259.63
+  }
+ ]
+}

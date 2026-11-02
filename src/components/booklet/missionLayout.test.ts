@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   blockYMinAt,
+  decideMapOwnPage,
+  hasManualMapLayout,
+  OWN_PAGE_MIN_SCALE,
   COLUMN_WIDTH,
   ITEM_ROW_HEIGHT,
   LEGEND_CHROME_WIDTH,
@@ -2175,5 +2178,65 @@ describe('diagramPosition clamps into the same printable margin box as mapPositi
     const diagH = 3 * TILE_DIAGRAM_CHIP_PX;
     expect(result.diagramPosition!.x).toBe(794 - margins.right - diagW);
     expect(result.diagramPosition!.y).toBe(1123 - margins.bottom - diagH);
+  });
+});
+
+describe('decideMapOwnPage', () => {
+  // 3x4 tiles (128px native cells) beside a lot of text: only 260px left.
+  const big = baseInput({
+    mapNativeWidth: 384,
+    mapNativeHeight: 512,
+    edgeSpansNative: fullSpans(384, 512),
+    availableHeight: 260,
+  });
+
+  it('keeps a small map with room on the single page', () => {
+    const d = decideMapOwnPage(baseInput({ availableHeight: 800 }), undefined, true, false);
+    expect(d.ownPage).toBe(false);
+    expect(d.singleScale).toBeGreaterThanOrEqual(OWN_PAGE_MIN_SCALE);
+  });
+
+  it('moves a 3x4 map squeezed by long text onto its own page', () => {
+    const d = decideMapOwnPage(big, 'auto', true, false);
+    expect(d.singleScale).toBeLessThan(OWN_PAGE_MIN_SCALE);
+    expect(d.ownScale).toBeGreaterThan(d.singleScale * 1.25);
+    expect(d.ownPage).toBe(true);
+  });
+
+  it('treats an undefined mode as auto', () => {
+    expect(decideMapOwnPage(big, undefined, true, false).ownPage).toBe(true);
+  });
+
+  it("'on' forces and 'off' forbids", () => {
+    expect(decideMapOwnPage(baseInput({ availableHeight: 800 }), 'on', true, false).ownPage).toBe(true);
+    expect(decideMapOwnPage(big, 'off', true, false).ownPage).toBe(false);
+  });
+
+  it('auto never splits a hand-tuned layout or an empty map; on/off still win', () => {
+    expect(decideMapOwnPage(big, 'auto', true, true).ownPage).toBe(false);
+    expect(decideMapOwnPage(big, 'on', true, true).ownPage).toBe(true);
+    expect(decideMapOwnPage(big, 'auto', false, false).ownPage).toBe(false);
+  });
+
+  it('a width-limited 5x5 map takes the legend below it on the map page, only when allowed', () => {
+    const wide = baseInput({
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      edgeSpansNative: fullSpans(640, 640),
+      availableHeight: 200,
+      legendEntryCount: 12,
+      legendPosition: 'right',
+    });
+    const off = decideMapOwnPage(wide, 'on', true, false, false);
+    expect(off.ownLegendPosition).toBeNull();
+    const on = decideMapOwnPage(wide, 'on', true, false, true);
+    expect(on.ownLegendPosition === null || on.ownScale > off.ownScale).toBe(true);
+    expect(on.ownScale).toBeGreaterThanOrEqual(off.ownScale);
+  });
+
+  it('hasManualMapLayout ignores mapOwnPage itself', () => {
+    expect(hasManualMapLayout({ mapOwnPage: 'on' })).toBe(false);
+    expect(hasManualMapLayout({ mapScale: 0.5 })).toBe(true);
+    expect(hasManualMapLayout({})).toBe(false);
   });
 });

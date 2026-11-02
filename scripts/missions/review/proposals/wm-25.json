@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-25",
+ "title": "Creepy Corners",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.71; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "7R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-2",
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "8R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "6R",
+   "gridX": 3,
+   "gridY": 0,
+   "rotation": 180
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-Blue",
+   "x": 320.1,
+   "y": 55.4,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 16.7,
+   "y": 111.8,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 22,
+   "y": 12.7,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Exit",
+   "x": 319.9,
+   "y": 75.8,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Blue",
+   "x": 447.4,
+   "y": 116.8,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 192.3,
+   "y": 12.7,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 416.4,
+   "y": 113.9,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Red",
+   "x": 288.6,
+   "y": 64,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 350.5,
+   "y": 64.4,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Spawn-Red",
+   "x": 319.5,
+   "y": 116.9,
+   "rotation": 180,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Spawn-Red",
+   "x": 499.4,
+   "y": 67.9,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Door-Closed-Green",
+   "x": 319.9,
+   "y": 9.1,
+   "rotation": 90,
+   "confidence": 0.9
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 512,
+   "h": 128
+  }
+ ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "wm-52",
+  "source": "wm",
+  "code": "WM52",
+  "title": "Area 52 Under New Management",
+  "difficultyLabel": "Very Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition; Zombicide Urban Legends Abomination Pack"
+  ],
+  "intro": "When conspiracy theorists finally uncovered the coordinates to Area 51, the government did what any sensible bureaucracy would do: pack up the UFOs and relocate everything to Area 52. Too bad the zombie apocalypse reached them anyway. Due to a lack of maintenance, a malfunctioning alien device is unleashing massive EM pulses (electromagnetic pulse) that is shutting down power plants and cutting off communications across the entire region. To fix this mess, we’ll have to breach the complex, shut the device down, and get out alive. Intel has also informed us that one of the aliens is extremely agoraphobic and refuses to go outside, but it can’t stand being left alone either.",
+  "objectives": [
+    "Shut Down the Device. Collect the Green Objective.",
+    "Evict the Resident. Defeat the Chupacabra Abomination.",
+    "Evacuate. Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Take 2 Flashlight cards from the Equipment deck, then shuffle the deck. Draw 3 random cards from the Equipment deck (ignore any Aaahh! cards), then shuffle the deck again. Distribute these 5 cards, along with all Starting Equipment cards, among the Survivors.\n– Place the Chupacabra Abomination in the indicated Zone."
+    },
+    {
+      "title": "Blackout",
+      "description": "All Building Zones on the map are considered Dark Zones (including during Building Spawn triggers when opening doors)."
+    },
+    {
+      "title": "Maximum Security",
+      "description": "The Blue and Green Doors can only be opened once their corresponding Objectives have been taken. Blue and Green Spawn Zones are inactive."
+    },
+    {
+      "title": "Manual Safety Lock",
+      "description": "The Blue Objective represents the manual security panel. When taken, the Blue Objective gives 5 AP to ALL Survivors and the Blue Spawn Zone is active from now on. Discard the Objective token."
+    },
+    {
+      "title": "Shut Down the Device",
+      "description": "The Green Objective represents the malfunctioning Alien Device. The Survivor who takes it gains 5 AP and draws 1 Epic Weapon. Flip the Green Spawn token. That Spawn Zone is active from now on. Discard the Objective token."
+    },
+    {
+      "title": "Lighting up the Sectors",
+      "description": "The Green Objective must be collected before any Red Objectives can be taken. The Survivor who takes a Red Objective gains 5 AP. From that moment on, ALL Building Zones in that Objective’s Sector (tile) permanently lose the Dark Zone status. Discard the Objective token."
+    },
+    {
+      "title": "Homebody Alien (Chupacabra Abomination)",
+      "description": "Ignores locked doors (it can move through them). It cannot enter street Zones.\nSurvivor Starting Zone\nSECTOR A SECTOR B SECTOR C SECTOR D\nSector A Sector B Sector C Sector D\nSECTOR B\nSECTOR D"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.343,
+      "confidence": 0.271,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.436,
+      "confidence": 0.033,
+      "faceMismatch": true,
+      "oppositeRotation": 0,
+      "nominalScore": 0.421
+    },
+    {
+      "tileName": "6R",
+      "gridX": 2,
+      "gridY": 0.5,
+      "rotation": 90,
+      "score": 0.397,
+      "confidence": 0.657,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.41,
+      "confidence": 0.405,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.477,
+      "confidence": 0.47,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM52-Area-52-Under-New-Management.pdf",
+  "warnings": [
+    "half-cell offsets in tile diagram"
+  ],
+  "credits": [
+    "Design and Development: Keli L. CRUZ"
+  ],
+  "objectivesPreamble": "Complete these objectives in this order:",
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        319.5,
+        540.5,
+        661.0
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        29.7,
+        320.2,
+        539.8,
+        660.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        324.7,
+        396.0,
+        612.0,
+        785.4
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "6R",
+    "7V",
+    "9V"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    319.5,
+    540.5,
+    661.0
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.41,
+    "inset": 0.0
+  }
+}

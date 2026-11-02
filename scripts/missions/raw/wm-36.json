@@ -1,0 +1,133 @@
+{
+  "id": "wm-36",
+  "source": "wm",
+  "code": "WM36",
+  "title": "Zombies Ate My Turkey!",
+  "difficultyLabel": "Special",
+  "survivors": {
+    "min": 2,
+    "max": 2
+  },
+  "survivorNames": [],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Thanksgiving is right around the corner, and nothing beats having a feast with your loved ones to celebrate.\nUsing her 50-years-old secret recipe that has been passed down for generations, grandma has whipped up her specialty turkey! The scent (so delicious) has attracted even the zombies!\nWith the neighborhood overrun with zombies, will our teenage Survivors Zoe and Julio find the food, pick up their parents, and get back for Thanksgiving dinner in time?",
+  "objectives": [
+    "Happy Thanksgiving! Reach the Exit Zone with all Survivors carrying at least 3 Food Equipment cards (Canned Food, Bag of Rice, and Water), and at least 1 Companion (see Special Rules). Any Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it. At the end of the Mission, players are graded based on how many Companions they have saved:",
+    "S Rank: 4 Companions",
+    "A Rank: 3 Companions",
+    "B Rank: 2 Companions",
+    "C Rank: 1 Companion"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- This Mission is played with only 2 Survivors.\n- Shuffle the Green Objective randomly among the Red Objectives, facedown.\n- Set aside 4 Survivors to be used as Companions.\n- Place 1 Companion in each Zone with an Objective token."
+    },
+    {
+      "title": "Roasted turkey legs",
+      "description": "Each Red Objective gives 5 AP to the Survivor who takes it."
+    },
+    {
+      "title": "Mamas and Papas",
+      "description": "A Survivor may spend 1 Action to rescue a Companion in their Zone. Each Companion gives the Skill “+1 Die: Combat” to their Leader, in addition to any Blue Skills that they may already have. A Survivor may be the Leader of multiple Companions."
+    },
+    {
+      "title": "One less for dinner",
+      "description": "Losing a Companion does not cause the players to lose the game."
+    },
+    {
+      "title": "Dinner is ready!",
+      "description": "When the Green Objective is taken, ALL Survivors earn 5 AP. Place the Exit Zone token in the Zone where the Green Objective was taken."
+    },
+    {
+      "title": "BYOB",
+      "description": "Each Epic Weapon Crate gives a random Epic weapon, among those still available, to the Survivor who takes it. Additionally, they may search the Equipment deck for a Canned Food, Bag of Rice, or Water card and put it in their inventory. They may then reorganize their inventory for free."
+    },
+    {
+      "title": "Grandma’s apartment",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purposes only."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.811,
+      "confidence": 0.676,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.733,
+      "confidence": 0.611,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.887,
+      "confidence": 0.885,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.816,
+      "confidence": 0.812,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM36_Zombies_ate_my_Turkey.pdf",
+  "warnings": [],
+  "credits": [
+    "By Henrique Garrigós, Rodrigo Sonnesso, and Toi Von Glehn"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        28.9,
+        480.5,
+        275.7,
+        727.3
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "6R",
+    "7V",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    28.9,
+    480.5,
+    275.7,
+    727.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.812,
+    "inset": 0.0
+  }
+}

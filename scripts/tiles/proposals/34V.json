@@ -1,0 +1,336 @@
+{
+ "schemaVersion": 1,
+ "face": "34V",
+ "status": "proposed",
+ "revision": 3,
+ "confidence": "low",
+ "notes": "Cafe A at the bottom (x 0.28-0.72, y 0.53-1, arched front) with its terrace in front: the terrace is raised pavement beside the building, so it is street (changed from open), as are the left, top and right roads (one U-shaped street zone). Entrance guessed at the arc around x 0.58. In-app art only. Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors). Revision 3: human review folded in as the new default (doorways adjusted: door-1).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0.68,
+     0.6
+    ],
+    [
+     0.6,
+     0.55
+    ],
+    [
+     0.5,
+     0.53
+    ],
+    [
+     0.4,
+     0.54
+    ],
+    [
+     0.3,
+     0.57
+    ],
+    [
+     0.28,
+     0.62
+    ],
+    [
+     0.28,
+     1
+    ],
+    [
+     0.72,
+     1
+    ],
+    [
+     0.72,
+     0.68
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-street",
+   "kind": "street",
+   "poly": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.28,
+     1
+    ],
+    [
+     0.28,
+     0.62
+    ],
+    [
+     0.3,
+     0.57
+    ],
+    [
+     0.4,
+     0.54
+    ],
+    [
+     0.5,
+     0.53
+    ],
+    [
+     0.6,
+     0.55
+    ],
+    [
+     0.68,
+     0.6
+    ],
+    [
+     0.72,
+     0.68
+    ],
+    [
+     0.72,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.6606,
+    0.5878
+   ],
+   "b": [
+    0.6,
+    0.55
+   ],
+   "zones": [
+    "room-A",
+    "s-street"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.68,
+     0.6
+    ],
+    [
+     0.6,
+     0.55
+    ],
+    [
+     0.5,
+     0.53
+    ],
+    [
+     0.4,
+     0.54
+    ],
+    [
+     0.3,
+     0.57
+    ],
+    [
+     0.28,
+     0.62
+    ],
+    [
+     0.28,
+     1
+    ],
+    [
+     0.72,
+     1
+    ],
+    [
+     0.72,
+     0.68
+    ],
+    [
+     0.68,
+     0.6
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [
+    0.5,
+    0
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [
+    1,
+    0.5
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [
+    0.14,
+    1
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [
+    0.86,
+    1
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-mouth-5",
+   "kind": "street-mouth",
+   "at": [
+    0,
+    0.5
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [
+    0.03,
+    0.03
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [
+    0.97,
+    0.03
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [
+    0.97,
+    0.97
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [
+    0.03,
+    0.97
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.5,
+    0.765
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.629,
+    0.908
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [
+    0.712,
+    0.286
+   ],
+   "zone": "s-street"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [
+    0.1,
+    0.5
+   ],
+   "zone": "s-street",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.28,
+    "kind": "street"
+   },
+   {
+    "from": 0.28,
+    "to": 0.72,
+    "kind": "room"
+   },
+   {
+    "from": 0.72,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

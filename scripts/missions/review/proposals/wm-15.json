@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-15",
+ "title": "Saint Sylvester Marathon",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.64; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "8R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "5R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "2R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 64.7,
+   "y": 238.8,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Exit",
+   "x": 240.9,
+   "y": 7,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 128.2,
+   "y": 6.7,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 6.9,
+   "y": 238.5,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 7.8,
+   "y": 127.7,
+   "rotation": 270,
+   "confidence": 0.92
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": -1.82,
+   "y": -1.82,
+   "w": 259.63,
+   "h": 259.63
+  }
+ ]
+}

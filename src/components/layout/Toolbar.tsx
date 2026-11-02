@@ -6,7 +6,7 @@ import { waitForImages } from '../../pdf/waitForRender';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
-export function Toolbar() {
+export function Toolbar({ onOpenGenerator, onOpenHowTo }: { onOpenGenerator: () => void; onOpenHowTo: () => void }) {
   const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
@@ -85,6 +85,12 @@ export function Toolbar() {
           {t('toolbar.resetCampaign')}
         </button>
       </div>
+      <button type="button" className="btn" onClick={onOpenGenerator}>
+        {t('generator.button')}
+      </button>
+      <button type="button" className="gen-howto-link" onClick={onOpenHowTo}>
+        {t('generator.howto.button')}
+      </button>
       <div className="btn-row">
         <button type="button" className="btn" onClick={() => downloadCampaignJson(campaign)}>
           {t('toolbar.exportJson')}

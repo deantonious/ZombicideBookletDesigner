@@ -1,0 +1,153 @@
+{
+  "id": "wm-21",
+  "source": "wm",
+  "code": "WM21",
+  "title": "A New Dawn – Part III",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 2,
+    "max": 2
+  },
+  "survivorNames": [],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Dear Diary,\nI guess being optimistic about ‘The Locust’ and trusting Rod wasn’t the brightest idea. These jerks took our stuff... and being bullied was NOT part of my plan. Maybe humanity is doomed after all.\nDestiny, however, is a tricky devil, and cursed Rod from the start. The same zombies we fight and hide from daily were our saviors. Awakened in the middle of night by a surprise breakout, we managed to escape amidst all the chaos. But then, we lost sight of each other. The Locusts can’t be far. Maybe they went for the cars we saw in the area?",
+  "objectives": [
+    "Take the Blue and the Green Objectives.",
+    "Reach the Exit with all Survivors and Companions. Any Survivor or Companion may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Don’t place Objective tokens on Tiles 3R and 4R.\n- Shuffle a Blue and Red Objective and place them on the top two tiles of the map. (8V and 9V).\n- Shuffle a Green and Red Objective and place them on the bottom two tiles of the map. (2V and 1V).\n- Place a Survivor in each of the Starting Zones. Each of them starts at the Yellow Danger Level and is equipped with a Fire Axe and a Pistol. In addition, each Survivor suffers 1 Wound.\n- Place a Companion in each of the Starting Zones. The Survivor standing there is their Leader.\n- Set aside 2 Survivors of the player’s choice, along with their Dashboards, and random Starting Equipment taken from what remains."
+    },
+    {
+      "title": "Red door",
+      "description": "The Red Door is blocked and cannot be opened."
+    },
+    {
+      "title": "Resources",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it."
+    },
+    {
+      "title": "Strength in numbers",
+      "description": "When the Blue or Green Objective is taken, place a new Survivor in the Zone it occupied. The additional Survivor can be played right after the Survivor who found them."
+    },
+    {
+      "title": "Ramming doors",
+      "description": "The Blue and Green Doors are immediately opened whenever the Pimpmobile enters their Zone."
+    },
+    {
+      "title": "Green Spawn Zone",
+      "description": "The Green Spawn Zone is inactive. When the Blue Door or Green Door is opened, draw a Zombie Card for it. From now on, the Green Spawn Zone is active."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "8V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.786,
+      "confidence": 0.712,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.73,
+      "confidence": 0.888,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.61,
+      "confidence": 0.603,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.513,
+      "confidence": 0.648,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.701,
+      "confidence": 0.652,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.817,
+      "confidence": 0.66,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM21_A_New_Dawn_Pt3.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Get together and run! Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        43.2,
+        424.3,
+        289.7,
+        793.5
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        43.8,
+        425.0,
+        289.1,
+        792.8
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3R",
+    "4R",
+    "8V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    43.2,
+    424.3,
+    289.7,
+    793.5
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.693,
+    "inset": 0.0
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "id": "wm-44",
+  "source": "wm",
+  "code": "WM44",
+  "title": "The Classified Files",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Rumors travel fast in the apocalypse. Word is there’s a government military base nearby, aban-doned in a hurry when everything fell apart -but not empty. Deep inside, behind locked doors and reinforced walls, something was left behind: confidential documents. No one knows exactly what they contain. Maybe records about how the outbreak started. Maybe proof it wasn’t an acci-dent. Maybe - a cure. The plan is simple: breach the base, find a way into the secure archive room, grab whatever intel we can, and gear up along the way. Military bases are never short on weapons - and we have a feeling we’re going to need them.",
+  "objectives": [
+    "Take the Army Sniper Rifle and the Plenty of Bullets card on tile 8R.",
+    "Reach the Secure Archive Room (QR Code Zone on tile 4R) with all Survivors. They may escape through this Zone at the end of their turn as long as there are no Zombies in it.",
+    "AND ONLY THEN:",
+    "Scan the QR code and uncover the secret the government was trying to hide from you all this time!"
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Place\nthe\nGreen\nObjective\nrevealed\non\nthe corresponding Zone.\n– Shuffle the Blue Objective, facedown, among the Red Objectives. Place all respective Objectives in their corresponding Zones, except on Tile 4R (Secure Archive Room).\n– Set aside the Army Sniper Rifle (Epic Weapon card) and Plenty of Bullets (regular Equipment card). Place them on tile 8R, instead of the Epic Weapon Crate."
+    },
+    {
+      "title": "Looking for a Card Access",
+      "description": "Red Objectives give 5 AP to the Survivor who takes it. Blue and Green Objectives give 5 AP to ALL Survivors."
+    },
+    {
+      "title": "Locked Doors",
+      "description": "The Blue and Green Doors can only be opened once their corresponding Objectives have been taken."
+    },
+    {
+      "title": "Army Equipment",
+      "description": "A Survivor may spend an Action to take both the Army Sniper Rifle and Plenty of Bullets cards from the Zone. This is considered a Search Action."
+    },
+    {
+      "title": "Yes Sir!",
+      "description": "At the end of every Player Phase, each Walker, Runner, and Abomination in a Zone containing at least 1 Brute (considered an army Sergeant) immediately gains an additional Move Action. Then, all Zombies activate normally during the Zombie Phase. weapons once.\nSurvivor the place of the previous one.\nMay be used in the Backpack.\nSniper.\nStarting Zone\nweapons once. the place of the previous one.\nMay be used in the Backpack."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "6R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.517,
+      "confidence": 0.827,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.524,
+      "confidence": 0.806,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.432,
+      "confidence": 0.559,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.521,
+      "confidence": 0.706,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.53,
+      "confidence": 0.598,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.613,
+      "confidence": 0.561,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM44-The-Classified-Files.pdf",
+  "warnings": [],
+  "credits": [
+    "Design and Development: Rodrigo SONNESSO"
+  ],
+  "objectivesPreamble": "Assault the base! Complete these objectives in this order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.3,
+        298.1,
+        540.5,
+        639.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        30.0,
+        298.7,
+        539.8,
+        638.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        317.9,
+        299.2,
+        601.6,
+        793.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "3R",
+    "4R",
+    "5R",
+    "6R",
+    "7R",
+    "8R"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.3,
+    298.1,
+    540.5,
+    639.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.523,
+    "inset": 0.0
+  }
+}

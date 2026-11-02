@@ -1,0 +1,133 @@
+{
+  "id": "wm-07",
+  "source": "wm",
+  "code": "WM7",
+  "title": "Chasing Nightmares",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "As brave and bold as they are, the kids confessed that they still have nightmares about the zombies, especially Abominations. Indeed, most of them are truly monstrous, and, well, sometimes they give the adults the heebie-jeebies too!\nHaving the soul of a warrior, Tiger Sam suggested we face our own fears. We accepted the challenge and are now heading to the most infested district in town. I hope this is not another bad dream!",
+  "objectives": [
+    "Each Survivor has an Objective token (see Special Rules).",
+    "Eliminate at least 4 Abominations with different names. This Mission uses the Abomination Fest rules (rulebook, P. 30)."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Place the Blue and the Green Objectives randomly among the Objectives, facedown."
+    },
+    {
+      "title": "Mark of the Tiger",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it.\n- Place the Objective token on the Survivor’s Dashboard. It doesn’t take up an inventory slot. A Survivor gains the Roll 6: +1 Damage Skill as long as they have 1 or more Objective tokens. Only Tiger Sam can trade Objective tokens in the same way as Equipment cards.\n- Taking a Red Objective also spawns an Abomination on the nearest active Spawn Zone (if several are eligible, players choose).\n- Taking the Blue or the Green Objective also activates the Spawn Zone of the corresponding color. Then, remove an active Spawn Zone token of the player’s choice (except the Starting Spawn Zone token)."
+    },
+    {
+      "title": "Unique like me",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "A monster under the hood",
+      "description": "The Police Car can be driven. When searching it, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.663,
+      "confidence": 0.642,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.624,
+      "confidence": 0.71,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.433,
+      "confidence": 0.651,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.66,
+      "confidence": 0.662,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.821,
+      "confidence": 0.686,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.716,
+      "confidence": 0.748,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM7-Chasing-Nightmares.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Kill your fears. Accomplish these Objectives in any order to win the game.",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        294.2,
+        60.6,
+        540.4,
+        429.7
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "5R",
+    "7V",
+    "8R",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    294.2,
+    60.6,
+    540.4,
+    429.7
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.653,
+    "inset": 0.0
+  }
+}

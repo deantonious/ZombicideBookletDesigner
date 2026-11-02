@@ -1,0 +1,174 @@
+{
+ "schemaVersion": 1,
+ "face": "western-base-10R",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Train tile (550x198, size set). Locomotive + tender seen from above: the two coal/wood tender cars are rooms (A x 0.02-0.3, B x 0.3-0.52), the boiler/engine front (x 0.52-1) is blocked (impassable machinery, judgement call); gravel strips above/below are open ground. Doorways between the cars guessed; no street. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.3, 0.1],
+    [0.02, 0.1],
+    [0.02, 0.9],
+    [0.3, 0.9]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.52, 0.1],
+    [0.3, 0.1],
+    [0.3, 0.9],
+    [0.52, 0.9]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "engine",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 0.9],
+    [1.0, 0.1],
+    [0.52, 0.1],
+    [0.52, 0.9]
+   ]
+  },
+  {
+   "id": "ground",
+   "kind": "open",
+   "poly": [
+    [0.0, 0.0],
+    [0.0, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.9],
+    [0.02, 0.9],
+    [0.02, 0.1],
+    [1.0, 0.1],
+    [1.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.3, 0.62],
+   "b": [0.3, 0.38],
+   "zones": [
+    "room-A",
+    "room-B"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.21, 0.1],
+   "b": [0.09, 0.1],
+   "zones": [
+    "room-A",
+    "ground"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.34, 0.9],
+   "b": [0.46, 0.9],
+   "zones": [
+    "room-B",
+    "ground"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.3, 0.1],
+    [0.02, 0.1],
+    [0.02, 0.9],
+    [0.3, 0.9],
+    [0.3, 0.1]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.52, 0.1],
+    [0.3, 0.1],
+    [0.3, 0.9],
+    [0.52, 0.9],
+    [0.52, 0.1]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.16, 0.24],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.41, 0.21],
+   "zone": "room-B"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.16, 0.62],
+   "zone": "room-A"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.1,
+    "kind": "open"
+   },
+   {
+    "from": 0.1,
+    "to": 0.9,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.9,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ },
+ "size": {
+  "w": 550,
+  "h": 198
+ }
+}

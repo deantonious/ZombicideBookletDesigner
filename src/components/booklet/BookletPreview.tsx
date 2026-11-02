@@ -6,7 +6,7 @@ import { FloatingToolbars } from './FloatingToolbars';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { editionThemeCssVars, getEditionTheme } from '../../data/editionThemes';
 
-export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string) => void }) {
+export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, mapId?: string | null) => void }) {
   const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const setActiveMissionId = useCampaignStore((s) => s.setActiveMissionId);

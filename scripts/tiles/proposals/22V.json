@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "face": "22V",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "low",
+ "notes": "Copacabana beach: sea at the left edge (x<0.2, blocked), a concrete pier/slab with crates at y 0.4-0.6 (open), sand x 0.2-0.6 (open), mosaic promenade x 0.6-0.79 (sidewalk, so street) and asphalt x 0.79-1 (street). Sea = blocked is a decision (water cannot be entered); the sand/pier is open ground. Wave line read from the in-app art only (550 px). Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+ "zones": [
+  {
+   "id": "x-sea-1",
+   "kind": "blocked",
+   "poly": [
+    [0.2, 0.4],
+    [0.22, 0.3],
+    [0.2, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.4]
+   ]
+  },
+  {
+   "id": "x-sea-2",
+   "kind": "blocked",
+   "poly": [
+    [0.0, 0.6],
+    [0.0, 1.0],
+    [0.2, 1.0],
+    [0.19, 0.7],
+    [0.2, 0.6]
+   ]
+  },
+  {
+   "id": "s-prom",
+   "kind": "street",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.6, 0.0],
+    [0.6, 1.0]
+   ]
+  },
+  {
+   "id": "o-beach",
+   "kind": "open",
+   "poly": [
+    [0.6, 0.0],
+    [0.2, 0.0],
+    [0.22, 0.3],
+    [0.2, 0.4],
+    [0.0, 0.4],
+    [0.0, 0.6],
+    [0.2, 0.6],
+    [0.19, 0.7],
+    [0.2, 1.0],
+    [0.6, 1.0]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.8, 0.0],
+   "zone": "s-prom"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s-prom"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.8, 1.0],
+   "zone": "s-prom"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-prom"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-prom"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.8, 0.2],
+   "zone": "s-prom"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.9, 0.5],
+   "zone": "s-prom",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.2,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.2,
+    "to": 0.6,
+    "kind": "open"
+   },
+   {
+    "from": 0.6,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.2,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.2,
+    "to": 0.6,
+    "kind": "open"
+   },
+   {
+    "from": 0.6,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.4,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "kind": "open"
+   },
+   {
+    "from": 0.6,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ]
+ }
+}

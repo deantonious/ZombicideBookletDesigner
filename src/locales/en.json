@@ -76,7 +76,12 @@
     "autosizeLegend": "Autosize legend",
     "legendEnabled": "Legend",
     "diagramEnabled": "Tile diagram",
-    "diagramEnabledTooltip": "Show the required-tiles diagram graphic on the page"
+    "diagramEnabledTooltip": "Show the required-tiles diagram graphic on the page",
+    "mapOwnPage": "Map page",
+    "mapOwnPageAuto": "Auto",
+    "mapOwnPageOn": "Own page",
+    "mapOwnPageOff": "Same page",
+    "mapOwnPageTooltip": "Auto: the map moves to its own page when it would render too small beside the text"
   },
   "objectives": {
     "title": "Objectives",
@@ -150,6 +155,17 @@
     "materialsGroupingExpansion": "By game and expansion",
     "materialsGroupingGame": "By game only",
     "sectorGridDivisions": "Sector paint grid (cells per tile side)"
+  },
+  "maps": {
+    "tabsLabel": "Mission maps",
+    "add": "Add map",
+    "mapN": "Map {n}",
+    "rename": "Rename map (double-click the tab)",
+    "renameInput": "Map name",
+    "delete": "Delete map",
+    "reorderHint": "Drag a tab to reorder, or press Alt+Left / Alt+Right",
+    "confirmDeleteTitle": "Delete map?",
+    "confirmDelete": "This removes \"{name}\" and every tile, token and sector on it. This can't be undone."
   },
   "sectors": {
     "defaultPrefix": "Sector",
@@ -551,6 +567,271 @@
     },
     "zombicide2e": {
       "label": "Modern Zombicide"
+    }
+  },
+  "generator": {
+    "button": "Random campaign…",
+    "title": "Random Campaign Generator",
+    "back": "Back",
+    "next": "Next",
+    "loadingLibrary": "loading mission library…",
+    "steps": {
+      "collection": "Collection",
+      "players": "Players & length",
+      "difficulty": "Difficulty & style",
+      "map": "Map options",
+      "preview": "Preview"
+    },
+    "collection": {
+      "expansions": "Your expansions",
+      "expansionsHelp": "Tick the boxes you own. Only missions and tiles from these are used.",
+      "presetCore": "Core box only",
+      "presetAll": "Everything",
+      "counts": "{missions} library missions playable · {tiles} tiles usable for random maps",
+      "tiles": "Force include / exclude tiles",
+      "tilesHelp": "Click a tile to cycle: normal, always used (green), never used (red, struck through).",
+      "hoverHint": "Hover a tile"
+    },
+    "chip": {
+      "none": "Normal",
+      "include": "Included",
+      "exclude": "Excluded"
+    },
+    "players": {
+      "survivors": "Survivors",
+      "length": "Campaign length",
+      "lengthMode": {
+        "missions": "Number of missions",
+        "hours": "Total play time"
+      },
+      "unitMissions": "missions",
+      "unitHours": "hours",
+      "duration": "Minutes per mission",
+      "minMinutes": "Min",
+      "maxMinutes": "Max"
+    },
+    "style": {
+      "curve": "Difficulty curve",
+      "mode": "Mission style",
+      "ratio": "Random maps share: {percent}%",
+      "sources": "Library sources",
+      "tags": "Tags",
+      "tagsHelp": "Click a tag to cycle: normal, must have one of (green), never (red).",
+      "noTags": "The mission library has no tags yet.",
+      "keepArcs": "Keep story arcs together",
+      "mapReadyOnly": "Only missions with complete maps",
+      "libraryTokens": "Place detected tokens on library missions (spawns, start, exits, doors - objectives may be missing)",
+      "matching": "{count} library missions match these filters"
+    },
+    "difficulty": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "curve": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "ramp": "Ramp up",
+      "random": "Random"
+    },
+    "mode": {
+      "curated": "Curated library",
+      "procedural": "Random maps",
+      "mixed": "Mixed"
+    },
+    "source": {
+      "wm": "Official weekly missions",
+      "kvm": "Kvm fan missions",
+      "kvmgn": "Kvm Gaming Nights",
+      "dd": "DD"
+    },
+    "map": {
+      "title": "Random map options",
+      "width": "Map width (tiles)",
+      "height": "Map height (tiles)",
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "widthShort": "W",
+      "heightShort": "H",
+      "rangeHint": "Each random map will be between {min} and {max} tiles",
+      "splitTitle": "Separate maps",
+      "split": {
+        "none": "0%",
+        "all": "100%",
+        "readout": "Missions on separate maps: {pct}%",
+        "max": "Maps (including the first):",
+        "help": "A random mission may be played on 2 or 3 separate boards at once, like the official Part IV of A New Dawn: no connection or line of sight between them, the Survivors are split over the maps, and each map has its own Starting Zone, Spawn zones and objectives. Off at 0%."
+      },
+      "shapeTitle": "Map shape",
+      "shape": {
+        "rectangular": "Rectangular",
+        "irregular": "Irregular",
+        "mix": "Mix (50/50)",
+        "readout": "{rect}% rectangular · {irr}% irregular",
+        "help": "Irregular outlines are L, T, S, U, plus, staircase and half-offset boards, like the official oddly shaped maps. Each random mission picks its own outline. The default (70% irregular) is the previous \"Any\".",
+        "family": {
+          "rectangle": "Rectangle",
+          "L": "L",
+          "T": "T",
+          "S": "S",
+          "plus": "Plus",
+          "U": "U",
+          "staircase": "Staircase",
+          "half-diagonal": "Diagonal",
+          "brick": "Brick",
+          "official": "Official"
+        },
+        "withTiles": "{shape} · {count} tiles"
+      },
+      "cars": "Include cars",
+      "doors": "Include doors",
+      "doorsNote": "Doors outside a building are closed by default; doorways inside a building are open by default. Closed-door tokens go on interior doorways, open-door tokens on exterior ones (about 60% of missions get door tokens); a door rule only appears when doors are placed.",
+      "openDoors": "Some building doors start open",
+      "abominations": "Abominations (pre-placed or surprise) on harder missions",
+      "specialTokens": "Noise tokens (and Trapdoor / Exploration with PariZ tiles)",
+      "campaignArc": "Link missions with a light story (campaign opening and \"previous mission\" bridges)",
+      "extras": "Extras"
+    },
+    "preview": {
+      "campaignTitle": "Campaign title",
+      "seed": "Seed",
+      "newSeed": "New random seed",
+      "regenerate": "Reroll all",
+      "reroll": "Reroll",
+      "library": "Library",
+      "random": "Random",
+      "minutes": "{count} min",
+      "tiles": "Tiles",
+      "totals": "{missions} missions · {minutes} min ({hours} h) total",
+      "create": "Create campaign",
+      "partialTokens": "Partial tokens placed ({count}): spawns, start, exits, doors; objectives may be missing",
+      "previousSeed": "Previous seed",
+      "previousSeedTitle": "Go back to seed {seed}",
+      "previousSeedNone": "No previous seed yet",
+      "overMaxTitle": "Longer than your maximum of {max} min (procedural missions may run up to 10% over)",
+      "maps": "{count} maps",
+      "mapsTitle": "This mission is played on separate maps (a split group, no connection between them)",
+      "designedFor": "Designed for {size} survivors",
+      "designedForTitle": "This mission is written for another group size than your {survivors} survivors; check the rules before playing.",
+      "mapReview": "Map needs review",
+      "mapReviewTitle": "The map imported from the PDF is incomplete or uncertain; check the tiles in the editor.",
+      "score": "Difficulty {score}",
+      "scoreTitle": "Estimated difficulty {score}/100 ({band}) from spawns, abominations, rules, exit distance, doors, map size and survivors. Aimed at {target}.",
+      "regenerateTitle": "Reroll every unlocked mission (locked ones stay)",
+      "lock": "Lock",
+      "locked": "Locked",
+      "lockTitle": "Keep this mission when rerolling all",
+      "unlockTitle": "Unlock this mission",
+      "swapToRandom": "Make random",
+      "swapToLibrary": "Make library",
+      "swapToRandomTitle": "Replace with a procedurally generated mission",
+      "swapToLibraryTitle": "Replace with a library mission",
+      "pick": "Pick...",
+      "enlarge": "Enlarge map",
+      "thumbLabel": "Map of {title}",
+      "noMap": "No map",
+      "replace": "Replace current campaign",
+      "append": "Append to current campaign",
+      "appendTitle": "Add these missions after the {count} already in the campaign; its title and settings are untouched",
+      "appendDisabledTitle": "There is no current campaign with missions to append to"
+    },
+    "confirmTitle": "Create Random Campaign",
+    "confirmMessage": "Creating this campaign will replace the currently loaded campaign. Continue?",
+    "errorNotEnoughTiles": "Not enough tiles to build a random map. Own more expansions, un-exclude some tiles, or use a smaller map.",
+    "errorMapFailed": "Could not build a valid random map with these settings. Try Regenerate, a new seed, or a smaller map.",
+    "errorUnknown": "Something went wrong while generating the campaign. Try a new seed.",
+    "notes": {
+      "libraryExhausted": "No matching library mission left; generated procedurally instead.",
+      "proceduralImpossible": "Procedural generation was not possible with the owned tiles; used a library mission.",
+      "noOtherLibrary": "No other library mission fits; generated procedurally instead."
+    },
+    "pick": {
+      "title": "Pick a library mission",
+      "search": "Search title, code or tag",
+      "showAll": "Show all (ignore settings)",
+      "none": "No mission matches.",
+      "survivors": "{size} survivors",
+      "anySize": "any number of",
+      "current": "current",
+      "inUse": "in use"
+    },
+    "howto": {
+      "button": "How it works",
+      "buttonTitle": "How the random campaign generator works",
+      "title": "How the generator works",
+      "lead": "A quick guide to what the generator does with your settings. Nothing here changes your campaign.",
+      "sections": {
+        "overview": {
+          "title": "The big picture",
+          "intro": "The generator builds a whole campaign from the collection you own, ready to edit and print.",
+          "b1": "Curated missions come from the bundled mission library: published and fan-made missions with their original text, maps and tiles.",
+          "b2": "Random missions are brand new: a map assembled from your tiles, plus objectives, special rules and a title that match it.",
+          "b3": "Mission style sets the mix: Curated library, Random maps or Mixed. In Mixed, the Random maps share slider says how many missions are random; which ones is left to chance."
+        },
+        "seed": {
+          "title": "The seed",
+          "b1": "The same seed with the same settings always gives the same campaign.",
+          "b2": "Every time you open the wizard it starts with a fresh seed, so you get a different campaign each time.",
+          "b3": "Previous seed brings back the one you had before. Type any seed and press Reroll all to use it.",
+          "b4": "Found a campaign you love? Share the seed and your settings with friends and they get the same one."
+        },
+        "collection": {
+          "title": "Your collection",
+          "b1": "Tick the expansions you own. Only their tiles and library missions are ever used.",
+          "b2": "Force include or exclude individual tiles: always used (green) or never used (red). A never-used tile also removes any library mission that needs it.",
+          "b3": "Expansions that have nothing to offer are not listed."
+        },
+        "players": {
+          "title": "Players & length",
+          "b1": "Survivors is the group size. Library missions written for another group size still count, but they are picked last and carry a \"Designed for N survivors\" badge.",
+          "b2": "Choose a number of missions, or a total play time in hours.",
+          "b3": "Minutes per mission sets a Min and a Max. Random missions aim inside that window and never run more than 10% over your Max."
+        },
+        "difficulty": {
+          "title": "Difficulty & style",
+          "b1": "The difficulty curve can be Easy, Medium, Hard, Ramp up (easy, then medium, then hard) or Random.",
+          "b2": "Library picks are chosen close to the requested difficulty, and the library is mostly Medium and Hard. Random missions hit it much more closely.",
+          "b3": "Tags let you require or avoid kinds of missions, such as solo, short or seasonal.",
+          "b4": "In the preview, random missions show a Difficulty score bar from 0 to 100, so you can see at a glance how hard they are meant to be."
+        },
+        "maps": {
+          "title": "How random maps are built",
+          "intro": "Every random map is assembled from real tiles of your collection.",
+          "b1": "Size: choose a minimum and a maximum, up to 5×5 tiles. Bigger boards need more different tiles.",
+          "b2": "Shape: the slider goes from Rectangular to Irregular (L, T, S, U, plus, staircase and more).",
+          "b3": "Streets always connect across tile edges, and a room never touches a street across a tile join. This relies on tile data that was reviewed by hand.",
+          "b4": "Doors go on the doorways printed on the tiles. A door on the outside of a building is closed by default, so only an Open door token changes it. A doorway inside a building is open by default, so only a Closed door token changes it.",
+          "b5": "Spawn zones sit mostly on the board edges, where streets leave the map. Objectives are placed inside buildings and cars on the street.",
+          "b6": "Bigger boards get more spawns, objectives and cars.",
+          "b7": "Separate maps: a mission can be played on 2 or 3 unconnected boards by a split group, like the official A New Dawn, Part IV."
+        },
+        "text": {
+          "title": "Titles, objectives and rules",
+          "b1": "Titles, intros, objectives and special rules are written from templates that match the map. A rule that needs a door, a car or an Exit only appears when the map has one.",
+          "b2": "The text is in English, whatever language the app uses.",
+          "b3": "Optionally, a light story links the missions: a recurring contact, and each mission looks back at the one before."
+        },
+        "preview": {
+          "title": "Preview & tweaks",
+          "b1": "Every mission has a thumbnail of its map. Click it to enlarge.",
+          "b2": "Lock keeps a mission as it is. Reroll swaps that one mission; Reroll all redoes every mission that is not locked.",
+          "b3": "Make library or Make random switches a mission to the other kind.",
+          "b4": "Pick lets you choose a specific library mission by name.",
+          "b5": "Badges flag things to check: Map needs review, Partial tokens placed, N maps, and a time over your maximum."
+        },
+        "create": {
+          "title": "Create or append",
+          "b1": "Replace the current campaign with the new one (you are asked to confirm), or append the new missions after the ones you already have.",
+          "b2": "Afterwards it is a normal campaign: edit, rearrange, add tokens and artwork, then print."
+        },
+        "tips": {
+          "title": "Limits & tips",
+          "b1": "Library maps are reconstructed automatically from the printed missions. Some tokens, usually objectives, may be missing: check the badges in the preview and add them in the map editor.",
+          "b2": "Random missions are balanced using statistics from the official missions, but they are not playtested. Treat them as a first draft.",
+          "b3": "If a result looks odd, note the seed and settings when you report it, so it can be reproduced."
+        }
+      }
     }
   }
 }

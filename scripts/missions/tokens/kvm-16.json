@@ -1,0 +1,195 @@
+[
+ {
+  "tokenName": "Car-PoliceCar",
+  "x": 257.0,
+  "y": 62.7,
+  "rotation": 0,
+  "score": 0.963,
+  "board": 0,
+  "sizePx": [
+   142,
+   72
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.008,
+   "fy": 0.49,
+   "row": 1,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Car-PoliceCar",
+  "x": 259.6,
+  "y": 322.4,
+  "rotation": 0,
+  "score": 0.957,
+  "board": 0,
+  "sizePx": [
+   142,
+   72
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "7R",
+   "gridX": 2,
+   "gridY": 2,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.972,
+   "fy": 0.482,
+   "row": 1,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 254.3,
+  "y": 20.0,
+  "rotation": 0,
+  "score": 0.884,
+  "board": 0,
+  "sizePx": [
+   69,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.844,
+   "fy": 0.987,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 5.7,
+  "y": 190.5,
+  "rotation": 270,
+  "score": 0.866,
+  "board": 0,
+  "sizePx": [
+   36,
+   71
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "4R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.489,
+   "fy": 0.956,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 378.7,
+  "y": 190.9,
+  "rotation": 90,
+  "score": 0.866,
+  "board": 0,
+  "sizePx": [
+   38,
+   75
+  ],
+  "scaleRel": 0.72,
+  "tile": {
+   "tileName": "3R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.491,
+   "fy": 0.041,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 259.0,
+  "y": 361.8,
+  "rotation": 0,
+  "score": 0.804,
+  "board": 0,
+  "sizePx": [
+   69,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "7R",
+   "gridX": 2,
+   "gridY": 2,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.976,
+   "fy": 0.173,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 258.1,
+  "y": 190.2,
+  "rotation": 0,
+  "score": 0.801,
+  "board": 0,
+  "sizePx": [
+   58,
+   59
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "3R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.486,
+   "fy": 0.983,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ }
+]

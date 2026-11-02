@@ -1,0 +1,386 @@
+[
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 192.1,
+  "y": 12.1,
+  "rotation": 0,
+  "score": 0.945,
+  "board": 0,
+  "sizePx": [
+   180,
+   91
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "35V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.499,
+   "fy": 0.905,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 191.2,
+  "y": 60.7,
+  "rotation": 0,
+  "score": 0.926,
+  "board": 0,
+  "sizePx": [
+   119,
+   123
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "35V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.506,
+   "fy": 0.526,
+   "row": 1,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Green",
+  "x": 205.0,
+  "y": 191.7,
+  "rotation": 90,
+  "score": 0.919,
+  "board": 0,
+  "sizePx": [
+   92,
+   182
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.498,
+   "fy": 0.399,
+   "row": 1,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Blue",
+  "x": 64.1,
+  "y": 12.1,
+  "rotation": 0,
+  "score": 0.913,
+  "board": 0,
+  "sizePx": [
+   180,
+   91
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "9V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.905,
+   "fy": 0.501,
+   "row": 1,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Objective-Red",
+  "x": 52.0,
+  "y": 143.6,
+  "rotation": 270,
+  "score": 0.89,
+  "board": 0,
+  "sizePx": [
+   83,
+   116
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.594,
+   "fy": 0.878,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Objective-Red",
+  "x": 147.3,
+  "y": 200.7,
+  "rotation": 180,
+  "score": 0.876,
+  "board": 0,
+  "sizePx": [
+   116,
+   83
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.568,
+   "fy": 0.849,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Trapdoor",
+  "x": 127.7,
+  "y": 128.3,
+  "rotation": 0,
+  "score": 0.863,
+  "board": 0,
+  "sizePx": [
+   121,
+   123
+  ],
+  "scaleRel": 0.94,
+  "tile": {
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.002,
+   "fy": 0.998,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Objective-Red",
+  "x": 51.6,
+  "y": 113.7,
+  "rotation": 90,
+  "score": 0.847,
+  "board": 0,
+  "sizePx": [
+   83,
+   116
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "9V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.112,
+   "fy": 0.403,
+   "row": 1,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Pimweapon Crate",
+  "x": 77.9,
+  "y": 113.5,
+  "rotation": 90,
+  "score": 0.836,
+  "board": 0,
+  "sizePx": [
+   83,
+   116
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "9V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.113,
+   "fy": 0.609,
+   "row": 1,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Pimweapon Crate",
+  "x": 177.7,
+  "y": 142.7,
+  "rotation": 90,
+  "score": 0.823,
+  "board": 0,
+  "sizePx": [
+   83,
+   116
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.115,
+   "fy": 0.612,
+   "row": 1,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Objective-Red",
+  "x": 107.6,
+  "y": 28.8,
+  "rotation": 180,
+  "score": 0.88,
+  "board": 1,
+  "sizePx": [
+   116,
+   83
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "31V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.841,
+   "fy": 0.225,
+   "row": 0,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Objective-Red",
+  "x": 20.2,
+  "y": 29.0,
+  "rotation": 180,
+  "score": 0.875,
+  "board": 1,
+  "sizePx": [
+   116,
+   83
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "31V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.158,
+   "fy": 0.226,
+   "row": 0,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Objective-Red",
+  "x": 20.2,
+  "y": 98.4,
+  "rotation": 180,
+  "score": 0.873,
+  "board": 1,
+  "sizePx": [
+   116,
+   83
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "31V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.158,
+   "fy": 0.769,
+   "row": 2,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Objective-Red",
+  "x": 107.4,
+  "y": 98.4,
+  "rotation": 180,
+  "score": 0.872,
+  "board": 1,
+  "sizePx": [
+   116,
+   83
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "31V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.839,
+   "fy": 0.769,
+   "row": 2,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ }
+]

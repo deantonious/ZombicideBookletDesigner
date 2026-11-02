@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-06",
+ "title": "The Bunnylympics",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.61; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "8R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "6V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-5",
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-6",
+   "tileName": "2R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 128,
+   "y": 12,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Exit",
+   "x": 20,
+   "y": 12,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Survivor Starting Zone",
+   "x": 255.8,
+   "y": 16.8,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Green",
+   "x": 81.3,
+   "y": 63.7,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Blue",
+   "x": 13,
+   "y": 129.6,
+   "rotation": 270,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 255.8,
+   "y": 243.8,
+   "rotation": 180,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 20,
+   "y": 31.9,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Blue",
+   "x": 20,
+   "y": 95.3,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Spawn-Red",
+   "x": 372.9,
+   "y": 127.9,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Car-PoliceCar",
+   "x": 111.8,
+   "y": 65.3,
+   "rotation": 180,
+   "scale": 0.48,
+   "confidence": 0.93
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 256
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "schema": "tile-review/1",
+ "face": "11V",
+ "proposalRevision": 1,
+ "reviewedAt": "2026-11-01T21:05:10.852Z",
+ "status": "approved",
+ "comment": "[AI QA: no changes]",
+ "items": [],
+ "annotation": {
+  "schemaVersion": 1,
+  "face": "11V",
+  "status": "approved",
+  "revision": 1,
+  "confidence": "low",
+  "notes": "Zone boundaries: legacy 3x3 grid at thirds, NOT checked against the real building outlines. Doorways: legacy tileDoors.ts data (official detections + eyeballed hi-res art) snapped to the nearest room wall. Anchors: machine-derived (street-mouth/street-corner from the edge connectors, objective = one per room, crate = biggest room, start = biggest asphalt zone, car = elongated asphalt zone); spawn/exit anchors not seeded. Review the zone polygons first. Legacy note: Open field with armoured vehicles - no street.",
+  "zones": [
+   {
+    "id": "o00",
+    "kind": "open",
+    "poly": [
+     [
+      0,
+      0
+     ],
+     [
+      0.333,
+      0
+     ],
+     [
+      0.333,
+      0.333
+     ],
+     [
+      0,
+      0.333
+     ]
+    ]
+   },
+   {
+    "id": "o01",
+    "kind": "open",
+    "poly": [
+     [
+      0.333,
+      0
+     ],
+     [
+      0.667,
+      0
+     ],
+     [
+      0.667,
+      0.333
+     ],
+     [
+      0.333,
+      0.333
+     ]
+    ]
+   },
+   {
+    "id": "o02",
+    "kind": "open",
+    "poly": [
+     [
+      0.667,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0.333
+     ],
+     [
+      0.667,
+      0.333
+     ]
+    ]
+   },
+   {
+    "id": "o10",
+    "kind": "open",
+    "poly": [
+     [
+      0,
+      0.333
+     ],
+     [
+      0.333,
+      0.333
+     ],
+     [
+      0.333,
+      0.667
+     ],
+     [
+      0,
+      0.667
+     ]
+    ]
+   },
+   {
+    "id": "o11",
+    "kind": "open",
+    "poly": [
+     [
+      0.333,
+      0.333
+     ],
+     [
+      0.667,
+      0.333
+     ],
+     [
+      0.667,
+      0.667
+     ],
+     [
+      0.333,
+      0.667
+     ]
+    ]
+   },
+   {
+    "id": "o12",
+    "kind": "open",
+    "poly": [
+     [
+      0.667,
+      0.333
+     ],
+     [
+      1,
+      0.333
+     ],
+     [
+      1,
+      0.667
+     ],
+     [
+      0.667,
+      0.667
+     ]
+    ]
+   },
+   {
+    "id": "o20",
+    "kind": "open",
+    "poly": [
+     [
+      0,
+      0.667
+     ],
+     [
+      0.333,
+      0.667
+     ],
+     [
+      0.333,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "o21",
+    "kind": "open",
+    "poly": [
+     [
+      0.333,
+      0.667
+     ],
+     [
+      0.667,
+      0.667
+     ],
+     [
+      0.667,
+      1
+     ],
+     [
+      0.333,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "o22",
+    "kind": "open",
+    "poly": [
+     [
+      0.667,
+      0.667
+     ],
+     [
+      1,
+      0.667
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0.667,
+      1
+     ]
+    ]
+   }
+  ],
+  "doorways": [],
+  "walls": [],
+  "anchors": [],
+  "edges": {
+   "top": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "open"
+    }
+   ],
+   "right": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "open"
+    }
+   ],
+   "bottom": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "open"
+    }
+   ],
+   "left": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "open"
+    }
+   ]
+  }
+ }
+}

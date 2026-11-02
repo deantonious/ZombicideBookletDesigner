@@ -1,0 +1,189 @@
+{
+  "id": "wm-27",
+  "source": "wm",
+  "code": "WM27",
+  "title": "The Dead Elite Squad",
+  "difficultyLabel": "Very Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: Fort Hendrix"
+  ],
+  "intro": "We thought hiding in a military base during the zombie apocalypse was a genius idea, but we were completely wrong! In this area of Fort Hendrix was the barracks of a sniper squad, and to our misfortune, the entire platoon has turned into zombies! But we got a message over the radio. A member of the Elite Squad that was in charge of Dr. Linda Kirkland’s security has taken refuge in one of the barracks and locked herself in there. She has little time until her hideout is invaded by these disgusting monsters! The morning light will give us an advantage to exfiltrate her and find a safe way out of here. That way, we will certainly have a much better chance of surviving out there!\nThis is a standalone Mission, played independently from the Fort Hendrix Campaign.",
+  "objectives": [
+    "Rescue the elite soldier.",
+    "Eliminate all Shooter Walkers, both on the board and in the reserve (see Special Rules).",
+    "Find a secure Exit (see Special Rules).",
+    "Reach the Exit Zone with all Survivors and the Elite Soldier. They may escape through this Zone at the end of their Turn as long as there are no Zombies in it. The game is lost if any Survivor or the Elite Soldier is eliminated."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Blue and Green Objectives among the Red Objectives, facedown.\n- Place 3 Shooter Walkers in the indicated Zones.\n- Penny’s miniature represents the elite soldier to save. Place her in the indicated Zone.\n- Replace the standard Equipment decks with Fort Hendrix’ Advanced Equipment decks."
+    },
+    {
+      "title": "Facing the sniper squad",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it.\n- Once the Blue and Green Objectives have been taken, Shooter Walkers do NOT return to the reserve upon elimination. Instead, they are removed from the game entirely.\n- Roll a die each time a Red Objective is taken. On a 4+, place (or move) the Exit token to that Zone. If the Exit is not placed as the last Red Objective is taken, place it in the Survivor Starting Zone."
+    },
+    {
+      "title": "The elite soldier",
+      "description": "A Survivor may spend 1 Action in the elite soldier’s Zone to become her Leader. Once during each of their Turns, the Leader may eliminate up to 2 Zombies (except Abominations and Shooter Walkers) in Line of Sight (ignore Dark Zone and Nighttime rules). No AP is earned. Generate 1 Noise in the Leader’s Zone per Zombie eliminated this way. The elite soldier is immune to Friendly Fire."
+    },
+    {
+      "title": "Closed rooms",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "Armory",
+      "description": "Each Epic weapon Crate gives a random Epic weapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "21R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.592,
+      "confidence": 0.787,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "18V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.807,
+      "confidence": 0.838,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "16R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.461,
+      "confidence": 0.65,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "20R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.787,
+      "confidence": 0.765,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "19V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.648,
+      "confidence": 0.803,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "17V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.468,
+      "confidence": 0.574,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM27_The_Dead_Elite_Squad.pdf",
+  "warnings": [
+    "special-rules lines before the first bullet kept as an implicit 'Setup' rule"
+  ],
+  "credits": [
+    "By Rodrigo Sonnesso and Toi Von Glehn"
+  ],
+  "subtitle": "A Side Mission for Fort Hendrix",
+  "startingHour": "10am",
+  "objectivesPreamble": "Exterminate the sniper squad. Complete these objectives in any order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        223.6,
+        264.7,
+        540.0,
+        737.5
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        39.4,
+        276.6,
+        299.1,
+        696.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        347.1,
+        46.4,
+        487.3,
+        237.9
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        281.6,
+        78.8,
+        557.0,
+        238.0
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        227.4,
+        446.5,
+        578.5,
+        793.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "16R",
+    "17V",
+    "18V",
+    "19V",
+    "20R",
+    "21R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    223.6,
+    264.7,
+    540.0,
+    737.5
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.627,
+    "inset": 0.0
+  }
+}

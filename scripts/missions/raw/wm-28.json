@@ -1,0 +1,175 @@
+{
+  "id": "wm-28",
+  "source": "wm",
+  "code": "WM28",
+  "title": "A Risky Deal",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: Washington Z.C"
+  ],
+  "intro": "Now\nit’s\nundeniable\nthat\nthe\ncapital\nhas fallen! Chaos is rampant and no one knows the whereabouts of the President. One of our Secret Service contacts has notified us that there are two important agents somewhere in the White House. They need to be moved to the presidential bunker for protection as soon as possible. We suggested a deal. We rescue and escort the two Secret Agents in exchange for letting us into the secret bunker. We know there are other groups of survivors around here maybe doing the same (maybe not), so we have to be quick!\nGround Floor\nThis is a standalone Mission, played independently from the Washington, Z.C. Campaign.\nFirst Floor",
+  "objectives": [
+    "Rescue both Secret Agents.",
+    "Find the entrance to the Secret Presidential Bunker (Exit).",
+    "Reach the Exit Zone with all Survivors and both rescued Secret Agents. They may escape through this Zone at the end of their Turn as long as there are no Zombies in it. The game is lost if any Survivors or Secret Agents are eliminated."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the Blue and Green Objectives randomly among the Red Objectives, facedown.\n- Survivors start the game separated equally (players choose) among the 2 Starting Zones.\n- Taylor and the President’s miniatures represent the secret agents. Place them in the indicated Zones. They are considered to be Companions.\n- Replace the standard Equipment decks with Washington Z.C.’s Advanced Equipment decks."
+    },
+    {
+      "title": "Floors",
+      "description": "The map comes with 2 separate boards, representing floors. The highlighted stairs Zones on both floors are considered adjacent Zones. They don’t share a Line of Sight to each other, yet an Actor may Move from one to the next as if they were adjacent.\nSpawn Zones are only active if there is 1 Survivor (or more) on their floor."
+    },
+    {
+      "title": "The way to the secret bunker",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it.\nThe Blue door cannot be opened until the Blue Objective is taken. The Green door cannot be opened until the Green Objective is taken.\nWhen both colored doors are open, roll a die at the end of each End Phase:\n1-4: Place the Exit token in the corresponding Zone as indicated on the map. Don’t roll the die anymore.\n5-6: Spawn a Runner on each active Spawn Zone."
+    },
+    {
+      "title": "Rescuing the secret agents",
+      "description": "A Survivor may spend 1 Action in a Secret Agent’s Zone to become their Leader. The Leader of Secret Agent No1 (the President’s miniature) gains the Spare Parts Skill.\nThe Leader of Secret Agent No2 (Taylor’s miniature) gains the Night Vision Skill.\nThese Companions cannot suffer Friendly Fire."
+    },
+    {
+      "title": "Presidential armory",
+      "description": "Each Epic weapon Crate gives a random Epic weapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "13V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.259,
+      "confidence": 0.856,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "12R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.574,
+      "confidence": 0.951,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "14V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.75,
+      "confidence": 0.876,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "11R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.521,
+      "confidence": 0.835,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM28_A_Risky_Deal.pdf",
+  "warnings": [
+    "multi-board mission: 2 separate boards in the tile diagram (tiles = largest board, others in 'extraBoards')"
+  ],
+  "credits": [
+    "By Rodrigo Sonnesso and Toi Von Glehn"
+  ],
+  "subtitle": "A Side Mission for Washington, Z.c.",
+  "startingHour": "11am",
+  "objectivesPreamble": "Save the agents. Complete these objectives in any order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.6,
+        384.5,
+        357.3,
+        712.1
+      ]
+    }
+  ],
+  "extraBoards": [
+    {
+      "tiles": [
+        {
+          "tileName": "15V",
+          "gridX": 0,
+          "gridY": 0,
+          "rotation": 270,
+          "score": 0.338,
+          "confidence": 0.879,
+          "faceMismatch": false
+        },
+        {
+          "tileName": "10R",
+          "gridX": 0,
+          "gridY": 1,
+          "rotation": 0,
+          "score": 0.479,
+          "confidence": 0.899,
+          "faceMismatch": false
+        }
+      ],
+      "mapPage": 0,
+      "mapRect": [
+        376.7,
+        384.8,
+        541.0,
+        712.5
+      ],
+      "mapFile": "map-2.png",
+      "mapGrid": {
+        "cols": 1,
+        "rows": 2
+      },
+      "rotationDetection": {
+        "orientation": "none",
+        "meanScore": 0.408,
+        "inset": 0.0
+      }
+    }
+  ],
+  "tilesNeeded": [
+    "10R",
+    "11R",
+    "12R",
+    "13V",
+    "14V",
+    "15V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.6,
+    384.5,
+    357.3,
+    712.1
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.526,
+    "inset": 0.0
+  }
+}

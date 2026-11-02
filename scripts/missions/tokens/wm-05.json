@@ -1,0 +1,276 @@
+[
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 16.6,
+  "y": 192.9,
+  "rotation": 0,
+  "score": 0.994,
+  "board": 0,
+  "sizePx": [
+   89,
+   91
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.129,
+   "fy": 0.507,
+   "row": 1,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 127.8,
+  "y": 9.3,
+  "rotation": 0,
+  "score": 0.981,
+  "board": 0,
+  "sizePx": [
+   103,
+   52
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.001,
+   "fy": 0.927,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 245.9,
+  "y": 128.5,
+  "rotation": 90,
+  "score": 0.965,
+  "board": 0,
+  "sizePx": [
+   53,
+   103
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.079,
+   "fy": 0.996,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 11.0,
+  "y": 63.4,
+  "rotation": 270,
+  "score": 0.922,
+  "board": 0,
+  "sizePx": [
+   53,
+   103
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.914,
+   "fy": 0.505,
+   "row": 1,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 53.5,
+  "y": 135.0,
+  "rotation": 180,
+  "score": 0.922,
+  "board": 0,
+  "sizePx": [
+   74,
+   67
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.418,
+   "fy": 0.054,
+   "row": 0,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 195.7,
+  "y": 135.0,
+  "rotation": 180,
+  "score": 0.92,
+  "board": 0,
+  "sizePx": [
+   74,
+   67
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.471,
+   "fy": 0.946,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 152.1,
+  "y": 135.0,
+  "rotation": 180,
+  "score": 0.913,
+  "board": 0,
+  "sizePx": [
+   74,
+   67
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.812,
+   "fy": 0.946,
+   "row": 2,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 103.9,
+  "y": 135.0,
+  "rotation": 180,
+  "score": 0.912,
+  "board": 0,
+  "sizePx": [
+   74,
+   67
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.812,
+   "fy": 0.054,
+   "row": 0,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 120.4,
+  "y": 161.5,
+  "rotation": 270,
+  "score": 0.91,
+  "board": 0,
+  "sizePx": [
+   67,
+   74
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.941,
+   "fy": 0.261,
+   "row": 0,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 120.4,
+  "y": 223.1,
+  "rotation": 270,
+  "score": 0.907,
+  "board": 0,
+  "sizePx": [
+   67,
+   74
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.941,
+   "fy": 0.743,
+   "row": 2,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ }
+]

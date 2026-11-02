@@ -25,7 +25,10 @@ export interface TileMeta {
    * (several were wrong before that pass - 8V had a phantom left road,
    * 16V/18V were missing an edge, 17V listed bottom instead of left, 5R
    * listed a bottom strip its center building actually blocks); the rest
-   * still date from the original lower-resolution inspection.
+   * still date from the original lower-resolution inspection. 7R, 8R, 16R,
+   * 17R, 18R, 19V, 20R, 20V and 21R were corrected to match `edgeStreets` in
+   * `tileZones.ts` after cross-checking every adjacency in the official
+   * mission library (see scripts/missions/analysis-connections.md).
    */
   roadEdges: TileEdge[];
 }
@@ -43,9 +46,9 @@ export const TILE_METADATA: Record<string, TileMeta> = {
   '5V': { roadEdges: ['left'] },
   '6R': { roadEdges: ['left', 'right', 'bottom'] },
   '6V': { roadEdges: ['left'] },
-  '7R': { roadEdges: ['top', 'right'] },
+  '7R': { roadEdges: ['top', 'right', 'left'] },
   '7V': { roadEdges: ['top'] },
-  '8R': { roadEdges: ['top', 'bottom'] },
+  '8R': { roadEdges: ['top', 'left', 'right'] },
   '8V': { roadEdges: ['right'] },
   '9R': { roadEdges: ['top', 'right', 'bottom', 'left'] },
   '9V': { roadEdges: ['top'] },
@@ -64,17 +67,17 @@ export const TILE_METADATA: Record<string, TileMeta> = {
   '14V': { roadEdges: [] },
   '15R': { roadEdges: [] },
   '15V': { roadEdges: [] },
-  '16R': { roadEdges: ['top', 'bottom'] },
+  '16R': { roadEdges: ['bottom', 'left', 'right'] },
   '16V': { roadEdges: ['top', 'left'] },
-  '17R': { roadEdges: ['top'] },
+  '17R': { roadEdges: ['top', 'bottom'] },
   '17V': { roadEdges: ['top', 'left'] },
-  '18R': { roadEdges: ['top', 'bottom'] },
+  '18R': { roadEdges: ['left', 'right'] },
   '18V': { roadEdges: ['top', 'right'] },
   '19R': { roadEdges: ['top', 'bottom'] },
-  '19V': { roadEdges: [] },
-  '20R': { roadEdges: ['top', 'bottom'] },
-  '20V': { roadEdges: ['top', 'bottom'] },
-  '21R': { roadEdges: ['top', 'bottom'] },
+  '19V': { roadEdges: ['right'] },
+  '20R': { roadEdges: ['top', 'right', 'bottom', 'left'] },
+  '20V': { roadEdges: ['top'] },
+  '21R': { roadEdges: ['top', 'bottom', 'left'] },
   '21V': { roadEdges: ['top', 'right', 'bottom', 'left'] },
 };
 

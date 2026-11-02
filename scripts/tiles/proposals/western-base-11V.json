@@ -1,0 +1,57 @@
+{
+ "schemaVersion": 1,
+ "face": "western-base-11V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Train tile (550x198, size set). Bare railway line (two rails and sleepers on gravel) running east-west: the whole face is one open zone, rails are scenery. Confident about the reading, but whether the app should treat track as open ground or something else is a game-rule call. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "track",
+   "kind": "open",
+   "poly": [
+    [0.0, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ },
+ "size": {
+  "w": 550,
+  "h": 198
+ }
+}

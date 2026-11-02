@@ -1,0 +1,92 @@
+{
+  "id": "fanmade-28",
+  "source": "fanmade",
+  "code": "GN3-Abandon all hope",
+  "title": "... Abandon all hope !",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Finally, we found the main power source! Lots of zombies around here, probably the guys that used to work in this area. It seems that the last switches are here. We are going to pull them and then, we will be human again!",
+  "objectives": [
+    "Take the Green and Blue Objectives.",
+    "Eliminate the Abominations: the mission is won when the colored Objectives have been taken and there are no more Abominations in play."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Starting Adrenaline Level",
+      "description": "Adrenaline Level Red"
+    },
+    {
+      "title": "Setup",
+      "description": "- Place the Fatties indicated.\n- Randomly place two Abominations in the indicated locations."
+    },
+    {
+      "title": "Locked doors.",
+      "description": "The blue and green doors cannot be opened."
+    },
+    {
+      "title": "We're almost there.",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "Police cars.",
+      "description": "The Police car can be driven\nWhen Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! Card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Too much!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    33
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Part of Gaming Night #3 'Switch City' (6 Survivors, Gaming Night mode rules on book p.27 not included in this record). Likely duplicates the separate KvmGN#3 PDF.",
+    "Difficulty not printed; 'Hard' inferred from Red level.",
+    "Closing story text (printed beside the map: 'It was here. The master switch to power this whole town ...') is epilogue narrative, not transcribed.",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

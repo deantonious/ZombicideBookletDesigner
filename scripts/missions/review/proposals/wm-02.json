@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-02",
+ "title": "Burn the Alley!",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.61; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "8R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "7R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-3",
+   "tileName": "2V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-5",
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 0
+  },
+  {
+   "id": "tile-6",
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 90
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 239.6,
+   "y": 128.7,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 128.2,
+   "y": 12.2,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 127.6,
+   "y": 370.5,
+   "rotation": 180,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 12.7,
+   "y": 315.5,
+   "rotation": 270,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Green",
+   "x": 11.8,
+   "y": 128.2,
+   "rotation": 270,
+   "confidence": 0.93
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

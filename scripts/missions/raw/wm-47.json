@@ -1,0 +1,209 @@
+{
+  "id": "wm-47",
+  "source": "wm",
+  "code": "WM47",
+  "title": "No Kings, Only the Dead",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: Pariz"
+  ],
+  "intro": "Paris, Present Day.\nThe Bastille is gone, but its meaning endures. Once, it stood as a symbol of power and of uprising. Today, history echoes in a different form. Amidst the outbreak, it became a fortified government depot that now holds what survivors desperately need: weapons and ammunition. Like the revolutionaries of 1789, those who still fight know that taking it could change everything. The streets overrun with the undead. Escape is impossible above ground. Only the Catacombs offer a way out. A dark and dangerous path beneath the city.\nYour mission: Break in, secure the ammunition, and escape through the Catacombs.\nThe Bastille fell once. Now, history demands it happen again.",
+  "objectives": [
+    "Find all Ammo. (10 Red Objectives).",
+    "Get Out. Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Replace the Zombicide: 2nd Edition’s Equipment, Starting Equipment, and Epic Weapon decks with the corresponding Advanced counterpart in Pariz.\n– Place Marie Antoinette and 8x Walkers as indicated in the map."
+    },
+    {
+      "title": "Too Crowded!",
+      "description": "Survivors cannot enter the highlighted Street Zones."
+    },
+    {
+      "title": "Guns and Ammo",
+      "description": "Each Red Objective gives 5 AP to the Survivor who takes it."
+    },
+    {
+      "title": "Breached!",
+      "description": "The Blue and Green Spawn Zones are inactive and become active as soon as a door connecting to their respective tiles is opened."
+    },
+    {
+      "title": "Different Worlds",
+      "description": "This Mission contains two separate boards. Only boards with Survivors on them are considered in play. Do not draw Zombie cards for Spawn Zones or Activate Zombies on a board without Survivors."
+    },
+    {
+      "title": "Dim Light",
+      "description": "Catacomb tiles are considered nighttime regardless of the Clock and the Catacomb card."
+    },
+    {
+      "title": "Exploring",
+      "description": "Survivors can only perform an Exploration Action if ALL Survivors in play are in the Catacomb tiles."
+    },
+    {
+      "title": "Catacomb Nightmare",
+      "description": "Whenever a Catacomb card is drawn, place a Red Objective token instead of an Objective card as indicated in the Catacomb card. And if the Guillotine token is not on the board place it instead of a Red Spawn Zone."
+    },
+    {
+      "title": "Exit!",
+      "description": "When the 10th Objective is taken place the Exit token at the center Zone of the last explored Catacomb tile."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "9V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.203,
+      "confidence": 0.785,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "35V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.257,
+      "confidence": 0.571,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.236,
+      "confidence": 0.521,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.09,
+      "confidence": 0.101,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM47-No-Kings-Only-the-Dead_v2.pdf",
+  "warnings": [
+    "diagram tiles ['1R', '2R', '31V', '35V', '9V'] differ from 'Tiles needed' ['1R', '2R', '31V', '32V', '33V', '35V', '9V'] (diagram is used)",
+    "multi-board mission: 2 separate boards in the tile diagram (tiles = largest board, others in 'extraBoards')"
+  ],
+  "credits": [
+    "Design and Development: Toi VON GLEHN."
+  ],
+  "startingHour": "7 am",
+  "objectivesPreamble": "Guns and Weapons. Accomplish the Objectives in this order to win the game:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        63.1,
+        60.4,
+        507.0,
+        504.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        319.2,
+        513.3,
+        540.3,
+        734.4
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        320.0,
+        514.2,
+        539.4,
+        733.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        281.5,
+        442.3,
+        604.6,
+        731.7
+      ]
+    }
+  ],
+  "extraBoards": [
+    {
+      "tiles": [
+        {
+          "tileName": "31V",
+          "gridX": 0,
+          "gridY": 0,
+          "rotation": 0,
+          "score": 0.149,
+          "confidence": 0.354,
+          "faceMismatch": false
+        }
+      ],
+      "mapPage": 1,
+      "mapRect": [
+        319.2,
+        513.3,
+        540.3,
+        734.4
+      ],
+      "mapFile": "map-2.png",
+      "mapGrid": {
+        "cols": 1,
+        "rows": 1
+      },
+      "rotationDetection": {
+        "orientation": "none",
+        "meanScore": 0.149,
+        "inset": 0.0
+      }
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "9V",
+    "31V",
+    "32V",
+    "33V",
+    "35V"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    63.1,
+    60.4,
+    507.0,
+    504.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.196,
+    "inset": 0.0
+  }
+}

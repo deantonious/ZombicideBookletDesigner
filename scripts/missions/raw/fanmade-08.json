@@ -1,0 +1,86 @@
+{
+  "id": "fanmade-08",
+  "source": "fanmade",
+  "code": "Kvm08",
+  "title": "Hush !",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 50,
+  "durationMax": 50,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "We're out to explore what remains of the richest district in this city, but there are huge zombie herds all around the place. There are too many of them for us to kill, so we'd better get in and out as quietly as possible, preferably without being seen. It won't be easy...",
+  "objectives": [
+    "Explore. Take all Objectives."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place an objective in each building area."
+    },
+    {
+      "title": "Exploration reward.",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "At least there's nothing to worry on this side.",
+      "description": "The blue and green Spawn Zones are inactive during Spawn Steps. They are still affected by the \"Drawing Attention\" special rule."
+    },
+    {
+      "title": "Drawing attention.",
+      "description": "Whenever a Survivor ends his Turn with a Line of Sight to one or more Spawn Zones, immediately draw a Zombie card for these Spawn"
+    },
+    {
+      "title": "Oh, oh, oh!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "8R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    10
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Book note: adaptation of the Zombicide Black Plague Quest B-5 Hush !",
+    "Survivors given as '04 -06'.",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

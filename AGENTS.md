@@ -56,6 +56,9 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/testing-approach.md`](docs/architecture/testing-approach.md) | writing/running tests, the disposable-Playwright-script workflow |
 | [`docs/architecture/objectives-and-rules.md`](docs/architecture/objectives-and-rules.md) | `ObjectivesEditor`/`SpecialRulesEditor`/`RepeatableListEditor`, the Ordered/Unordered flag, objective drag-reordering, rule-title punctuation |
 | [`docs/architecture/sectors.md`](docs/architecture/sectors.md) | `SectorOverlay`, `sectorGeometry.ts`, `SectorPanel`, `MapState.sectors`, the editor's Sectors mode, sector legend chips |
+| [`docs/architecture/extra-maps.md`](docs/architecture/extra-maps.md) | `Mission.extraMaps`/`mapLabel`, `data/extraMaps.ts`, map store actions, `MapTabs` (editor tab strip), `ExtraMapPage` (extra maps as own booklet pages) |
+| [`docs/architecture/mission-generator.md`](docs/architecture/mission-generator.md) | `src/generator/*`, `scripts/missions/*`, `missionLibrary*`, `CampaignGeneratorWizard` - the random-campaign wizard, the imported mission library and its offline pipeline |
+| [`docs/architecture/tile-annotations.md`](docs/architecture/tile-annotations.md) | `src/data/tileAnnotations/*`, `tools/tile-annotator/`, `scripts/tiles/*` (proposals, reviews, build), `src/generator/annotations.ts` - the AI-proposed / human-reviewed per-face zone, doorway and anchor data |
 
 If a task spans multiple areas (e.g. anything touching both the map editor
 and the legend solver), read all the relevant docs before starting — the

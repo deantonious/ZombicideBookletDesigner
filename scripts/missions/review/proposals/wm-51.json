@@ -1,0 +1,200 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-51",
+ "title": "Beer Run",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.57; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "1R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-5",
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-6",
+   "tileName": "7R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Exit",
+   "x": 192.9,
+   "y": 127.9,
+   "rotation": 0,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 12.3,
+   "y": 128.3,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Green",
+   "x": 128.1,
+   "y": 11.9,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128.3,
+   "y": 128.4,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Red",
+   "x": 191.6,
+   "y": 244,
+   "rotation": 180,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 371.7,
+   "y": 128,
+   "rotation": 90,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Objective-Red",
+   "x": 201.3,
+   "y": 62,
+   "rotation": 180,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Objective-Red",
+   "x": 11.3,
+   "y": 75.1,
+   "rotation": 270,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Objective-Red",
+   "x": 182,
+   "y": 178.4,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Objective-Red",
+   "x": 31.6,
+   "y": 245.3,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Objective-Red",
+   "x": 309.2,
+   "y": 19.6,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Objective-Red",
+   "x": 310.3,
+   "y": 201.6,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Pimweapon Crate",
+   "x": 178,
+   "y": 74.6,
+   "rotation": 90,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Pimweapon Crate",
+   "x": 14.4,
+   "y": 201.5,
+   "rotation": 180,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-15",
+   "tokenName": "Pimweapon Crate",
+   "x": 368.5,
+   "y": 49.9,
+   "rotation": 180,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-16",
+   "tokenName": "Pimweapon Crate",
+   "x": 53.3,
+   "y": 49.9,
+   "rotation": 180,
+   "confidence": 0.83
+  },
+  {
+   "id": "token-17",
+   "tokenName": "Pimweapon Crate",
+   "x": 202.1,
+   "y": 205.3,
+   "rotation": 180,
+   "confidence": 0.82
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 256
+  }
+ ]
+}

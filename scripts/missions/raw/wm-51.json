@@ -1,0 +1,174 @@
+{
+  "id": "wm-51",
+  "source": "wm",
+  "code": "WM51",
+  "title": "Beer Run",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Beer Day was supposed to be a celebration. Before the zombie outbreak, this place was set to host the biggest beer festival in town. Now, the crowds are gone but a forgotten brewer’s stash still lies hidden among the frozen streets.\nWith traditional ingredients nowhere to be found, the survivors must gather supplies and brew a final batch of beer using rice instead. It may not be the perfect recipe, but it will do.\nCollect the ingredients, brew the beer, and make sure every survivor escapes with a pint in hand. If this truly is the end, it deserves a proper toast.",
+  "objectives": [
+    "Ingredients. Find the ingredients (Objectives).",
+    "Beer Pint. Brew a Beer (See special rule).",
+    "Toast! Reach the Exit with all Survivors. Each Survivor must have a Beer Pint (Noise token) before leaving. A Survivor may escape through this Zone at the end their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Create a deck with 2 Bag of Rice, 2 Water and 2 Canned Food Equipment cards. This is the Ingredients deck. Place it next to the board.\n– Place 2 Runners on their respective Zones.\n– Place 2 Walkers on their respective Zones."
+    },
+    {
+      "title": "Ingredients",
+      "description": "Objectives give 5 AP to the Survivor who takes it and 1 card from the Ingredients deck."
+    },
+    {
+      "title": "Brewing",
+      "description": "A Survivor holding both a Water card and a Bag of Rice card may spend 1 Action and discard both cards to brew a Beer. When a Survivor brews a Beer, ALL Survivors gain 5 AP, then place 3 Noise tokens next to the Survivor’s dashboard. These Noise tokens represent Beer Pints. A Beer Pint doesn’t occupy an inventory slot and can be traded like an Equipment card."
+    },
+    {
+      "title": "Beer Pint",
+      "description": "A Survivor holding at least one Beer Pint (Noise token) token has the +2 Dice: Combat skill. Whenever that Survivor performs a Combat Action and rolls any unmodified result of “1”, lay down their miniature. A Survivor cannot perform any Action, except an Action to get up. Then, they resume their Turn normally. A downed Survivor can still be chosen by other Survivors for Reorganize/Trade Actions, still attract Zombies, and can still be attacked!"
+    },
+    {
+      "title": "Drunken Zombies",
+      "description": "The Green Spawn Zone is inactive and becomes active as soon as the first Beer Pint is brewed.\n+2 DICE: COMBAT\nSurvivor Starting Zone"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.62,
+      "confidence": 0.57,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.535,
+      "confidence": 0.824,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.604,
+      "confidence": 0.763,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.645,
+      "confidence": 0.835,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.416,
+      "confidence": 0.678,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.568,
+      "confidence": 0.628,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM51-Beer-Run.pdf",
+  "warnings": [],
+  "credits": [
+    "Design and Development: Toi VON GLEHN"
+  ],
+  "objectivesPreamble": "Beer Day. Accomplish the Objectives in this order to win the game:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        393.1,
+        540.5,
+        734.6
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        53.7,
+        59.5,
+        314.1,
+        227.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        296.3,
+        401.9,
+        670.6,
+        743.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        198.7,
+        -20.1,
+        532.8,
+        308.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3V",
+    "6R",
+    "7R",
+    "9R"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    393.1,
+    540.5,
+    734.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.565,
+    "inset": 0.0
+  }
+}

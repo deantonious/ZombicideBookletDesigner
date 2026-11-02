@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-44",
+ "title": "The Classified Files",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.56; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "6R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "8R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-3",
+   "tileName": "4R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "5R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "7R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-6",
+   "tileName": "3R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 90
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 363.5,
+   "y": 11.9,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 364.8,
+   "y": 128.1,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 255.8,
+   "y": 242.6,
+   "rotation": 180,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Blue",
+   "x": 95.5,
+   "y": 192.9,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Green",
+   "x": 310.8,
+   "y": 48.2,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 12.8,
+   "y": 128.8,
+   "rotation": 270,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Objective-Red",
+   "x": 62,
+   "y": 71.2,
+   "rotation": 180,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Objective-Red",
+   "x": 182.9,
+   "y": 55.4,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Objective-Red",
+   "x": 181.9,
+   "y": 201.1,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Pimweapon Crate",
+   "x": 307.5,
+   "y": 214.6,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Pimweapon Crate",
+   "x": 53.1,
+   "y": 176.7,
+   "rotation": 180,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Objective-Red",
+   "x": 309.1,
+   "y": 180.1,
+   "rotation": 0,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Pimweapon Crate",
+   "x": 54.7,
+   "y": 51.8,
+   "rotation": 180,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Pimweapon Crate",
+   "x": 204.6,
+   "y": 197.3,
+   "rotation": 270,
+   "confidence": 0.84
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 256
+  }
+ ]
+}

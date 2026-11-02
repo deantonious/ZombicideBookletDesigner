@@ -1,0 +1,147 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-33",
+ "title": "Crazy Taxi",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.77; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-2",
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-3",
+   "tileName": "5V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "8V",
+   "gridX": 3,
+   "gridY": 0,
+   "rotation": 90
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 500.8,
+   "y": 108.9,
+   "rotation": 90,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Door-Closed-Green",
+   "x": 46.8,
+   "y": 22.5,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Exit",
+   "x": 10.8,
+   "y": 18.9,
+   "rotation": 90,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Survivor Starting Zone",
+   "x": 319.8,
+   "y": 112.5,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Car-PimpMobile",
+   "x": 256.4,
+   "y": 112.1,
+   "rotation": 270,
+   "scale": 0.48,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Red",
+   "x": 135.1,
+   "y": 70.2,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 263,
+   "y": 70.2,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Red",
+   "x": 11.2,
+   "y": 108.9,
+   "rotation": 270,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Red",
+   "x": 390.6,
+   "y": 70.2,
+   "rotation": 0,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Door-Closed-Red",
+   "x": 120.9,
+   "y": 22.3,
+   "rotation": 180,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Door-Closed-Red",
+   "x": 248.8,
+   "y": 22.3,
+   "rotation": 180,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Door-Closed-Red",
+   "x": 376.7,
+   "y": 22.3,
+   "rotation": 180,
+   "confidence": 0.9
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 512,
+   "h": 128
+  }
+ ]
+}

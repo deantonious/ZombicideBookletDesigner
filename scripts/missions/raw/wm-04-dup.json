@@ -1,0 +1,143 @@
+{
+  "id": "wm-04-dup",
+  "source": "wm",
+  "code": "WM4",
+  "title": "All Systems Online",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Hey, this old antenna looks like it’s still working! We could set up a local communication network with this. However, we will need to activate two different circuits at the same time for it to work. We’re gonna need a lot of teamwork for this mission. There’s no time to waste. Let’s get this system started!",
+  "objectives": [
+    "Now! Find the Blue and the Green Objectives. 3 Survivors must be in the Zone containing the Blue Objective and 3 Survivors must be in the Zone containing the Green Objective at the same time.",
+    "Let’s Go! Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the Blue and the Green Objectives randomly among the Red Objectives, facedown.\n- There is no Survivor Starting Zone. Place each Survivor on a different tile. Players may freely choose where to start but it must be in a Street Zone.\n- Some rooms are isolated by doors. They are considered as separate building for Zombie spawning purposes only."
+    },
+    {
+      "title": "Levers",
+      "description": "Once found, the Blue and Green Objectives cannot be taken. Once you accomplish the “Now!” Mission Objective, remove both Objectives tokens. Then, each Survivor earns 10 AP."
+    },
+    {
+      "title": "Supplies",
+      "description": "Each Red Objective gives 5 AP to each Survivor."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "8V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.803,
+      "confidence": 0.746,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.691,
+      "confidence": 0.829,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.639,
+      "confidence": 0.834,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.566,
+      "confidence": 0.861,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.481,
+      "confidence": 0.821,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.921,
+      "confidence": 0.743,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM6-All-Systems-Online-2.pdf",
+  "warnings": [
+    "filename code WM6 differs from code in text WM4",
+    "duplicate id: another file already produced wm-04",
+    "identical text to wm-04 (duplicate file)"
+  ],
+  "objectivesPreamble": "On my mark, 3, 2, 1… Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        294.1,
+        348.7,
+        540.5,
+        717.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        82.5,
+        346.9,
+        211.7,
+        452.7
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "3V",
+    "5V",
+    "6V",
+    "7V",
+    "8V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    294.1,
+    348.7,
+    540.5,
+    717.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "duplicateOf": "wm-04",
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.683,
+    "inset": 0.0
+  }
+}

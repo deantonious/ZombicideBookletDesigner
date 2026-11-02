@@ -1,0 +1,211 @@
+{
+  "id": "kvm-05",
+  "source": "kvm",
+  "code": "KVM5",
+  "title": "The radio transmitter",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 100,
+  "durationMax": 100,
+  "materials": [],
+  "intro": "Phil it's happening again, get the walkie-talkie!\nBetween the crackles, listen carefully! ... \"com...ion i’ dif’... ut , plea’ ... me”\nAnd the closer you get to the transmitter, the clearer the signal becomes. Here we are, listen to this: ... “I repea’ I am hidden in a clo’ Come quic’.. help me.”\nF@ck! It's swarming with the infected! It seems that the signal attracts them too, let's move! Search all the buildings, there are people here waiting for our help.\n\"This is Doug, can you hear me? Stay low, we're coming. I repeat: stay low, we're coming. Over.”",
+  "objectives": [
+    "take all the objectives",
+    "Rescue the companions",
+    "then, Take away or Destroy the radio transmitter (green objective)."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Place the Companions on the board as shown."
+    },
+    {
+      "title": "What is taken is not to be taken anymore...",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Rescue the Companions",
+      "description": "They are hidden until they are rescued. As long as they have not been recovered, they do not make any noise and are totally ignored by the Zombies."
+    },
+    {
+      "title": "Radio Transmitter",
+      "description": "[Green Objective] This Objective cannot be taken until all Companions have been recovered.\nKeep this token on the Survivor's Identity Card. It does not take up any space in the inventory."
+    },
+    {
+      "title": "Survival is also about choices...",
+      "description": "Take away or Destroy the transmitter, that is our choice.\nThe Survivor's choice: a little challenge? Or the easy way?\n- Take the transmitter with you. [Survival is about preparing for the future...] Reach the Exit Zone with all Survivors and Companions and escape. A Survivor may exit through the Exit Zone for free at the end of their Activation, provided the Zone is empty of any Zombies.\nOne of the Survivors must leave the board with the radio transmitter in their inventory.\n- Destroy the transmitter. [Surviving is good enough...] During any Activation of the Survivor in possession of the transmitter, Discard the green Objective: The game is immediately won."
+    },
+    {
+      "title": "Police Car",
+      "description": "it can be driven.\n- When Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Oh, oh, oh!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.752,
+      "confidence": 0.587,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.538,
+      "confidence": 0.626,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.666,
+      "confidence": 0.748,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.756,
+      "confidence": 0.749,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.704,
+      "confidence": 0.643,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.682,
+      "confidence": 0.873,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.731,
+      "confidence": 0.669,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.723,
+      "confidence": 0.809,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.664,
+      "confidence": 0.652,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm05  - The  radio transmitter.pdf",
+  "warnings": [
+    "untitled bullet appended to rule 'Survival is also about choices...': 'One of the Survivors must leave the boar'"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        33.1,
+        478.2,
+        359.2,
+        804.2
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        32.6,
+        477.1,
+        360.0,
+        806.9
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        412.2,
+        121.3,
+        541.2,
+        227.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        400.1,
+        572.5,
+        579.1,
+        804.8
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        430.3,
+        572.5,
+        579.1,
+        804.8
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3V",
+    "4R",
+    "5R",
+    "6R",
+    "7V",
+    "8R",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    33.1,
+    478.2,
+    359.2,
+    804.2
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.691,
+    "inset": 0.0
+  }
+}

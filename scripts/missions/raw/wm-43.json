@@ -1,0 +1,137 @@
+{
+  "id": "wm-43",
+  "source": "wm",
+  "code": "WM43",
+  "title": "The Feast Must Go On",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Thanksgiving was supposed to be peaceful.\nThe survivors had found shelter in a dusty roadside diner. With a little hope and a lot of canned food, they decided to celebrate the holiday, just like grandma used to. Her legendary turkey recipe, passed down for generations, deserved to be honored.\nThe kitchen is ready. The table is set. But the streets are crawling with the undead, and the key ingredients: A turkey, stuffing, and cranberry sauce, are still out there. To celebrate the true meaning of Thanksgiving, the survivors must risk everything to bring the meal together... and maybe, just maybe, share a moment of warmth in a world gone cold.",
+  "objectives": [
+    "Retrieve all three Special Ingredient Objectives: Turkey (Red), Traditional Stuffing (Blue), Cranberry Sauce (Green).",
+    "Bring all three Ingredient Objectives to the Kitchen Zone.",
+    "A Survivor in the Kitchen Zone must cook the feast (see Special Rules).",
+    "After the feast is prepared, reach the Exit with all Survivors. A Survivor may escape through the Exit Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Place the Green and Blue Objectives randomly among the Red Objectives, facedown.\n– Do not place an Objective token in the Kitchen Zone."
+    },
+    {
+      "title": "Separate blocks",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered separate buildings for Zombie spawning purposes only."
+    },
+    {
+      "title": "Feast Ingredients",
+      "description": "Taking a Feast Ingredient gives the Survivor 5 AP and reveals the token. Feast Ingredients must be carried like Equipment. They do not occupy a backpack slot, may be traded, and can be dropped as a free Action. A Survivor can carry more than one Feast Ingredient."
+    },
+    {
+      "title": "Food Stores",
+      "description": "The Blue and Green doors are closed at the start of the game and cannot be opened by ordinary means. When the Traditional Stuffing (Blue Objective) is revealed, the Blue Door opens, and the Blue Spawn Zone becomes active. When the Cranberry Sauce (Green Objective) is revealed, the Green Door opens, and the Green Spawn Zone becomes active."
+    },
+    {
+      "title": "Roast Turkey with Cranberry Sauce",
+      "description": "When all ingredients are gathered in the Kitchen Zone, a Survivor there may spend 1 Action to discard all ingredients and cook the feast. They must announce: “Dinner is ready!” and all Survivors gain 5 AP. Then, place the Exit token in the Survivor Starting Zone."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "9V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.457,
+      "confidence": 0.872,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.432,
+      "confidence": 0.661,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.628,
+      "confidence": 0.621,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.481,
+      "confidence": 0.623,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM43-The-Feast-Must-Go-On.pdf",
+  "warnings": [],
+  "credits": [
+    "By Ken Kelvin OLIVEIRA"
+  ],
+  "objectivesPreamble": "Let’s Cook Thanksgiving Dinner! Accomplish the following in this order to win the game:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        336.6,
+        486.8,
+        583.9,
+        734.1
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        337.1,
+        487.3,
+        583.4,
+        733.6
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "7V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    336.6,
+    486.8,
+    583.9,
+    734.1
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.499,
+    "inset": 0.0
+  }
+}

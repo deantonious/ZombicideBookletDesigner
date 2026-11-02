@@ -1,0 +1,435 @@
+{
+ "schemaVersion": 1,
+ "face": "2SV",
+ "status": "proposed",
+ "revision": 3,
+ "confidence": "low",
+ "notes": "Promo tile (no street). Marble plaza (open) with a suite: NW blue bedroom A, NE yellow bedroom B (y 0.3-0.65), and three small bottom rooms C (kitchenette, x 0-0.35), D (tub, x 0.36-0.52), E (x 0.52-0.72). Plaza strip on the right (x 0.72-1) and top (y 0-0.3). Doorways guessed from wall gaps. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street). Revision 2: human review folded in as the new default (zones adjusted: room-A, room-B, room-C, room-E, plaza-2, plaza-3; zones removed: room-D; doorways adjusted: door-1, door-4, door-5; doorways removed: door-3, door-6, door-7; walls adjusted: wall-1, wall-2, wall-3, wall-4, wall-5). Face comment kept for the next pass: \"remap rooms and walls\". Revision 3: human review folded in as the new default (anchors adjusted: objective-5; anchors removed: objective-4; walls adjusted: wall-4; walls removed: wall-5). Face comment kept for the next pass: \"remap rooms and walls [AI: checked against the art: the suite really has 4 rooms (A bedroom, B bedroom, C bathroom bottom-left, E bathroom bottom-right; the short pillars inside the two bathrooms are not walls, the halves are open), the user's walls (x~0.36, y~0.75) and the two gaps door-4 / door-5 sit on the printed wall centre lines and gaps, so geometry is unchanged. Fixed the error: objective-4 anchored in the non-existent room-D (a leftover of the old 5-room seed) was removed (4 rooms = objective-1,2,3,5); objective-5 moved off the wall line into room-E; the zero-length wall-4 dropped, walls rebuilt as room outlines]\".",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0.3556,
+     0.2734
+    ],
+    [
+     0.0122,
+     0.2764
+    ],
+    [
+     0.0224,
+     0.7485
+    ],
+    [
+     0.3597,
+     0.7475
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [
+     0.7264,
+     0.2764
+    ],
+    [
+     0.3556,
+     0.2734
+    ],
+    [
+     0.3597,
+     0.7475
+    ],
+    [
+     0.72,
+     0.7526
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [
+     0.3597,
+     0.7475
+    ],
+    [
+     0.0224,
+     0.7485
+    ],
+    [
+     0.02,
+     1
+    ],
+    [
+     0.3526,
+     0.9866
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-E",
+   "kind": "room",
+   "poly": [
+    [
+     0.72,
+     0.7526
+    ],
+    [
+     0.3597,
+     0.7475
+    ],
+    [
+     0.3526,
+     0.9866
+    ],
+    [
+     0.7213,
+     0.9845
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "plaza",
+   "kind": "open",
+   "poly": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0.72,
+     0
+    ],
+    [
+     0.72,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "plaza-2",
+   "kind": "open",
+   "poly": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.0122,
+     0.2764
+    ],
+    [
+     0.7264,
+     0.2764
+    ],
+    [
+     0.72,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "plaza-3",
+   "kind": "open",
+   "poly": [
+    [
+     0.72,
+     1
+    ],
+    [
+     0.7213,
+     0.9845
+    ],
+    [
+     0.02,
+     1
+    ],
+    [
+     0.02,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "plaza-4",
+   "kind": "open",
+   "poly": [
+    [
+     0.02,
+     1
+    ],
+    [
+     0.02,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.1743,
+    0.2737
+   ],
+   "b": [
+    0.0943,
+    0.2737
+   ],
+   "zones": [
+    "room-A",
+    "plaza-2"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.72,
+    0.5
+   ],
+   "b": [
+    0.72,
+    0.4
+   ],
+   "zones": [
+    "room-B",
+    "plaza"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-4",
+   "a": [
+    0.1257,
+    0.7462
+   ],
+   "b": [
+    0.2057,
+    0.7462
+   ],
+   "zones": [
+    "room-A",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-5",
+   "a": [
+    0.5023,
+    0.7533
+   ],
+   "b": [
+    0.5823,
+    0.7533
+   ],
+   "zones": [
+    "room-B",
+    "room-E"
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.3556,
+     0.2734
+    ],
+    [
+     0.0122,
+     0.2764
+    ],
+    [
+     0.0224,
+     0.7485
+    ],
+    [
+     0.3597,
+     0.7475
+    ],
+    [
+     0.3556,
+     0.2734
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     0.7264,
+     0.2764
+    ],
+    [
+     0.3556,
+     0.2734
+    ],
+    [
+     0.3597,
+     0.7475
+    ],
+    [
+     0.72,
+     0.7526
+    ],
+    [
+     0.7264,
+     0.2764
+    ]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [
+     0.3597,
+     0.7475
+    ],
+    [
+     0.0224,
+     0.7485
+    ],
+    [
+     0.02,
+     1
+    ],
+    [
+     0.3526,
+     0.9866
+    ],
+    [
+     0.3597,
+     0.7475
+    ]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [
+     0.72,
+     0.7526
+    ],
+    [
+     0.3597,
+     0.7475
+    ],
+    [
+     0.3526,
+     0.9866
+    ],
+    [
+     0.7213,
+     0.9845
+    ],
+    [
+     0.72,
+     0.7526
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.19,
+    0.47
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.535,
+    0.475
+   ],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [
+    0.17,
+    0.8
+   ],
+   "zone": "room-C"
+  },
+  {
+   "id": "objective-5",
+   "kind": "objective",
+   "at": [
+    0.55,
+    0.86
+   ],
+   "zone": "room-E"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.657,
+    0.586
+   ],
+   "zone": "room-B"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ }
+}

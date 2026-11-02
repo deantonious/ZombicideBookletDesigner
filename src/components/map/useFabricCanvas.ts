@@ -1,12 +1,18 @@
 import { useEffect, useRef } from 'react';
 import { Canvas, FabricImage, type FabricObject } from 'fabric';
 import { useCampaignStore } from '../../store/campaignStore';
+import { mapById } from '../../data/extraMaps';
+import type { Mission } from '../../data/types';
 import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
 import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS, snapGridCoord } from '../../data/mapGeometry';
 import { tileSizeRatio, tileLaneOffset, LANE_STEP } from '../../data/tileShapeOverrides';
 import { clampPointToTiles, tileOverlaps } from './tileDiagram';
 import { sectorShapesSvgDocument } from './sectorMarkup';
 import type { PlacedTile, TileRotation } from '../../data/types';
+
+const selectMap = (mission: Mission | undefined, mapId: string | null) =>
+  mission ? mapById(mission, mapId) : undefined;
+
 
 export { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS };
 
@@ -174,11 +180,15 @@ export function useFabricCanvas(
   // effect below, NOT folded into the creation/reconcile effects, so
   // toggling it never tears down the canvas or touches their dep arrays.
   interactive = true,
+  // Extra map being edited (null/undefined = the mission's main map).
+  mapId: string | null = null,
 ) {
   const canvasRef = useRef<Canvas | null>(null);
   const objectsRef = useRef<Map<string, ManagedObject>>(new Map());
   const missionIdRef = useRef(missionId);
   missionIdRef.current = missionId;
+  const mapIdRef = useRef(mapId);
+  mapIdRef.current = mapId;
   const tilesRef = useRef<PlacedTile[]>([]);
   // Read via a ref (updated every render, same pattern as missionIdRef)
   // rather than a canvas-creation-effect dependency, so passing a fresh
@@ -190,9 +200,9 @@ export function useFabricCanvas(
   const updateTilePosition = useCampaignStore((s) => s.updateTilePosition);
   const updateTokenTransform = useCampaignStore((s) => s.updateTokenTransform);
   const bringTokenToFront = useCampaignStore((s) => s.bringTokenToFront);
-  const tiles = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId)?.map.tiles);
-  const tokens = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId)?.map.tokens);
-  const sectors = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId)?.map.sectors);
+  const tiles = useCampaignStore((s) => selectMap(s.campaign.missions.find((m) => m.id === missionId), mapId)?.tiles);
+  const tokens = useCampaignStore((s) => selectMap(s.campaign.missions.find((m) => m.id === missionId), mapId)?.tokens);
+  const sectors = useCampaignStore((s) => selectMap(s.campaign.missions.find((m) => m.id === missionId), mapId)?.sectors);
   tilesRef.current = tiles ?? [];
   // Rasterized sector shapes (fill + dashed border), a single non-interactive
   // Fabric image kept stacked directly ABOVE the tiles and BELOW the tokens
@@ -283,7 +293,7 @@ export function useFabricCanvas(
       if (target.zcbKind === 'token') {
         canvas.bringObjectToFront(target);
         canvas.requestRenderAll();
-        bringTokenToFront(missionIdRef.current, target.zcbId);
+        bringTokenToFront(missionIdRef.current, target.zcbId, mapIdRef.current);
       }
     });
 
@@ -340,13 +350,13 @@ export function useFabricCanvas(
           canvasRef.current?.requestRenderAll();
           return;
         }
-        updateTilePosition(currentMissionId, obj.zcbId, gx, gy, rotation, subLane);
+        updateTilePosition(currentMissionId, obj.zcbId, gx, gy, rotation, subLane, mapIdRef.current);
       } else {
         updateTokenTransform(currentMissionId, obj.zcbId, {
           x: obj.left ?? 0,
           y: obj.top ?? 0,
           rotation: angle,
-        });
+        }, mapIdRef.current);
       }
     });
 

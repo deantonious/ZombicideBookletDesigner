@@ -1,0 +1,310 @@
+[
+ {
+  "tokenName": "Door-Closed-Green",
+  "x": 95.7,
+  "y": 191.9,
+  "rotation": 90,
+  "score": 0.956,
+  "board": 0,
+  "sizePx": [
+   56,
+   61
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.747,
+   "fy": 0.499,
+   "row": 1,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 127.8,
+  "y": 240.3,
+  "rotation": 0,
+  "score": 0.946,
+  "board": 0,
+  "sizePx": [
+   74,
+   76
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.999,
+   "fy": 0.877,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Objective-Blue",
+  "x": 75.9,
+  "y": 227.2,
+  "rotation": 90,
+  "score": 0.941,
+  "board": 0,
+  "sizePx": [
+   58,
+   80
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.593,
+   "fy": 0.775,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "unknown-Abomination",
+  "x": 140.9,
+  "y": 181.6,
+  "rotation": 285,
+  "score": 0.833,
+  "board": 0,
+  "sizePx": [
+   78,
+   78
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.581,
+   "fy": 0.101,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Pimweapon Crate",
+  "x": 40.6,
+  "y": 242.9,
+  "rotation": 0,
+  "score": 0.98,
+  "board": 1,
+  "sizePx": [
+   82,
+   59
+  ],
+  "scaleRel": 1.0,
+  "tile": null,
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Objective-Green",
+  "x": 238.1,
+  "y": 225.1,
+  "rotation": 180,
+  "score": 0.948,
+  "board": 1,
+  "sizePx": [
+   80,
+   57
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.14,
+   "fy": 0.242,
+   "row": 0,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 238.7,
+  "y": 128.2,
+  "rotation": 0,
+  "score": 0.934,
+  "board": 1,
+  "sizePx": [
+   73,
+   75
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.135,
+   "fy": 0.999,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Door-Closed-Blue",
+  "x": 192.2,
+  "y": 160.7,
+  "rotation": 0,
+  "score": 0.92,
+  "board": 1,
+  "sizePx": [
+   56,
+   51
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.498,
+   "fy": 0.744,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "unknown-Abomination",
+  "x": 90.5,
+  "y": 190.3,
+  "rotation": 285,
+  "score": 0.904,
+  "board": 1,
+  "sizePx": [
+   101,
+   101
+  ],
+  "scaleRel": 1.0,
+  "tile": null,
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "unknown-Abomination",
+  "x": 202.9,
+  "y": 129.1,
+  "rotation": 315,
+  "score": 0.879,
+  "board": 1,
+  "sizePx": [
+   88,
+   88
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.415,
+   "fy": 0.991,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "unknown-Abomination",
+  "x": 87.8,
+  "y": 241.4,
+  "rotation": 15,
+  "score": 0.872,
+  "board": 1,
+  "sizePx": [
+   101,
+   101
+  ],
+  "scaleRel": 1.0,
+  "tile": null,
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "unknown-Abomination",
+  "x": 181.6,
+  "y": 141.2,
+  "rotation": 315,
+  "score": 0.818,
+  "board": 1,
+  "sizePx": [
+   88,
+   88
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.581,
+   "fy": 0.897,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 33.6,
+  "y": 186.7,
+  "rotation": 0,
+  "score": 0.779,
+  "board": 1,
+  "sizePx": [
+   83,
+   86
+  ],
+  "scaleRel": 1.15,
+  "tile": null,
+  "onBoardEdge": false
+ }
+]

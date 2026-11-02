@@ -1,0 +1,100 @@
+{
+  "id": "fanmade-31",
+  "source": "fanmade",
+  "code": "DD3",
+  "title": "Military Research",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Zombicide: 2nd Edition - Fort Hendrix"
+  ],
+  "intro": "We've heard from a teenager calling himself a General that a nearby military base was working on a cure of some kind for this plague. We figure we can either cure this thing or find some sweet loot, so either way this should be a good run!",
+  "objectives": [
+    "Claim all Objectives. Collect all the research on Chronal energy, whatever that is...",
+    "Escape the base. Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end their Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Place the Green and Blue Objectives randomly among the Red Objectives, facedown."
+    },
+    {
+      "title": "How does this work?",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it.\n- When the Green Objective is taken, the Green Spawn Zone becomes active.\n- When the Blue Objective is taken, the Blue Spawn Zone becomes active.\n- Roll a die for each Objective that's already been taken by all Survivors (including the one just claimed) and resolve each die individually based on the chart below:\n1, 2, 3 - Perform a Zombie Spawn phase on an active Spawn Zone (your choice)\n4 - Gain an additional +2 AP\n5 - Gain +1 Action\n6 - All Survivors immediately perform an Action (resolve in order, starting with the current player)"
+    },
+    {
+      "title": "Gimmee.",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "We want you!",
+      "description": "When you search, you may draw from the Advanced Equipment Deck or the Military Equipment Deck."
+    },
+    {
+      "title": "Blast Doors.",
+      "description": "The doors separating the interior rooms isolate them from each other. Each area is considered a separate building for Zombie spawning purposes only."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "21R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "19R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "16R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "17V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "20V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "18V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    36
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Appears as a standalone DD mission page; duplicated by the separate DD*.pdf files. Page is faded/semi-transparent image.",
+    "Book intro: 'Accomplish the Objectives in this order to win the game.'",
+    "Survivor count not stated.",
+    "Legend: 4x red Objectives, 1x green, 1x blue; 6x Pimpweapon Crates."
+  ]
+}

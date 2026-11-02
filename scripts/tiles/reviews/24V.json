@@ -1,0 +1,454 @@
+{
+ "schema": "tile-review/1",
+ "face": "24V",
+ "proposalRevision": 2,
+ "reviewedAt": "2026-11-01T21:30:50.654Z",
+ "status": "approved",
+ "comment": " [AI QA: no changes]",
+ "items": [],
+ "annotation": {
+  "schemaVersion": 1,
+  "face": "24V",
+  "status": "approved",
+  "revision": 2,
+  "confidence": "low",
+  "notes": "Beach: sea blocked top-left and top-right (buoy line), the beached yacht is kept as a room (objective/crates are on its deck, it can be boarded from the sand), sand open down to y 0.615, then the mosaic promenade (sidewalk, street) and asphalt road. Hull outline and wave line read off the 550 px in-app art; no doorway proposed (boarding is anywhere along the hull). Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+  "zones": [
+   {
+    "id": "room-A",
+    "kind": "room",
+    "poly": [
+     [
+      0.2,
+      0.06
+     ],
+     [
+      0.27,
+      0.17
+     ],
+     [
+      0.35,
+      0.29
+     ],
+     [
+      0.43,
+      0.38
+     ],
+     [
+      0.5,
+      0.44
+     ],
+     [
+      0.58,
+      0.41
+     ],
+     [
+      0.63,
+      0.34
+     ],
+     [
+      0.65,
+      0.22
+     ],
+     [
+      0.64,
+      0.12
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      0.2,
+      0
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "x-sea-1",
+    "kind": "blocked",
+    "poly": [
+     [
+      0.27,
+      0.2
+     ],
+     [
+      0.2,
+      0.1
+     ],
+     [
+      0.211,
+      0.078
+     ],
+     [
+      0.2,
+      0.06
+     ],
+     [
+      0.2,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0.2
+     ]
+    ]
+   },
+   {
+    "id": "x-sea-2",
+    "kind": "blocked",
+    "poly": [
+     [
+      0.68,
+      0.1
+     ],
+     [
+      0.72,
+      0.19
+     ],
+     [
+      0.8,
+      0.21
+     ],
+     [
+      0.9,
+      0.225
+     ],
+     [
+      1,
+      0.215
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      0.64,
+      0.05
+     ]
+    ]
+   },
+   {
+    "id": "s-prom",
+    "kind": "street",
+    "poly": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0.615
+     ],
+     [
+      0,
+      0.615
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "o-beach",
+    "kind": "open",
+    "poly": [
+     [
+      0.9,
+      0.225
+     ],
+     [
+      0.8,
+      0.21
+     ],
+     [
+      0.72,
+      0.19
+     ],
+     [
+      0.68,
+      0.1
+     ],
+     [
+      0.64,
+      0.05
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      0.64,
+      0.12
+     ],
+     [
+      0.65,
+      0.22
+     ],
+     [
+      0.63,
+      0.34
+     ],
+     [
+      0.58,
+      0.41
+     ],
+     [
+      0.5,
+      0.44
+     ],
+     [
+      0.43,
+      0.38
+     ],
+     [
+      0.35,
+      0.29
+     ],
+     [
+      0.27,
+      0.17
+     ],
+     [
+      0.211,
+      0.078
+     ],
+     [
+      0.2,
+      0.1
+     ],
+     [
+      0.27,
+      0.2
+     ],
+     [
+      0,
+      0.2
+     ],
+     [
+      0,
+      0.615
+     ],
+     [
+      1,
+      0.615
+     ],
+     [
+      1,
+      0.215
+     ]
+    ]
+   }
+  ],
+  "doorways": [],
+  "walls": [
+   {
+    "id": "wall-1",
+    "pts": [
+     [
+      0.2,
+      0.06
+     ],
+     [
+      0.27,
+      0.17
+     ],
+     [
+      0.35,
+      0.29
+     ],
+     [
+      0.43,
+      0.38
+     ],
+     [
+      0.5,
+      0.44
+     ],
+     [
+      0.58,
+      0.41
+     ],
+     [
+      0.63,
+      0.34
+     ],
+     [
+      0.65,
+      0.22
+     ],
+     [
+      0.64,
+      0.12
+     ],
+     [
+      0.62,
+      0
+     ],
+     [
+      0.2,
+      0
+     ],
+     [
+      0.2,
+      0.06
+     ]
+    ]
+   }
+  ],
+  "anchors": [
+   {
+    "id": "street-mouth-1",
+    "kind": "street-mouth",
+    "at": [
+     1,
+     0.807
+    ],
+    "zone": "s-prom"
+   },
+   {
+    "id": "street-mouth-2",
+    "kind": "street-mouth",
+    "at": [
+     0.5,
+     1
+    ],
+    "zone": "s-prom"
+   },
+   {
+    "id": "street-mouth-3",
+    "kind": "street-mouth",
+    "at": [
+     0,
+     0.807
+    ],
+    "zone": "s-prom"
+   },
+   {
+    "id": "street-corner-1",
+    "kind": "street-corner",
+    "at": [
+     0.97,
+     0.97
+    ],
+    "zone": "s-prom"
+   },
+   {
+    "id": "street-corner-2",
+    "kind": "street-corner",
+    "at": [
+     0.03,
+     0.97
+    ],
+    "zone": "s-prom"
+   },
+   {
+    "id": "objective-1",
+    "kind": "objective",
+    "at": [
+     0.474,
+     0.171
+    ],
+    "zone": "room-A"
+   },
+   {
+    "id": "crate-1",
+    "kind": "crate",
+    "at": [
+     0.313,
+     0.084
+    ],
+    "zone": "room-A"
+   },
+   {
+    "id": "start-1",
+    "kind": "start",
+    "at": [
+     0.807,
+     0.807
+    ],
+    "zone": "s-prom"
+   },
+   {
+    "id": "car-1",
+    "kind": "car",
+    "at": [
+     0.5,
+     0.9
+    ],
+    "zone": "s-prom",
+    "rotation": 90
+   }
+  ],
+  "edges": {
+   "top": [
+    {
+     "from": 0,
+     "to": 0.198,
+     "kind": "blocked"
+    },
+    {
+     "from": 0.198,
+     "to": 0.622,
+     "kind": "room"
+    },
+    {
+     "from": 0.622,
+     "to": 1,
+     "kind": "blocked"
+    }
+   ],
+   "right": [
+    {
+     "from": 0,
+     "to": 0.216,
+     "kind": "blocked"
+    },
+    {
+     "from": 0.216,
+     "to": 0.614,
+     "kind": "open"
+    },
+    {
+     "from": 0.614,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "bottom": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "street"
+    }
+   ],
+   "left": [
+    {
+     "from": 0,
+     "to": 0.2,
+     "kind": "blocked"
+    },
+    {
+     "from": 0.2,
+     "to": 0.614,
+     "kind": "open"
+    },
+    {
+     "from": 0.614,
+     "to": 1,
+     "kind": "street"
+    }
+   ]
+  }
+ }
+}

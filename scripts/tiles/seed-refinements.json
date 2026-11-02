@@ -1,0 +1,218 @@
+{
+ "1R": {
+  "x": [
+   0.3,
+   0.69
+  ],
+  "y": [
+   0.305,
+   0.685
+  ],
+  "confidence": "medium",
+  "note": "1R: building rooms read off the hi-res art"
+ },
+ "1V": {
+  "x": [
+   0.345,
+   0.79
+  ],
+  "y": [
+   0.31,
+   0.645
+  ],
+  "confidence": "medium",
+  "note": "1V: building is 0.79 wide, not 2/3"
+ },
+ "2R": {
+  "x": [
+   0.3,
+   0.7
+  ],
+  "y": [
+   0.3,
+   0.69
+  ],
+  "confidence": "medium",
+  "note": "2R"
+ },
+ "2V": {
+  "x": [
+   0.35,
+   0.7
+  ],
+  "y": [
+   0.31,
+   0.65
+  ],
+  "confidence": "medium",
+  "note": "2V"
+ },
+ "3R": {
+  "x": [
+   0.315,
+   0.985
+  ],
+  "y": [
+   0.305,
+   0.7
+  ],
+  "confidence": "medium",
+  "note": "long shop in the middle, one wide room"
+ },
+ "4R": {
+  "x": [
+   0.315,
+   0.985
+  ],
+  "y": [
+   0.305,
+   0.7
+  ],
+  "confidence": "medium",
+  "note": "long shop in the middle, one wide room"
+ },
+ "3V": {
+  "x": [
+   0.345,
+   0.7
+  ],
+  "y": [
+   0.345,
+   0.69
+  ],
+  "confidence": "medium",
+  "note": "3V"
+ },
+ "4V": {
+  "x": [
+   0.3,
+   0.65
+  ],
+  "y": [
+   0.345,
+   0.69
+  ],
+  "confidence": "medium",
+  "note": "4V"
+ },
+ "5R": {
+  "x": [
+   0.2,
+   0.79
+  ],
+  "y": [
+   0.31,
+   0.665
+  ],
+  "confidence": "medium",
+  "note": "5R: sidewalk ring around the building counted as street"
+ },
+ "5V": {
+  "x": [
+   0.3,
+   0.55
+  ],
+  "y": [
+   0.28,
+   0.565
+  ],
+  "confidence": "medium",
+  "note": "5V: the B/C wall is at about 0.565 of the height in the hi-res art (the legacy note said 0.7)"
+ },
+ "6R": {
+  "x": [
+   0.3,
+   0.7
+  ],
+  "y": [
+   0.33,
+   0.7
+  ],
+  "confidence": "medium",
+  "note": "6R"
+ },
+ "6V": {
+  "x": [
+   0.3,
+   0.545
+  ],
+  "y": [
+   0.4,
+   0.56
+  ],
+  "confidence": "medium",
+  "note": "6V: left column wall at 0.4, right column wall at 0.56 - the grid cannot show both, so the polygons are approximate there"
+ },
+ "7R": {
+  "x": [
+   0.3,
+   0.69
+  ],
+  "y": [
+   0.31,
+   0.665
+  ],
+  "confidence": "medium",
+  "note": "sidewalk ring counted as street"
+ },
+ "8R": {
+  "x": [
+   0.3,
+   0.69
+  ],
+  "y": [
+   0.31,
+   0.665
+  ],
+  "confidence": "medium",
+  "note": "sidewalk ring counted as street"
+ },
+ "7V": {
+  "x": [
+   0.3,
+   0.69
+  ],
+  "y": [
+   0.31,
+   0.685
+  ],
+  "confidence": "medium",
+  "note": "7V"
+ },
+ "8V": {
+  "x": [
+   0.445,
+   0.69
+  ],
+  "y": [
+   0.4,
+   0.57
+  ],
+  "confidence": "medium",
+  "note": "8V"
+ },
+ "9R": {
+  "x": [
+   0.3,
+   0.69
+  ],
+  "y": [
+   0.31,
+   0.69
+  ],
+  "confidence": "medium",
+  "note": "9R"
+ },
+ "9V": {
+  "x": [
+   0.3,
+   0.67
+  ],
+  "y": [
+   0.3,
+   0.7
+  ],
+  "confidence": "medium",
+  "note": "9V"
+ }
+}

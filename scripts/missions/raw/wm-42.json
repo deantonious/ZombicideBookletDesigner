@@ -1,0 +1,128 @@
+{
+  "id": "wm-42",
+  "source": "wm",
+  "code": "WM42",
+  "title": "Mutant Zombies Must Fall",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 4
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Radiation hotspots are causing changes in zombies; they are becoming more dangerous and more active! We’ve discovered the location of two radioactive sources that we need neutralized to slow down this mutation. By creating Rad-Clean foam from special elements, we can cleanse radioactive residues, reduce radiation levels, and keep our neighborhood safe from these new mutant zombies!",
+  "objectives": [
+    "Eliminate the radiation sources (see Special Rules).",
+    "Total eradication. Eliminate all Mutant Zombies from the board."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Place the Blue and the Green Objectives randomly among the Red Objectives, facedown.\n– Do not use the Blue and Green base colors on Survivors, as they will be used to represent the Mutant Zombies.\n– Place the Blue Survivor base color on 1 Brute miniature, this is the Mutant Brute. Place the Green Survivor base color on 1 Runner miniature, this is the Mutant Runner. Place them and the Walkers in the indicated Zones."
+    },
+    {
+      "title": "Elements",
+      "description": "Each Objective represents an Element: Red = R-Element, Blue = B-Element, and Green = G-Element. Each Red Objective gives 5 AP to the Survivor who takes it. Blue and Green Objective tokens will give 5 AP to all Survivors and activates the corresponding Spawn Zone. Place the Objective token on the Survivor’s Dashboard. It does not take up an inventory slot and can be traded like an Equipment card."
+    },
+    {
+      "title": "Rad-Clean neutralizer",
+      "description": "A Survivor with the B-Element and a R-Element can combine both into the B-Rad-Clean neutralizer. The same can be done with the G-Element and a R-Element to create the G-Rad-Clean neutralizer. A Survivor in the Green or Blue Spawn Zone with the corresponding Rad-Clean neutralizer (Blue: B, Green: G), can spend one Action to destroy that radiation source and permanently remove this Zombie Spawn token from the game."
+    },
+    {
+      "title": "Mutant Zombies",
+      "description": "When a Mutant Zombie is defeated, place its miniature near the corresponding Zombie Spawn token (Blue or Green), if still in game. Mutant Zombies spawn in their corresponding Spawn Zone at the start of the next Zombie Phase:\n– Mutant Brute. Same stats as a Brute and counts as normal Brute for extra activations.\n– Radiation. When a Survivor kills the Mutant Brute, roll a die and add 2 to the result. If there are any other Survivors in the Brute Zone, distribute that many Wounds among them. Otherwise, distribute the wounds among Zombies there. You must first assign wounds to Walkers and/or Runners, before assigning to Brutes and/or Abominations.\n– Mutant Runner. Same stats as Runner and counts as normal Runner for extra activations. Immune to Radiation.\n– Radioactive Smoke. Attacks targeting the Mutant Runner’s Zone have -1 to dice roll: Combat. At the end of the Zombie Phase, Zombies in Line of Sight of the Mutant Runner move 2 Zones toward it, ignoring any Survivors in their path.\nSurvivor Starting Zone color base GREEN color base BLUE"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "9R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.504,
+      "confidence": 0.603,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.705,
+      "confidence": 0.615,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.61,
+      "confidence": 0.668,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.533,
+      "confidence": 0.801,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM42-Mutant-Zombies-Must-Fall.pdf",
+  "warnings": [],
+  "credits": [
+    "By Keli L. CRUZ, Rodrigo SONNESSO"
+  ],
+  "objectivesPreamble": "Get rid of radiation. Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        71.4,
+        85.1,
+        498.0,
+        511.7
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        71.9,
+        85.6,
+        497.5,
+        511.2
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "2V",
+    "6R",
+    "8R",
+    "9R"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    71.4,
+    85.1,
+    498.0,
+    511.7
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.588,
+    "inset": 0.0
+  }
+}

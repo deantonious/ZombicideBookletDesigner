@@ -1,0 +1,335 @@
+[
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 500.8,
+  "y": 108.9,
+  "rotation": 90,
+  "score": 0.979,
+  "board": 0,
+  "sizePx": [
+   46,
+   89
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "8V",
+   "gridX": 3,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.851,
+   "fy": 0.087,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Door-Closed-Green",
+  "x": 46.8,
+  "y": 22.5,
+  "rotation": 90,
+  "score": 0.978,
+  "board": 0,
+  "sizePx": [
+   58,
+   64
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.634,
+   "fy": 0.825,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 10.8,
+  "y": 18.9,
+  "rotation": 90,
+  "score": 0.976,
+  "board": 0,
+  "sizePx": [
+   46,
+   90
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.916,
+   "fy": 0.852,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 319.8,
+  "y": 112.5,
+  "rotation": 0,
+  "score": 0.953,
+  "board": 0,
+  "sizePx": [
+   77,
+   79
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.121,
+   "fy": 0.498,
+   "row": 1,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Car-PimpMobile",
+  "x": 256.4,
+  "y": 112.1,
+  "rotation": 0,
+  "score": 0.948,
+  "board": 0,
+  "sizePx": [
+   145,
+   73
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.124,
+   "fy": 0.003,
+   "row": 0,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 135.1,
+  "y": 70.2,
+  "rotation": 90,
+  "score": 0.947,
+  "board": 0,
+  "sizePx": [
+   58,
+   64
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.451,
+   "fy": 0.056,
+   "row": 0,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 263.0,
+  "y": 70.2,
+  "rotation": 90,
+  "score": 0.945,
+  "board": 0,
+  "sizePx": [
+   58,
+   64
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.451,
+   "fy": 0.055,
+   "row": 0,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 11.2,
+  "y": 108.9,
+  "rotation": 270,
+  "score": 0.938,
+  "board": 0,
+  "sizePx": [
+   46,
+   89
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.913,
+   "fy": 0.149,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 390.6,
+  "y": 70.2,
+  "rotation": 90,
+  "score": 0.935,
+  "board": 0,
+  "sizePx": [
+   58,
+   64
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "8V",
+   "gridX": 3,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.549,
+   "fy": 0.949,
+   "row": 2,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 120.9,
+  "y": 22.3,
+  "rotation": 270,
+  "score": 0.904,
+  "board": 0,
+  "sizePx": [
+   55,
+   61
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.056,
+   "fy": 0.826,
+   "row": 2,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 248.8,
+  "y": 22.3,
+  "rotation": 270,
+  "score": 0.899,
+  "board": 0,
+  "sizePx": [
+   55,
+   61
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.826,
+   "fy": 0.944,
+   "row": 2,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 376.7,
+  "y": 22.3,
+  "rotation": 270,
+  "score": 0.899,
+  "board": 0,
+  "sizePx": [
+   55,
+   61
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.826,
+   "fy": 0.943,
+   "row": 2,
+   "col": 2,
+   "cellKind": "room"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ }
+]

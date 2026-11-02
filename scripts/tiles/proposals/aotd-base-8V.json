@@ -1,0 +1,291 @@
+{
+ "schemaVersion": 1,
+ "face": "aotd-base-8V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Attack of the Dead tile (in-app art). Crash site: road strip y 0-0.32 and the right strip (x 0.69-1, with crossings) are street; the wrecked yellow tanker lies across the top of the building (scenery). Building x 0-0.69, y 0.33-1: front room A (y 0.33-0.63, white tiles), lower-left room B (x 0-0.34) and lower-right room C. A|street door on the breached wall at x 0.55, plus x 0.15; A|B x 0.15, A|C x 0.52. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.0, 0.33],
+    [0.0, 0.63],
+    [0.69, 0.63],
+    [0.69, 0.33]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.0, 1.0],
+    [0.34, 1.0],
+    [0.34, 0.63],
+    [0.0, 0.63]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [0.34, 1.0],
+    [0.69, 1.0],
+    [0.69, 0.63],
+    [0.34, 0.63]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "street",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.33],
+    [0.69, 0.33],
+    [0.69, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.63, 0.33],
+   "b": [0.47, 0.33],
+   "zones": [
+    "room-A",
+    "street"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.19, 0.33],
+   "b": [0.11, 0.33],
+   "zones": [
+    "room-A",
+    "street"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.11, 0.63],
+   "b": [0.19, 0.63],
+   "zones": [
+    "room-A",
+    "room-B"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.47, 0.63],
+   "b": [0.57, 0.63],
+   "zones": [
+    "room-A",
+    "room-C"
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.0, 0.33],
+    [0.0, 0.63],
+    [0.69, 0.63],
+    [0.69, 0.33],
+    [0.0, 0.33]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.0, 1.0],
+    [0.34, 1.0],
+    [0.34, 0.63],
+    [0.0, 0.63],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.34, 1.0],
+    [0.69, 1.0],
+    [0.69, 0.63],
+    [0.34, 0.63],
+    [0.34, 1.0]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.846, 1.0],
+   "zone": "street"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.0, 0.164],
+   "zone": "street"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "street"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "street"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "street"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.15, 0.48],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.17, 0.83],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.515, 0.825],
+   "zone": "room-C"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.4, 0.481],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.812, 0.188],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-1",
+   "kind": "spawn",
+   "at": [0.333, 0.05],
+   "zone": "street"
+  },
+  {
+   "id": "exit-1",
+   "kind": "exit",
+   "at": [0.667, 0.05],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-2",
+   "kind": "spawn",
+   "at": [0.95, 0.333],
+   "zone": "street"
+  },
+  {
+   "id": "exit-2",
+   "kind": "exit",
+   "at": [0.95, 0.667],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-3",
+   "kind": "spawn",
+   "at": [0.795, 0.95],
+   "zone": "street"
+  },
+  {
+   "id": "exit-3",
+   "kind": "exit",
+   "at": [0.897, 0.95],
+   "zone": "street"
+  },
+  {
+   "id": "spawn-4",
+   "kind": "spawn",
+   "at": [0.05, 0.109],
+   "zone": "street"
+  },
+  {
+   "id": "exit-4",
+   "kind": "exit",
+   "at": [0.05, 0.219],
+   "zone": "street"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.692,
+    "kind": "room"
+   },
+   {
+    "from": 0.692,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.328,
+    "kind": "street"
+   },
+   {
+    "from": 0.328,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

@@ -10,6 +10,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
+import { mapById } from '../../data/extraMaps';
 import { useFabricCanvas, MAP_CANVAS_SIZE, EDITOR_ZOOM } from './useFabricCanvas';
 import { clampPointToTiles, tileOverlaps } from './tileDiagram';
 import { brushCellAt, sectorContainsCell, sectorLabelPoint } from './sectorGeometry';
@@ -54,8 +55,8 @@ const MIN_CANVAS_SCALE = 0.05;
 const NO_SECTORS: MapSector[] = [];
 const cellKey = (c: SectorRect) => `${c.x},${c.y},${c.w},${c.h}`;
 
-export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sectorMode: boolean }>(function MapEditor(
-  { missionId, sectorMode },
+export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sectorMode: boolean; mapId?: string | null }>(function MapEditor(
+  { missionId, sectorMode, mapId = null },
   ref,
 ) {
   const { t } = useTranslation();
@@ -84,7 +85,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
     },
     [selectGameAndExpansion],
   );
-  const canvasRef = useFabricCanvas(canvasEl, missionId, handleTileSelected, !sectorMode);
+  const canvasRef = useFabricCanvas(canvasEl, missionId, handleTileSelected, !sectorMode, mapId);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const scaleBoxRef = useRef<HTMLDivElement | null>(null);
   const viewportSize = useContainerSize(viewportRef);
@@ -107,7 +108,9 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
   const addSector = useCampaignStore((s) => s.addSector);
   const paintSectorCell = useCampaignStore((s) => s.paintSectorCell);
   const setSectorLabelPosition = useCampaignStore((s) => s.setSectorLabelPosition);
-  const sectors = mission?.map.sectors ?? NO_SECTORS;
+  // The map being edited (null = main map) - see extra-maps.md.
+  const map = mission ? mapById(mission, mapId) : undefined;
+  const sectors = map?.sectors ?? NO_SECTORS;
   // Deleted/never-set active id falls back to the first sector.
   const effectiveActiveId = sectors.some((sec) => sec.id === activeSectorId) ? activeSectorId : (sectors[0]?.id ?? null);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -115,18 +118,18 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
   const deleteSelected = useCallback(() => {
     const active = canvasRef.current?.getActiveObject() as unknown as Partial<ActiveSelection> | undefined;
     if (!active?.zcbId || !active.zcbKind) return;
-    if (active.zcbKind === 'tile') removeTile(missionId, active.zcbId);
-    else removeToken(missionId, active.zcbId);
+    if (active.zcbKind === 'tile') removeTile(missionId, active.zcbId, mapId);
+    else removeToken(missionId, active.zcbId, mapId);
     canvasRef.current?.discardActiveObject();
-  }, [missionId, removeTile, removeToken, canvasRef]);
+  }, [missionId, mapId, removeTile, removeToken, canvasRef]);
 
   useImperativeHandle(
     ref,
     () => ({
-      clear: () => clearMap(missionId),
+      clear: () => clearMap(missionId, mapId),
       deleteSelected,
     }),
-    [missionId, clearMap, deleteSelected],
+    [missionId, mapId, clearMap, deleteSelected],
   );
 
   // Del/Backspace (labeled "Supr" on Spanish keyboards - same key, same
@@ -160,17 +163,17 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
 
   function paintAt(world: { x: number; y: number }, sectorId: string) {
     const gesture = paintRef.current;
-    if (!gesture || !mission) return;
-    const cell = brushCellAt(mission.map.tiles, world.x, world.y, sectorGridDivisions);
+    if (!gesture || !map) return;
+    const cell = brushCellAt(map.tiles, world.x, world.y, sectorGridDivisions);
     if (!cell) return;
     const key = cellKey(cell);
     if (gesture.seen.has(key)) return;
     gesture.seen.add(key);
-    paintSectorCell(missionId, sectorId, cell, gesture.mode);
+    paintSectorCell(missionId, sectorId, cell, gesture.mode, mapId);
   }
 
   function handleSectorPointerDown(e: ReactPointerEvent<SVGSVGElement>) {
-    if (e.button !== 0 || !mission) return;
+    if (e.button !== 0 || !map) return;
     const world = pointerToWorld(e);
     if (!world) return;
     // Dragging the ACTIVE sector's label grip moves its label (store written
@@ -184,24 +187,24 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
       setLabelDrag({ id: labelSector.id, ...labelPoint });
       return;
     }
-    const cell = brushCellAt(mission.map.tiles, world.x, world.y, sectorGridDivisions);
+    const cell = brushCellAt(map.tiles, world.x, world.y, sectorGridDivisions);
     if (!cell) return;
     // No sector yet: the first paint creates one.
     let sectorId = effectiveActiveId;
     if (!sectorId) {
-      sectorId = addSector(missionId, t('sectors.defaultPrefix'));
+      sectorId = addSector(missionId, t('sectors.defaultPrefix'), mapId);
       setActiveSectorId(sectorId);
     }
     e.currentTarget.setPointerCapture(e.pointerId);
     // Read the store fresh: the sector may have just been created.
-    const current = useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)?.map.sectors?.find((sec) => sec.id === sectorId);
+    const current = (() => { const st = useCampaignStore.getState().campaign; const m = st.missions.find((x) => x.id === missionId); return m ? mapById(m, mapId) : undefined; })()?.sectors?.find((sec) => sec.id === sectorId);
     paintRef.current = { mode: current && sectorContainsCell(current.rects, cell) ? 'remove' : 'add', seen: new Set() };
     paintAt(world, sectorId);
   }
 
   function handleSectorPointerMove(e: ReactPointerEvent<SVGSVGElement>) {
     const world = pointerToWorld(e);
-    if (!world || !mission) return;
+    if (!world || !map) return;
     const drag = labelDragRef.current;
     if (drag) {
       drag.x = world.x + drag.dx;
@@ -209,13 +212,13 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
       setLabelDrag({ id: drag.id, x: drag.x, y: drag.y });
       return;
     }
-    setHoverCell(brushCellAt(mission.map.tiles, world.x, world.y, sectorGridDivisions));
+    setHoverCell(brushCellAt(map.tiles, world.x, world.y, sectorGridDivisions));
     if (paintRef.current && effectiveActiveId) paintAt(world, effectiveActiveId);
   }
 
   function handleSectorPointerUp() {
     const drag = labelDragRef.current;
-    if (drag) setSectorLabelPosition(missionId, drag.id, drag.x, drag.y);
+    if (drag) setSectorLabelPosition(missionId, drag.id, drag.x, drag.y, mapId);
     labelDragRef.current = null;
     paintRef.current = null;
     setLabelDrag(null);
@@ -226,7 +229,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
   }
 
   function handleAddSector() {
-    setActiveSectorId(addSector(missionId, t('sectors.defaultPrefix')));
+    setActiveSectorId(addSector(missionId, t('sectors.defaultPrefix'), mapId));
   }
 
   // Tiles/tokens are added by dragging a thumbnail from TilePicker onto the
@@ -257,7 +260,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
     setIsDragOver(false);
     const raw = e.dataTransfer.getData(PICKER_DRAG_MIME);
     const scaleBox = scaleBoxRef.current;
-    if (!raw || !mission || !scaleBox) return;
+    if (!raw || !map || !scaleBox) return;
     let payload: PickerDragPayload;
     try {
       payload = JSON.parse(raw);
@@ -287,13 +290,13 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
       // tile would be at rotation 0 with no lane, i.e. a full cell square or
       // a lane-0 strip for a narrow tile).
       const newTile: PlacedTile = { id: '', tileName: payload.name, gridX, gridY, rotation: 0 };
-      if (tileOverlaps(mission.map.tiles, newTile)) return;
-      addTile(missionId, payload.name, gridX, gridY);
+      if (tileOverlaps(map.tiles, newTile)) return;
+      addTile(missionId, payload.name, gridX, gridY, mapId);
     } else {
       // Tokens aren't grid-snapped, but must still land on an actual placed
       // tile - same clamp the canvas's own token drag uses.
-      const { x, y } = clampPointToTiles(mission.map.tiles, worldX, worldY);
-      addToken(missionId, payload.name, x, y);
+      const { x, y } = clampPointToTiles(map.tiles, worldX, worldY);
+      addToken(missionId, payload.name, x, y, mapId);
     }
   }
 
@@ -304,11 +307,12 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
         {sectorMode ? (
           <SectorPanel
             missionId={missionId}
+            mapId={mapId}
             sectors={sectors}
             activeId={effectiveActiveId}
             onActiveChange={setActiveSectorId}
             onAdd={handleAddSector}
-            onResetLabel={(id) => setSectorLabelPosition(missionId, id, null, null)}
+            onResetLabel={(id) => setSectorLabelPosition(missionId, id, null, null, mapId)}
           />
         ) : (
           <TilePicker

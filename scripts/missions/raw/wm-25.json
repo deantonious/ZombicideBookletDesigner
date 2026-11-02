@@ -1,0 +1,116 @@
+{
+  "id": "wm-25",
+  "source": "wm",
+  "code": "WM25",
+  "title": "Creepy Corners",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "by Rodrigo Sonesso and Toi Von Glehn\nLou discovered an underground passage leading to an old, abandoned subway station under construction. However, access to this tunnel is at a very “ fun ” location known as Creepy Corners. Maybe this subway station is one of the few places at the moment where we can take shelter. The plan now is to collect as much food as we can and take that hidden tunnel before we become zombie dinner.",
+  "objectives": [
+    "Get food. Take all Objectives.",
+    "Get to the station. Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "There is no Objective token on tile 8R (Exit)."
+    },
+    {
+      "title": "Give me food!",
+      "description": "Each Red Objective gives 5 AP to ALL Survivors. Place the Objective token on the Survivor’s Dashboard. It occupies an Equipment slot and can be traded like Equipment. If the Survivor’s inventory is full, the player discards an Equipment card of their choosing to make room for the food."
+    },
+    {
+      "title": "Just walls",
+      "description": "The closed Red Doors cannot be opened."
+    },
+    {
+      "title": "The subway station’s tunnel",
+      "description": "The Blue door (tile 6R) and the Green door (tile 8R) are considered linked by an underground tunnel. They don’t share a Line Of Sight to each other, yet an Actor may Move from one to the next as if they were adjacent. Opening the Blue door opens the Green door as well. Perform a Zombie Spawn on tile 8R’s Dark Zone and in the Blue Spawn Zone. From then on, the Blue Spawn Zone is active."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.484,
+      "confidence": 0.789,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.453,
+      "confidence": 0.755,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.206,
+      "confidence": 0.711,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.407,
+      "confidence": 0.741,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM25-Creepy-Corners.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Zig-zag massacre! Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.0,
+        611.9,
+        540.5,
+        740.8
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "5R",
+    "6R",
+    "7R",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.0,
+    611.9,
+    540.5,
+    740.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 4,
+    "rows": 1
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.388,
+    "inset": 0.0
+  }
+}

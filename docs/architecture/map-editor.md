@@ -125,3 +125,5 @@ positioned chips) are covered in `legend-sizing.md` / `print.md`.
 sits above the canvas. The sector shapes are a Fabric image kept between the
 tiles and the tokens (`restackSectors`, called at the end of every reconcile
 pass) - see `sectors.md`.
+
+**Extra maps.** `MapEditModal` shows a `MapTabs` strip above the canvas and passes `mapId` (null = main map) to `MapEditor`, which passes it to `useFabricCanvas` and to every store map action (optional trailing `mapId` arg). `MapEditor` is rendered with `key={mapId ?? 'main'}` so each map gets a fresh Fabric canvas; the reconcile effect's dependency arrays are unchanged (it just selects the map's tiles/tokens/sectors). `mapIdRef` mirrors `missionIdRef` for the `object:modified`/`mouse:down` handlers created once in effect 1. See `extra-maps.md`.

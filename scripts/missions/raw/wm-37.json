@@ -1,0 +1,155 @@
+{
+  "id": "wm-37",
+  "source": "wm",
+  "code": "WM37",
+  "title": "The Forgotten Warehouse",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Defunct weapons and low ammunition count... No surprise there, considering what we’ve put them through lately. That being said, we’re desperate for supplies. Our old buddy Ned told us (it’s always him, isn’t it?) that there’s an old place downtown that used to be an army warehouse. There’s sure to be weapons and ammo there, right? Well, Ned’s plans have never let us down. So, in we go!",
+  "objectives": [
+    "Take all Epic Weapon Crates.",
+    "Find the REALLY Epic Weapon (Blue Objective).",
+    "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Shuffle the Blue Objective randomly among the Red Objectives, facedown."
+    },
+    {
+      "title": "Separate blocks",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purposes only."
+    },
+    {
+      "title": "The green key",
+      "description": "The Green door can only be opened after the Green Objective is taken."
+    },
+    {
+      "title": "Ammunition",
+      "description": "Each Red Objective gives 5 AP to the Survivor who takes it. Blue and Green Objectives give 5 AP to ALL Survivors."
+    },
+    {
+      "title": "They’re coming",
+      "description": "The Blue and Green Spawn Zones are inactive at the start of the game. The Blue Spawn Zone becomes active when the Blue Objective is taken. The Green Spawn Zone becomes active when the Green Objective is taken."
+    },
+    {
+      "title": "The REALLY Epic Weapon",
+      "description": "When the Blue Objective is taken, draw an Epic Weapon card from the deck (ignore any Aaahh!! cards drawn). This Epic Weapon has Damage 3 (place a Noise token on the card as a reminder). Then, if the Blue Door is still closed, automatically open that Door."
+    },
+    {
+      "title": "Hidden stash",
+      "description": "Each Epic Weapon Crate gives a random Epic Weapon, among those still available, to the Survivor who takes it. They may then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.724,
+      "confidence": 0.732,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.557,
+      "confidence": 0.611,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.82,
+      "confidence": 0.672,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.851,
+      "confidence": 0.884,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.655,
+      "confidence": 0.732,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.361,
+      "confidence": 0.628,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM37_The_Forgotten_Warehouse.pdf",
+  "warnings": [],
+  "credits": [
+    "By Rodrigo Sonnesso, Toi Von Glehn and Henrique Garrigós."
+  ],
+  "objectivesPreamble": "Getting powerful! Accomplish these Objectives in any order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        27.6,
+        384.5,
+        275.5,
+        755.9
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "4R",
+    "7V",
+    "8R",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    27.6,
+    384.5,
+    275.5,
+    755.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.661,
+    "inset": 0.0
+  }
+}

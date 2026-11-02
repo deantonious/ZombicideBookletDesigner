@@ -76,7 +76,12 @@
     "autosizeLegend": "Ajustar leyenda automáticamente",
     "legendEnabled": "Leyenda",
     "diagramEnabled": "Diagrama de losetas",
-    "diagramEnabledTooltip": "Mostrar el gráfico del diagrama de losetas requeridas en la página"
+    "diagramEnabledTooltip": "Mostrar el gráfico del diagrama de losetas requeridas en la página",
+    "mapOwnPage": "Página del mapa",
+    "mapOwnPageAuto": "Auto",
+    "mapOwnPageOn": "Página propia",
+    "mapOwnPageOff": "Misma página",
+    "mapOwnPageTooltip": "Auto: el mapa pasa a su propia página cuando quedaría demasiado pequeño junto al texto"
   },
   "objectives": {
     "title": "Objetivos",
@@ -150,6 +155,17 @@
     "materialsGroupingExpansion": "Por juego y expansión",
     "materialsGroupingGame": "Solo por juego",
     "sectorGridDivisions": "Cuadrícula de pintura de sectores (celdas por lado de loseta)"
+  },
+  "maps": {
+    "tabsLabel": "Mapas de la misión",
+    "add": "Añadir mapa",
+    "mapN": "Mapa {n}",
+    "rename": "Renombrar mapa (doble clic en la pestaña)",
+    "renameInput": "Nombre del mapa",
+    "delete": "Eliminar mapa",
+    "reorderHint": "Arrastra una pestaña para reordenar, o pulsa Alt+Izquierda / Alt+Derecha",
+    "confirmDeleteTitle": "¿Eliminar mapa?",
+    "confirmDelete": "Esto elimina \"{name}\" y todas sus losetas, fichas y sectores. No se puede deshacer."
   },
   "sectors": {
     "defaultPrefix": "Sector",
@@ -551,6 +567,271 @@
     },
     "zombicide2e": {
       "label": "Modern Zombicide"
+    }
+  },
+  "generator": {
+    "button": "Campaña aleatoria…",
+    "title": "Generador de campañas aleatorias",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "loadingLibrary": "cargando biblioteca de misiones…",
+    "steps": {
+      "collection": "Colección",
+      "players": "Jugadores y duración",
+      "difficulty": "Dificultad y estilo",
+      "map": "Opciones de mapa",
+      "preview": "Vista previa"
+    },
+    "collection": {
+      "expansions": "Tus expansiones",
+      "expansionsHelp": "Marca las que tienes. Solo se usan misiones y losetas de estas.",
+      "presetCore": "Solo caja base",
+      "presetAll": "Todo",
+      "counts": "{missions} misiones de la biblioteca jugables · {tiles} losetas utilizables en mapas aleatorios",
+      "tiles": "Forzar o excluir losetas",
+      "tilesHelp": "Haz clic en una loseta para alternar: normal, siempre usada (verde), nunca usada (rojo, tachada).",
+      "hoverHint": "Pasa el ratón sobre una loseta"
+    },
+    "chip": {
+      "none": "Normal",
+      "include": "Incluida",
+      "exclude": "Excluida"
+    },
+    "players": {
+      "survivors": "Supervivientes",
+      "length": "Duración de la campaña",
+      "lengthMode": {
+        "missions": "Número de misiones",
+        "hours": "Tiempo total de juego"
+      },
+      "unitMissions": "misiones",
+      "unitHours": "horas",
+      "duration": "Minutos por misión",
+      "minMinutes": "Mín.",
+      "maxMinutes": "Máx."
+    },
+    "style": {
+      "curve": "Curva de dificultad",
+      "mode": "Estilo de misiones",
+      "ratio": "Proporción de mapas aleatorios: {percent}%",
+      "sources": "Fuentes de la biblioteca",
+      "tags": "Etiquetas",
+      "tagsHelp": "Haz clic en una etiqueta para alternar: normal, debe tener alguna (verde), nunca (rojo).",
+      "noTags": "La biblioteca de misiones aún no tiene etiquetas.",
+      "keepArcs": "Mantener juntos los arcos argumentales",
+      "mapReadyOnly": "Solo misiones con mapa completo",
+      "libraryTokens": "Colocar los tokens detectados en misiones de la biblioteca (apariciones, inicio, salidas, puertas; pueden faltar objetivos)",
+      "matching": "{count} misiones de la biblioteca cumplen estos filtros"
+    },
+    "difficulty": {
+      "easy": "Fácil",
+      "medium": "Media",
+      "hard": "Difícil"
+    },
+    "curve": {
+      "easy": "Fácil",
+      "medium": "Media",
+      "hard": "Difícil",
+      "ramp": "Creciente",
+      "random": "Aleatoria"
+    },
+    "mode": {
+      "curated": "Biblioteca curada",
+      "procedural": "Mapas aleatorios",
+      "mixed": "Mixto"
+    },
+    "source": {
+      "wm": "Misiones semanales oficiales",
+      "kvm": "Misiones de fans Kvm",
+      "kvmgn": "Noches de juego Kvm",
+      "dd": "DD"
+    },
+    "map": {
+      "title": "Opciones del mapa aleatorio",
+      "width": "Ancho del mapa (losetas)",
+      "height": "Alto del mapa (losetas)",
+      "minimum": "Mínimo",
+      "maximum": "Máximo",
+      "widthShort": "An.",
+      "heightShort": "Al.",
+      "rangeHint": "Cada mapa aleatorio medirá entre {min} y {max} losetas",
+      "splitTitle": "Mapas separados",
+      "split": {
+        "none": "0%",
+        "all": "100%",
+        "readout": "Misiones en mapas separados: {pct}%",
+        "max": "Mapas (incluido el primero):",
+        "help": "Una misión aleatoria puede jugarse en 2 o 3 tableros separados a la vez, como la Parte IV oficial de A New Dawn: sin conexión ni línea de visión entre ellos, los supervivientes se reparten entre los mapas y cada mapa tiene su propia Zona de inicio, zonas de aparición y objetivos. Desactivado al 0%."
+      },
+      "shapeTitle": "Forma del mapa",
+      "shape": {
+        "rectangular": "Rectangular",
+        "irregular": "Irregular",
+        "mix": "Mezcla (50/50)",
+        "readout": "{rect}% rectangular · {irr}% irregular",
+        "help": "Los contornos irregulares son tableros en L, T, S, U, cruz, escalera y desplazados media loseta, como los mapas raros oficiales. Cada misión aleatoria elige su contorno. El valor por defecto (70% irregular) equivale al antiguo \"Cualquiera\".",
+        "family": {
+          "rectangle": "Rectángulo",
+          "L": "L",
+          "T": "T",
+          "S": "S",
+          "plus": "Cruz",
+          "U": "U",
+          "staircase": "Escalera",
+          "half-diagonal": "Diagonal",
+          "brick": "Ladrillo",
+          "official": "Oficial"
+        },
+        "withTiles": "{shape} · {count} losetas"
+      },
+      "cars": "Incluir coches",
+      "doors": "Incluir puertas",
+      "doorsNote": "Las puertas exteriores de un edificio están cerradas por defecto; los accesos interiores están abiertos por defecto. Las fichas de puerta cerrada van en accesos interiores y las de puerta abierta en los exteriores (~60% de las misiones tienen fichas de puerta); una regla de puertas solo aparece si hay puertas.",
+      "openDoors": "Algunas puertas de edificio empiezan abiertas",
+      "abominations": "Abominaciones (colocadas o sorpresa) en misiones difíciles",
+      "specialTokens": "Fichas de ruido (y Trampilla / Exploración con losetas de PariZ)",
+      "campaignArc": "Enlazar las misiones con una historia ligera (apertura de campaña y puentes con la misión anterior)",
+      "extras": "Extras"
+    },
+    "preview": {
+      "campaignTitle": "Título de la campaña",
+      "seed": "Semilla",
+      "newSeed": "Nueva semilla aleatoria",
+      "regenerate": "Relanzar todo",
+      "reroll": "Repetir",
+      "library": "Biblioteca",
+      "random": "Aleatoria",
+      "minutes": "{count} min",
+      "tiles": "Losetas",
+      "totals": "{missions} misiones · {minutes} min ({hours} h) en total",
+      "create": "Crear campaña",
+      "partialTokens": "Tokens parciales colocados ({count}): apariciones, inicio, salidas, puertas; pueden faltar objetivos",
+      "previousSeed": "Semilla anterior",
+      "previousSeedTitle": "Volver a la semilla {seed}",
+      "previousSeedNone": "Aún no hay semilla anterior",
+      "overMaxTitle": "Más larga que tu máximo de {max} min (las misiones aleatorias pueden pasarse hasta un 10 %)",
+      "maps": "{count} mapas",
+      "mapsTitle": "Esta misión se juega en mapas separados (un grupo dividido, sin conexión entre ellos)",
+      "designedFor": "Diseñada para {size} supervivientes",
+      "designedForTitle": "Esta misión está escrita para otro tamaño de grupo distinto de tus {survivors} supervivientes; revisa las reglas antes de jugar.",
+      "mapReview": "Mapa por revisar",
+      "mapReviewTitle": "El mapa importado del PDF está incompleto o es incierto; revisa las losetas en el editor.",
+      "score": "Dificultad {score}",
+      "scoreTitle": "Dificultad estimada {score}/100 ({band}) según apariciones, abominaciones, reglas, distancia a la salida, puertas, tamaño del mapa y supervivientes. Objetivo: {target}.",
+      "regenerateTitle": "Relanza todas las misiones sin bloquear (las bloqueadas se quedan)",
+      "lock": "Bloquear",
+      "locked": "Bloqueada",
+      "lockTitle": "Conservar esta misión al relanzar todo",
+      "unlockTitle": "Desbloquear esta misión",
+      "swapToRandom": "Hacer aleatoria",
+      "swapToLibrary": "Hacer de biblioteca",
+      "swapToRandomTitle": "Sustituir por una misión generada proceduralmente",
+      "swapToLibraryTitle": "Sustituir por una misión de la biblioteca",
+      "pick": "Elegir...",
+      "enlarge": "Ampliar mapa",
+      "thumbLabel": "Mapa de {title}",
+      "noMap": "Sin mapa",
+      "replace": "Reemplazar campaña actual",
+      "append": "Añadir a la campaña actual",
+      "appendTitle": "Añade estas misiones tras las {count} que ya tiene la campaña; su título y ajustes no cambian",
+      "appendDisabledTitle": "No hay una campaña actual con misiones a la que añadir"
+    },
+    "confirmTitle": "Crear campaña aleatoria",
+    "confirmMessage": "Crear esta campaña reemplazará la campaña cargada actualmente. ¿Continuar?",
+    "errorNotEnoughTiles": "No hay suficientes losetas para construir un mapa aleatorio. Añade más expansiones, deja de excluir losetas o usa un mapa más pequeño.",
+    "errorMapFailed": "No se pudo construir un mapa aleatorio válido con estos ajustes. Prueba a regenerar, usar otra semilla o un mapa más pequeño.",
+    "errorUnknown": "Algo salió mal al generar la campaña. Prueba con otra semilla.",
+    "notes": {
+      "libraryExhausted": "No queda ninguna misión de la biblioteca que encaje; se generó de forma aleatoria.",
+      "proceduralImpossible": "No fue posible generar una misión aleatoria con las losetas disponibles; se usó una misión de la biblioteca.",
+      "noOtherLibrary": "Ninguna otra misión de la biblioteca encaja; se generó de forma aleatoria."
+    },
+    "pick": {
+      "title": "Elegir una misión de la biblioteca",
+      "search": "Buscar por título, código o etiqueta",
+      "showAll": "Mostrar todas (ignorar ajustes)",
+      "none": "Ninguna misión coincide.",
+      "survivors": "{size} supervivientes",
+      "anySize": "cualquier número de",
+      "current": "actual",
+      "inUse": "en uso"
+    },
+    "howto": {
+      "button": "Cómo funciona",
+      "buttonTitle": "Cómo funciona el generador de campañas aleatorias",
+      "title": "Cómo funciona el generador",
+      "lead": "Una guía rápida de lo que hace el generador con tus ajustes. Nada de esto modifica tu campaña.",
+      "sections": {
+        "overview": {
+          "title": "Visión general",
+          "intro": "El generador crea una campaña completa a partir de la colección que tienes, lista para editar e imprimir.",
+          "b1": "Las misiones de la biblioteca son misiones publicadas y de fans, con su texto, mapas y losetas originales.",
+          "b2": "Las misiones aleatorias son totalmente nuevas: un mapa montado con tus losetas, más objetivos, reglas especiales y un título a juego.",
+          "b3": "El estilo de misiones define la mezcla: Biblioteca curada, Mapas aleatorios o Mixto. En Mixto, la proporción de mapas aleatorios indica cuántas misiones son aleatorias; cuáles lo son se decide al azar."
+        },
+        "seed": {
+          "title": "La semilla",
+          "b1": "La misma semilla con los mismos ajustes da siempre la misma campaña.",
+          "b2": "Cada vez que abres el asistente empieza con una semilla nueva, así que obtienes una campaña distinta.",
+          "b3": "Semilla anterior recupera la que tenías antes. Escribe cualquier semilla y pulsa Relanzar todo para usarla.",
+          "b4": "¿Te ha salido una campaña genial? Comparte la semilla y tus ajustes con tus amigos y obtendrán la misma."
+        },
+        "collection": {
+          "title": "Tu colección",
+          "b1": "Marca las expansiones que tienes. Solo se usan sus losetas y las misiones de biblioteca que las necesitan.",
+          "b2": "Puedes forzar o excluir losetas concretas: siempre usada (verde) o nunca usada (rojo). Una loseta nunca usada también descarta las misiones de biblioteca que la necesiten.",
+          "b3": "Las expansiones que no aportan nada no aparecen en la lista."
+        },
+        "players": {
+          "title": "Jugadores y duración",
+          "b1": "Supervivientes es el tamaño del grupo. Las misiones de biblioteca pensadas para otro número siguen siendo válidas, pero se eligen al final y llevan la etiqueta «Diseñada para N supervivientes».",
+          "b2": "Elige un número de misiones o un tiempo total de juego en horas.",
+          "b3": "Minutos por misión fija un mínimo y un máximo. Las misiones aleatorias apuntan a ese margen y nunca superan tu máximo en más de un 10 %."
+        },
+        "difficulty": {
+          "title": "Dificultad y estilo",
+          "b1": "La curva de dificultad puede ser Fácil, Media, Difícil, Ascendente (fácil, luego media, luego difícil) o Aleatoria.",
+          "b2": "Las misiones de biblioteca se eligen lo más cerca posible de la dificultad pedida, y la biblioteca es sobre todo Media y Difícil. Las aleatorias se ajustan mucho mejor.",
+          "b3": "Las etiquetas permiten exigir o evitar tipos de misión, como solitaria, corta o de temporada.",
+          "b4": "En la vista previa, las misiones aleatorias muestran una barra de puntuación de dificultad de 0 a 100 para ver de un vistazo lo duras que pretenden ser."
+        },
+        "maps": {
+          "title": "Cómo se crean los mapas aleatorios",
+          "intro": "Cada mapa aleatorio se monta con losetas reales de tu colección.",
+          "b1": "Tamaño: elige un mínimo y un máximo, hasta 5×5 losetas. Los tableros grandes necesitan más losetas distintas.",
+          "b2": "Forma: el control va de Rectangular a Irregular (L, T, S, U, cruz, escalera y más).",
+          "b3": "Las calles siempre conectan entre losetas, y una habitación nunca toca una calle al unir dos losetas. Esto se basa en datos de losetas revisados a mano.",
+          "b4": "Las puertas van en los accesos dibujados en las losetas. Una puerta exterior de un edificio está cerrada por defecto, así que solo una ficha de puerta abierta lo cambia. Un acceso interior está abierto por defecto, y solo una ficha de puerta cerrada lo cambia.",
+          "b5": "Las zonas de aparición están sobre todo en los bordes del tablero, donde las calles salen del mapa. Los objetivos van dentro de los edificios y los coches en la calle.",
+          "b6": "Los tableros más grandes tienen más apariciones, objetivos y coches.",
+          "b7": "Mapas separados: una misión puede jugarse en 2 o 3 tableros sin conexión con el grupo dividido, como en la Parte IV oficial de A New Dawn."
+        },
+        "text": {
+          "title": "Títulos, objetivos y reglas",
+          "b1": "Los títulos, introducciones, objetivos y reglas especiales se escriben a partir de plantillas adaptadas al mapa. Una regla que necesita una puerta, un coche o una salida solo aparece si el mapa la tiene.",
+          "b2": "El texto está en inglés, sea cual sea el idioma de la aplicación.",
+          "b3": "Opcionalmente, una historia ligera enlaza las misiones: un contacto recurrente, y cada misión recuerda la anterior."
+        },
+        "preview": {
+          "title": "Vista previa y ajustes",
+          "b1": "Cada misión muestra una miniatura de su mapa. Haz clic para ampliarla.",
+          "b2": "Bloquear deja una misión tal cual. Repetir cambia solo esa misión; Relanzar todo rehace todas las que no estén bloqueadas.",
+          "b3": "Hacer de biblioteca o Hacer aleatoria cambia una misión al otro tipo.",
+          "b4": "Elegir te deja escoger por nombre una misión concreta de la biblioteca.",
+          "b5": "Las etiquetas avisan de lo que conviene revisar: Mapa por revisar, Tokens parciales colocados, N mapas y un tiempo superior a tu máximo."
+        },
+        "create": {
+          "title": "Crear o añadir",
+          "b1": "Reemplaza la campaña actual por la nueva (te pedirá confirmación) o añade las misiones nuevas después de las que ya tienes.",
+          "b2": "Después es una campaña normal: edítala, reordénala, añade fichas e ilustraciones e imprímela."
+        },
+        "tips": {
+          "title": "Límites y consejos",
+          "b1": "Los mapas de la biblioteca se reconstruyen automáticamente a partir de las misiones impresas. Pueden faltar algunas fichas, normalmente objetivos: revisa las etiquetas de la vista previa y añádelas en el editor de mapas.",
+          "b2": "Las misiones aleatorias se equilibran con estadísticas de las misiones oficiales, pero no se han probado en partidas. Considéralas un primer borrador.",
+          "b3": "Si un resultado te parece raro, anota la semilla y los ajustes al comunicarlo, para poder reproducirlo."
+        }
+      }
     }
   }
 }

@@ -1,0 +1,98 @@
+# Additional maps (`Mission.extraMaps`)
+
+_Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
+
+A mission has a main map plus optional additional maps: separate boards with no connection or line of sight to the
+others, played at the same time by a split group (like the official WM30 "A New Dawn - Part IV"). There is NO concept
+of floors/levels: a building with an upper storey is drawn as two zones with one tile of gap on the main map. (An earlier
+version had "floors" linked by Trapdoors, a `kind: 'floor' | 'map'` field and a floor generator; all removed.)
+
+## Data model
+
+```ts
+interface ExtraMap { id: string; label: string; map: MapState }
+// on Mission:
+extraMaps?: ExtraMap[];   // maps after the main one, in print order
+mapLabel?: string;        // main map's caption (default: translated "Map 1")
+```
+
+`Mission.map` stays the first/main map, so every existing consumer (generator, thumbnails, sidebar, example campaign)
+keeps working unchanged. Read with `missionExtraMaps(mission)`; no `schemaVersion` bump; import/export is the loose cast,
+so old JSON loads as-is and a mission with no extra maps exports without the keys (`removeMap` of the last extra map
+deletes `extraMaps` and `mapLabel`). **Old saves** may carry `kind: 'floor' | 'map'` on an extra map: the field is not in
+the type and is simply ignored (it stays in the object until `cloneExtraMaps` drops it).
+
+Helpers in `src/data/extraMaps.ts`: `missionExtraMaps`, `mapById(mission, mapId?)`, `missionMaps` (main first, as
+`MapRef { id: string | null, label, map }`), `cloneExtraMaps(extraMaps, newId)` (deep copy with fresh ids, drops legacy
+`kind`; for a future "duplicate mission"), `missionPageCount`. Per-map layout overrides do not exist: `Mission.layout`
+(legend position/size, map placement, own-page mode, diagram) belongs to the main map; extra maps are always auto-laid-out.
+
+Labels: a blank label shows the translated default `maps.mapN` ("Map {n}"): main = Map 1, extras = Map 2, Map 3... by
+position (so reordering renumbers blank ones). The editor adds maps with a blank label; the generator and the library
+store explicit labels ("Map 2", "Catacombs"...).
+
+## Store API (`campaignStore.ts`)
+
+`mapId` is `null`/omitted for the main map, else an `ExtraMap.id`.
+
+- `addMap(missionId, label?: string, map?: MapState): string` - new map id (`''` if no such mission)
+- `removeMap(missionId, mapId: string): void`
+- `renameMap(missionId, mapId: string | null, label: string): void` (null renames the main map via `mapLabel`; blank = default)
+- `reorderMap(missionId, mapId: string, direction: -1 | 1): void` (extras only)
+- `moveMap(missionId, mapId: string, toIndex: number): void` (extras only, index among the extras, clamped; used by tab dragging)
+- `setExtraMap(missionId, mapId: string | null, map: MapState): void` (replaces a whole MapState; null = main map)
+- Every existing map action takes an optional trailing `mapId`: `addTile(missionId, name, gridX?, gridY?, mapId?)`,
+  `updateTilePosition(..., subLane?, mapId?)`, `removeTile`, `addToken(missionId, name, x?, y?, mapId?)`,
+  `updateTokenTransform(missionId, id, patch, mapId?)`, `bringTokenToFront`, `removeToken`, `clearMap`, `addSector`,
+  `renameSector`, `removeSector`, `paintSectorCell`, `setSectorLabelPosition`.
+
+There is no undo history in the store, so nothing extra there; autosave watches the whole campaign.
+
+## Editor (`MapTabs.tsx`, `.map-tabs` in `editor.css`)
+
+A real tab strip between the modal header and the editor body: the active tab is white like the panel below and overlaps
+the strip's bottom rule (no bottom border, 4px yellow top accent), inactive tabs are muted grey; Overpass caps like the
+tile-picker tabs. `role="tablist"` / `role="tab"` / `aria-selected`, roving `tabIndex`; Left/Right/Home/End move between
+tabs, Alt+Left/Right reorders the focused extra map, F2 renames. A trailing dashed "+" button ("Add map") adds a
+blank-labelled map and selects it. A mission with only the main map still shows "Map 1" + "+".
+- Rename in place: double-click the label, or the small pencil on the active tab; the label becomes an input
+  (Enter/blur saves, Esc cancels; typing the default name or nothing stores a blank label). The main map is renamable too.
+- Delete: a small x on each EXTRA map's tab -> `ConfirmModal` through `dialogStore.confirm` ("Delete map 'Map 2'?").
+- Reorder: extra tabs are `draggable`; dropping on another extra tab calls `moveMap` (yellow inset marker on the drop target).
+- Many tabs: `.map-tabs-scroll` scrolls horizontally (thin scrollbar), the "+" stays pinned after it; the active tab is
+  scrolled into view. Delete/Backspace on a focused tab `stopPropagation`s so the editor's delete-selected-tile shortcut
+  (a window listener) does not fire.
+- Footer **Clear** clears only the selected map. Clicking an extra map's page in the booklet opens the editor on it
+  (`onEditMap(missionId, mapId?)`, `AppShell.mapModalMapId`). `MapEditor` is keyed by map so each gets a fresh Fabric
+  canvas. See `map-editor.md`, `modals.md`.
+
+## Booklet / print
+
+`MissionPage` renders its normal page(s) (text page, plus the main map's own page if `decideMapOwnPage` says so), then one
+`ExtraMapPage` per extra map. An extra page is a `.mission-page-row` (same `data-mission-id`, plus `data-map-page`,
+`data-map-id`) with a `.map-page-header` ("Mission name - Map label"), the map and its own `TokenLegendBox` (that map's
+tokens/sectors, honouring `mission.legendEnabled`). Its size comes from `solveMissionLayout` with the own-page budget
+(page height - margins - `OWN_PAGE_HEADER_HEIGHT`), no diagram, no overrides, auto legend position. Extra maps always get
+their own page. The main map gets the caption `mapLabel || "Map 1"` only when extra maps exist (in the own-page header, or
+as a zero-height `.map-caption-inline` in the map section's padding so the solver budget is untouched). "Material needed"
+lists every map's tiles (main first); the required-tiles diagram stays main-map-only. Each sheet has the side strip;
+nothing numbers pages, so no counter changed. `contentWidthFor` lives in `missionLayout.ts`. A 2x1 map fills the content
+width and a 1x2 map the page height (the scale is not capped at native size).
+
+## Generator
+
+The random generator makes separate maps ("Split Up" missions): see "Separate maps" in `mission-generator.md`
+(`src/generator/splitMaps.ts`, settings `splitShare` / `splitMaps`).
+
+## Library missions with a second map
+
+wm-28 (main "Ground Floor", second "First Floor"), wm-30 (main "Map 1", second "Map 2") and wm-47 (main "Bastille", second
+"Catacombs") are imported from the curated library with `extraMaps` (printed labels kept, no `kind`) and their per-map
+tokens when the wizard's library-tokens setting is on. See "Extra maps" in `mission-generator.md`. Checked in the browser:
+WM30 prints a text page + "Map 1" page + "Map 2" page, each with its own legend.
+
+## Not done / limits
+
+- Thumbnails (sidebar, generator `MapThumbnail`) and the generator's analysis show the main map only.
+- Blood stains/artwork stay on the mission's first page; extra map pages have none.
+- Example campaign has no extra maps (nothing to copy).

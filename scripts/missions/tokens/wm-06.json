@@ -1,0 +1,280 @@
+[
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 128.0,
+  "y": 12.0,
+  "rotation": 0,
+  "score": 0.97,
+  "board": 0,
+  "sizePx": [
+   117,
+   59
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 1.0,
+   "fy": 0.906,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 20.0,
+  "y": 12.0,
+  "rotation": 0,
+  "score": 0.97,
+  "board": 0,
+  "sizePx": [
+   118,
+   59
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.094,
+   "fy": 0.844,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 255.8,
+  "y": 16.8,
+  "rotation": 0,
+  "score": 0.965,
+  "board": 0,
+  "sizePx": [
+   102,
+   104
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.001,
+   "fy": 0.869,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Door-Closed-Green",
+  "x": 81.3,
+  "y": 63.7,
+  "rotation": 270,
+  "score": 0.957,
+  "board": 0,
+  "sizePx": [
+   77,
+   85
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.497,
+   "fy": 0.365,
+   "row": 1,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Blue",
+  "x": 13.0,
+  "y": 129.6,
+  "rotation": 270,
+  "score": 0.956,
+  "board": 0,
+  "sizePx": [
+   66,
+   131
+  ],
+  "scaleRel": 0.94,
+  "tile": {
+   "tileName": "6V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.013,
+   "fy": 0.899,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 255.8,
+  "y": 243.8,
+  "rotation": 180,
+  "score": 0.952,
+  "board": 0,
+  "sizePx": [
+   118,
+   60
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.095,
+   "fy": 0.999,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 20.0,
+  "y": 31.9,
+  "rotation": 0,
+  "score": 0.934,
+  "board": 0,
+  "sizePx": [
+   84,
+   76
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.249,
+   "fy": 0.844,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Door-Closed-Blue",
+  "x": 20.0,
+  "y": 95.3,
+  "rotation": 180,
+  "score": 0.929,
+  "board": 0,
+  "sizePx": [
+   80,
+   73
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.744,
+   "fy": 0.844,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 372.9,
+  "y": 127.9,
+  "rotation": 90,
+  "score": 0.928,
+  "board": 0,
+  "sizePx": [
+   60,
+   118
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "8R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.001,
+   "fy": 0.913,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Car-PoliceCar",
+  "x": 111.8,
+  "y": 65.3,
+  "rotation": 90,
+  "score": 0.925,
+  "board": 0,
+  "sizePx": [
+   87,
+   171
+  ],
+  "scaleRel": 0.8,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.51,
+   "fy": 0.126,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ }
+]

@@ -11,3 +11,10 @@ fit-content width is always just `.page`'s own width, and centering it
 always centers the page identically for the cover page and every mission
 page alike.
 
+
+A mission whose map has its own page contributes TWO consecutive
+`.mission-page-row`s (the second marked `data-map-page`, same
+`data-mission-id`), each centered identically; page 2 has the same side strip
+and a `.map-page-header` title row. See `legend-sizing.md`.
+
+A mission with extra maps contributes one further `.mission-page-row` per extra map (`data-map-page`, `data-map-id`, same `data-mission-id`), after the main/map pages. See `extra-maps.md`.

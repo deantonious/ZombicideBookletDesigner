@@ -1,0 +1,198 @@
+{
+  "id": "wm-40",
+  "source": "wm",
+  "code": "WM40",
+  "title": "Running over the Dead!",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 75,
+  "durationMax": 75,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "The only way out of this zombie-infested hellhole? Uncle Clay’s old junker. Yeah, the one with the busted accelerator and missing parts. Not exactly the ride of our dreams, but it’s all we’ve got. Problem is that rust bucket won’t last five minutes against a hungry horde. If we want to make it out alive, we need to think bigger, like those wild post-apocalyptic flicks from the ‘80s. Spikes, armor, maybe even a makeshift plow? What do you say, guys? Let’s turn this clunker into the ultimate road warrior and blast our way out of here!",
+  "objectives": [
+    "Find the Muscle Car’s key (Blue Objective) and the battery (Green Objective).",
+    "Drive over the Blue Spawn Zone (see below).",
+    "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Blue and Green Objective randomly among the Red Objectives, facedown.\n- Place 3 Survivors in each Survivor Starting Zone, in any way players choose."
+    },
+    {
+      "title": "Zombie spawn",
+      "description": "The Blue Spawn Zone is active from the start of the game."
+    },
+    {
+      "title": "Old junker",
+      "description": "The Muscle Car cannot be driven until both the Blue and Green Objectives are taken."
+    },
+    {
+      "title": "Key and battery",
+      "description": "When taken, the Blue and Green Objectives each give 5 AP to ALL Survivors. There is no Epic Weapon Crate in the Muscle Car."
+    },
+    {
+      "title": "Fast and furious",
+      "description": "Survivors can only use the Fast Drive Action when Driving (moving 2 consecutive Zones and performing a Car Attack)."
+    },
+    {
+      "title": "Buff my ride",
+      "description": "Each Red Objective gives 5 AP to the Survivor who takes it. When taken, keep these next to the board. They now represent the Pimped Out Pool.\nAfter a Survivor performs a Car Attack, for each Zombie that is still in the Car’s Zone, remove 1 Red Objective from the Pimped Out Pool. If there are no more Red Objectives in the Pimped Out Pool and a Red Objective has to be discarded, the car breaks and the game is lost."
+    },
+    {
+      "title": "Time to escape!",
+      "description": "When the Muscle Car enters the Blue Spawn Zone, remove the Blue Zombie Spawn token from the game and replace it with the Exit token."
+    },
+    {
+      "title": "Apartment blocks",
+      "description": "Doors isolate parts of the building that they are in. Isolated parts are considered separate buildings for Zombie spawning purposes only.\nSurvivor Starting Zone"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.463,
+      "confidence": 0.906,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.766,
+      "confidence": 0.725,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.711,
+      "confidence": 0.867,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.7,
+      "confidence": 0.653,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.884,
+      "confidence": 0.769,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.463,
+      "confidence": 0.904,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.684,
+      "confidence": 0.871,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.846,
+      "confidence": 0.754,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.836,
+      "confidence": 0.69,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM40-Running-Over-the-Dead.pdf",
+  "warnings": [],
+  "credits": [
+    "By Rodrigo Sonnesso, Toi Von Glehn and Keli Cruz."
+  ],
+  "objectivesPreamble": "The road warriorZ. Accomplish the Objectives in order to win the game.",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        63.9,
+        540.5,
+        575.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        29.7,
+        64.5,
+        539.8,
+        574.7
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2R",
+    "3R",
+    "4V",
+    "5V",
+    "6V",
+    "7V",
+    "8V",
+    "9V"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    63.9,
+    540.5,
+    575.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.706,
+    "inset": 0.0
+  }
+}

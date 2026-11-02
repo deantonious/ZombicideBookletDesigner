@@ -1,0 +1,126 @@
+{
+  "id": "fanmade-32",
+  "source": "fanmade",
+  "code": "DD4",
+  "title": "A Shopping Experience",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Toxic City Mall"
+  ],
+  "intro": "Time to leave! This place is overrun with Zombies, so the group has decided to move on. First though, we need to find some food and supplies for our trip. Guess we're going to the Mall...",
+  "objectives": [
+    "Find supplies. Collect all Objective tokens.",
+    "Stock Up! Each Survivor must have a food (Rice, Canned Goods, Water) or supply (Flashlight, Ammo) in their backpack.",
+    "Race you! After collecting all objectives and when each Survivor has a required item, you may Exit the map in the appropriate Zone by ending your turn there with no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Draw from the Spawn deck to spawn Orange level Walkers on each Spawn Zone in the Mall. Then reshuffle the Spawn deck. These Spawn zones spawn normally during the game."
+    },
+    {
+      "title": "What's this?",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Sweet loot.",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Luxury Apartments.",
+      "description": "The doors separating the interior rooms isolate them from each other. Each area is considered a separate building for Zombie spawning purposes only."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "4V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "6R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5R",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "1M",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "confidence": 0
+    },
+    {
+      "tileName": "2M",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "confidence": 0
+    },
+    {
+      "tileName": "3M",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "confidence": 0
+    },
+    {
+      "tileName": "4M",
+      "gridX": 3,
+      "gridY": 2,
+      "rotation": 0,
+      "confidence": 0
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    37
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Appears as a standalone DD mission page; duplicated by the separate DD*.pdf files. Page is faded/semi-transparent image.",
+    "Book: 'Accomplish the Objectives in any order to win the game' -> objectivesOrdered=false.",
+    "Map is irregular with Toxic City Mall tiles (1M-4M); the 6 regular tiles were matched (rows 0-1, 4 columns), the Mall tiles are placed on row 2 at columns 0-3 by assumption with rotation unknown (confidence 0). Tile names 1M-4M correspond to catalog files classic-toxic-city-mall-1M..4M.",
+    "Survivor count not stated.",
+    "Legend: 8x Objectives (5 AP), 8x Pimpweapon Crates."
+  ]
+}

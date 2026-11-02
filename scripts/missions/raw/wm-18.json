@@ -1,0 +1,146 @@
+{
+  "id": "wm-18",
+  "source": "wm",
+  "code": "WM18",
+  "title": "Wanda, an Origin Story",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 2,
+    "max": 2
+  },
+  "survivorNames": [
+    "Wanda",
+    "Ned"
+  ],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Wanda was working hard at Clancy’s Dinner when the zombie apocalypse started. One moment, it was full of customers, and the next, it was surrounded by infected people. She was ready to fight them or die trying, but her friend Ned convinced her otherwise. He told her that the best plan was to gather weapons and supplies, then find someplace safe. Wanda grabbed an old cleaver from the kitchen, but she had a good feeling she’d soon be slicing zombie heads with something much bigger...",
+  "objectives": [
+    "Take at least 2 Red Objectives.",
+    "Gather and keep at least 2 food cards (Bag of Rice, Canned Food, or Water).",
+    "Are we really safe here? Reach the Exit with both Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Ned starts the Mission with a Sniper Rifle. Wanda starts with a Machete. There is no additional Starting Equipment.\n- Shuffle the Green Objective among the Red Objectives, facedown.\n- Set aside all Chainsaw cards and 1 Flashlight card.\n- Place Walkers in the indicated Zones.\n- There is no Objective token or Pimpweapon Crate on tile 9R."
+    },
+    {
+      "title": "One step beyond",
+      "description": "Each Objective token gives 5 AP for the Survivor who takes it."
+    },
+    {
+      "title": "Just walls",
+      "description": "The closed Red doors cannot be opened."
+    },
+    {
+      "title": "Ned’s truck",
+      "description": "The Pimpmobile is broken and cannot be driven. It can be searched once per Survivor, earning predefined Equipment:\n- Wanda gets a Chainsaw.\n- Ned gets a Flashlight."
+    },
+    {
+      "title": "Uh-oh",
+      "description": "The Green Spawn Zone becomes active as soon as the Green Objective is taken."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "9R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.369,
+      "confidence": 0.547,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.724,
+      "confidence": 0.749,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.577,
+      "confidence": 0.531,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.745,
+      "confidence": 0.8,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.466,
+      "confidence": 0.492,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM18-Wanda-an-Origin-Story.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Stock Up. Accomplish these Objectives in any order to win the game:",
+  "objectivesNotes": [
+    "THEN"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.2,
+        384.5,
+        275.2,
+        752.8
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        34.8,
+        236.4,
+        229.2,
+        410.2
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "2R",
+    "3V",
+    "4R",
+    "5R",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.2,
+    384.5,
+    275.2,
+    752.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.576,
+    "inset": 0.0
+  }
+}

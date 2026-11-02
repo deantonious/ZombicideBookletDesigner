@@ -1,0 +1,249 @@
+{
+ "schemaVersion": 1,
+ "face": "classic-toxic-city-mall-4M",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Toxic City Mall: two shops x 0.3-0.7: M1 (y 0-0.5, blue electronics) and M2 (y 0.5-1, toys); street on both sides (x 0-0.3 and 0.7-1). Doors guessed: M1|M2 x~0.5, M1 to the left street, M2 to the right street. Zones traced from the in-app 550 px art (street zones run up to the building outer walls: sidewalks and kerbs are street; rooms follow the outer wall faces); doorways sit on the shared zone boundaries; edge connectors derived from the zones; anchors machine-placed inside their zones. Doors marked (guess) are not drawn in the art. First pass, not reviewed.",
+ "zones": [
+  {
+   "id": "room-M1",
+   "kind": "room",
+   "poly": [
+    [0.3, 0.5],
+    [0.7, 0.5],
+    [0.7, 0.0],
+    [0.3, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-M2",
+   "kind": "room",
+   "poly": [
+    [0.3, 0.5],
+    [0.3, 1.0],
+    [0.7, 1.0],
+    [0.7, 0.5]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-left",
+   "kind": "street",
+   "poly": [
+    [0.3, 1.0],
+    [0.3, 0.0],
+    [0.0, 0.0],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "s-right",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.0],
+    [0.7, 0.0],
+    [0.7, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.45, 0.5],
+   "b": [0.55, 0.5],
+   "zones": [
+    "room-M1",
+    "room-M2"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.3, 0.2],
+   "b": [0.3, 0.3],
+   "zones": [
+    "room-M1",
+    "s-left"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.7, 0.8],
+   "b": [0.7, 0.7],
+   "zones": [
+    "room-M2",
+    "s-right"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.3, 0.5],
+    [0.7, 0.5],
+    [0.7, 0.0],
+    [0.3, 0.0],
+    [0.3, 0.5]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.3, 0.5],
+    [0.3, 1.0],
+    [0.7, 1.0],
+    [0.7, 0.5],
+    [0.3, 0.5]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.149, 0.0],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [0.851, 0.0],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.149, 1.0],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-5",
+   "kind": "street-mouth",
+   "at": [0.851, 1.0],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-mouth-6",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-left"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.5, 0.3],
+   "zone": "room-M1"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.5, 0.8],
+   "zone": "room-M2"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.411, 0.11],
+   "zone": "room-M1"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.85, 0.75],
+   "zone": "s-right"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.14, 0.5],
+   "zone": "s-left",
+   "rotation": 0
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.298,
+    "kind": "street"
+   },
+   {
+    "from": 0.298,
+    "to": 0.702,
+    "kind": "room"
+   },
+   {
+    "from": 0.702,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.298,
+    "kind": "street"
+   },
+   {
+    "from": 0.298,
+    "to": 0.702,
+    "kind": "room"
+   },
+   {
+    "from": 0.702,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

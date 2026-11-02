@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-wulfsburg-10R",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Wulfsburg 10R: a castle rampart walk. The whole tile is a closed yard inside a crenellated ring (modelled as blocked on all four edges); the yard (open ground, L-shaped) and the west staircase block (separated by a parapet row) are two open zones. No doorway is drawn in the art between them except the stair head at the top; one is placed there. Everything is approximate. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "yard",
+   "kind": "open",
+   "poly": [
+    [0.4, 0.93],
+    [0.93, 0.93],
+    [0.93, 0.07],
+    [0.07, 0.07],
+    [0.07, 0.36],
+    [0.4, 0.36]
+   ]
+  },
+  {
+   "id": "stairs",
+   "kind": "open",
+   "poly": [
+    [0.4, 0.36],
+    [0.07, 0.36],
+    [0.07, 0.93],
+    [0.4, 0.93]
+   ]
+  },
+  {
+   "id": "r-n",
+   "kind": "blocked",
+   "poly": [
+    [0.0, 0.07],
+    [1.0, 0.07],
+    [1.0, 0.0],
+    [0.0, 0.0]
+   ]
+  },
+  {
+   "id": "r-s",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.93],
+    [0.0, 0.93],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "r-w",
+   "kind": "blocked",
+   "poly": [
+    [0.07, 0.07],
+    [0.0, 0.07],
+    [0.0, 0.93],
+    [0.07, 0.93]
+   ]
+  },
+  {
+   "id": "r-e",
+   "kind": "blocked",
+   "poly": [
+    [1.0, 0.93],
+    [1.0, 0.07],
+    [0.93, 0.07],
+    [0.93, 0.93]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ]
+ }
+}

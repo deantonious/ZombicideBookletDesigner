@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { useCampaignStore } from './campaignStore';
-import { createCampaign } from '../data/factories';
+import { createCampaign, createMission } from '../data/factories';
 
 beforeEach(() => {
   useCampaignStore.setState({ campaign: createCampaign(), selectedMissionId: null });
@@ -330,5 +330,21 @@ describe('campaignStore', () => {
     setAddMode('artwork');
     selectArtwork(missionId, artworkId);
     expect(useCampaignStore.getState().addMode).toBeNull();
+  });
+});
+
+describe('appendMissions', () => {
+  it('adds missions after the existing ones and leaves the campaign meta alone', () => {
+    const { addMission, updateCampaignMeta, appendMissions } = useCampaignStore.getState();
+    updateCampaignMeta({ title: 'Keep me' });
+    addMission();
+    const before = useCampaignStore.getState().campaign.missions[0];
+    const extra = [createMission({ name: 'M2 - A' }), createMission({ name: 'M3 - B' })];
+    appendMissions(extra);
+    const { campaign, selectedMissionId } = useCampaignStore.getState();
+    expect(campaign.title).toBe('Keep me');
+    expect(campaign.missions.map((m) => m.name)).toEqual([before.name, 'M2 - A', 'M3 - B']);
+    expect(campaign.missions[0]).toEqual(before);
+    expect(selectedMissionId).toBe(extra[0].id);
   });
 });

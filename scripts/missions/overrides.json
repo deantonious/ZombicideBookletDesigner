@@ -1,0 +1,261 @@
+{
+  "_comment": "Per-mission overrides applied after the raw->library mapping. Keys: any LibraryMission field (replaces the value; null deletes it), 'addTags' / 'removeTags', or 'raw' (fields merged into the raw record BEFORE mapping - used where the raw JSON is missing data).",
+  "wm-09": {
+    "raw": {
+      "difficultyLabel": "Very Hard",
+      "durationMin": 90,
+      "durationMax": 90,
+      "materials": [
+        "Zombicide: 2nd Edition"
+      ],
+      "survivors": null,
+      "intro": "A fire has broken out in this building. Good news is it’s been evacuated and is probably full of goodies. Bad news is the fire’s spreading fast. Get in and grab everything as quickly as you can!",
+      "objectivesOrdered": true,
+      "objectives": [
+        "My precious. Recover as many Pimpweapons as possible before the building is engulfed in flames.",
+        "And run! Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+      ],
+      "specialRules": [
+        {
+          "title": "Setup",
+          "description": "Set aside all Aaahh!! cards from the Pimpweapon deck."
+        },
+        {
+          "title": "Closed rooms",
+          "description": "Doors isolate closed parts of the central building. These parts are considered as separate buildings for Zombie spawning purpose only."
+        },
+        {
+          "title": "Board games, books, and plushies",
+          "description": "Each objective gives 5 Adrenaline Points to the Survivor who takes it."
+        },
+        {
+          "title": "Flimsy doors",
+          "description": "Door Actions do not require Door-opening Equipment."
+        },
+        {
+          "title": "The fire spreads!",
+          "description": "At the beginning of the first End Phase, place a Noise token in corner 1 of the middle Zone, as indicated on the map. This special Noise token serves as a fire marker. Fire markers are not removed during subsequent End Phases.\nAt the beginning of each subsequent End Phase, add a fire marker to all corners of the middle Zone that already have 1 or more tokens on them. Then, set 1 Noise token (as a fire marker) in the next corner, clockwise, that does not have already one. A corner cannot have more than 3 fire markers. As soon as a corner reaches 3 fire markers, all building Zones on its tile are engulfed in flames and cannot be entered anymore. Any Survivor standing in such a Zone is eliminated and the game is lost."
+        },
+        {
+          "title": "This smoke!",
+          "description": "During each End Phase, Survivors without the Scavenger or Tough Skill endure 1 Damage if they stand in a Building Zone on a tile with 1 or 2 fire markers."
+        },
+        {
+          "title": "Pimp my day",
+          "description": "Count the number of Pimpweapons found by all Survivors at the end of the game.\n- 4: Trailblazer! Congratulations! It’s a complete victory!\n- 3: Not so hot. Didn’t quite get everything, did you? Congratulations, nonetheless!\n- 1-2: You’re fired. Did you get distracted, or just bad luck? Buck up. You’ll do better next time."
+        }
+      ],
+      "tiles": [
+        {
+          "tileName": "1R",
+          "gridX": 0,
+          "gridY": 0,
+          "rotation": 270,
+          "confidence": 0.9
+        },
+        {
+          "tileName": "2R",
+          "gridX": 1,
+          "gridY": 0,
+          "rotation": 0,
+          "confidence": 0.9
+        },
+        {
+          "tileName": "7V",
+          "gridX": 0,
+          "gridY": 1,
+          "rotation": 270,
+          "confidence": 0.9
+        },
+        {
+          "tileName": "9V",
+          "gridX": 1,
+          "gridY": 1,
+          "rotation": 90,
+          "confidence": 0.9
+        }
+      ]
+    },
+    "addTags": []
+  },
+  "kvm-06": {
+    "title": "When there are no more, there are still some..."
+  },
+  "wm-39": {
+    "author": "Henrique Garrigós, Rodrigo Sonnesso and Toi Von Glehn",
+    "textFixes": [
+      [
+        "SONNESSO and Toi VON GLEHN\n",
+        ""
+      ]
+    ]
+  },
+  "wm-45": {
+    "author": "Rodrigo Sonnesso and Henrique Garrigós",
+    "textFixes": [
+      [
+        "GARRIGÓS\n",
+        ""
+      ]
+    ]
+  },
+  "kvm-17": {
+    "mapReady": false,
+    "addTags": [
+      "multi-board"
+    ],
+    "why": "three-floor mission: tiles of floors 2-3 are laid out with gap rows (not adjacent on the table) and their rotations come only from the fan-made transcription (unverified)"
+  },
+  "kvm-07": {
+    "mapReady": false,
+    "why": "the book's real map is irregular/overlapping; the tile diagram positions are only approximate"
+  },
+  "wm-14": {
+    "removeTags": [
+      "thanksgiving"
+    ]
+  },
+  "wm-38": {
+    "textFixes": [
+      [
+        "\nSurvivor\nYellow Starting\nHighlighted Zone\nZone",
+        ""
+      ]
+    ]
+  },
+  "wm-44": {
+    "textFixes": [
+      [
+        "– Place\nthe\nGreen\nObjective\nrevealed\non\nthe corresponding Zone.",
+        "– Place the Green Objective revealed on the corresponding Zone."
+      ]
+    ]
+  },
+  "wm-33": {
+    "textFixes": [
+      [
+        "Each Red Objective gives 5\nAP to the Survivor who takes it. Keep this\nRed Objective next to their dashboard. It\ndoesn’t take up space in their inventory and\nmay be traded like an Equipment card.",
+        "Each Red Objective gives 5 AP to the Survivor who takes it. Keep this Red Objective next to their dashboard. It doesn’t take up space in their inventory and may be traded like an Equipment card."
+      ]
+    ]
+  },
+  "wm-41": {
+    "textFixes": [
+      [
+        "\nRESULT\nHAUNTED EFFECT\nAHHH GHOSTS! Spawn 2 Walkers\nin this Zone.\nPoltergeist. Discard 1 of your\nEquipment cards if possible.\nSpooked! Open all closed Door\ntokens in this Tile if possible.\nWhispers in the Walls. Place 4\nNoise tokens on this Zone.\nCurse Lifted! Draw 1 Equipment\n5-6\ncard from the Equipment deck\nand gain +1 Action this turn.",
+        "\n- 1: AHHH GHOSTS! Spawn 2 Walkers in this Zone.\n- 2: Poltergeist. Discard 1 of your Equipment cards if possible.\n- 3: Spooked! Open all closed Door tokens in this Tile if possible.\n- 4: Whispers in the Walls. Place 4 Noise tokens on this Zone.\n- 5-6: Curse Lifted! Draw 1 Equipment card from the Equipment deck and gain +1 Action this turn."
+      ]
+    ]
+  },
+  "wm-28": {
+    "mapLabel": "Ground Floor",
+    "extraMapsMeta": [
+      {
+        "label": "First Floor"
+      }
+    ],
+    "why": "two printed boards = two floors (\"Floors\" rule: the highlighted stairs zones are adjacent); map 2 = 15V rot 270 + 10R rot 0 (1x2), checked against map-2.png"
+  },
+  "wm-30": {
+    "mapLabel": "Map 1",
+    "extraMapsMeta": [
+      {
+        "label": "Map 2"
+      }
+    ],
+    "why": "two SEPARATE boards (\"There is no connection or Line of sight between them\"), printed Map 01 / Map 02; map 2 = 7R rot 90, 8R rot 270, 3V rot 180, checked against map-2.png. Spawn cards sit half off the picture edge and score only 0.60-0.68 in the detector, so the 6 spawns were read from the pictures (tokensAdd, board-local px)",
+    "tokensAdd": [
+      {
+        "tokenName": "Spawn-Green",
+        "board": 0,
+        "x": 143,
+        "y": 11,
+        "rotation": 0
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "board": 0,
+        "x": 245,
+        "y": 128,
+        "rotation": 90
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "board": 0,
+        "x": 11,
+        "y": 146,
+        "rotation": 270
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "board": 1,
+        "x": 128,
+        "y": 10,
+        "rotation": 0
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "board": 1,
+        "x": 9,
+        "y": 109,
+        "rotation": 270
+      },
+      {
+        "tokenName": "Spawn-Blue",
+        "board": 1,
+        "x": 147,
+        "y": 247,
+        "rotation": 180
+      }
+    ]
+  },
+  "wm-47": {
+    "mapReady": true,
+    "mapLabel": "Bastille",
+    "extraMapsMeta": [
+      {
+        "label": "Catacombs"
+      }
+    ],
+    "why": "Bastille street board + Catacombs board (31V rot 0, centre ossuary pit; rotation scored by correlation, tile is near-symmetric). Treated as a floor: the Trapdoor/grate on the plaza leads down (\"Escape is impossible above ground\"). Main map re-checked by eye: 9V 270, 35V 180, 2R 180, 1R 90 all match. 32V/33V are the explorable Catacomb tiles drawn from the deck, not on the printed map, so the tile list legitimately differs from \"Tiles needed\". Detector confidences (1R 0.10, 31V 0.35) are low only because the art is near-symmetric / hidden under tokens and the hatched border; set by hand (tileConfidence) after the visual check",
+    "tokensAdd": [
+      {
+        "tokenName": "Trapdoor",
+        "board": 1,
+        "x": 50,
+        "y": 51,
+        "rotation": 0
+      },
+      {
+        "tokenName": "Exploration",
+        "board": 1,
+        "x": 17,
+        "y": 69,
+        "rotation": 0,
+        "scale": 0.26
+      },
+      {
+        "tokenName": "Exploration",
+        "board": 1,
+        "x": 112,
+        "y": 64,
+        "rotation": 0,
+        "scale": 0.26
+      },
+      {
+        "tokenName": "Exploration",
+        "board": 1,
+        "x": 67,
+        "y": 111,
+        "rotation": 0,
+        "scale": 0.26
+      }
+    ],
+    "tileConfidence": {
+      "1R": 0.9,
+      "31V": 0.7,
+      "2R": 0.9,
+      "35V": 0.9
+    }
+  }
+}

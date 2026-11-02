@@ -1,0 +1,131 @@
+{
+  "id": "wm-01",
+  "source": "wm",
+  "code": "WM1",
+  "title": "Amy, an Origin Story",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 1,
+    "max": 1
+  },
+  "survivorNames": [
+    "Amy"
+  ],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Amy just saw her sensei turn into a zombie and kill his boss. She had to use his precious katana against him. Now, she’s all alone in the streets, at the beginning of a zombie invasion. What’s next? Zombicide!",
+  "objectives": [
+    "Did I hear someone screaming? Take all Objectives.",
+    "Leave the area! Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end of their Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the Blue and the Green Objectives randomly among the Red Objectives, facedown.\n- Amy starts with a Katana instead of any regular Starting Equipment.\n- Add Walkers in the indicated Zones."
+    },
+    {
+      "title": "Katana master",
+      "description": "Amy has the Charge Skill when equipped with a Katana in Hand. She can reroll all Melee Actions when using a Katana. The new results take place of the previous ones."
+    },
+    {
+      "title": "Unlocked doors",
+      "description": "All doors are unlocked and can be opened without any door-opening equipment."
+    },
+    {
+      "title": "Looking around",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it.\n- The Green Objective allows Amy to drive the Pimpmobile. When driving in any Zone with 4 or more Zombies in it, place a Noise token on the Pimpmobile. These Noise tokens are not removed during the End Phase. When it reaches 3 Noise tokens, the Pimpmobile crashes and the Mission fails.\n- The Blue Objective adds a new Survivor to the game. Pick a random Survivor ID Card and place their miniature in the Zone. From now on, the player controls both Survivors. The new Survivor starts with no Equipment. Amy can immediately do a Trade Action with them, for free."
+    },
+    {
+      "title": "Sweet loot",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "6R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.57,
+      "confidence": 0.813,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.697,
+      "confidence": 0.643,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.661,
+      "confidence": 0.741,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.764,
+      "confidence": 0.718,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM1-Amy-an-origin-story.pdf",
+  "warnings": [],
+  "objectivesPreamble": "This is a solo Mission, played with Amy. Accomplish the objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        28.9,
+        438.0,
+        346.4,
+        755.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        355.8,
+        307.6,
+        548.5,
+        453.1
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "3V",
+    "6R",
+    "8V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    28.9,
+    438.0,
+    346.4,
+    755.4
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.673,
+    "inset": 0.0
+  }
+}

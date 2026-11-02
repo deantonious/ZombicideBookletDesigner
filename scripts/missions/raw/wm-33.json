@@ -1,0 +1,167 @@
+{
+  "id": "wm-33",
+  "source": "wm",
+  "code": "WM33",
+  "title": "Crazy Taxi",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nFleeing amidst the chaos, we arrived at a large freeway that cut through a part of the city where, in the golden days, was a large shopping center. For now, only traces of those fancy stores remain. And in the middle of it all, a taxi driver is driving around insanely, running over everything he sees! We don’t know what’s going on, but there is not much time to find out. Things are getting more and more dangerous. We must take care of this guy NOW!",
+  "objectives": [
+    "Find and plant the explosives to destroy the car. (See below)",
+    "Find the keys (take the Green Objective).",
+    "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "Shuffle the Green and Blue Objectives randomly among the Red Objectives, facedown."
+    },
+    {
+      "title": "Gunpowder",
+      "description": "Each Red Objective gives 5\nAP to the Survivor who takes it. Keep this\nRed Objective next to their dashboard. It\ndoesn’t take up space in their inventory and\nmay be traded like an Equipment card."
+    },
+    {
+      "title": "Hungry shopkeepers",
+      "description": "When the Blue\nObjective is taken, ALL Survivors gain 5 AP.\nThen, place a Blue Spawn Token in that Zone.\nThe Blue Spawn Zone is active."
+    },
+    {
+      "title": "Run like a chicken!",
+      "description": "When the Green Objective is taken, ALL Survivors gain 5 AP. The Green door cannot be opened until the Green Objective is taken."
+    },
+    {
+      "title": "Crazy Taxi",
+      "description": "At the end of the Player`s Phase, the Muscle Car moves 4 zones following the arrows’ direction on the map (towards the First Spawn Zone). When the Muscle Car would leave the map, it is immediately placed on the right side of the map (on the Red Spawn Zone on the right) and continues moving until it completes its entire movement (4 Zones)."
+    },
+    {
+      "title": "Deadly Taxi",
+      "description": "- Whenever the Muscle Car enters a Zone with an Actor, roll 3 dice. For each result of 4+, deal 2 Wounds to a Survivor or 1 hit to a Zombie (Survivors are first in target priority). Actors can move into the Muscle Car’s Zone freely without suffering any Wounds or Damage."
+    },
+    {
+      "title": "Setting the explosives",
+      "description": "A Survivor in a Street Zone carrying 2 Red Objectives tokens may spend 1 Action to place them in their Zone. When the Muscle Car moves into the Zone containing the Red Objectives, eliminate all actors in that Zone and remove the Muscle car from the game (this doesn’t generate AP)."
+    },
+    {
+      "title": "Fancy stores",
+      "description": "Red Doors cannot be opened. Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purposes only."
+    },
+    {
+      "title": "Security stock",
+      "description": "Each Epic Weapon Crate gives a random Epic Weapon among those still available to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "No ride",
+      "description": "The Muscle Car cannot be driven by Survivors. There is no Epic Weapon Crate in it."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.592,
+      "confidence": 0.776,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.772,
+      "confidence": 0.816,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.539,
+      "confidence": 0.885,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.729,
+      "confidence": 0.77,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM33_Crazy_Taxi.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Stayin’ Alive! Accomplish these Objectives in any order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.2,
+        605.6,
+        540.7,
+        734.5
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "5V",
+    "6V",
+    "7V",
+    "8V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.2,
+    605.6,
+    540.7,
+    734.5
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 4,
+    "rows": 1
+  },
+  "diagramTiles": [
+    {
+      "tileName": "8V",
+      "gridX": 0,
+      "gridY": 0
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 0
+    },
+    {
+      "tileName": "6V",
+      "gridX": 2,
+      "gridY": 0
+    },
+    {
+      "tileName": "7V",
+      "gridX": 3,
+      "gridY": 0
+    }
+  ],
+  "rotationDetection": {
+    "orientation": "rot180",
+    "meanScore": 0.658,
+    "inset": 0.0,
+    "note": "diagram grid transformed (rot180) to match the map image"
+  }
+}

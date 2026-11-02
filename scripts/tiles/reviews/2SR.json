@@ -1,0 +1,671 @@
+{
+ "schema": "tile-review/1",
+ "face": "2SR",
+ "proposalRevision": 3,
+ "reviewedAt": "2026-11-01T21:39:16.432Z",
+ "status": "reviewed",
+ "comment": "fix room walls [AI: re-fitted the cabin walls to the printed wall centre lines: the cross is at x=0.625 / y=0.641 (was 0.62 / 0.67, 0.03 too low), outer left wall x=0.255, top wall y=0.292 (were 0.24 / 0.30); the 4 rooms, 6 doorways stay where the gaps are (A|B y 0.34-0.45, A|C x 0.37-0.50, B|D x 0.69-0.81, C|D y 0.74-0.86, deck door top x 0.82-0.91, left door y 0.82-0.87); walls rebuilt as room outlines]",
+ "items": [
+  {
+   "id": "door-1",
+   "type": "doorway",
+   "verdict": "modified",
+   "before": {
+    "id": "door-1",
+    "a": [
+     0.62,
+     0.5
+    ],
+    "b": [
+     0.62,
+     0.4
+    ],
+    "zones": [
+     "room-A",
+     "room-B"
+    ],
+    "kind": "interior"
+   },
+   "after": {
+    "id": "door-1",
+    "a": [
+     0.625,
+     0.45
+    ],
+    "b": [
+     0.625,
+     0.34
+    ],
+    "zones": [
+     "room-A",
+     "room-B"
+    ],
+    "kind": "interior"
+   }
+  },
+  {
+   "id": "door-2",
+   "type": "doorway",
+   "verdict": "modified",
+   "before": {
+    "id": "door-2",
+    "a": [
+     0.35,
+     0.67
+    ],
+    "b": [
+     0.45,
+     0.67
+    ],
+    "zones": [
+     "room-A",
+     "room-C"
+    ],
+    "kind": "interior"
+   },
+   "after": {
+    "id": "door-2",
+    "a": [
+     0.37,
+     0.641
+    ],
+    "b": [
+     0.5,
+     0.641
+    ],
+    "zones": [
+     "room-A",
+     "room-C"
+    ],
+    "kind": "interior"
+   }
+  },
+  {
+   "id": "door-3",
+   "type": "doorway",
+   "verdict": "modified",
+   "before": {
+    "id": "door-3",
+    "a": [
+     0.75,
+     0.67
+    ],
+    "b": [
+     0.85,
+     0.67
+    ],
+    "zones": [
+     "room-B",
+     "room-D"
+    ],
+    "kind": "interior"
+   },
+   "after": {
+    "id": "door-3",
+    "a": [
+     0.69,
+     0.641
+    ],
+    "b": [
+     0.81,
+     0.641
+    ],
+    "zones": [
+     "room-B",
+     "room-D"
+    ],
+    "kind": "interior"
+   }
+  },
+  {
+   "id": "door-5",
+   "type": "doorway",
+   "verdict": "modified",
+   "before": {
+    "id": "door-5",
+    "a": [
+     0.55,
+     0.3
+    ],
+    "b": [
+     0.45,
+     0.3
+    ],
+    "zones": [
+     "room-A",
+     "deck"
+    ],
+    "kind": "exterior"
+   },
+   "after": {
+    "id": "door-5",
+    "a": [
+     0.91,
+     0.292
+    ],
+    "b": [
+     0.82,
+     0.292
+    ],
+    "zones": [
+     "room-B",
+     "deck"
+    ],
+    "kind": "exterior"
+   }
+  },
+  {
+   "id": "door-6",
+   "type": "doorway",
+   "verdict": "modified",
+   "before": {
+    "id": "door-6",
+    "a": [
+     0.24,
+     0.73
+    ],
+    "b": [
+     0.24,
+     0.83
+    ],
+    "zones": [
+     "room-C",
+     "deck"
+    ],
+    "kind": "exterior"
+   },
+   "after": {
+    "id": "door-6",
+    "a": [
+     0.255,
+     0.82
+    ],
+    "b": [
+     0.255,
+     0.87
+    ],
+    "zones": [
+     "room-C",
+     "deck"
+    ],
+    "kind": "exterior"
+   }
+  }
+ ],
+ "annotation": {
+  "schemaVersion": 1,
+  "face": "2SR",
+  "status": "reviewed",
+  "revision": 3,
+  "confidence": "low",
+  "notes": "Promo tile (no street). Ship deck (open, wooden) around a suite x 0.24-1 / y 0.3-1: pink lounge A (top left), blue gym B (top right), spa pool C (bottom left), cream room D (bottom right). Interior cross walls at x 0.62 and y 0.67; gaps read from the art (A|B y 0.45, A|C x 0.4, B|D x 0.8, C|D y 0.78) plus a guessed entrance A|deck at the top and C|deck at the left. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street). Revision 2: human review folded in as the new default (doorways adjusted: door-1, door-2, door-3, door-5, door-6). Face comment kept for the next pass: \"fix room walls\". Revision 3: human review folded in as the new default (zones adjusted: room-A, room-B, room-C, room-D, deck; doorways adjusted: door-1, door-2, door-3, door-4, door-5, door-6; walls adjusted: wall-1, wall-2, wall-3, wall-4; walls added: wall-5; edges changed). Face comment kept for the next pass: \"fix room walls [AI: re-fitted the cabin walls to the printed wall centre lines: the cross is at x=0.625 / y=0.641 (was 0.62 / 0.67, 0.03 too low), outer left wall x=0.255, top wall y=0.292 (were 0.24 / 0.30); the 4 rooms, 6 doorways stay where the gaps are (A|B y 0.34-0.45, A|C x 0.37-0.50, B|D x 0.69-0.81, C|D y 0.74-0.86, deck door top x 0.82-0.91, left door y 0.82-0.87); walls rebuilt as room outlines]\".",
+  "zones": [
+   {
+    "id": "room-A",
+    "kind": "room",
+    "poly": [
+     [
+      0.625,
+      0.292
+     ],
+     [
+      0.255,
+      0.292
+     ],
+     [
+      0.255,
+      0.641
+     ],
+     [
+      0.625,
+      0.641
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "room-B",
+    "kind": "room",
+    "poly": [
+     [
+      1,
+      0.641
+     ],
+     [
+      1,
+      0.292
+     ],
+     [
+      0.625,
+      0.292
+     ],
+     [
+      0.625,
+      0.641
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "room-C",
+    "kind": "room",
+    "poly": [
+     [
+      0.255,
+      1
+     ],
+     [
+      0.625,
+      1
+     ],
+     [
+      0.625,
+      0.641
+     ],
+     [
+      0.255,
+      0.641
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "room-D",
+    "kind": "room",
+    "poly": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0.641
+     ],
+     [
+      0.625,
+      0.641
+     ],
+     [
+      0.625,
+      1
+     ]
+    ],
+    "building": "b1"
+   },
+   {
+    "id": "sea",
+    "kind": "blocked",
+    "poly": [
+     [
+      1,
+      0.035
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0.035
+     ]
+    ]
+   },
+   {
+    "id": "deck",
+    "kind": "open",
+    "poly": [
+     [
+      0,
+      0.035
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0.255,
+      1
+     ],
+     [
+      0.255,
+      0.292
+     ],
+     [
+      1,
+      0.292
+     ],
+     [
+      1,
+      0.035
+     ]
+    ]
+   }
+  ],
+  "doorways": [
+   {
+    "id": "door-1",
+    "a": [
+     0.625,
+     0.45
+    ],
+    "b": [
+     0.625,
+     0.34
+    ],
+    "zones": [
+     "room-A",
+     "room-B"
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-2",
+    "a": [
+     0.37,
+     0.641
+    ],
+    "b": [
+     0.5,
+     0.641
+    ],
+    "zones": [
+     "room-A",
+     "room-C"
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-3",
+    "a": [
+     0.69,
+     0.641
+    ],
+    "b": [
+     0.81,
+     0.641
+    ],
+    "zones": [
+     "room-B",
+     "room-D"
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-4",
+    "a": [
+     0.625,
+     0.86
+    ],
+    "b": [
+     0.625,
+     0.74
+    ],
+    "zones": [
+     "room-C",
+     "room-D"
+    ],
+    "kind": "interior"
+   },
+   {
+    "id": "door-5",
+    "a": [
+     0.91,
+     0.292
+    ],
+    "b": [
+     0.82,
+     0.292
+    ],
+    "zones": [
+     "room-B",
+     "deck"
+    ],
+    "kind": "exterior"
+   },
+   {
+    "id": "door-6",
+    "a": [
+     0.255,
+     0.82
+    ],
+    "b": [
+     0.255,
+     0.87
+    ],
+    "zones": [
+     "room-C",
+     "deck"
+    ],
+    "kind": "exterior"
+   }
+  ],
+  "walls": [
+   {
+    "id": "wall-1",
+    "pts": [
+     [
+      0.625,
+      0.292
+     ],
+     [
+      0.255,
+      0.292
+     ],
+     [
+      0.255,
+      0.641
+     ],
+     [
+      0.625,
+      0.641
+     ],
+     [
+      0.625,
+      0.292
+     ]
+    ]
+   },
+   {
+    "id": "wall-2",
+    "pts": [
+     [
+      1,
+      0.641
+     ],
+     [
+      1,
+      0.292
+     ],
+     [
+      0.625,
+      0.292
+     ],
+     [
+      0.625,
+      0.641
+     ],
+     [
+      1,
+      0.641
+     ]
+    ]
+   },
+   {
+    "id": "wall-3",
+    "pts": [
+     [
+      0.255,
+      1
+     ],
+     [
+      0.625,
+      1
+     ],
+     [
+      0.625,
+      0.641
+     ],
+     [
+      0.255,
+      0.641
+     ],
+     [
+      0.255,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "wall-4",
+    "pts": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      0.641
+     ],
+     [
+      0.625,
+      0.641
+     ],
+     [
+      0.625,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "wall-5",
+    "pts": [
+     [
+      1,
+      0.035
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      0.035
+     ],
+     [
+      1,
+      0.035
+     ]
+    ]
+   }
+  ],
+  "anchors": [
+   {
+    "id": "objective-1",
+    "kind": "objective",
+    "at": [
+     0.425,
+     0.485
+    ],
+    "zone": "room-A"
+   },
+   {
+    "id": "objective-2",
+    "kind": "objective",
+    "at": [
+     0.815,
+     0.485
+    ],
+    "zone": "room-B"
+   },
+   {
+    "id": "objective-3",
+    "kind": "objective",
+    "at": [
+     0.455,
+     0.835
+    ],
+    "zone": "room-C"
+   },
+   {
+    "id": "objective-4",
+    "kind": "objective",
+    "at": [
+     0.835,
+     0.835
+    ],
+    "zone": "room-D"
+   },
+   {
+    "id": "crate-1",
+    "kind": "crate",
+    "at": [
+     0.55,
+     0.371
+    ],
+    "zone": "room-A"
+   }
+  ],
+  "edges": {
+   "top": [
+    {
+     "from": 0,
+     "to": 1,
+     "kind": "blocked"
+    }
+   ],
+   "right": [
+    {
+     "from": 0,
+     "to": 0.036,
+     "kind": "blocked"
+    },
+    {
+     "from": 0.036,
+     "to": 0.292,
+     "kind": "open"
+    },
+    {
+     "from": 0.292,
+     "to": 1,
+     "kind": "room"
+    }
+   ],
+   "bottom": [
+    {
+     "from": 0,
+     "to": 0.255,
+     "kind": "open"
+    },
+    {
+     "from": 0.255,
+     "to": 1,
+     "kind": "room"
+    }
+   ],
+   "left": [
+    {
+     "from": 0,
+     "to": 0.036,
+     "kind": "blocked"
+    },
+    {
+     "from": 0.036,
+     "to": 1,
+     "kind": "open"
+    }
+   ]
+  }
+ }
+}

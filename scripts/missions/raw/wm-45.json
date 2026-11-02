@@ -1,0 +1,197 @@
+{
+  "id": "wm-45",
+  "source": "wm",
+  "code": "WM45",
+  "title": "The Great End-of-the-world Egg Hunt",
+  "difficultyLabel": "Special",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [
+    "2 teams"
+  ],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "GARRIGÓS\nThis Easter, we decided to surprise the other Survivors. We scattered Easter Eggs all over the neighborhood and kicked off a full-scale egg hunt! The Zombies won’t stop harassing us, but that’s part of the challenge!\nGrab your partners and start searching - and remember: those colored eggs are mine! Cross that line, and we’ll have trouble!",
+  "objectives": [
+    "The Greatest Egg Hunters! This is a competitive Mission. Players are divided into two teams of 3 Survivors and compete to score the most points by the end of Round 8."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Each team starts with 1 Pistol, 1 Fire Axe, and 1 Crowbar (you may take these cards from the Equipment deck).\n– Shuffle the Green and Blue Objectives facedown among the Red Objectives.\n– Do not place an Objective token or an Epic Weapon Crate in the Starting Zone (Tile 9R).\n– Each team rolls 1 die. The team with the highest result chooses which team receives the First Player token and activates a Survivor first in Round 1."
+    },
+    {
+      "title": "Easter Eggs",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it. Keep this Objective next to their dashboard. It doesn’t take a slot in the inventory and may be traded like an Equipment card. Survivors CANNOT take an Objective if there are Zombies in their Zone."
+    },
+    {
+      "title": "No Backstabs",
+      "description": "Friendly fire is ignored in this mission."
+    },
+    {
+      "title": "Back and Forth",
+      "description": "After a Survivor ends their turn, the opposing team activates one of their Survivors. Repeat this process until all Survivors have been activated. After the End Phase, give the First Player token to the other team."
+    },
+    {
+      "title": "Countdown",
+      "description": "At each Spawn Step, set aside the Spawn card drawn for the First Spawn token. These cards act as a Round counter. When 8 cards have been set aside this way, the game ends at the end of the current Round."
+    },
+    {
+      "title": "Egg Thieves",
+      "description": "Survivors can attempt to steal an Objective from an opposing Survivor in the same Zone. They spend 1 Action and discard any amount of Equipment cards. Roll 1 die + 2 more for each Equipment card discarded. On a 5+, the attempt succeeds! Take 1 Objective from the opposing Survivor’s dashboard and place it next to your dashboard. NOTE: Survivors do not gain AP by taking Objectives this way."
+    },
+    {
+      "title": "Equal Damage",
+      "description": "When Zombies deal damage in a Zone, divide the total damage evenly between the two teams with Survivors in that Zone. If there is excess damage, the team with the First Player token decides which team takes it."
+    },
+    {
+      "title": "I Just Want to Have Fun",
+      "description": "If a Survivor would be eliminated, they may instead discard an Epic Weapon card or place 1 Objective from their dashboard into their Zone. Ignore all Wounds and set their HP to 1.\nIf a Survivor is eliminated, the game does not end. Remove the Survivor from the game and set their dashboard aside for end-game scoring. Then resume play."
+    },
+    {
+      "title": "The Great Egg Hunter",
+      "description": "After the end of Round 8, the game is over. Each team scores points based on the following:\n– Objectives:\n– Green and Blue Objectives: 3 points each\n– Red Objective: 2 points each\n– Epic Weapons: 1 point each\n– Equipment: 1 point for each Survivor on the board who has at least 3 Equipment cards (including Epic, Starting, or regular Equipment).\n– AP: Check for the Survivors with the most AP. In case of a tie, all tied Survivors earn the following points:\n– 1st place: 3 points\n– 2nd place: 2 points\n– 3rd and 4th place: 1 point\n– 5th and 6th place: 0 points\nThe team with the most points wins!\nSurvivor Starting Zone"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.534,
+      "confidence": 0.481,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.641,
+      "confidence": 0.742,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.524,
+      "confidence": 0.838,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.657,
+      "confidence": 0.715,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.402,
+      "confidence": 0.7,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.586,
+      "confidence": 0.888,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM45-The-Great-End-of-the-World-Egg-Hunt.pdf",
+  "warnings": [
+    "objectives section has no list - whole paragraph kept as a single objective"
+  ],
+  "credits": [
+    "Design and Development: Rodrigo SONNESSO and Henrique"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        185.5,
+        540.4,
+        526.9
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        29.7,
+        186.2,
+        539.7,
+        526.2
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        253.4,
+        551.2,
+        546.1,
+        810.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        21.5,
+        590.0,
+        218.1,
+        764.0
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        139.8,
+        539.1,
+        366.4,
+        763.5
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3V",
+    "4V",
+    "8R",
+    "9R"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    185.5,
+    540.4,
+    526.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.557,
+    "inset": 0.0
+  }
+}

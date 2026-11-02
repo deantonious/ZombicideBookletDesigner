@@ -1,0 +1,483 @@
+{
+ "schemaVersion": 1,
+ "face": "4SR",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "low",
+ "notes": "Promo tile (no street). Ship deck (open) with a four-room suite x 0-0.75, y 0.3-1: blue NW room A, tan NE room B (y 0.3-0.67), purple SW room C and blue SE room D. Cross walls at x 0.37 and y 0.67. Doors guessed (A|B, A|C, B|D, C|D, entrance B|deck, D|deck, A|deck). Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street). Revision 2: human review folded in as the new default (doorways adjusted: door-1, door-2, door-3, door-4; doorways added: door-8, door-9, door-10; doorways removed: door-5, door-6).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0,
+     0.67
+    ],
+    [
+     0.37,
+     0.67
+    ],
+    [
+     0.37,
+     0.3
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [
+     0.75,
+     0.3
+    ],
+    [
+     0.37,
+     0.3
+    ],
+    [
+     0.37,
+     0.67
+    ],
+    [
+     0.75,
+     0.67
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     1
+    ],
+    [
+     0.37,
+     1
+    ],
+    [
+     0.37,
+     0.67
+    ],
+    [
+     0,
+     0.67
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-D",
+   "kind": "room",
+   "poly": [
+    [
+     0.37,
+     1
+    ],
+    [
+     0.75,
+     1
+    ],
+    [
+     0.75,
+     0.67
+    ],
+    [
+     0.37,
+     0.67
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "sea",
+   "kind": "blocked",
+   "poly": [
+    [
+     1,
+     0.035
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.035
+    ]
+   ]
+  },
+  {
+   "id": "deck",
+   "kind": "open",
+   "poly": [
+    [
+     1,
+     0.035
+    ],
+    [
+     0,
+     0.035
+    ],
+    [
+     0,
+     0.3
+    ],
+    [
+     0.75,
+     0.3
+    ],
+    [
+     0.75,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.37,
+    0.4547
+   ],
+   "b": [
+    0.369,
+    0.3321
+   ],
+   "zones": [
+    "room-A",
+    "room-B"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.1907,
+    0.669
+   ],
+   "b": [
+    0.3121,
+    0.67
+   ],
+   "zones": [
+    "room-A",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [
+    0.5,
+    0.67
+   ],
+   "b": [
+    0.6302,
+    0.67
+   ],
+   "zones": [
+    "room-B",
+    "room-D"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [
+    0.369,
+    0.8331
+   ],
+   "b": [
+    0.369,
+    0.7331
+   ],
+   "zones": [
+    "room-C",
+    "room-D"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-7",
+   "a": [
+    0.22,
+    0.3
+   ],
+   "b": [
+    0.14,
+    0.3
+   ],
+   "zones": [
+    "room-A",
+    "deck"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-8",
+   "a": [
+    0.1814,
+    1
+   ],
+   "b": [
+    0.3182,
+    1
+   ],
+   "zones": [
+    "room-C",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-9",
+   "a": [
+    0.5542,
+    1
+   ],
+   "b": [
+    0.694,
+    1
+   ],
+   "zones": [
+    "room-D",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-10",
+   "a": [
+    0.615,
+    0.3
+   ],
+   "b": [
+    0.539,
+    0.3
+   ],
+   "zones": [
+    "room-B",
+    "deck"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0,
+     0.67
+    ],
+    [
+     0.37,
+     0.67
+    ],
+    [
+     0.37,
+     0.3
+    ],
+    [
+     0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     0.75,
+     0.3
+    ],
+    [
+     0.37,
+     0.3
+    ],
+    [
+     0.37,
+     0.67
+    ],
+    [
+     0.75,
+     0.67
+    ],
+    [
+     0.75,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [
+     0,
+     1
+    ],
+    [
+     0.37,
+     1
+    ],
+    [
+     0.37,
+     0.67
+    ],
+    [
+     0,
+     0.67
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [
+     0.37,
+     1
+    ],
+    [
+     0.75,
+     1
+    ],
+    [
+     0.75,
+     0.67
+    ],
+    [
+     0.37,
+     0.67
+    ],
+    [
+     0.37,
+     1
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.185,
+    0.485
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.555,
+    0.485
+   ],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [
+    0.205,
+    0.835
+   ],
+   "zone": "room-C"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [
+    0.585,
+    0.835
+   ],
+   "zone": "room-D"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.68,
+    0.371
+   ],
+   "zone": "room-B"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "blocked"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.036,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.036,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.75,
+    "kind": "room"
+   },
+   {
+    "from": 0.75,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.036,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.036,
+    "to": 0.3,
+    "kind": "open"
+   },
+   {
+    "from": 0.3,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

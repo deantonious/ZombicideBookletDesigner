@@ -1,0 +1,140 @@
+[
+ {
+  "tokenName": "Car-PimpMobile",
+  "x": 127.4,
+  "y": 138.5,
+  "rotation": 0,
+  "score": 0.922,
+  "board": 0,
+  "sizePx": [
+   144,
+   72
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.995,
+   "fy": 0.082,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 9.0,
+  "y": 124.2,
+  "rotation": 90,
+  "score": 0.915,
+  "board": 0,
+  "sizePx": [
+   36,
+   71
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.97,
+   "fy": 0.93,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 376.4,
+  "y": 127.1,
+  "rotation": 270,
+  "score": 0.857,
+  "board": 0,
+  "sizePx": [
+   36,
+   71
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.059,
+   "fy": 0.007,
+   "row": 0,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 127.8,
+  "y": 113.2,
+  "rotation": 0,
+  "score": 0.846,
+  "board": 0,
+  "sizePx": [
+   58,
+   60
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.885,
+   "fy": 0.002,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 130.6,
+  "y": 7.0,
+  "rotation": 0,
+  "score": 0.845,
+  "board": 0,
+  "sizePx": [
+   70,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "7R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.979,
+   "fy": 0.945,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ }
+]

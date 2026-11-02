@@ -1,0 +1,147 @@
+{
+ "schemaVersion": 1,
+ "missionId": "kvm-02",
+ "title": "The car keys",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.9; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "6R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "8R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "7R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Car-PimpMobile",
+   "x": 129.2,
+   "y": 135.3,
+   "rotation": 270,
+   "scale": 0.48,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Exit",
+   "x": 249.2,
+   "y": 127.1,
+   "rotation": 90,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 8.5,
+   "y": 128.5,
+   "rotation": 90,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 130.1,
+   "y": 7.9,
+   "rotation": 180,
+   "confidence": 0.87
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Objective-Red",
+   "x": 181.1,
+   "y": 185.6,
+   "rotation": 90,
+   "confidence": 0.87
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 129.9,
+   "y": 248.3,
+   "rotation": 0,
+   "confidence": 0.87
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Objective-Red",
+   "x": 209.7,
+   "y": 65.8,
+   "rotation": 0,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Objective-Red",
+   "x": 242.7,
+   "y": 17.8,
+   "rotation": 90,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Objective-Red",
+   "x": 71.4,
+   "y": 62.9,
+   "rotation": 90,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Survivor Starting Zone",
+   "x": 129.7,
+   "y": 109.5,
+   "rotation": 0,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Objective-Red",
+   "x": 190.9,
+   "y": 20.7,
+   "rotation": 0,
+   "confidence": 0.82
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Objective-Red",
+   "x": 20.5,
+   "y": 190.7,
+   "rotation": 90,
+   "confidence": 0.82
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 256
+  }
+ ]
+}

@@ -59,3 +59,13 @@ helper for the print flow below.
   identical). The old empty-cell placeholders were transparent and are gone.
   `TILE_DIAGRAM_CHIP_PX` in `tileDiagram.ts` is the rounded-up px estimate of
   the same pitch.
+
+- **A mission can print as two sheets** (`MissionPage` renders a second
+  `.mission-page-row` when the map goes on its own page - see the "Map on its
+  own page" section of `legend-sizing.md`). Both are ordinary `.page`s, so the
+  existing `break-after: page` rule gives one sheet each with no special
+  print CSS; verified with `page.pdf()` (3 own-page missions + 1 normal = 7
+  A4 sheets). Nothing in the app numbers or counts pages (no TOC/page
+  numbers), so no other counter needed to change.
+
+- **Extra maps print as one more `.mission-page-row` each** (`ExtraMapPage`, after the mission's text page and optional own-page map), with the same side strip; all are ordinary `.page`s, so `break-after: page` needs no change (verified with `page.pdf()`: text page + 1 extra map = 2 sheets). See `extra-maps.md`.

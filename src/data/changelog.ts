@@ -10,6 +10,20 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.9.0',
+    date: '2026-11-02',
+    changes: [
+      'New Random campaign generator: builds a whole campaign from your collection, mixing official missions from a built-in library of 82 missions with randomly generated ones, from a shareable seed.',
+      'Random missions are built from real tiles with checked zones, doorways and street connections: streets always connect, rooms never touch a street across a tile join, doors sit on printed doorways, spawns on board edges and objectives inside buildings.',
+      'Wizard options: owned expansions, players, number of missions or total time, minutes per mission, difficulty curve, map size up to 5x5, a rectangular/irregular shape slider, cars, doors, abominations, noise tokens, a light campaign story and missions played on separate maps.',
+      'The preview shows a map thumbnail, difficulty score and badges for each mission; you can lock, reroll, switch between library and random, or pick a specific library mission, then replace your campaign or append to it.',
+      'A "How it works" window explains the generator, from the wizard header or the link under "Random campaign...".',
+      'Missions can now have several maps: add, rename, reorder and delete maps with the tabs at the top of the map editor. Each extra map prints on its own page with its own legend.',
+      'A big map can move to its own booklet page (automatic, or forced on/off in the map editor footer).',
+      'Generated mission titles never repeat a word within a campaign and fit the mission and the expansions on the map.',
+    ],
+  },
+  {
     version: '1.8.0',
     date: '2026-10-31',
     changes: [

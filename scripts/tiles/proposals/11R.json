@@ -1,0 +1,245 @@
+{
+ "schemaVersion": 1,
+ "face": "11R",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "medium",
+ "notes": "Revised (rev 2): zones now follow the real mansion walls read from the hi-res art - B is the carpeted top-left room (to x 0.40, y 0.235), D the blue-grey office below it (to x 0.28), F the right-hand blue office (x 0.6-1, y 0.17-0.667), and C is the sandy corridor that wraps from the alcove with the shelves (x 0.28-0.4) up the middle and along the whole top strip (y<0.17) to the right edge. Hall A unchanged (y>0.667). No street/sidewalk on this interior tile; all edges are room. Doorways re-snapped onto the new shared walls; door-5 added (F to the corridor at the top gap). Confidence medium: wall lines read within ~0.01, door gaps eyeballed.",
+ "zones": [
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0, 0],
+    [0.4, 0],
+    [0.4, 0.235],
+    [0, 0.235]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [0.4, 0],
+    [1, 0],
+    [1, 0.17],
+    [0.6, 0.17],
+    [0.6, 0.667],
+    [0.28, 0.667],
+    [0.28, 0.235],
+    [0.4, 0.235]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-F",
+   "kind": "room",
+   "poly": [
+    [0.6, 0.17],
+    [1, 0.17],
+    [1, 0.667],
+    [0.6, 0.667]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-D",
+   "kind": "room",
+   "poly": [
+    [0, 0.235],
+    [0.28, 0.235],
+    [0.28, 0.667],
+    [0, 0.667]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0, 0.667],
+    [1, 0.667],
+    [1, 1],
+    [0, 1]
+   ],
+   "building": "b1"
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.095, 0.235],
+   "b": [0.145, 0.235],
+   "zones": [
+    "room-D",
+    "room-B"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.18, 0.667],
+   "b": [0.13, 0.667],
+   "zones": [
+    "room-D",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.87, 0.667],
+   "b": [0.82, 0.667],
+   "zones": [
+    "room-F",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.55, 0.667],
+   "b": [0.43, 0.667],
+   "zones": [
+    "room-C",
+    "room-A"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-5",
+   "a": [0.795, 0.17],
+   "b": [0.865, 0.17],
+   "zones": [
+    "room-F",
+    "room-C"
+   ],
+   "kind": "interior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0, 0],
+    [0.4, 0],
+    [0.4, 0.235],
+    [0, 0.235],
+    [0, 0]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.4, 0],
+    [1, 0],
+    [1, 0.17],
+    [0.6, 0.17],
+    [0.6, 0.667],
+    [0.28, 0.667],
+    [0.28, 0.235],
+    [0.4, 0.235],
+    [0.4, 0]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [0.6, 0.17],
+    [1, 0.17],
+    [1, 0.667],
+    [0.6, 0.667],
+    [0.6, 0.17]
+   ]
+  },
+  {
+   "id": "wall-4",
+   "pts": [
+    [0, 0.235],
+    [0.28, 0.235],
+    [0.28, 0.667],
+    [0, 0.667],
+    [0, 0.235]
+   ]
+  },
+  {
+   "id": "wall-5",
+   "pts": [
+    [0, 0.667],
+    [1, 0.667],
+    [1, 1],
+    [0, 1],
+    [0, 0.667]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.2, 0.12],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.5, 0.35],
+   "zone": "room-C"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.834, 0.334],
+   "zone": "room-F"
+  },
+  {
+   "id": "objective-4",
+   "kind": "objective",
+   "at": [0.14, 0.45],
+   "zone": "room-D"
+  },
+  {
+   "id": "objective-5",
+   "kind": "objective",
+   "at": [0.5, 0.834],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.55, 0.834],
+   "zone": "room-A"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

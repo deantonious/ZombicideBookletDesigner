@@ -1,0 +1,129 @@
+{
+  "id": "fanmade-16",
+  "source": "fanmade",
+  "code": "Kvm16",
+  "title": "Last Shopping",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "- It was a good idea but it is not going to hold them any more a long time man, it is necessary to move and to leave without dragging too much.\n- Let's get some supplies and head for the airport.\n- No, to the hospital I tell you, we already discussed that\n- Yes, yes... We'll see...",
+  "objectives": [
+    "Take all the objectives.",
+    "Escape!"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- (1), (2) do not place an Exit Zone when setting up (see special rules)."
+    },
+    {
+      "title": "Surprise!",
+      "description": "In this Mission, the Zombies have the initiative. Take an Zombie Spawn Phase Step before the first Survivors' turn."
+    },
+    {
+      "title": "Objectives.",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "This way! No, this way!",
+      "description": "When the last objective is retrieved, the location of the Exit Zone is designated, roll 1 die:\n1-3 (three die faces shown in the book): to the airport (1)\n4-6 (three die faces shown in the book): to the hospital (2)"
+    },
+    {
+      "title": "Police car.",
+      "description": "It cannot be driven.\nWhen Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! Card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Escape!",
+      "description": "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+    },
+    {
+      "title": "It's powerful!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "7R",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    18
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Survivor count not stated.",
+    "The Each-Objective rule has no bold lead-in in the book; titled 'Objectives.' by me.",
+    "Die faces: rendered as 1-3 airport / 4-6 hospital from the dice icons (three faces each).",
+    "Exit icons numbered (1)/(2) on the map (left=airport(1), right=hospital(2)).",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

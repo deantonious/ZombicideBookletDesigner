@@ -1,0 +1,82 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-36",
+ "title": "Zombies Ate My Turkey!",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.61; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128,
+   "y": 128.2,
+   "rotation": 0,
+   "confidence": 0.98
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 128,
+   "y": 10.4,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 246.1,
+   "y": 128.2,
+   "rotation": 90,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Red",
+   "x": 64,
+   "y": 132.3,
+   "rotation": 90,
+   "confidence": 0.94
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 256
+  }
+ ]
+}

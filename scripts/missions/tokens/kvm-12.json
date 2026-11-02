@@ -1,0 +1,279 @@
+[
+ {
+  "tokenName": "Door-Open-Red",
+  "x": 192.6,
+  "y": 220.9,
+  "rotation": 180,
+  "score": 0.894,
+  "board": 0,
+  "sizePx": [
+   36,
+   33
+  ],
+  "scaleRel": 0.6,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.505,
+   "fy": 0.725,
+   "row": 2,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 377.5,
+  "y": 144.1,
+  "rotation": 270,
+  "score": 0.887,
+  "board": 0,
+  "sizePx": [
+   32,
+   63
+  ],
+  "scaleRel": 0.67,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.875,
+   "fy": 0.949,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 135.3,
+  "y": 367.3,
+  "rotation": 270,
+  "score": 0.881,
+  "board": 0,
+  "sizePx": [
+   32,
+   64
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.13,
+   "fy": 0.057,
+   "row": 0,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 194.6,
+  "y": 191.6,
+  "rotation": 0,
+  "score": 0.881,
+  "board": 0,
+  "sizePx": [
+   52,
+   53
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.521,
+   "fy": 0.497,
+   "row": 1,
+   "col": 1,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Exit",
+  "x": 370.8,
+  "y": 248.9,
+  "rotation": 0,
+  "score": 0.869,
+  "board": 0,
+  "sizePx": [
+   63,
+   31
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.056,
+   "fy": 0.897,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Door-Open-Red",
+  "x": 194.0,
+  "y": 163.4,
+  "rotation": 0,
+  "score": 0.863,
+  "board": 0,
+  "sizePx": [
+   35,
+   32
+  ],
+  "scaleRel": 0.6,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.516,
+   "fy": 0.276,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 6.9,
+  "y": 237.9,
+  "rotation": 90,
+  "score": 0.842,
+  "board": 0,
+  "sizePx": [
+   32,
+   63
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "7R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.859,
+   "fy": 0.946,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 243.0,
+  "y": 376.9,
+  "rotation": 0,
+  "score": 0.812,
+  "board": 0,
+  "sizePx": [
+   62,
+   31
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.056,
+   "fy": 0.898,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 14.8,
+  "y": 134.3,
+  "rotation": 0,
+  "score": 0.774,
+  "board": 0,
+  "sizePx": [
+   67,
+   33
+  ],
+  "scaleRel": 0.72,
+  "tile": {
+   "tileName": "7R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.049,
+   "fy": 0.884,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 144.7,
+  "y": 6.7,
+  "rotation": 0,
+  "score": 0.769,
+  "board": 0,
+  "sizePx": [
+   62,
+   31
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "8R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.948,
+   "fy": 0.13,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ }
+]

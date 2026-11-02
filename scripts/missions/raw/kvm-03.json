@@ -1,0 +1,169 @@
+{
+  "id": "kvm-03",
+  "source": "kvm",
+  "code": "KVM3",
+  "title": "GPS",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 4
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [],
+  "intro": "Uh... I don't remember passing by here. Let's go around again to see. .\n..\n- The red light there which flashes is what?\n- The gasoline id... There is no more gasoline we are going to fall in breakdown.",
+  "objectives": [
+    "Fill up with gas",
+    "Find your way back",
+    "Leaving the district"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the blue Objective randomly among the Red Objectives,\nPlace the green Objective randomly among the Red Objectives, facedown.\nThis mission is an adaptation of one of my missions originally written for the original version of the game."
+    },
+    {
+      "title": "Out ofgas....",
+      "description": "The Pimpmobile is immobilized and cannot be driven.\n- A Survivor in the area of the Pimpmobile, empty of any Zombies, can discard the blue Objective for free to fill up the car's tank. The Pimpmobile can now be driven normally."
+    },
+    {
+      "title": "Fill up with gas",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it.\n- Red Objective: \"Uh... no, nothing here...\"\n- Blue Objective: \"A can of gasoline, cool\". Keep this counter next to the Survivor's inventory."
+    },
+    {
+      "title": "Find your way back",
+      "description": "Each Objective located in the street gives 5 Adrenaline Points to the Survivor who takes it.\n- Red Objective: \"Uh... here, no, nothing...\"\n- Green Objective: \"It looks like it's over here, right?\" Place the Exit Zone in the objective area."
+    },
+    {
+      "title": "Leaving the district",
+      "description": "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it.\n- one of the survivors must leave the set driving the PimpMobile."
+    },
+    {
+      "title": "Oh, oh, oh!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.719,
+      "confidence": 0.78,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.753,
+      "confidence": 0.66,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.79,
+      "confidence": 0.736,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.732,
+      "confidence": 0.656,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.723,
+      "confidence": 0.851,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.784,
+      "confidence": 0.725,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm03 - GPS _English.pdf",
+  "warnings": [],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        152.0,
+        544.9,
+        534.7,
+        800.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        151.7,
+        543.8,
+        535.7,
+        801.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        1.2,
+        594.2,
+        146.4,
+        752.2
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        106.2,
+        405.4,
+        212.0,
+        520.2
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "5R",
+    "6R",
+    "7R",
+    "8R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    152.0,
+    544.9,
+    534.7,
+    800.0
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.75,
+    "inset": 0.0
+  }
+}

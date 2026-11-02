@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-46",
+ "title": "Apocalypse Kickoff",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "AI pass (phase 4): looked at work/wm-46/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nAll six tiles agree (28V 90, 26V 270, 25V 90, 27V 270, 23V 0, 7R 270). 23V scored lowest (0.34) because of the tokens on it; the best alternatives are far lower (0.23). Layout unchanged (the importer rotated the diagram ccw to match the map).",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "28V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "26V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-3",
+   "tileName": "25V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "27V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-5",
+   "tileName": "23V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 0
+  },
+  {
+   "id": "tile-6",
+   "tileName": "7R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 128.4,
+   "y": 371.4,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Exit",
+   "x": 54,
+   "y": 16.6,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128.3,
+   "y": 267.9,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 11.7,
+   "y": 274.2,
+   "rotation": 270,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Objective-Red",
+   "x": 205.5,
+   "y": 85.1,
+   "rotation": 180,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Objective-Red",
+   "x": 55.2,
+   "y": 307.4,
+   "rotation": 270,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-Blue",
+   "x": 244,
+   "y": 16.3,
+   "rotation": 90,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Red",
+   "x": 243.7,
+   "y": 79.5,
+   "rotation": 90,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Objective-Red",
+   "x": 202.6,
+   "y": 329.3,
+   "rotation": 270,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Objective-Red",
+   "x": 207.9,
+   "y": 236.3,
+   "rotation": 180,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Objective-Red",
+   "x": 74.9,
+   "y": 113.8,
+   "rotation": 270,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Objective-Red",
+   "x": 42.6,
+   "y": 145.4,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Objective-Red",
+   "x": 174.3,
+   "y": 149.5,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Pimweapon Crate",
+   "x": 12.1,
+   "y": 162.7,
+   "rotation": 90,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-15",
+   "tokenName": "Pimweapon Crate",
+   "x": 193.6,
+   "y": 107.2,
+   "rotation": 180,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-16",
+   "tokenName": "Pimweapon Crate",
+   "x": 240.1,
+   "y": 244.3,
+   "rotation": 0,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-17",
+   "tokenName": "Pimweapon Crate",
+   "x": 12.8,
+   "y": 8.9,
+   "rotation": 180,
+   "confidence": 0.83
+  },
+  {
+   "id": "token-18",
+   "tokenName": "Pimweapon Crate",
+   "x": 199.9,
+   "y": 304.7,
+   "rotation": 0,
+   "confidence": 0.83
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

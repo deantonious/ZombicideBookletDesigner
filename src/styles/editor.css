@@ -1655,3 +1655,167 @@ textarea::placeholder {
     gap: 4px;
 }
 
+
+/* Map-page select in MapEditModal's footer (MapOwnPageSelect). */
+.map-own-page-select {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.map-own-page-select select {
+    font-size: 10pt;
+}
+
+/* Map tabs above the map editor canvas (MapTabs / extra-maps.md). A real tab
+   strip: the active tab is white like the panel below and sits over the strip's
+   bottom rule (margin-bottom: -2px, no bottom border) so the two read as one
+   surface; inactive tabs are muted grey. Same Overpass-caps look as the tile
+   picker tabs, with the app's yellow as the active accent. The tab list scrolls
+   sideways when there are many maps; the "+" tab stays pinned after it. */
+.map-tabs {
+    display: flex;
+    align-items: flex-end;
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 8px 12px 0;
+    background: #ececec;
+    border-bottom: 2px solid #000;
+}
+
+.map-tabs-scroll {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    /* The 2px of the strip's rule the active tab overlaps must stay inside the scroller's box. */
+    padding-bottom: 2px;
+    margin-bottom: -2px;
+}
+
+.map-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    max-width: 18em;
+    border: 1px solid #000;
+    border-bottom: 2px solid #000;
+    background: #d9d9d9;
+    color: #666;
+    font-family: 'Overpass';
+    font-size: 10pt;
+    text-transform: uppercase;
+    font-variation-settings: 'wght' 900;
+}
+
+.map-tab:not(.active):hover {
+    background: #f3f3f3;
+    color: #000;
+}
+
+.map-tab.active {
+    background: #fff;
+    color: #000;
+    border-top: 4px solid #fecc00;
+    border-bottom-color: #fff;
+    margin-bottom: -2px;
+    padding-bottom: 2px;
+}
+
+.map-tab.dragging {
+    opacity: 0.45;
+}
+
+.map-tab.drop-target {
+    box-shadow: inset 4px 0 0 #fecc00;
+}
+
+.map-tab-label {
+    font: inherit;
+    text-transform: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 8px 14px;
+    min-width: 3em;
+    max-width: 16em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.map-tab.active .map-tab-label {
+    cursor: default;
+}
+
+.map-tab-label:focus-visible,
+.map-tab-icon:focus-visible,
+.map-tab-add:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: -4px;
+}
+
+.map-tab-icon {
+    font: inherit;
+    font-size: 10pt;
+    line-height: 1;
+    color: #888;
+    background: transparent;
+    border: 0;
+    padding: 4px 5px;
+    margin-right: 2px;
+    cursor: pointer;
+}
+
+.map-tab-icon:hover {
+    color: #000;
+}
+
+.map-tab-close {
+    font-size: 12pt;
+    margin-left: -4px;
+}
+
+.map-tab-close:hover {
+    color: #be1e2d;
+}
+
+.map-tab-input {
+    font: inherit;
+    text-transform: inherit;
+    color: #000;
+    margin: 3px 6px;
+    padding: 2px 4px;
+    border: 1px solid #000;
+    background: #fffbe0;
+    min-width: 5em;
+    max-width: 14em;
+}
+
+.map-tab-add {
+    flex: 0 0 auto;
+    margin-left: 3px;
+    border: 1px dashed #000;
+    border-bottom: 2px solid #000;
+    background: transparent;
+    color: #444;
+    font-family: 'Overpass';
+    font-size: 12pt;
+    font-variation-settings: 'wght' 900;
+    line-height: 1;
+    padding: 5px 12px 4px;
+    cursor: pointer;
+}
+
+.map-tab-add:hover {
+    background: #fecc00;
+    color: #000;
+    border-style: solid;
+}

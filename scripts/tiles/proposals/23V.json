@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "face": "23V",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "medium",
+ "notes": "Garden park x 0-0.7, y 0.3-0.7 (open; it runs into the left tile edge) ringed by a kerb; the street includes the sidewalk strips outside the kerb: top (y 0-0.3), bottom (y 0.7-1) and right (x 0.7-1). Revision 2: zones traced from the art with street zones extending to the building outer walls (sidewalks and kerbs are street); doorways placed on the shared zone boundaries; edge connectors and anchors re-derived from the new zones (anchors machine-placed at zone interiors).",
+ "zones": [
+  {
+   "id": "s-top",
+   "kind": "street",
+   "poly": [
+    [1.0, 0.3],
+    [1.0, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.3]
+   ]
+  },
+  {
+   "id": "s-bottom",
+   "kind": "street",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.7],
+    [0.0, 0.7],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "o-park",
+   "kind": "open",
+   "poly": [
+    [0.0, 0.3],
+    [0.0, 0.7],
+    [0.7, 0.7],
+    [0.7, 0.3]
+   ]
+  },
+  {
+   "id": "s-right",
+   "kind": "street",
+   "poly": [
+    [0.7, 0.3],
+    [0.7, 0.7],
+    [1.0, 0.7],
+    [1.0, 0.3]
+   ]
+  }
+ ],
+ "doorways": [],
+ "walls": [],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.5, 0.0],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [1.0, 0.5],
+   "zone": "s-right"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.5, 1.0],
+   "zone": "s-bottom"
+  },
+  {
+   "id": "street-mouth-4",
+   "kind": "street-mouth",
+   "at": [0.0, 0.151],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-mouth-5",
+   "kind": "street-mouth",
+   "at": [0.0, 0.849],
+   "zone": "s-bottom"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.97, 0.03],
+   "zone": "s-top"
+  },
+  {
+   "id": "street-corner-3",
+   "kind": "street-corner",
+   "at": [0.97, 0.97],
+   "zone": "s-bottom"
+  },
+  {
+   "id": "street-corner-4",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-bottom"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.85, 0.85],
+   "zone": "s-bottom"
+  },
+  {
+   "id": "car-1",
+   "kind": "car",
+   "at": [0.5, 0.12],
+   "zone": "s-top",
+   "rotation": 90
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.302,
+    "kind": "street"
+   },
+   {
+    "from": 0.302,
+    "to": 0.698,
+    "kind": "open"
+   },
+   {
+    "from": 0.698,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

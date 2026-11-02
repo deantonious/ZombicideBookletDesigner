@@ -1,0 +1,131 @@
+{
+  "id": "wm-05",
+  "source": "wm",
+  "code": "WM5",
+  "title": "Ned, an Origin Story",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 1,
+    "max": 1
+  },
+  "survivorNames": [
+    "Ned"
+  ],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Ned lost the keys to his bunker. After spending a lot of time trying to find them, he received a mysterious note: “ I found a large set of keys. If you are the owner, come find me! ”",
+  "objectives": [
+    "Get your keys. Take the Green Objective.",
+    "And out of here! Reach the Exit Zone with Ned and another Survivor. They may escape through this Zone at the end of their Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the Blue and the Green Objectives randomly among the Red Objectives, facedown.\n- Pick a random Survivor ID Card (except Ned’s, obviously). The indicated Survivor is placed in the Survivor Starting Zone. They are now a Companion, and Ned becomes their Leader.\n- Some rooms are isolated by doors. They are considered to be separate buildings for Zombie spawning purposes only."
+    },
+    {
+      "title": "Unlocked doors",
+      "description": "Doors can be opened without any door-opening equipment."
+    },
+    {
+      "title": "Looking around",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it. The Survivor taking the Green Objective can also reorganize their inventory, for free."
+    },
+    {
+      "title": "A friendly face",
+      "description": "Taking the Blue Objective adds a new Survivor to the game. Take the Survivor that was set apart during Setup and place their miniature in the Zone. From now on, the player controls both Survivors. The new Survivor starts with no Equipment. Ned can do a Trade Action for free when the Blue Objective is taken. The additional Survivor always plays after Ned."
+    },
+    {
+      "title": "Sweet loot",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.476,
+      "confidence": 0.718,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.813,
+      "confidence": 0.73,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.514,
+      "confidence": 0.887,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.737,
+      "confidence": 0.802,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM5-Ned-An-Origin-Story.pdf",
+  "warnings": [],
+  "objectivesPreamble": "This is a solo Mission, played with Ned. Accomplish the objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.0,
+        432.7,
+        331.0,
+        734.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        30.1,
+        433.3,
+        329.9,
+        733.4
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "3V",
+    "4V",
+    "5V",
+    "6V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.0,
+    432.7,
+    331.0,
+    734.0
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.635,
+    "inset": 0.007
+  }
+}

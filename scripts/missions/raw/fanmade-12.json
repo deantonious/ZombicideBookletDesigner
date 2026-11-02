@@ -1,0 +1,100 @@
+{
+  "id": "fanmade-12",
+  "source": "fanmade",
+  "code": "Kvm12",
+  "title": "the crossroad",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "\"I will leave obvious traces of my passage so that you can find me and follow my track\", such was his message. He necessarily left traces by here, we move! It is necessary to find him without too much delay, the night arrives, and them too!",
+  "objectives": [
+    "Equip yourself and follow the tracks: Take all the objectives.",
+    "Leave the district without delay: Before nightfall (see special rules), leave the district with all Survivors."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- (1) Empty house: do not place any objective or Pimpweapon Crate in 9R.\n- place the Green Objectives randomly among the Red Objectives, facedown.\n- (2) do not place an Exit Zone when setting up."
+    },
+    {
+      "title": "Surprise!",
+      "description": "In this Mission, the Zombies have the initiative. Take an Zombie Spawn Phase Step before the first Survivors' turn."
+    },
+    {
+      "title": "It's over here!",
+      "description": "When the green objective is taken: place the Exit (in the indicated location) on the Tile where the objective was taken."
+    },
+    {
+      "title": "At night I die...",
+      "description": "when the Zombie deck* is exhausted it is not reshuffled, if you have to draw a card from the Zombie deck and it is exhausted: the game is lost.\n* (Note: for \"testers\": a deck of about 40 cards is recommended for the race against time to be effective/interesting in this mission)"
+    },
+    {
+      "title": "It passed by here, it will pass by there again...",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "Leaving the district.",
+      "description": "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+    },
+    {
+      "title": "Oh Oh!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "7R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    14
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Cross-shaped 3x3 layout (corners empty). Survivor count not stated.",
+    "Book note: this mission has a version for Z. Fantasy: \"KvmBP56 - At the Crossroads\".",
+    "Setup bullets are marked with numbered map icons (1)/(2) in the book; icons rendered here as (1)/(2).",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

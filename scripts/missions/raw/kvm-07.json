@@ -1,0 +1,194 @@
+{
+  "id": "kvm-07",
+  "source": "kvm",
+  "code": "KVM7",
+  "title": "The Gym",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [],
+  "intro": "Oh yes, it is! Here, it is not the small gym with two lost bikes and a treadmill...\nWe move forward in groups guys, we get all the equipment that can be used and we return to the camp quickly...\nWhat is this thing?\nWarning!",
+  "objectives": [
+    "Get supplies (take all the Objectives)",
+    "Run away!"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the indicated Zombies."
+    },
+    {
+      "title": "Cardio Training",
+      "description": ". In this mission Runners get 1 extra Action for each activation(for a total of 3)"
+    },
+    {
+      "title": "Weight bench",
+      "description": "In this mission Fatties ) inflict 2 Wounds."
+    },
+    {
+      "title": "Sunday Sportsmen",
+      "description": "Walkers have no special rules."
+    },
+    {
+      "title": "Supply",
+      "description": "Each Objective gives 5 Adrenaline points to the Survivor who takes it. Keep this counter on the Survivor's Identity Card. It does not take up any space in the Inventory.\nDuring your Activation you may discard an Objective (! Only one per Activation) to gain 1 additional Action."
+    },
+    {
+      "title": "Run away!",
+      "description": "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+    },
+    {
+      "title": "Police Car",
+      "description": "it can be driven.\n- When Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Good Stuff !",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free.\n(Balèze"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "4R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.713,
+      "confidence": 0.638,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.63,
+      "confidence": 0.852,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.571,
+      "confidence": 0.828,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2R",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.631,
+      "confidence": 0.684,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.821,
+      "confidence": 0.774,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.699,
+      "confidence": 0.849,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.679,
+      "confidence": 0.81,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 3,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.711,
+      "confidence": 0.7,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 4,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.839,
+      "confidence": 0.743,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm07 - The Gym.pdf",
+  "warnings": [],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        22.2,
+        470.4,
+        546.5,
+        784.9
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        126.7,
+        574.8,
+        442.6,
+        785.5
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        22.0,
+        305.3,
+        547.2,
+        785.5
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3R",
+    "4R",
+    "5V",
+    "6R",
+    "7V",
+    "8V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    22.2,
+    470.4,
+    546.5,
+    784.9
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 5,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.699,
+    "inset": 0.0
+  }
+}

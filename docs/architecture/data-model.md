@@ -35,3 +35,7 @@ in `exampleCampaign.test.ts` do, but only over whole-cell example data).
 `MapState.sectors?` (painted sector regions, world-px rects) was added later
 and is optional - always read as `map.sectors ?? []`, no schema bump, old
 imports without it still load. See `sectors.md`.
+
+`Mission.layout.mapOwnPage?` (`'auto'|'on'|'off'`) was added later - read as `layout.mapOwnPage ?? 'auto'`, no schema bump. See `legend-sizing.md`.
+
+`Mission.extraMaps?: ExtraMap[]` (further maps, each `{ id, label, map: MapState }`) and `Mission.mapLabel?` (the main map's caption) were added later - read via `missionExtraMaps(mission)` (`src/data/extraMaps.ts`), no schema bump, absent in single-map missions and old imports. Old saves may carry a legacy `kind` on extra maps; it is ignored. See `extra-maps.md`.

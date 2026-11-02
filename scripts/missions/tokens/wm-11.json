@@ -1,0 +1,142 @@
+[
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 127.6,
+  "y": 373.7,
+  "rotation": 180,
+  "score": 0.96,
+  "board": 0,
+  "sizePx": [
+   96,
+   49
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "4R",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.919,
+   "fy": 0.003,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 242.3,
+  "y": 179.4,
+  "rotation": 0,
+  "score": 0.958,
+  "board": 0,
+  "sizePx": [
+   73,
+   75
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.893,
+   "fy": 0.402,
+   "row": 1,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 247.0,
+  "y": 208.1,
+  "rotation": 90,
+  "score": 0.942,
+  "board": 0,
+  "sizePx": [
+   44,
+   86
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.93,
+   "fy": 0.626,
+   "row": 1,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 246.6,
+  "y": 128.6,
+  "rotation": 90,
+  "score": 0.937,
+  "board": 0,
+  "sizePx": [
+   44,
+   86
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.927,
+   "fy": 0.005,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 8.6,
+  "y": 127.9,
+  "rotation": 270,
+  "score": 0.931,
+  "board": 0,
+  "sizePx": [
+   44,
+   86
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "3R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.067,
+   "fy": 0.999,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ }
+]

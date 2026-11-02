@@ -1,0 +1,124 @@
+{
+  "id": "wm-20",
+  "source": "wm",
+  "code": "WM20",
+  "title": "A New Dawn – Part II",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 2,
+    "max": 2
+  },
+  "survivorNames": [],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Dear Diary,\nI’m not alone anymore... It feels kinda weird, actually. Being an introvert, avoiding people my entire life, now I have a new challenge: two strangers, almost as hungry and worried as me. However, one of them is rather annoying, talking constantly about nothing, and struck with bad luck wherever we go. His name is Rod. He pretends to belong to a group of organized survivors that call themselves “The Locust, ” and he wants to take us to join up with. But first, he has to finish his mission: getting a map from inside a vault located in the Locust’s previous shelter. They lost many people there and many zombies are around.\nI’m a bit skeptical... but haven’t I always been? Perhaps this is a good time for me to make my dreams come true.",
+  "objectives": [
+    "Take the Blue Objective.",
+    "Reach the Exit with all Survivors and Companions. Any Survivor and Companion may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Blue Objective randomly among the Red Objectives, facedown.\n- The Survivors get the following Starting Equipment: 1 Fire Axe, 1 Baseball Bat, and 2 Pistols. Distribute them as desired.\n- A Survivor of the player’s choice is the Leader of Rod, a random Companion, for this Mission. Place Rod in his Leader’s Zone during Setup."
+    },
+    {
+      "title": "Rod’s karma",
+      "description": "Indoor Spawn Zones are only active when there is at least 1 Survivor in the building. If Rod is inside as well, spawn 1 Danger Level higher (max: Red)."
+    },
+    {
+      "title": "Green door",
+      "description": "The Green Door is blocked and cannot be opened."
+    },
+    {
+      "title": "Closed rooms",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "Finding the vault and the map!",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it. The Blue Objective can only be taken if Rod is in the same Zone. Leave the Blue Objective revealed if it was found without Rod. No AP is gained, and another Action will be required to take it."
+    },
+    {
+      "title": "The horde is growing",
+      "description": "The Blue Spawn Zone becomes active as soon as the Blue Objective is taken."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.328,
+      "confidence": 0.77,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.526,
+      "confidence": 0.809,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.515,
+      "confidence": 0.753,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.333,
+      "confidence": 0.587,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM20-A-New-Dawn-Pt2.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Do you know the way? Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        308.4,
+        459.6,
+        554.6,
+        705.8
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "5R",
+    "6V",
+    "7V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    308.4,
+    459.6,
+    554.6,
+    705.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.426,
+    "inset": 0.0
+  }
+}

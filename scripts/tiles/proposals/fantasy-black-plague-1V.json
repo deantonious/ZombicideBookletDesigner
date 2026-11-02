@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "face": "fantasy-black-plague-1V",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Black Plague 1V: one large flagged hall x 0.345-1 over the full height, open cobbled street strip on the left with two stalls (street furniture). The hall door on the left wall is a guess. Revision 1 (first seed): zones traced from the in-app 550px art (contrast-enhanced) and clipped against each other so they tile the tile; doorways sit on shared zone boundaries; walls are the room outlines; edge connectors and anchors derived from the zones (machine-placed inside zones; spawn/exit are candidates next to street mouths).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [0.345, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.345, 0.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "s-left",
+   "kind": "street",
+   "poly": [
+    [0.0, 1.0],
+    [0.345, 1.0],
+    [0.345, 0.0],
+    [0.0, 0.0]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.345, 0.46],
+   "b": [0.345, 0.54],
+   "zones": [
+    "room-A",
+    "s-left"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [0.345, 1.0],
+    [1.0, 1.0],
+    [1.0, 0.0],
+    [0.345, 0.0],
+    [0.345, 1.0]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "street-mouth-1",
+   "kind": "street-mouth",
+   "at": [0.171, 0.0],
+   "zone": "s-left"
+  },
+  {
+   "id": "spawn-1",
+   "kind": "spawn",
+   "at": [0.171, 0.05],
+   "zone": "s-left"
+  },
+  {
+   "id": "exit-1",
+   "kind": "exit",
+   "at": [0.251, 0.05],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-2",
+   "kind": "street-mouth",
+   "at": [0.171, 1.0],
+   "zone": "s-left"
+  },
+  {
+   "id": "spawn-2",
+   "kind": "spawn",
+   "at": [0.171, 0.95],
+   "zone": "s-left"
+  },
+  {
+   "id": "exit-2",
+   "kind": "exit",
+   "at": [0.251, 0.95],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-mouth-3",
+   "kind": "street-mouth",
+   "at": [0.0, 0.5],
+   "zone": "s-left"
+  },
+  {
+   "id": "spawn-3",
+   "kind": "spawn",
+   "at": [0.05, 0.5],
+   "zone": "s-left"
+  },
+  {
+   "id": "exit-3",
+   "kind": "exit",
+   "at": [0.05, 0.58],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-1",
+   "kind": "street-corner",
+   "at": [0.03, 0.03],
+   "zone": "s-left"
+  },
+  {
+   "id": "street-corner-2",
+   "kind": "street-corner",
+   "at": [0.03, 0.97],
+   "zone": "s-left"
+  },
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.672, 0.672],
+   "zone": "room-A"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.631, 0.287],
+   "zone": "room-A"
+  },
+  {
+   "id": "start-1",
+   "kind": "start",
+   "at": [0.172, 0.828],
+   "zone": "s-left"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.342,
+    "kind": "street"
+   },
+   {
+    "from": 0.342,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.342,
+    "kind": "street"
+   },
+   {
+    "from": 0.342,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "street"
+   }
+  ]
+ }
+}

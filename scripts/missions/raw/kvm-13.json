@@ -1,0 +1,161 @@
+{
+  "id": "kvm-13",
+  "source": "kvm",
+  "code": "KVM13",
+  "title": "Black Friday",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 50,
+  "durationMax": 50,
+  "materials": [],
+  "intro": "-Funny coincidence, we just happen to come across this store on Black Friday.\n- Jack, I believe that it was the day before yesterday the black Fr...\n- You think so? On my calendar that I (try to) keep up to date it falls today...\n- Hey Guys! I think someone took advantage of the event before us, there's nothing left here, the cleaning has already been done, and well done.",
+  "objectives": [
+    "get supplies: take all the objectives.",
+    "Leaving the area: Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- place the doors open as shown."
+    },
+    {
+      "title": "There's movement here!",
+      "description": "Draw a card from the Invasion deck for each Area marked with a"
+    },
+    {
+      "title": "Someone's been here before ...",
+      "description": "in this mission Survivors cannot perform a Search Action.\n(Note: “Scavenger” skill does not override this special rule: Searching Street Zone is not possible with this skill / The effects of “Hold your nose” skill are not affected and continue to apply)."
+    },
+    {
+      "title": "There must be a package of cookies left somewhere...",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it, then the Survivor can perform a free Search Action."
+    },
+    {
+      "title": "Who left this lying around?!",
+      "description": "When a Survivor takes a Pimp Weapon Box, roll one die:\n- on a result of 1: discard the Pimpweapons crate, the Survivor may reorganize their Inventory for free.\n- On a result of 2 or more: The Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.729,
+      "confidence": 0.658,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.747,
+      "confidence": 0.731,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.786,
+      "confidence": 0.707,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.71,
+      "confidence": 0.817,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.682,
+      "confidence": 0.814,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.747,
+      "confidence": 0.831,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm13 - Black Friday EN.pdf",
+  "warnings": [],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        152.5,
+        544.9,
+        535.2,
+        800.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        152.2,
+        543.8,
+        536.2,
+        801.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        152.2,
+        244.0,
+        540.1,
+        801.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        23.4,
+        574.9,
+        144.5,
+        786.6
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "5R",
+    "6R",
+    "7V",
+    "8V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    152.5,
+    544.9,
+    535.2,
+    800.0
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.733,
+    "inset": 0.0
+  }
+}

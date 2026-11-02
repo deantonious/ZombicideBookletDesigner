@@ -1,0 +1,155 @@
+{
+  "id": "wm-50",
+  "source": "wm",
+  "code": "WM50",
+  "title": "The Squid Trials",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Squid Game Zombicide Expansion"
+  ],
+  "intro": "The outbreak changed the world, but some people never stopped playing games.\nRumors of a secure base led the survivors to a strange compound where masked guards still enforce their twisted rules. The only way out is through a series of deadly challenges overseen by four Squid Game Soldiers. Victory is not required, but failure comes at a painful cost.\nFace the guards, survive their games, and make it out... alive. In this game, losing hurts... but staying is even worse.",
+  "objectives": [
+    "Trying all Trials. Find the White Objective.",
+    "Get Out. Reach the Exit with all Survivors. A Survivor may escape through this Zone at the end their Turn as long as there are no Enemies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "– Place The Doll in the Green Light position.\n– Place 4 Worker Guards.\n– Shuffle the White Objective randomly among the 5 Red Objectives, facedown."
+    },
+    {
+      "title": "Locked",
+      "description": "The White Doors cannot be opened. Only when the White Objective is taken, the White Doors can then be opened."
+    },
+    {
+      "title": "They are not here!",
+      "description": "Red Objectives give 5 AP to ALL Survivors when taken."
+    },
+    {
+      "title": "The Last Ones",
+      "description": "The White Spawn Zone is inactive and becomes active as soon as any door connecting to Tiles 5V and 8V is opened."
+    },
+    {
+      "title": "Squid Trial",
+      "description": "The White Objective gives 5 AP to the Survivor who takes it. Then:\n– Roll 3 dice. You may reroll any number of dice up to 2 times for free. Before each reroll, set aside any dice you wish to keep and reroll the rest. You may perform an additional reroll by discarding 2 Equipment cards. This can be done any number of times, as long as you have enough cards to discard.\n– Sum the results. If two or three dice are equal, multiply the equal values before the sum.\nEg.: [2] [5] [5]: 2 + (5x5) = 27 (the pair of 5s is worth 25 instead of 10).\n– To win, the final total must be 18 or more.\nIf they lose, spawn a Soldier in this Zone and the Survivor suffers 1 wound.\nSurvivor Starting Zone"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "8V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.642,
+      "confidence": 0.681,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "36V",
+      "gridX": 1,
+      "gridY": 0,
+      "unknownTile": true
+    },
+    {
+      "tileName": "37R",
+      "gridX": 2,
+      "gridY": 0,
+      "unknownTile": true
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.394,
+      "confidence": 0.653,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "38V",
+      "gridX": 1,
+      "gridY": 1,
+      "unknownTile": true
+    },
+    {
+      "tileName": "39V",
+      "gridX": 2,
+      "gridY": 1,
+      "unknownTile": true
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\WM50-The-Squid-Trials-2.pdf",
+  "warnings": [
+    "diagram tiles ['36V', '37R', '38V', '39V', '5V', '8V'] differ from 'Tiles needed' ['36V', '37R', '38V', '39R', '5V', '8V'] (diagram is used)"
+  ],
+  "credits": [
+    "Design and Development: Toi VON GLEHN"
+  ],
+  "objectivesPreamble": "Squid Trial. Accomplish the Objectives in this order to win the game:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        44.0,
+        320.6,
+        555.5,
+        662.1
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        44.7,
+        321.3,
+        554.8,
+        661.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        350.9,
+        339.0,
+        618.5,
+        822.4
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "5V",
+    "8V",
+    "36V",
+    "37R",
+    "38V",
+    "39R"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    44.0,
+    320.6,
+    555.5,
+    662.1
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.518,
+    "inset": 0.0
+  }
+}

@@ -1,0 +1,104 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-11",
+ "title": "A Stupid Trick",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.65; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "3R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "2R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-3",
+   "tileName": "6R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "4R",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 90
+  },
+  {
+   "id": "tile-6",
+   "tileName": "7V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 127.6,
+   "y": 373.7,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 242.3,
+   "y": 179.4,
+   "rotation": 0,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Exit",
+   "x": 247,
+   "y": 208.1,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 246.6,
+   "y": 128.6,
+   "rotation": 90,
+   "confidence": 0.94
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Red",
+   "x": 8.6,
+   "y": 127.9,
+   "rotation": 270,
+   "confidence": 0.93
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

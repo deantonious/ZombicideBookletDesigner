@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "face": "aotd-base-6R",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Attack of the Dead tile (in-app art). Casino complex without a street: open paved corner top-left (x 0-0.3, y 0-0.31, open ground behind a low wall), a card-table room A top right (x 0.3-1, y 0-0.31), the red table room B (x 0-0.3, y 0.31-1) and the big lobby C (x 0.3-1, y 0.31-1). Doorways guessed. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [1.0, 0.31],
+    [1.0, 0.0],
+    [0.3, 0.0],
+    [0.3, 0.31]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [0.0, 1.0],
+    [0.3, 1.0],
+    [0.3, 0.31],
+    [0.0, 0.31]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [1.0, 1.0],
+    [1.0, 0.31],
+    [0.3, 0.31],
+    [0.3, 1.0]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "plaza",
+   "kind": "open",
+   "poly": [
+    [0.3, 0.31],
+    [0.3, 0.0],
+    [0.0, 0.0],
+    [0.0, 0.31]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [0.47, 0.31],
+   "b": [0.63, 0.31],
+   "zones": [
+    "room-A",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [0.3, 0.5],
+   "b": [0.3, 0.4],
+   "zones": [
+    "room-B",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [0.2, 0.31],
+   "b": [0.1, 0.31],
+   "zones": [
+    "room-B",
+    "plaza"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-4",
+   "a": [0.3, 0.1],
+   "b": [0.3, 0.2],
+   "zones": [
+    "room-A",
+    "plaza"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [1.0, 0.31],
+    [1.0, 0.0],
+    [0.3, 0.0],
+    [0.3, 0.31],
+    [1.0, 0.31]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [0.0, 1.0],
+    [0.3, 1.0],
+    [0.3, 0.31],
+    [0.0, 0.31],
+    [0.0, 1.0]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [1.0, 1.0],
+    [1.0, 0.31],
+    [0.3, 0.31],
+    [0.3, 1.0],
+    [1.0, 1.0]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [0.455, 0.155],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [0.15, 0.85],
+   "zone": "room-B"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [0.655, 0.655],
+   "zone": "room-C"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [0.463, 0.473],
+   "zone": "room-C"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.298,
+    "kind": "open"
+   },
+   {
+    "from": 0.298,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "room"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.308,
+    "kind": "open"
+   },
+   {
+    "from": 0.308,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "missionId": "kvm-01",
+ "title": "John Doe",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.9; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "8R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "6R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-4",
+   "tileName": "1R",
+   "gridX": 3,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-5",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-6",
+   "tileName": "3R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-7",
+   "tileName": "2R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-8",
+   "tileName": "5R",
+   "gridX": 3,
+   "gridY": 1,
+   "rotation": 270
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Car-PoliceCar",
+   "x": 396.1,
+   "y": 63.1,
+   "rotation": 0,
+   "scale": 0.48,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Exit",
+   "x": 260.5,
+   "y": 247.7,
+   "rotation": 0,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 126.7,
+   "y": 7.5,
+   "rotation": 0,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Survivor Starting Zone",
+   "x": 12.6,
+   "y": 122.7,
+   "rotation": 0,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Blue",
+   "x": 127.9,
+   "y": 247.7,
+   "rotation": 0,
+   "confidence": 0.83
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 505.1,
+   "y": 127.2,
+   "rotation": 270,
+   "confidence": 0.83
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 512,
+   "h": 256
+  }
+ ]
+}

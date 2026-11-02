@@ -1,0 +1,209 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-52",
+ "title": "Area 52 Under New Management",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "medium",
+ "notes": "AI pass (phase 4): looked at work/wm-52/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\n1R was a face mismatch: the map cell correlates 0.71 with 1V rotation 0 vs 0.46 for 1R, and the PDF lists 1R but the map shows the V face - changed to 1V (physical tile and rotation unchanged). 7V 0 (0.55), 6R 90 at the half offset (0.68), 9V 180 (0.63) and 2R 90 (0.75) are confirmed. Sector overlays and tokens hide parts of the art.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-2",
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  {
+   "id": "tile-3",
+   "tileName": "6R",
+   "gridX": 2,
+   "gridY": 0.5,
+   "rotation": 90
+  },
+  {
+   "id": "tile-4",
+   "tileName": "9V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-5",
+   "tileName": "2R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 90
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Exit",
+   "x": 372,
+   "y": 128.1,
+   "rotation": 90,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 242.9,
+   "y": 244,
+   "rotation": 180,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Survivor Starting Zone",
+   "x": 243,
+   "y": 12.9,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Blue",
+   "x": 372,
+   "y": 83.9,
+   "rotation": 90,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Green",
+   "x": 95.5,
+   "y": 144.7,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 12.3,
+   "y": 19.8,
+   "rotation": 270,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-Red",
+   "x": 12.3,
+   "y": 234.6,
+   "rotation": 270,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Green",
+   "x": 372,
+   "y": 172.1,
+   "rotation": 90,
+   "confidence": 0.92
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Closed-Blue",
+   "x": 95.5,
+   "y": 113.2,
+   "rotation": 0,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Objective-Red",
+   "x": 198.1,
+   "y": 107.8,
+   "rotation": 180,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Objective-Red",
+   "x": 11.3,
+   "y": 75,
+   "rotation": 270,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Objective-Red",
+   "x": 318.1,
+   "y": 137,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-13",
+   "tokenName": "Door-Closed-Red",
+   "x": 192.3,
+   "y": 134.9,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-14",
+   "tokenName": "Objective-Blue",
+   "x": 17,
+   "y": 203.7,
+   "rotation": 180,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-15",
+   "tokenName": "Objective-Red",
+   "x": 156.4,
+   "y": 201.7,
+   "rotation": 270,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-16",
+   "tokenName": "Objective-Green",
+   "x": 128.9,
+   "y": 127.2,
+   "rotation": 180,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-17",
+   "tokenName": "Pimweapon Crate",
+   "x": 309.9,
+   "y": 114.3,
+   "rotation": 180,
+   "confidence": 0.87
+  },
+  {
+   "id": "token-18",
+   "tokenName": "Objective-Red",
+   "x": 110.7,
+   "y": 205.7,
+   "rotation": 0,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-19",
+   "tokenName": "Pimweapon Crate",
+   "x": 110.6,
+   "y": 178.4,
+   "rotation": 180,
+   "confidence": 0.83
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 384,
+   "h": 256
+  }
+ ]
+}

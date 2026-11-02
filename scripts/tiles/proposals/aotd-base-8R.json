@@ -1,0 +1,337 @@
+{
+ "schemaVersion": 1,
+ "face": "aotd-base-8R",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "low",
+ "notes": "Attack of the Dead tile (in-app art). Warehouse lot: the tan stucco ground around the buildings is open ground (no road painted; may instead be a plaza). Buildings: green passage A (x 0-0.65, y 0.385-0.645, modelled as a corridor), the big storage hall W on the right (x 0.65-0.985, y 0.05-0.985) and a small office B at the bottom left (x 0-0.31, y 0.67-1). Doorways guessed (A|border, A|W, B|lot, W|lot). Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street). Revision 2: border doorways -> interior (1).",
+ "zones": [
+  {
+   "id": "room-W",
+   "kind": "room",
+   "poly": [
+    [
+     0.985,
+     0.05
+    ],
+    [
+     0.65,
+     0.05
+    ],
+    [
+     0.65,
+     0.985
+    ],
+    [
+     0.985,
+     0.985
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-B",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     1
+    ],
+    [
+     0.31,
+     1
+    ],
+    [
+     0.31,
+     0.67
+    ],
+    [
+     0,
+     0.67
+    ]
+   ],
+   "building": "b2"
+  },
+  {
+   "id": "room-A",
+   "kind": "corridor",
+   "poly": [
+    [
+     0,
+     0.385
+    ],
+    [
+     0,
+     0.645
+    ],
+    [
+     0.65,
+     0.645
+    ],
+    [
+     0.65,
+     0.385
+    ]
+   ]
+  },
+  {
+   "id": "lot",
+   "kind": "open",
+   "poly": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.385
+    ],
+    [
+     0.65,
+     0.385
+    ],
+    [
+     0.65,
+     0.05
+    ],
+    [
+     0.985,
+     0.05
+    ],
+    [
+     0.985,
+     0.985
+    ],
+    [
+     0.65,
+     0.985
+    ],
+    [
+     0.65,
+     0.645
+    ],
+    [
+     0,
+     0.645
+    ],
+    [
+     0,
+     0.67
+    ],
+    [
+     0.31,
+     0.67
+    ],
+    [
+     0.31,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0,
+    0.45
+   ],
+   "b": [
+    0,
+    0.57
+   ],
+   "zones": [
+    "room-A",
+    null
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.65,
+    0.58
+   ],
+   "b": [
+    0.65,
+    0.44
+   ],
+   "zones": [
+    "room-A",
+    "room-W"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [
+    0.2,
+    0.67
+   ],
+   "b": [
+    0.1,
+    0.67
+   ],
+   "zones": [
+    "room-B",
+    "lot"
+   ],
+   "kind": "exterior"
+  },
+  {
+   "id": "door-4",
+   "a": [
+    0.65,
+    0.7
+   ],
+   "b": [
+    0.65,
+    0.8
+   ],
+   "zones": [
+    "room-W",
+    "lot"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.985,
+     0.05
+    ],
+    [
+     0.65,
+     0.05
+    ],
+    [
+     0.65,
+     0.985
+    ],
+    [
+     0.985,
+     0.985
+    ],
+    [
+     0.985,
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     0,
+     1
+    ],
+    [
+     0.31,
+     1
+    ],
+    [
+     0.31,
+     0.67
+    ],
+    [
+     0,
+     0.67
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.818,
+    0.217
+   ],
+   "zone": "room-W"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.155,
+    0.845
+   ],
+   "zone": "room-B"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.818,
+    0.517
+   ],
+   "zone": "room-W"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 0.31,
+    "kind": "room"
+   },
+   {
+    "from": 0.31,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.384,
+    "kind": "open"
+   },
+   {
+    "from": 0.384,
+    "to": 0.646,
+    "kind": "corridor"
+   },
+   {
+    "from": 0.646,
+    "to": 0.67,
+    "kind": "open"
+   },
+   {
+    "from": 0.67,
+    "to": 1,
+    "kind": "room"
+   }
+  ]
+ }
+}

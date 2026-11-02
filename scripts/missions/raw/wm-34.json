@@ -1,0 +1,239 @@
+{
+  "id": "wm-34",
+  "source": "wm",
+  "code": "WM34",
+  "title": "Playground Time",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [],
+  "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nThese lovely zombies are surrounding us more and more and it seems that we’re running out of places to hide. Last night, while evading our oh so persistent pursuers, we saw some lights coming from the old school. We think that some incredibly smart kids are using it as a hiding place. Reeeally smart. They must think that they know every corner of that school since they play hide-and-seek all the time. Oh. Oh. Looks like that big group of zombies is about to invade the school at this very moment! Who would have thought? We better hurry and rescue those kids!",
+  "objectives": [
+    "Rescue the 4 hidden kids (turning them into Companions).",
+    "Find the Exit.",
+    "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Green and Blue Objectives randomly among the Red Objectives, facedown.\n- Place Bunny G, Lou, Ostara, and Odin (without color bases) in the indicated Zones. They are considered hidden kids. Set aside their respective ID cards."
+    },
+    {
+      "title": "Keep searching!",
+      "description": "Each Objective gives 5 AP to the Survivor who takes it."
+    },
+    {
+      "title": "Hide and seek",
+      "description": "A Survivor may spend 1 Action in a hidden kid zone to turn them into a Companion. Companions cannot suffer Friendly Fire."
+    },
+    {
+      "title": "To the sewers!",
+      "description": "When both the Blue and Green Objectives are taken, place the Exit token in the Zone where the second of the 2 Objectives was taken."
+    },
+    {
+      "title": "Love the Police!",
+      "description": "The Police Car can be driven. When searching it, draw cards until a Weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Separate blocks",
+      "description": "Doors inside buildings isolate parts of them. Isolated parts are considered to be separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "This is not a Playground",
+      "description": "Each Epic Weapon Crate gives a random Epic Weapon among those still available to the Survivor who takes it. They can then reorganize their inventory for free.\nSurvivor Starting Zone"
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.596,
+      "confidence": 0.684,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.731,
+      "confidence": 0.666,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.607,
+      "confidence": 0.752,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.844,
+      "confidence": 0.805,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.746,
+      "confidence": 0.679,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.767,
+      "confidence": 0.686,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.679,
+      "confidence": 0.854,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.843,
+      "confidence": 0.879,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.746,
+      "confidence": 0.662,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission_WM34_Playground_Time.pdf",
+  "warnings": [
+    "no 'Materials needed' line"
+  ],
+  "objectivesPreamble": "Stayin’ Alive! Accomplish these Objectives in any order:",
+  "objectivesNotes": [
+    "Then"
+  ],
+  "mapCandidates": [
+    {
+      "page": 1,
+      "rect": [
+        29.0,
+        63.9,
+        540.5,
+        575.3
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        29.7,
+        64.5,
+        539.8,
+        574.7
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "4V",
+    "5R",
+    "6V",
+    "7V",
+    "8R",
+    "9V"
+  ],
+  "mapPage": 1,
+  "mapRect": [
+    29.0,
+    63.9,
+    540.5,
+    575.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "diagramTiles": [
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 0
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 0
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 1
+    },
+    {
+      "tileName": "6V",
+      "gridX": 2,
+      "gridY": 1
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 2
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 2
+    },
+    {
+      "tileName": "9V",
+      "gridX": 2,
+      "gridY": 2
+    }
+  ],
+  "rotationDetection": {
+    "orientation": "flipH+reassigned",
+    "meanScore": 0.729,
+    "inset": 0.0,
+    "note": "diagram grid transformed (flipH+reassigned) to match the map image"
+  }
+}

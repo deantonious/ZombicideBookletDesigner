@@ -1,0 +1,307 @@
+[
+ {
+  "tokenName": "Spawn-Blue",
+  "x": 64.0,
+  "y": 13.7,
+  "rotation": 0,
+  "score": 0.975,
+  "board": 0,
+  "sizePx": [
+   94,
+   47
+  ],
+  "scaleRel": 0.94,
+  "tile": {
+   "tileName": "7V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.5,
+   "fy": 0.107,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Green",
+  "x": 191.3,
+  "y": 13.7,
+  "rotation": 0,
+  "score": 0.962,
+  "board": 0,
+  "sizePx": [
+   94,
+   47
+  ],
+  "scaleRel": 0.94,
+  "tile": {
+   "tileName": "9V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.494,
+   "fy": 0.107,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 103.5,
+  "y": 370.7,
+  "rotation": 0,
+  "score": 0.954,
+  "board": 0,
+  "sizePx": [
+   73,
+   75
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.104,
+   "fy": 0.808,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 134.0,
+  "y": 374.1,
+  "rotation": 180,
+  "score": 0.951,
+  "board": 0,
+  "sizePx": [
+   96,
+   49
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "4V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.922,
+   "fy": 0.953,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 12.9,
+  "y": 277.3,
+  "rotation": 0,
+  "score": 0.945,
+  "board": 0,
+  "sizePx": [
+   73,
+   75
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.833,
+   "fy": 0.101,
+   "row": 0,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 242.3,
+  "y": 277.3,
+  "rotation": 0,
+  "score": 0.943,
+  "board": 0,
+  "sizePx": [
+   73,
+   75
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "4V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.167,
+   "fy": 0.107,
+   "row": 0,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 247.0,
+  "y": 247.9,
+  "rotation": 90,
+  "score": 0.922,
+  "board": 0,
+  "sizePx": [
+   44,
+   86
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.07,
+   "fy": 0.063,
+   "row": 0,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Pimweapon Crate",
+  "x": 64.2,
+  "y": 271.1,
+  "rotation": 0,
+  "score": 0.895,
+  "board": 0,
+  "sizePx": [
+   79,
+   56
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.882,
+   "fy": 0.501,
+   "row": 1,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Pimweapon Crate",
+  "x": 128.6,
+  "y": 208.1,
+  "rotation": 0,
+  "score": 0.894,
+  "board": 0,
+  "sizePx": [
+   79,
+   56
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.996,
+   "fy": 0.374,
+   "row": 1,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 8.2,
+  "y": 247.1,
+  "rotation": 270,
+  "score": 0.886,
+  "board": 0,
+  "sizePx": [
+   44,
+   86
+  ],
+  "scaleRel": 0.85,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.931,
+   "fy": 0.936,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Pimweapon Crate",
+  "x": 176.1,
+  "y": 246.0,
+  "rotation": 90,
+  "score": 0.885,
+  "board": 0,
+  "sizePx": [
+   57,
+   80
+  ],
+  "scaleRel": 0.95,
+  "tile": {
+   "tileName": "2V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.624,
+   "fy": 0.078,
+   "row": 0,
+   "col": 1,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ }
+]

@@ -1,0 +1,127 @@
+{
+  "id": "fanmade-17",
+  "source": "fanmade",
+  "code": "Kvm17",
+  "title": "Gozer's Return",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 4
+  },
+  "survivorNames": [],
+  "durationMin": 70,
+  "durationMax": 70,
+  "materials": [
+    "Zombicide: 2nd Edition",
+    "Ghostbusters pack 01 and 02 (optional: pack 03)"
+  ],
+  "intro": "- Ghostbusters! Janine speaking.\n...\n- Yes, well Mr. Mayor, you have done the right number, I send you our best team.\n...\n- Hey! Where does this staircase go up?\n- Above Ray",
+  "objectives": [
+    "Destroy the electro-cosmic portal.",
+    "Save the world"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Do not place Pimpweapon Crate or Objective in the Electro-Cosmic Portal Area (9R).\n- Place the blue and the Green Objectives randomly among the Red Objectives, facedown."
+    },
+    {
+      "title": "(1) (2) (blue 1) Stairs.",
+      "description": "An Actor may spend an Action to move quickly from one open door (representing stairs leading from one floor to another) to another open door connected to it.\n- No line of sight can be drawn between two staircases.\n- opening a staircase door immediately opens its \"twin\" (the door connected to it).\n(1) is connected to (1), (2) is connected to (2), (blue 1) is connected to (blue 1)."
+    },
+    {
+      "title": "The electo-cosmic portal.",
+      "description": "It is inactive at the beginning of the game. It becomes active as soon as a Survivor reaches Yellow Danger Level (07AP).\nThis Invasion Zone is the last one to be activated during the Zombies Phase."
+    },
+    {
+      "title": "It could be useful ...",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "Protons boost ø12.",
+      "description": "The blue and green Objectives are Protons-magnetostatic boosts: keep this token on the Survivor's Identity Card. It does not take up any space in the inventory and can be traded.\nA Survivor with a Proton Pack + Protons Booster has the capacity of his Proton Pack increased: the damage of this one is now 2."
+    },
+    {
+      "title": "By the will of Gozer.",
+      "description": "As long as the Gozer abomination is in play the survivors cannot destroy the electro-cosmic portal."
+    },
+    {
+      "title": "Destroy the electro-cosmic portal.",
+      "description": "Crossing the streams in boosted mode to close the electro-cosmic energy portal.\n- To cross the streams in boosted mode: during the same game round 2 different Survivors must deal 1 or more Damage 3 hits to the Zone containing the portal using a boosted Proton Pack (see Protons boost ø12)"
+    },
+    {
+      "title": "Save the world.",
+      "description": "the mission is accomplished when the electro-cosmic portal is destroyed and no Abomination is present in the game."
+    },
+    {
+      "title": "Fire away!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "6V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "7V",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "9R",
+      "gridX": 0,
+      "gridY": 5,
+      "rotation": 90,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    19
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Three-floor mission: tiles of the 3 floors are placed in one grid with spacing (first floor rows 0-1, second floor row 3, third floor row 5) - they are not adjacent on the table.",
+    "Ghostbusters themed (non-standard survivors/pack); survivor names not listed in the book ('4 Ghostbusters').",
+    "Stair door icons (1), (2) and a teal/blue (1) rendered as text.",
+    "Damage value '3' and 'ø12'/'07AP' symbols copied as printed (Ghostbusters font symbols).",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

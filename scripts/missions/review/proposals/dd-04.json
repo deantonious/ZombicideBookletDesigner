@@ -1,0 +1,69 @@
+{
+ "schemaVersion": 1,
+ "missionId": "dd-04",
+ "title": "A Shopping Experience",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "AI pass (phase 4): looked at work/dd-04/map.png next to the reconstruction and cross-checked every tile by correlating the official map cell with the tile art in all 4 rotations and both faces (inner 60% of the cell; tokens, sectors and the legend lower the scores).\nThe \"map\" picture of this mission is the whole PDF page (cover art, legend and a cut-off board), so it cannot be overlaid reliably. The tiles come from the fan-made transcription (4V 3V / 1V 2V / 6R 5R in a T shape) and could not be verified against a printed map. The Toxic City Mall tiles 1M-4M named in the PDF exist in the multi-game catalog (classic-toxic-city-mall-1M..4M in gameManifest.generated.ts) but not as tile names the mission library and generator understand, so they are listed in missingTiles and left out. No tokens.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "4V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 90
+  },
+  {
+   "id": "tile-2",
+   "tileName": "3V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-3",
+   "tileName": "6R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  {
+   "id": "tile-5",
+   "tileName": "2V",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 90
+  },
+  {
+   "id": "tile-6",
+   "tileName": "5R",
+   "gridX": 3,
+   "gridY": 1,
+   "rotation": 270
+  }
+ ],
+ "tokens": [],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 512,
+   "h": 384
+  }
+ ],
+ "missingTiles": [
+  "1M",
+  "2M",
+  "3M",
+  "4M"
+ ]
+}

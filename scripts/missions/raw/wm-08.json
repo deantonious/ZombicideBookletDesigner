@@ -1,0 +1,160 @@
+{
+  "id": "wm-08",
+  "source": "wm",
+  "code": "WM8",
+  "title": "Common Enemies",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Grudges may be carried beyond reason, even throughout a zombie apocalypse. Anger, and the growing scarcity of resources, have reignited the spark of war between old rivals. They made a real mess in the area, crashing cars all around the place and firing everything they had at each other. Now, the streets are on fire and these idiots are stranded in an abandoned building, surrounded by zombies. We have to stop this petty war right now, or they will get killed!\nWe all have common enemies now.",
+  "objectives": [
+    "Rescue the cop and the thug. Take the Green Objective (see Special Rules).",
+    "Evacuate! Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Flaming cars",
+      "description": "Survivors cannot enter or cross a Zone with a car token in any way (with the Jump or Sprint Skills, for example). Zombies are not affected by this rule. Of course, cars cannot be used or Searched."
+    },
+    {
+      "title": "Rescue material",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it.\n- Taking a Red Objective also grants the Survivor a fire extinguisher. Place the Objective token on the Survivor’s Dashboard. It doesn’t take up an inventory slot. By spending 1 Action at Range 1 from a car, a Survivor may use it to put out the flames. Discard both the Red objective token from the Survivor’s Dashboard and the car token. The Zone the flaming car occupied can now be entered or crossed normally.\n- The Blue door cannot be opened until the Blue Objective has been taken. The Blue Spawn Zone becomes active as soon as the Blue Objective is taken. Then, remove the Spawn Zone token next to the Survivor Starting Zone.\n- The Green door cannot be opened until the Green Objective has been taken. The Green Spawn Zone becomes active as soon as the Green Objective is taken. Then, remove the Spawn Zone token straddling tiles 2V and 6R."
+    },
+    {
+      "title": "Weapons of a new era",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "(Optional) That’s enough!",
+      "description": "As soon as the Blue Door is opened, spawn Zombies, then place 2 Survivor miniatures that the players didn’t choose in the Green Objective’s Zone. They are Companions to rally."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.543,
+      "confidence": 0.693,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.717,
+      "confidence": 0.644,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.385,
+      "confidence": 0.783,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.483,
+      "confidence": 0.739,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.464,
+      "confidence": 0.739,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.527,
+      "confidence": 0.596,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM8-Common-Enemies.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Rescue your next friends. Accomplish the Objectives in this order to win the game.",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.6,
+        301.1,
+        319.1,
+        734.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        30.3,
+        301.7,
+        318.4,
+        734.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        265.0,
+        88.0,
+        559.6,
+        287.6
+      ]
+    },
+    {
+      "page": 1,
+      "rect": [
+        44.7,
+        71.3,
+        308.8,
+        646.6
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "5R",
+    "6R",
+    "7V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.6,
+    301.1,
+    319.1,
+    734.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.52,
+    "inset": 0.0
+  }
+}

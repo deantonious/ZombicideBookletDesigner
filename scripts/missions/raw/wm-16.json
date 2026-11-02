@@ -1,0 +1,137 @@
+{
+  "id": "wm-16",
+  "source": "wm",
+  "code": "WM16",
+  "title": "Red Light, Green Light!",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "The longer we survive in this apocalypse, the weirder the things we get to see are. This new Abomination we found has its feet rooted to the ground and started growling in an unusual manner, which somehow eggs on every zombie in its vicinity to go super-aggro. We’re pinned down and have no choice. We need to get rid of this new, mutated zombie before it evolves even further.",
+  "objectives": [
+    "Kill the Abomination.",
+    "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the Blue and Green Objective among the Red Objectives, facedown.\n- Place an Abomination of the player’s choice in the indicated Zone.\n- Set aside all the Abomination cards from the Zombie deck. These cards won’t be used in this Mission."
+    },
+    {
+      "title": "Blocked doors",
+      "description": "Red doors are locked and can’t be opened."
+    },
+    {
+      "title": "Fuel additive!",
+      "description": "Each Objective token gives 5AP for the Survivor who takes it. When an Objective is taken, place a Red Zombie Spawn token in the same Zone. The Blue and Green Objectives are placed on the Survivor’s Dashboard upon being taken. They don’t take a slot in the Inventory and can be traded like Equipment cards. When the Blue or Green Objective is taken, the Blue Spawn Zone is activated. The Blue Spawn Zone always spawns Zombie cards at the Blue Danger Level."
+    },
+    {
+      "title": "Red light, Green light!",
+      "description": "At the end of the Players Phase, all Zombies from the same type as the last drawn Zombie card gain an extra Activation for each Survivor in Line of Sight of the Abomination."
+    },
+    {
+      "title": "The evolving Abomination",
+      "description": "The Abomination has no Actions. It doesn’t move or attack. A Survivor may spend an Action to use a Molotov and discard both the Blue and the Green Objectives from their inventory to kill the Abomination. Killing the Abomination gives 5AP to the Survivor who kills it."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.585,
+      "confidence": 0.669,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.675,
+      "confidence": 0.796,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.913,
+      "confidence": 0.772,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.899,
+      "confidence": 0.797,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.706,
+      "confidence": 0.874,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.673,
+      "confidence": 0.901,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM16-Red-Light-Green-Light.pdf",
+  "warnings": [],
+  "objectivesPreamble": "Get out! Accomplish the Objectives in this order to win the game:",
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.6,
+        384.7,
+        275.6,
+        753.0
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "3V",
+    "5V",
+    "6V",
+    "8V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.6,
+    384.7,
+    275.6,
+    753.0
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.742,
+    "inset": 0.0
+  }
+}

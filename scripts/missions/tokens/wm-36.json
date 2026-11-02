@@ -1,0 +1,112 @@
+[
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 128.0,
+  "y": 128.2,
+  "rotation": 0,
+  "score": 0.983,
+  "board": 0,
+  "sizePx": [
+   74,
+   76
+  ],
+  "scaleRel": 1.0,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 1.0,
+   "fy": 0.999,
+   "row": 2,
+   "col": 2,
+   "cellKind": "street"
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 128.0,
+  "y": 10.4,
+  "rotation": 0,
+  "score": 0.951,
+  "board": 0,
+  "sizePx": [
+   68,
+   34
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.0,
+   "fy": 0.082,
+   "row": 0,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 246.1,
+  "y": 128.2,
+  "rotation": 90,
+  "score": 0.95,
+  "board": 0,
+  "sizePx": [
+   35,
+   68
+  ],
+  "scaleRel": 0.67,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.077,
+   "fy": 0.999,
+   "row": 2,
+   "col": 0,
+   "cellKind": "street"
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 64.0,
+  "y": 132.3,
+  "rotation": 180,
+  "score": 0.944,
+  "board": 0,
+  "sizePx": [
+   41,
+   38
+  ],
+  "scaleRel": 0.64,
+  "tile": {
+   "tileName": "1R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.033,
+   "fy": 0.5,
+   "row": 1,
+   "col": 0,
+   "cellKind": "room"
+  },
+  "onBoardEdge": false
+ }
+]

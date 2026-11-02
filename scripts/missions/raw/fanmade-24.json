@@ -1,0 +1,105 @@
+{
+  "id": "fanmade-24",
+  "source": "fanmade",
+  "code": "GN3-The skyscraper",
+  "title": "The skyscraper",
+  "author": "KristovM (kristovmblog.blogspot.fr)",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "survivorNames": [],
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "We got the power plant running, and we've traced the grid controls to this skyscraper. If we can find the switch, we can get power back. Then it's air conditioning and cold beer, baby! Hey, did you hear that? Gunshots. There must be other survivors in the building. We've got to rescue them before they drink all the beer!",
+  "objectives": [
+    "Take all the objective tokens.",
+    "Reach an Exit Zone with all Survivors and escape. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it. All Survivors must exit the board through the same exit."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Starting Adrenaline Level",
+      "description": "Adrenaline Level Blue"
+    },
+    {
+      "title": "Setup",
+      "description": "- Place the blue and the Green Objectives randomly among the Red Objectives, facedown.\n- Randomly place an Abomination in the indicated location."
+    },
+    {
+      "title": "It could be useful.",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Beautiful car.",
+      "description": "The Pimpmobile can be driven\nThe Pimpmobile contains a single Pimpweapon. Place a Pimpweapon Crate on top of it. The Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Rescues.",
+      "description": "The blue and green objectives are Companions hidden away waiting to be rescued. A Survivor who takes a blue or green objective reunites with a Companion."
+    },
+    {
+      "title": "Fight !",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "8V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "confidence": 0.9
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\FanMadeMissions 1.1.pdf",
+  "pages": [
+    29
+  ],
+  "transcribed": true,
+  "warnings": [
+    "Tile placement matched automatically against native art (rotation 0 = native); layout diagram in the book used for tile names.",
+    "Part of Gaming Night #3 'Switch City' (6 Survivors, Gaming Night mode rules on book p.27 not included in this record). Likely duplicates the separate KvmGN#3 PDF.",
+    "Difficulty not printed; 'Medium' is a guess - check.",
+    "Map-only details (objective/spawn/exit/vehicle/door positions) not captured."
+  ]
+}

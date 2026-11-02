@@ -1,0 +1,190 @@
+{
+  "id": "kvm-14",
+  "source": "kvm",
+  "code": "KVM14",
+  "title": "The Pack",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 80,
+  "durationMax": 80,
+  "materials": [],
+  "intro": "The phenomenon has happened again!\nThey form an inexorable pack, which advances without rest, which advances slowly but surely, which advances ...\nGather your things, let's go!",
+  "objectives": [
+    "Equip yourself: each Survivor must have a Pimpweapon in his inventory before leaving the board (within the limit of available Pimpweapons).",
+    "Leave the avenue: Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Shuffle the blue Objective and the green Objective with 7 red Objectives. Then place 8 of them randomly, face down, in the corresponding spots on the board. Set the remaining Objective aside, without looking at it."
+    },
+    {
+      "title": "We take what we can",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
+    },
+    {
+      "title": "Closed doors",
+      "description": "The green door cannot be opened until the green target has been taken.\nThe blue door cannot be opened until the blue target has been taken. nv"
+    },
+    {
+      "title": "Police car",
+      "description": "When Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search.\n. it will bleed! Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free. ."
+    },
+    {
+      "title": "Inexorable Pack",
+      "description": ". At each End of Turn phase: advance the farthest Invasion Zone from the Exit Zone to the Exit Zone by 1 Zone (The Starting Invasion Zone first, then Survivors' choice)."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.808,
+      "confidence": 0.747,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.78,
+      "confidence": 0.862,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.735,
+      "confidence": 0.863,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4R",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.611,
+      "confidence": 0.594,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.812,
+      "confidence": 0.735,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.709,
+      "confidence": 0.698,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.746,
+      "confidence": 0.641,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.714,
+      "confidence": 0.863,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm14 - The Pack.pdf",
+  "warnings": [],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        33.1,
+        544.9,
+        532.1,
+        794.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        32.6,
+        543.8,
+        533.3,
+        797.8
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        313.4,
+        247.0,
+        529.9,
+        341.0
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        430.6,
+        361.9,
+        540.0,
+        545.3
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        321.0,
+        367.9,
+        429.5,
+        545.4
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "3R",
+    "4R",
+    "5V",
+    "6V",
+    "7V",
+    "8V",
+    "9V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    33.1,
+    544.9,
+    532.1,
+    794.4
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 4,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.739,
+    "inset": 0.0
+  }
+}

@@ -1,0 +1,381 @@
+{
+ "schemaVersion": 1,
+ "face": "3SV",
+ "status": "proposed",
+ "revision": 2,
+ "confidence": "low",
+ "notes": "Promo tile (no street). Laboratory block x 0-0.73, y 0-0.78: NW teal room A, blue lab D below it, and a tall central teal hall C (x 0.37-0.73); marble strip x 0.73-1 (open) on the right; below the block a blocked band (tyre fenders / water, y 0.78-0.87) and an open quay (y 0.87-1). Doors: A|D x 0.19, A|C and D|C at the wall gaps, C|marble at y 0.5 (blood trail). Guesses. Seeded by the spec-to-proposal generator from the in-app art (low resolution): zones, doorways traced by eye; walls = room outlines; edge connectors derived from the zones; anchors machine-placed inside zones (spawn/exit candidates at street mouths, objective per room, crate in the biggest room, start in the biggest street). Revision 2: human review folded in as the new default (doorways adjusted: door-3, door-4).",
+ "zones": [
+  {
+   "id": "room-A",
+   "kind": "room",
+   "poly": [
+    [
+     0.37,
+     0.3
+    ],
+    [
+     0.37,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.3
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-D",
+   "kind": "room",
+   "poly": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0,
+     0.78
+    ],
+    [
+     0.37,
+     0.78
+    ],
+    [
+     0.37,
+     0.3
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "room-C",
+   "kind": "room",
+   "poly": [
+    [
+     0.37,
+     0.78
+    ],
+    [
+     0.73,
+     0.78
+    ],
+    [
+     0.73,
+     0
+    ],
+    [
+     0.37,
+     0
+    ]
+   ],
+   "building": "b1"
+  },
+  {
+   "id": "water",
+   "kind": "blocked",
+   "poly": [
+    [
+     1,
+     0.87
+    ],
+    [
+     1,
+     0.78
+    ],
+    [
+     0,
+     0.78
+    ],
+    [
+     0,
+     0.87
+    ]
+   ]
+  },
+  {
+   "id": "marble",
+   "kind": "open",
+   "poly": [
+    [
+     1,
+     0.78
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     0.73,
+     0
+    ],
+    [
+     0.73,
+     0.78
+    ]
+   ]
+  },
+  {
+   "id": "quay",
+   "kind": "open",
+   "poly": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     0.87
+    ],
+    [
+     0,
+     0.87
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "id": "door-1",
+   "a": [
+    0.15,
+    0.3
+   ],
+   "b": [
+    0.23,
+    0.3
+   ],
+   "zones": [
+    "room-A",
+    "room-D"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-2",
+   "a": [
+    0.37,
+    0.19
+   ],
+   "b": [
+    0.37,
+    0.11
+   ],
+   "zones": [
+    "room-A",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-3",
+   "a": [
+    0.371,
+    0.6517
+   ],
+   "b": [
+    0.371,
+    0.5517
+   ],
+   "zones": [
+    "room-D",
+    "room-C"
+   ],
+   "kind": "interior"
+  },
+  {
+   "id": "door-4",
+   "a": [
+    0.732,
+    0.5238
+   ],
+   "b": [
+    0.732,
+    0.4438
+   ],
+   "zones": [
+    "room-C",
+    "marble"
+   ],
+   "kind": "exterior"
+  }
+ ],
+ "walls": [
+  {
+   "id": "wall-1",
+   "pts": [
+    [
+     0.37,
+     0.3
+    ],
+    [
+     0.37,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0.3
+    ],
+    [
+     0.37,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "wall-2",
+   "pts": [
+    [
+     0,
+     0.3
+    ],
+    [
+     0,
+     0.78
+    ],
+    [
+     0.37,
+     0.78
+    ],
+    [
+     0.37,
+     0.3
+    ],
+    [
+     0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "wall-3",
+   "pts": [
+    [
+     0.37,
+     0.78
+    ],
+    [
+     0.73,
+     0.78
+    ],
+    [
+     0.73,
+     0
+    ],
+    [
+     0.37,
+     0
+    ],
+    [
+     0.37,
+     0.78
+    ]
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "objective-1",
+   "kind": "objective",
+   "at": [
+    0.15,
+    0.15
+   ],
+   "zone": "room-A"
+  },
+  {
+   "id": "objective-2",
+   "kind": "objective",
+   "at": [
+    0.185,
+    0.595
+   ],
+   "zone": "room-D"
+  },
+  {
+   "id": "objective-3",
+   "kind": "objective",
+   "at": [
+    0.55,
+    0.54
+   ],
+   "zone": "room-C"
+  },
+  {
+   "id": "crate-1",
+   "kind": "crate",
+   "at": [
+    0.549,
+    0.208
+   ],
+   "zone": "room-C"
+  }
+ ],
+ "edges": {
+  "top": [
+   {
+    "from": 0,
+    "to": 0.732,
+    "kind": "room"
+   },
+   {
+    "from": 0.732,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "right": [
+   {
+    "from": 0,
+    "to": 0.778,
+    "kind": "open"
+   },
+   {
+    "from": 0.778,
+    "to": 0.872,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.872,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "bottom": [
+   {
+    "from": 0,
+    "to": 1,
+    "kind": "open"
+   }
+  ],
+  "left": [
+   {
+    "from": 0,
+    "to": 0.782,
+    "kind": "room"
+   },
+   {
+    "from": 0.782,
+    "to": 0.872,
+    "kind": "blocked"
+   },
+   {
+    "from": 0.872,
+    "to": 1,
+    "kind": "open"
+   }
+  ]
+ }
+}

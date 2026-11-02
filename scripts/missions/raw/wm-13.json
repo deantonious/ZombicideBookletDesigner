@@ -1,0 +1,121 @@
+{
+  "id": "wm-13",
+  "source": "wm",
+  "code": "WM13",
+  "title": "You Got the Keys?",
+  "difficultyLabel": "Medium",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide: 2nd Edition"
+  ],
+  "intro": "Guns and ammo sure are useful in a Zombie apocalypse. Surely, we can find some in this police station. Hold on... That police car looks pristine! I bet the keys are somewhere in the station. If we can get this car started, getting out of here will be duck soup!",
+  "objectives": [
+    "Get out! Reach the Exit Zone with all Survivors and the Police Car. Any Survivor may escape through this Zone at the end of their Turn (or as a Passenger of the Police Car), as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "I found something different here",
+      "description": "Each Red Objective gives 5 AP for the Survivor who takes it."
+    },
+    {
+      "title": "An iron gate",
+      "description": "The Red door cannot be opened."
+    },
+    {
+      "title": "Finding the precinct storage keys",
+      "description": "The Green door cannot be opened until the Green Objective is taken. When the Green Door is opened, the Green Spawn Zone becomes active. When the Green Objective is taken, all Survivors gain 5 AP."
+    },
+    {
+      "title": "Finding the car keys",
+      "description": "The Blue door cannot be opened until the Blue Objective is taken. When the Blue Objective is taken, all Survivors gain 5 AP. The Blue Objective is considered as an equipment by the Survivor taking it, but doesn’t occupy an inventory slot. It can be traded like an Equipment."
+    },
+    {
+      "title": "Do you know how to drive?",
+      "description": "The Police Car can only be driven after the Survivor owning the Blue Objective enters it, either as the Driver or as a Passenger."
+    },
+    {
+      "title": "Those guys were tough!",
+      "description": "When Searching the Police Car, draw cards until a weapon card is drawn, discarding all other cards. Any Aaahh!! card drawn interrupts the search and triggers the appearance of a Walker as usual."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.447,
+      "confidence": 0.498,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.475,
+      "confidence": 0.882,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.628,
+      "confidence": 0.764,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.621,
+      "confidence": 0.783,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\WM\\Mission-WM13-You-got-the-Keys.pdf",
+  "warnings": [
+    "objectives section has no list - whole paragraph kept as a single objective"
+  ],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        29.0,
+        624.7,
+        540.5,
+        753.5
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "3R",
+    "5R",
+    "6R",
+    "7V"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    29.0,
+    624.7,
+    540.5,
+    753.5
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 4,
+    "rows": 1
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.543,
+    "inset": 0.0
+  }
+}

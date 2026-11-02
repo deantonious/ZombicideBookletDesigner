@@ -76,7 +76,12 @@
     "autosizeLegend": "Ajuster la légende automatiquement",
     "legendEnabled": "Légende",
     "diagramEnabled": "Diagramme de tuiles",
-    "diagramEnabledTooltip": "Afficher le graphique du diagramme des tuiles requises sur la page"
+    "diagramEnabledTooltip": "Afficher le graphique du diagramme des tuiles requises sur la page",
+    "mapOwnPage": "Page de la carte",
+    "mapOwnPageAuto": "Auto",
+    "mapOwnPageOn": "Page dédiée",
+    "mapOwnPageOff": "Même page",
+    "mapOwnPageTooltip": "Auto : la carte passe sur sa propre page quand elle serait trop petite à côté du texte"
   },
   "objectives": {
     "title": "Objectifs",
@@ -150,6 +155,17 @@
     "materialsGroupingExpansion": "Par jeu et extension",
     "materialsGroupingGame": "Par jeu uniquement",
     "sectorGridDivisions": "Grille de peinture des secteurs (cases par côté de tuile)"
+  },
+  "maps": {
+    "tabsLabel": "Cartes de la mission",
+    "add": "Ajouter une carte",
+    "mapN": "Carte {n}",
+    "rename": "Renommer la carte (double-clic sur l'onglet)",
+    "renameInput": "Nom de la carte",
+    "delete": "Supprimer la carte",
+    "reorderHint": "Glissez un onglet pour le réordonner, ou Alt+Gauche / Alt+Droite",
+    "confirmDeleteTitle": "Supprimer la carte ?",
+    "confirmDelete": "Ceci supprime « {name} » ainsi que toutes ses tuiles, jetons et secteurs. Action irréversible."
   },
   "sectors": {
     "defaultPrefix": "Secteur",
@@ -551,6 +567,271 @@
     },
     "zombicide2e": {
       "label": "Modern Zombicide"
+    }
+  },
+  "generator": {
+    "button": "Campagne aléatoire…",
+    "title": "Générateur de campagne aléatoire",
+    "back": "Retour",
+    "next": "Suivant",
+    "loadingLibrary": "chargement de la bibliothèque de missions…",
+    "steps": {
+      "collection": "Collection",
+      "players": "Joueurs et durée",
+      "difficulty": "Difficulté et style",
+      "map": "Options de carte",
+      "preview": "Aperçu"
+    },
+    "collection": {
+      "expansions": "Vos extensions",
+      "expansionsHelp": "Cochez celles que vous possédez. Seuls leurs missions et plateaux sont utilisés.",
+      "presetCore": "Boîte de base seulement",
+      "presetAll": "Tout",
+      "counts": "{missions} missions de la bibliothèque jouables · {tiles} tuiles utilisables pour les cartes aléatoires",
+      "tiles": "Forcer / exclure des tuiles",
+      "tilesHelp": "Cliquez sur une tuile pour alterner : normale, toujours utilisée (vert), jamais utilisée (rouge, barrée).",
+      "hoverHint": "Survolez une tuile"
+    },
+    "chip": {
+      "none": "Normale",
+      "include": "Incluse",
+      "exclude": "Exclue"
+    },
+    "players": {
+      "survivors": "Survivants",
+      "length": "Durée de la campagne",
+      "lengthMode": {
+        "missions": "Nombre de missions",
+        "hours": "Temps de jeu total"
+      },
+      "unitMissions": "missions",
+      "unitHours": "heures",
+      "duration": "Minutes par mission",
+      "minMinutes": "Min",
+      "maxMinutes": "Max"
+    },
+    "style": {
+      "curve": "Courbe de difficulté",
+      "mode": "Style des missions",
+      "ratio": "Part de cartes aléatoires : {percent} %",
+      "sources": "Sources de la bibliothèque",
+      "tags": "Étiquettes",
+      "tagsHelp": "Cliquez sur une étiquette pour alterner : normale, doit en avoir une (vert), jamais (rouge).",
+      "noTags": "La bibliothèque de missions n’a pas encore d’étiquettes.",
+      "keepArcs": "Garder les arcs narratifs ensemble",
+      "mapReadyOnly": "Uniquement les missions avec carte complète",
+      "libraryTokens": "Placer les jetons détectés sur les missions de la bibliothèque (apparitions, départ, sorties, portes ; objectifs parfois absents)",
+      "matching": "{count} missions de la bibliothèque correspondent à ces filtres"
+    },
+    "difficulty": {
+      "easy": "Facile",
+      "medium": "Moyenne",
+      "hard": "Difficile"
+    },
+    "curve": {
+      "easy": "Facile",
+      "medium": "Moyenne",
+      "hard": "Difficile",
+      "ramp": "Progressive",
+      "random": "Aléatoire"
+    },
+    "mode": {
+      "curated": "Bibliothèque sélectionnée",
+      "procedural": "Cartes aléatoires",
+      "mixed": "Mixte"
+    },
+    "source": {
+      "wm": "Missions hebdomadaires officielles",
+      "kvm": "Missions de fans Kvm",
+      "kvmgn": "Soirées jeu Kvm",
+      "dd": "DD"
+    },
+    "map": {
+      "title": "Options de la carte aléatoire",
+      "width": "Largeur de la carte (tuiles)",
+      "height": "Hauteur de la carte (tuiles)",
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "widthShort": "L",
+      "heightShort": "H",
+      "rangeHint": "Chaque carte aléatoire fera entre {min} et {max} tuiles",
+      "splitTitle": "Cartes séparées",
+      "split": {
+        "none": "0%",
+        "all": "100%",
+        "readout": "Missions sur cartes séparées : {pct} %",
+        "max": "Cartes (y compris la première) :",
+        "help": "Une mission aléatoire peut se jouer sur 2 ou 3 plateaux séparés en même temps, comme la Partie IV officielle d'A New Dawn : aucun lien ni ligne de vue entre eux, les survivants sont répartis sur les cartes, et chaque carte a sa propre Zone de départ, ses zones d'apparition et ses objectifs. Désactivé à 0 %."
+      },
+      "shapeTitle": "Forme de la carte",
+      "shape": {
+        "rectangular": "Rectangulaire",
+        "irregular": "Irrégulière",
+        "mix": "Mélange (50/50)",
+        "readout": "{rect} % rectangulaire · {irr} % irrégulière",
+        "help": "Les contours irréguliers sont des plateaux en L, T, S, U, croix, escalier et décalés d'une demi-tuile, comme les cartes atypiques officielles. Chaque mission aléatoire choisit son contour. La valeur par défaut (70 % irrégulière) correspond à l'ancien « Au choix ».",
+        "family": {
+          "rectangle": "Rectangle",
+          "L": "L",
+          "T": "T",
+          "S": "S",
+          "plus": "Croix",
+          "U": "U",
+          "staircase": "Escalier",
+          "half-diagonal": "Diagonale",
+          "brick": "Briques",
+          "official": "Officielle"
+        },
+        "withTiles": "{shape} · {count} tuiles"
+      },
+      "cars": "Inclure des voitures",
+      "doors": "Inclure des portes",
+      "doorsNote": "Les portes extérieures d’un bâtiment sont fermées par défaut ; les passages intérieurs sont ouverts par défaut. Les jetons de porte fermée vont sur les passages intérieurs, ceux de porte ouverte sur les portes extérieures (~60 % des missions ont des jetons de porte) ; une règle de portes n’apparaît que si des portes sont placées.",
+      "openDoors": "Certaines portes de bâtiment commencent ouvertes",
+      "abominations": "Abominations (placées ou surprise) dans les missions difficiles",
+      "specialTokens": "Jetons de bruit (et Trappe / Exploration avec les tuiles PariZ)",
+      "campaignArc": "Relier les missions par une histoire légère (ouverture de campagne et liens avec la mission précédente)",
+      "extras": "Extras"
+    },
+    "preview": {
+      "campaignTitle": "Titre de la campagne",
+      "seed": "Graine",
+      "newSeed": "Nouvelle graine aléatoire",
+      "regenerate": "Tout relancer",
+      "reroll": "Relancer",
+      "library": "Bibliothèque",
+      "random": "Aléatoire",
+      "minutes": "{count} min",
+      "tiles": "Tuiles",
+      "totals": "{missions} missions · {minutes} min ({hours} h) au total",
+      "create": "Créer la campagne",
+      "partialTokens": "Jetons partiels placés ({count}) : apparitions, départ, sorties, portes ; objectifs parfois absents",
+      "previousSeed": "Graine précédente",
+      "previousSeedTitle": "Revenir à la graine {seed}",
+      "previousSeedNone": "Pas encore de graine précédente",
+      "overMaxTitle": "Plus longue que votre maximum de {max} min (les missions aléatoires peuvent dépasser de 10 %)",
+      "maps": "{count} cartes",
+      "mapsTitle": "Cette mission se joue sur des cartes séparées (un groupe divisé, sans lien entre elles)",
+      "designedFor": "Conçue pour {size} survivants",
+      "designedForTitle": "Cette mission est écrite pour une autre taille de groupe que vos {survivors} survivants ; vérifiez les règles avant de jouer.",
+      "mapReview": "Carte à vérifier",
+      "mapReviewTitle": "La carte importée du PDF est incomplète ou incertaine ; vérifiez les tuiles dans l'éditeur.",
+      "score": "Difficulté {score}",
+      "scoreTitle": "Difficulté estimée {score}/100 ({band}) d’après les apparitions, abominations, règles, distance à la sortie, portes, taille de la carte et survivants. Visée : {target}.",
+      "regenerateTitle": "Relance toutes les missions non verrouillées (les verrouillées restent)",
+      "lock": "Verrouiller",
+      "locked": "Verrouillée",
+      "lockTitle": "Garder cette mission lors de « Tout relancer »",
+      "unlockTitle": "Déverrouiller cette mission",
+      "swapToRandom": "Rendre aléatoire",
+      "swapToLibrary": "Prendre en bibliothèque",
+      "swapToRandomTitle": "Remplacer par une mission générée procéduralement",
+      "swapToLibraryTitle": "Remplacer par une mission de la bibliothèque",
+      "pick": "Choisir...",
+      "enlarge": "Agrandir la carte",
+      "thumbLabel": "Carte de {title}",
+      "noMap": "Pas de carte",
+      "replace": "Remplacer la campagne actuelle",
+      "append": "Ajouter à la campagne actuelle",
+      "appendTitle": "Ajoute ces missions après les {count} déjà présentes ; le titre et les réglages de la campagne restent inchangés",
+      "appendDisabledTitle": "Aucune campagne actuelle avec des missions à laquelle ajouter"
+    },
+    "confirmTitle": "Créer une campagne aléatoire",
+    "confirmMessage": "Créer cette campagne remplacera la campagne actuellement chargée. Continuer ?",
+    "errorNotEnoughTiles": "Pas assez de tuiles pour construire une carte aléatoire. Ajoutez des extensions, cessez d’exclure certaines tuiles ou utilisez une carte plus petite.",
+    "errorMapFailed": "Impossible de construire une carte aléatoire valide avec ces réglages. Essayez Régénérer, une nouvelle graine ou une carte plus petite.",
+    "errorUnknown": "Un problème est survenu lors de la génération de la campagne. Essayez une nouvelle graine.",
+    "notes": {
+      "libraryExhausted": "Plus aucune mission de la bibliothèque ne convient ; générée de façon aléatoire à la place.",
+      "proceduralImpossible": "La génération aléatoire était impossible avec les tuiles possédées ; une mission de la bibliothèque a été utilisée.",
+      "noOtherLibrary": "Aucune autre mission de la bibliothèque ne convient ; générée de façon aléatoire à la place."
+    },
+    "pick": {
+      "title": "Choisir une mission de la bibliothèque",
+      "search": "Rechercher titre, code ou étiquette",
+      "showAll": "Tout afficher (ignorer les réglages)",
+      "none": "Aucune mission ne correspond.",
+      "survivors": "{size} survivants",
+      "anySize": "n’importe quel nombre de",
+      "current": "actuelle",
+      "inUse": "utilisée"
+    },
+    "howto": {
+      "button": "Comment ça marche",
+      "buttonTitle": "Comment fonctionne le générateur de campagnes aléatoires",
+      "title": "Comment fonctionne le générateur",
+      "lead": "Un guide rapide de ce que fait le générateur de vos réglages. Rien ici ne modifie votre campagne.",
+      "sections": {
+        "overview": {
+          "title": "Vue d'ensemble",
+          "intro": "Le générateur construit une campagne complète à partir de votre collection, prête à modifier et à imprimer.",
+          "b1": "Les missions de la bibliothèque sont des missions publiées ou créées par des fans, avec leur texte, leurs cartes et leurs tuiles d'origine.",
+          "b2": "Les missions aléatoires sont inédites : une carte assemblée avec vos tuiles, plus des objectifs, des règles spéciales et un titre assortis.",
+          "b3": "Le style des missions définit le mélange : Bibliothèque sélectionnée, Cartes aléatoires ou Mixte. En Mixte, la part de cartes aléatoires indique combien de missions sont aléatoires ; lesquelles, c'est le hasard qui décide."
+        },
+        "seed": {
+          "title": "La graine",
+          "b1": "La même graine avec les mêmes réglages donne toujours la même campagne.",
+          "b2": "À chaque ouverture de l'assistant, une nouvelle graine est tirée : vous obtenez donc une campagne différente.",
+          "b3": "Graine précédente rétablit celle que vous aviez avant. Saisissez n'importe quelle graine et cliquez sur Tout relancer pour l'utiliser.",
+          "b4": "Une campagne vous plaît ? Partagez la graine et vos réglages avec vos amis : ils obtiendront la même."
+        },
+        "collection": {
+          "title": "Votre collection",
+          "b1": "Cochez les extensions que vous possédez. Seules leurs tuiles et les missions de bibliothèque qui les utilisent servent.",
+          "b2": "Vous pouvez imposer ou exclure des tuiles précises : toujours utilisée (vert) ou jamais utilisée (rouge). Une tuile jamais utilisée écarte aussi les missions de bibliothèque qui en ont besoin.",
+          "b3": "Les extensions qui n'apportent rien ne sont pas listées."
+        },
+        "players": {
+          "title": "Joueurs et durée",
+          "b1": "Survivants est la taille du groupe. Les missions de bibliothèque prévues pour un autre nombre restent possibles, mais elles sont choisies en dernier et portent la mention « Conçue pour N survivants ».",
+          "b2": "Choisissez un nombre de missions, ou un temps de jeu total en heures.",
+          "b3": "Minutes par mission fixe un minimum et un maximum. Les missions aléatoires visent cette plage et ne dépassent jamais votre maximum de plus de 10 %."
+        },
+        "difficulty": {
+          "title": "Difficulté et style",
+          "b1": "La courbe de difficulté peut être Facile, Moyenne, Difficile, Progressive (facile, puis moyenne, puis difficile) ou Aléatoire.",
+          "b2": "Les missions de bibliothèque sont choisies au plus près de la difficulté demandée, et la bibliothèque est surtout Moyenne et Difficile. Les missions aléatoires s'en approchent bien mieux.",
+          "b3": "Les étiquettes permettent d'exiger ou d'éviter certains types de missions, comme solo, courte ou saisonnière.",
+          "b4": "Dans l'aperçu, les missions aléatoires affichent une barre de score de difficulté de 0 à 100 pour voir d'un coup d'œil leur niveau visé."
+        },
+        "maps": {
+          "title": "Comment les cartes aléatoires sont construites",
+          "intro": "Chaque carte aléatoire est assemblée avec de vraies tuiles de votre collection.",
+          "b1": "Taille : choisissez un minimum et un maximum, jusqu'à 5×5 tuiles. Les grands plateaux demandent davantage de tuiles différentes.",
+          "b2": "Forme : le curseur va de Rectangulaire à Irrégulière (L, T, S, U, croix, escalier et autres).",
+          "b3": "Les rues se raccordent toujours d'une tuile à l'autre, et une pièce ne touche jamais une rue à la jonction de deux tuiles. Cela s'appuie sur des données de tuiles vérifiées à la main.",
+          "b4": "Les portes se placent sur les passages imprimés sur les tuiles. Une porte à l'extérieur d'un bâtiment est fermée par défaut : seul un jeton Porte ouverte change cela. Un passage à l'intérieur d'un bâtiment est ouvert par défaut : seul un jeton Porte fermée change cela.",
+          "b5": "Les zones d'apparition sont surtout sur les bords du plateau, là où les rues sortent de la carte. Les objectifs sont dans les bâtiments et les voitures dans la rue.",
+          "b6": "Les plateaux plus grands ont plus d'apparitions, d'objectifs et de voitures.",
+          "b7": "Cartes séparées : une mission peut se jouer sur 2 ou 3 plateaux sans lien, avec un groupe divisé, comme la Partie IV officielle d'A New Dawn."
+        },
+        "text": {
+          "title": "Titres, objectifs et règles",
+          "b1": "Les titres, introductions, objectifs et règles spéciales sont écrits à partir de modèles adaptés à la carte. Une règle qui demande une porte, une voiture ou une sortie n'apparaît que si la carte en a une.",
+          "b2": "Le texte est en anglais, quelle que soit la langue de l'application.",
+          "b3": "En option, une histoire légère relie les missions : un contact récurrent, et chaque mission rappelle la précédente."
+        },
+        "preview": {
+          "title": "Aperçu et ajustements",
+          "b1": "Chaque mission a une vignette de sa carte. Cliquez dessus pour l'agrandir.",
+          "b2": "Verrouiller garde une mission telle quelle. Relancer remplace uniquement cette mission ; Tout relancer refait toutes celles qui ne sont pas verrouillées.",
+          "b3": "Prendre en bibliothèque ou Rendre aléatoire fait passer une mission à l'autre type.",
+          "b4": "Choisir permet de sélectionner par son nom une mission précise de la bibliothèque.",
+          "b5": "Les pastilles signalent ce qu'il faut vérifier : Carte à vérifier, Jetons partiels placés, N cartes et une durée supérieure à votre maximum."
+        },
+        "create": {
+          "title": "Créer ou ajouter",
+          "b1": "Remplacez la campagne actuelle par la nouvelle (une confirmation est demandée), ou ajoutez les nouvelles missions à la suite de celles que vous avez déjà.",
+          "b2": "Ensuite, c'est une campagne comme une autre : modifiez-la, réorganisez-la, ajoutez jetons et illustrations, puis imprimez."
+        },
+        "tips": {
+          "title": "Limites et conseils",
+          "b1": "Les cartes de la bibliothèque sont reconstituées automatiquement à partir des missions imprimées. Certains jetons, souvent des objectifs, peuvent manquer : vérifiez les pastilles de l'aperçu et ajoutez-les dans l'éditeur de carte.",
+          "b2": "Les missions aléatoires sont équilibrées d'après les statistiques des missions officielles, mais n'ont pas été testées en partie. Voyez-les comme un premier brouillon.",
+          "b3": "Si un résultat vous semble étrange, notez la graine et les réglages en le signalant, afin de pouvoir le reproduire."
+        }
+      }
     }
   }
 }

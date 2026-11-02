@@ -28,6 +28,8 @@ every action button in a footer at the bottom:
 - **Mission modal** (click a mission row, or "Add Mission") — name,
   difficulty/survivors/duration, description, then objectives and special
   rules side by side in two columns.
+- **Additional maps** — a mission can have more than one map (separate boards played at the same time, like the official "A New Dawn - Part IV"). Tabs above the map editor add (+), rename (double-click), reorder (drag) and delete maps; each extra map prints on its own page with its own legend. For a building with several storeys, draw two zones with one tile of gap on a single map.
+- **Big maps get their own page** — when a mission's map would print too small beside the text, it moves to a second page (title + the map as large as fits, with its legend). A "Map page" selector in the map modal's footer overrides it (Auto / Own page / Same page).
 - **Map modal** (🗺 button on a mission row, or click a mission's map
   directly in the preview) — the Fabric.js tile/token editor for that
   mission's map. A game-selector row at the top picks which of the six
@@ -78,6 +80,27 @@ Use **Load Example** (sidebar) to load a complete 3-mission sample campaign
 — a good way to see a finished booklet, or a starting point to copy from.
 Use **Reset Campaign** to clear everything and start over from a blank
 default campaign.
+
+## Random campaign generator
+
+The sidebar's **Random campaign...** button opens a five-step wizard that
+builds a whole campaign for you: pick the expansions you own, the number of
+survivors, the campaign length (a number of missions or total play time), the
+difficulty curve and the mission style. Missions can come from a bundled
+library of 82 published and fan-made missions (original text, tiles and
+rotations; story arcs such as *A New Dawn* stay together in order), from
+randomly generated maps with composed objectives, special rules and tokens
+(spawns, start zone, exit, crates, doors, cars), or from a mix of both. The
+preview lets you reroll single missions or re-plan from the same seed before
+creating the campaign, which then replaces the current one (export first if you
+want to keep it) and can be edited like any other. Tokens imported from library
+missions are partial - add any missing objectives in the map editor.
+
+An in-app **How it works** guide (button in the wizard header, link in the sidebar; English, Spanish and French) explains the generator for players.
+
+See the **[user guide](docs/random-campaign-generator.md)** for every option,
+how random missions are built, and known limitations. (Maintainer docs:
+`docs/architecture/mission-generator.md`.)
 
 ## Development
 

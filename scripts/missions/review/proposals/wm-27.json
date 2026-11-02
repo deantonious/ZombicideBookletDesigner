@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "missionId": "wm-27",
+ "title": "The Dead Elite Squad",
+ "status": "proposed",
+ "revision": 1,
+ "confidence": "low",
+ "notes": "Auto-generated from the importer (tiles: rotation detection, min confidence 0.57; tokens: template-matching detector, reliable families plus objectives/crates >= 0.82).\nObjectives, crates, cars and abominations printed as art, and tokens hidden under the legend, are probably missing - compare with the official map.",
+ "tiles": [
+  {
+   "id": "tile-1",
+   "tileName": "21R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 270
+  },
+  {
+   "id": "tile-2",
+   "tileName": "18V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  {
+   "id": "tile-3",
+   "tileName": "16R",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  {
+   "id": "tile-4",
+   "tileName": "20R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  {
+   "id": "tile-5",
+   "tileName": "19V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 270
+  },
+  {
+   "id": "tile-6",
+   "tileName": "17V",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 90
+  }
+ ],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Survivor Starting Zone",
+   "x": 127.7,
+   "y": 128.4,
+   "rotation": 0,
+   "confidence": 0.99
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 9.9,
+   "y": 255.9,
+   "rotation": 270,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 17.6,
+   "y": 11.1,
+   "rotation": 0,
+   "confidence": 0.95
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Red",
+   "x": 133.8,
+   "y": 310.6,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Red",
+   "x": 45.1,
+   "y": 192,
+   "rotation": 0,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Red",
+   "x": 121.3,
+   "y": 357.7,
+   "rotation": 180,
+   "confidence": 0.92
+  }
+ ],
+ "images": [
+  {
+   "file": "map.png",
+   "x": 0,
+   "y": 0,
+   "w": 256,
+   "h": 384
+  }
+ ]
+}

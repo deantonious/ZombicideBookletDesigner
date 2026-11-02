@@ -1,0 +1,192 @@
+{
+  "id": "kvm-18",
+  "source": "kvm",
+  "code": "KVM18",
+  "title": "One Long Night",
+  "difficultyLabel": "Hard",
+  "survivors": null,
+  "survivorNames": [],
+  "durationMin": 90,
+  "durationMax": 120,
+  "materials": [],
+  "intro": "We heard jets flying over the city but they seem to be targeting other areas. If we could communicate with them, they can help us clear this area!\nBut first, we need to find a radio...",
+  "objectives": [
+    "Find the radio: recover the green objective",
+    "Cleaning the area: 1 - open all buildings.",
+    "destroy the Zone Invasion (see special rules \"Fireworks\").",
+    "kill all the Zombies. The game is won when the board is empty of all Zombies and all objectives have been completed."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place the Green Objectives randomly among the Red Objectives, facedown."
+    },
+    {
+      "title": "Here Tango Charlie...",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
+    },
+    {
+      "title": "Air support",
+      "description": "Once the green objective has been taken: a Survivor in an Invasion Zone may spend 1 Action to mark the zone. Roll 1 die and place it next to the Zone Invasion. At each End of Turn reduce the die by 1. When the die is removed (reaches 0): any Actor in the Area is killed, then the Zone Invasion is moved to the starting Invasion Area."
+    },
+    {
+      "title": "Fireworks",
+      "description": "When all the Zone Invasion are grouped in the starting Invasion Zone, throw a Molotov: remove all Zone Invasion."
+    },
+    {
+      "title": "Police car",
+      "description": "The Police car can be driven.\nWhen Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! Card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Nice car !",
+      "description": "The Pimpmobile can be driven.\nThe Pimpmobile contains a single Pimpweapon. Place a Pimpweapon Crate on top of it. The Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    },
+    {
+      "title": "Firecrackers and rockets!",
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+    }
+  ],
+  "tiles": [
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.657,
+      "confidence": 0.801,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.63,
+      "confidence": 0.896,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.729,
+      "confidence": 0.718,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.796,
+      "confidence": 0.646,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.636,
+      "confidence": 0.637,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.661,
+      "confidence": 0.55,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.837,
+      "confidence": 0.752,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.688,
+      "confidence": 0.633,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.775,
+      "confidence": 0.71,
+      "faceMismatch": false
+    }
+  ],
+  "pdf": "D:\\MEGAsync\\Personal\\Juegos\\Zombicide Compilation\\Kvm18 - One Long Night - EN.pdf",
+  "warnings": [],
+  "mapCandidates": [
+    {
+      "page": 0,
+      "rect": [
+        33.1,
+        399.7,
+        430.0,
+        796.6
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        33.1,
+        399.7,
+        429.8,
+        796.4
+      ]
+    },
+    {
+      "page": 0,
+      "rect": [
+        33.1,
+        399.4,
+        431.0,
+        797.3
+      ]
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "3V",
+    "4V",
+    "5V",
+    "6R",
+    "7R",
+    "8V",
+    "9R"
+  ],
+  "mapPage": 0,
+  "mapRect": [
+    33.1,
+    399.7,
+    430.0,
+    796.6
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.712,
+    "inset": 0.0
+  }
+}
