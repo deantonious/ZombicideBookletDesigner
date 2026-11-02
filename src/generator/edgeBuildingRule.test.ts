@@ -154,7 +154,7 @@ describe('official joins vs the building rule (report)', () => {
   const faces = buildAnnotations(proposals, {}, { includeProposed: true }).faces;
   const isIn = (k: string) => k === 'room' || k === 'corridor';
 
-  it('measures how many of the 462 official joins clash building-vs-outside (annotated spans and 3x3 cells)', () => {
+  it('measures how many of the 512 official joins clash building-vs-outside (annotated spans and 3x3 cells)', () => {
     const N = 200;
     let joins = 0;
     let none = 0;
@@ -198,11 +198,18 @@ describe('official joins vs the building rule (report)', () => {
       `building rule on ${joins} official joins (annotated spans): ${none} clash-free, ${slop} with <= ${BUILDING_CLASH_TOL * 100}% slop, ${big.length} real: ${big.join('; ')}\n` +
         `3x3 cells: ${fb.length} joins have a room cell facing a non-room cell (all pass through the strip / thin-strip allowances): ${fb.join('; ')}`,
     );
-    expect(joins).toBe(462);
-    expect(none + slop + big.length).toBe(462);
+    expect(joins).toBe(512);
+    expect(none + slop + big.length).toBe(512);
     // The only real one is wm-38 26R/22R (checked against the printed map: the bed room of 26R touches the neighbour's street strip).
-    expect(big).toEqual([expect.stringContaining('wm-38 26R@0 right / 22R@180 left')]);
+    // Plus three in wm-46 (Rio park board, map-ready since the vision pass): its tiles were checked by correlation at their printed cells, the
+    // picture itself puts a building strip against open ground there.
+    expect(big).toEqual([
+      expect.stringContaining('wm-38 26R@0 right / 22R@180 left'),
+      expect.stringContaining('wm-46 28V@90 bottom / 25V@90 top'),
+      expect.stringContaining('wm-46 25V@90 bottom / 23V@0 top'),
+      expect.stringContaining('wm-46 27V@270 bottom / 7R@270 top'),
+    ]);
     // The 3x3 clashes all involve a declared street strip or the inset-building artefact (Fort Hendrix 21R/19R...): 5 joins.
-    expect(fb.length).toBe(5);
+    expect(fb.length).toBe(8);
   });
 });

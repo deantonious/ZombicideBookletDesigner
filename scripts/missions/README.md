@@ -126,3 +126,8 @@ Precedence in `build-library.mjs`: an effective approved reconstruction (the rev
 Detector v2 additions: car templates (`Car-PoliceCar`, `Car-PimpMobile`), `Noise Token`; build-library keeps cars as reliable tokens
 (scale 0.48, rotation offsets), objectives/crates from score 0.82. Run the detector for non-map-ready missions too by naming them:
 `python -I scripts/missions/detect-tokens.py --debug wm-17 wm-18 ...` (takes ~70 s per mission; split the ids over several processes).
+
+## Vision tokens, overlays and tile fixes
+
+See `tokens-vision/README.md`. Tools: `token-grid.py` (overlay), `token-brief.mjs`, `token-check.mjs`, `tile-correlate.py`,
+`extract-wm09-map.py`, `extract-kvm17-floors.py`; `build-library.mjs --geometry`. Overrides added: `tileFixes`, `skipFanmade`.

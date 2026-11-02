@@ -1,0 +1,7 @@
+{
+  "id": "wm-02",
+  "source": "vision",
+  "note": "All 5 emitted tokens are right. Detection #5 (0.83, unknown-Abomination, black ring at the top of 8R/7R) is the printed Abomination (mission: 'Tango Down'); kept as Zombie-Abomination. Red objectives are card art, the Green firebomb objective is not printed.",
+  "confirm": [{ "i": 5, "tokenName": "Zombie-Abomination" }],
+  "tokens": []
+}

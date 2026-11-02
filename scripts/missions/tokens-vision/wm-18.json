@@ -1,0 +1,12 @@
+{
+  "id": "wm-18",
+  "source": "vision",
+  "note": "Detector tokens are right (exit, start, spawns, Pimpmobile, doors). Added the five yellow-ringed Walker markers on 4R/3V ('Place Walkers in the ...').",
+  "tokens": [
+    { "tokenName": "Zombie-Walker", "tile": "4R", "at": [0.49, 0.416] },
+    { "tokenName": "Zombie-Walker", "tile": "4R", "at": [0.39, 0.753] },
+    { "tokenName": "Zombie-Walker", "tile": "4R", "at": [0.545, 0.9] },
+    { "tokenName": "Zombie-Walker", "tile": "4R", "at": [0.865, 0.886] },
+    { "tokenName": "Zombie-Walker", "tile": "3V", "at": [0.99, 0.857] }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "kvmgn-3e",
+  "source": "vision",
+  "note": "Detector tokens are right (police car, 5 doors, 3 spawns, exit, start). Added: the ringed Abomination ('Randomly place an Abomination in the indicated location'), the blue-framed Objective (the 'blue target') in the bottom room of 7V and the Pimpmobile parked in the garage (7V, headed up).",
+  "tokens": [
+    { "tokenName": "Zombie-Abomination", "tile": "2R", "at": [0.993, 0.867] },
+    { "tokenName": "Objective-Blue", "tile": "7V", "at": [0.57, 0.895] },
+    { "tokenName": "Car-PimpMobile", "tile": "7V", "at": [0.466, 0.51], "rotation": 0 }
+  ]
+}

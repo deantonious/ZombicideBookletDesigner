@@ -59,6 +59,9 @@ export const OFFICIAL_SHAPES: { source: string; cells: P[] }[] = [
   { source: 'wm-30', cells: [[2, 0], [0, 2], [2, 2]] }, // L-tromino
   { source: 'wm-30', cells: [[0, 0], [2, 0], [2, 2]] }, // L-tromino (other orientation)
   { source: 'wm-48', cells: [[0, 0], [1, 2], [2, 4]] }, // half-offset diagonal
+  { source: 'wm-17', cells: [[0, 2], [2, 0], [2, 2], [4, 2]] }, // T-tetromino (map-ready since the 4V fix)
+  { source: 'wm-18', cells: [[0, 0], [0, 2], [0, 4], [2, 2], [2, 4]] }, // P-pentomino
+  { source: 'wm-52', cells: [[0, 0], [0, 2], [2, 0], [2, 2], [4, 1]] }, // 2x2 block plus a half-offset tile on the right
 ];
 
 const MAX_DIM = 8;

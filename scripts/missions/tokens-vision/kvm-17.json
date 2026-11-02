@@ -1,0 +1,10 @@
+{
+  "id": "kvm-17",
+  "source": "vision",
+  "note": "Now map-ready as three boards (floor 1 = main map, floor 2 = 1V 7V, floor 3 = 9R). tile-correlate.py verified the floor 2-3 rotations: 1V r180 0.73, 7V r90 0.71, 9R r90 0.55 (next best 0.32 / 0.29 / 0.24); floor 1 comes from the rotation detector (0.74-0.87). Detector tokens on floor 1 (start, starting spawn, spawn) kept. Floor 3: the electro-cosmic portal (green spawn) in the central building and its two open doors. The numbered orange / teal staircase badges are not catalog tokens.",
+  "tokens": [
+    { "tokenName": "Spawn-Green", "board": 2, "tile": "9R", "at": [0.485, 0.47] },
+    { "tokenName": "Door-Open-Red", "board": 2, "tile": "9R", "at": [0.27, 0.485], "rotation": 180 },
+    { "tokenName": "Door-Open-Red", "board": 2, "tile": "9R", "at": [0.727, 0.485], "rotation": 0 }
+  ]
+}

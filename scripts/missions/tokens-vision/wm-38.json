@@ -1,0 +1,12 @@
+{
+  "id": "wm-38",
+  "source": "vision",
+  "note": "Detector tokens (start, starting spawn, 2 red spawns) are right. Missed: the Blue door that 'cannot be opened' on 28R (bar on its right side), the three round red skull '!' markers (Surprise Spawns art) and the Shiny Seeker (Clown Walker) portrait. The dashed yellow square is the highlighted trap zone (a zone highlight, not a token); objectives are not printed.",
+  "tokens": [
+    { "tokenName": "Door-Closed-Blue", "tile": "28R", "at": [0.38, 0.51], "rotation": 180 },
+    { "tokenName": "Surprise Spawns", "tile": "28R", "at": [0.907, 0.095] },
+    { "tokenName": "Surprise Spawns", "tile": "8R", "at": [0.097, 0.095] },
+    { "tokenName": "Surprise Spawns", "tile": "28R", "at": [0.105, 0.99] },
+    { "tokenName": "Zombie-Walker", "tile": "8R", "at": [0.006, 0.81] }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "kvmgn-2c",
+  "source": "vision",
+  "note": "Detector tokens (2 starts, starting spawn, 2 red spawns...) are right. Missed: the two yellow convertibles (Pimp mobile) each Survivor group starts in; headings are a best guess.",
+  "tokens": [
+    { "tokenName": "Car-PimpMobile", "tile": "1R", "at": [0.975, 0.97], "rotation": 90 },
+    { "tokenName": "Car-PimpMobile", "tile": "5R", "at": [0.49, 0.95], "rotation": 90 }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "kvm-01",
+  "source": "vision",
+  "note": "Detector tokens are right (police car, exit, starting spawn, blue spawn, start). Added the yellow-ringed zombie marker at the 8R/3R seam. 'John Doe' and the objectives are not printed as tokens.",
+  "tokens": [
+    { "tokenName": "Zombie-Walker", "tile": "8R", "at": [0.02, 0.95] }
+  ]
+}

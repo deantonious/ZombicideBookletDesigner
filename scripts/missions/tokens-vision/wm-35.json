@@ -1,0 +1,10 @@
+{
+  "id": "wm-35",
+  "source": "vision",
+  "note": "Detector tokens are right. Added the three ringed zombie markers ('Place a Walker, a Runner and a Brute as indicated': grey ring = Walker, yellow ring = Runner, green ring = Brute/Fatty; the type assignment is a best guess from the ring colours). Red/Green/Blue objectives are not printed (shuffled facedown).",
+  "tokens": [
+    { "tokenName": "Zombie-Walker", "tile": "1V", "at": [0.146, 0.496] },
+    { "tokenName": "Zombie-Runner", "tile": "6V", "at": [0.516, 0.985] },
+    { "tokenName": "Zombie-Fatty", "tile": "5R", "at": [0.496, 0.83] }
+  ]
+}

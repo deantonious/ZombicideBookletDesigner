@@ -1,0 +1,13 @@
+{
+  "id": "dd-02",
+  "source": "vision",
+  "note": "The faded DD2 print defeats the template detector (it found 2 doors, start and starting spawn, all right). Added from the overlay: Green spawn (left edge, vertical), Blue spawn (right edge, vertical), a Red spawn on the bottom edge, the Blue objective (5V), the Green objective (8V) and the Red-framed objective on 3R.",
+  "tokens": [
+    { "tokenName": "Spawn-Green", "tile": "4R", "at": [0.073, 0.943], "rotation": 90 },
+    { "tokenName": "Spawn-Blue", "tile": "7V", "at": [0.92, 0.943], "rotation": 90 },
+    { "tokenName": "Spawn-Red", "tile": "6R", "at": [0.977, 0.925] },
+    { "tokenName": "Objective-Blue", "tile": "5V", "at": [0.233, 0.197] },
+    { "tokenName": "Objective-Green", "tile": "8V", "at": [0.73, 0.345] },
+    { "tokenName": "Objective-Red", "tile": "3R", "at": [0.33, 0.5] }
+  ]
+}

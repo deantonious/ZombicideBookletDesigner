@@ -473,7 +473,7 @@ for (const id of ids.filter((i) => /^kvm-\d+$/.test(i)).sort()) {
   const raw = readRaw(id);
   const fanId = `fanmade-${String(n).padStart(2, '0')}`;
   let tilesOverride;
-  if (ids.includes(fanId)) {
+  if (ids.includes(fanId) && !OVERRIDES[id]?.skipFanmade) {
     const fan = readRaw(fanId);
     tilesOverride = crossCheck(id, raw, fan);
   }
@@ -523,7 +523,20 @@ for (const [id, fan, code] of [
 /** Overrides may replace any *raw* field first (used for wm-09, which is image-only). */
 function applyRawOverride(id, raw) {
   const o = OVERRIDES[id]?.raw;
-  return o ? { ...raw, ...o } : raw;
+  const out = o ? { ...raw, ...o } : raw;
+  // overrides[id].tileFixes {tileName: {tileName?, rotation?, confidence?, faceMismatch?, why}}: a tile checked against the printed map
+  // (scripts/missions/tile-correlate.py + the token-grid.py overlay); applied to the raw tile BEFORE the map-ready checks.
+  const fixes = OVERRIDES[id]?.tileFixes;
+  if (!fixes) return out;
+  return {
+    ...out,
+    tiles: (out.tiles ?? []).map((t) => {
+      const f = fixes[t.tileName];
+      if (!f) return t;
+      const { why: _why, ...rest } = f;
+      return { ...t, ...rest };
+    }),
+  };
 }
 
 // --- overrides, tags, arcs, ordering ----------------------------------------
@@ -541,7 +554,7 @@ for (const r of list) {
   const o = OVERRIDES[m.id];
   if (o) {
     for (const [k, v] of Object.entries(o)) {
-      if (k === 'tokens' || k === 'tokensDrop' || k === 'tokensAdd' || k === 'tileConfidence' || k === 'extraMapsMeta' || k === 'raw' || k === 'why' || k === 'textFixes' || k === 'addTags' || k === 'removeTags' || k === '_comment') continue;
+      if (k === 'tokens' || k === 'tokensDrop' || k === 'tokensAdd' || k === 'tileConfidence' || k === 'tileFixes' || k === 'skipFanmade' || k === 'extraMapsMeta' || k === 'raw' || k === 'why' || k === 'textFixes' || k === 'addTags' || k === 'removeTags' || k === '_comment') continue;
       if (v === null) delete m[k];
       else m[k] = v;
     }
@@ -561,7 +574,16 @@ for (const r of list) {
 }
 // --- tokens (scripts/missions/tokens/<id>.json from detect-tokens.py) ---------------
 const TOKEN_DIR = path.join(HERE, 'tokens');
+// Vision transcriptions (tokens-vision/<id>.json): tokens read by eye from the printed map, see tokens-vision/README.md.
+const VISION_DIR = path.join(HERE, 'tokens-vision');
+const readVision = (id) => {
+  const f = path.join(VISION_DIR, `${id}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+};
 const GRID = 128;
+// A vision token within this distance (library px = 0.3 tile) of a detection of the same kind confirms it instead of adding a duplicate.
+const VISION_DEDUPE = 0.3 * 128;
+const tokenKind = (n) => n.replace(/[-_](Red|Green|Blue)$/, '').replace(/^Door-(Open|Closed)$/, 'Door');
 // Catalog token names we import (all exist in assetManifest.ts). Spawns / start zone / exit / doors are reliable
 // (precision ~97-100%, see tokens-report.md). Objectives and crates are often drawn as art rather than tokens, so
 // only hits >= TOKEN_WEAK_MIN_SCORE are kept (a partial list; `tokensPartial` is always true).
@@ -600,46 +622,106 @@ function libraryTokens(m, rawRec, ignoreReady) {
   const file = path.join(TOKEN_DIR, `${m.id}.json`);
   const o = OVERRIDES[m.id] ?? {};
   if ((!m.mapReady && !ignoreReady) || o.tokensDrop === true) return [];
-  if (Array.isArray(o.tokens)) return o.tokens; // already in library coordinates: replaces detection
-  if (!fs.existsSync(file)) return [];
-  const frames = boardFrames(rawRec);
-  const drop = new Set(Array.isArray(o.tokensDrop) ? o.tokensDrop : []); // indexes into tokens/<id>.json
-  const toks = [];
-  JSON.parse(fs.readFileSync(file, 'utf8')).forEach((t, idx) => {
-    if (drop.has(idx)) return;
-    const keep = TOKEN_RELIABLE.has(t.tokenName) || (TOKEN_WEAK.has(t.tokenName) && t.score >= (TOKEN_WEAK_MIN[t.tokenName] ?? TOKEN_WEAK_MIN_SCORE));
-    const f = frames[t.board];
-    if (!keep || !f) return;
-    const x = t.x - f.minX * GRID + f.offset * GRID;
-    const y = t.y - f.minY * GRID;
-    const gx = x / GRID;
-    const gy = y / GRID;
-    if (!m.tiles.some((u) => gx >= u.gridX && gx < u.gridX + 1 && gy >= u.gridY && gy < u.gridY + 1)) {
-      note(m.id, 'warning', `token ${t.tokenName} at (${r2(x)}, ${r2(y)}) lies outside every tile - dropped`);
-      return;
+  const vision = readVision(m.id);
+  let toks;
+  if (Array.isArray(o.tokens)) {
+    toks = o.tokens.map((t) => ({ ...t })); // already in library coordinates: replaces detection
+  } else {
+    toks = [];
+    if (fs.existsSync(file)) {
+      const frames = boardFrames(rawRec);
+      const drop = new Set([...(Array.isArray(o.tokensDrop) ? o.tokensDrop : []), ...(vision?.drop ?? [])]); // indexes into tokens/<id>.json
+      const confirm = new Map((vision?.confirm ?? []).map((c) => (typeof c === 'number' ? [c, {}] : [c.i, c])));
+      JSON.parse(fs.readFileSync(file, 'utf8')).forEach((t, idx) => {
+        if (drop.has(idx)) return;
+        const conf = confirm.get(idx);
+        const name = conf?.tokenName ?? t.tokenName;
+        const keep = !!conf || TOKEN_RELIABLE.has(name) || (TOKEN_WEAK.has(name) && t.score >= (TOKEN_WEAK_MIN[name] ?? TOKEN_WEAK_MIN_SCORE));
+        const f = frames[t.board];
+        if (!keep || !f) return;
+        const x = t.x - f.minX * GRID + f.offset * GRID;
+        const y = t.y - f.minY * GRID;
+        const gx = x / GRID;
+        const gy = y / GRID;
+        if (!m.tiles.some((u) => gx >= u.gridX && gx < u.gridX + 1 && gy >= u.gridY && gy < u.gridY + 1)) {
+          note(m.id, 'warning', `token ${t.tokenName} at (${r2(x)}, ${r2(y)}) lies outside every tile - dropped`);
+          return;
+        }
+        const tok = { tokenName: name, x: r2(x), y: r2(y), rotation: (((Math.round(t.rotation) + (name.startsWith('Door-') ? DOOR_ROT_OFFSET : CAR_ROT_OFFSET[name] ?? 0)) % 360) + 360) % 360, confidence: r2(conf ? Math.max(t.score, 0.9) : t.score) };
+        const sc = TOKEN_SCALE[name] ?? TOKEN_SCALE[name.replace(/[-_](Red|Green|Blue)$/, '')];
+        if (sc) tok.scale = sc;
+        toks.push(tok);
+      });
     }
-    const tok = { tokenName: t.tokenName, x: r2(x), y: r2(y), rotation: (((Math.round(t.rotation) + (t.tokenName.startsWith('Door-') ? DOOR_ROT_OFFSET : CAR_ROT_OFFSET[t.tokenName] ?? 0)) % 360) + 360) % 360, confidence: r2(t.score) };
-    const sc = TOKEN_SCALE[t.tokenName] ?? TOKEN_SCALE[t.tokenName.replace(/[-_](Red|Green|Blue)$/, '')];
-    if (sc) tok.scale = sc;
-    toks.push(tok);
-  });
+  }
   // overrides.tokensAdd: hand-placed tokens {tokenName, board (0-based), x, y (board-local world px, 128/tile, board's tile min = 0,0), rotation?, scale?}
   for (const a of o.tokensAdd ?? []) {
-    const f = frames[a.board ?? 0];
+    const f = boardFrames(rawRec)[a.board ?? 0];
     if (!f) continue;
     const tok = { tokenName: a.tokenName, x: r2(a.x + f.offset * GRID), y: r2(a.y), rotation: a.rotation ?? 0, confidence: 1 };
     if (a.scale) tok.scale = a.scale;
     toks.push(tok);
   }
+  if (vision) mergeVision(m, rawRec, vision, toks);
   return toks;
 }
+/**
+ * Merge the tokens of tokens-vision/<id>.json into `toks` (library coordinates, mutated). A vision token is
+ * {tokenName, tile, board?, cell:[row,col] | at:[fx,fy], rotation?, scale?}: tile name + position inside that tile AS DRAWN
+ * on the map (rotated frame; cell = 3x3 zone cell centre, at = fraction 0..1 of the tile). Within VISION_DEDUPE of a token of the
+ * same kind it confirms that token (the detector's position/rotation is kept, the vision name wins, confidence 1).
+ */
+function mergeVision(m, rawRec, vision, toks) {
+  const frames = boardFrames(rawRec);
+  const boardOf = (gx) => {
+    let b = 0;
+    frames.forEach((f, i) => {
+      if (gx >= f.offset - 0.5 + 0.01) b = i;
+    });
+    return b;
+  };
+  for (const v of vision.tokens ?? []) {
+    const board = v.board ?? 0;
+    const tile = m.tiles.find((t) => t.tileName === v.tile && boardOf(t.gridX) === board);
+    if (!tile) {
+      note(m.id, 'warning', `vision token ${v.tokenName}: tile ${v.tile} (board ${board}) not in the mission - skipped`);
+      continue;
+    }
+    const [fx, fy] = v.at ?? [((v.cell?.[1] ?? 1) + 0.5) / 3, ((v.cell?.[0] ?? 1) + 0.5) / 3];
+    const x = r2((tile.gridX + fx) * GRID);
+    const y = r2((tile.gridY + fy) * GRID);
+    const rot = ((Math.round(v.rotation ?? 0) % 360) + 360) % 360;
+    const near = toks.find((t) => !t._vision && tokenKind(t.tokenName) === tokenKind(v.tokenName) && Math.hypot(t.x - x, t.y - y) <= VISION_DEDUPE);
+    if (near) {
+      near.tokenName = v.tokenName;
+      near.confidence = 1;
+      near._vision = true;
+      continue;
+    }
+    const tok = { tokenName: v.tokenName, x, y, rotation: rot, confidence: 1, _vision: true };
+    const sc = v.scale ?? TOKEN_SCALE[v.tokenName] ?? TOKEN_SCALE[v.tokenName.replace(/[-_](Red|Green|Blue)$/, '')];
+    if (sc) tok.scale = sc;
+    toks.push(tok);
+  }
+  for (const t of toks) delete t._vision;
+}
+/** The raw board record the token detector worked on (raw/<id>.json), else the one the library was built from (wm-09: overrides.raw). */
+function tokenRaw(id, r) {
+  const f = path.join(RAW, `${id}.json`);
+  if (fs.existsSync(f)) {
+    const raw = readRaw(id);
+    if ((raw.tiles ?? []).length) return (raw.extraBoards ?? []).length || !(r.raw?.extraBoards ?? []).length ? raw : r.raw; // kvm-17: floors 2-3 come from the override
+  }
+  return r.raw;
+}
+const hasTokenSource = (id) => Array.isArray((OVERRIDES[id] ?? {}).tokens) || fs.existsSync(path.join(TOKEN_DIR, `${id}.json`)) || fs.existsSync(path.join(VISION_DIR, `${id}.json`));
 const tokenTotals = {};
 let tokenMissions = 0;
 for (const r of list) {
   const m = r.m;
   const o = OVERRIDES[m.id] ?? {};
   if (!m.mapReady || o.tokensDrop === true) continue;
-  const toks = Array.isArray(o.tokens) || fs.existsSync(path.join(TOKEN_DIR, `${m.id}.json`)) ? libraryTokens(m, Array.isArray(o.tokens) ? null : readRaw(m.id), false) : [];
+  const toks = hasTokenSource(m.id) ? libraryTokens(m, tokenRaw(m.id, r), false) : [];
   if (toks.length === 0) continue;
   m.tokens = toks;
   m.tokensPartial = true;
@@ -719,6 +801,19 @@ function imageFrames(rawRec, id) {
   });
   return out;
 }
+// node scripts/missions/build-library.mjs --geometry : work/geometry.json = per mission the flat library layout (tiles, current tokens,
+// official map picture placement) that token-grid.py draws its overlay on (git-ignored work dir; see tokens-vision/README.md).
+if (CLI.includes('--geometry')) {
+  const geo = {};
+  for (const r of list) {
+    const m = r.m;
+    const raw = hasTokenSource(m.id) || (r.raw?.tiles ?? []).length ? tokenRaw(m.id, r) : r.raw;
+    geo[m.id] = { mapReady: m.mapReady, title: m.title, tiles: m.tiles, tokens: m.tokens ?? [], images: raw ? imageFrames(raw, m.id) : [], frames: raw ? boardFrames(raw) : [] };
+  }
+  fs.mkdirSync(path.join(HERE, 'work'), { recursive: true });
+  fs.writeFileSync(path.join(HERE, 'work', 'geometry.json'), JSON.stringify(geo));
+  console.log(`geometry.json: ${Object.keys(geo).length} missions`);
+}
 if (CLI.includes('--proposals')) {
   const force = CLI.includes('--force');
   const only = CLI.filter((a) => !a.startsWith('--'));
@@ -730,7 +825,7 @@ if (CLI.includes('--proposals')) {
     const file = path.join(REVIEW_DIR, 'proposals', `${m.id}.json`);
     if (fs.existsSync(file) && !force) continue;
     const noteCount = reviewNotes.length;
-    const toks = libraryTokens(m, Array.isArray((OVERRIDES[m.id] ?? {}).tokens) ? null : fs.existsSync(path.join(TOKEN_DIR, `${m.id}.json`)) ? readRaw(m.id) : null, true);
+    const toks = hasTokenSource(m.id) ? libraryTokens(m, tokenRaw(m.id, r), true) : [];
     reviewNotes.length = noteCount; // libraryTokens re-notes dropped tokens already reported by the library pass
     const mine = reviewNotes.filter((n) => n.id === m.id && ['unmapped', 'crosscheck', 'warning', 'info'].includes(n.kind)).map((n) => `${n.kind}: ${n.text}`);
     const minConf = m.tiles.length ? Math.min(...m.tiles.map((t) => t.confidence)) : 0;

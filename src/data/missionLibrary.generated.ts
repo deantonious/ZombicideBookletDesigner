@@ -112,6 +112,41 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 245.4,
         "rotation": 180,
         "confidence": 0.93
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 129.28,
+        "y": 129.28,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 127.36,
+        "y": 66.56,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 11.52,
+        "y": 121.6,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 19.2,
+        "y": 121.6,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 127.36,
+        "y": 188.16,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -235,6 +270,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 128.2,
         "rotation": 270,
         "confidence": 0.93
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 126.9,
+        "y": 32.2,
+        "rotation": 0,
+        "confidence": 0.9
       }
     ],
     "tokensPartial": true
@@ -381,6 +423,27 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 120.7,
         "rotation": 270,
         "confidence": 0.92
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 186.88,
+        "y": 66.56,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 232.32,
+        "y": 61.44,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 238.72,
+        "y": 61.44,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -1141,6 +1204,30 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 57,
         "rotation": 90,
         "confidence": 0.9
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 65.28,
+        "y": 128.9,
+        "rotation": 45,
+        "confidence": 1,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 127.36,
+        "y": 190.72,
+        "rotation": 124,
+        "confidence": 1,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 65.28,
+        "y": 251.52,
+        "rotation": 224,
+        "confidence": 1,
+        "scale": 0.48
       }
     ],
     "tokensPartial": true
@@ -1225,7 +1312,80 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       }
     ],
     "mapReady": true,
-    "tags": []
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Spawn-Red",
+        "x": 22.02,
+        "y": 13.82,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 18.82,
+        "y": 246.78,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 242.94,
+        "y": 129.02,
+        "rotation": 270,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Exit",
+        "x": 243.46,
+        "y": 63.87,
+        "rotation": 270,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 18.82,
+        "y": 192.9,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.55,
+        "y": 64.64,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 70.66,
+        "y": 137.22,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 192.38,
+        "y": 136.06,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.3,
+        "y": 189.57,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.3,
+        "y": 233.47,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "wm-10",
@@ -2378,19 +2538,50 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "confidence": 0.75
       },
       {
-        "tileName": "3R",
+        "tileName": "4V",
         "gridX": 2,
         "gridY": 1,
-        "rotation": 90,
-        "confidence": 0.08
+        "rotation": 0,
+        "confidence": 0.72
       }
     ],
-    "mapReady": false,
+    "mapReady": true,
     "tags": [
       "origin-story",
       "short",
       "solo"
-    ]
+    ],
+    "tokens": [
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 192,
+        "y": 128.2,
+        "rotation": 0,
+        "confidence": 0.99
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 10.2,
+        "y": 149,
+        "rotation": 270,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 150.9,
+        "y": 10.3,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 372.3,
+        "y": 235.3,
+        "rotation": 90,
+        "confidence": 0.89
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "wm-18",
@@ -2475,15 +2666,117 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "gridX": 1,
         "gridY": 2,
         "rotation": 270,
-        "confidence": 0.49
+        "confidence": 0.6
       }
     ],
-    "mapReady": false,
+    "mapReady": true,
     "tags": [
       "duo",
       "origin-story",
       "short"
-    ]
+    ],
+    "tokens": [
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 238.6,
+        "y": 251.2,
+        "rotation": 0,
+        "confidence": 0.98,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 12.4,
+        "y": 255.2,
+        "rotation": 270,
+        "confidence": 0.97
+      },
+      {
+        "tokenName": "Exit",
+        "x": 64.2,
+        "y": 63.9,
+        "rotation": 0,
+        "confidence": 0.96
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 222.5,
+        "y": 326.2,
+        "rotation": 0,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 94.9,
+        "y": 61.9,
+        "rotation": 0,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 242.9,
+        "y": 146.2,
+        "rotation": 90,
+        "confidence": 0.94
+      },
+      {
+        "tokenName": "Spawn-Green",
+        "x": 13.7,
+        "y": 21.6,
+        "rotation": 270,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 191.4,
+        "y": 275.4,
+        "rotation": 0,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 191.4,
+        "y": 248.6,
+        "rotation": 270,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 190.72,
+        "y": 309.25,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 177.92,
+        "y": 352.38,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 197.76,
+        "y": 371.2,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 238.72,
+        "y": 369.41,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 126.72,
+        "y": 365.7,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "wm-19",
@@ -4173,6 +4466,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 11.6,
         "rotation": 0,
         "confidence": 0.82
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 127.36,
+        "y": 192,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -4660,14 +4960,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "gridX": 0,
         "gridY": 1,
         "rotation": 180,
-        "confidence": 0.43
+        "confidence": 0.6
       },
       {
         "tileName": "7V",
         "gridX": 1,
         "gridY": 1,
         "rotation": 180,
-        "confidence": 0.48
+        "confidence": 0.6
       },
       {
         "tileName": "4V",
@@ -4677,12 +4977,211 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "confidence": 0.66
       }
     ],
-    "mapReady": false,
+    "mapReady": true,
     "tags": [],
     "arc": {
       "id": "a-new-dawn",
       "part": 6
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 63.6,
+        "y": 77.5,
+        "rotation": 0,
+        "confidence": 0.97
+      },
+      {
+        "tokenName": "Spawn-Blue",
+        "x": 127.9,
+        "y": 10.6,
+        "rotation": 0,
+        "confidence": 0.97
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 128,
+        "y": 128,
+        "rotation": 0,
+        "confidence": 0.97
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 278.7,
+        "y": 204,
+        "rotation": 180,
+        "confidence": 0.96
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 321.2,
+        "y": 116,
+        "rotation": 0,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 63.5,
+        "y": 204,
+        "rotation": 180,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 147.7,
+        "y": 204.8,
+        "rotation": 180,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 235.9,
+        "y": 77.2,
+        "rotation": 0,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Spawn-Green",
+        "x": 255.5,
+        "y": 242.8,
+        "rotation": 180,
+        "confidence": 0.94
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 266.8,
+        "y": 222.2,
+        "rotation": 90,
+        "confidence": 0.94
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 111.9,
+        "y": 34.8,
+        "rotation": 270,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Door-Open_Green",
+        "x": 173.5,
+        "y": 142.8,
+        "rotation": 0,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Door-Open-Blue",
+        "x": 173.5,
+        "y": 112.9,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 155.26,
+        "y": 52.48,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 155.26,
+        "y": 76.29,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 112,
+        "y": 76.8,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 318.72,
+        "y": 64,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 199.68,
+        "y": 107.01,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 222.72,
+        "y": 107.01,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 206.08,
+        "y": 140.16,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 193.28,
+        "y": 155.78,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 318.72,
+        "y": 140.16,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 109.44,
+        "y": 189.95,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Fatty",
+        "x": 56.7,
+        "y": 107.26,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Fatty",
+        "x": 270.08,
+        "y": 107.26,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Fatty",
+        "x": 237.7,
+        "y": 201.6,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 74.24,
+        "y": 147.71,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 311.94,
+        "y": 185.34,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "wm-33",
@@ -5202,6 +5701,27 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 72.2,
         "rotation": 180,
         "confidence": 0.92
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 18.69,
+        "y": 63.49,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 194.05,
+        "y": 126.08,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Fatty",
+        "x": 63.49,
+        "y": 234.24,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -5642,6 +6162,41 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 243.9,
         "rotation": 180,
         "confidence": 0.96
+      },
+      {
+        "tokenName": "Door-Closed-Blue",
+        "x": 48.64,
+        "y": 65.28,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Surprise Spawns",
+        "x": 116.1,
+        "y": 12.16,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Surprise Spawns",
+        "x": 140.42,
+        "y": 12.16,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Surprise Spawns",
+        "x": 13.44,
+        "y": 126.72,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 128.77,
+        "y": 103.68,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -6922,7 +7477,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "gridX": 0,
         "gridY": 0,
         "rotation": 90,
-        "confidence": 0.48
+        "confidence": 0.75
       },
       {
         "tileName": "8R",
@@ -6960,11 +7515,154 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "confidence": 0.89
       }
     ],
-    "mapReady": false,
+    "mapReady": true,
     "tags": [
       "easter",
       "seasonal"
-    ]
+    ],
+    "tokens": [
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 191.9,
+        "y": 244,
+        "rotation": 180,
+        "confidence": 0.96
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 191.7,
+        "y": 192.6,
+        "rotation": 0,
+        "confidence": 0.94
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 222.9,
+        "y": 192.3,
+        "rotation": 0,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 371.4,
+        "y": 128.8,
+        "rotation": 90,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 13.1,
+        "y": 128.5,
+        "rotation": 270,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 369.3,
+        "y": 222.6,
+        "rotation": 180,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 74.1,
+        "y": 177.5,
+        "rotation": 180,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 46,
+        "y": 18.9,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 364.3,
+        "y": 46.3,
+        "rotation": 90,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 12.7,
+        "y": 72.4,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 160.3,
+        "y": 192.1,
+        "rotation": 180,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 20,
+        "y": 19,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 364.3,
+        "y": 19,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 182.5,
+        "y": 13.6,
+        "rotation": 0,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 204.4,
+        "y": 57.6,
+        "rotation": 90,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 53.1,
+        "y": 50.7,
+        "rotation": 180,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 324.5,
+        "y": 243.6,
+        "rotation": 180,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 310,
+        "y": 19,
+        "rotation": 0,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 365.95,
+        "y": 64,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 56.7,
+        "y": 237.7,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "wm-46",
@@ -7055,7 +7753,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "gridX": 0,
         "gridY": 2,
         "rotation": 0,
-        "confidence": 0.49
+        "confidence": 0.6
       },
       {
         "tileName": "7R",
@@ -7065,8 +7763,165 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "confidence": 0.64
       }
     ],
-    "mapReady": false,
-    "tags": []
+    "mapReady": true,
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 128.4,
+        "y": 371.4,
+        "rotation": 180,
+        "confidence": 0.96
+      },
+      {
+        "tokenName": "Exit",
+        "x": 54,
+        "y": 16.6,
+        "rotation": 270,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 128.3,
+        "y": 267.9,
+        "rotation": 0,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 11.7,
+        "y": 274.2,
+        "rotation": 270,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 205.5,
+        "y": 85.1,
+        "rotation": 180,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 55.2,
+        "y": 307.4,
+        "rotation": 270,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Spawn-Blue",
+        "x": 244,
+        "y": 16.3,
+        "rotation": 90,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 243.7,
+        "y": 79.5,
+        "rotation": 90,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 202.6,
+        "y": 329.3,
+        "rotation": 270,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 207.9,
+        "y": 236.3,
+        "rotation": 180,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 74.9,
+        "y": 113.8,
+        "rotation": 270,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 42.6,
+        "y": 145.4,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 174.3,
+        "y": 149.5,
+        "rotation": 0,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 12.1,
+        "y": 162.7,
+        "rotation": 90,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 193.6,
+        "y": 107.2,
+        "rotation": 180,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 240.1,
+        "y": 244.3,
+        "rotation": 0,
+        "confidence": 0.84
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 12.8,
+        "y": 8.9,
+        "rotation": 180,
+        "confidence": 0.83
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 199.9,
+        "y": 304.7,
+        "rotation": 0,
+        "confidence": 0.83
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 12.16,
+        "y": 332.03,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Surprise Spawns",
+        "x": 33.66,
+        "y": 22.91,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Surprise Spawns",
+        "x": 13.44,
+        "y": 237.18,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Surprise Spawns",
+        "x": 33.66,
+        "y": 241.15,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "wm-47",
@@ -7826,39 +8681,224 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "gridX": 0,
         "gridY": 0,
         "rotation": 0,
-        "confidence": 0.27
+        "confidence": 0.6
       },
       {
         "tileName": "1R",
         "gridX": 1,
         "gridY": 0,
         "rotation": 0,
-        "confidence": 0.03
+        "confidence": 0.6
       },
       {
         "tileName": "6R",
         "gridX": 2,
         "gridY": 0.5,
         "rotation": 90,
-        "confidence": 0.66
+        "confidence": 0.8
       },
       {
         "tileName": "9V",
         "gridX": 0,
         "gridY": 1,
         "rotation": 180,
-        "confidence": 0.41
+        "confidence": 0.6
       },
       {
         "tileName": "2R",
         "gridX": 1,
         "gridY": 1,
         "rotation": 90,
-        "confidence": 0.47
+        "confidence": 0.7
       }
     ],
-    "mapReady": false,
-    "tags": []
+    "mapReady": true,
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Exit",
+        "x": 372,
+        "y": 128.1,
+        "rotation": 90,
+        "confidence": 0.97
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 242.9,
+        "y": 244,
+        "rotation": 180,
+        "confidence": 0.96
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 243,
+        "y": 12.9,
+        "rotation": 0,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Spawn-Blue",
+        "x": 372,
+        "y": 83.9,
+        "rotation": 90,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 95.5,
+        "y": 144.7,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 12.3,
+        "y": 19.8,
+        "rotation": 270,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 12.3,
+        "y": 234.6,
+        "rotation": 270,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Spawn-Green",
+        "x": 372,
+        "y": 172.1,
+        "rotation": 90,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Door-Closed-Blue",
+        "x": 95.5,
+        "y": 113.2,
+        "rotation": 0,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 198.1,
+        "y": 107.8,
+        "rotation": 180,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 11.3,
+        "y": 75,
+        "rotation": 270,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 318.1,
+        "y": 137,
+        "rotation": 0,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 192.3,
+        "y": 134.9,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Objective-Blue",
+        "x": 17,
+        "y": 203.7,
+        "rotation": 180,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 156.4,
+        "y": 201.7,
+        "rotation": 270,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Objective-Green",
+        "x": 128.9,
+        "y": 127.2,
+        "rotation": 180,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 309.9,
+        "y": 114.3,
+        "rotation": 180,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 110.7,
+        "y": 205.7,
+        "rotation": 0,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 110.6,
+        "y": 178.4,
+        "rotation": 180,
+        "confidence": 0.83
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 118.78,
+        "y": 64,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 23.04,
+        "y": 120.06,
+        "rotation": 270,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.04,
+        "y": 192,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 74.75,
+        "y": 50.3,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 143.1,
+        "y": 78.34,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 180.99,
+        "y": 178.56,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 25.22,
+        "y": 181.25,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvm-01",
@@ -8007,6 +9047,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 127.2,
         "rotation": 270,
         "confidence": 0.83
+      },
+      {
+        "tokenName": "Zombie-Walker",
+        "x": 130.56,
+        "y": 121.6,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -8669,6 +9716,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 252.4,
         "rotation": 0,
         "confidence": 0.81
+      },
+      {
+        "tokenName": "Objective-Green",
+        "x": 203.52,
+        "y": 177.92,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -8974,8 +10028,135 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "confidence": 0.74
       }
     ],
-    "mapReady": false,
-    "tags": []
+    "mapReady": true,
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 319.8,
+        "y": 142,
+        "rotation": 90,
+        "confidence": 0.96,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 449.1,
+        "y": 258.5,
+        "rotation": 90,
+        "confidence": 0.94
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 190.4,
+        "y": 260.2,
+        "rotation": 90,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 316,
+        "y": 219.4,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 164.5,
+        "y": 192,
+        "rotation": 180,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 135.3,
+        "y": 190.5,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 475.3,
+        "y": 188.1,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Exit",
+        "x": 320.2,
+        "y": 8.6,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 320.7,
+        "y": 161.7,
+        "rotation": 270,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 256.3,
+        "y": 377.2,
+        "rotation": 0,
+        "confidence": 0.79
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 319.6,
+        "y": 254.5,
+        "rotation": 0,
+        "confidence": 0.79
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 384.6,
+        "y": 377.2,
+        "rotation": 0,
+        "confidence": 0.79
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 504.7,
+        "y": 189.6,
+        "rotation": 270,
+        "confidence": 0.76
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 237.44,
+        "y": 357.12,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.5
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 274.82,
+        "y": 357.12,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.5
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 367.36,
+        "y": 357.12,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.5
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 391.42,
+        "y": 357.12,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.5
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvm-08",
@@ -10233,7 +11414,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "x": 259,
         "y": 361.8,
         "rotation": 0,
-        "confidence": 0.8
+        "confidence": 1
       },
       {
         "tokenName": "Survivor Starting Zone",
@@ -10241,6 +11422,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 190.2,
         "rotation": 0,
         "confidence": 0.8
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 250.88,
+        "y": 7.17,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -10308,54 +11496,115 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "gridX": 0,
         "gridY": 0,
         "rotation": 0,
-        "confidence": 0.9
+        "confidence": 0.82
       },
       {
         "tileName": "5V",
         "gridX": 1,
         "gridY": 0,
         "rotation": 180,
-        "confidence": 0.9
+        "confidence": 0.77
       },
       {
         "tileName": "4V",
         "gridX": 0,
         "gridY": 1,
         "rotation": 0,
-        "confidence": 0.9
+        "confidence": 0.74
       },
       {
         "tileName": "3V",
         "gridX": 1,
         "gridY": 1,
         "rotation": 0,
-        "confidence": 0.9
-      },
-      {
-        "tileName": "1V",
-        "gridX": 0,
-        "gridY": 3,
-        "rotation": 180,
-        "confidence": 0.9
-      },
-      {
-        "tileName": "7V",
-        "gridX": 1,
-        "gridY": 3,
-        "rotation": 90,
-        "confidence": 0.9
-      },
-      {
-        "tileName": "9R",
-        "gridX": 0,
-        "gridY": 5,
-        "rotation": 90,
-        "confidence": 0.9
+        "confidence": 0.87
       }
     ],
-    "mapReady": false,
+    "mapReady": true,
     "tags": [
       "multi-board"
+    ],
+    "tokens": [
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 126.7,
+        "y": 239.4,
+        "rotation": 0,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 56,
+        "y": 4.5,
+        "rotation": 0,
+        "confidence": 0.81
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 200,
+        "y": 4.9,
+        "rotation": 0,
+        "confidence": 0.74
+      }
+    ],
+    "tokensPartial": true,
+    "extraMaps": [
+      {
+        "label": "Second floor",
+        "tiles": [
+          {
+            "tileName": "1V",
+            "gridX": 0,
+            "gridY": 0,
+            "rotation": 180,
+            "confidence": 0.9
+          },
+          {
+            "tileName": "7V",
+            "gridX": 1,
+            "gridY": 0,
+            "rotation": 90,
+            "confidence": 0.9
+          }
+        ],
+        "mapReady": true
+      },
+      {
+        "label": "Third floor",
+        "tiles": [
+          {
+            "tileName": "9R",
+            "gridX": 0,
+            "gridY": 0,
+            "rotation": 90,
+            "confidence": 0.9
+          }
+        ],
+        "tokens": [
+          {
+            "tokenName": "Spawn-Green",
+            "x": 62.08,
+            "y": 60.16,
+            "rotation": 0,
+            "confidence": 1
+          },
+          {
+            "tokenName": "Door-Open-Red",
+            "x": 34.56,
+            "y": 62.08,
+            "rotation": 180,
+            "confidence": 1
+          },
+          {
+            "tokenName": "Door-Open-Red",
+            "x": 93.06,
+            "y": 62.08,
+            "rotation": 0,
+            "confidence": 1
+          }
+        ],
+        "mapReady": true
+      }
     ]
   },
   {
@@ -11032,6 +12281,37 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 6.3,
         "rotation": 0,
         "confidence": 0.77
+      },
+      {
+        "tokenName": "Exit",
+        "x": 377.6,
+        "y": 61.44,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 15.36,
+        "y": 110.08,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 15.36,
+        "y": 139.52,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 254.72,
+        "y": 240.64,
+        "rotation": 90,
+        "confidence": 1,
+        "scale": 0.48
       }
     ],
     "tokensPartial": true
@@ -11200,6 +12480,22 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 252.9,
         "rotation": 0,
         "confidence": 0.82
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 124.8,
+        "y": 124.16,
+        "rotation": 90,
+        "confidence": 1,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 318.72,
+        "y": 249.6,
+        "rotation": 90,
+        "confidence": 1,
+        "scale": 0.48
       }
     ],
     "tokensPartial": true
@@ -11398,6 +12694,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 377,
         "rotation": 0,
         "confidence": 0.83
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 117.76,
+        "y": 111.36,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.48
       }
     ],
     "tokensPartial": true
@@ -11938,6 +13242,41 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 12.2,
         "rotation": 0,
         "confidence": 0.84
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 65.28,
+        "y": 123.52,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 129.28,
+        "y": 123.52,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 189.44,
+        "y": 123.52,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 254.72,
+        "y": 123.52,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Runner",
+        "x": 322.56,
+        "y": 123.52,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -12122,6 +13461,28 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 11.4,
         "rotation": 0,
         "confidence": 0.79
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 127.1,
+        "y": 110.98,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Blue",
+        "x": 200.96,
+        "y": 242.56,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Car-PimpMobile",
+        "x": 187.65,
+        "y": 193.28,
+        "rotation": 0,
+        "confidence": 1,
+        "scale": 0.48
       }
     ],
     "tokensPartial": true
@@ -12319,6 +13680,41 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 123.7,
         "rotation": 0,
         "confidence": 0.83
+      },
+      {
+        "tokenName": "Zombie-Fatty",
+        "x": 21.38,
+        "y": 23.04,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Fatty",
+        "x": 186.75,
+        "y": 24.32,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Fatty",
+        "x": 16.64,
+        "y": 65.28,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 65.79,
+        "y": 55.04,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Zombie-Abomination",
+        "x": 193.54,
+        "y": 64,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -12500,6 +13896,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 256.5,
         "rotation": 270,
         "confidence": 0.81
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 247.68,
+        "y": 124.8,
+        "rotation": 90,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -12637,6 +14040,48 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 373.8,
         "rotation": 0,
         "confidence": 0.82
+      },
+      {
+        "tokenName": "Spawn-Green",
+        "x": 9.34,
+        "y": 120.7,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Blue",
+        "x": 373.76,
+        "y": 120.7,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 253.06,
+        "y": 374.4,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Blue",
+        "x": 29.82,
+        "y": 281.22,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Green",
+        "x": 349.44,
+        "y": 300.16,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 170.24,
+        "y": 64,
+        "rotation": 0,
+        "confidence": 1
       }
     ],
     "tokensPartial": true
@@ -12758,6 +14203,62 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "y": 213.3,
         "rotation": 270,
         "confidence": 0.74
+      },
+      {
+        "tokenName": "Spawn-Blue",
+        "x": 234.24,
+        "y": 35.2,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 375.04,
+        "y": 120.32,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 134.4,
+        "y": 62.72,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 249.6,
+        "y": 62.72,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 134.4,
+        "y": 188.16,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 249.6,
+        "y": 188.16,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 134.4,
+        "y": 236.8,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 249.6,
+        "y": 235.52,
+        "rotation": 180,
+        "confidence": 1
       }
     ],
     "tokensPartial": true

@@ -1,0 +1,9 @@
+{
+  "id": "kvm-16",
+  "source": "vision",
+  "note": "Detector tokens (2 police cars, 2 exits, starting spawn, one red spawn, start) are right. Missed: the second spawn panel stacked next to the starting spawn at the top edge and the one stacked under the bottom red spawn.",
+  "tokens": [
+    { "tokenName": "Spawn-Red", "tile": "6R", "at": [0.96, 0.056] },
+    { "tokenName": "Spawn-Red", "tile": "8R", "at": [0.97, 0.935] }
+  ]
+}

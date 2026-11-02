@@ -1,0 +1,11 @@
+{
+  "id": "wm-46",
+  "source": "vision",
+  "note": "Detector tokens (7 red objectives, 5 crates, exit, start, spawns) are right. Missed the crate at the bottom left of 23V and the three round red skull '!' markers (Surprise Spawns) on 28V and 25V.",
+  "tokens": [
+    { "tokenName": "Pimweapon Crate", "tile": "23V", "at": [0.095, 0.594] },
+    { "tokenName": "Surprise Spawns", "tile": "28V", "at": [0.263, 0.179] },
+    { "tokenName": "Surprise Spawns", "tile": "25V", "at": [0.105, 0.853] },
+    { "tokenName": "Surprise Spawns", "tile": "25V", "at": [0.263, 0.884] }
+  ]
+}

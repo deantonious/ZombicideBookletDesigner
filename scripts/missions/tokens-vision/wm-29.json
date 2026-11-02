@@ -1,0 +1,8 @@
+{
+  "id": "wm-29",
+  "source": "vision",
+  "note": "Missed by the detector: the blue Survivor start panel at the centre of the board (seam of 5R/9R). The numbered yellow squares 1-8 are zone-order labels, not tokens.",
+  "tokens": [
+    { "tokenName": "Survivor Starting Zone", "tile": "5R", "at": [0.995, 0.5] }
+  ]
+}

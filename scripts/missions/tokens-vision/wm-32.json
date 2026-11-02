@@ -1,0 +1,22 @@
+{
+  "id": "wm-32",
+  "source": "vision",
+  "note": "Detector tokens (start, 7 spawns incl. blue/green, open doors) are right. The six 'unknown-Abomination' hits are ringed zombie markers of mixed types, not abominations: they are dropped by the library (name not reliable) and all 15 ringed markers are transcribed here. Ring colour -> type is a best guess (white = Walker, red = Fatty, yellow = Runner); the positions are exact.",
+  "tokens": [
+    { "tokenName": "Zombie-Walker", "tile": "9V", "at": [0.213, 0.41] },
+    { "tokenName": "Zombie-Walker", "tile": "9V", "at": [0.213, 0.596] },
+    { "tokenName": "Zombie-Walker", "tile": "1R", "at": [0.875, 0.6] },
+    { "tokenName": "Zombie-Walker", "tile": "3V", "at": [0.49, 0.5] },
+    { "tokenName": "Zombie-Walker", "tile": "9V", "at": [0.56, 0.836] },
+    { "tokenName": "Zombie-Walker", "tile": "9V", "at": [0.74, 0.836] },
+    { "tokenName": "Zombie-Walker", "tile": "7V", "at": [0.61, 0.095] },
+    { "tokenName": "Zombie-Walker", "tile": "7V", "at": [0.51, 0.217] },
+    { "tokenName": "Zombie-Walker", "tile": "4V", "at": [0.49, 0.095] },
+    { "tokenName": "Zombie-Walker", "tile": "2R", "at": [0.855, 0.484] },
+    { "tokenName": "Zombie-Fatty", "tile": "1R", "at": [0.443, 0.838] },
+    { "tokenName": "Zombie-Fatty", "tile": "3V", "at": [0.11, 0.838] },
+    { "tokenName": "Zombie-Fatty", "tile": "7V", "at": [0.857, 0.575] },
+    { "tokenName": "Zombie-Runner", "tile": "2R", "at": [0.58, 0.154] },
+    { "tokenName": "Zombie-Runner", "tile": "4V", "at": [0.437, 0.448] }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "wm-01",
+  "source": "vision",
+  "note": "Detector hits (exit, starting spawn, 2 red spawns) are right. Added: Amy's portrait circle at the board centre = Survivor start position (no blue start panel printed) and the three yellow-ringed walker markers (x1, x2, x1). Objectives/crates are card art.",
+  "tokens": [
+    { "tokenName": "Survivor Starting Zone", "tile": "8V", "at": [0.01, 0.01] },
+    { "tokenName": "Zombie-Walker", "tile": "6R", "at": [0.995, 0.52] },
+    { "tokenName": "Zombie-Walker", "tile": "6R", "at": [0.09, 0.95] },
+    { "tokenName": "Zombie-Walker", "tile": "6R", "at": [0.15, 0.95] },
+    { "tokenName": "Zombie-Walker", "tile": "3V", "at": [0.995, 0.47] }
+  ]
+}

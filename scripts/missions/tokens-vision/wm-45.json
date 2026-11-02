@@ -1,0 +1,9 @@
+{
+  "id": "wm-45",
+  "source": "vision",
+  "note": "Detector tokens are right (7 red objectives, 3 crates, 4 doors, start, starting spawn, 2 spawns). Missed two Epic Weapon Crates (the yellow hazard-framed crates on 1R and 4V).",
+  "tokens": [
+    { "tokenName": "Pimweapon Crate", "tile": "1R", "at": [0.859, 0.5] },
+    { "tokenName": "Pimweapon Crate", "tile": "4V", "at": [0.443, 0.857] }
+  ]
+}

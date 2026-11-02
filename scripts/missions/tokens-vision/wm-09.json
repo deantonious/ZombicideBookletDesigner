@@ -1,0 +1,17 @@
+{
+  "id": "wm-09",
+  "source": "vision",
+  "note": "WM9's PDF is one raster (no text layer, no detector run), map cropped by extract-wm09-map.py. Read from work/wm-09/token-grid.png: 2 Red spawns (corner panels), the Starting Spawn and the Exit on the right edge (vertical, rotation 270), the Survivor start zone on the left edge, 5 Closed Red doors (bars on the tile seam). The 4 Objectives and 4 Pimpweapon Crates listed in the legend are not drawn as tokens on the picture (tile art only), so they are not placed.",
+  "tokens": [
+    { "tokenName": "Spawn-Red", "tile": "1R", "at": [0.172, 0.108] },
+    { "tokenName": "Spawn-Red", "tile": "7V", "at": [0.147, 0.928] },
+    { "tokenName": "Spawn-StartingSpawn", "tile": "9V", "at": [0.898, 0.008], "rotation": 270 },
+    { "tokenName": "Exit", "tile": "2R", "at": [0.902, 0.499], "rotation": 270 },
+    { "tokenName": "Survivor Starting Zone", "tile": "7V", "at": [0.147, 0.507] },
+    { "tokenName": "Door-Closed-Red", "tile": "2R", "at": [0.059, 0.505], "rotation": 0 },
+    { "tokenName": "Door-Closed-Red", "tile": "7V", "at": [0.552, 0.072], "rotation": 90 },
+    { "tokenName": "Door-Closed-Red", "tile": "9V", "at": [0.503, 0.063], "rotation": 90 },
+    { "tokenName": "Door-Closed-Red", "tile": "9V", "at": [0.057, 0.481], "rotation": 0 },
+    { "tokenName": "Door-Closed-Red", "tile": "9V", "at": [0.057, 0.824], "rotation": 0 }
+  ]
+}

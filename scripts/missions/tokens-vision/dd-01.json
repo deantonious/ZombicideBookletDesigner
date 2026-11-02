@@ -1,0 +1,8 @@
+{
+  "id": "dd-01",
+  "source": "vision",
+  "note": "Spot check. The 12 detector tokens are right; added the red spawn panel clipped at the top right edge of 3V/8V.",
+  "tokens": [
+    { "tokenName": "Spawn-Red", "tile": "3V", "at": [0.935, 0.975], "rotation": 90 }
+  ]
+}

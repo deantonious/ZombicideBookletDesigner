@@ -1,0 +1,15 @@
+{
+  "id": "wm-52",
+  "source": "vision",
+  "note": "Read from the overlay and 1.5x crops. Detector (start, starting spawn, spawns, exit, 7 objectives, blue/green/red doors, crates) is right. Added: three more Closed Red doors with their bars on the wall (7V right, two on the 7V/9V seam), one on 2R, two Epic Weapon Crates on 7V/1R, one on 2R, and the Chupacabra Abomination portrait on 9V.",
+  "tokens": [
+    { "tokenName": "Door-Closed-Red", "tile": "7V", "at": [0.928, 0.5], "rotation": 180 },
+    { "tokenName": "Door-Closed-Red", "tile": "7V", "at": [0.18, 0.938], "rotation": 270 },
+    { "tokenName": "Door-Closed-Red", "tile": "7V", "at": [0.54, 0.938], "rotation": 270 },
+    { "tokenName": "Door-Closed-Red", "tile": "2R", "at": [0.055, 0.5], "rotation": 0 },
+    { "tokenName": "Pimweapon Crate", "tile": "7V", "at": [0.584, 0.393] },
+    { "tokenName": "Pimweapon Crate", "tile": "1R", "at": [0.118, 0.612] },
+    { "tokenName": "Pimweapon Crate", "tile": "2R", "at": [0.414, 0.395] },
+    { "tokenName": "Zombie-Abomination", "tile": "9V", "at": [0.197, 0.416] }
+  ]
+}

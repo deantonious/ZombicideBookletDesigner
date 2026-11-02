@@ -1,0 +1,15 @@
+{
+  "id": "dd-03",
+  "source": "vision",
+  "note": "The faded DD3 print defeats the template detector. Detector: start, starting spawn, exit, green spawn (all right). Added: the Blue spawn panel at the top of 19R, the Red spawn on the right edge (16R/18V seam, vertical) and the six red-framed Blast Doors (bars on the tile seams).",
+  "tokens": [
+    { "tokenName": "Spawn-Blue", "tile": "19R", "at": [0.83, 0.275] },
+    { "tokenName": "Spawn-Red", "tile": "16R", "at": [0.93, 0.94], "rotation": 90 },
+    { "tokenName": "Door-Closed-Red", "tile": "19R", "at": [0.05, 0.49], "rotation": 0 },
+    { "tokenName": "Door-Closed-Red", "tile": "19R", "at": [0.95, 0.49], "rotation": 180 },
+    { "tokenName": "Door-Closed-Red", "tile": "20V", "at": [0.05, 0.47], "rotation": 0 },
+    { "tokenName": "Door-Closed-Red", "tile": "20V", "at": [0.95, 0.47], "rotation": 180 },
+    { "tokenName": "Door-Closed-Red", "tile": "20V", "at": [0.05, 0.85], "rotation": 0 },
+    { "tokenName": "Door-Closed-Red", "tile": "20V", "at": [0.95, 0.84], "rotation": 180 }
+  ]
+}

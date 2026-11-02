@@ -720,3 +720,22 @@ doorways stay open"), Colour-Coded Lock / Alarmed Door / Sealed Wing ("Other clo
 Wide Open and Broken In now talk about *closed doors* and *open-door tokens*, never "all doors start closed". The difficulty
 score's door terms are unchanged (comment explains the new meaning); recalibration table: easy 28.8 / medium 50.1 / hard 70.0
 (was 30.5 / 49.9 / 68.1). Wizard door note reworded (en/es/fr). `annotationFallback.json` was re-recorded on purpose.
+
+## Vision-read tokens and the text-only missions (token completeness pass)
+
+Complaint: curated missions (Kvm07, WM9...) lacked tokens printed on the official map. Causes: the detector only knows its
+templates (no free-angle cars, ringed zombie markers, faded DD prints) and build-library keeps objectives/crates only at score
+>= 0.82; wm-09's PDF is one raster (no map crop, detector never ran); kvm-07 and others were `mapReady:false`.
+
+Fix = reviewable data, not hand-edited output: `scripts/missions/tokens-vision/<id>.json` (tokens read by eye from `token-grid.py`
+overlays; format and merge rule in `tokens-vision/README.md`, merge = `mergeVision` in `build-library.mjs`, dedupe within 0.3 tile
+of a same-kind token). New overrides: `tileFixes` (per-tile name/rotation/confidence/faceMismatch + `why`, applied to raw tiles before
+the map-ready checks, used after `tile-correlate.py`/overlay verification) and `skipFanmade` (kvm-17). `build-library.mjs --geometry`
+writes work/geometry.json for the overlay tools; `extract-wm09-map.py`, `extract-kvm17-floors.py` crop the missing maps. Library tokens
+now also include `Zombie-*` markers and `Surprise Spawns`.
+
+Outcome: only wm-50 (tiles 36-39 have no art), kvm-09 (F tiles) and dd-04 (Mall 1M-4M, classic-only art) stay text-only. wm-17
+(3R was really 4V r0), wm-18, wm-32, wm-45, wm-46, wm-52, kvm-07 (AI-verified, user-approved) and kvm-17 (3 boards, floors 2-3 as
+`extraMaps`) are now map-ready. `missionLibrary.tokens.test.ts` asserts start + spawn and coloured objectives per map-ready mission
+(documented art-only exception lists). Caveats: zombie-marker types guessed from ring colour (noted per file); wm-46's open-field joins
+fail the connector/building rules (listed as known in those tests); shapes.ts gained wm-17/18/52.

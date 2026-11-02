@@ -103,8 +103,8 @@ describe('library tokens', () => {
 
 describe('library missions with extra maps', () => {
   const lib = (id: string) => MISSION_LIBRARY.find((m) => m.id === id)!;
-  it('only wm-28 / wm-30 / wm-47 carry extraMaps, with their printed labels', () => {
-    expect(MISSION_LIBRARY.filter((m) => m.extraMaps).map((m) => m.id)).toEqual(['wm-28', 'wm-30', 'wm-47']);
+  it('only wm-28 / wm-30 / wm-47 / kvm-17 carry extraMaps, with their printed labels', () => {
+    expect(MISSION_LIBRARY.filter((m) => m.extraMaps).map((m) => m.id)).toEqual(['wm-28', 'wm-30', 'wm-47', 'kvm-17']);
     expect(lib('wm-28').extraMaps!.map((e) => e.label)).toEqual(['First Floor']);
     expect(lib('wm-30').extraMaps!.map((e) => e.label)).toEqual(['Map 2']);
     expect(lib('wm-30').mapLabel).toBe('Map 1');

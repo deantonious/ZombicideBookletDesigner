@@ -1,0 +1,10 @@
+{
+  "id": "wm-03",
+  "source": "vision",
+  "note": "The 8 detector hits are right (5 doors, 2 spawns... + exit/starting spawn). Added: Doug's portrait circle = the Survivor start position (no blue start-zone panel is printed), and the 'x2' walker marker.",
+  "tokens": [
+    { "tokenName": "Survivor Starting Zone", "tile": "9V", "at": [0.46, 0.52] },
+    { "tokenName": "Zombie-Walker", "tile": "9V", "at": [0.815, 0.48] },
+    { "tokenName": "Zombie-Walker", "tile": "9V", "at": [0.865, 0.48] }
+  ]
+}

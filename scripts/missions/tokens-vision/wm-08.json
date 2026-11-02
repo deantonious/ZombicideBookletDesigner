@@ -1,0 +1,10 @@
+{
+  "id": "wm-08",
+  "source": "vision",
+  "note": "Spot check. The 12 detector hits are all real. Missed: the three flaming cars (two police cars and the yellow convertible) drawn at free angles, which the axis-aligned car templates do not match. Red objectives are the printed card art (no token).",
+  "tokens": [
+    { "tokenName": "Car-PimpMobile", "tile": "5R", "at": [0.51, 0.007], "rotation": 45 },
+    { "tokenName": "Car-PoliceCar", "tile": "5R", "at": [0.995, 0.49], "rotation": 124 },
+    { "tokenName": "Car-PoliceCar", "tile": "5R", "at": [0.51, 0.965], "rotation": 224 }
+  ]
+}
