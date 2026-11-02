@@ -13,6 +13,8 @@ export const LAST_SEED_STORAGE_KEY = 'zcb.generatorLastSeed';
  * v4 (floors, `floorsShare` / `maxFloors`) was removed in v6: those keys are no longer known, so a stored blob that still has
  * them has them dropped by the known-keys filter below.
  * v5: `splitShare` (default 0 = off) and `splitMaps` (2 | 3, default 2) for missions on separate maps; older blobs get the defaults.
+ * `houseRules` (default off) and `focus` (theme tags, default empty) were added without a version bump: older blobs simply lack
+ * the keys and get the defaults; `focus` is reduced to its string entries.
  */
 export const SETTINGS_VERSION = 6;
 
@@ -62,6 +64,7 @@ export function migrateSettings(parsed: unknown, base: GeneratorSettings): Gener
   out.irregularShare = clampShare(out.irregularShare);
   out.splitShare = clampUnit(out.splitShare);
   out.splitMaps = out.splitMaps === 3 ? 3 : 2;
+  out.focus = Array.isArray(out.focus) ? [...new Set(out.focus.filter((x): x is string => typeof x === 'string'))] : [];
   const r = normalizeMapRange(out);
   return { ...out, mapMinCols: r.minCols, mapMinRows: r.minRows, mapMaxCols: r.maxCols, mapMaxRows: r.maxRows };
 }

@@ -691,7 +691,8 @@
       "abominations": "Abominations (placées ou surprise) dans les missions difficiles",
       "specialTokens": "Jetons de bruit (et Trappe / Exploration avec les tuiles PariZ)",
       "campaignArc": "Relier les missions par une histoire légère (ouverture de campagne et liens avec la mission précédente)",
-      "extras": "Extras"
+      "extras": "Extras",
+      "houseRules": "Ajouter 1 à 3 règles maison facultatives à chaque mission aléatoire (marquées « Optional: »)"
     },
     "preview": {
       "campaignTitle": "Titre de la campagne",
@@ -832,6 +833,25 @@
           "b3": "Si un résultat vous semble étrange, notez la graine et les réglages en le signalant, afin de pouvoir le reproduire."
         }
       }
+    },
+    "presets": {
+      "title": "Préréglages rapides",
+      "help": "Un clic règle la difficulté, la taille de carte, les options et un thème pour les missions aléatoires. Vous pouvez ensuite tout modifier. Les préréglages thématiques n’utilisent que des missions aléatoires.",
+      "active": "Actif",
+      "classic": "Partie classique",
+      "classicHelp": "Le mélange par défaut de missions du catalogue et aléatoires.",
+      "rescue": "Mission de sauvetage",
+      "rescueHelp": "Missions aléatoires pour libérer des survivants piégés ; difficulté moyenne, portes activées.",
+      "supply": "Course au ravitaillement",
+      "supplyHelp": "Collecte, carburant, caches et réserves ; voitures activées.",
+      "fort": "Tenir le fort",
+      "fortHelp": "Barricades, résistance et fermeture des zones d’apparition ; difficulté croissante, abominations activées.",
+      "escape": "Évasion",
+      "escapeHelp": "Amener tout le monde à la sortie, souvent contre la montre.",
+      "siege": "Siège sur grande carte",
+      "siegeHelp": "Grandes cartes de 4x4 à 5x5, difficile, nombreuses apparitions, abominations activées.",
+      "houseRules": "Soirée règles maison",
+      "houseRulesHelp": "Règles maison facultatives sur chaque mission aléatoire et courbe de difficulté aléatoire."
     }
   }
 }

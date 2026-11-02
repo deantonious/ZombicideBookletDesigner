@@ -691,7 +691,8 @@
       "abominations": "Abominations (pre-placed or surprise) on harder missions",
       "specialTokens": "Noise tokens (and Trapdoor / Exploration with PariZ tiles)",
       "campaignArc": "Link missions with a light story (campaign opening and \"previous mission\" bridges)",
-      "extras": "Extras"
+      "extras": "Extras",
+      "houseRules": "Add 1-3 optional house rules to each random mission (marked \"Optional:\")"
     },
     "preview": {
       "campaignTitle": "Campaign title",
@@ -832,6 +833,25 @@
           "b3": "If a result looks odd, note the seed and settings when you report it, so it can be reproduced."
         }
       }
+    },
+    "presets": {
+      "title": "Quick presets",
+      "help": "One click sets difficulty, map size, options and a theme for the random missions. You can still change anything afterwards. Themed presets use random missions only.",
+      "active": "Active",
+      "classic": "Classic run",
+      "classicHelp": "The default mix of curated and random missions.",
+      "rescue": "Rescue mission",
+      "rescueHelp": "Random missions about freeing trapped survivors; medium difficulty, doors on.",
+      "supply": "Supply run",
+      "supplyHelp": "Collecting, fuel, stashes and storerooms; cars on.",
+      "fort": "Hold the fort",
+      "fortHelp": "Barricades, holding out and closing spawn zones; a ramp up in difficulty, abominations on.",
+      "escape": "Escape",
+      "escapeHelp": "Get everyone to the exit, often against the clock.",
+      "siege": "Big board siege",
+      "siegeHelp": "Large 4x4 to 5x5 boards, hard, many spawns, abominations on.",
+      "houseRules": "House rules night",
+      "houseRulesHelp": "Optional house rules on every random mission and a random difficulty curve."
     }
   }
 }

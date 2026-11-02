@@ -691,7 +691,8 @@
       "abominations": "Abominaciones (colocadas o sorpresa) en misiones difíciles",
       "specialTokens": "Fichas de ruido (y Trampilla / Exploración con losetas de PariZ)",
       "campaignArc": "Enlazar las misiones con una historia ligera (apertura de campaña y puentes con la misión anterior)",
-      "extras": "Extras"
+      "extras": "Extras",
+      "houseRules": "Añadir 1-3 reglas de la casa opcionales a cada misión aleatoria (marcadas con \"Optional:\")"
     },
     "preview": {
       "campaignTitle": "Título de la campaña",
@@ -832,6 +833,25 @@
           "b3": "Si un resultado te parece raro, anota la semilla y los ajustes al comunicarlo, para poder reproducirlo."
         }
       }
+    },
+    "presets": {
+      "title": "Ajustes rápidos",
+      "help": "Un clic fija dificultad, tamaño de mapa, opciones y un tema para las misiones aleatorias. Después puedes cambiar lo que quieras. Los ajustes temáticos usan solo misiones aleatorias.",
+      "active": "Activo",
+      "classic": "Partida clásica",
+      "classicHelp": "La mezcla por defecto de misiones del catálogo y aleatorias.",
+      "rescue": "Misión de rescate",
+      "rescueHelp": "Misiones aleatorias sobre liberar a supervivientes atrapados; dificultad media, puertas activadas.",
+      "supply": "Búsqueda de suministros",
+      "supplyHelp": "Recoger, combustible, alijos y despensas; coches activados.",
+      "fort": "Resistir en el fuerte",
+      "fortHelp": "Barricadas, aguantar y cerrar zonas de aparición; dificultad creciente, abominaciones activadas.",
+      "escape": "Huida",
+      "escapeHelp": "Llevar a todos a la salida, a menudo contra el reloj.",
+      "siege": "Asedio en tablero grande",
+      "siegeHelp": "Tableros grandes de 4x4 a 5x5, difícil, muchas apariciones, abominaciones activadas.",
+      "houseRules": "Noche de reglas de la casa",
+      "houseRulesHelp": "Reglas de la casa opcionales en cada misión aleatoria y curva de dificultad aleatoria."
     }
   }
 }

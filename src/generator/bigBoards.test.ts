@@ -115,7 +115,7 @@ describe('5x5 boards', () => {
     for (const [c, r] of [[3, 3], [4, 4], [5, 5]] as const) {
       let spawns = 0;
       let objs = 0;
-      const N = 8;
+      const N = 40; // 8 was too few for the 16-vs-9-tile spawn comparison (expected gap ~0.3) once new templates changed the seeded draws
       for (let k = 0; k < N; k++) {
         const m = composeProceduralMissionDetailed({
           difficulty: 'medium', survivors: 4, durationTarget: 90, minMinutes: 30, maxMinutes: 240,

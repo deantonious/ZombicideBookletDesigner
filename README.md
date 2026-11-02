@@ -92,6 +92,8 @@ creating the campaign, which then replaces the current one (export first if you
 want to keep it) and can be edited like any other. Tokens imported from library
 missions are partial - add any missing objectives in the map editor.
 
+The first step also offers **quick presets** (Classic run, Rescue mission, Supply run, Hold the fort, Escape, Big board siege, House rules night): one click sets the difficulty curve, map size and options and a theme that makes matching objectives and rules (rescuing trapped survivors, stashes, barricades, closing spawn zones, ...) three times as likely; everything can still be tweaked afterwards. The Map options step has an **optional house rules** switch that appends 1-3 clearly marked "Optional:" rules to each random mission.
+
 An in-app **How it works** guide (button in the wizard header, link in the sidebar; English, Spanish and French) explains the generator for players.
 
 See the **[user guide](docs/random-campaign-generator.md)** for every option,

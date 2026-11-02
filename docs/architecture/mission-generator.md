@@ -584,6 +584,32 @@ winning attempt, so the title fork never shifts maps/tokens and `annotation-fall
 - Tests: `titles.test.ts` (pools, patterns, 300 seeds x default / 8 procedural with all expansions / 15 procedural:
   no duplicate titles, no shared content word, no consecutive pattern; reroll; no repeated intro/bridge sentence).
 
+## Community-inspired motifs, house rules, focus and presets
+
+Motifs observed in Udo's 3D World Zombicide Mission Generator Hall of Fame (542 community missions), rewritten in original wording; nothing is copied.
+
+**Objective templates** (`templates.ts`, all with consistent token deltas; tests in `motifs.test.ts`):
+
+| id | kind | tokens | notes |
+|---|---|---|---|
+| `rescue-survivors` | main | n (2-4) Objectives of one colour = trapped survivors | free one with 1 Action in a Zombie-free zone, 5 Adrenaline; tags `rescue reward fixed-tokens` |
+| `rescue-bluff` | main | n-1 of `{color}` + exactly 1 of `{color2}` | "shuffle them facedown in place"; the odd one means too late (Walker + extra Spawn step at the nearest Spawn zone); tag `bluff` |
+| `stash-to-hideout` | main | 1 cache + 1 hideout Objective (two colours) | `{n}` (3-5) is a CARD count, so `fixedN` keeps big-board scaling off it; first card taken triggers an extra Spawn step (no coloured-spawn dependency) |
+| `store-supplies` | main | 1 storeroom Objective | `{n}` cards to deposit, `fixedN`; shares tag `stash` (mutually exclusive with the previous) |
+| `close-all-spawns` | finale | none (uses the spawns that exist: Starting Spawn always + coloured ones) | 'every other goal done, then 1 Action in a Zombie-free Spawn zone removes it; win when no spawn and no Zombie'. Tags `seal clear`, excludes `spawn` (seal-spawn/destroy-nest) and `kill`. Deliberately NOT tagged `spawn`, so the "non-Red colour" selection logic does not apply |
+| `last-prize` | finale | 1 Objective | "after everything else take the X Objective (5 Adrenaline)" |
+| `barricade-shelter` | finale | n (2-4) planks (Objectives) | the group names a shelter (the placer cannot guarantee the start zone is inside a building: only 8% of starts are rooms, so the wording does not depend on it); 3 Actions per entrance, shelter must have <= n entrances; excludes `exit` |
+
+Machinery: `ObjectiveTemplate.colors: 2` consumes two colours (`TemplateParams.color2`, `{color2}` in `fillTemplate`); `fixedN` marks `{n}` as not-a-token-count (skipped by the big-board bonus). Tag `fixed-tokens` (rescue, bluff, stash, store, barricade) means the Objectives are not plain collectibles, so the rules that talk about *taking/holding* a coloured Objective (`keyed-door`, `alarmed-door`, `sealed-wing`, `heavy-load`, `trade-objectives`, `hidden-objectives`, `noisy-loot`, `exit-locked`, `car-keys`) exclude it. Not added (out of scope): fuel-a-marked-car, and "no spawning in the start building" is the generic rule below.
+
+**Rules**: `spawn-budget` "Endless Tide" (needs >= 2 coloured spawns; closing/removing a spawn re-places a Red one on the farthest board-edge street zone, so the count stays; excludes `spawn`/`seal`) and `no-spawn-near-start` "Quiet Quarters" (non-Spawn-zone effects never add Zombies to the start zone or next to it; excludes `start`). `difficultyScore` needed no change: tendencies come from the template weights automatically.
+
+**Determinism impact**: adding templates changes the weighted pools, so seeded procedural missions differ from before (unavoidable). `annotation-fallback.json` was NOT affected (fixed plan). Only `bigBoards.test.ts` needed a change: its 16-vs-9-tile spawn comparison used 8 missions per size and an expected gap of ~0.3 spawns, which went the wrong way by chance; N raised to 40. Empty `focus` / `houseRules` off are byte-identical to before (tested).
+
+**Optional house rules** (`houseRules.ts`, setting `houseRules`, default off, checkbox in Map options): 12 templates (free search for a dead Fatty, spent re-roll items, pushing a crowd after >5 kills, replacement Abomination, search limit per round / per room (mutually exclusive), welcome spawn, free move after an Abomination, signature weapon +1, loot one card from the dead, no trading, stick together). 1-3 are drawn (0.35/0.4/0.25) from `rng.fork('house-rules')` after everything else and appended as separate special rules titled `Optional: <name>` (separate rules render well; a bullet list would run together because descriptions are single paragraphs). Everything else in the mission is identical with the option on or off.
+
+**Focus and presets**: `GeneratorSettings.focus: string[]` (default `[]`) multiplies by `FOCUS_BOOST` 3 the weight of objective and rule templates carrying any focus tag (`focus.ts`, applied in `pickObjectives`/`pickRules`; a draw with an empty focus is unchanged). `presets.ts`: every preset = `BASE` (the Classic values of the fields it may touch) + its patch, so presets never leave leftovers; they never touch collection, survivors, length, seed, sources or tag filters. Themed presets set `mode: 'procedural'` because curated missions ignore the focus. Table: classic {} ; rescue (focus rescue, medium, doors); supply (collect/stash/fuel/supplies, cars); fort (barricade/hold/seal, ramp, abominations); escape (exit/timed); siege (4x4..5x5, hard, budget/spawn, abominations); houseRules (houseRules on, random curve). The preset row is at the top of wizard step 1; `activePreset` highlights the matching one. Settings migration: `houseRules` / `focus` need no version bump (older blobs lack the keys -> defaults; `focus` filtered to unique strings). Text keys `generator.presets.*`, `generator.map.houseRules` (en/es/fr); generated mission text stays English.
+
 ## Known gaps
 
 - **Curated tokens are partial**: detected tokens are placed by default (wizard toggle); objectives drawn as art are

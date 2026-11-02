@@ -93,6 +93,11 @@
     margin-bottom: 0.6em;
 }
 
+.gen-preset.is-active {
+    background: #f1e4a6;
+    font-weight: bold;
+}
+
 .gen-stepper {
     display: inline-flex;
     align-items: center;

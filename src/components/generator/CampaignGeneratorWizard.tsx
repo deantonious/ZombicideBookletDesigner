@@ -22,6 +22,7 @@ import { filterLibrary } from '../../generator/librarySelector';
 import { eligibleProceduralTiles } from '../../generator/mapGenerator';
 import { GeneratorError } from '../../generator/missionComposer';
 import { createRng, randomSeed } from '../../generator/rng';
+import { activePreset, applyPreset, PRESET_IDS } from '../../generator/presets';
 import { loadInitialSettings, loadLastSeed, saveLastSeed, saveStoredSettings } from '../../generator/settingsStorage';
 import { buildCampaignTitle } from '../../generator/templates';
 import {
@@ -267,6 +268,7 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
 
   const canNext = step === 1 ? settings.ownedExpansions.length > 0 : true;
 
+  const currentPreset = activePreset(settings);
   const diffLabel = (d: string) => t(`generator.difficulty.${d}`);
 
   return (
@@ -303,6 +305,24 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
 
           {step === 1 && (
             <>
+              <div className="gen-section">
+                <h3>{t('generator.presets.title')}</h3>
+                <p className="gen-help">{t('generator.presets.help')}</p>
+                <div className="gen-actions gen-presets" role="group" aria-label={t('generator.presets.title')}>
+                  {PRESET_IDS.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`btn gen-preset${currentPreset === id ? ' is-active' : ''}`}
+                      aria-pressed={currentPreset === id}
+                      title={t(`generator.presets.${id}Help`)}
+                      onClick={() => setSettings((s) => applyPreset(s, id))}
+                    >
+                      {t(`generator.presets.${id}`)}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="gen-section">
                 <h3>{t('generator.collection.expansions')}</h3>
                 <p className="gen-help">{t('generator.collection.expansionsHelp')}</p>
@@ -715,6 +735,10 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
               <label className="gen-choice">
                 <input type="checkbox" checked={settings.campaignArc} onChange={(e) => set('campaignArc', e.target.checked)} />
                 {t('generator.map.campaignArc')}
+              </label>
+              <label className="gen-choice">
+                <input type="checkbox" checked={settings.houseRules} onChange={(e) => set('houseRules', e.target.checked)} />
+                {t('generator.map.houseRules')}
               </label>
             </div>
           )}

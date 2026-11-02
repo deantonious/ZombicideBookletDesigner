@@ -6,7 +6,9 @@ import { pickFresh } from './titles';
 /**
  * Text templates for procedurally composed Zombicide 2nd Edition missions.
  * All wording is original (paraphrased in the style of the official
- * missions), not copied. Placeholders in `text`/`description`:
+ * missions), not copied. Some motifs (trapped-survivor rescues, closing every spawn, stashes, barricades, spawn budgets, optional
+ * house rules) were observed in Udo's 3D World Zombicide Mission Generator Hall of Fame and are rewritten here in original wording.
+ * Placeholders in `text`/`description`:
  *   {color} lowercase objective color, {n} token count, {k} "almost all"
  *   count (n-1, min 1), {r} round limit, {half} half the survivors rounded up,
  *   {s} survivor count.
@@ -38,6 +40,8 @@ export interface PlanDelta {
 export interface TemplateParams {
   /** Objective color assigned to this template (null when the template has none). */
   color: TokenColor | null;
+  /** Second objective colour, only for templates that declare `colors: 2` (otherwise absent / null). */
+  color2?: TokenColor | null;
   n: number;
   k: number;
   r: number;
@@ -53,6 +57,10 @@ export interface ObjectiveTemplate {
   weights: DifficultyWeights;
   /** Needs a distinct objective color (consumed from Red/Blue/Green). */
   color?: boolean;
+  /** Needs TWO distinct objective colours ({color} and {color2}); implies `color`. */
+  colors?: 2;
+  /** {n} is not a token count (cards, tries ...), so big-board scaling must not grow it. */
+  fixedN?: boolean;
   /** Range for {n}. */
   n?: [number, number];
   /** Range for {r}. */
@@ -147,6 +155,16 @@ export const OBJECTIVE_TEMPLATES: ObjectiveTemplate[] = [
     text: 'Haul it out. Take the {n} {color} Objectives and carry every one of them into the Exit zone.' },
   { id: 'rescue-neighbor', kind: 'main', weights: [4, 4, 2], color: true, n: [1, 1], tags: ['rescue', 'collect'], delta: single,
     text: 'Not alone. Take the {color} Objective: a trapped neighbor. They join the group as an extra Survivor in that zone.' },
+  { id: 'rescue-survivors', kind: 'main', weights: [4, 4, 3], color: true, n: [2, 4], tags: ['rescue', 'collect', 'reward', 'fixed-tokens'], delta: colored,
+    text: 'Answer the knocking. The {n} {color} Objectives mark trapped survivors. A Survivor in the zone of one, with no Zombie there, may spend 1 Action to free them: remove the Objective and gain 5 Adrenaline Points. Every one of them must be freed.' },
+  { id: 'rescue-bluff', kind: 'main', weights: [2, 4, 4], colors: 2, color: true, n: [3, 4], tags: ['rescue', 'collect', 'reward', 'fixed-tokens', 'bluff'],
+    delta: (p) => ({ objectives: [{ color: p.color!, count: p.n - 1 }, { color: p.color2!, count: 1 }] }),
+    text: 'Who is really calling? Turn the {n} Objectives on the board ({k} {color}, 1 {color2}) facedown and shuffle them in place. A Survivor in the zone of one, with no Zombie there, may spend 1 Action to reveal it: a {color} one is a survivor to free (gain 5 Adrenaline Points); the {color2} one means too late, so add a Walker in that zone and resolve an extra Spawn step at the Spawn zone nearest to it. Free all {k} survivors.' },
+  { id: 'stash-to-hideout', kind: 'main', weights: [2, 4, 3], colors: 2, color: true, n: [3, 5], fixedN: true, tags: ['collect', 'carry', 'supplies', 'stash', 'fixed-tokens'], excludes: ['stash'],
+    delta: (p) => ({ objectives: [{ color: p.color!, count: 1 }, { color: p.color2!, count: 1 }] }),
+    text: 'Cache and hideout. Set {n} Equipment cards facedown beside the {color} Objective, the cache. A Survivor in its zone may spend 1 Action to take one of them. A Survivor in the {color2} Objective zone, the hideout, may spend 1 Action to put one of their taken cards there for good. The first time a card leaves the cache, resolve an extra Spawn step at the Spawn zone nearest to it. All {n} cards must reach the hideout.' },
+  { id: 'store-supplies', kind: 'main', weights: [4, 4, 2], color: true, n: [3, 5], fixedN: true, tags: ['collect', 'supplies', 'stash', 'fixed-tokens'], excludes: ['stash'], delta: single,
+    text: 'Stock the pantry. The {color} Objective marks the storeroom. A Survivor in its zone may spend 1 Action to move one Equipment card from their inventory into it. The storeroom must hold {n} cards by the end of the mission.' },
   { id: 'power-up', kind: 'main', weights: [3, 4, 3], color: true, n: [2, 3], tags: ['collect', 'power'], delta: colored,
     text: 'Restore the power. Take all {n} {color} Objectives (fuses), then the lights come back on.' },
   { id: 'burn-it', kind: 'main', weights: [2, 4, 3], color: true, n: [2, 3], tags: ['collect', 'fire'], delta: colored,
@@ -166,6 +184,12 @@ export const OBJECTIVE_TEMPLATES: ObjectiveTemplate[] = [
     text: 'A clean getaway. Reach the Exit zone with all Survivors. The zone must hold no Zombies at the moment each Survivor leaves.' },
   { id: 'exit-with-loot', kind: 'finale', weights: [3, 4, 3], tags: ['exit'], excludes: ['hold'], delta: () => ({ exit: true }),
     text: 'Take it with you. Escape through the Exit zone with all Survivors, each carrying at least 1 Equipment card.' },
+  { id: 'close-all-spawns', kind: 'finale', weights: [1, 4, 5], tags: ['seal', 'clear'], excludes: ['spawn', 'kill'],
+    text: 'Shut the gates. Once every other goal is done, close all the Spawn zones, the Starting Spawn included: a Survivor in a Spawn zone with no Zombie may spend 1 Action to remove its Spawn token. The mission is won when no Spawn token is left and no Zombie remains on the board.' },
+  { id: 'last-prize', kind: 'finale', weights: [3, 4, 3], color: true, n: [1, 1], tags: ['collect', 'prize'], delta: single,
+    text: 'One last treasure. Only after every other goal is done may the {color} Objective be taken. Whoever takes it gains 5 Adrenaline Points, and the mission ends.' },
+  { id: 'barricade-shelter', kind: 'finale', weights: [2, 4, 4], color: true, n: [2, 4], tags: ['collect', 'carry', 'barricade', 'hold', 'fixed-tokens'], excludes: ['exit'], delta: colored,
+    text: 'Fort up. Before the first Turn, the group names one building as its shelter. The {n} {color} Objectives are building materials. A Survivor holding one may spend 3 Actions at an entrance of the shelter to barricade it, using up the Objective. Win when every entrance of the shelter is barricaded and all living Survivors are inside; the shelter must have no more than {n} entrances.' },
   { id: 'survive-rounds', kind: 'finale', weights: [1, 4, 6], rounds: [8, 12], tags: ['timed', 'hold'], excludes: ['exit'],
     text: 'Hold out. Be standing, with at least {half} Survivors alive, at the end of Round {r}.' },
   { id: 'exit-before-dark', kind: 'finale', weights: [1, 3, 6], rounds: [9, 13], tags: ['exit', 'timed'], delta: () => ({ exit: true }),
@@ -183,24 +207,24 @@ export const RULE_TEMPLATES: RuleTemplate[] = [
     description: 'Every closed door is unlocked, building entrances included. A Survivor can open one with an Action, without any door-opening Equipment.' },
   { id: 'all-doors-shut', title: 'Boarded Up', weights: [2, 4, 4], tags: ['doors'], needs: { doors: true, noOpenDoors: true }, excludes: ['doors'],
     description: 'Every closed door is boarded up, building entrances included. A Survivor needs a door-opening tool to open one, and opening it makes Noise. Open doorways stay open.' },
-  { id: 'keyed-door', title: 'Colour-Coded Lock', weights: [2, 4, 4], tags: ['doors'], needs: { doors: true, nonRedColor: true }, excludes: ['doors'],
+  { id: 'keyed-door', title: 'Colour-Coded Lock', weights: [2, 4, 4], tags: ['doors'], needs: { doors: true, nonRedColor: true }, excludes: ['doors', 'fixed-tokens'],
     delta: (p) => ({ doorColors: [p.color!] }),
     description: 'The {color} door is locked tight: it cannot be opened until a {color} Objective has been taken. Other closed doors open normally.' },
-  { id: 'alarmed-door', title: 'Alarmed Door', weights: [1, 3, 5], tags: ['doors', 'noise'], needs: { doors: true, nonRedColor: true }, excludes: ['doors', 'noise'],
+  { id: 'alarmed-door', title: 'Alarmed Door', weights: [1, 3, 5], tags: ['doors', 'noise'], needs: { doors: true, nonRedColor: true }, excludes: ['doors', 'noise', 'fixed-tokens'],
     delta: (p) => ({ doorColors: [p.color!] }),
     description: 'The {color} door can only be opened by a Survivor holding a {color} Objective, and opening it puts a Noise token in its zone. Other closed doors open normally.' },
-  { id: 'sealed-wing', title: 'Sealed Wing', weights: [3, 4, 2], tags: ['doors'], needs: { doors: true, nonRedColor: true }, excludes: ['doors'],
+  { id: 'sealed-wing', title: 'Sealed Wing', weights: [3, 4, 2], tags: ['doors'], needs: { doors: true, nonRedColor: true }, excludes: ['doors', 'fixed-tokens'],
     delta: (p) => ({ doorColors: [p.color!] }),
     description: 'The {color} door cannot be opened with Equipment. It swings open on its own the moment the first {color} Objective is taken. Other closed doors open normally.' },
   { id: 'adrenaline-reward', title: 'Rush of Discovery', weights: [4, 4, 3], tags: ['reward'], needs: { color: true }, excludes: ['reward'],
     description: 'Each {color} Objective gives 5 Adrenaline Points to the Survivor who takes it.' },
-  { id: 'heavy-load', title: 'Heavy Haul', weights: [1, 4, 5], tags: ['carry'], needs: { color: true }, excludes: ['carry'],
+  { id: 'heavy-load', title: 'Heavy Haul', weights: [1, 4, 5], tags: ['carry'], needs: { color: true }, excludes: ['carry', 'fixed-tokens'],
     description: 'A Survivor carrying a {color} Objective cannot Run and makes Noise at the end of each of their Turns.' },
-  { id: 'trade-objectives', title: 'Pocket Item', weights: [4, 3, 2], tags: ['carry'], needs: { color: true }, excludes: ['carry'],
+  { id: 'trade-objectives', title: 'Pocket Item', weights: [4, 3, 2], tags: ['carry'], needs: { color: true }, excludes: ['carry', 'fixed-tokens'],
     description: 'A taken {color} Objective is kept next to the Survivor dashboard. It takes no inventory slot and may be traded like an Equipment card.' },
-  { id: 'hidden-objectives', title: 'Hidden Goods', weights: [4, 4, 4], tags: ['setup'], needs: { color: true },
+  { id: 'hidden-objectives', title: 'Hidden Goods', weights: [4, 4, 4], tags: ['setup'], excludes: ['fixed-tokens'], needs: { color: true },
     description: 'Shuffle the {color} Objectives facedown and place them randomly on the map before the game starts. Reveal each when taken.' },
-  { id: 'noisy-loot', title: 'Rattling Contents', weights: [1, 3, 5], tags: ['noise'], needs: { color: true }, excludes: ['noise'],
+  { id: 'noisy-loot', title: 'Rattling Contents', weights: [1, 3, 5], tags: ['noise'], needs: { color: true }, excludes: ['noise', 'fixed-tokens'],
     description: 'Taking a {color} Objective puts a Noise token in its zone.' },
   { id: 'crate-code', title: 'Coded Lock', weights: [2, 4, 4], tags: ['crate'], needs: { crates: true },
     description: 'A Supply Crate cannot be opened until at least one Objective has been taken from the board.' },
@@ -243,7 +267,7 @@ export const RULE_TEMPLATES: RuleTemplate[] = [
     description: 'The first time a Survivor enters a car zone, its alarm goes off: place a Noise token there.' },
   { id: 'car-drive', title: 'Hot-Wired', weights: [3, 4, 2], tags: ['cars', 'car-drive'], needs: { cars: true }, excludes: ['car-block', 'car-search'],
     description: 'The Police Car can be driven. When a Survivor Searches it, draw cards until a weapon card is drawn and discard the others. An Aaahh!! card still triggers a Walker as usual and interrupts the Search.' },
-  { id: 'car-keys', title: 'Where Are the Keys?', weights: [1, 4, 4], tags: ['cars', 'car-drive'], needs: { cars: true, nonRedColor: true }, excludes: ['car-block', 'car-search'],
+  { id: 'car-keys', title: 'Where Are the Keys?', weights: [1, 4, 4], tags: ['cars', 'car-drive'], needs: { cars: true, nonRedColor: true }, excludes: ['car-block', 'car-search', 'fixed-tokens'],
     description: 'The Police Car can only be driven by the Survivor who holds a {color} Objective, and only after that Survivor has entered it. Searching it works as usual.' },
   { id: 'pimp-search', title: 'Pimpweapon in the Trunk', weights: [4, 4, 2], tags: ['cars', 'pimp'], needs: { pimpCar: true }, excludes: ['car-block', 'car-search'],
     description: 'The Pimpmobile cannot be driven. The first Survivor to Search it takes a Pimpweapon instead of drawing Equipment cards; later Searches find nothing.' },
@@ -270,7 +294,7 @@ export const RULE_TEMPLATES: RuleTemplate[] = [
     description: 'When the first Survivor reaches the Exit zone, an Abomination appears in the Spawn zone closest to it.' },
   { id: 'exit-guarded', title: 'Waiting Party', weights: [1, 4, 6], tags: ['exit'], needs: { exit: true }, excludes: ['exit'],
     description: 'When the first Survivor reaches the Exit zone, spawn two Walkers in it.' },
-  { id: 'exit-locked', title: 'Locked Gate', weights: [2, 4, 4], tags: ['exit'], needs: { exit: true, color: true }, excludes: ['exit'],
+  { id: 'exit-locked', title: 'Locked Gate', weights: [2, 4, 4], tags: ['exit'], needs: { exit: true, color: true }, excludes: ['exit', 'fixed-tokens'],
     description: 'The Exit stays blocked until at least one {color} Objective has been taken.' },
   { id: 'exit-easy', title: 'Clear Path', weights: [4, 3, 1], tags: ['exit'], needs: { exit: true }, excludes: ['exit'],
     description: 'Survivors in the Exit zone may escape even with Zombies there, as long as the escaping Survivor has no Wounds.' },
@@ -288,6 +312,10 @@ export const RULE_TEMPLATES: RuleTemplate[] = [
     description: 'The first time each building zone is searched, roll a die. On a 1, resolve a Zombie card there instead of drawing Equipment.' },
   { id: 'last-chance', title: 'Last Chance', weights: [2, 3, 4], tags: ['timed'], excludes: ['timed'],
     description: 'Once per mission, the group may reroll any single die roll made by a Survivor.' },
+  { id: 'spawn-budget', title: 'Endless Tide', weights: [0, 3, 5], tags: ['spawn', 'budget'], needs: { spawns: 2 }, excludes: ['spawn', 'seal'],
+    description: 'The board always keeps the number of Spawn zones it started with. A Survivor in a Spawn zone with no Zombie may spend 2 Actions to remove its Spawn token, but at the end of that Zombie Phase a new Red Spawn token is placed on the board-edge street zone farthest from every Survivor.' },
+  { id: 'no-spawn-near-start', title: 'Quiet Quarters', weights: [4, 3, 2], tags: ['start', 'spawn-ban'], excludes: ['start'],
+    description: 'Effects other than Spawn zones, such as trapped crates, alarms or rule-based reinforcements, never add a Zombie to the Survivor Starting Zone or to the zones next to it. Zombies can still walk in.' },
   { id: 'steady-hands', title: 'Steady Hands', weights: [3, 3, 2], tags: ['combat'],
     description: 'Ranged attacks never hit another Survivor in the target zone (disable the usual friendly fire).' },
 ];
@@ -390,6 +418,18 @@ export const INTRO_EXTRAS: Record<string, string[]> = {
     'Faint knocking from behind a barricade means the call for help was real.',
     'Someone is trapped nearby and has been signalling with a mirror since morning.',
   ],
+  barricade: [
+    'The building is sturdy enough; its doors are the weak point, and the night is long.',
+    'Boards, nails and a lot of nerve are all it takes to make a house into a fort.',
+  ],
+  seal: [
+    'The dead will keep coming until somebody shuts every one of the doors they come through.',
+    'This district has more than one hole in its walls, and the group means to plug each of them.',
+  ],
+  stash: [
+    'Somebody hid a hoard here, and somebody else needs to be able to find it later.',
+    'Every scrap has to travel from one hiding place to another before the street notices.',
+  ],
   radio: [
     'The radio crackles with a rescue frequency, if only it could be powered long enough to answer.',
     'A broadcast keeps repeating a grid reference, and every survivor in range has heard it.',
@@ -437,6 +477,7 @@ export function buildIntro(rng: Rng, tags: string[], used?: Set<string>): string
 /** Fill {placeholders} in a template string. */
 export function fillTemplate(text: string, p: TemplateParams): string {
   return text
+    .replace(/\{color2\}/g, (p.color2 ?? 'blue').toLowerCase())
     .replace(/\{color\}/g, (p.color ?? 'red').toLowerCase())
     .replace(/\{n\}/g, String(p.n))
     .replace(/\{k\}/g, String(p.k))

@@ -60,6 +60,10 @@ export interface GeneratorSettings {
   campaignArc: boolean;
   /** Place the tokens detected on the printed maps (spawns, start, exits, doors) on curated library missions. */
   libraryTokens: boolean;
+  /** Append 1-3 optional house rules to each procedural mission (`houseRules.ts`). Default off. */
+  houseRules: boolean;
+  /** Theme tags (`focus.ts`): templates carrying one are drawn 3x as often. Empty = no bias. Set by the wizard presets. */
+  focus: string[];
 }
 
 export const DEFAULT_GENERATOR_SETTINGS: GeneratorSettings = {
@@ -95,6 +99,8 @@ export const DEFAULT_GENERATOR_SETTINGS: GeneratorSettings = {
   specialTokens: true,
   campaignArc: true,
   libraryTokens: true,
+  houseRules: false,
+  focus: [],
 };
 
 export interface GeneratedSlot {
@@ -278,6 +284,8 @@ function proceduralMission(
     specialTokens: s.specialTokens,
     splitShare: clampUnit(s.splitShare),
     splitMaps: s.splitMaps === 3 ? 3 : 2,
+    houseRules: s.houseRules,
+    focus: s.focus,
     rng,
     titleState,
   });

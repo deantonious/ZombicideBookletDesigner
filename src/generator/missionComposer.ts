@@ -26,6 +26,8 @@ import {
   type TemplateParams,
 } from './templates';
 import { BALANCE, bigBoardObjectiveBonus, bigBoardSpawnBonus, maxCarsFor, PLACEMENT_RULES } from './placementStats';
+import { focusMultiplier } from './focus';
+import { pickHouseRules } from './houseRules';
 import { buildTitle, type TitleState } from './titles';
 import { placeTokensDetailed, type TokenColor, type TokenPlan } from './tokenPlacer';
 
@@ -72,6 +74,10 @@ export interface ComposeOptions {
   splitShare?: number;
   /** Total separate maps incl. the main one (2 or 3). Default 2. */
   splitMaps?: number;
+  /** Theme tags (e.g. 'rescue', 'exit'): objective and rule templates carrying one are drawn `FOCUS_BOOST` times as often. Empty / omitted = no bias. */
+  focus?: string[];
+  /** Append 1-3 optional house rules (`houseRules.ts`) to the special rules. Off when omitted. */
+  houseRules?: boolean;
   rng: Rng;
   /** Words, patterns and sentences already used in this campaign (mutated); see `titles.ts`. */
   titleState?: TitleState;
@@ -217,8 +223,8 @@ function pickObjectives(
   // Big boards: extra objective tokens are added to the count of count-based coloured objectives (so "Take all {n}" stays true),
   // shared out over the chosen ones; capped so one template never asks for more than MAX_OBJECTIVE_N.
   let bonusLeft = bigBoardObjectiveBonus(tileCount);
-  const scalable = (t: ObjectiveTemplate) => !!t.color && !!t.n && t.n[1] > t.n[0] && !t.tags.includes('spawn');
-  const params = (t: ObjectiveTemplate, color: TokenColor | null, remainingAdds = 1): TemplateParams => {
+  const scalable = (t: ObjectiveTemplate) => !!t.color && !!t.n && t.n[1] > t.n[0] && !t.tags.includes('spawn') && !t.fixedN;
+  const params = (t: ObjectiveTemplate, color: TokenColor | null, remainingAdds = 1, color2: TokenColor | null = null): TemplateParams => {
     let n = t.n ? rng.int(t.n[0], t.n[1]) : 1;
     if (bonusLeft > 0 && scalable(t)) {
       const take = Math.min(bonusLeft, Math.max(0, MAX_OBJECTIVE_N - n), Math.ceil(bonusLeft / Math.max(1, remainingAdds)));
@@ -227,6 +233,7 @@ function pickObjectives(
     }
     return {
       color,
+      ...(color2 ? { color2 } : {}),
       n,
       k: Math.max(1, n - 1),
       r: t.rounds ? rng.int(t.rounds[0], t.rounds[1]) : 0,
@@ -238,7 +245,7 @@ function pickObjectives(
   const ok = (t: ObjectiveTemplate, kind: 'main' | 'finale') => {
     if (t.kind !== kind || t.weights[di] <= 0) return false;
     if (t.minSurvivors && opts.survivors < t.minSurvivors) return false;
-    if (t.color && colors.length === 0) return false;
+    if (t.color && colors.length < (t.colors ?? 1)) return false;
     // A spawn objective names ONE spawn colour: it must not be Red (Red is the generic spawn colour).
     if (t.tags.includes('spawn') && !colors.some((c) => c !== 'Red')) return false;
     if (chosen.some((c) => c.t.id === t.id)) return false;
@@ -256,13 +263,15 @@ function pickObjectives(
       if (scal.length > 0) pool = scal;
     }
     if (pool.length === 0) return;
-    const t = rng.weighted(pool, (x) => x.weights[di]);
+    const t = rng.weighted(pool, (x) => x.weights[di] * focusMultiplier(x.tags, opts.focus));
     let color: TokenColor | null = null;
+    let color2: TokenColor | null = null;
     if (t.color) {
       const at = t.tags.includes('spawn') ? colors.findIndex((c) => c !== 'Red') : 0;
       color = colors.splice(at, 1)[0];
+      if (t.colors === 2) color2 = colors.splice(0, 1)[0];
     }
-    const p = params(t, color, remainingAdds);
+    const p = params(t, color, remainingAdds, color2);
     chosen.push({ t, p });
     applyDelta(plan, t.delta?.(p));
   };
@@ -322,7 +331,7 @@ function pickRules(
       return true;
     });
     if (pool.length === 0) break;
-    const t = rng.weighted(pool, (x) => x.weights[di]);
+    const t = rng.weighted(pool, (x) => x.weights[di] * focusMultiplier(x.tags, opts.focus));
     chosen.push(t);
     t.tags.forEach((g) => have.add(g));
     const colorPool = t.needs?.nonRedColor ? plan.objectives.filter((o) => o.color !== 'Red') : plan.objectives;
@@ -474,6 +483,9 @@ export function composeProceduralMissionDetailed(opts: ComposeOptions): { missio
     extraRules.push(splitRule(splitCount + 1, opts.survivors, plan.exit));
   }
 
+  // Optional house rules: own fork, drawn after everything else, so enabling them never shifts maps, tokens or other rules.
+  const houseRules = opts.houseRules ? pickHouseRules(rng.fork('house-rules')) : [];
+
   const mission = createMission({
     name: buildTitle(rng.fork('title'), opts.titleState, { tags, tileExpansions: tiles.map((t) => tileExpansion(t.tileName)) }),
     difficulty: opts.difficulty,
@@ -481,7 +493,7 @@ export function composeProceduralMissionDetailed(opts: ComposeOptions): { missio
     duration,
     description: buildIntro(rng.fork('intro'), tags, opts.titleState?.sentences),
     objectives: texts.map((text) => createObjective({ text })),
-    specialRules: [...rules, ...extraRules].map((r) => createSpecialRule({ title: r.title, description: r.description })),
+    specialRules: [...rules, ...extraRules, ...houseRules].map((r) => createSpecialRule({ title: r.title, description: r.description })),
     objectivesOrdered: rng.fork('ordered').chance(0.4),
     map: { tiles, tokens: mapTokens },
     ...(extraMaps ? { extraMaps } : {}),
