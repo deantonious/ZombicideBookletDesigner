@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -606,49 +606,62 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
           {step === 4 && (
             <div className="gen-section">
               <h3>{t('generator.map.title')}</h3>
-              {(['min', 'max'] as const).map((bound) => {
-                const isMin = bound === 'min';
-                const colsKey = isMin ? 'mapMinCols' : 'mapMaxCols';
-                const rowsKey = isMin ? 'mapMinRows' : 'mapMaxRows';
-                const cols = settings[colsKey];
-                const rows = settings[rowsKey];
-                // Neither end may become 1x1 (lowering the maximum pushes the minimum down with it).
-                const lowCols = rows === 1 ? 2 : 1;
-                const lowRows = cols === 1 ? 2 : 1;
-                return (
-                  <div className="gen-row" key={bound}>
-                    <label>{t(isMin ? 'generator.map.minimum' : 'generator.map.maximum')}</label>
-                    <span className="gen-size-pair">
-                      <span className="gen-size-field">
-                        {t('generator.map.widthShort')}
-                        <Stepper
-                          label={`${t(isMin ? 'generator.map.minimum' : 'generator.map.maximum')} ${t('generator.map.width')}`}
-                          value={cols}
-                          min={lowCols}
-                          max={MAP_AXIS_MAX}
-                          onChange={(n) => setMapAxis(isMin ? 'minCols' : 'maxCols', n)}
-                        />
-                      </span>
-                      <span className="gen-size-field">
-                        {t('generator.map.heightShort')}
-                        <Stepper
-                          label={`${t(isMin ? 'generator.map.minimum' : 'generator.map.maximum')} ${t('generator.map.height')}`}
-                          value={rows}
-                          min={lowRows}
-                          max={MAP_AXIS_MAX}
-                          onChange={(n) => setMapAxis(isMin ? 'minRows' : 'maxRows', n)}
-                        />
-                      </span>
-                    </span>
-                  </div>
-                );
-              })}
+              <div className="gen-size-row" role="group" aria-label={t('generator.map.sizeUnit')}>
+                {(['min', 'max'] as const).map((bound, i) => {
+                  const isMin = bound === 'min';
+                  const colsKey = isMin ? 'mapMinCols' : 'mapMaxCols';
+                  const rowsKey = isMin ? 'mapMinRows' : 'mapMaxRows';
+                  const cols = settings[colsKey];
+                  const rows = settings[rowsKey];
+                  // Neither end may become 1x1 (lowering the maximum pushes the minimum down with it).
+                  const lowCols = rows === 1 ? 2 : 1;
+                  const lowRows = cols === 1 ? 2 : 1;
+                  const name = t(isMin ? 'generator.map.minimum' : 'generator.map.maximum');
+                  return (
+                    <Fragment key={bound}>
+                      {i === 1 && (
+                        <span className="gen-size-dash" aria-hidden="true">
+                          —
+                        </span>
+                      )}
+                      <div className="gen-size-group">
+                        <strong>{name}</strong>
+                        <span className="gen-size-pair">
+                          <span className="gen-size-field">
+                            <Stepper
+                              label={`${name}, ${t('generator.map.width')}`}
+                              value={cols}
+                              min={lowCols}
+                              max={MAP_AXIS_MAX}
+                              onChange={(n) => setMapAxis(isMin ? 'minCols' : 'maxCols', n)}
+                            />
+                            <small>{t('generator.map.widthShort')}</small>
+                          </span>
+                          <span aria-hidden="true">×</span>
+                          <span className="gen-size-field">
+                            <Stepper
+                              label={`${name}, ${t('generator.map.height')}`}
+                              value={rows}
+                              min={lowRows}
+                              max={MAP_AXIS_MAX}
+                              onChange={(n) => setMapAxis(isMin ? 'minRows' : 'maxRows', n)}
+                            />
+                            <small>{t('generator.map.heightShort')}</small>
+                          </span>
+                        </span>
+                      </div>
+                    </Fragment>
+                  );
+                })}
+              </div>
               <p className="gen-help">
                 {t('generator.map.rangeHint', {
                   min: `${smallest.cols}×${smallest.rows}`,
                   max: `${range.maxCols}×${range.maxRows}`,
                 })}
               </p>
+              <div className="gen-map-cols">
+              <div className="gen-map-col">
               <h4 style={{ marginBottom: '0.3em' }}>{t('generator.map.shapeTitle')}</h4>
               {(() => {
                 const pct = Math.round(settings.irregularShare * 100);
@@ -681,6 +694,8 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
                   </div>
                 );
               })()}
+              </div>
+              <div className="gen-map-col">
               <h4 style={{ marginBottom: '0.3em' }}>{t('generator.map.splitTitle')}</h4>
               <div className="gen-shape-slider">
                 <div className="gen-shape-ends">
@@ -715,6 +730,11 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
                 </div>
                 <p className="gen-help">{t('generator.map.split.help')}</p>
               </div>
+              </div>
+              </div>
+              <div className="gen-map-options">
+                <h4 style={{ marginBottom: '0.3em' }}>{t('generator.map.optionsTitle')}</h4>
+                <div className="gen-options-grid">
               <label className="gen-choice">
                 <input type="checkbox" checked={settings.cars} onChange={(e) => set('cars', e.target.checked)} />
                 {t('generator.map.cars')}
@@ -723,7 +743,6 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
                 <input type="checkbox" checked={settings.doors} onChange={(e) => set('doors', e.target.checked)} />
                 {t('generator.map.doors')}
               </label>
-              <p className="gen-help">{t('generator.map.doorsNote')}</p>
               <label className="gen-choice">
                 <input type="checkbox" checked={settings.openDoors && settings.doors} disabled={!settings.doors} onChange={(e) => set('openDoors', e.target.checked)} />
                 {t('generator.map.openDoors')}
@@ -744,6 +763,9 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
                 <input type="checkbox" checked={settings.houseRules} onChange={(e) => set('houseRules', e.target.checked)} />
                 {t('generator.map.houseRules')}
               </label>
+                </div>
+              <p className="gen-help">{t('generator.map.doorsNote')}</p>
+              </div>
             </div>
           )}
 

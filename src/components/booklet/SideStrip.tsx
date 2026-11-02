@@ -1,6 +1,6 @@
-export function SideStrip({ docType, edition }: { docType: string; edition: string }) {
+export function SideStrip({ docType, edition, left = false }: { docType: string; edition: string; left?: boolean }) {
   return (
-    <div className="side-strip">
+    <div className={left ? 'side-strip side-strip-left' : 'side-strip'}>
       <div className="strip-title">
         <span className="doc-type">{docType.toUpperCase()}</span>
         <span className="stain bullet">X</span>

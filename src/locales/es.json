@@ -40,6 +40,8 @@
     "edition": "Edición del Juego",
     "ribbonTitle": "Título de la Cinta",
     "ribbonEdition": "Edición de la Cinta",
+    "ribbonAlternate": "Alternar lados de la cinta",
+    "ribbonAlternateTooltip": "Pone la cinta a la derecha en las páginas impares y a la izquierda en las pares, como en un libro impreso",
     "pageSize": "Tamaño de Página"
   },
   "cover": {
@@ -657,10 +659,12 @@
       "title": "Opciones del mapa aleatorio",
       "width": "Ancho del mapa (losetas)",
       "height": "Alto del mapa (losetas)",
-      "minimum": "Mínimo",
-      "maximum": "Máximo",
-      "widthShort": "An.",
-      "heightShort": "Al.",
+      "minimum": "Mapa más pequeño",
+      "maximum": "Mapa más grande",
+      "widthShort": "ancho",
+      "heightShort": "alto",
+      "sizeUnit": "Tamaño en losetas (ancho × alto)",
+      "optionsTitle": "Opciones",
       "rangeHint": "Cada mapa aleatorio medirá entre {min} y {max} losetas",
       "splitTitle": "Mapas separados",
       "split": {

@@ -45,7 +45,7 @@ Arcs currently: `a-new-dawn` (wm-19/20/21/30/31/32), `kvm-haunted-house`
 seasonal, long, short, multi-board, ...).
 
 `libraryMissionToMission` (`librarySelector.ts`) turns a library entry into an
-editable `Mission`: description = intro + `Source: <code>[ - by <author>]` (`librarySourceLine`; with a `reference`: `Source: UDO-01 v1 - adapted from <url> (<author>)`),
+editable `Mission`: description = just `lm.intro` (NO source line is printed in the booklet); provenance is stored on `Mission.source` (`{ libraryId, code, author?, reference? }`, reference = `{ url, version, note? }` for adapted `udo` missions) for future display. `librarySourceLine()` is still exported (compact `Source: UDO-01 v1 - adapted from <author> (Hall of Fame sheet <number>)`) but unused,
 survivors clamped to the mission's range, duration = mean of min/max,
 tokens empty unless `includeTokens` (the wizard passes `settings.libraryTokens` from `planCampaign`/`rerollSlot`), tiles get fresh nanoid ids.
 
@@ -400,6 +400,8 @@ no undo history for any action).
   `thumbnailOps.ts`, not `mapThumbnail.ts`: Windows is case-insensitive and
   `MapThumbnail.tsx` would clash.
 - `PickDialog.tsx` is the searchable Pick list (also uses `.gen-lightbox` as its backdrop).
+
+**Map options layout:** one horizontal row `Smallest map [W+-] x [H+-]  -  Largest map [W+-] x [H+-]` (`.gen-size-row`, wraps on narrow widths; steppers 1..5), then Map shape and Separate maps in two equal columns (`.gen-map-cols`, one column under 640px), then a final full-width `Options` grid (`.gen-options-grid`) with all checkboxes (cars, doors, open doors, abominations, special tokens, campaign arc, house rules) and the doors note.
 
 - **The library is lazy-loaded and must stay that way.** `loadMissionLibrary()`
   uses a dynamic `import('../missionLibrary.generated')` so the large data file

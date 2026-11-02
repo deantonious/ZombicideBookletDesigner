@@ -27,7 +27,9 @@ describe('adapted Udo Hall-of-Fame missions (source "udo")', () => {
       expect(m.reference?.version, m.id).toMatch(/^v\d+$/);
       expect(m.author, m.id).toContain("Udo's 3D World");
       const mission = libraryMissionToMission(m, undefined, { includeTokens: true });
-      expect(mission.description, m.id).toContain(`Source: ${m.code} - adapted from ${m.reference!.url}`);
+      expect(mission.description, m.id).not.toContain('Source:');
+      expect(mission.description, m.id).not.toContain('https://');
+      expect(mission.source, m.id).toEqual({ libraryId: m.id, code: m.code, author: m.author, reference: m.reference });
     }
   });
 

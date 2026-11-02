@@ -10,6 +10,23 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.11.0',
+    date: '2026-11-02',
+    changes: [
+      'Random campaigns: new mission types (rescue trapped survivors - one may be a bluff, carry a weapon stash to a hideout, barricade your shelter, shut down every spawn zone, a final prize) and new rules (a fixed spawn budget, quiet start area), inspired by community-made missions.',
+      'Optional house rules: tick a box in the wizard to add 1-3 opt-in variant rules to each random mission.',
+      'Wizard presets: one click sets up a Rescue mission, Supply run, Hold the fort, Escape, Big board siege or House rules night campaign.',
+      'The wizard\'s map options are easier to read: the map size range is one row with + / - buttons, map shape and separate maps sit side by side, and all options are grouped at the bottom.',
+      'Curated library missions now come with the tokens printed on their maps (spawns, start, exit, doors, objectives...), including community missions and image-only ones; several missions that were text-only now have their map.',
+      'New Squid Game expansion: its tiles and tokens are available in the map editor, and the weekly mission "The Squid Trials" is in the library.',
+      'Eight missions adapted from the community "Hall of Fame" of Udo\'s 3D World Zombicide Mission Generator, rewritten and completed, are now in the library.',
+      'Library missions no longer print a "Source" line in their description.',
+      'A map printed on its own page no longer repeats the mission title (only the map name when a mission has several maps), leaving more room for the map.',
+      'New option to alternate the yellow side ribbon between the left and right side of the pages, like a printed book.',
+      'Long words or links in mission texts no longer push the text column across the page.',
+    ],
+  },
+  {
     version: '1.10.0',
     date: '2026-11-02',
     changes: [

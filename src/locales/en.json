@@ -40,6 +40,8 @@
     "edition": "Game Edition",
     "ribbonTitle": "Ribbon Title",
     "ribbonEdition": "Ribbon Edition",
+    "ribbonAlternate": "Alternate Ribbon Sides",
+    "ribbonAlternateTooltip": "Put the ribbon on the right of odd pages and the left of even pages, like a printed book",
     "pageSize": "Page Size"
   },
   "cover": {
@@ -657,10 +659,12 @@
       "title": "Random map options",
       "width": "Map width (tiles)",
       "height": "Map height (tiles)",
-      "minimum": "Minimum",
-      "maximum": "Maximum",
-      "widthShort": "W",
-      "heightShort": "H",
+      "minimum": "Smallest map",
+      "maximum": "Largest map",
+      "widthShort": "wide",
+      "heightShort": "high",
+      "sizeUnit": "Size in tiles (wide × high)",
+      "optionsTitle": "Options",
       "rangeHint": "Each random map will be between {min} and {max} tiles",
       "splitTitle": "Separate maps",
       "split": {

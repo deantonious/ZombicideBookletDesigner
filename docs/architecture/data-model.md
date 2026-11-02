@@ -40,4 +40,9 @@ imports without it still load. See `sectors.md`.
 
 `Mission.extraMaps?: ExtraMap[]` (further maps, each `{ id, label, map: MapState }`) and `Mission.mapLabel?` (the main map's caption) were added later - read via `missionExtraMaps(mission)` (`src/data/extraMaps.ts`), no schema bump, absent in single-map missions and old imports. Old saves may carry a legacy `kind` on extra maps; it is ignored. See `extra-maps.md`.
 
+`Mission.source?: MissionSource` (`{ libraryId, code, author?, reference?: { url, version, note? } }`) records which curated library mission a mission was created from (`libraryMissionToMission`). Stored only - nothing renders it yet (the description is just the library intro); no schema bump, absent on hand-made missions and old imports, round-trips through export/import as a plain field.
+
 `MissionLayoutOverrides.legendSize?: { w, h }` (explicit legend box px, from the 2-D corner resize) and `legendFreePosition?: { x, y }` (page-relative top-left of an unsnapped legend) were added later, as were `ExtraMap.layout?: MissionLayoutOverrides` and `ExtraMap.legendPosition?: LegendPosition` (per-map layout for extra maps). All optional, read defensively (`layout ?? {}`, `layoutTarget()`), no `schemaVersion` bump; old saves/imports without them load unchanged. See `legend-sizing.md`, `legend-layout-editor.md`, `extra-maps.md`.
+
+- `Campaign.ribbonAlternate?: boolean` - alternate the side ribbon left/right by page (default off). Optional, no `schemaVersion`
+  bump, loose import. See `side-strip-ribbon.md`.

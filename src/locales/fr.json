@@ -40,6 +40,8 @@
     "edition": "Édition du Jeu",
     "ribbonTitle": "Titre du Ruban",
     "ribbonEdition": "Édition du Ruban",
+    "ribbonAlternate": "Alterner les côtés du ruban",
+    "ribbonAlternateTooltip": "Place le ruban à droite sur les pages impaires et à gauche sur les pages paires, comme dans un livre imprimé",
     "pageSize": "Format de Page"
   },
   "cover": {
@@ -657,10 +659,12 @@
       "title": "Options de la carte aléatoire",
       "width": "Largeur de la carte (tuiles)",
       "height": "Hauteur de la carte (tuiles)",
-      "minimum": "Minimum",
-      "maximum": "Maximum",
-      "widthShort": "L",
-      "heightShort": "H",
+      "minimum": "Plus petite carte",
+      "maximum": "Plus grande carte",
+      "widthShort": "large",
+      "heightShort": "haut",
+      "sizeUnit": "Taille en tuiles (large × haut)",
+      "optionsTitle": "Options",
       "rangeHint": "Chaque carte aléatoire fera entre {min} et {max} tuiles",
       "splitTitle": "Cartes séparées",
       "split": {

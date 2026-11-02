@@ -68,7 +68,7 @@ interface CampaignStoreState {
   loadCampaign: (campaign: Campaign) => void;
   resetCampaign: () => void;
 
-  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition'>>) => void;
+  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition' | 'ribbonAlternate'>>) => void;
   updateCoverPage: (patch: Partial<CoverPage>) => void;
 
   addMission: () => string;

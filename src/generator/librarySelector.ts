@@ -45,9 +45,18 @@ export interface LibraryToMissionOptions {
   includeTokens?: boolean;
 }
 
-/** `Source: WM12 - by Author`, or for adapted missions `Source: UDO-01 v1 - adapted from <url> (Author)`. */
+/**
+ * Not used for the mission description any more (provenance lives in `Mission.source`); kept for a future display.
+ * `Source: WM12 - by Author`, or for adapted missions a compact line without the (very long, unbreakable) sheet URL, e.g.
+ * `Source: UDO-06 v1 - adapted from Udo's 3D World Zombicide Mission Generator (Hall of Fame sheet 20250414035859543759)`.
+ * The full URL stays in `lm.reference.url`.
+ */
 export function librarySourceLine(lm: LibraryMission): string {
-  if (lm.reference) return `Source: ${lm.code} - adapted from ${lm.reference.url}${lm.author ? ` (${lm.author})` : ''}`;
+  if (lm.reference) {
+    const sheet = /_(\d{8,})\.\w+$/.exec(lm.reference.url)?.[1];
+    const from = lm.author ?? 'the original sheet';
+    return `Source: ${lm.code} - adapted from ${from}${sheet ? ` (Hall of Fame sheet ${sheet})` : ''}`;
+  }
   return `Source: ${lm.code}${lm.author ? ` - by ${lm.author}` : ''}`;
 }
 
@@ -60,7 +69,14 @@ export function libraryMissionToMission(lm: LibraryMission, wizardSurvivors?: nu
     difficulty: lm.difficulty,
     survivors,
     duration: Math.round((lm.durationMin + lm.durationMax) / 2),
-    description: `${lm.intro}\n\n${librarySourceLine(lm)}`,
+    description: lm.intro,
+    // Provenance is stored, not printed (see docs/architecture/data-model.md).
+    source: {
+      libraryId: lm.id,
+      code: lm.code,
+      ...(lm.author ? { author: lm.author } : {}),
+      ...(lm.reference ? { reference: { ...lm.reference } } : {}),
+    },
     objectives: lm.objectives.map((text) => createObjective({ text })),
     specialRules: lm.specialRules.map((r) => createSpecialRule({ title: r.title, description: r.description })),
     objectivesOrdered: lm.objectivesOrdered,

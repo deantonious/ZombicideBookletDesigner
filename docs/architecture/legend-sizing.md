@@ -708,3 +708,9 @@ theme top/bottom margins - header.
   free-placed map/diagram blocks and the editor drop-zone overlay go with the
   map. Both rows carry `data-mission-id` (scrollspy/scroll-to use the first);
   page 2 also `data-map-page`.
+
+- **Header on the map page**: the map-only page has NO mission title. `.map-page-header` is only a 28px map-label caption
+  (`OWN_PAGE_HEADER_HEIGHT`), rendered only when the mission has several maps; a single map on its own page has no header
+  and the solver budget reclaims the 28px (`ownPageHeaderHeight(hasCaption)` = 0 / 28; `decideMapOwnPage`'s last
+  parameter `hasCaption`, passed as `extraMaps.length > 0` by `MissionPage`). On a flipped (left-ribbon) page the map page
+  uses mirrored `pageMargins` (`ribbonSide.ts`).

@@ -43,7 +43,8 @@ describe('libraryMissionToMission', () => {
     const m = libraryMissionToMission(lm, 9);
     expect(m.survivors).toBe(6);
     expect(m.duration).toBe(45);
-    expect(m.description).toBe('Intro for fan-e.\n\nSource: FAN-E - by Jane Doe');
+    expect(m.description).toBe('Intro for fan-e.');
+    expect(m.source).toEqual({ libraryId: 'fan-e', code: 'FAN-E', author: 'Jane Doe' });
     expect(m.objectivesOrdered).toBe(true);
     expect(m.map.tokens).toEqual([]);
     expect(m.map.tiles).toHaveLength(2);

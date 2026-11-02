@@ -91,3 +91,26 @@ Two things this same field now drives, both documented in
   mission text/columns freely, but must stay inside this box, which is
   what actually keeps it clear of the ribbon.
 
+
+## Alternating ribbon (`Campaign.ribbonAlternate`)
+
+Optional toggle ("Alternate Ribbon Sides", `CampaignSettingsForm.tsx`, next to the ribbon fields; en/es/fr
+`campaign.ribbonAlternate*`). Absent/false = ribbon always on the right, byte-identical to before. When on, the ribbon
+alternates by physical page order: page index 0 keeps the right side, index 1 is on the left, etc.
+
+**Page parity** (`ribbonSide.ts`): every printed sheet is counted in booklet order - cover (if enabled, index 0, it has
+no ribbon itself), then per mission: text page, own-page main map (if any), one sheet per extra map. `BookletPreview`
+holds `ownPageByMission` (each `MissionPage` reports `decideMapOwnPage`'s result through `onOwnPage`, since that
+decision lives there), derives each mission's `firstPageIndex` with `missionFirstPageIndexes`, and passes it plus
+`ribbonAlternate` down. `MissionPage` gives its own-page sheet `firstPageIndex + 1` and extra map `i`
+`firstPageIndex + 1 + (ownPage ? 1 : 0) + i`. `ribbonOnLeft(index, alternate)` = `alternate && index % 2 === 1`. The
+first render after a decision change re-numbers one pass later (one extra render).
+
+**What mirrors on a left-ribbon page**: `Page` gets `ribbonLeft` (class `.ribbon-left`, which swaps `.page main`'s
+left/right padding from the same `--theme-page-margin-*` vars); `SideStrip left` adds `.side-strip-left`
+(`left: 16pt; right: auto`; text rotation unchanged, still reads bottom-to-top); the solver input uses
+`ribbonPageMargins(pageMargins, true)` (left/right swapped; `contentWidth` is unchanged since only the sum matters), so
+the margin box behind free map/legend/diagram clamps is mirrored automatically. Stored free positions are page-relative
+and not mirrored: clamp-on-read puts them inside the mirrored box on the flipped page (verified by a solver test).
+Blood stains and artwork keep their stored coordinates and may sit under the ribbon on a flipped page; that is not
+prevented. Print: each page is independent (`break-after: page`), the class/CSS is the same under `@media print`.

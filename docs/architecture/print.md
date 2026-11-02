@@ -69,3 +69,6 @@ helper for the print flow below.
   numbers), so no other counter needed to change.
 
 - **Extra maps print as one more `.mission-page-row` each** (`ExtraMapPage`, after the mission's text page and optional own-page map), with the same side strip; all are ordinary `.page`s, so `break-after: page` needs no change (verified with `page.pdf()`: text page + 1 extra map = 2 sheets). See `extra-maps.md`.
+
+- **Alternating ribbon** (`.page.ribbon-left`, `.side-strip-left` in `print.css`) is plain per-page CSS, so each printed sheet
+  stays independent; checked with `emulateMedia({ media: 'print' })`. See `side-strip-ribbon.md`.

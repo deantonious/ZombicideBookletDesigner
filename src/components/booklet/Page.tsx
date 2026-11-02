@@ -5,17 +5,19 @@ interface PageProps {
   size: PageSize;
   children: ReactNode;
   className?: string;
+  /** Alternating ribbon: this page carries its ribbon (and wide margin) on the left. */
+  ribbonLeft?: boolean;
   onClick?: (e: MouseEvent<HTMLDivElement>) => void;
 }
 
 export const Page = forwardRef<HTMLDivElement, PageProps>(function Page(
-  { size, children, className, onClick },
+  { size, children, className, ribbonLeft, onClick },
   ref,
 ) {
   return (
     <div
       ref={ref}
-      className={className ? `page ${className}` : 'page'}
+      className={['page', className, ribbonLeft ? 'ribbon-left' : ''].filter(Boolean).join(' ')}
       data-page-size={size}
       onClick={onClick}
     >

@@ -211,6 +211,13 @@ export interface MissionLayoutOverrides {
   mapOwnPage?: 'auto' | 'on' | 'off';
 }
 
+export interface MissionSource {
+  libraryId: string;
+  code: string;
+  author?: string;
+  reference?: { url: string; version: string; note?: string };
+}
+
 export interface Mission {
   id: string;
   name: string;
@@ -227,6 +234,9 @@ export interface Mission {
   // when extra maps exist (default: the translated "Map 1").
   extraMaps?: ExtraMap[];
   mapLabel?: string;
+  // Provenance of a mission created from the curated library. Stored only -
+  // nothing renders it yet (the printed description carries no source line).
+  source?: MissionSource;
   bloodStains: BloodStain[];
   // Added after the initial release - same undefined-at-runtime caveat as
   // Campaign.docType/coverPage applies to a mission imported/autosaved
@@ -323,6 +333,10 @@ export interface Campaign {
   // simply won't have this key, and absent-means-inherit needs no
   // migration to handle that.
   ribbonEdition?: string;
+  // Alternate the side ribbon between the right (odd booklet pages) and left
+  // (even pages) like a printed book. Absent/false = always on the right.
+  // Optional, no schemaVersion bump (see data-model.md).
+  ribbonAlternate?: boolean;
   // Added after the initial release - same undefined-at-runtime caveat as
   // docType above applies to campaigns predating this field.
   coverPage: CoverPage;

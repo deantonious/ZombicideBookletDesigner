@@ -1,5 +1,5 @@
 import { nonEmptySectors } from '../map/sectorGeometry';
-import { useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Page } from './Page';
 import { SideStrip } from './SideStrip';
 import { TileDiagramView } from './TileDiagramView';
@@ -29,6 +29,7 @@ import {
   solveMissionLayout,
   type LayoutInput,
 } from './missionLayout';
+import { ribbonOnLeft, ribbonPageMargins } from './ribbonSide';
 import { getEditionTheme } from '../../data/editionThemes';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
 import { useColumnGaps } from './useColumnGaps';
@@ -62,6 +63,9 @@ export function MissionPage({
   edition,
   ribbonEdition,
   campaignGame,
+  firstPageIndex = 0,
+  ribbonAlternate = false,
+  onOwnPage,
   onEditMap,
 }: {
   mission: Mission;
@@ -84,6 +88,13 @@ export function MissionPage({
   // AnyGameId) so this file doesn't need to import a map-editor-specific
   // type just to compare it.
   campaignGame: string;
+  // Alternating ribbon (ribbonSide.ts): booklet page index of this mission's
+  // first sheet, whether the setting is on, and a callback reporting whether
+  // the main map moved to its own page (BookletPreview needs it to number the
+  // following missions' pages).
+  firstPageIndex?: number;
+  ribbonAlternate?: boolean;
+  onOwnPage?: (missionId: string, ownPage: boolean) => void;
   onEditMap: (missionId: string, mapId?: string | null) => void;
 }) {
   const { t } = useTranslation();
@@ -251,7 +262,11 @@ export function MissionPage({
   // (see this prop's own doc comment above - BookletPreview passes
   // `getEditionTheme(campaign.edition).id`), so this doesn't need its own
   // prop plumbed through.
-  const pageMargins = useMemo(() => getEditionTheme(campaignGame).pageMargins, [campaignGame]);
+  const textPageLeft = ribbonOnLeft(firstPageIndex, ribbonAlternate);
+  const pageMargins = useMemo(
+    () => ribbonPageMargins(getEditionTheme(campaignGame).pageMargins, textPageLeft),
+    [campaignGame, textPageLeft],
+  );
   const contentWidth = useMemo(() => contentWidthFor(pageSize, pageMargins), [pageSize, pageMargins]);
 
   const layoutInput = useMemo<LayoutInput>(
@@ -299,6 +314,7 @@ export function MissionPage({
   // flip with where the map currently renders - see missionLayout.ts and
   // legend-sizing.md "Map on its own page".)
   const mapOwnPageMode = layoutOverrides.mapOwnPage;
+  const hasMapCaption = extraMaps.length > 0;
   const ownPageDecision = useMemo(
     () =>
       decideMapOwnPage(
@@ -308,10 +324,21 @@ export function MissionPage({
         hasManualMapLayout(layoutOverrides),
         // The legend may drop below the map on the map page only when its side is automatic and 'bottom' is legal.
         (mission.legendPosition ?? 'auto') === 'auto' && legalSides.includes('bottom'),
+        // Several maps: the map page keeps a small map-label caption (no mission title).
+        hasMapCaption,
       ),
-    [layoutInput, mapOwnPageMode, mission.map.tiles.length, mission.legendPosition, legalSides, layoutOverrides],
+    [layoutInput, mapOwnPageMode, mission.map.tiles.length, mission.legendPosition, legalSides, layoutOverrides, hasMapCaption],
   );
   const ownPage = ownPageDecision.ownPage;
+  // The map page is the NEXT sheet: opposite ribbon side when alternating.
+  const mapPageLeft = ribbonOnLeft(firstPageIndex + 1, ribbonAlternate);
+  const mapPageMargins = useMemo(
+    () => ribbonPageMargins(getEditionTheme(campaignGame).pageMargins, mapPageLeft),
+    [campaignGame, mapPageLeft],
+  );
+  useEffect(() => {
+    onOwnPage?.(missionId, ownPage);
+  }, [onOwnPage, missionId, ownPage]);
   // On the map page an automatic legend side may move to the bottom so the map can use the full page width.
   const legendPosition = ownPage && ownPageDecision.ownLegendPosition ? ownPageDecision.ownLegendPosition : baseLegendPosition;
   // On the map page there are no text columns, so the whole printable box
@@ -322,6 +349,7 @@ export function MissionPage({
         ? {
             ...layoutInput,
             availableHeight: ownPageDecision.ownAvailableHeight,
+            pageMargins: mapPageMargins,
             legendPosition,
             measuredLegendAlong: ownPageDecision.ownLegendPosition ? null : layoutInput.measuredLegendAlong,
             columnGapLeft: null,
@@ -330,7 +358,7 @@ export function MissionPage({
             columnTextLeftOfRight: null,
           }
         : layoutInput,
-    [ownPage, ownPageDecision.ownAvailableHeight, ownPageDecision.ownLegendPosition, legendPosition, layoutInput],
+    [ownPage, ownPageDecision.ownAvailableHeight, ownPageDecision.ownLegendPosition, legendPosition, layoutInput, mapPageMargins],
   );
   const layout = useMemo(() => solveMissionLayout(activeLayoutInput), [activeLayoutInput]);
   const hasLegend = effectiveEntryCount > 0;
@@ -524,6 +552,7 @@ export function MissionPage({
           ref={pageRef}
           size={pageSize}
           className={addMode ? 'stain-add-mode' : undefined}
+          ribbonLeft={textPageLeft}
           onClick={handlePageClick}
         >
           <main>
@@ -654,7 +683,7 @@ export function MissionPage({
             for the "Material needed: ..." fallback line above, which must
             keep showing the real game name regardless of any ribbon
             override. Don't "simplify" this back to one shared prop. */}
-          <SideStrip docType={docType} edition={ribbonEdition} />
+          <SideStrip docType={docType} edition={ribbonEdition} left={textPageLeft} />
         </Page>
       </div>
       {ownPage && (
@@ -663,25 +692,21 @@ export function MissionPage({
             ref={mapPageRef}
             size={pageSize}
             className={addMode ? 'stain-add-mode' : undefined}
+            ribbonLeft={mapPageLeft}
             onClick={handlePageClick}
           >
             <main>
-              <div className="map-page-header">
-                <h1>
-                  {mission.name}
-                  {extraMaps.length > 0 && (
-                    <span className="map-caption"> - {mission.mapLabel?.trim() || t('maps.mapN', { n: 1 })}</span>
-                  )}
-                </h1>
-              </div>
+              {hasMapCaption && (
+                <div className="map-page-header">{mission.mapLabel?.trim() || t('maps.mapN', { n: 1 })}</div>
+              )}
               {mapSection}
             </main>
             {mapPageExtras}
-            <SideStrip docType={docType} edition={ribbonEdition} />
+            <SideStrip docType={docType} edition={ribbonEdition} left={mapPageLeft} />
           </Page>
         </div>
       )}
-      {extraMaps.map((extra) => (
+      {extraMaps.map((extra, i) => (
         <ExtraMapPage
           key={extra.id}
           mission={mission}
@@ -690,6 +715,7 @@ export function MissionPage({
           docType={docType}
           ribbonEdition={ribbonEdition}
           campaignGame={campaignGame}
+          ribbonLeft={ribbonOnLeft(firstPageIndex + 1 + (ownPage ? 1 : 0) + i, ribbonAlternate)}
           onEditMap={onEditMap}
         />
       ))}

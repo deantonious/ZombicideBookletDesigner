@@ -72,6 +72,14 @@
     pointer-events: none;
 }
 
+/* Alternating ribbon (Campaign.ribbonAlternate): the ribbon is on the left, so
+   the wide ribbon margin and the narrow one swap. Mirrors the solver's mirrored
+   pageMargins (ribbonSide.ts). */
+.page.ribbon-left main {
+    padding-left: var(--theme-page-margin-right, 90px);
+    padding-right: var(--theme-page-margin-left, 60px);
+}
+
 .page main .map-diagram.clickable,
 .page main .map-diagram-placeholder {
     pointer-events: auto;
@@ -103,6 +111,11 @@
     flex: 50%;
     padding: 10px;
     position: relative;
+    /* min-width:0 stops an unbreakable run (a pasted URL) from stretching the
+       flex item to its max-content width, which pushed the text under the side
+       ribbon; overflow-wrap:anywhere lets such a run break at the column edge. */
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .mission-map-section {
@@ -367,6 +380,11 @@
     background-size: 100% 100%;
     width: 46pt;
     height: 100%;
+}
+
+.side-strip-left {
+    right: auto;
+    left: 16pt;
 }
 
 .side-strip .strip-title {
@@ -1261,11 +1279,20 @@
     overflow: hidden;
 }
 
-/* Title row of a map-only booklet page (MissionPage ownPage). Its height is
-   budgeted by OWN_PAGE_HEADER_HEIGHT in missionLayout.ts (h1 line + 10px
-   padding each side) - keep the two in sync. */
+/* Map-label caption of a map-only booklet page (own-page main map when the
+   mission has several maps, and every extra map page). There is NO mission
+   title on these pages; a single map on its own page has no header at all.
+   Height budgeted by OWN_PAGE_HEADER_HEIGHT in missionLayout.ts - keep the
+   two in sync. */
 .map-page-header {
-    padding: 10px;
+    box-sizing: border-box;
+    height: 28px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    font-size: 13pt;
+    font-weight: bold;
+    line-height: 1;
 }
 
 /* Extra maps (docs/architecture/extra-maps.md): the map

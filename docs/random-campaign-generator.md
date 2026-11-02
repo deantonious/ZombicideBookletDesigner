@@ -339,8 +339,7 @@ Each entry carries its original intro, objectives (ordered or not), special
 rules, difficulty, play time, group size, required expansions, tile layout and
 rotations. When imported, the survivor count is set from your wizard value
 (kept within the mission's own range), the play time is the middle of the
-mission's range, and the mission description ends with `Source: <code> - by
-<author>`.
+mission's range. The source (code, author, reference) is stored on the mission but not printed.
 
 - **Tags** (see step 3) describe a mission: `origin-story` (6, one per hero),
   `solo` (6) and `duo` (4) for tiny groups, `seasonal` (12) plus the specific

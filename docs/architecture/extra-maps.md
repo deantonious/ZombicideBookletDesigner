@@ -116,3 +116,7 @@ WM30 prints a text page + "Map 1" page + "Map 2" page, each with its own legend.
 - Thumbnails (sidebar, generator `MapThumbnail`) and the generator's analysis show the main map only.
 - Blood stains/artwork stay on the mission's first page; extra map pages have none.
 - Example campaign has no extra maps (nothing to copy).
+
+Update: the extra map page header is now just the map label (no mission name); the budget is still
+`OWN_PAGE_HEADER_HEIGHT` (28px) since an extra map always has a caption. The main map's own page shows `mapLabel || "Map 1"` as
+caption when extra maps exist, otherwise no header. Ribbon side per sheet: `ExtraMapPage` takes `ribbonLeft`.

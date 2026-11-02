@@ -19,7 +19,7 @@ tiles — by game, or by game with expansions nested underneath), a License
 button (the tool's non-commercial/fan-made disclaimer — this project doesn't
 own the Zombicide artwork it uses), and an autosave notice; below that are
 campaign-level settings (title, game
-edition, ribbon title, ribbon edition, page size), the optional cover page
+edition, ribbon title, ribbon edition, alternating ribbon sides, page size), the optional cover page
 settings, the mission list, and the toolbar actions (Print, Load Example,
 Reset Campaign, Export/Import JSON). Editing a mission opens one of two
 modals over the preview, each with a black header, a scrollable body, and

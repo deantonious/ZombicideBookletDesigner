@@ -2003,10 +2003,16 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
 
 // --- Map on its own page ------------------------------------------------
 
-/** Height reserved for the mission-title header on a map-only page (an h1 at
- * 16pt plus its wrapper's 10px vertical padding - see `.map-page-header` in
- * print.css). Hand-tuned like the other constants in this file. */
-export const OWN_PAGE_HEADER_HEIGHT = 48;
+/** Height of the map-label caption row on a map-only page (`.map-page-header`
+ * in print.css: fixed 28px). Map-only pages carry NO mission title; the caption
+ * is only rendered when the mission has several maps. */
+export const OWN_PAGE_HEADER_HEIGHT = 28;
+
+/** Header height actually rendered on a map-only page: the caption row when the
+ * mission has several maps, nothing for a single map on its own page. */
+export function ownPageHeaderHeight(hasCaption: boolean): number {
+  return hasCaption ? OWN_PAGE_HEADER_HEIGHT : 0;
+}
 
 /** AUTO threshold: the map moves to its own page when, beside the text, it
  * would render below this fraction of its native size. Native is 128px per
@@ -2054,10 +2060,12 @@ export function decideMapOwnPage(
   hasManualMapLayout: boolean,
   /** The legend side is automatic (not chosen by the user) and 'bottom' is a legal side: the map page may move it there. */
   legendMayGoBottom = false,
+  /** The map page shows a map-label caption (the mission has several maps). */
+  hasCaption = false,
 ): MapOwnPageDecision {
   const ownAvailableHeight = Math.max(
     0,
-    input.pageHeight - input.pageMargins.top - input.pageMargins.bottom - OWN_PAGE_HEADER_HEIGHT,
+    input.pageHeight - input.pageMargins.top - input.pageMargins.bottom - ownPageHeaderHeight(hasCaption),
   );
   const neutral: LayoutInput = {
     ...input,

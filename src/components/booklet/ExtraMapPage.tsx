@@ -7,6 +7,7 @@ import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { nonEmptySectors } from '../map/sectorGeometry';
 import { getMapEdgeSpans, getMapPixelSize, legalLegendSides, resolveLegendPosition } from '../map/tileDiagram';
+import { ribbonPageMargins } from './ribbonSide';
 import { getEditionTheme } from '../../data/editionThemes';
 import {
   OWN_PAGE_HEADER_HEIGHT,
@@ -24,7 +25,7 @@ const NO_OVERRIDES: MissionLayoutOverrides = {};
 
 /**
  * One extra map (Mission.extraMaps entry) on its own booklet page: the
- * mission name + map label header, the map and its own legend,
+ * map label caption (no mission title), the map and its own legend,
  * sized by the same solver as a map-on-its-own-page (no diagram). Its layout
  * overrides / legend side live on the ExtraMap itself and are edited with the
  * same useMissionLayoutEditor as the main map. See extra-maps.md.
@@ -36,6 +37,7 @@ export function ExtraMapPage({
   docType,
   ribbonEdition,
   campaignGame,
+  ribbonLeft = false,
   onEditMap,
 }: {
   mission: Mission;
@@ -44,13 +46,18 @@ export function ExtraMapPage({
   docType: string;
   ribbonEdition: string;
   campaignGame: string;
+  /** Alternating ribbon: this sheet has its ribbon on the left. */
+  ribbonLeft?: boolean;
   onEditMap: (missionId: string, mapId?: string | null) => void;
 }) {
   const { t } = useTranslation();
   const addMode = useCampaignStore((s) => s.addMode);
   const clearSelection = useCampaignStore((s) => s.clearSelection);
   const map = extra.map;
-  const pageMargins = useMemo(() => getEditionTheme(campaignGame).pageMargins, [campaignGame]);
+  const pageMargins = useMemo(
+    () => ribbonPageMargins(getEditionTheme(campaignGame).pageMargins, ribbonLeft),
+    [campaignGame, ribbonLeft],
+  );
   const mapSize = useMemo(() => getMapPixelSize(map.tiles), [map.tiles]);
   const edgeSpans = useMemo(() => getMapEdgeSpans(map.tiles), [map.tiles]);
   const overrides = extra.layout ?? NO_OVERRIDES;
@@ -151,14 +158,9 @@ export function ExtraMapPage({
   };
   return (
     <div className="mission-page-row" data-mission-id={mission.id} data-map-page="true" data-map-id={extra.id}>
-      <Page ref={pageRef} size={pageSize} onClick={() => clearSelection()}>
+      <Page ref={pageRef} size={pageSize} ribbonLeft={ribbonLeft} onClick={() => clearSelection()}>
         <main>
-          <div className="map-page-header">
-            <h1>
-              {mission.name}
-              {label && <span className="map-caption"> - {label}</span>}
-            </h1>
-          </div>
+          <div className="map-page-header">{label}</div>
           <div className="mission-map-section" ref={mapSectionRef}>
             <MapLegendBlock {...blockProps} placement="flow" flowStyle={flowStyle} />
           </div>
@@ -166,7 +168,7 @@ export function ExtraMapPage({
         {dropZoneOverlay}
         <MapLegendBlock {...blockProps} placement="free" />
         <FreeLegend layout={layout} hasLegend={hasLegend} map={map} legendEditHandles={legendEditHandles} />
-        <SideStrip docType={docType} edition={ribbonEdition} />
+        <SideStrip docType={docType} edition={ribbonEdition} left={ribbonLeft} />
       </Page>
     </div>
   );

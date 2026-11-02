@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { missionFirstPageIndexes } from './ribbonSide';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MissionPage } from './MissionPage';
 import { CoverPage } from './CoverPage';
@@ -21,6 +22,18 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   // overrides it, see the ribbonEdition prop passed to MissionPage below.
   const editionTheme = getEditionTheme(campaign.edition);
   const editionLabel = t(editionTheme.labelKey);
+
+  // Which missions put their main map on its own page (reported by each
+  // MissionPage, which owns that decision) - needed to number every printed
+  // sheet in order for the alternating ribbon (ribbonSide.ts).
+  const [ownPageByMission, setOwnPageByMission] = useState<Record<string, boolean>>({});
+  const handleOwnPage = useCallback((missionId: string, ownPage: boolean) => {
+    setOwnPageByMission((prev) => (prev[missionId] === ownPage ? prev : { ...prev, [missionId]: ownPage }));
+  }, []);
+  const firstPageIndexes = useMemo(
+    () => missionFirstPageIndexes({ missions: campaign.missions, coverPage: campaign.coverPage }, ownPageByMission),
+    [campaign.missions, campaign.coverPage, ownPageByMission],
+  );
 
   useEffect(() => {
     const container = containerRef.current;
@@ -83,6 +96,9 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
           // than rendering a blank ribbon.
           ribbonEdition={campaign.ribbonEdition?.trim() || editionLabel}
           campaignGame={editionTheme.id}
+          firstPageIndex={firstPageIndexes[mission.id] ?? 0}
+          ribbonAlternate={campaign.ribbonAlternate ?? false}
+          onOwnPage={handleOwnPage}
           onEditMap={onEditMap}
         />
       ))}
