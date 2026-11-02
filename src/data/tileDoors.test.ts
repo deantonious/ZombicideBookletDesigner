@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TILE_DOORS, rotatedDoorSpots } from './tileDoors';
-import { TILE_ZONES, rotatedCells } from './tileZones';
+import { LIBRARY_ONLY_TILES, TILE_ZONES, rotatedCells } from './tileZones';
 import type { TileRotation } from './types';
 
 const ROTATIONS: TileRotation[] = [0, 90, 180, 270];
@@ -102,7 +102,7 @@ describe('official door detections vs TILE_DOORS', () => {
   it('every detected door sits within 0.12 tile of an annotated doorway of its face (bar or body side)', () => {
     const misses: string[] = [];
     for (const { mission, d } of doors) {
-      if (!TILE_ZONES[d.tile.tileName]) continue; // detections on tiles outside the catalog (Into the Shadows F*, 36V-39V)
+      if (!TILE_ZONES[d.tile.tileName] || LIBRARY_ONLY_TILES.has(d.tile.tileName)) continue; // (Squid Game faces have no door annotations) // detections on tiles outside the catalog (Into the Shadows F*, 36V-39V)
       const [ox, oy] = unrotate(OUT[Math.round(d.rotation) % 360], d.tile.rotation);
       const bar = { x: d.local.fx + ox * 0.086, y: d.local.fy + oy * 0.086 };
       const list = TILE_DOORS[d.tile.tileName] ?? [];

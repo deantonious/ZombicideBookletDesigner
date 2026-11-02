@@ -17,6 +17,11 @@ export const TILE_NAMES: string[] = (() => {
     names.push(`${i}SR`);
     names.push(`${i}SV`);
   }
+  // Squid Game expansion (tiles 36-39, id 'sg'). Only the faces we have
+  // usable art for are listed - 36R, 38R and 39V exist physically but only as
+  // token-covered ~160px pictures in the rulebook, so they are not shipped
+  // (see docs/architecture/multi-game-tile-catalog.md, "Squid Game").
+  names.push('36V', '37R', '37V', '38V', '39R');
   return names;
 })();
 
@@ -35,7 +40,7 @@ export function tileImageUrl(tileName: string): string {
 // zips - the user extracted and organized them directly into per-expansion
 // folders (`Rio Z Janeiro/`, `Pariz/`, `Comic Book Extras Vol.2/`), which
 // is the source of truth for what belongs to which here.
-export type Expansion = 'base' | 'zc' | 'fh' | 'rio' | 'pariz' | 'cbe2';
+export type Expansion = 'base' | 'zc' | 'fh' | 'rio' | 'pariz' | 'cbe2' | 'sg';
 
 export function tileExpansion(tileName: string): Expansion {
   const match = /^(\d+)(S?)[RV]$/.exec(tileName);
@@ -46,7 +51,8 @@ export function tileExpansion(tileName: string): Expansion {
   if (n <= 15) return 'zc';
   if (n <= 21) return 'fh';
   if (n <= 28) return 'rio';
-  return 'pariz';
+  if (n <= 35) return 'pariz';
+  return 'sg';
 }
 
 // Mirrors the category folders in the original G-Zombicide-* asset packs
@@ -80,6 +86,9 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
       'ImprovisedGate-Back',
       'WallBroken-Front',
       'WallBroken-Back',
+      // Squid Game expansion: the white door (closed side only; the box
+      // ships Door White x3 / Red x3 - the red one is the base Door-Closed-Red).
+      'Door-Closed-White',
     ],
   },
   {
@@ -106,6 +115,11 @@ export const TOKEN_CATEGORIES: TokenCategory[] = [
       'Trapdoor',
       'Tree',
       'Surprise Spawns',
+      // Squid Game expansion tokens.
+      'Spawn-White',
+      'Objective-White',
+      'SquidGame-SpecialZone',
+      'SquidGame-YoungHee',
     ],
   },
   {
@@ -190,6 +204,11 @@ export const TOKEN_EXPANSIONS: Record<string, Expansion[]> = {
   'WallBroken-Front': ['rio'],
   'WallBroken-Back': ['rio'],
   'Surprise Spawns': ['rio'],
+  'Door-Closed-White': ['sg'],
+  'Spawn-White': ['sg'],
+  'Objective-White': ['sg'],
+  'SquidGame-SpecialZone': ['sg'],
+  'SquidGame-YoungHee': ['sg'],
 };
 
 const TOKEN_FOLDER: Record<string, string> = Object.fromEntries(
@@ -242,6 +261,14 @@ const TOKEN_SCALE_OVERRIDES: Record<string, number> = {
   'ImprovisedGate-Back': 0.22,
   'WallBroken-Front': 0.43,
   'WallBroken-Back': 0.43,
+  // Squid Game tokens are stored at 2x the size of the base-game chit they
+  // pair with (Spawn-Red 50x27, Door-Closed-Red 31x34, Objective-Red 50x36).
+  'Spawn-White': 0.35,
+  'Objective-White': 0.35,
+  'Door-Closed-White': 0.35,
+  // 144px round chits (pink target / Young-hee doll): ~29px on the map.
+  'SquidGame-SpecialZone': 0.2,
+  'SquidGame-YoungHee': 0.2,
 };
 
 // Every category's art is natively a different size class (tall car

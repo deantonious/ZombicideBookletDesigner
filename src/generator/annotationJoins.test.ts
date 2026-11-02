@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MISSION_LIBRARY } from '../data/missionLibrary.generated';
+import { LIBRARY_ONLY_TILES } from '../data/tileZones';
 import { buildAnnotations } from '../data/tileAnnotations/build';
 import { rotatedConnectors } from '../data/tileAnnotations/rotate';
 import type { FaceAnnotation } from '../data/tileAnnotations/types';
@@ -39,7 +40,8 @@ describe('connector join rule on the proposals (--include-proposed data)', () =>
   it('accepts the official joins (result is review feedback; see the logged failures)', () => {
     const bad: string[] = [];
     let count = 0;
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady)) {
+    // Squid Game faces (library only) are indoor-to-indoor joins the street/building connector rule does not model.
+    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)))) {
       const t = m.tiles;
       for (const a of tileAdjacencies(t)) {
         count++;

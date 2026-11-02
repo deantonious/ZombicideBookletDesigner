@@ -165,8 +165,12 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
   const usesLibrary = settings.mode !== 'procedural';
   const usesRandom = settings.mode !== 'curated';
 
+  // Only tiles the procedural generator has zone data for (e.g. the Squid Game faces are editor/library-only).
   const ownedTiles = useMemo(
-    () => TILE_NAMES.filter((n) => settings.ownedExpansions.includes(tileExpansion(n))),
+    () => {
+      const usable = new Set(eligibleProceduralTiles(settings.ownedExpansions));
+      return TILE_NAMES.filter((n) => settings.ownedExpansions.includes(tileExpansion(n)) && usable.has(n));
+    },
     [settings.ownedExpansions],
   );
   const usableTileCount = useMemo(() => {

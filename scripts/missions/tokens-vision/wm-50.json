@@ -1,0 +1,291 @@
+{
+  "id": "wm-50",
+  "source": "vision",
+  "note": "Exact positions/rotations read from the WM50 PDF: every token on the page-2 map is a separate image object, so its placement matrix (PyMuPDF get_image_rects(transform=True)) gives the centre and clockwise angle directly (map rect 44.68,321.32 510.13x340.09 pt = 3x2 tiles of 170.04 pt). Doors rotated +270 (PDF art has the bar at the bottom). The Survivor Starting Zone is a vector shape: position from the detector hit (score 0.913). The 6 red objectives include the facedown White one. The pink targets (x267) are Squid Game Special Zone tokens; x271 is the Young-hee doll (Green Light position).",
+  "drop": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "tokens": [
+    {
+      "tokenName": "Door-Closed-Red",
+      "tile": "36V",
+      "at": [
+        0.057,
+        0.254
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Door-Closed-Red",
+      "tile": "36V",
+      "at": [
+        0.057,
+        0.763
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Door-Closed-Red",
+      "tile": "38V",
+      "at": [
+        0.057,
+        0.246
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Door-Closed-Red",
+      "tile": "38V",
+      "at": [
+        0.057,
+        0.762
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Door-Closed-White",
+      "tile": "5V",
+      "at": [
+        0.259,
+        0.878
+      ],
+      "rotation": 180
+    },
+    {
+      "tokenName": "Door-Closed-White",
+      "tile": "8V",
+      "at": [
+        0.259,
+        0.467
+      ],
+      "rotation": 180
+    },
+    {
+      "tokenName": "Exit",
+      "tile": "5V",
+      "at": [
+        0.091,
+        0.0
+      ],
+      "rotation": 270
+    },
+    {
+      "tokenName": "Objective-Red",
+      "tile": "36V",
+      "at": [
+        0.833,
+        0.467
+      ],
+      "rotation": 180
+    },
+    {
+      "tokenName": "Objective-Red",
+      "tile": "37R",
+      "at": [
+        0.835,
+        0.484
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Objective-Red",
+      "tile": "38V",
+      "at": [
+        0.412,
+        0.504
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Objective-Red",
+      "tile": "39R",
+      "at": [
+        0.175,
+        0.498
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Objective-Red",
+      "tile": "5V",
+      "at": [
+        0.786,
+        0.81
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Objective-Red",
+      "tile": "8V",
+      "at": [
+        0.731,
+        0.357
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Pimweapon Crate",
+      "tile": "36V",
+      "at": [
+        0.174,
+        0.506
+      ],
+      "rotation": 90
+    },
+    {
+      "tokenName": "Pimweapon Crate",
+      "tile": "37R",
+      "at": [
+        0.175,
+        0.501
+      ],
+      "rotation": 90
+    },
+    {
+      "tokenName": "Pimweapon Crate",
+      "tile": "38V",
+      "at": [
+        0.173,
+        0.411
+      ],
+      "rotation": 180
+    },
+    {
+      "tokenName": "Pimweapon Crate",
+      "tile": "39R",
+      "at": [
+        0.581,
+        0.132
+      ],
+      "rotation": 270
+    },
+    {
+      "tokenName": "Pimweapon Crate",
+      "tile": "5V",
+      "at": [
+        0.421,
+        0.654
+      ],
+      "rotation": 180
+    },
+    {
+      "tokenName": "Pimweapon Crate",
+      "tile": "8V",
+      "at": [
+        0.474,
+        0.495
+      ],
+      "rotation": 90
+    },
+    {
+      "tokenName": "Spawn-Red",
+      "tile": "36V",
+      "at": [
+        0.5,
+        0.092
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Spawn-Red",
+      "tile": "38V",
+      "at": [
+        0.834,
+        0.912
+      ],
+      "rotation": 180
+    },
+    {
+      "tokenName": "Spawn-StartingSpawn",
+      "tile": "37R",
+      "at": [
+        0.914,
+        0.841
+      ],
+      "rotation": 90
+    },
+    {
+      "tokenName": "Spawn-White",
+      "tile": "5V",
+      "at": [
+        0.438,
+        0.205
+      ],
+      "rotation": 270
+    },
+    {
+      "tokenName": "SquidGame-SpecialZone",
+      "tile": "36V",
+      "at": [
+        0.225,
+        0.872
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "SquidGame-SpecialZone",
+      "tile": "37R",
+      "at": [
+        0.506,
+        0.162
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "SquidGame-SpecialZone",
+      "tile": "38V",
+      "at": [
+        0.774,
+        0.496
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "SquidGame-SpecialZone",
+      "tile": "39R",
+      "at": [
+        0.506,
+        0.834
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "SquidGame-YoungHee",
+      "tile": "38V",
+      "at": [
+        0.883,
+        0.122
+      ],
+      "rotation": 0
+    },
+    {
+      "tokenName": "Survivor Starting Zone",
+      "tile": "37R",
+      "at": [
+        0.179,
+        0.853
+      ],
+      "rotation": 0
+    }
+  ]
+}

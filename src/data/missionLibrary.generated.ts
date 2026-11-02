@@ -8357,7 +8357,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "durationMin": 90,
     "durationMax": 90,
     "materials": [
-      "base"
+      "base",
+      "sg"
     ],
     "intro": "The outbreak changed the world, but some people never stopped playing games.\nRumors of a secure base led the survivors to a strange compound where masked guards still enforce their twisted rules. The only way out is through a series of deadly challenges overseen by four Squid Game Soldiers. Victory is not required, but failure comes at a painful cost.\nFace the guards, survive their games, and make it out... alive. In this game, losing hurts... but staying is even worse.",
     "objectives": [
@@ -8396,15 +8397,249 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "confidence": 0.68
       },
       {
+        "tileName": "36V",
+        "gridX": 1,
+        "gridY": 0,
+        "rotation": 0,
+        "confidence": 0.68
+      },
+      {
+        "tileName": "37R",
+        "gridX": 2,
+        "gridY": 0,
+        "rotation": 0,
+        "confidence": 0.64
+      },
+      {
         "tileName": "5V",
         "gridX": 0,
         "gridY": 1,
         "rotation": 0,
         "confidence": 0.65
+      },
+      {
+        "tileName": "38V",
+        "gridX": 1,
+        "gridY": 1,
+        "rotation": 0,
+        "confidence": 0.6
+      },
+      {
+        "tileName": "39R",
+        "gridX": 2,
+        "gridY": 1,
+        "rotation": 0,
+        "confidence": 0.74
       }
     ],
-    "mapReady": false,
-    "tags": []
+    "mapReady": true,
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.3,
+        "y": 32.51,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.3,
+        "y": 97.66,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.3,
+        "y": 159.49,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 135.3,
+        "y": 225.54,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-White",
+        "x": 33.15,
+        "y": 240.38,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Door-Closed-White",
+        "x": 33.15,
+        "y": 59.78,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Exit",
+        "x": 11.65,
+        "y": 128,
+        "rotation": 270,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 234.62,
+        "y": 59.78,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 362.88,
+        "y": 61.95,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 180.74,
+        "y": 192.51,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 278.4,
+        "y": 191.74,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 100.61,
+        "y": 231.68,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 93.57,
+        "y": 45.7,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 150.27,
+        "y": 64.77,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 278.4,
+        "y": 64.13,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 150.14,
+        "y": 180.61,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 330.37,
+        "y": 144.9,
+        "rotation": 270,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 53.89,
+        "y": 211.71,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 60.67,
+        "y": 63.36,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 192,
+        "y": 11.78,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 234.75,
+        "y": 244.74,
+        "rotation": 180,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 372.99,
+        "y": 107.65,
+        "rotation": 90,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-White",
+        "x": 56.06,
+        "y": 154.24,
+        "rotation": 270,
+        "confidence": 1
+      },
+      {
+        "tokenName": "SquidGame-SpecialZone",
+        "x": 156.8,
+        "y": 111.62,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "SquidGame-SpecialZone",
+        "x": 320.77,
+        "y": 20.74,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "SquidGame-SpecialZone",
+        "x": 227.07,
+        "y": 191.49,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "SquidGame-SpecialZone",
+        "x": 320.77,
+        "y": 234.75,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "SquidGame-YoungHee",
+        "x": 241.02,
+        "y": 143.62,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 278.91,
+        "y": 109.18,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "wm-51",

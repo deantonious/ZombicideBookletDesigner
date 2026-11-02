@@ -29,6 +29,8 @@ for (let i = 1; i <= 4; i++) {
   TILE_NAMES.add(`${i}SR`);
   TILE_NAMES.add(`${i}SV`);
 }
+// Squid Game expansion: only the faces with shipped art (see assetManifest.ts).
+for (const n of ['36V', '37R', '37V', '38V', '39R']) TILE_NAMES.add(n);
 function tileExpansion(tileName) {
   const match = /^(\d+)(S?)[RV]$/.exec(tileName);
   if (!match) return 'base';
@@ -38,9 +40,10 @@ function tileExpansion(tileName) {
   if (n <= 15) return 'zc';
   if (n <= 21) return 'fh';
   if (n <= 28) return 'rio';
-  return 'pariz';
+  if (n <= 35) return 'pariz';
+  return 'sg';
 }
-const EXPANSION_ORDER = ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2'];
+const EXPANSION_ORDER = ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2', 'sg'];
 const physicalTile = (name) => name.replace(/[RV]$/, '');
 
 /** Expansion ids implied by the PDF's free-text "Material needed" lines. */
@@ -53,6 +56,7 @@ function expansionsFromMaterials(materials) {
     if (/washington/.test(s)) out.add('zc');
     if (/rio z/.test(s)) out.add('rio');
     if (/pariz/.test(s)) out.add('pariz');
+    if (/squid game/.test(s)) out.add('sg');
   }
   return out;
 }
@@ -583,7 +587,7 @@ const readVision = (id) => {
 const GRID = 128;
 // A vision token within this distance (library px = 0.3 tile) of a detection of the same kind confirms it instead of adding a duplicate.
 const VISION_DEDUPE = 0.3 * 128;
-const tokenKind = (n) => n.replace(/[-_](Red|Green|Blue)$/, '').replace(/^Door-(Open|Closed)$/, 'Door');
+const tokenKind = (n) => n.replace(/[-_](Red|Green|Blue|White)$/, '').replace(/^Door-(Open|Closed)$/, 'Door');
 // Catalog token names we import (all exist in assetManifest.ts). Spawns / start zone / exit / doors are reliable
 // (precision ~97-100%, see tokens-report.md). Objectives and crates are often drawn as art rather than tokens, so
 // only hits >= TOKEN_WEAK_MIN_SCORE are kept (a partial list; `tokensPartial` is always true).

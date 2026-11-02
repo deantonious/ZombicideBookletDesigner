@@ -146,8 +146,20 @@ const RAW: Record<string, Raw> = {
   '34V': { g: ['...', '.o.', '.A.'], notes: 'Cafe A at the bottom with a terrace (open) in front; streets on top left and right. Terrace overlaps the right street cell slightly.' },
   '35R': { g: ['.A.', '...', '.B.'], notes: 'A courtyard street runs across the middle row between rooms A (top) and B (bottom).' },
   '35V': { g: ['.A.', '.BC', '.BC'], arcs: ['top-right'] },
+  '36V': { g: ['ABC', 'DBE', 'FBG'], notes: 'Squid Game (library only). Red carpet stage hall B runs the whole middle column; stair room A, bathroom C, lounge D, dark room E, parquet room F and the surgery room G around it.' },
+  '37R': { g: ['ABC', 'DEF', 'ooo'], notes: 'Squid Game (library only). Three rooms on top, dorm D and F around the stair hall E, and a pale tiled yard along the bottom row (treated as open ground).' },
+  '37V': { g: ['ooo', 'ooo', 'ABC'], notes: 'Squid Game (library only). Chalk game courtyard fills the top two rows (open ground), three small rooms along the bottom.' },
+  '38V': { g: ['AAo', 'BCo', 'DEE'], notes: 'Squid Game (library only). Sandy room A top left, two dark rooms B C, rainbow yard on the right (open), stair room D and a big hopscotch room E along the bottom.' },
+  '39R': { g: ['ABo', 'Doo', 'ooE'], notes: 'Squid Game (library only). Warehouse rooms A B D around a big pale open floor, stair room E in the bottom right corner.' },
 };
 // RAW-END
+
+/**
+ * Faces that have zone data (so the map editor, the connection checks and the library missions can use them) but are NOT in
+ * the procedural generator pool: the Squid Game faces have no per-face door / annotation data and the generator was never
+ * tuned for their indoor layouts. See `multi-game-tile-catalog.md`, "Squid Game".
+ */
+export const LIBRARY_ONLY_TILES: ReadonlySet<string> = new Set(['36V', '37R', '37V', '38V', '39R']);
 
 const EDGES: TileEdge[] = ['top', 'right', 'bottom', 'left'];
 

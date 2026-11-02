@@ -25,7 +25,7 @@ export interface LibraryMission {
   survivorNames?: string[];
   durationMin: number;
   durationMax: number;
-  /** Expansion ids as returned by `tileExpansion()`: 'base','zc','fh','rio','pariz','cbe2'. */
+  /** Expansion ids as returned by `tileExpansion()`: 'base','zc','fh','rio','pariz','cbe2','sg'. */
   materials: string[];
   intro: string;
   objectives: string[];

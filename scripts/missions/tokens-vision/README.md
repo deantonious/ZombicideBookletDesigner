@@ -68,7 +68,7 @@ is placed under the portrait.
 
 ## Not map-ready (unresolved)
 
-* **wm-50** The Squid Trials: tiles 36V, 37R, 38V, 39V (PDF says 39R) have no art anywhere in `public/images/tiles`.
+* (resolved) **wm-50** The Squid Trials is map-ready: Squid Game tiles 36V/37R/38V/39R (the PDF diagram misread 39R as 39V) were added to the catalog, tokens read exactly from the PDF image objects (see `tokens-vision/wm-50.json` and `multi-game-tile-catalog.md`, "Squid Game").
 * **kvm-09** The Scouts: Into the Shadows tiles F1..F13 have no art in any catalog.
 * **dd-04** A Shopping Experience: Mall tiles 1M-4M exist only as `classic-toxic-city-mall-*` (1st edition, a different game in the
   multi-game manifest); the library's tile model (2E names, `tileExpansion`, wizard materials) cannot carry them, and `work/dd-04/map.png`

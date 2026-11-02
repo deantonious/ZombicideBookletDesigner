@@ -3,7 +3,7 @@ import { MISSION_LIBRARY } from '../data/missionLibrary.generated';
 import { buildAnnotations } from '../data/tileAnnotations/build';
 import { rotatedConnectors } from '../data/tileAnnotations/rotate';
 import type { EdgeSpan, FaceAnnotation } from '../data/tileAnnotations/types';
-import { rotatedCells, rotatedEdgeStreets, TILE_ZONES } from '../data/tileZones';
+import { LIBRARY_ONLY_TILES, rotatedCells, rotatedEdgeStreets, TILE_ZONES } from '../data/tileZones';
 import { BUILDING_CLASH_TOL, connectorsJoin, isFlushWallPair, isIndoorSpan, setAnnotationSource } from './annotations';
 import { edgesCompatible, tileAdjacencies } from './connections';
 import { eligibleProceduralTiles, generateMap } from './mapGenerator';
@@ -161,7 +161,7 @@ describe('official joins vs the building rule (report)', () => {
     let slop = 0;
     const big: string[] = [];
     const fb: string[] = [];
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady)) {
+    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)))) {
      for (const tiles of [m.tiles, ...(m.extraMaps ?? []).map((e) => e.tiles)]) {
       for (const a of tileAdjacencies(tiles)) {
         joins++;

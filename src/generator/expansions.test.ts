@@ -7,7 +7,9 @@ const ids = EXPANSION_TABS.map((e) => e.id);
 
 describe('contributingExpansions', () => {
   it('hides Comic Book Extras Vol. 2 (no tiles, no missions)', () => {
-    expect(contributingExpansions(ids, MISSION_LIBRARY)).toEqual(['base', 'zc', 'fh', 'rio', 'pariz']);
+    // Squid Game has no procedural tiles but wm-50 needs it
+    expect(contributingExpansions(ids, MISSION_LIBRARY)).toEqual(['base', 'zc', 'fh', 'rio', 'pariz', 'sg']);
+    expect(contributingExpansions(ids, null)).not.toContain('sg');
     expect(contributingExpansions(ids, null)).not.toContain('cbe2');
   });
 

@@ -26,8 +26,8 @@ describe('library tokens', () => {
   const ready = MISSION_LIBRARY.filter((m) => m.mapReady);
 
   it('has the expected map-ready missions', () => {
-    // 2E base + community; only wm-50 (tiles 36-39 have no art), kvm-09 (Into the Shadows F tiles) and dd-04 (Mall tiles) are text-only
-    expect(MISSION_LIBRARY.filter((m) => !m.mapReady).map((m) => m.id).sort()).toEqual(['dd-04', 'kvm-09', 'wm-50']);
+    // 2E base + community; only kvm-09 (Into the Shadows F tiles) and dd-04 (Mall tiles) are text-only (wm-50 became map-ready with the Squid Game tiles)
+    expect(MISSION_LIBRARY.filter((m) => !m.mapReady).map((m) => m.id).sort()).toEqual(['dd-04', 'kvm-09']);
   });
 
   it('every map-ready mission has a Survivor start zone', () => {
@@ -62,6 +62,25 @@ describe('library tokens', () => {
       if (m && allTokens(m).some((t) => t.tokenName === `Objective-${c}`)) stale.push(key);
     }
     expect(stale).toEqual([]);
+  });
+
+  it('wm-50 carries every Squid Game token printed on its map', () => {
+    const m = MISSION_LIBRARY.find((x) => x.id === 'wm-50')!;
+    expect(m.mapReady).toBe(true);
+    expect(m.materials).toEqual(['base', 'sg']);
+    expect(m.tiles.map((t) => t.tileName).sort()).toEqual(['36V', '37R', '38V', '39R', '5V', '8V']);
+    const count = (n: string) => allTokens(m).filter((t) => t.tokenName === n).length;
+    expect(count('Spawn-White')).toBe(1);
+    expect(count('Door-Closed-White')).toBe(2);
+    expect(count('Door-Closed-Red')).toBe(4);
+    expect(count('Spawn-Red')).toBe(2);
+    expect(count('Spawn-StartingSpawn')).toBe(1);
+    expect(count('Exit')).toBe(1);
+    expect(count('Survivor Starting Zone')).toBe(1);
+    expect(count('Objective-Red')).toBe(6);
+    expect(count('Pimweapon Crate')).toBe(6);
+    expect(count('SquidGame-SpecialZone')).toBe(4);
+    expect(count('SquidGame-YoungHee')).toBe(1);
   });
 
   it('kvm-07 and wm-09 carry their printed tokens', () => {

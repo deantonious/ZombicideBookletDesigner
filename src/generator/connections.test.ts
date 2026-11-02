@@ -4,8 +4,10 @@ import { boardEdgeMouths, connectedComponents, deadEnds, edgesCompatible, street
 import { computeStreetMouths } from './mapAnalysis';
 import { GRID_SIZE } from '../data/mapGeometry';
 import type { PlacedTile, TileRotation } from '../data/types';
+import { LIBRARY_ONLY_TILES } from '../data/tileZones';
 
-const READY = MISSION_LIBRARY.filter((m) => m.mapReady);
+// The Squid Game faces (wm-50) are indoor-to-indoor joins that the street/building join rule does not model.
+const READY = MISSION_LIBRARY.filter((m) => m.mapReady && !m.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)));
 
 /** Adjacencies suspected of being rotation errors in the library (none found). */
 const KNOWN_BAD = new Set<string>([

@@ -21,6 +21,7 @@ export const EXPANSION_TABS: { id: Expansion; labelKey: string }[] = [
   { id: 'rio', labelKey: 'tokens.expansionRio' },
   { id: 'pariz', labelKey: 'tokens.expansionPariz' },
   { id: 'cbe2', labelKey: 'tokens.expansionCBE2' },
+  { id: 'sg', labelKey: 'tokens.expansionSG' },
 ];
 
 const LAST_GAME_STORAGE_KEY = 'zc-last-game';
@@ -46,7 +47,7 @@ export function firstExpansionFor(game: AnyGameId): string {
 // tile's id is already prefixed `<game>-<expansion>-...` (see
 // scripts/import-tiles.mjs), so an exact-match lookup there is authoritative
 // and cheap; only 2nd edition's hand-typed TILE_NAMES falls through to
-// tileExpansion's own base/zc/fh/rio/pariz/cbe2 inference. Returns null for
+// tileExpansion's own base/zc/fh/rio/pariz/cbe2/sg inference. Returns null for
 // a name that matches neither (shouldn't happen for anything actually
 // placed via the picker, but a hand-edited/imported campaign JSON could
 // reference an unknown tile) - the caller leaves the current tabs alone.

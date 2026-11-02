@@ -273,6 +273,14 @@
       }
     ]
   },
+  "wm-50": {
+    "tileFixes": {
+      "36V": { "unknownTile": false, "rotation": 0, "confidence": 0.68, "why": "Squid Game tile 36V, now in the catalog: tile-correlate.py 36V r0 0.68 vs next best 0.16 (catalog image = the printed orientation)" },
+      "37R": { "unknownTile": false, "rotation": 0, "confidence": 0.64, "why": "Squid Game tile 37R: tile-correlate.py 37R r0 0.64 vs 37V 0.07 (the catalog art is un-faded from this very map, so the score is conservative)" },
+      "38V": { "unknownTile": false, "rotation": 0, "confidence": 0.6, "why": "Squid Game tile 38V: tile-correlate.py 38V r0 0.36 vs next best 0.14 (zombie markers, crates and the doll cover much of the art); official art aligns by ECC at cc 0.91" },
+      "39V": { "tileName": "39R", "unknownTile": false, "rotation": 0, "confidence": 0.74, "why": "tile-correlate.py 39R r0 0.74 vs 0.18; the corner labels printed on the map read 39R (official 39R art aligns at cc 0.96) and the PDF's Tiles needed says 39R; the diagram's 39V was a misread" }
+    }
+  },
   "wm-47": {
     "mapReady": true,
     "mapLabel": "Bastille",

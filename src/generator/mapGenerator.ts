@@ -1,6 +1,6 @@
 import { tileExpansion } from '../data/assetManifest';
 import { makeTile } from '../data/mapPlacement';
-import { rotatedArcs, TILE_ZONES } from '../data/tileZones';
+import { LIBRARY_ONLY_TILES, rotatedArcs, TILE_ZONES } from '../data/tileZones';
 import type { PlacedTile, TileRotation } from '../data/types';
 import { edgesCompatible, streetGraph, tileAdjacencies, type PlacedRef } from './connections';
 import { annotationEpoch } from './annotations';
@@ -31,12 +31,12 @@ export function tileNumber(tileName: string): string {
   return tileName.replace(/[RV]$/, '');
 }
 
-const ALL_EXPANSIONS = ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2'];
+const ALL_EXPANSIONS = ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2', 'sg'];
 
 /** Tile faces the procedural generator can use given the owned expansions (everything with zone data). */
 export function eligibleProceduralTiles(ownedExpansions: string[]): string[] {
   const owned = new Set(ownedExpansions);
-  return Object.keys(TILE_ZONES).filter((name) => owned.has(tileExpansion(name)));
+  return Object.keys(TILE_ZONES).filter((name) => owned.has(tileExpansion(name)) && !LIBRARY_ONLY_TILES.has(name));
 }
 
 /** Whole rectangle cols x rows as a shape. */
@@ -125,6 +125,7 @@ function cands(): Cand[] {
   if (CANDS) return CANDS;
   const out: Cand[] = [];
   for (const name of Object.keys(TILE_ZONES)) {
+    if (LIBRARY_ONLY_TILES.has(name)) continue;
     const z = TILE_ZONES[name];
     const streetless = z.edgeStreets.length === 0 && !z.cells.some((row, r) => row.some((k, c) => k === 'street' && !z.open[r][c]));
     for (const rotation of ROTATIONS) out.push({ idx: out.length, tileName: name, rotation, num: tileNumber(name), streetless });

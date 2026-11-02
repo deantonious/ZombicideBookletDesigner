@@ -24,7 +24,7 @@ Moving parts:
 `LibraryMission` (`src/data/missionLibrary/types.ts`): `id`, `source`, `code`
 (e.g. `WM12`, `Kvm10`), `title`, `author?`, `difficulty` (+ original label),
 `survivors {min,max} | null` (null = any group size), `durationMin/Max`,
-`materials` (expansion ids from `tileExpansion()`: `base/zc/fh/rio/pariz/cbe2`),
+`materials` (expansion ids from `tileExpansion()`: `base/zc/fh/rio/pariz/cbe2/sg`),
 `intro`, `objectives: string[]`, `objectivesOrdered`, `specialRules[]`,
 `tiles[] {tileName, gridX, gridY, rotation, confidence}`, `mapReady`, `tags`,
 `arc? {id, part}` (multi-part story arcs), `mapLabel?` + `extraMaps?` (second printed map(s), see "Extra maps" below).
@@ -687,7 +687,7 @@ Machinery: `ObjectiveTemplate.colors: 2` consumes two colours (`TemplateParams.c
   grid code has only been exercised with whole cells for library missions - check a half-offset mission in the wizard when the first one is approved.
 - **AI pass on the 12 text-only missions** (all proposals `proposed`, nothing approved): wm-17 mislabelled tile fixed (3R -> 4V rot 0),
   wm-52 1R -> 1V, wm-47 1R rot 90 -> 270 (unsure), wm-18/32/45/46 and kvm-07 confirmed as they are (kvm-07 now a full 9-tile pyramid),
-  kvm-17 floors 2/3 unverified, wm-50 partial (36V-39V have no art), kvm-09 (Into the Shadows F tiles) and dd-04 (Mall 1M-4M exist only
+  kvm-17 floors 2/3 unverified, wm-50 (map-ready since the Squid Game tiles were added), kvm-09 (Into the Shadows F tiles) and dd-04 (Mall 1M-4M exist only
   in the multi-game manifest as `classic-toxic-city-mall-*`) cannot be reconstructed with the 2E tile names. Details are in each proposal's `notes`.
 
 ## Exterior / interior doors (token placement)
@@ -734,8 +734,18 @@ the map-ready checks, used after `tile-correlate.py`/overlay verification) and `
 writes work/geometry.json for the overlay tools; `extract-wm09-map.py`, `extract-kvm17-floors.py` crop the missing maps. Library tokens
 now also include `Zombie-*` markers and `Surprise Spawns`.
 
-Outcome: only wm-50 (tiles 36-39 have no art), kvm-09 (F tiles) and dd-04 (Mall 1M-4M, classic-only art) stay text-only. wm-17
+Outcome: only kvm-09 (F tiles) and dd-04 (Mall 1M-4M, classic-only art) stay text-only. wm-17
 (3R was really 4V r0), wm-18, wm-32, wm-45, wm-46, wm-52, kvm-07 (AI-verified, user-approved) and kvm-17 (3 boards, floors 2-3 as
 `extraMaps`) are now map-ready. `missionLibrary.tokens.test.ts` asserts start + spawn and coloured objectives per map-ready mission
 (documented art-only exception lists). Caveats: zombie-marker types guessed from ring colour (noted per file); wm-46's open-field joins
 fail the connector/building rules (listed as known in those tests); shapes.ts gained wm-17/18/52.
+
+### wm-50 The Squid Trials and the `sg` expansion
+
+wm-50 is map-ready (tiles 8V r180, 5V, 36V, 37R, 38V, 39R; `overrides.json` `tileFixes` fix the unknown/misread names, confidences from
+`tile-correlate.py`; materials `['base','sg']` via `expansionsFromMaterials` matching "Squid Game"). Its 30 tokens are in
+`tokens-vision/wm-50.json` with every detector hit dropped: each printed token is an image object on PDF page 2, so
+`page.get_image_rects(xref, transform=True)` gives the exact centre and clockwise angle (map rect 44.68,321.32 510.13x340.09 pt =
+3x2 tiles of 170.04 pt; door art +270; the vector Survivor Starting Zone comes from the detector). The 6 red objectives include the facedown White one.
+`sg` appears in the wizard's expansion list because a library mission needs it; WM50 is only selectable when `sg` is owned. The sg
+tile faces are `LIBRARY_ONLY_TILES` (not in the procedural pool).

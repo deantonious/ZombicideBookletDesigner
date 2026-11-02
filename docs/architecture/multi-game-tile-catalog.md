@@ -122,3 +122,36 @@ row: the original white/black) plus small "GAME"/"EXPANSION" labels above
 each — an earlier version reused identical styling for both rows and they
 were genuinely hard to tell apart at a glance.
 
+
+## Squid Game expansion (2E, `sg`, tiles 36-39) - hand-added, not generated
+
+Zombicide 2E's Squid Game box (4 double-sided tiles 36-39, white/red tokens) is a normal 2E expansion, so it follows
+the Rio/PariZ path (hand-typed `assetManifest.ts`, `Expansion` id `sg`, `tileExpansion()` n >= 36, label
+`tokens.expansionSG` in en/es/fr, `EXPANSION_TABS`), not `import-tiles.mjs`.
+
+**Faces shipped (5 of 8)**: `36V 37R 37V 38V 39R`, PNG 500x500 (Rio/PariZ are 550, 1-21 are 250; rendering rescales).
+`36R`, `38R`, `39V` are NOT shipped: the only source is the rulebook's ~160 px/tile maps covered with tokens.
+They are absent from `TILE_NAMES`; add them if clean art turns up (then also `tileExpansion`/`build-library.mjs` `TILE_NAMES`).
+
+**Provenance** (art stays out of git except the final PNGs; raw downloads/PDFs were never committed):
+- `36V 37V 38V 39R`: official art from zombicide.com's Squid Game page (500x500, tile + wall bleed). Aligned to the WM50
+  print with OpenCV ECC (affine, scale 0.961, offset ~9.5 px = the bleed is cropped), so the catalog image is exactly
+  the tile footprint. Orientation = the WM50 map orientation (36V/38V were rotated 180, 39R 270 vs the web image);
+  `37V` has no map reference and keeps the published orientation (bleed cropped the same way).
+- `37R`: no clean art exists; it is the 37R cell of the WM50 token-free map (3186x2124 image object on page 2) un-faded.
+  WM prints are washed out (baked in). A per-channel monotone LUT (median per input level, smoothed) was fit on the
+  aligned, blurred interiors of 36V/38V/39R (corners/labels/edges and high-gradient pixels excluded). Leave-one-face-out
+  RMSE (0-255): LUT 9.3 / 9.3 / 4.1 (mean 7.6) vs raw fade 77 / 67 / 59; the 3x3 linear (9.3), quadratic (8.1) and cubic (8.6)
+  colour models were worse. Caveat: the existing catalog art for `5V`/`8V` is the SAME faded WM print (RMSE 10 to the raw
+  WM50 crop, mean saturation 12 vs 17 raw vs 47 un-faded), so un-fading cannot be validated against them and the new
+  tiles look more saturated than 5V/8V on one map. Corner labels ("37R") of that crop remain in the art.
+- Tokens come from the WM50 PDF image objects (alpha kept): `Spawn-White`, `Objective-White`, `Door-Closed-White`
+  (rotated so the bar is on the left like the other doors), `SquidGame-SpecialZone` (pink target; the box has 8 with
+  circle/triangle/square symbols, only the circle exists as a clean object), `SquidGame-YoungHee` (doll). Scales in
+  `TOKEN_SCALE_OVERRIDES`. Not added: open white door, activation tokens, other special-zone symbols (no clean source).
+
+**Zone data, generator pool**: `tileZones.ts` has 3x3 `RAW` entries for the five faces (editor/library/`rotatedCells`
+consumers need them) but `LIBRARY_ONLY_TILES` keeps them out of the procedural generator (`eligibleProceduralTiles`,
+candidate table). No `tileDoors`/annotation (`tile-annotations.md`) data and no `TILE_METADATA` road edges (all indoor/
+courtyard, `[]`). Tests that apply the street/building join rule to every map-ready library mission skip missions
+using these faces (indoor-to-indoor joins are outside that rule). The wizard's tile chips list only generator-eligible tiles.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  LIBRARY_ONLY_TILES,
   TILE_ZONES,
   edgeProfile,
   rotatedArcs,
@@ -16,8 +17,8 @@ const ALL_FACES: string[] = [];
 for (let i = 1; i <= 35; i++) ALL_FACES.push(`${i}R`, `${i}V`);
 
 describe('TILE_ZONES coverage and shape', () => {
-  it('covers every 2E face 1R..35V and nothing else', () => {
-    expect(Object.keys(TILE_ZONES).sort()).toEqual([...ALL_FACES].sort());
+  it('covers every 2E face 1R..35V plus the library-only Squid Game faces, and nothing else', () => {
+    expect(Object.keys(TILE_ZONES).sort()).toEqual([...ALL_FACES, ...LIBRARY_ONLY_TILES].sort());
   });
 
   it('only describes tiles whose art exists', () => {
