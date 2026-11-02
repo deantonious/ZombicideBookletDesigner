@@ -1,0 +1,80 @@
+{
+  "id": "kvmgn-3b",
+  "source": "community-map",
+  "title": "The skyscraper",
+  "tiles": [
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.662,
+      "confidence": 0.615,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.6,
+      "confidence": 0.552,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.716,
+      "confidence": 0.823,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.845,
+      "confidence": 0.759,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.759,
+      "confidence": 0.738,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.827,
+      "confidence": 0.701,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-24",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\KvmGN#3 - Switch City_EN.pdf",
+  "mapPage": 2,
+  "mapRect": [
+    254.3,
+    369.2,
+    537.7,
+    794.4
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.735,
+    "inset": 0.007
+  }
+}

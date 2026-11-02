@@ -1,0 +1,80 @@
+{
+  "id": "dd-03",
+  "source": "community-map",
+  "title": "Military Research",
+  "tiles": [
+    {
+      "tileName": "21R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.844,
+      "confidence": 0.726,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "19R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.628,
+      "confidence": 0.693,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "16R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.932,
+      "confidence": 0.57,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "17V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.902,
+      "confidence": 0.702,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "20V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.739,
+      "confidence": 0.833,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "18V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.953,
+      "confidence": 0.765,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-31",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\DD3_-_Military_Research.pdf",
+  "mapPage": 0,
+  "mapRect": [
+    20.2,
+    554.6,
+    392.3,
+    821.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.833,
+    "inset": 0.0
+  }
+}

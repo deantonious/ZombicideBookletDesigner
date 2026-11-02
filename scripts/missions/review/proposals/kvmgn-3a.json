@@ -71,6 +71,89 @@
    "rotation": 180
   }
  ],
- "tokens": [],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Car-PoliceCar",
+   "x": 143.8,
+   "y": 64.4,
+   "rotation": 0,
+   "scale": 0.48,
+   "confidence": 0.97
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Car-PoliceCar",
+   "x": 253.4,
+   "y": 258.8,
+   "rotation": 90,
+   "scale": 0.48,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Exit",
+   "x": 375.3,
+   "y": 126,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Exit",
+   "x": 194.3,
+   "y": 376.6,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 129.6,
+   "y": 7,
+   "rotation": 0,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Pimweapon Crate",
+   "x": 116.2,
+   "y": 144.5,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Spawn-Red",
+   "x": 127.8,
+   "y": 376.2,
+   "rotation": 0,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Red",
+   "x": 376.1,
+   "y": 252.8,
+   "rotation": 270,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Survivor Starting Zone",
+   "x": 14.8,
+   "y": 126,
+   "rotation": 0,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Spawn-Red",
+   "x": 259.1,
+   "y": 377,
+   "rotation": 0,
+   "confidence": 0.83
+  }
+ ],
  "images": []
 }

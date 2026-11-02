@@ -1,0 +1,269 @@
+[
+ {
+  "tokenName": "Car-PoliceCar",
+  "x": 143.8,
+  "y": 64.4,
+  "rotation": 270,
+  "score": 0.968,
+  "board": 0,
+  "sizePx": [
+   73,
+   145
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.876,
+   "fy": 0.497,
+   "row": 1,
+   "col": 2
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Car-PoliceCar",
+  "x": 253.4,
+  "y": 258.8,
+  "rotation": 0,
+  "score": 0.957,
+  "board": 0,
+  "sizePx": [
+   144,
+   72
+  ],
+  "scaleRel": 0.9,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.979,
+   "fy": 0.022,
+   "row": 0,
+   "col": 2
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Exit",
+  "x": 375.3,
+  "y": 126.0,
+  "rotation": 270,
+  "score": 0.926,
+  "board": 0,
+  "sizePx": [
+   36,
+   72
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "8V",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.984,
+   "fy": 0.068,
+   "row": 0,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 194.3,
+  "y": 376.6,
+  "rotation": 0,
+  "score": 0.905,
+  "board": 0,
+  "sizePx": [
+   71,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 2,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.518,
+   "fy": 0.942,
+   "row": 2,
+   "col": 1
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 129.6,
+  "y": 7.0,
+  "rotation": 0,
+  "score": 0.898,
+  "board": 0,
+  "sizePx": [
+   70,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "1V",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.988,
+   "fy": 0.945,
+   "row": 2,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Pimweapon Crate",
+  "x": 116.2,
+  "y": 144.5,
+  "rotation": 0,
+  "score": 0.884,
+  "board": 0,
+  "sizePx": [
+   52,
+   37
+  ],
+  "scaleRel": 0.6,
+  "tile": {
+   "tileName": "4V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.092,
+   "fy": 0.871,
+   "row": 2,
+   "col": 0
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 127.8,
+  "y": 376.2,
+  "rotation": 0,
+  "score": 0.851,
+  "board": 0,
+  "sizePx": [
+   70,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.002,
+   "fy": 0.061,
+   "row": 0,
+   "col": 0
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 376.1,
+  "y": 252.8,
+  "rotation": 270,
+  "score": 0.85,
+  "board": 0,
+  "sizePx": [
+   36,
+   71
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 2,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.938,
+   "fy": 0.975,
+   "row": 2,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "right"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 14.8,
+  "y": 126.0,
+  "rotation": 0,
+  "score": 0.843,
+  "board": 0,
+  "sizePx": [
+   58,
+   60
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "2V",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 90
+  },
+  "local": {
+   "fx": 0.984,
+   "fy": 0.884,
+   "row": 2,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 259.1,
+  "y": 377.0,
+  "rotation": 0,
+  "score": 0.834,
+  "board": 0,
+  "sizePx": [
+   70,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 2,
+   "gridY": 2,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.976,
+   "fy": 0.055,
+   "row": 0,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ }
+]

@@ -1,0 +1,107 @@
+[
+ {
+  "tokenName": "Door-Closed-Green",
+  "x": 291.7,
+  "y": 316.4,
+  "rotation": 270,
+  "score": 0.94,
+  "board": 0,
+  "sizePx": [
+   41,
+   46
+  ],
+  "scaleRel": 0.67,
+  "tile": {
+   "tileName": "8V",
+   "gridX": 2,
+   "gridY": 2,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.721,
+   "fy": 0.528,
+   "row": 1,
+   "col": 2
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Blue",
+  "x": 92.3,
+  "y": 270.9,
+  "rotation": 90,
+  "score": 0.924,
+  "board": 0,
+  "sizePx": [
+   41,
+   46
+  ],
+  "scaleRel": 0.67,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.279,
+   "fy": 0.883,
+   "row": 2,
+   "col": 0
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 191.8,
+  "y": 192.2,
+  "rotation": 0,
+  "score": 0.877,
+  "board": 0,
+  "sizePx": [
+   55,
+   57
+  ],
+  "scaleRel": 0.72,
+  "tile": {
+   "tileName": "9R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.499,
+   "fy": 0.501,
+   "row": 1,
+   "col": 1
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 126.3,
+  "y": 373.8,
+  "rotation": 0,
+  "score": 0.823,
+  "board": 0,
+  "sizePx": [
+   70,
+   35
+  ],
+  "scaleRel": 0.67,
+  "tile": {
+   "tileName": "5V",
+   "gridX": 0,
+   "gridY": 2,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.014,
+   "fy": 0.079,
+   "row": 0,
+   "col": 0
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ }
+]

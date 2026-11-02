@@ -50,6 +50,71 @@
    "rotation": 90
   }
  ],
- "tokens": [],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Exit",
+   "x": 114.8,
+   "y": 379,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 249.6,
+   "y": 126.8,
+   "rotation": 270,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Exit",
+   "x": 5.8,
+   "y": 126.4,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Pimweapon Crate",
+   "x": 143.3,
+   "y": 126.1,
+   "rotation": 90,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Red",
+   "x": 5.4,
+   "y": 194,
+   "rotation": 90,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Spawn-Red",
+   "x": 127.8,
+   "y": 4.7,
+   "rotation": 0,
+   "confidence": 0.83
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Survivor Starting Zone",
+   "x": 193.6,
+   "y": 15.2,
+   "rotation": 0,
+   "confidence": 0.82
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Red",
+   "x": 142.3,
+   "y": 380,
+   "rotation": 0,
+   "confidence": 0.8
+  }
+ ],
  "images": []
 }

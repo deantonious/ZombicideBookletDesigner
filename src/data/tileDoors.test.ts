@@ -84,6 +84,11 @@ const EXCEPTIONS = new Set<string>([
   '3R@0.497,0.275',
   '3R@0.505,0.263', // kvm-07 (same wall; that map is the irregular one)
   '9V@0.451,0.943',
+  // kvmgn-3d / kvmgn-3f open doors (checked on tokens-debug.png: real printed tokens on room walls the face annotation lacks)
+  '9R@0.712,0.492',
+  '5R@0.487,0.272',
+  '1V@0.492,0.275',
+  '5R@0.274,0.496',
 ]);
 
 describe('official door detections vs TILE_DOORS', () => {

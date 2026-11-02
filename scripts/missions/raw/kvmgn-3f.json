@@ -1,0 +1,62 @@
+{
+  "id": "kvmgn-3f",
+  "source": "community-map",
+  "title": "... Abandon all hope !",
+  "tiles": [
+    {
+      "tileName": "1V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.659,
+      "confidence": 0.625,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.581,
+      "confidence": 0.775,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.74,
+      "confidence": 0.805,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.726,
+      "confidence": 0.618,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-28",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\KvmGN#3 - Switch City_EN.pdf",
+  "mapPage": 6,
+  "mapRect": [
+    35.8,
+    475.8,
+    336.2,
+    776.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.676,
+    "inset": 0.0
+  }
+}

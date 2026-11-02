@@ -50,6 +50,103 @@
    "rotation": 90
   }
  ],
- "tokens": [],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Door-Closed-Red",
+   "x": 195.2,
+   "y": 127.5,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Door-Closed-Red",
+   "x": 104.1,
+   "y": 127.5,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Door-Closed-Red",
+   "x": 151.9,
+   "y": 256.9,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Door-Closed-Red",
+   "x": 59.3,
+   "y": 257.5,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Red",
+   "x": 104.9,
+   "y": 256.9,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Closed-Red",
+   "x": 61.6,
+   "y": 126.8,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 195.5,
+   "y": 256.9,
+   "rotation": 270,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Door-Closed-Red",
+   "x": 152.3,
+   "y": 127.8,
+   "rotation": 270,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 65.5,
+   "y": 4.4,
+   "rotation": 0,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Spawn-Red",
+   "x": 191.2,
+   "y": 377.8,
+   "rotation": 0,
+   "confidence": 0.83
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Survivor Starting Zone",
+   "x": 190.8,
+   "y": 11.6,
+   "rotation": 0,
+   "confidence": 0.82
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Spawn-Red",
+   "x": 6.8,
+   "y": 256.5,
+   "rotation": 270,
+   "confidence": 0.81
+  }
+ ],
  "images": []
 }

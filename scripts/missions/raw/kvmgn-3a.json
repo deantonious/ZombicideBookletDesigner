@@ -1,0 +1,107 @@
+{
+  "id": "kvmgn-3a",
+  "source": "community-map",
+  "title": "Pull the switch",
+  "tiles": [
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.749,
+      "confidence": 0.641,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.68,
+      "confidence": 0.615,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.808,
+      "confidence": 0.72,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.689,
+      "confidence": 0.727,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.73,
+      "confidence": 0.683,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.748,
+      "confidence": 0.619,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.821,
+      "confidence": 0.75,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.706,
+      "confidence": 0.828,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.75,
+      "confidence": 0.775,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-23",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\KvmGN#3 - Switch City_EN.pdf",
+  "mapPage": 1,
+  "mapRect": [
+    169.8,
+    410.6,
+    552.5,
+    793.3
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.742,
+    "inset": 0.0
+  }
+}

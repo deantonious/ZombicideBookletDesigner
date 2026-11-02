@@ -1,0 +1,80 @@
+{
+  "id": "kvmgn-2a",
+  "source": "community-map",
+  "title": "Get in the car",
+  "tiles": [
+    {
+      "tileName": "2R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.758,
+      "confidence": 0.682,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.71,
+      "confidence": 0.861,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.738,
+      "confidence": 0.71,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.783,
+      "confidence": 0.831,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.527,
+      "confidence": 0.74,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.754,
+      "confidence": 0.68,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-20",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\KvmGN#2 - On the road.pdf",
+  "mapPage": 1,
+  "mapRect": [
+    33.2,
+    546.7,
+    416.0,
+    801.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.712,
+    "inset": 0.0
+  }
+}

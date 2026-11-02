@@ -1,0 +1,215 @@
+[
+ {
+  "tokenName": "Door-Closed-Blue",
+  "x": 220.3,
+  "y": 201.2,
+  "rotation": 90,
+  "score": 0.927,
+  "board": 0,
+  "sizePx": [
+   37,
+   40
+  ],
+  "scaleRel": 0.6,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.721,
+   "fy": 0.572,
+   "row": 1,
+   "col": 2
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Door-Closed-Red",
+  "x": 220.3,
+  "y": 185.3,
+  "rotation": 90,
+  "score": 0.924,
+  "board": 0,
+  "sizePx": [
+   37,
+   40
+  ],
+  "scaleRel": 0.6,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.721,
+   "fy": 0.448,
+   "row": 1,
+   "col": 2
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 7.2,
+  "y": 129.3,
+  "rotation": 90,
+  "score": 0.913,
+  "board": 0,
+  "sizePx": [
+   36,
+   71
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "3V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.99,
+   "fy": 0.056,
+   "row": 0,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Red",
+  "x": 254.3,
+  "y": 7.6,
+  "rotation": 180,
+  "score": 0.87,
+  "board": 0,
+  "sizePx": [
+   71,
+   36
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.941,
+   "fy": 0.986,
+   "row": 2,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Spawn-Blue",
+  "x": 254.8,
+  "y": 248.2,
+  "rotation": 0,
+  "score": 0.853,
+  "board": 0,
+  "sizePx": [
+   70,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "5R",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.991,
+   "fy": 0.939,
+   "row": 2,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "bottom"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 24.4,
+  "y": 6.7,
+  "rotation": 0,
+  "score": 0.82,
+  "board": 0,
+  "sizePx": [
+   71,
+   35
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "2R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 180
+  },
+  "local": {
+   "fx": 0.81,
+   "fy": 0.948,
+   "row": 2,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 376.8,
+  "y": 13.0,
+  "rotation": 90,
+  "score": 0.801,
+  "board": 0,
+  "sizePx": [
+   36,
+   72
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "8R",
+   "gridX": 2,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.944,
+   "fy": 0.101,
+   "row": 0,
+   "col": 2
+  },
+  "onBoardEdge": true,
+  "edge": "top"
+ },
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 192.7,
+  "y": 125.8,
+  "rotation": 0,
+  "score": 0.797,
+  "board": 0,
+  "sizePx": [
+   58,
+   60
+  ],
+  "scaleRel": 0.76,
+  "tile": {
+   "tileName": "6R",
+   "gridX": 1,
+   "gridY": 0,
+   "rotation": 270
+  },
+  "local": {
+   "fx": 0.017,
+   "fy": 0.506,
+   "row": 1,
+   "col": 0
+  },
+  "onBoardEdge": false
+ }
+]

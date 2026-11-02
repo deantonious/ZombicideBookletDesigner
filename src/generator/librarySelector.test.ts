@@ -4,6 +4,7 @@ import { TOKEN_NAMES } from '../data/assetManifest';
 import { describe, expect, it } from 'vitest';
 import { FIXTURE_LIBRARY } from './__fixtures__/library';
 import { filterLibrary, libraryMissionToMission, type LibraryFilter } from './librarySelector';
+import { DEFAULT_GENERATOR_SETTINGS, planCampaign, type GeneratorSettings } from './campaignGenerator';
 
 const BASE: LibraryFilter = {
   ownedExpansions: ['base'],
@@ -133,5 +134,54 @@ describe('library missions with extra maps', () => {
     const m = libraryMissionToMission(lib('wm-01'), 4);
     expect('extraMaps' in m).toBe(false);
     expect('mapLabel' in m).toBe(false);
+  });
+});
+
+describe('community library missions carry tokens', () => {
+  const COMMUNITY = ['kvm', 'kvmgn', 'dd'] as const;
+  const community = MISSION_LIBRARY.filter((m) => (COMMUNITY as readonly string[]).includes(m.source));
+
+  it('every map-ready kvm / kvmgn / dd mission has detected tokens (no source silently misses the detector)', () => {
+    const ready = community.filter((m) => m.mapReady);
+    expect(ready.length).toBeGreaterThan(25);
+    for (const src of COMMUNITY) {
+      expect(ready.some((m) => m.source === src), src).toBe(true);
+    }
+    for (const m of ready) {
+      expect(m.tokens?.length ?? 0, `${m.id} has no tokens`).toBeGreaterThan(0);
+      expect(
+        m.tokens!.some((t) => t.tokenName.startsWith('Spawn') || t.tokenName === 'Survivor Starting Zone'),
+        `${m.id} lacks spawn/start`,
+      ).toBe(true);
+    }
+  });
+
+  it('libraryMissionToMission with includeTokens places them for every community source, off leaves none', () => {
+    for (const src of COMMUNITY) {
+      const lm = community.find((m) => m.source === src && m.mapReady)!;
+      expect(libraryMissionToMission(lm, 4).map.tokens, lm.id).toEqual([]);
+      expect(libraryMissionToMission(lm, 4, { includeTokens: true }).map.tokens.length, lm.id).toBe(lm.tokens!.length);
+    }
+  });
+
+  it('the random-campaign wizard (curated, community sources, libraryTokens on) yields token-bearing slots', () => {
+    const settings: GeneratorSettings = {
+      ...DEFAULT_GENERATOR_SETTINGS,
+      mode: 'curated',
+      sources: ['kvm', 'kvmgn', 'dd'],
+      ownedExpansions: ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2'],
+      missionCount: 6,
+      minMinutes: 0,
+      maxMinutes: 600,
+      libraryTokens: true,
+      seed: 'community-tokens',
+    };
+    const curated = planCampaign(settings, MISSION_LIBRARY).filter((s) => s.kind === 'curated');
+    expect(curated.length).toBeGreaterThan(0);
+    for (const s of curated) {
+      const lm = MISSION_LIBRARY.find((m) => m.id === s.libraryId)!;
+      expect(COMMUNITY as readonly string[]).toContain(lm.source);
+      if (lm.mapReady) expect(s.mission.map.tokens.length, lm.id).toBeGreaterThan(0);
+    }
   });
 });

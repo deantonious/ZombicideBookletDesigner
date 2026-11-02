@@ -93,6 +93,11 @@ listed in `review.md`), `kvmgn-2a..2c/3a..3f` and `dd-01..03` (rebuilt from `fan
 ## Tokens
 
 * `detect-tokens.py` -> `tokens/<id>.json`, `tokens-report.md` (run `--cellkind-only` after editing `tileZones.ts`).
+* Community missions rebuilt from the fan-made transcriptions (`dd-01..03`, `kvmgn-2a..3f`) have no `extract.py` record: run
+  `python -I scripts/missions/extract-community-maps.py` first (crops `work/<id>/map.png` from the DD / KvmGN PDFs, writes
+  `raw/<id>.json` with the fan-made tiles + map geometry; PDF dir via `ZCB_PDF_DIR`), then
+  `ZCB_FAMILY_CAP=80 python -I scripts/missions/detect-tokens.py --no-report dd-01 ... kvmgn-3f` (a higher per-family candidate cap
+  for the faded DD maps; default 20). Never run `extract.py` on DD1-3 (it overwrites `raw/dd-0N.json`).
 * `ZCB_ANALYSIS=1 npx vitest run src/generator/__analysis__` -> `analysis-tokens.md` (placement statistics).
 * `build-library.mjs` merges reliable tokens into `LibraryMission.tokens` (map-ready only; `tokensPartial: true`):
   coordinates are shifted by the board's tile min and extra-board offset, doors rotated +270, objectives/crates only

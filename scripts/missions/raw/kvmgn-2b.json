@@ -1,0 +1,80 @@
+{
+  "id": "kvmgn-2b",
+  "source": "community-map",
+  "title": "All the time still loving you",
+  "tiles": [
+    {
+      "tileName": "5R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.727,
+      "confidence": 0.733,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.748,
+      "confidence": 0.724,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.712,
+      "confidence": 0.872,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.76,
+      "confidence": 0.636,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.71,
+      "confidence": 0.658,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.729,
+      "confidence": 0.841,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-21",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\KvmGN#2 - On the road.pdf",
+  "mapPage": 2,
+  "mapRect": [
+    58.8,
+    544.0,
+    441.5,
+    799.1
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.731,
+    "inset": 0.0
+  }
+}

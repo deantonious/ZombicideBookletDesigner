@@ -1,0 +1,108 @@
+[
+ {
+  "tokenName": "Survivor Starting Zone",
+  "x": 191.1,
+  "y": 128.3,
+  "rotation": 0,
+  "score": 0.872,
+  "board": 0,
+  "sizePx": [
+   55,
+   57
+  ],
+  "scaleRel": 0.72,
+  "tile": {
+   "tileName": "20V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.493,
+   "fy": 0.003,
+   "row": 0,
+   "col": 1
+  },
+  "onBoardEdge": false
+ },
+ {
+  "tokenName": "Spawn-StartingSpawn",
+  "x": 6.7,
+  "y": 115.6,
+  "rotation": 270,
+  "score": 0.82,
+  "board": 0,
+  "sizePx": [
+   36,
+   71
+  ],
+  "scaleRel": 0.67,
+  "tile": {
+   "tileName": "21R",
+   "gridX": 0,
+   "gridY": 0,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.052,
+   "fy": 0.903,
+   "row": 2,
+   "col": 0
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Exit",
+  "x": 6.9,
+  "y": 139.9,
+  "rotation": 270,
+  "score": 0.768,
+  "board": 0,
+  "sizePx": [
+   37,
+   72
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "17V",
+   "gridX": 0,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.054,
+   "fy": 0.093,
+   "row": 0,
+   "col": 0
+  },
+  "onBoardEdge": true,
+  "edge": "left"
+ },
+ {
+  "tokenName": "Spawn-Green",
+  "x": 136.9,
+  "y": 213.3,
+  "rotation": 270,
+  "score": 0.737,
+  "board": 0,
+  "sizePx": [
+   37,
+   72
+  ],
+  "scaleRel": 0.68,
+  "tile": {
+   "tileName": "20V",
+   "gridX": 1,
+   "gridY": 1,
+   "rotation": 0
+  },
+  "local": {
+   "fx": 0.069,
+   "fy": 0.666,
+   "row": 1,
+   "col": 0
+  },
+  "onBoardEdge": false
+ }
+]

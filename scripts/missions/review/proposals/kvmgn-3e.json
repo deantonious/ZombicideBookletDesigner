@@ -36,6 +36,104 @@
    "rotation": 0
   }
  ],
- "tokens": [],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Car-PoliceCar",
+   "x": 127.2,
+   "y": 136.8,
+   "rotation": 270,
+   "scale": 0.48,
+   "confidence": 0.96
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Door-Closed-Blue",
+   "x": 191.9,
+   "y": 34.8,
+   "rotation": 270,
+   "confidence": 0.93
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 62.2,
+   "y": 5.1,
+   "rotation": 180,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 5.6,
+   "y": 118.1,
+   "rotation": 90,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Door-Closed-Red",
+   "x": 199,
+   "y": 164.5,
+   "rotation": 270,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Open-Red",
+   "x": 62.7,
+   "y": 92.3,
+   "rotation": 90,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Door-Closed-Red",
+   "x": 181,
+   "y": 164.2,
+   "rotation": 270,
+   "confidence": 0.9
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Exit",
+   "x": 6,
+   "y": 148.3,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Door-Open-Red",
+   "x": 92.9,
+   "y": 62.4,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-10",
+   "tokenName": "Spawn-Red",
+   "x": 250.3,
+   "y": 15.7,
+   "rotation": 270,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-11",
+   "tokenName": "Spawn-Red",
+   "x": 250.4,
+   "y": 129.2,
+   "rotation": 270,
+   "confidence": 0.82
+  },
+  {
+   "id": "token-12",
+   "tokenName": "Survivor Starting Zone",
+   "x": 124.2,
+   "y": 11.4,
+   "rotation": 0,
+   "confidence": 0.79
+  }
+ ],
  "images": []
 }

@@ -1,0 +1,80 @@
+{
+  "id": "kvmgn-3d",
+  "source": "community-map",
+  "title": "The subway",
+  "tiles": [
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.759,
+      "confidence": 0.664,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.566,
+      "confidence": 0.596,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.705,
+      "confidence": 0.814,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.797,
+      "confidence": 0.752,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.794,
+      "confidence": 0.738,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.716,
+      "confidence": 0.678,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-26",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\KvmGN#3 - Switch City_EN.pdf",
+  "mapPage": 4,
+  "mapRect": [
+    64.1,
+    487.3,
+    514.8,
+    787.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 2
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.723,
+    "inset": 0.0
+  }
+}

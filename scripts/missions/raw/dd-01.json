@@ -1,0 +1,80 @@
+{
+  "id": "dd-01",
+  "source": "community-map",
+  "title": "All Your Base",
+  "tiles": [
+    {
+      "tileName": "4V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.62,
+      "confidence": 0.826,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.676,
+      "confidence": 0.83,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.86,
+      "confidence": 0.841,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.852,
+      "confidence": 0.726,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.76,
+      "confidence": 0.612,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.663,
+      "confidence": 0.629,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-29",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\DD1_-_All_Your_Base.pdf",
+  "mapPage": 0,
+  "mapRect": [
+    22.7,
+    420.9,
+    270.7,
+    821.8
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 2,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.739,
+    "inset": 0.007
+  }
+}

@@ -366,7 +366,7 @@ def main():
     files = sorted(glob.glob(os.path.join(RAW, "*.json")))
     for f in files:
         base = os.path.basename(f)[:-5]
-        if not base.split("-")[0] in ("wm", "kvm", "dd"):
+        if not base.split("-")[0] in ("wm", "kvm", "kvmgn", "dd"):
             continue  # hand-made / other sources are not ours
         if args and base not in args:
             continue

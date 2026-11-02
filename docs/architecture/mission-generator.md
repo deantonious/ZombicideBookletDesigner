@@ -463,6 +463,23 @@ wm-05, wm-20, kvm-08), so no `scale` is set. `overrides.json` may carry `tokens`
 toggle `libraryTokens` is default ON, persisted in settings - old saved settings get the default; Preview rows of curated
 missions with tokens show a "partial tokens" hint).
 
+**Community missions had no tokens (fixed)**: the converter and the wizard were fine - the *data* was missing. `detect-tokens.py`
+only runs on `raw/<id>.json` records that have `tiles` + `mapFile` (a cropped `work/<id>/map.png`), and only wm-* / kvm-*
+had one. The 12 community missions rebuilt from the fan-made transcriptions (`dd-01..03`, `kvmgn-2a..2c`, `kvmgn-3a..3f`:
+`extract.py` cannot read DD1-3 and handles one mission per PDF) had no map picture, so no `tokens/<id>.json`, so
+`build-library.mjs` emitted no `tokens` for them: with `libraryTokens` on, kvm (16 missions) got tokens, kvmgn (9) and
+dd (3 of 4 map-ready) did not. Fix: `scripts/missions/extract-community-maps.py` crops each mission's map from its PDF page (same
+candidate search as `extract.py`) into `work/<id>/map.png` and writes `raw/<id>.json` = the *fan-made tiles the library
+uses* + `mapFile/mapGrid/mapRect` (build-library never reads those raw files for tiles, only `boardFrames` for the
+coordinate shift; `detect-rotation.py` now also accepts `kvmgn-*` and agreed with all 61 transcribed rotations), then
+`ZCB_FAMILY_CAP=80 python -I scripts/missions/detect-tokens.py --no-report <ids>` and `npm run missions:build`.
+**Do not run `extract.py` on DD1-3**: it would overwrite `raw/dd-01..03.json` with an empty-tile record.
+`ZCB_FAMILY_CAP` (default 20): the number of stage-1 candidates kept per token family before the expensive full-resolution
+pass. The faded DD maps lost half their doors at 20 (junk hits outranked the real, washed-out doors in the top 20), so the
+community runs use 80; the committed wm/kvm detections were produced at 20 and left alone. Still without tokens: kvm-09 /
+dd-04 / wm-09 style `mapReady: false` missions (text-only, no placeable map). Tests: `librarySelector.test.ts`
+("community library missions carry tokens") fails if any map-ready kvm/kvmgn/dd mission loses its tokens.
+
 **Tile annotations**: faces with *approved* polygon annotations (`tile-annotations.md`) override the 3x3 data in
 `edgesCompatible`, `doorSpots` and the token placer's objective/crate/start spots, via `src/generator/annotations.ts`;
 without approved faces the generator is byte-identical to the 3x3 behaviour.

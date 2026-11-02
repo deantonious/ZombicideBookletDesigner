@@ -71,6 +71,55 @@
    "rotation": 270
   }
  ],
- "tokens": [],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 8.4,
+   "y": 253.5,
+   "rotation": 90,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Survivor Starting Zone",
+   "x": 128.3,
+   "y": 123.9,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Spawn-Red",
+   "x": 128.3,
+   "y": 7.5,
+   "rotation": 0,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 377.1,
+   "y": 126.4,
+   "rotation": 270,
+   "confidence": 0.85
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Red",
+   "x": 254.9,
+   "y": 376.5,
+   "rotation": 0,
+   "confidence": 0.84
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Survivor Starting Zone",
+   "x": 321.4,
+   "y": 252.9,
+   "rotation": 0,
+   "confidence": 0.82
+  }
+ ],
  "images": []
 }

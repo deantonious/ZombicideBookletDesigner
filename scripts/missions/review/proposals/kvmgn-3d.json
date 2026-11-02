@@ -50,6 +50,79 @@
    "rotation": 0
   }
  ],
- "tokens": [],
+ "tokens": [
+  {
+   "id": "token-1",
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 190.2,
+   "y": 62.8,
+   "rotation": 0,
+   "confidence": 0.91
+  },
+  {
+   "id": "token-2",
+   "tokenName": "Door-Open-Red",
+   "x": 193.1,
+   "y": 91.1,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-3",
+   "tokenName": "Door-Open-Red",
+   "x": 221.3,
+   "y": 62.9,
+   "rotation": 0,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-4",
+   "tokenName": "Spawn-Red",
+   "x": 8.1,
+   "y": 126,
+   "rotation": 90,
+   "confidence": 0.89
+  },
+  {
+   "id": "token-5",
+   "tokenName": "Spawn-Green",
+   "x": 163,
+   "y": 248.7,
+   "rotation": 0,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-6",
+   "tokenName": "Door-Open-Red",
+   "x": 164.9,
+   "y": 62.9,
+   "rotation": 180,
+   "confidence": 0.88
+  },
+  {
+   "id": "token-7",
+   "tokenName": "Exit",
+   "x": 377.4,
+   "y": 106,
+   "rotation": 90,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-8",
+   "tokenName": "Spawn-Red",
+   "x": 376.5,
+   "y": 134.3,
+   "rotation": 270,
+   "confidence": 0.86
+  },
+  {
+   "id": "token-9",
+   "tokenName": "Survivor Starting Zone",
+   "x": 192.9,
+   "y": 12.2,
+   "rotation": 0,
+   "confidence": 0.84
+  }
+ ],
  "images": []
 }

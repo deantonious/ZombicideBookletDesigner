@@ -62,6 +62,7 @@ def min_score(name, thresh):
     ks = [k for k in MIN_SCORE if name.startswith(k)]
     return max(thresh, MIN_SCORE[max(ks, key=len)] if ks else 0)
 DEFAULT_THRESH = 0.72
+FAMILY_CAP = int(os.environ.get("ZCB_FAMILY_CAP", "20"))  # candidates kept per token family after stage 1 (more = slower; washed-out maps need more)
 
 
 def load_token(fname):
@@ -176,7 +177,7 @@ def detect_core(img, tile_px, thresh):
             # coloured frames only: drop flat tile-art hits BEFORE the per-family cap, otherwise ~20 grey junk hits
             # (score ~0.85 on a loose threshold) crowd real doors/objectives out (wm-03 lost all 5 doors this way)
             lst = [c for c in nms(lst)[:400] if ring_sat(img, c[2], c[3], c[5], c[6]) >= 0.5 * MIN_RING_SAT]
-        keep.extend(nms(lst)[:20])
+        keep.extend(nms(lst)[:FAMILY_CAP])
     final = []
     for c in keep:
         score0, name0, cx, cy, ang0, tw, th, f0 = c

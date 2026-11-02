@@ -1,0 +1,107 @@
+{
+  "id": "dd-02",
+  "source": "community-map",
+  "title": "Survive the Night",
+  "tiles": [
+    {
+      "tileName": "4R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.941,
+      "confidence": 0.645,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "3R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.775,
+      "confidence": 0.591,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "7V",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.939,
+      "confidence": 0.683,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "2V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.932,
+      "confidence": 0.628,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "9R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.874,
+      "confidence": 0.673,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "1V",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.931,
+      "confidence": 0.658,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "5V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.736,
+      "confidence": 0.73,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "6R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.89,
+      "confidence": 0.759,
+      "faceMismatch": false
+    },
+    {
+      "tileName": "8V",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.797,
+      "confidence": 0.656,
+      "faceMismatch": false
+    }
+  ],
+  "tilesFrom": "fanmade-30",
+  "pdf": "D:/MEGAsync/Personal/Juegos/Zombicide Compilation\\DD2_-_Survive_the_Night.pdf",
+  "mapPage": 0,
+  "mapRect": [
+    22.3,
+    425.2,
+    394.4,
+    826.1
+  ],
+  "mapFile": "map.png",
+  "mapGrid": {
+    "cols": 3,
+    "rows": 3
+  },
+  "rotationDetection": {
+    "orientation": "none",
+    "meanScore": 0.868,
+    "inset": 0.0
+  }
+}

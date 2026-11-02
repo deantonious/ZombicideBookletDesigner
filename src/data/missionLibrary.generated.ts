@@ -10819,7 +10819,66 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-on-the-road",
       "part": 1
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Door-Closed-Blue",
+        "x": 220.3,
+        "y": 201.2,
+        "rotation": 0,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 220.3,
+        "y": 185.3,
+        "rotation": 0,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 7.2,
+        "y": 129.3,
+        "rotation": 90,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 254.3,
+        "y": 7.6,
+        "rotation": 180,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Spawn-Blue",
+        "x": 254.8,
+        "y": 248.2,
+        "rotation": 0,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Exit",
+        "x": 24.4,
+        "y": 6.7,
+        "rotation": 0,
+        "confidence": 0.82
+      },
+      {
+        "tokenName": "Exit",
+        "x": 376.8,
+        "y": 13,
+        "rotation": 90,
+        "confidence": 0.8
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 192.7,
+        "y": 125.8,
+        "rotation": 0,
+        "confidence": 0.8
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-2b",
@@ -10930,7 +10989,52 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-on-the-road",
       "part": 2
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 129.2,
+        "y": 248.2,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Exit",
+        "x": 25.4,
+        "y": 6.3,
+        "rotation": 0,
+        "confidence": 0.84
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 16.8,
+        "y": 120.2,
+        "rotation": 0,
+        "confidence": 0.83
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 252.6,
+        "y": 235.8,
+        "rotation": 0,
+        "confidence": 0.8
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 253.4,
+        "y": 6.3,
+        "rotation": 0,
+        "confidence": 0.78
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 126.7,
+        "y": 6.3,
+        "rotation": 0,
+        "confidence": 0.77
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-2c",
@@ -11053,7 +11157,52 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-on-the-road",
       "part": 3
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 8.4,
+        "y": 253.5,
+        "rotation": 90,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 128.3,
+        "y": 123.9,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 128.3,
+        "y": 7.5,
+        "rotation": 0,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 377.1,
+        "y": 126.4,
+        "rotation": 270,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 254.9,
+        "y": 376.5,
+        "rotation": 0,
+        "confidence": 0.84
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 321.4,
+        "y": 252.9,
+        "rotation": 0,
+        "confidence": 0.82
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-3a",
@@ -11176,7 +11325,82 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-switch-city",
       "part": 1
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 143.8,
+        "y": 64.4,
+        "rotation": 0,
+        "confidence": 0.97,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 253.4,
+        "y": 258.8,
+        "rotation": 90,
+        "confidence": 0.96,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Exit",
+        "x": 375.3,
+        "y": 126,
+        "rotation": 270,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Exit",
+        "x": 194.3,
+        "y": 376.6,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 129.6,
+        "y": 7,
+        "rotation": 0,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 116.2,
+        "y": 144.5,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 127.8,
+        "y": 376.2,
+        "rotation": 0,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 376.1,
+        "y": 252.8,
+        "rotation": 270,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 14.8,
+        "y": 126,
+        "rotation": 0,
+        "confidence": 0.84
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 259.1,
+        "y": 377,
+        "rotation": 0,
+        "confidence": 0.83
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-3b",
@@ -11278,7 +11502,66 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-switch-city",
       "part": 2
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Exit",
+        "x": 114.8,
+        "y": 379,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 249.6,
+        "y": 126.8,
+        "rotation": 270,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Exit",
+        "x": 5.8,
+        "y": 126.4,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 143.3,
+        "y": 126.1,
+        "rotation": 90,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 5.4,
+        "y": 194,
+        "rotation": 90,
+        "confidence": 0.84
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 127.8,
+        "y": 4.7,
+        "rotation": 0,
+        "confidence": 0.83
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 193.6,
+        "y": 15.2,
+        "rotation": 0,
+        "confidence": 0.82
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 142.3,
+        "y": 380,
+        "rotation": 0,
+        "confidence": 0.8
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-3c",
@@ -11384,7 +11667,116 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-switch-city",
       "part": 3
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 240.1,
+        "y": 195.6,
+        "rotation": 180,
+        "confidence": 0.97,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Door-Closed-Green",
+        "x": 63.9,
+        "y": 220.2,
+        "rotation": 90,
+        "confidence": 0.97
+      },
+      {
+        "tokenName": "Door-Closed-Blue",
+        "x": 64.1,
+        "y": 163.3,
+        "rotation": 270,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 9.4,
+        "y": 258.2,
+        "rotation": 90,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Exit",
+        "x": 129.7,
+        "y": 376.7,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 219.9,
+        "y": 325.3,
+        "rotation": 0,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 163.6,
+        "y": 307.4,
+        "rotation": 180,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 243.2,
+        "y": 101,
+        "rotation": 0,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 193.2,
+        "y": 164.3,
+        "rotation": 270,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 10.8,
+        "y": 100.6,
+        "rotation": 0,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 248.2,
+        "y": 134.1,
+        "rotation": 270,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 192.7,
+        "y": 325,
+        "rotation": 0,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 129.7,
+        "y": 145.2,
+        "rotation": 0,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 8.4,
+        "y": 130.2,
+        "rotation": 90,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Objective-Blue",
+        "x": 34.6,
+        "y": 369.2,
+        "rotation": 90,
+        "confidence": 0.83
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-3d",
@@ -11482,7 +11874,73 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-switch-city",
       "part": 4
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 190.2,
+        "y": 62.8,
+        "rotation": 0,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 193.1,
+        "y": 91.1,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 221.3,
+        "y": 62.9,
+        "rotation": 0,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 8.1,
+        "y": 126,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Spawn-Green",
+        "x": 163,
+        "y": 248.7,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 164.9,
+        "y": 62.9,
+        "rotation": 180,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Exit",
+        "x": 377.4,
+        "y": 106,
+        "rotation": 90,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 376.5,
+        "y": 134.3,
+        "rotation": 270,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 192.9,
+        "y": 12.2,
+        "rotation": 0,
+        "confidence": 0.84
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-3e",
@@ -11578,7 +12036,95 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-switch-city",
       "part": 5
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 127.2,
+        "y": 136.8,
+        "rotation": 270,
+        "confidence": 0.96,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Door-Closed-Blue",
+        "x": 191.9,
+        "y": 34.8,
+        "rotation": 270,
+        "confidence": 0.93
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 62.2,
+        "y": 5.1,
+        "rotation": 180,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 5.6,
+        "y": 118.1,
+        "rotation": 90,
+        "confidence": 0.91
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 199,
+        "y": 164.5,
+        "rotation": 270,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 62.7,
+        "y": 92.3,
+        "rotation": 90,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 181,
+        "y": 164.2,
+        "rotation": 270,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Exit",
+        "x": 6,
+        "y": 148.3,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 92.9,
+        "y": 62.4,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 250.3,
+        "y": 15.7,
+        "rotation": 270,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 250.4,
+        "y": 129.2,
+        "rotation": 270,
+        "confidence": 0.82
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 124.2,
+        "y": 11.4,
+        "rotation": 0,
+        "confidence": 0.79
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "kvmgn-3f",
@@ -11666,7 +12212,116 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "arc": {
       "id": "kvmgn-switch-city",
       "part": 6
-    }
+    },
+    "tokens": [
+      {
+        "tokenName": "Car-PoliceCar",
+        "x": 131.8,
+        "y": 126.8,
+        "rotation": 270,
+        "confidence": 0.97,
+        "scale": 0.48
+      },
+      {
+        "tokenName": "Door-Closed-Green",
+        "x": 13.2,
+        "y": 163.5,
+        "rotation": 270,
+        "confidence": 0.95
+      },
+      {
+        "tokenName": "Door-Closed-Blue",
+        "x": 239.8,
+        "y": 165.4,
+        "rotation": 270,
+        "confidence": 0.94
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 130,
+        "y": 248.7,
+        "rotation": 0,
+        "confidence": 0.9
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 193.6,
+        "y": 93.2,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 63.9,
+        "y": 92.9,
+        "rotation": 90,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 92.7,
+        "y": 62.9,
+        "rotation": 0,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 220.9,
+        "y": 64.5,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 67.6,
+        "y": 7.5,
+        "rotation": 180,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Door-Open-Red",
+        "x": 163.3,
+        "y": 63.5,
+        "rotation": 180,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 192.1,
+        "y": 6.9,
+        "rotation": 180,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 12,
+        "y": 125.6,
+        "rotation": 0,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 128.2,
+        "y": 12.2,
+        "rotation": 0,
+        "confidence": 0.85
+      },
+      {
+        "tokenName": "Objective-Green",
+        "x": 32.5,
+        "y": 239.2,
+        "rotation": 90,
+        "confidence": 0.84
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 243.7,
+        "y": 123.7,
+        "rotation": 0,
+        "confidence": 0.83
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "dd-01",
@@ -11760,7 +12415,94 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       }
     ],
     "mapReady": true,
-    "tags": []
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 195.2,
+        "y": 127.5,
+        "rotation": 270,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 104.1,
+        "y": 127.5,
+        "rotation": 270,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 151.9,
+        "y": 256.9,
+        "rotation": 270,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 59.3,
+        "y": 257.5,
+        "rotation": 270,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 104.9,
+        "y": 256.9,
+        "rotation": 270,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 61.6,
+        "y": 126.8,
+        "rotation": 270,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 195.5,
+        "y": 256.9,
+        "rotation": 270,
+        "confidence": 0.89
+      },
+      {
+        "tokenName": "Door-Closed-Red",
+        "x": 152.3,
+        "y": 127.8,
+        "rotation": 270,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 65.5,
+        "y": 4.4,
+        "rotation": 0,
+        "confidence": 0.86
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 191.2,
+        "y": 377.8,
+        "rotation": 0,
+        "confidence": 0.83
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 190.8,
+        "y": 11.6,
+        "rotation": 0,
+        "confidence": 0.82
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 6.8,
+        "y": 256.5,
+        "rotation": 270,
+        "confidence": 0.81
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "dd-02",
@@ -11866,7 +12608,38 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       }
     ],
     "mapReady": true,
-    "tags": []
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Door-Closed-Green",
+        "x": 291.7,
+        "y": 316.4,
+        "rotation": 180,
+        "confidence": 0.94
+      },
+      {
+        "tokenName": "Door-Closed-Blue",
+        "x": 92.3,
+        "y": 270.9,
+        "rotation": 0,
+        "confidence": 0.92
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 191.8,
+        "y": 192.2,
+        "rotation": 0,
+        "confidence": 0.88
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 126.3,
+        "y": 373.8,
+        "rotation": 0,
+        "confidence": 0.82
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "dd-03",
@@ -11956,7 +12729,38 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       }
     ],
     "mapReady": true,
-    "tags": []
+    "tags": [],
+    "tokens": [
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 191.1,
+        "y": 128.3,
+        "rotation": 0,
+        "confidence": 0.87
+      },
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 6.7,
+        "y": 115.6,
+        "rotation": 270,
+        "confidence": 0.82
+      },
+      {
+        "tokenName": "Exit",
+        "x": 6.9,
+        "y": 139.9,
+        "rotation": 270,
+        "confidence": 0.77
+      },
+      {
+        "tokenName": "Spawn-Green",
+        "x": 136.9,
+        "y": 213.3,
+        "rotation": 270,
+        "confidence": 0.74
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "dd-04",
