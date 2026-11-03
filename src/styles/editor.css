@@ -1829,3 +1829,59 @@ textarea::placeholder {
     color: #000;
     border-style: solid;
 }
+
+/* Collapsible sidebar sections (CollapsibleSection.tsx) */
+.collapsible-section {
+    border-top: 2px solid #000;
+    padding-bottom: 6px;
+}
+
+.collapsible-section:first-child {
+    border-top: none;
+}
+
+.collapsible-section.is-collapsed {
+    padding-bottom: 0;
+}
+
+.collapsible-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    flex: 1;
+    min-width: 0;
+    padding: 6px 0;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.collapsible-toggle:hover .section-title {
+    color: #be1e2d;
+}
+
+.collapsible-toggle:focus-visible {
+    outline: 2px solid #be1e2d;
+    outline-offset: 2px;
+}
+
+.collapsible-chevron {
+    display: inline-block;
+    font-size: 12pt;
+    transition: transform 0.15s;
+}
+
+.is-collapsed .collapsible-chevron {
+    transform: rotate(-90deg);
+}
+
+.collapsible-section > [hidden] {
+    display: none;
+}
+
+.titled-container .collapsible-toggle .section-title {
+    margin: 0;
+}

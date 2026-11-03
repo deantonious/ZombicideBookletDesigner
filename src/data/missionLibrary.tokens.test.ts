@@ -27,8 +27,8 @@ describe('library tokens', () => {
   const ready = MISSION_LIBRARY.filter((m) => m.mapReady && m.source !== 'classic');
 
   it('has the expected map-ready missions', () => {
-    // 2E base + community; only kvm-09 (Into the Shadows F tiles) and dd-04 (Mall tiles) are text-only (wm-50 became map-ready with the Squid Game tiles)
-    expect(MISSION_LIBRARY.filter((m) => !m.mapReady && m.source !== 'classic').map((m) => m.id).sort()).toEqual(['dd-04', 'kvm-09']);
+    // 2E base + community; only kvm-09 (Into the Shadows F tiles) is text-only (dd-04 became map-ready with the Toxic City Mall tiles) (wm-50 became map-ready with the Squid Game tiles)
+    expect(MISSION_LIBRARY.filter((m) => !m.mapReady && m.source !== 'classic').map((m) => m.id).sort()).toEqual(['kvm-09']);
   });
 
   it('every map-ready mission has a Survivor start zone', () => {

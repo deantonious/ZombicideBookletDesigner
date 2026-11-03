@@ -1,3 +1,5 @@
+import { useAppSettingsStore, type TileColourMode } from '../store/appSettingsStore';
+import { VIVID_ORIGINAL_TILES } from './tileVariants.generated';
 import { GENERATED_TOKENS, type TokenCategoryId } from './gameManifest.generated';
 
 export function assetUrl(path: string): string {
@@ -25,8 +27,26 @@ export const TILE_NAMES: string[] = (() => {
   return names;
 })();
 
-export function tileImageUrl(tileName: string): string {
-  return assetUrl(`images/tiles/${tileName}.png`);
+// Tile art comes in two looks (app setting "Tile colours"). Most originals in
+// images/tiles are FADED; the VIVID_ORIGINAL_TILES set is full colour. The
+// other look of every tile is a generated variant (tiles-vivid/ for faded
+// originals, tiles-faded/ for full-colour ones) - see
+// scripts/tiles/make-tile-variants.py. `mode` defaults to the current setting;
+// React consumers must also subscribe to it (useTileColourMode) to re-render.
+export function tileImageUrl(
+  tileName: string,
+  mode: TileColourMode = useAppSettingsStore.getState().tileColourMode,
+): string {
+  const vividOriginal = VIVID_ORIGINAL_TILES.has(tileName);
+  if (mode === 'faded') {
+    return assetUrl(vividOriginal ? `images/tiles-faded/${tileName}.webp` : `images/tiles/${tileName}.png`);
+  }
+  return assetUrl(vividOriginal ? `images/tiles/${tileName}.png` : `images/tiles-vivid/${tileName}.webp`);
+}
+
+/** Subscribe a component to the tile colour setting (so its tileImageUrl() calls re-evaluate). */
+export function useTileColourMode(): TileColourMode {
+  return useAppSettingsStore((s) => s.tileColourMode);
 }
 
 // Which source box a tile came from, derived from its name. Numbered tiles

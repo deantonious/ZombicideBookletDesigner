@@ -1,7 +1,7 @@
 import type { MouseEvent, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { getMapOutlineSegments, getMapPixelSize, getTileBounds, type EmptyRect } from '../map/tileDiagram';
 import { GRID_SIZE } from '../../data/mapGeometry';
-import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
+import { tileImageUrl, tokenImageUrl, useTileColourMode } from '../../data/assetManifest';
 import { tileSizeRatio, tileLaneOffset } from '../../data/tileShapeOverrides';
 import type { MapState } from '../../data/types';
 import { TileDiagramView } from './TileDiagramView';
@@ -48,6 +48,7 @@ export function MapDiagramView({
   onDiagramMovePointerDown?: (e: ReactPointerEvent<HTMLDivElement>) => void;
 }) {
   const { t } = useTranslation();
+  const tileColourMode = useTileColourMode();
   const bounds = getTileBounds(map.tiles);
   const isEmpty = !bounds && map.tokens.length === 0;
 
@@ -131,7 +132,7 @@ export function MapDiagramView({
                 transform: `rotate(${tile.rotation}deg)`,
               }}
             >
-              <img src={tileImageUrl(tile.tileName)} alt={tile.tileName} width={renderedW} height={renderedH} />
+              <img src={tileImageUrl(tile.tileName, tileColourMode)} alt={tile.tileName} width={renderedW} height={renderedH} />
             </div>
           );
         })}

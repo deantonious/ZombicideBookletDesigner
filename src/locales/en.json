@@ -15,6 +15,7 @@
   "sidebar": {
     "title": "Zombicide Campaign Builder",
     "autosaveNotice": "Changes are autosaved in this browser",
+    "actionsTitle": "Actions",
     "footer": "Created with <3 by deantonious",
     "language": "Language"
   },
@@ -151,16 +152,20 @@
   },
   "appSettings": {
     "title": "App Settings",
-    "button": "Settings",
     "materialsGrouping": "Material Needed Grouping",
     "materialsGroupingExpansion": "By game and expansion",
     "materialsGroupingGame": "By game only",
     "sectorGridDivisions": "Sector paint grid (cells per tile side)",
+    "tileColours": "Tile colours",
+    "tileColoursFaded": "Faded (printed look)",
+    "tileColoursVivid": "Vivid (restored colour)",
+    "tileColoursTooltip": "Vivid shows the map tiles with restored contrast and colour. Applies to the editor, the booklet and printing.",
     "ribbonSide": "Side ribbon position",
     "ribbonSideAlternate": "Alternate (like a printed book)",
     "ribbonSideRight": "Right",
     "ribbonSideLeft": "Left",
-    "ribbonSideTooltip": "Where the yellow vertical ribbon sits on every page of this campaign"
+    "ribbonSideTooltip": "Where the yellow vertical ribbon sits on every page of this campaign",
+    "pageNumbers": "Page numbers"
   },
   "maps": {
     "tabsLabel": "Mission maps",

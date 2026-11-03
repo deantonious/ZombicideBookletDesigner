@@ -7,7 +7,7 @@ import type { PlacedTile, TileRotation } from '../data/types';
 import { LIBRARY_ONLY_TILES } from '../data/tileZones';
 
 // The Squid Game faces (wm-50) are indoor-to-indoor joins that the street/building join rule does not model.
-const READY = MISSION_LIBRARY.filter((m) => m.mapReady && m.source !== 'classic' && !m.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)));
+const READY = MISSION_LIBRARY.filter((m) => m.mapReady && m.source !== 'classic' && !m.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName) || t.tileName.startsWith('classic-')));
 
 /** Adjacencies suspected of being rotation errors in the library (none found). */
 const KNOWN_BAD = new Set<string>([

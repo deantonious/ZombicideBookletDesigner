@@ -3,7 +3,7 @@ import { Canvas, FabricImage, type FabricObject } from 'fabric';
 import { useCampaignStore } from '../../store/campaignStore';
 import { mapById } from '../../data/extraMaps';
 import type { Mission } from '../../data/types';
-import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
+import { tileImageUrl, tokenImageUrl, useTileColourMode } from '../../data/assetManifest';
 import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS, snapGridCoord } from '../../data/mapGeometry';
 import { tileSizeRatio, tileLaneOffset, LANE_STEP } from '../../data/tileShapeOverrides';
 import { clampPointToTiles, tileOverlaps } from './tileDiagram';
@@ -521,6 +521,31 @@ export function useFabricCanvas(
     // get created against the now-valid canvas.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tiles, tokens, canvasEl]);
+
+  // "Tile colours" app setting: swap every placed tile's image source in
+  // place (same pixel size, so scale/position/selection are untouched).
+  // Tiles created by the reconcile effect above read the current setting
+  // themselves via tileImageUrl()'s default.
+  const tileColourMode = useTileColourMode();
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    let cancelled = false;
+    const swaps: Promise<void>[] = [];
+    for (const obj of objectsRef.current.values()) {
+      if (obj.zcbKind !== 'tile') continue;
+      const img = obj as unknown as FabricImage;
+      const url = tileImageUrl(obj.zcbName, tileColourMode);
+      if (img.getSrc() === url) continue;
+      swaps.push(img.setSrc(url, { crossOrigin: 'anonymous' }).catch(() => undefined));
+    }
+    void Promise.all(swaps).then(() => {
+      if (!cancelled) canvas.requestRenderAll();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [tileColourMode, canvasEl]);
 
   // Sector shapes -> one Fabric image (see sectorImageRef). Rasterized at
   // 2x the canvas's own on-screen resolution (EDITOR_ZOOM) so it stays crisp

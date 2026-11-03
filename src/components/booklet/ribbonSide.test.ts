@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  bookletPageNumbers,
   migrateRibbonSide,
   missionFirstPageIndexes,
   missionSheetCount,
@@ -80,6 +81,23 @@ describe('missionFirstPageIndexes', () => {
     expect(idx[a.id]).toBe(1);
     expect(idx[c.id]).toBe(2);
     expect(missionSheetCount(b, true)).toBe(4);
+  });
+});
+
+describe('bookletPageNumbers', () => {
+  it('numbers every sheet consecutively, cover counting as page 1', () => {
+    const a = createMission();
+    const b = { ...createMission(), extraMaps: [extra('x')] };
+    const c = createMission();
+    const n = bookletPageNumbers({ missions: [a, b, c], coverPage: { enabled: true } }, { [a.id]: true }, { [a.id]: 2, [b.id]: 2 });
+    expect(n[a.id]).toEqual([2, 3, 4]); // 2 text + own-page map
+    expect(n[b.id]).toEqual([5, 6, 7]); // 2 text + extra map
+    expect(n[c.id]).toEqual([8]);
+    expect(Object.values(n).flat()).toEqual([2, 3, 4, 5, 6, 7, 8]);
+  });
+  it('starts at 1 without a cover', () => {
+    const a = createMission();
+    expect(bookletPageNumbers({ missions: [a] }, {})[a.id]).toEqual([1]);
   });
 });
 

@@ -10,6 +10,17 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.14.0',
+    date: '2026-11-04',
+    changes: [
+      "New Tile colours setting: keep the faded print-style tiles or switch to vivid, restored colours. In faded mode the Squid Game and Army of the Dead tiles are faded too, so every tile matches.",
+      "Optional page numbers, shown under the bottom of the yellow ribbon on every booklet page.",
+      "The app settings now live in the sidebar, and every sidebar section (App Settings, Cover Page, Campaign Settings, Missions, Actions) can be collapsed.",
+      "Library map tokens no longer stick out past the edge of the map.",
+      "The library mission A Shopping Experience (DD4) now has its map, using the Toxic City Mall tiles.",
+    ],
+  },
+  {
     version: '1.13.0',
     date: '2026-11-03',
     changes: [

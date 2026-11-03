@@ -84,9 +84,10 @@ describe('library tokens', () => {
       const lm = MISSION_LIBRARY.find((m) => m.id === id)!;
       const raw = DETECTED[`../../scripts/missions/tokens/${id}.json`].default;
       const det = raw.filter((t) => t.board === 0 && lm.tokens!.some((l) => l.tokenName === t.tokenName));
+      // tolerance: build-library's token clamping pass nudges tokens whose footprint stuck out of the map inward (<= ~5 px here)
       // single-board missions with min tile (0,0): library space == detection space
       for (const l of lm.tokens!) {
-        const match = det.find((t) => t.tokenName === l.tokenName && Math.abs(t.x - l.x) < 0.01 && Math.abs(t.y - l.y) < 0.01);
+        const match = det.find((t) => t.tokenName === l.tokenName && Math.abs(t.x - l.x) < 6 && Math.abs(t.y - l.y) < 6);
         expect(match, `${id} ${l.tokenName}`).toBeTruthy();
       }
     }

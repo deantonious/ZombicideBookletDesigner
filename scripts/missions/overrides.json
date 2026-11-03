@@ -112,6 +112,28 @@
       "2R": { "confidence": 0.75, "why": "tile-correlate.py: 2R r90 0.75 vs next best 2V r90 0.32; overlay seams line up" }
     }
   },
+  "dd-04": {
+    "why": "hand-placed from the printed map (no map picture was extracted for dd-04): start zone, exit, the 5 visible spawn zones and the 2 objectives + 2 crates printed on the mall (the legend says 8 + 8, the rest is not drawn); library coordinates, 128 per tile",
+    "tokens": [
+      { "tokenName": "Spawn-StartingSpawn", "x": 232, "y": 9, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Exit", "x": 257, "y": 9, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Spawn-Red", "x": 57, "y": 134, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Spawn-Red", "x": 420, "y": 134, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Survivor Starting Zone", "x": 242, "y": 249, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Objective-Red", "x": 163, "y": 305, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Pimweapon Crate", "x": 192, "y": 305, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Pimweapon Crate", "x": 280, "y": 305, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Objective-Red", "x": 310, "y": 305, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Spawn-Red", "x": 147, "y": 372, "rotation": 0, "confidence": 1 },
+      { "tokenName": "Spawn-Red", "x": 327, "y": 372, "rotation": 0, "confidence": 1 }
+    ],
+    "tileFixes": {
+      "1M": { "rotation": 270, "confidence": 0.9, "why": "Toxic City Mall tile (alias 1M -> classic-toxic-city-mall-1M); the fan transcription had no rotation. Checked against the printed map: rubble room bottom-left, street on top, label '1M' on the top edge reading upwards = r270" },
+      "2M": { "tileName": "3M", "rotation": 270, "confidence": 0.9, "why": "the second mall column of the printed map is 3M (woodbrass sign + burger shop, label rotated like 1M = r270); the transcription listed the tiles in numeric order, the sheet has 1M, 3M, 4M, 2M" },
+      "3M": { "tileName": "4M", "rotation": 270, "confidence": 0.9, "why": "third mall column = 4M (teal shop + toy shop, label 4M on the top edge = r270)" },
+      "4M": { "tileName": "2M", "rotation": 0, "confidence": 0.9, "why": "fourth (rightmost) mall column = 2M, label '2M' upright bottom-right = r0" }
+    }
+  },
   "wm-17": {
     "tileFixes": {
       "3R": { "tileName": "4V", "rotation": 0, "confidence": 0.72, "why": "the right-hand tile is NOT 3R (0.19): tile-correlate.py gives 4V r0 0.72 and no pinball arcade is printed; the PDF's Tiles needed (1R,3V,4V,8R) agrees" }

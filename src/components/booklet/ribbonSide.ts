@@ -81,3 +81,22 @@ export function missionFirstPageIndexes(
   }
   return result;
 }
+
+/**
+ * Printed page number (1-based, cover counts as page 1 when enabled) of
+ * every sheet of every mission, in booklet order. Pure mirror of the index
+ * math MissionPage uses for the ribbon side (firstPageIndex + k, ...).
+ */
+export function bookletPageNumbers(
+  campaign: Pick<Campaign, 'missions'> & { coverPage?: { enabled?: boolean } },
+  ownPageByMission: Record<string, boolean>,
+  textPagesByMission: Record<string, number> = {},
+): Record<string, number[]> {
+  const first = missionFirstPageIndexes(campaign, ownPageByMission, textPagesByMission);
+  const result: Record<string, number[]> = {};
+  for (const mission of campaign.missions) {
+    const count = missionSheetCount(mission, !!ownPageByMission[mission.id], textPagesByMission[mission.id] ?? 1);
+    result[mission.id] = Array.from({ length: count }, (_, i) => first[mission.id] + i + 1);
+  }
+  return result;
+}

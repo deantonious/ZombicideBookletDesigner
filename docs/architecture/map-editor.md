@@ -127,3 +127,9 @@ tiles and the tokens (`restackSectors`, called at the end of every reconcile
 pass) - see `sectors.md`.
 
 **Extra maps.** `MapEditModal` shows a `MapTabs` strip above the canvas and passes `mapId` (null = main map) to `MapEditor`, which passes it to `useFabricCanvas` and to every store map action (optional trailing `mapId` arg). `MapEditor` is rendered with `key={mapId ?? 'main'}` so each map gets a fresh Fabric canvas; the reconcile effect's dependency arrays are unchanged (it just selects the map's tiles/tokens/sectors). `mapIdRef` mirrors `missionIdRef` for the `object:modified`/`mouse:down` handlers created once in effect 1. See `extra-maps.md`.
+
+## Tile colour setting (live swap)
+
+`useFabricCanvas` has an effect keyed on `useTileColourMode()` that walks `objectsRef` and calls `FabricImage.setSrc(tileImageUrl(name, mode))` on each
+tile, then `requestRenderAll()`. Variants have the same pixel size as the originals, so scale/position/selection are untouched (verified: selected tile
+keeps its outline). Newly created tiles read the current mode via `tileImageUrl`'s default. See `multi-game-tile-catalog.md` ("Tile colour variants").

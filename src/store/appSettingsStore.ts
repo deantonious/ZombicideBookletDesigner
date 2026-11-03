@@ -10,6 +10,9 @@ import { persist } from 'zustand/middleware';
 // Persisted via zustand's own `persist` middleware to localStorage under
 // `zc-app-settings`, independent of the campaign's IndexedDB autosave.
 export type MaterialsGroupingMode = 'game' | 'expansion';
+// 'faded' = the printed-mission-map look of the original art; 'vivid' = restored contrast/colour
+// (see docs/architecture/multi-game-tile-catalog.md, "Tile colour variants").
+export type TileColourMode = 'faded' | 'vivid';
 
 interface AppSettingsState {
   materialsGrouping: MaterialsGroupingMode;
@@ -17,6 +20,11 @@ interface AppSettingsState {
   // Sector brush resolution: each placed tile is split into N x N paint
   // cells. Only affects the editor brush - sectors are stored as world-px
   // rects, never as grid indices.
+  tileColourMode: TileColourMode;
+  setTileColourMode: (mode: TileColourMode) => void;
+  // Print the booklet page number under the side ribbon (side-strip-ribbon.md).
+  pageNumbers: boolean;
+  setPageNumbers: (on: boolean) => void;
   sectorGridDivisions: number;
   setSectorGridDivisions: (n: number) => void;
 }
@@ -26,6 +34,10 @@ export const useAppSettingsStore = create<AppSettingsState>()(
     (set) => ({
       materialsGrouping: 'game',
       setMaterialsGrouping: (mode) => set({ materialsGrouping: mode }),
+      tileColourMode: 'faded',
+      setTileColourMode: (mode) => set({ tileColourMode: mode }),
+      pageNumbers: false,
+      setPageNumbers: (on) => set({ pageNumbers: on }),
       sectorGridDivisions: 5,
       setSectorGridDivisions: (n) => set({ sectorGridDivisions: Math.min(10, Math.max(2, Math.round(n))) }),
     }),

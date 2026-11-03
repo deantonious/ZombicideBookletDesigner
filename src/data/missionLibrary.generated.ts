@@ -101,7 +101,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 9.4,
+        "x": 9.46,
         "y": 60.9,
         "rotation": 270,
         "confidence": 0.93
@@ -554,7 +554,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 113.1,
-        "y": 8.8,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.96
       },
@@ -575,7 +575,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 144.6,
-        "y": 8.8,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.93
       }
@@ -675,7 +675,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 127.8,
-        "y": 9.3,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.98
       },
@@ -1348,7 +1348,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 18.82,
-        "y": 246.78,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 1
       },
@@ -1660,28 +1660,28 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 242.3,
+        "x": 242,
         "y": 179.4,
         "rotation": 0,
         "confidence": 0.96
       },
       {
         "tokenName": "Exit",
-        "x": 247,
+        "x": 246.55,
         "y": 208.1,
         "rotation": 90,
         "confidence": 0.94
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 246.6,
+        "x": 246.55,
         "y": 128.6,
         "rotation": 90,
         "confidence": 0.94
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 8.6,
+        "x": 9.46,
         "y": 127.9,
         "rotation": 270,
         "confidence": 0.93
@@ -1794,7 +1794,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Survivor Starting Zone",
         "x": 103.5,
-        "y": 370.7,
+        "y": 370.35,
         "rotation": 0,
         "confidence": 0.95
       },
@@ -1807,21 +1807,21 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 12.9,
+        "x": 14,
         "y": 277.3,
         "rotation": 0,
         "confidence": 0.95
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 242.3,
+        "x": 242,
         "y": 277.3,
         "rotation": 0,
         "confidence": 0.94
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 247,
+        "x": 246.55,
         "y": 247.9,
         "rotation": 90,
         "confidence": 0.92
@@ -1842,7 +1842,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 8.2,
+        "x": 9.46,
         "y": 247.1,
         "rotation": 270,
         "confidence": 0.89
@@ -1938,8 +1938,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "Exit",
-        "x": 16.7,
-        "y": 8.7,
+        "x": 17.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.98
       },
@@ -1953,14 +1953,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 383.5,
-        "y": 9.4,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.97
       },
       {
         "tokenName": "Spawn-Red",
         "x": 191.9,
-        "y": 8.7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.96
       },
@@ -1974,7 +1974,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 383.3,
-        "y": 119.1,
+        "y": 118.55,
         "rotation": 180,
         "confidence": 0.95
       },
@@ -2138,13 +2138,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 126.3,
-        "y": 7.3,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.96
       },
       {
         "tokenName": "Exit",
-        "x": 249.3,
+        "x": 246.55,
         "y": 130.1,
         "rotation": 90,
         "confidence": 0.95
@@ -2152,21 +2152,21 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Objective-Green",
         "x": 63.3,
-        "y": 245.1,
+        "y": 243.4,
         "rotation": 0,
         "confidence": 0.94
       },
       {
         "tokenName": "Spawn-Green",
-        "x": 16.8,
-        "y": 247.2,
+        "x": 17.5,
+        "y": 246.55,
         "rotation": 180,
         "confidence": 0.93
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 238.6,
-        "y": 247.6,
+        "x": 238.5,
+        "y": 246.55,
         "rotation": 180,
         "confidence": 0.93
       },
@@ -2277,28 +2277,28 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 240.9,
-        "y": 7,
+        "x": 238.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.97
       },
       {
         "tokenName": "Spawn-Red",
         "x": 128.2,
-        "y": 6.7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.96
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 6.9,
+        "x": 9.46,
         "y": 238.5,
         "rotation": 270,
         "confidence": 0.93
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 7.8,
+        "x": 9.46,
         "y": 127.7,
         "rotation": 270,
         "confidence": 0.92
@@ -2894,8 +2894,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 238.6,
-        "y": 8.4,
+        "x": 238.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.97
       },
@@ -2937,7 +2937,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 18.4,
-        "y": 246.7,
+        "y": 246.55,
         "rotation": 180,
         "confidence": 0.93
       }
@@ -3699,7 +3699,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Green",
-        "x": 366.7,
+        "x": 366.5,
         "y": 370.9,
         "rotation": 0,
         "confidence": 0.96
@@ -3888,7 +3888,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Door-Closed-Green",
         "x": 319.9,
-        "y": 9.1,
+        "y": 10.85,
         "rotation": 90,
         "confidence": 0.9
       }
@@ -4680,7 +4680,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
           },
           {
             "tokenName": "Spawn-StartingSpawn",
-            "x": 9,
+            "x": 9.46,
             "y": 109,
             "rotation": 270,
             "confidence": 1
@@ -4688,7 +4688,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
           {
             "tokenName": "Spawn-Blue",
             "x": 147,
-            "y": 247,
+            "y": 246.55,
             "rotation": 180,
             "confidence": 1
           }
@@ -4806,7 +4806,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Blue",
         "x": 17.5,
-        "y": 9.2,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.96
       },
@@ -4833,8 +4833,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Green",
-        "x": 17.3,
-        "y": 246.6,
+        "x": 17.5,
+        "y": 246.55,
         "rotation": 180,
         "confidence": 0.95
       },
@@ -5683,14 +5683,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 13.9,
+        "x": 14,
         "y": 128.2,
         "rotation": 0,
         "confidence": 0.99
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 247.8,
+        "x": 246.55,
         "y": 128.2,
         "rotation": 90,
         "confidence": 0.96
@@ -5698,13 +5698,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Blue",
         "x": 17.5,
-        "y": 8,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.95
       },
       {
         "tokenName": "Spawn-Green",
-        "x": 8.2,
+        "x": 9.46,
         "y": 238.1,
         "rotation": 270,
         "confidence": 0.95
@@ -6194,20 +6194,20 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Surprise Spawns",
         "x": 116.1,
-        "y": 12.16,
+        "y": 17.11,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Surprise Spawns",
         "x": 140.42,
-        "y": 12.16,
+        "y": 17.11,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Surprise Spawns",
-        "x": 13.44,
+        "x": 17.33,
         "y": 126.72,
         "rotation": 0,
         "confidence": 1
@@ -6994,7 +6994,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Red",
-        "x": 244.1,
+        "x": 238.5,
         "y": 15.2,
         "rotation": 0,
         "confidence": 0.91
@@ -7015,14 +7015,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 9.5,
+        "x": 12.61,
         "y": 204.3,
         "rotation": 90,
         "confidence": 0.9
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 7.3,
+        "x": 9.46,
         "y": 128,
         "rotation": 90,
         "confidence": 0.9
@@ -7036,7 +7036,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 247.8,
+        "x": 243.4,
         "y": 77.2,
         "rotation": 270,
         "confidence": 0.86
@@ -7050,22 +7050,22 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 250.4,
+        "x": 246.55,
         "y": 127.8,
         "rotation": 270,
         "confidence": 0.81
       },
       {
         "tokenName": "Spawn-Green",
-        "x": 240.9,
-        "y": 249.6,
+        "x": 238.5,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.81
       },
       {
         "tokenName": "Spawn-Blue",
-        "x": 15.2,
-        "y": 6.6,
+        "x": 17.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.76
       }
@@ -7178,7 +7178,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Red",
-        "x": 9.5,
+        "x": 12.61,
         "y": 204.5,
         "rotation": 90,
         "confidence": 0.88
@@ -7186,7 +7186,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 147.2,
-        "y": 248.7,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.88
       },
@@ -7199,7 +7199,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Blue",
-        "x": 249.7,
+        "x": 246.55,
         "y": 64.6,
         "rotation": 270,
         "confidence": 0.85
@@ -7227,7 +7227,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Green",
-        "x": 5.6,
+        "x": 9.46,
         "y": 64.7,
         "rotation": 90,
         "confidence": 0.83
@@ -7579,7 +7579,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Red",
-        "x": 369.3,
+        "x": 366.5,
         "y": 222.6,
         "rotation": 180,
         "confidence": 0.91
@@ -7657,7 +7657,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Pimweapon Crate",
         "x": 324.5,
-        "y": 243.6,
+        "y": 243.4,
         "rotation": 180,
         "confidence": 0.86
       },
@@ -7797,7 +7797,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 54,
-        "y": 16.6,
+        "y": 17.5,
         "rotation": 270,
         "confidence": 0.95
       },
@@ -7832,7 +7832,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Blue",
         "x": 244,
-        "y": 16.3,
+        "y": 17.5,
         "rotation": 90,
         "confidence": 0.92
       },
@@ -7880,7 +7880,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 12.1,
+        "x": 12.61,
         "y": 162.7,
         "rotation": 90,
         "confidence": 0.86
@@ -7894,15 +7894,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 240.1,
+        "x": 238.5,
         "y": 244.3,
         "rotation": 0,
         "confidence": 0.84
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 12.8,
-        "y": 8.9,
+        "x": 17.5,
+        "y": 12.61,
         "rotation": 180,
         "confidence": 0.83
       },
@@ -7915,7 +7915,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 12.16,
+        "x": 17.5,
         "y": 332.03,
         "rotation": 0,
         "confidence": 1
@@ -7929,7 +7929,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Surprise Spawns",
-        "x": 13.44,
+        "x": 17.33,
         "y": 237.18,
         "rotation": 0,
         "confidence": 1
@@ -8806,7 +8806,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Red",
-        "x": 11.3,
+        "x": 12.61,
         "y": 75.1,
         "rotation": 270,
         "confidence": 0.91
@@ -8821,7 +8821,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Objective-Red",
         "x": 31.6,
-        "y": 245.3,
+        "y": 243.4,
         "rotation": 0,
         "confidence": 0.89
       },
@@ -8848,14 +8848,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 14.4,
+        "x": 17.5,
         "y": 201.5,
         "rotation": 180,
         "confidence": 0.85
       },
       {
         "tokenName": "Pimweapon Crate",
-        "x": 368.5,
+        "x": 366.5,
         "y": 49.9,
         "rotation": 180,
         "confidence": 0.84
@@ -8988,7 +8988,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Survivor Starting Zone",
         "x": 243,
-        "y": 12.9,
+        "y": 13.65,
         "rotation": 0,
         "confidence": 0.93
       },
@@ -9043,7 +9043,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Red",
-        "x": 11.3,
+        "x": 12.61,
         "y": 75,
         "rotation": 270,
         "confidence": 0.9
@@ -9064,7 +9064,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Blue",
-        "x": 17,
+        "x": 17.5,
         "y": 203.7,
         "rotation": 180,
         "confidence": 0.89
@@ -9272,20 +9272,20 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 260.5,
-        "y": 247.7,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.9
       },
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 126.7,
-        "y": 7.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.9
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 12.6,
+        "x": 14,
         "y": 122.7,
         "rotation": 0,
         "confidence": 0.86
@@ -9293,13 +9293,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Blue",
         "x": 127.9,
-        "y": 247.7,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.83
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 505.1,
+        "x": 502.55,
         "y": 127.2,
         "rotation": 270,
         "confidence": 0.83
@@ -9411,14 +9411,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 249.2,
+        "x": 246.55,
         "y": 127.1,
         "rotation": 90,
         "confidence": 0.9
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 8.5,
+        "x": 9.46,
         "y": 128.5,
         "rotation": 90,
         "confidence": 0.9
@@ -9426,7 +9426,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 130.1,
-        "y": 7.9,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.87
       },
@@ -9440,7 +9440,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 129.9,
-        "y": 248.3,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.87
       },
@@ -9596,14 +9596,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 9,
+        "x": 9.46,
         "y": 124.2,
         "rotation": 90,
         "confidence": 0.92
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 376.4,
+        "x": 374.55,
         "y": 127.1,
         "rotation": 270,
         "confidence": 0.86
@@ -9618,7 +9618,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 130.6,
-        "y": 7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.85
       }
@@ -9768,7 +9768,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 8.3,
+        "x": 9.46,
         "y": 130.3,
         "rotation": 90,
         "confidence": 0.91
@@ -9776,13 +9776,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Pimweapon Crate",
         "x": 106.8,
-        "y": 12.4,
+        "y": 17.5,
         "rotation": 90,
         "confidence": 0.89
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 377.1,
+        "x": 374.55,
         "y": 126,
         "rotation": 270,
         "confidence": 0.85
@@ -9790,7 +9790,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 126.3,
-        "y": 248.2,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.84
       },
@@ -9934,20 +9934,20 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 127.2,
-        "y": 7.6,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.91
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 7.8,
+        "x": 9.46,
         "y": 126.7,
         "rotation": 90,
         "confidence": 0.9
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 376.2,
+        "x": 374.55,
         "y": 254.1,
         "rotation": 270,
         "confidence": 0.86
@@ -9955,14 +9955,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 255.6,
-        "y": 7.2,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.82
       },
       {
         "tokenName": "Spawn-Red",
         "x": 131,
-        "y": 376.8,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.82
       },
@@ -10122,28 +10122,28 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 7.6,
+        "x": 9.46,
         "y": 194.4,
         "rotation": 90,
         "confidence": 0.86
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 9,
+        "x": 9.46,
         "y": 64.8,
         "rotation": 90,
         "confidence": 0.85
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 377.1,
+        "x": 374.55,
         "y": 62.3,
         "rotation": 270,
         "confidence": 0.85
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 377.1,
+        "x": 374.55,
         "y": 188.7,
         "rotation": 270,
         "confidence": 0.84
@@ -10151,7 +10151,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 192.5,
-        "y": 248.2,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.82
       },
@@ -10340,7 +10340,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 320.2,
-        "y": 8.6,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.88
       },
@@ -10354,7 +10354,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 256.3,
-        "y": 377.2,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.79
       },
@@ -10368,7 +10368,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 384.6,
-        "y": 377.2,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.79
       },
@@ -10493,7 +10493,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 5.7,
+        "x": 9.46,
         "y": 127.2,
         "rotation": 90,
         "confidence": 0.9
@@ -10501,7 +10501,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Blue",
         "x": 132.1,
-        "y": 6,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.9
       },
@@ -10528,7 +10528,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 250.6,
+        "x": 246.55,
         "y": 127.8,
         "rotation": 270,
         "confidence": 0.86
@@ -10550,7 +10550,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Green",
         "x": 128.9,
-        "y": 249.8,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.85
       },
@@ -10577,7 +10577,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Objective-Red",
-        "x": 244.5,
+        "x": 243.4,
         "y": 185.2,
         "rotation": 90,
         "confidence": 0.83
@@ -10740,14 +10740,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 255.6,
-        "y": 120.3,
+        "y": 118.55,
         "rotation": 0,
         "confidence": 0.9
       },
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 69.3,
-        "y": 7.7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.89
       },
@@ -10761,7 +10761,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 450.5,
-        "y": 120.3,
+        "y": 118.55,
         "rotation": 0,
         "confidence": 0.84
       }
@@ -10966,7 +10966,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 377.5,
+        "x": 374.55,
         "y": 144.1,
         "rotation": 270,
         "confidence": 0.89
@@ -10974,7 +10974,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 135.3,
-        "y": 367.3,
+        "y": 366.5,
         "rotation": 270,
         "confidence": 0.88
       },
@@ -10987,7 +10987,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 370.8,
+        "x": 366.5,
         "y": 248.9,
         "rotation": 0,
         "confidence": 0.87
@@ -11001,7 +11001,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 6.9,
+        "x": 9.46,
         "y": 237.9,
         "rotation": 90,
         "confidence": 0.84
@@ -11009,13 +11009,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 243,
-        "y": 376.9,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.81
       },
       {
         "tokenName": "Exit",
-        "x": 14.8,
+        "x": 17.5,
         "y": 134.3,
         "rotation": 0,
         "confidence": 0.77
@@ -11023,7 +11023,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 144.7,
-        "y": 6.7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.77
       }
@@ -11122,14 +11122,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 257.5,
-        "y": 7.2,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.92
       },
       {
         "tokenName": "Exit",
         "x": 191.5,
-        "y": 7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.89
       },
@@ -11164,7 +11164,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 128.7,
-        "y": 6.9,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.88
       },
@@ -11192,7 +11192,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 255.5,
-        "y": 249,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.84
       },
@@ -11365,7 +11365,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 7,
+        "x": 9.46,
         "y": 124.3,
         "rotation": 270,
         "confidence": 0.91
@@ -11482,7 +11482,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 7.6,
+        "x": 9.46,
         "y": 122.2,
         "rotation": 90,
         "confidence": 0.89
@@ -11490,7 +11490,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 127.2,
-        "y": 7.6,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.86
       },
@@ -11504,13 +11504,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Blue",
         "x": 127.4,
-        "y": 249,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.83
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 377.5,
+        "x": 374.55,
         "y": 126.9,
         "rotation": 270,
         "confidence": 0.81
@@ -11661,14 +11661,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 5.7,
+        "x": 9.46,
         "y": 190.5,
         "rotation": 270,
         "confidence": 0.87
       },
       {
         "tokenName": "Exit",
-        "x": 378.7,
+        "x": 374.55,
         "y": 190.9,
         "rotation": 90,
         "confidence": 0.87
@@ -11690,7 +11690,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 250.88,
-        "y": 7.17,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       }
@@ -11803,14 +11803,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 56,
-        "y": 4.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.81
       },
       {
         "tokenName": "Spawn-Red",
         "x": 200,
-        "y": 4.9,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.74
       }
@@ -12006,7 +12006,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 129.5,
-        "y": 376.5,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.91
       },
@@ -12019,14 +12019,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 8,
+        "x": 9.46,
         "y": 127.9,
         "rotation": 90,
         "confidence": 0.86
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 377.4,
+        "x": 374.55,
         "y": 125.9,
         "rotation": 270,
         "confidence": 0.85
@@ -12034,7 +12034,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 256.2,
-        "y": 377.6,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.82
       },
@@ -12354,7 +12354,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 7.2,
+        "x": 9.46,
         "y": 129.3,
         "rotation": 90,
         "confidence": 0.91
@@ -12362,28 +12362,28 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 254.3,
-        "y": 7.6,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.87
       },
       {
         "tokenName": "Spawn-Blue",
         "x": 254.8,
-        "y": 248.2,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.85
       },
       {
         "tokenName": "Exit",
         "x": 24.4,
-        "y": 6.7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.82
       },
       {
         "tokenName": "Exit",
-        "x": 376.8,
-        "y": 13,
+        "x": 374.55,
+        "y": 17.5,
         "rotation": 90,
         "confidence": 0.8
       },
@@ -12511,14 +12511,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 129.2,
-        "y": 248.2,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.91
       },
       {
         "tokenName": "Exit",
         "x": 25.4,
-        "y": 6.3,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.84
       },
@@ -12539,20 +12539,20 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 253.4,
-        "y": 6.3,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.78
       },
       {
         "tokenName": "Spawn-Red",
         "x": 126.7,
-        "y": 6.3,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.77
       },
       {
         "tokenName": "Exit",
-        "x": 377.6,
+        "x": 374.55,
         "y": 61.44,
         "rotation": 90,
         "confidence": 1
@@ -12709,7 +12709,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 8.4,
+        "x": 9.46,
         "y": 253.5,
         "rotation": 90,
         "confidence": 0.91
@@ -12724,13 +12724,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 128.3,
-        "y": 7.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.86
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 377.1,
+        "x": 374.55,
         "y": 126.4,
         "rotation": 270,
         "confidence": 0.85
@@ -12738,7 +12738,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 254.9,
-        "y": 376.5,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.84
       },
@@ -12909,7 +12909,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 375.3,
+        "x": 374.55,
         "y": 126,
         "rotation": 270,
         "confidence": 0.93
@@ -12917,14 +12917,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 194.3,
-        "y": 376.6,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.91
       },
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 129.6,
-        "y": 7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.9
       },
@@ -12938,13 +12938,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 127.8,
-        "y": 376.2,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.85
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 376.1,
+        "x": 374.55,
         "y": 252.8,
         "rotation": 270,
         "confidence": 0.85
@@ -12959,7 +12959,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 259.1,
-        "y": 377,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.83
       },
@@ -13079,20 +13079,20 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 114.8,
-        "y": 379,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.91
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 249.6,
+        "x": 246.55,
         "y": 126.8,
         "rotation": 270,
         "confidence": 0.9
       },
       {
         "tokenName": "Exit",
-        "x": 5.8,
+        "x": 9.46,
         "y": 126.4,
         "rotation": 90,
         "confidence": 0.89
@@ -13106,7 +13106,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 5.4,
+        "x": 9.46,
         "y": 194,
         "rotation": 90,
         "confidence": 0.84
@@ -13114,7 +13114,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 127.8,
-        "y": 4.7,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.83
       },
@@ -13128,7 +13128,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 142.3,
-        "y": 380,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.8
       }
@@ -13265,7 +13265,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 9.4,
+        "x": 9.46,
         "y": 258.2,
         "rotation": 90,
         "confidence": 0.91
@@ -13273,7 +13273,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Exit",
         "x": 129.7,
-        "y": 376.7,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.91
       },
@@ -13293,7 +13293,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 243.2,
+        "x": 242,
         "y": 101,
         "rotation": 0,
         "confidence": 0.87
@@ -13307,14 +13307,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 10.8,
+        "x": 14,
         "y": 100.6,
         "rotation": 0,
         "confidence": 0.87
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 248.2,
+        "x": 246.55,
         "y": 134.1,
         "rotation": 270,
         "confidence": 0.86
@@ -13335,7 +13335,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 8.4,
+        "x": 9.46,
         "y": 130.2,
         "rotation": 90,
         "confidence": 0.85
@@ -13343,7 +13343,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Objective-Blue",
         "x": 34.6,
-        "y": 369.2,
+        "y": 366.5,
         "rotation": 90,
         "confidence": 0.83
       }
@@ -13471,7 +13471,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 8.1,
+        "x": 9.46,
         "y": 126,
         "rotation": 90,
         "confidence": 0.89
@@ -13479,7 +13479,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Green",
         "x": 163,
-        "y": 248.7,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.88
       },
@@ -13492,14 +13492,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 377.4,
+        "x": 374.55,
         "y": 106,
         "rotation": 90,
         "confidence": 0.86
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 376.5,
+        "x": 374.55,
         "y": 134.3,
         "rotation": 270,
         "confidence": 0.86
@@ -13507,7 +13507,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Survivor Starting Zone",
         "x": 192.9,
-        "y": 12.2,
+        "y": 13.65,
         "rotation": 0,
         "confidence": 0.84
       },
@@ -13663,13 +13663,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 62.2,
-        "y": 5.1,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.91
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 5.6,
+        "x": 9.46,
         "y": 118.1,
         "rotation": 90,
         "confidence": 0.91
@@ -13697,7 +13697,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 6,
+        "x": 9.46,
         "y": 148.3,
         "rotation": 90,
         "confidence": 0.89
@@ -13711,14 +13711,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 250.3,
-        "y": 15.7,
+        "x": 246.55,
+        "y": 17.5,
         "rotation": 270,
         "confidence": 0.85
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 250.4,
+        "x": 246.55,
         "y": 129.2,
         "rotation": 270,
         "confidence": 0.82
@@ -13726,7 +13726,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Survivor Starting Zone",
         "x": 124.2,
-        "y": 11.4,
+        "y": 13.65,
         "rotation": 0,
         "confidence": 0.79
       },
@@ -13868,7 +13868,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 130,
-        "y": 248.7,
+        "y": 246.55,
         "rotation": 0,
         "confidence": 0.9
       },
@@ -13903,7 +13903,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 67.6,
-        "y": 7.5,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.88
       },
@@ -13917,13 +13917,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 192.1,
-        "y": 6.9,
+        "y": 9.46,
         "rotation": 180,
         "confidence": 0.87
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 12,
+        "x": 14,
         "y": 125.6,
         "rotation": 0,
         "confidence": 0.86
@@ -13931,20 +13931,20 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Survivor Starting Zone",
         "x": 128.2,
-        "y": 12.2,
+        "y": 13.65,
         "rotation": 0,
         "confidence": 0.85
       },
       {
         "tokenName": "Objective-Green",
         "x": 32.5,
-        "y": 239.2,
+        "y": 238.5,
         "rotation": 90,
         "confidence": 0.84
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 243.7,
+        "x": 242,
         "y": 123.7,
         "rotation": 0,
         "confidence": 0.83
@@ -14140,34 +14140,34 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 65.5,
-        "y": 4.4,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 0.86
       },
       {
         "tokenName": "Spawn-Red",
         "x": 191.2,
-        "y": 377.8,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 0.83
       },
       {
         "tokenName": "Survivor Starting Zone",
         "x": 190.8,
-        "y": 11.6,
+        "y": 13.65,
         "rotation": 0,
         "confidence": 0.82
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 6.8,
+        "x": 9.46,
         "y": 256.5,
         "rotation": 270,
         "confidence": 0.81
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 247.68,
+        "x": 246.55,
         "y": 124.8,
         "rotation": 90,
         "confidence": 1
@@ -14311,7 +14311,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Green",
-        "x": 9.34,
+        "x": 9.46,
         "y": 120.7,
         "rotation": 90,
         "confidence": 1
@@ -14453,14 +14453,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 6.7,
+        "x": 9.46,
         "y": 115.6,
         "rotation": 270,
         "confidence": 0.82
       },
       {
         "tokenName": "Exit",
-        "x": 6.9,
+        "x": 9.46,
         "y": 139.9,
         "rotation": 270,
         "confidence": 0.77
@@ -14481,7 +14481,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 375.04,
+        "x": 374.55,
         "y": 120.32,
         "rotation": 90,
         "confidence": 1
@@ -14543,7 +14543,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "durationMin": 120,
     "durationMax": 120,
     "materials": [
-      "base"
+      "base",
+      "classic-toxic-city-mall"
     ],
     "intro": "Time to leave! This place is overrun with Zombies, so the group has decided to move on.\nFirst though, we need to find some food and supplies for our trip. Guess we’re going to the Mall…",
     "objectives": [
@@ -14612,12 +14613,120 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "gridY": 1,
         "rotation": 270,
         "confidence": 0.9
+      },
+      {
+        "tileName": "classic-toxic-city-mall-1M",
+        "gridX": 0,
+        "gridY": 2,
+        "rotation": 270,
+        "confidence": 0.9
+      },
+      {
+        "tileName": "classic-toxic-city-mall-3M",
+        "gridX": 1,
+        "gridY": 2,
+        "rotation": 270,
+        "confidence": 0.9
+      },
+      {
+        "tileName": "classic-toxic-city-mall-4M",
+        "gridX": 2,
+        "gridY": 2,
+        "rotation": 270,
+        "confidence": 0.9
+      },
+      {
+        "tileName": "classic-toxic-city-mall-2M",
+        "gridX": 3,
+        "gridY": 2,
+        "rotation": 0,
+        "confidence": 0.9
       }
     ],
-    "mapReady": false,
+    "mapReady": true,
     "tags": [
       "long"
-    ]
+    ],
+    "tokens": [
+      {
+        "tokenName": "Spawn-StartingSpawn",
+        "x": 232,
+        "y": 9.45,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Exit",
+        "x": 257,
+        "y": 9.45,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 57,
+        "y": 134,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 420,
+        "y": 134,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Survivor Starting Zone",
+        "x": 242,
+        "y": 249,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 163,
+        "y": 305,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 192,
+        "y": 305,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Pimweapon Crate",
+        "x": 280,
+        "y": 305,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Objective-Red",
+        "x": 310,
+        "y": 305,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 147,
+        "y": 372,
+        "rotation": 0,
+        "confidence": 1
+      },
+      {
+        "tokenName": "Spawn-Red",
+        "x": 327,
+        "y": 372,
+        "rotation": 0,
+        "confidence": 1
+      }
+    ],
+    "tokensPartial": true
   },
   {
     "id": "udo-01",
@@ -14697,13 +14806,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 64,
-        "y": 6.91,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Spawn-Blue",
-        "x": 6.91,
+        "x": 9.46,
         "y": 64,
         "rotation": 270,
         "confidence": 1
@@ -14717,7 +14826,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 10.24,
+        "x": 14,
         "y": 191.74,
         "rotation": 0,
         "confidence": 1
@@ -14739,14 +14848,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 121.09,
+        "x": 118.55,
         "y": 256,
         "rotation": 270,
         "confidence": 1
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 6.91,
+        "x": 9.46,
         "y": 320,
         "rotation": 270,
         "confidence": 1
@@ -14768,14 +14877,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 64,
-        "y": 377.09,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Exit",
-        "x": 115.2,
-        "y": 377.09,
+        "x": 110.5,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       }
@@ -14909,7 +15018,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 128,
-        "y": 6.91,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
@@ -14922,8 +15031,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 371.2,
-        "y": 6.91,
+        "x": 366.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
@@ -14936,7 +15045,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 10.24,
+        "x": 14,
         "y": 127.74,
         "rotation": 0,
         "confidence": 1
@@ -14951,7 +15060,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 377.09,
+        "x": 374.55,
         "y": 128,
         "rotation": 270,
         "confidence": 1
@@ -15030,7 +15139,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Blue",
         "x": 256,
-        "y": 377.09,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       }
@@ -15207,7 +15316,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 505.09,
+        "x": 502.55,
         "y": 128,
         "rotation": 270,
         "confidence": 1
@@ -15258,7 +15367,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Survivor Starting Zone",
         "x": 320,
-        "y": 246.02,
+        "y": 242.35,
         "rotation": 0,
         "confidence": 1
       }
@@ -15354,14 +15463,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 256,
-        "y": 6.91,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 371.2,
-        "y": 6.91,
+        "x": 366.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
@@ -15409,8 +15518,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Blue",
-        "x": 12.8,
-        "y": 121.09,
+        "x": 17.5,
+        "y": 118.55,
         "rotation": 0,
         "confidence": 1
       },
@@ -15425,14 +15534,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Survivor Starting Zone",
         "x": 256,
-        "y": 118.02,
+        "y": 114.35,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Exit",
-        "x": 371.2,
-        "y": 121.09,
+        "x": 366.5,
+        "y": 118.55,
         "rotation": 0,
         "confidence": 1
       }
@@ -15549,7 +15658,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-StartingSpawn",
         "x": 128,
-        "y": 6.91,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
@@ -15577,14 +15686,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 245.76,
+        "x": 242,
         "y": 128,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Spawn-Blue",
-        "x": 249.09,
+        "x": 246.55,
         "y": 128,
         "rotation": 270,
         "confidence": 1
@@ -15612,7 +15721,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 6.91,
+        "x": 9.46,
         "y": 256,
         "rotation": 270,
         "confidence": 1
@@ -15634,15 +15743,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 6.91,
+        "x": 9.46,
         "y": 320,
         "rotation": 270,
         "confidence": 1
       },
       {
         "tokenName": "Exit",
-        "x": 12.8,
-        "y": 377.09,
+        "x": 17.5,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       },
@@ -15656,7 +15765,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 128,
-        "y": 377.09,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       },
@@ -15798,15 +15907,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "Spawn-Blue",
-        "x": 12.8,
-        "y": 6.91,
+        "x": 17.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 371.2,
-        "y": 6.91,
+        "x": 366.5,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
@@ -15863,7 +15972,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 373.76,
+        "x": 370,
         "y": 255.74,
         "rotation": 0,
         "confidence": 1
@@ -15877,7 +15986,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 6.91,
+        "x": 9.46,
         "y": 320,
         "rotation": 270,
         "confidence": 1
@@ -16046,7 +16155,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 256,
-        "y": 6.91,
+        "y": 9.45,
         "rotation": 0,
         "confidence": 1
       },
@@ -16087,7 +16196,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Exit",
-        "x": 6.91,
+        "x": 9.46,
         "y": 128,
         "rotation": 270,
         "confidence": 1
@@ -16110,7 +16219,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Blue",
-        "x": 377.09,
+        "x": 374.55,
         "y": 128,
         "rotation": 270,
         "confidence": 1
@@ -16124,7 +16233,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 10.24,
+        "x": 14,
         "y": 191.74,
         "rotation": 0,
         "confidence": 1
@@ -16138,7 +16247,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 377.09,
+        "x": 374.55,
         "y": 256,
         "rotation": 270,
         "confidence": 1
@@ -16152,8 +16261,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 12.8,
-        "y": 377.09,
+        "x": 17.5,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       },
@@ -16168,7 +16277,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "Spawn-Red",
         "x": 320,
-        "y": 377.09,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       }
@@ -16350,7 +16459,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-StartingSpawn",
-        "x": 6.91,
+        "x": 9.46,
         "y": 128,
         "rotation": 270,
         "confidence": 1
@@ -16365,7 +16474,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Survivor Starting Zone",
-        "x": 373.76,
+        "x": 370,
         "y": 127.74,
         "rotation": 0,
         "confidence": 1
@@ -16435,22 +16544,22 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "Spawn-Red",
-        "x": 12.8,
-        "y": 377.09,
+        "x": 17.5,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Spawn-Red",
         "x": 128,
-        "y": 377.09,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       },
       {
         "tokenName": "Spawn-Red",
         "x": 256,
-        "y": 377.09,
+        "y": 374.55,
         "rotation": 0,
         "confidence": 1
       },
@@ -16599,7 +16708,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 5.6,
+        "x": 6.41,
         "y": 256.9,
         "rotation": 90,
         "confidence": 0.81,
@@ -17366,14 +17475,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 127.9,
-        "y": 5.3,
+        "y": 6.09,
         "rotation": 180,
         "confidence": 0.72,
         "scale": 0.169
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 5.5,
+        "x": 6.09,
         "y": 123.8,
         "rotation": 90,
         "confidence": 0.74,
@@ -18686,7 +18795,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 126.7,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.78,
         "scale": 0.178
@@ -19109,7 +19218,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 377.9,
+        "x": 377.59,
         "y": 115.8,
         "rotation": 90,
         "confidence": 0.92,
@@ -19181,7 +19290,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 377.6,
+        "x": 377.59,
         "y": 141.8,
         "rotation": 90,
         "confidence": 0.85,
@@ -19190,7 +19299,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 129,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.77,
         "scale": 0.178
@@ -19198,7 +19307,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 257.9,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.79,
         "scale": 0.178
@@ -19536,7 +19645,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 377.6,
+        "x": 377.59,
         "y": 127.7,
         "rotation": 90,
         "confidence": 0.75,
@@ -19553,7 +19662,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 128.3,
-        "y": 377.6,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.75,
         "scale": 0.178
@@ -19561,7 +19670,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 257.6,
-        "y": 377.6,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.74,
         "scale": 0.178
@@ -19852,7 +19961,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 13.1,
         "rotation": 90,
         "confidence": 0.79,
@@ -19860,7 +19969,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 377.6,
+        "x": 377.59,
         "y": 128.6,
         "rotation": 90,
         "confidence": 0.77,
@@ -19868,7 +19977,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 258.6,
         "rotation": 90,
         "confidence": 0.77,
@@ -19876,8 +19985,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
-        "y": 371.8,
+        "x": 6.41,
+        "y": 371.18,
         "rotation": 90,
         "confidence": 0.77,
         "scale": 0.178
@@ -19885,7 +19994,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 256.6,
-        "y": 378.6,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.78,
         "scale": 0.178
@@ -20172,7 +20281,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 377.6,
+        "x": 377.59,
         "y": 257,
         "rotation": 90,
         "confidence": 0.78,
@@ -20180,7 +20289,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 258.6,
         "rotation": 90,
         "confidence": 0.78,
@@ -20423,14 +20532,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 128.8,
-        "y": 0,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.6,
         "scale": 0.178
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 256,
+        "x": 249.59,
         "y": 121.1,
         "rotation": 90,
         "confidence": 0.6,
@@ -20438,7 +20547,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 0,
+        "x": 6.41,
         "y": 123.7,
         "rotation": 90,
         "confidence": 0.6,
@@ -20446,7 +20555,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 256,
+        "x": 249.59,
         "y": 253.8,
         "rotation": 90,
         "confidence": 0.6,
@@ -20454,7 +20563,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 0,
+        "x": 6.41,
         "y": 255.7,
         "rotation": 90,
         "confidence": 0.6,
@@ -20651,7 +20760,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-3",
         "x": 108.7,
-        "y": 249.8,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.89,
         "scale": 0.178
@@ -20659,7 +20768,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-4",
         "x": 147.5,
-        "y": 249.8,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.91,
         "scale": 0.178
@@ -20667,7 +20776,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-5",
         "x": 237.5,
-        "y": 249.8,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.87,
         "scale": 0.178
@@ -20675,7 +20784,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-6",
         "x": 276.2,
-        "y": 249.8,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.91,
         "scale": 0.178
@@ -20858,7 +20967,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-rue-morgue-Tent-Back",
-        "x": 368.6,
+        "x": 368.36,
         "y": 124,
         "rotation": 0,
         "confidence": 1,
@@ -20953,7 +21062,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 6.4,
+        "x": 6.41,
         "y": 54.7,
         "rotation": 270,
         "confidence": 0.92,
@@ -21073,7 +21182,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.9,
+        "x": 249.59,
         "y": 64.3,
         "rotation": 90,
         "confidence": 0.85,
@@ -21081,7 +21190,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.9,
+        "x": 249.59,
         "y": 192.3,
         "rotation": 90,
         "confidence": 0.84,
@@ -21090,7 +21199,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 64,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.86,
         "scale": 0.178
@@ -21360,7 +21469,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Violet",
         "x": 193,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.8,
         "scale": 0.178
@@ -21400,7 +21509,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 138.2,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.77,
         "scale": 0.178
@@ -21714,7 +21823,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 377.6,
+        "x": 377.59,
         "y": 49,
         "rotation": 90,
         "confidence": 0.79,
@@ -21739,7 +21848,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 16,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.78,
         "scale": 0.178
@@ -21747,7 +21856,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 192.3,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.79,
         "scale": 0.178
@@ -22630,7 +22739,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Violet",
         "x": 256.6,
-        "y": 377.6,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.81,
         "scale": 0.178
@@ -22724,7 +22833,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-1",
         "x": 49,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.92,
         "scale": 0.178
@@ -22779,7 +22888,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 62.7,
         "rotation": 90,
         "confidence": 0.77,
@@ -22788,7 +22897,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 64.3,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.79,
         "scale": 0.178
@@ -22796,7 +22905,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 192,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.78,
         "scale": 0.178
@@ -23099,7 +23208,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 128.3,
         "rotation": 90,
         "confidence": 0.78,
@@ -23107,7 +23216,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 255.7,
         "rotation": 90,
         "confidence": 0.77,
@@ -23410,7 +23519,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
         "x": 63.7,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.83,
         "scale": 0.178
@@ -23425,7 +23534,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 255.4,
         "rotation": 90,
         "confidence": 0.77,
@@ -23514,7 +23623,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Tent-Standard-2-Green",
         "x": 193,
-        "y": 370.7,
+        "y": 368.7,
         "rotation": 90,
         "confidence": 1,
         "scale": 0.225
@@ -23684,7 +23793,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-1",
         "x": 245.8,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.92,
         "scale": 0.178
@@ -23804,7 +23913,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 119.7,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.78,
         "scale": 0.178
@@ -23973,7 +24082,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-6",
-        "x": 249.9,
+        "x": 249.59,
         "y": 108.5,
         "rotation": 0,
         "confidence": 0.92,
@@ -24101,7 +24210,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 128,
         "rotation": 90,
         "confidence": 0.78,
@@ -24373,7 +24482,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 128.3,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.86,
         "scale": 0.178
@@ -26878,7 +26987,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-rue-morgue-Helicopter-Red",
-        "x": 333,
+        "x": 328.86,
         "y": 327,
         "rotation": 55,
         "confidence": 1,
@@ -27418,7 +27527,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Helicopter-Red",
         "x": 174.4,
-        "y": 46,
+        "y": 53.31,
         "rotation": 135,
         "confidence": 1,
         "scale": 0.21
@@ -27624,7 +27733,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Door-Neutral",
-        "x": 6.6,
+        "x": 8.06,
         "y": 72.6,
         "rotation": 270,
         "confidence": 0.89,
@@ -27680,8 +27789,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Objective-Red",
-        "x": 0,
-        "y": 384,
+        "x": 7.49,
+        "y": 376.51,
         "rotation": 0,
         "confidence": 0.82,
         "scale": 0.208
@@ -27689,7 +27798,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Objective-Red",
         "x": 231.2,
-        "y": 384,
+        "y": 376.51,
         "rotation": 0,
         "confidence": 0.81,
         "scale": 0.208
@@ -27712,7 +27821,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-extras-Starting-Area",
-        "x": 0,
+        "x": 10.57,
         "y": 143.8,
         "rotation": 0,
         "confidence": 0.8,
@@ -28338,7 +28447,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Car-Police",
-        "x": 243.8,
+        "x": 230.37,
         "y": 225.9,
         "rotation": 180,
         "confidence": 0.93,
@@ -29492,15 +29601,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "classic-prison-outbreak-Car-Taxi",
-        "x": 0,
-        "y": 231,
+        "x": 12.72,
+        "y": 230.37,
         "rotation": 270,
         "confidence": 0.9,
         "scale": 0.205
       },
       {
         "tokenName": "classic-prison-outbreak-Door-White-Open",
-        "x": 3.8,
+        "x": 7.74,
         "y": 61.4,
         "rotation": 90,
         "confidence": 0.96,
@@ -29516,7 +29625,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 123.2,
+        "x": 121.59,
         "y": 67.2,
         "rotation": 90,
         "confidence": 0.85,
@@ -29524,7 +29633,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 123.2,
+        "x": 121.59,
         "y": 195.2,
         "rotation": 90,
         "confidence": 0.86,
@@ -29556,7 +29665,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Extra-Zone",
-        "x": -24,
+        "x": 24.92,
         "y": 68,
         "rotation": 0,
         "confidence": 1,
@@ -29564,7 +29673,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Observation-Tower",
-        "x": -24,
+        "x": 26.7,
         "y": 147,
         "rotation": 0,
         "confidence": 1,
@@ -29975,7 +30084,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 59.8,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.82,
         "scale": 0.178
@@ -29983,14 +30092,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 266.9,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.83,
         "scale": 0.178
       },
       {
         "tokenName": "classic-extras-Starting-Area",
-        "x": 374.7,
+        "x": 373.74,
         "y": 136.8,
         "rotation": 0,
         "confidence": 0.85,
@@ -30322,7 +30431,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 120.3,
-        "y": 249.9,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.86,
         "scale": 0.178
@@ -30330,7 +30439,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
         "x": 150.4,
-        "y": 249.9,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.84,
         "scale": 0.178
@@ -30552,7 +30661,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Car-Police",
         "x": 127.7,
-        "y": 12.2,
+        "y": 12.71,
         "rotation": 0,
         "confidence": 0.74,
         "scale": 0.205
@@ -31052,7 +31161,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 130.6,
         "rotation": 270,
         "confidence": 0.68,
@@ -31061,7 +31170,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 105.9,
-        "y": 253.1,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.85,
         "scale": 0.178
@@ -31069,7 +31178,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 156.5,
-        "y": 253.1,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.84,
         "scale": 0.178
@@ -31077,7 +31186,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-extras-Starting-Area",
         "x": 131.8,
-        "y": 245.9,
+        "y": 245.87,
         "rotation": 0,
         "confidence": 0.94,
         "scale": 0.135
@@ -31381,7 +31490,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 248,
-        "y": 244.8,
+        "y": 243.83,
         "rotation": 90,
         "confidence": 0.78,
         "scale": 0.169
@@ -31949,7 +32058,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 5.5,
+        "x": 6.09,
         "y": 127.5,
         "rotation": 90,
         "confidence": 0.69,
@@ -33136,7 +33245,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Door-Neutral",
-        "x": 376,
+        "x": 375.7,
         "y": 160.5,
         "rotation": 0,
         "confidence": 0.87,
@@ -34819,7 +34928,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 378.2,
+        "x": 377.91,
         "y": 67.8,
         "rotation": 270,
         "confidence": 0.77,
@@ -34835,7 +34944,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 378.2,
+        "x": 377.91,
         "y": 128.3,
         "rotation": 270,
         "confidence": 0.77,
@@ -34843,7 +34952,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 378.2,
+        "x": 377.91,
         "y": 243.5,
         "rotation": 270,
         "confidence": 0.78,
@@ -35088,7 +35197,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-extras-Starting-Area",
         "x": 11.7,
-        "y": 760.3,
+        "y": 757.87,
         "rotation": 0,
         "confidence": 0.9,
         "scale": 0.135
@@ -36609,7 +36718,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 128.3,
-        "y": 5.8,
+        "y": 6.09,
         "rotation": 180,
         "confidence": 0.78,
         "scale": 0.169
@@ -37994,7 +38103,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 6.4,
+        "x": 6.41,
         "y": 384,
         "rotation": 270,
         "confidence": 0.93,
@@ -38010,7 +38119,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 141.1,
         "rotation": 90,
         "confidence": 0.81,
@@ -38201,7 +38310,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 250.2,
+        "x": 249.91,
         "y": 256.3,
         "rotation": 90,
         "confidence": 0.81,
@@ -38691,7 +38800,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Door-Neutral",
-        "x": 248,
+        "x": 247.7,
         "y": 93.6,
         "rotation": 180,
         "confidence": 0.9,
@@ -38924,7 +39033,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 64.3,
-        "y": 377.6,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.94,
         "scale": 0.178
@@ -38947,7 +39056,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 192.3,
         "rotation": 90,
         "confidence": 0.81,
@@ -38996,7 +39105,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
         "x": 167,
-        "y": 9,
+        "y": 11.5,
         "rotation": 90,
         "confidence": 1,
         "scale": 0.23
@@ -39241,7 +39350,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Car-Police",
         "x": 64.3,
-        "y": 500.5,
+        "y": 499.29,
         "rotation": 0,
         "confidence": 0.78,
         "scale": 0.205
@@ -39329,7 +39438,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 6.7,
-        "y": 500.2,
+        "y": 499.83,
         "rotation": 90,
         "confidence": 0.84,
         "scale": 0.169
@@ -39932,7 +40041,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 100.8,
         "rotation": 270,
         "confidence": 0.82,
@@ -39940,7 +40049,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 505.9,
+        "x": 505.59,
         "y": 115.5,
         "rotation": 90,
         "confidence": 0.84,
@@ -39948,7 +40057,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 505.9,
+        "x": 505.59,
         "y": 141.4,
         "rotation": 90,
         "confidence": 0.81,
@@ -39965,7 +40074,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 384.3,
-        "y": 249.9,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.83,
         "scale": 0.178
@@ -40284,14 +40393,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
         "x": 170,
-        "y": 13,
+        "y": 15.3,
         "rotation": 90,
         "confidence": 1,
         "scale": 0.18
       },
       {
         "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
-        "x": 497.4,
+        "x": 496.7,
         "y": 212.4,
         "rotation": 0,
         "confidence": 1,
@@ -40323,7 +40432,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Cell-Door-White",
-        "x": 10.5,
+        "x": 11.5,
         "y": 342,
         "rotation": 0,
         "confidence": 1,
@@ -40604,7 +40713,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 13.1,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.8,
         "scale": 0.178
@@ -40612,7 +40721,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 64.3,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.81,
         "scale": 0.178
@@ -40620,7 +40729,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 128.6,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.82,
         "scale": 0.178
@@ -40628,15 +40737,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 192.3,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.8,
         "scale": 0.178
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 243.5,
-        "y": 6.4,
+        "x": 243.18,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.79,
         "scale": 0.178
@@ -40965,7 +41074,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Cell-Door-White",
         "x": 470,
-        "y": 7.6,
+        "y": 11.5,
         "rotation": 90,
         "confidence": 1,
         "scale": 0.23
@@ -41143,7 +41252,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 249.9,
+        "x": 249.59,
         "y": 13.1,
         "rotation": 90,
         "confidence": 0.95,
@@ -41159,7 +41268,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 134.7,
         "rotation": 90,
         "confidence": 0.8,
@@ -41167,7 +41276,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Yellow",
-        "x": 6.4,
+        "x": 6.41,
         "y": 258.9,
         "rotation": 90,
         "confidence": 0.95,
@@ -41175,7 +41284,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 321.3,
         "rotation": 90,
         "confidence": 0.82,
@@ -41231,7 +41340,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
-        "x": 244.8,
+        "x": 244.5,
         "y": 90.4,
         "rotation": 0,
         "confidence": 1,
@@ -41972,7 +42081,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Door-Neutral",
         "x": 349.6,
-        "y": 376.6,
+        "y": 375.7,
         "rotation": 90,
         "confidence": 0.92,
         "scale": 0.166
@@ -41980,7 +42089,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 371.5,
-        "y": 381.1,
+        "y": 377.91,
         "rotation": 0,
         "confidence": 0.81,
         "scale": 0.169
@@ -42351,7 +42460,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 0,
+        "x": 6.41,
         "y": 274.1,
         "rotation": 90,
         "confidence": 0.6,
@@ -42360,7 +42469,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 110.7,
-        "y": 384,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.6,
         "scale": 0.178
@@ -42368,7 +42477,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 194.1,
-        "y": 384,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.6,
         "scale": 0.178
@@ -42376,7 +42485,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 275.2,
-        "y": 384,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.6,
         "scale": 0.178
@@ -43002,7 +43111,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Rotating-Security-Gate-Front",
-        "x": 237,
+        "x": 236.71,
         "y": 190.5,
         "rotation": 0,
         "confidence": 1,
@@ -43162,7 +43271,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 19.5,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.94,
         "scale": 0.178
@@ -43210,7 +43319,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 127.4,
-        "y": 249.9,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.83,
         "scale": 0.178
@@ -43218,7 +43327,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 255.7,
-        "y": 249.9,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.87,
         "scale": 0.178
@@ -43354,7 +43463,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "classic-base-Car-Police",
-        "x": 243.8,
+        "x": 243.29,
         "y": 192,
         "rotation": 90,
         "confidence": 0.9,
@@ -43394,7 +43503,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 249.9,
+        "x": 249.59,
         "y": 384.3,
         "rotation": 90,
         "confidence": 0.93,
@@ -43482,7 +43591,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.9,
+        "x": 249.59,
         "y": 128.3,
         "rotation": 90,
         "confidence": 0.82,
@@ -43499,7 +43608,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 62.1,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 180,
         "confidence": 0.84,
         "scale": 0.178
@@ -43507,7 +43616,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Yellow",
         "x": 148.2,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 180,
         "confidence": 0.88,
         "scale": 0.178
@@ -44269,7 +44378,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 184.6,
-        "y": 378.2,
+        "y": 377.91,
         "rotation": 180,
         "confidence": 0.79,
         "scale": 0.169
@@ -44396,7 +44505,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-toxic-city-mall-Barricade-Complete",
-        "x": 243.7,
+        "x": 243.18,
         "y": 169.3,
         "rotation": 0,
         "confidence": 1,
@@ -45235,7 +45344,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 192.3,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.93,
         "scale": 0.178
@@ -45314,23 +45423,23 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
-        "y": 12.5,
+        "x": 6.41,
+        "y": 12.82,
         "rotation": 270,
         "confidence": 0.76,
         "scale": 0.178
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
-        "y": 12.8,
+        "x": 249.59,
+        "y": 12.82,
         "rotation": 90,
         "confidence": 0.83,
         "scale": 0.178
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Green",
-        "x": 249.9,
+        "x": 249.59,
         "y": 126.7,
         "rotation": 90,
         "confidence": 0.85,
@@ -45338,7 +45447,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Yellow",
-        "x": 6.4,
+        "x": 6.41,
         "y": 128,
         "rotation": 270,
         "confidence": 0.92,
@@ -45347,15 +45456,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
         "x": 249.3,
-        "y": 243.5,
+        "y": 243.18,
         "rotation": 90,
         "confidence": 0.88,
         "scale": 0.178
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Violet",
-        "x": 12.8,
-        "y": 249.6,
+        "x": 12.82,
+        "y": 249.59,
         "rotation": 180,
         "confidence": 0.74,
         "scale": 0.178
@@ -45723,7 +45832,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 5.8,
+        "x": 6.09,
         "y": 256,
         "rotation": 270,
         "confidence": 0.77,
@@ -45993,7 +46102,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 150.1,
         "rotation": 90,
         "confidence": 0.81,
@@ -46001,7 +46110,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 192,
         "rotation": 270,
         "confidence": 0.87,
@@ -46009,7 +46118,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 252.8,
         "rotation": 90,
         "confidence": 0.78,
@@ -46018,7 +46127,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Yellow",
         "x": 147.8,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 180,
         "confidence": 0.86,
         "scale": 0.178
@@ -46474,7 +46583,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "classic-base-Car-Police",
-        "x": 243.8,
+        "x": 243.29,
         "y": 320.6,
         "rotation": 270,
         "confidence": 0.91,
@@ -46570,7 +46679,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 250.2,
+        "x": 249.91,
         "y": 269.1,
         "rotation": 270,
         "confidence": 0.8,
@@ -46619,7 +46728,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-toxic-city-mall-Rubble-Large",
         "x": 186,
-        "y": 360.6,
+        "y": 344.91,
         "rotation": 0,
         "confidence": 1,
         "scale": 0.135
@@ -46634,7 +46743,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Blue-Closed",
-        "x": 241.5,
+        "x": 240.7,
         "y": 212.3,
         "rotation": 0,
         "confidence": 1,
@@ -47037,7 +47146,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
-        "x": 14.5,
+        "x": 18.7,
         "y": 167.6,
         "rotation": 0,
         "confidence": 1,
@@ -47538,7 +47647,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 384,
+        "x": 377.59,
         "y": 13.1,
         "rotation": 90,
         "confidence": 0.6,
@@ -47570,8 +47679,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 384,
-        "y": 243.5,
+        "x": 377.59,
+        "y": 243.18,
         "rotation": 90,
         "confidence": 0.6,
         "scale": 0.178
@@ -48735,7 +48844,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-4",
-        "x": 6.1,
+        "x": 6.41,
         "y": 67.2,
         "rotation": 0,
         "confidence": 0.92,
@@ -48743,7 +48852,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-3",
-        "x": 6.1,
+        "x": 6.41,
         "y": 105.6,
         "rotation": 0,
         "confidence": 0.94,
@@ -48760,7 +48869,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-1",
         "x": 144,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.94,
         "scale": 0.178
@@ -48816,14 +48925,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 320.3,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 0,
         "confidence": 0.77,
         "scale": 0.178
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 86.1,
         "rotation": 270,
         "confidence": 0.83,
@@ -49267,7 +49376,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "tokens": [
       {
         "tokenName": "classic-prison-outbreak-Car-Hippiemobile",
-        "x": 243.8,
+        "x": 243.29,
         "y": 62.1,
         "rotation": 270,
         "confidence": 0.88,
@@ -49323,7 +49432,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 250.2,
+        "x": 249.91,
         "y": 256.3,
         "rotation": 90,
         "confidence": 0.84,
@@ -49459,7 +49568,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Rotating-Security-Gate-Front",
-        "x": 19,
+        "x": 19.29,
         "y": 146,
         "rotation": 0,
         "confidence": 1,
@@ -50278,7 +50387,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 249.6,
+        "x": 249.59,
         "y": 189.8,
         "rotation": 90,
         "confidence": 0.84,
@@ -51095,14 +51204,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 148.5,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 180,
         "confidence": 0.79,
         "scale": 0.178
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Green",
-        "x": 249.6,
+        "x": 249.59,
         "y": 62.7,
         "rotation": 270,
         "confidence": 0.77,
@@ -51118,7 +51227,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-White",
-        "x": 249.9,
+        "x": 249.59,
         "y": 258.2,
         "rotation": 270,
         "confidence": 0.89,
@@ -51126,7 +51235,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.9,
+        "x": 249.59,
         "y": 448.3,
         "rotation": 270,
         "confidence": 0.79,
@@ -51135,7 +51244,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
         "x": 192,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 0,
         "confidence": 0.87,
         "scale": 0.178
@@ -51510,7 +51619,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
         "x": 255.4,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 180,
         "confidence": 0.86,
         "scale": 0.178
@@ -51525,7 +51634,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 129,
         "rotation": 90,
         "confidence": 0.8,
@@ -51934,7 +52043,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.9,
+        "x": 249.59,
         "y": 127.4,
         "rotation": 270,
         "confidence": 0.79,
@@ -51942,7 +52051,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Green",
-        "x": 249.9,
+        "x": 249.59,
         "y": 382.1,
         "rotation": 270,
         "confidence": 1,
@@ -51950,7 +52059,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 384,
         "rotation": 90,
         "confidence": 0.78,
@@ -52311,7 +52420,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.1,
+        "x": 6.41,
         "y": 198.1,
         "rotation": 90,
         "confidence": 0.79,
@@ -52518,7 +52627,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 13.8,
-        "y": 256,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.9,
         "scale": 0.178
@@ -52582,7 +52691,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 252.2,
-        "y": 256,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.8,
         "scale": 0.178
@@ -53160,7 +53269,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 377.6,
+        "x": 377.59,
         "y": 257.3,
         "rotation": 90,
         "confidence": 0.79,
@@ -53169,7 +53278,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 255.7,
-        "y": 378.2,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.77,
         "scale": 0.178
@@ -53427,7 +53536,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 130.2,
         "rotation": 90,
         "confidence": 0.77,
@@ -53436,7 +53545,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 127.4,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.78,
         "scale": 0.178
@@ -53861,7 +53970,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 249.6,
+        "x": 249.59,
         "y": 161,
         "rotation": 90,
         "confidence": 0.85,
@@ -53878,7 +53987,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 236.8,
-        "y": 377.6,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.77,
         "scale": 0.178
@@ -54484,7 +54593,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 378.2,
+        "x": 377.91,
         "y": 256.3,
         "rotation": 90,
         "confidence": 0.83,
@@ -54823,7 +54932,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-6",
         "x": 107.5,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 0,
         "confidence": 0.89,
         "scale": 0.178
@@ -54831,7 +54940,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-rue-morgue-Spawn-Locator-5",
         "x": 146.9,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 0,
         "confidence": 0.9,
         "scale": 0.178
@@ -54846,7 +54955,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.6,
+        "x": 249.59,
         "y": 256.6,
         "rotation": 90,
         "confidence": 0.79,
@@ -54854,7 +54963,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 249.6,
+        "x": 249.59,
         "y": 384,
         "rotation": 90,
         "confidence": 0.86,
@@ -54871,7 +54980,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 13.1,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 180,
         "confidence": 0.78,
         "scale": 0.178
@@ -54879,7 +54988,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 126.7,
-        "y": 505.6,
+        "y": 505.59,
         "rotation": 180,
         "confidence": 0.8,
         "scale": 0.178
@@ -55143,7 +55252,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 250.2,
+        "x": 249.91,
         "y": 64,
         "rotation": 270,
         "confidence": 0.81,
@@ -55159,7 +55268,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 250.2,
+        "x": 249.91,
         "y": 128,
         "rotation": 270,
         "confidence": 0.81,
@@ -55666,7 +55775,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.8,
+        "x": 249.77,
         "y": 125.8,
         "rotation": 270,
         "confidence": 0.81,
@@ -55830,7 +55939,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 12.8,
+        "x": 12.82,
         "y": 249.3,
         "rotation": 0,
         "confidence": 0.92,
@@ -55911,7 +56020,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-extras-Starting-Area",
         "x": 12.2,
-        "y": 9.4,
+        "y": 10.13,
         "rotation": 0,
         "confidence": 0.79,
         "scale": 0.135
@@ -56143,7 +56252,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 372.5,
+        "x": 371.18,
         "y": 7.4,
         "rotation": 0,
         "confidence": 0.91,
@@ -56192,14 +56301,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 188.8,
-        "y": 5.8,
+        "y": 6.41,
         "rotation": 180,
         "confidence": 0.77,
         "scale": 0.178
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 378.9,
+        "x": 377.59,
         "y": 127.7,
         "rotation": 270,
         "confidence": 0.77,
@@ -56207,7 +56316,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 130.9,
         "rotation": 90,
         "confidence": 0.76,
@@ -56215,7 +56324,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.4,
+        "x": 6.41,
         "y": 257.3,
         "rotation": 90,
         "confidence": 0.75,
@@ -56223,7 +56332,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 378.9,
+        "x": 377.59,
         "y": 257.6,
         "rotation": 270,
         "confidence": 0.78,
@@ -56392,7 +56501,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 251.2,
+        "x": 250.88,
         "y": 128,
         "rotation": 270,
         "confidence": 0.92,
@@ -56400,7 +56509,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 5.1,
+        "x": 5.12,
         "y": 128.3,
         "rotation": 90,
         "confidence": 0.88,
@@ -56770,7 +56879,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 129.1,
-        "y": 378.9,
+        "y": 377.98,
         "rotation": 0,
         "confidence": 0.78,
         "scale": 0.167
@@ -56834,7 +56943,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 64.2,
-        "y": 380.8,
+        "y": 377.98,
         "rotation": 0,
         "confidence": 0.77,
         "scale": 0.167
@@ -56842,7 +56951,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 191.8,
-        "y": 380.8,
+        "y": 377.98,
         "rotation": 0,
         "confidence": 0.77,
         "scale": 0.167
@@ -57507,7 +57616,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 378.1,
+        "x": 377.77,
         "y": 125.8,
         "rotation": 270,
         "confidence": 0.8,
@@ -57649,7 +57758,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Exit",
-        "x": 249.9,
+        "x": 249.59,
         "y": 126.1,
         "rotation": 270,
         "confidence": 0.87,
@@ -58035,14 +58144,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Green",
         "x": 385.3,
-        "y": 377.9,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 1,
         "scale": 0.178
       },
       {
         "tokenName": "classic-extras-Starting-Area",
-        "x": 501.8,
+        "x": 501.74,
         "y": 373.3,
         "rotation": 0,
         "confidence": 0.8,
@@ -58622,7 +58731,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 249.9,
+        "x": 249.59,
         "y": 127.7,
         "rotation": 270,
         "confidence": 0.77,
@@ -58630,7 +58739,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 6.1,
+        "x": 6.41,
         "y": 129,
         "rotation": 90,
         "confidence": 0.76,
@@ -58843,7 +58952,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Exit",
         "x": 63.7,
-        "y": 379.2,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.92,
         "scale": 0.178
@@ -58923,7 +59032,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 127.7,
-        "y": 380.5,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.81,
         "scale": 0.178
@@ -59180,7 +59289,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Blue",
-        "x": 377.6,
+        "x": 377.59,
         "y": 127.4,
         "rotation": 270,
         "confidence": 0.81,
@@ -59197,7 +59306,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 255,
-        "y": 249.6,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.78,
         "scale": 0.178
@@ -59205,7 +59314,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-extras-Starting-Area",
         "x": 109.4,
-        "y": 9.8,
+        "y": 10.13,
         "rotation": 0,
         "confidence": 0.83,
         "scale": 0.135
@@ -59512,7 +59621,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-base-Spawn-Point-Red",
-        "x": 505.6,
+        "x": 505.59,
         "y": 240,
         "rotation": 270,
         "confidence": 0.79,
@@ -59521,7 +59630,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 64.6,
-        "y": 249.9,
+        "y": 249.59,
         "rotation": 0,
         "confidence": 0.8,
         "scale": 0.178
@@ -59847,7 +59956,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Car-Police",
         "x": 128,
-        "y": 375,
+        "y": 371.29,
         "rotation": 0,
         "confidence": 0.91,
         "scale": 0.205
@@ -60095,7 +60204,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 386.2,
-        "y": 382.1,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.79,
         "scale": 0.178
@@ -60619,7 +60728,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Yellow",
         "x": 365.8,
-        "y": 6.4,
+        "y": 6.41,
         "rotation": 180,
         "confidence": 0.84,
         "scale": 0.178
@@ -60642,7 +60751,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "tokenName": "classic-prison-outbreak-Spawn-Point-Yellow",
-        "x": 505.9,
+        "x": 505.59,
         "y": 64,
         "rotation": 270,
         "confidence": 0.85,
@@ -60667,7 +60776,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "tokenName": "classic-base-Spawn-Point-Red",
         "x": 19.8,
-        "y": 378.6,
+        "y": 377.59,
         "rotation": 0,
         "confidence": 0.8,
         "scale": 0.178

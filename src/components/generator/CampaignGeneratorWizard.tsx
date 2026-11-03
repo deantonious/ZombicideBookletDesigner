@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
-import { TILE_NAMES, tileExpansion, tileImageUrl } from '../../data/assetManifest';
+import { TILE_NAMES, tileExpansion, tileImageUrl, useTileColourMode } from '../../data/assetManifest';
 import { EXPANSION_TABS } from '../map/useGameSelector';
 import type { LibraryMission, LibrarySource } from '../../data/missionLibrary/types';
 import { loadMissionLibrary } from '../../data/missionLibrary/loadLibrary';
@@ -97,6 +97,7 @@ function cycle(include: string[], exclude: string[], item: string): [string[], s
 
 export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
+  const tileColourMode = useTileColourMode();
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
   const appendMissions = useCampaignStore((s) => s.appendMissions);
   const existingCount = useCampaignStore((s) => s.campaign.missions.length);
@@ -362,7 +363,7 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
                 <h3>{t('generator.collection.tiles')}</h3>
                 <p className="gen-help">{t('generator.collection.tilesHelp')}</p>
                 <div className="gen-tile-preview" aria-hidden="true">
-                  {hoverTile ? <img src={tileImageUrl(hoverTile)} alt="" /> : t('generator.collection.hoverHint')}
+                  {hoverTile ? <img src={tileImageUrl(hoverTile, tileColourMode)} alt="" /> : t('generator.collection.hoverHint')}
                 </div>
                 <div className="gen-chips">
                   {ownedTiles.map((n) => {

@@ -59,3 +59,5 @@ and sector with no undo. `ConfirmModal` renders after `MapEditModal` in
 `AppShell` (same `.modal-overlay` z-index), so later DOM order is what
 stacks the confirm on top of the open map editor.
 
+
+Note: App Settings is no longer a modal. It is a collapsible sidebar section (`AppSettingsPanel.tsx`); all sidebar sections use `CollapsibleSection.tsx` (state in localStorage `zc-sidebar-collapsed`, App Settings collapsed by default; collapsed bodies stay mounted with `hidden`).

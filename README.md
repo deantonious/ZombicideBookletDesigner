@@ -13,11 +13,9 @@ or moving between devices.
 ## Layout
 
 The booklet preview is always visible as the main view. The top of the left
-sidebar shows the app version (click for the changelog), a Settings button
-(currently just a preference for how the "Material needed" list groups
-tiles — by game, or by game with expansions nested underneath), a License
+sidebar shows the app version (click for the changelog), a License
 button (the tool's non-commercial/fan-made disclaimer — this project doesn't
-own the Zombicide artwork it uses), and an autosave notice; below that are
+own the Zombicide artwork it uses), and an autosave notice; below that are collapsible sections (state remembered in the browser; App Settings starts collapsed, holding material grouping, sector grid, tile colours, ribbon side and optional booklet page numbers). Sections:
 campaign-level settings (title, game
 edition, ribbon title, ribbon edition, page size; the ribbon side - right, left or alternating - is in the app settings), the optional cover page
 settings, the mission list, and the toolbar actions (Print, Load Example,
@@ -28,6 +26,7 @@ every action button in a footer at the bottom:
 - **Mission modal** (click a mission row, or "Add Mission") — name,
   difficulty/survivors/duration, description, then objectives and special
   rules side by side in two columns.
+- **Tile colours** (App Settings section) — Faded (the printed-mission-map look, default) or Vivid (restored contrast and colour). Applies to the editor, booklet, print and thumbnails; Squid Game / Army of the Dead tiles, which ship in full colour, are faded to match in Faded mode.
 - **Additional maps** — a mission can have more than one map (separate boards played at the same time, like the official "A New Dawn - Part IV"). Tabs above the map editor add (+), rename (double-click), reorder (drag) and delete maps; each extra map prints on its own page with its own legend. For a building with several storeys, draw two zones with one tile of gap on a single map.
 - **Big maps get their own page** — when a mission's map would print too small beside the text, it moves to a second page (title + the map as large as fits, with its legend). A "Map page" selector in the map modal's footer overrides it (Auto / Own page / Same page).
 - **Map modal** (🗺 button on a mission row, or click a mission's map
@@ -159,9 +158,9 @@ anywhere without rebuilding.
   plus a couple of small standalone stores for app-wide UI state that
   isn't tied to any one campaign: `dialogStore.ts` (in-app confirm/alert
   dialogs, replacing `window.confirm`/`alert`) and `appSettingsStore.ts`
-  (persisted app preferences, e.g. the Settings dialog's grouping mode)
+  (persisted app preferences, e.g. the App Settings sidebar section's grouping mode)
 - `src/components/layout/` — the app shell chrome: `AppShell`, `Toolbar`,
-  `ChangelogModal`, `AppSettingsModal`, `ConfirmModal`, `LanguageSelect`
+  `ChangelogModal`, `AppSettingsPanel`, `CollapsibleSection`, `ConfirmModal`, `LanguageSelect`
 - `src/components/map/` — the Fabric.js-based tile/token map editor
   (`MapEditor`, `useFabricCanvas`, `TilePicker`, `GameSelectorRow` (the
   game-line picker above `TilePicker`), `tileDiagram.ts`)

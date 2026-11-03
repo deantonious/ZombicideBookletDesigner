@@ -444,6 +444,26 @@
     left: 16pt;
 }
 
+/* Optional page number (App Settings > Page numbers): hangs just below the
+   ribbon's bottom end (the strip is 100px short of the page bottom, see
+   .side-strip top/height), centred on the ribbon's width. */
+.side-strip .page-number {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin-top: 6pt;
+    text-align: center;
+    color: #000;
+    font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
+    font-weight: 900;
+    font-stretch: condensed;
+    font-size: 29pt;
+    z-index: 2; /* above placed blood stains/artwork (z-index 1) */
+    line-height: 1;
+    white-space: nowrap;
+}
+
 .side-strip .strip-title {
     /* MISSIONS / the bullet / the edition text are three different
        font-sizes and weights on one line, so the line box's true height

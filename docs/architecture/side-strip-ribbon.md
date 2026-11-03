@@ -94,8 +94,8 @@ Two things this same field now drives, both documented in
 
 ## Ribbon side (`Campaign.ribbonSide`)
 
-`Campaign.ribbonSide?: 'alternate' | 'right' | 'left'` (types.ts `RibbonSide`). Edited in the **App Settings modal**
-(`AppSettingsModal.tsx`, select "Side ribbon position", id `app-settings-ribbon-side`, en/es/fr `appSettings.ribbonSide*`),
+`Campaign.ribbonSide?: 'alternate' | 'right' | 'left'` (types.ts `RibbonSide`). Edited in the **App Settings sidebar section**
+(`AppSettingsPanel.tsx`, select "Side ribbon position", id `app-settings-ribbon-side`, en/es/fr `appSettings.ribbonSide*`),
 not the sidebar form: the select reads/writes the CURRENT campaign through `updateCampaignMeta({ ribbonSide })`, so it is
 exported with the campaign (unlike the other app settings, which are global and not campaign data).
 
@@ -128,3 +128,24 @@ and not mirrored: clamp-on-read puts them inside the mirrored box on the flipped
 Blood stains and artwork keep their stored coordinates and may sit under the ribbon on a flipped page; that is not
 prevented. Print: each page is independent (`break-after: page`), the class/CSS is the same under `@media print`.
 Verified in a browser for left / right / alternate (cover + 3 missions, and a 4-sheet flowed mission with `page.pdf()`).
+
+## Page numbers (`appSettingsStore.pageNumbers`)
+
+Optional, global app setting (default off, persisted with the other app settings, toggle switch (the shared `.toggle-switch` markup, `role="switch"`) in `AppSettingsPanel`,
+`appSettings.pageNumbers` en/es/fr). Every `SideStrip` call site now also gets `pageIndex` (the same 0-based booklet index
+used for `ribbonOnLeft`: `firstPageIndex`, `+ k` for continuation pages, `+ textPages` for the own-page map,
+`+ textPages + (ownPage ? 1 : 0) + i` for extra maps - `ExtraMapPage` takes it as a prop). `SideStrip` reads the setting
+itself and, when on, renders `<div class="page-number">{pageIndex + 1}</div>` inside the strip; off = no extra DOM. The cover
+counts as page 1 when enabled (it has no ribbon, so no number). `bookletPageNumbers` (`ribbonSide.ts`) is the pure,
+unit-tested statement of the sequence (consecutive, no gaps/duplicates).
+
+Placement: `.side-strip` is `top: -100px; height: 100%`, so its ragged end is always 100px above the page bottom - that
+free band is where the number lives. `.page-number` is `position: absolute; top: 100%` of the strip (so it follows the
+ribbon on left or right pages), full strip width, centred, Interstate 900 condensed, black, `z-index: 2` (above
+placed blood stains/artwork). The same CSS applies on screen and in `@media print` (verified with print emulation). It
+sits in the margin column, never over page content.
+
+Size rule (matches the user's reference): the ribbon is 46pt (~61px) wide; digit cap height ~= 0.6x that width and the
+gap below the ribbon's ragged end ~= 0.4x. Interstate 900 condensed has ~0.72 cap-height, so `font-size: 29pt` (~27.6pt
+caps) with `margin-top: 6pt` (line-height 1 adds the rest of the gap). Measured in the browser: cap/ribbon = 0.60, gap
+0.36; two digits ("11") span ~half the ribbon width, so they fit comfortably. Rescale font-size if the ribbon width changes. Not browser-verified on a flowed continuation page (same code path).

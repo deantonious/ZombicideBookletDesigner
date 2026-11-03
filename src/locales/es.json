@@ -15,6 +15,7 @@
   "sidebar": {
     "title": "Constructor de Campañas Zombicide",
     "autosaveNotice": "Los cambios se guardan automáticamente en este navegador",
+    "actionsTitle": "Acciones",
     "footer": "Creado con <3 por deantonious",
     "language": "Idioma"
   },
@@ -151,16 +152,20 @@
   },
   "appSettings": {
     "title": "Configuración de la Aplicación",
-    "button": "Configuración",
     "materialsGrouping": "Agrupación de Material Necesario",
     "materialsGroupingExpansion": "Por juego y expansión",
     "materialsGroupingGame": "Solo por juego",
     "sectorGridDivisions": "Cuadrícula de pintura de sectores (celdas por lado de loseta)",
+    "tileColours": "Colores de las losetas",
+    "tileColoursFaded": "Desvaído (aspecto impreso)",
+    "tileColoursVivid": "Vivo (color restaurado)",
+    "tileColoursTooltip": "Vivo muestra las losetas con contraste y color restaurados. Se aplica al editor, al cuadernillo y a la impresión.",
     "ribbonSide": "Posición de la cinta lateral",
     "ribbonSideAlternate": "Alternar (como un libro impreso)",
     "ribbonSideRight": "Derecha",
     "ribbonSideLeft": "Izquierda",
-    "ribbonSideTooltip": "Dónde está la cinta amarilla vertical en cada página de esta campaña"
+    "ribbonSideTooltip": "Dónde está la cinta amarilla vertical en cada página de esta campaña",
+    "pageNumbers": "Números de página"
   },
   "maps": {
     "tabsLabel": "Mapas de la misión",

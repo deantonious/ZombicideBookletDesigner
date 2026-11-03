@@ -15,6 +15,7 @@
   "sidebar": {
     "title": "Créateur de Campagnes Zombicide",
     "autosaveNotice": "Les modifications sont enregistrées automatiquement dans ce navigateur",
+    "actionsTitle": "Actions",
     "footer": "Créé avec <3 par deantonious",
     "language": "Langue"
   },
@@ -151,16 +152,20 @@
   },
   "appSettings": {
     "title": "Paramètres de l'application",
-    "button": "Paramètres",
     "materialsGrouping": "Regroupement du matériel nécessaire",
     "materialsGroupingExpansion": "Par jeu et extension",
     "materialsGroupingGame": "Par jeu uniquement",
     "sectorGridDivisions": "Grille de peinture des secteurs (cases par côté de tuile)",
+    "tileColours": "Couleurs des tuiles",
+    "tileColoursFaded": "Délavé (aspect imprimé)",
+    "tileColoursVivid": "Vif (couleurs restaurées)",
+    "tileColoursTooltip": "Vif affiche les tuiles avec contraste et couleurs restaurés. S'applique à l'éditeur, au livret et à l'impression.",
     "ribbonSide": "Position du ruban latéral",
     "ribbonSideAlternate": "Alterner (comme un livre imprimé)",
     "ribbonSideRight": "Droite",
     "ribbonSideLeft": "Gauche",
-    "ribbonSideTooltip": "Où se trouve le ruban jaune vertical sur chaque page de cette campagne"
+    "ribbonSideTooltip": "Où se trouve le ruban jaune vertical sur chaque page de cette campagne",
+    "pageNumbers": "Numéros de page"
   },
   "maps": {
     "tabsLabel": "Cartes de la mission",

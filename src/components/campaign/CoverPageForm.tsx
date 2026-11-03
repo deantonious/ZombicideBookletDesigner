@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { CollapsibleSection } from '../layout/CollapsibleSection';
 import { useCampaignStore } from '../../store/campaignStore';
 import { createCoverPage } from '../../data/factories';
 import { readFileAsDataUrl } from '../../utils/readFileAsDataUrl';
@@ -19,9 +20,10 @@ export function CoverPageForm() {
   }
 
   return (
-    <div>
-      <div className="section-title-row">
-        <span className="section-title">{t('cover.title')}</span>
+    <CollapsibleSection
+      id="cover"
+      title={t('cover.title')}
+      actions={
         <label className="toggle-switch" title={t('cover.includeTooltip')}>
           <input
             type="checkbox"
@@ -30,7 +32,8 @@ export function CoverPageForm() {
           />
           <span className="toggle-switch-track" />
         </label>
-      </div>
+      }
+    >
 
       <div className="input-group">
         <label htmlFor="cover-caption">{t('cover.caption')}</label>
@@ -79,6 +82,6 @@ export function CoverPageForm() {
           />
         </div>
       </div>
-    </div>
+    </CollapsibleSection>
   );
 }

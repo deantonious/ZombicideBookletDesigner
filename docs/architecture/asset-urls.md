@@ -60,3 +60,5 @@ asset is referenced:
   (see the bullet above) and are correct as-is - only the JS-built values
   needed this fix.
 
+- `tileImageUrl(name, mode?)` now picks between `images/tiles/<n>.png`, `images/tiles-vivid/<n>.webp` and `images/tiles-faded/<n>.webp` by the
+  "Tile colours" setting, still via `assetUrl()`; see `multi-game-tile-catalog.md` ("Tile colour variants").

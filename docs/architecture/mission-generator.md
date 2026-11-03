@@ -474,6 +474,28 @@ wm-05, wm-20, kvm-08), so no `scale` is set. `overrides.json` may carry `tokens`
 toggle `libraryTokens` is default ON, persisted in settings - old saved settings get the default; Preview rows of curated
 missions with tokens show a "partial tokens" hint).
 
+### Token clamping and the dd-04 mall map
+
+**Token clamping (final pass of `build-library.mjs`, `clampTokens`).** After every token source (detector, vision, `tokensAdd`, Classic fixes, reviews) and the
+extra-map split, each map-ready mission's tokens are checked per map (main + every `extraMaps` entry, local coordinates). Footprint
+(`scripts/missions/token-footprint.mjs`, mirrors `useFabricCanvas.ts` and `MapDiagramView.tsx`): the art's natural PNG size (header of the file in
+`public/images/{tokens,objectives,survivors,zombies}`) x `token.scale ?? defaultTokenScale(name)` (assetManifest.ts overrides / generated scale / Car 0.35 /
+Zombie 0.55 / 0.7, re-read by regex because plain Node cannot import the TS), centred on x/y, rotated clockwise, so the half extents are the rotated AABB
+`(w|cos|+h|sin|)/2`, `(w|sin|+h|cos|)/2`; library world = 128 per tile. The footprint must lie inside the bounding box of the map's tiles AND the centre
+must be on a tile (L shapes / holes: the nearest covered cell, clamped to the allowed range, is used). A token that sticks out is shifted by the minimum
+amount; tokens already inside are untouched. Every move is a line in review.md "Token clamping". First run: 450 tokens moved, max 50.7 px (classic-a49's
+Observation Tower / Extra Zone, which the detector placed outside the left edge), the rest 0.1-16 px; no systematic offset (overflow on all four sides in every
+source - printed spawns/exits are centred on a board edge, so about half of them hang a few px over). Spawns on a board edge now sit exactly flush. A re-run
+reports zero overflow; if you change the detector or add fixes, the pass keeps the guarantee. `librarySelector.test.ts`'s detection round-trip allows 6 px for this.
+
+**dd-04 "A Shopping Experience" is map-ready.** `aliasTileName` (build-library.mjs) maps the printed Toxic City Mall codes `1M`..`8M` of 2E-box missions to the catalog
+names `classic-toxic-city-mall-<n>M` (used for the raw tiles and for the "Tiles needed" comparison); the mission then lists materials `base` + `classic-toxic-city-mall`. The
+transcription (`fanmade-32`) had the mall row in numeric order with no rotation; the printed map has 1M r270, 3M r270, 4M r270, 2M r0 left to right
+(`overrides.json` `dd-04.tileFixes`, which rename 2M/3M/4M and set rotations; checked by rendering the tiles next to the sheet). Mall tiles are square like every other tile
+(550 px art), no geometry change was needed. Tokens (no map picture was extracted, so no detector file) are hand-placed in `overrides.json` `dd-04.tokens`: start zone, exit,
+5 spawns, 2 objectives + 2 crates (the legend says 8 + 8 but only these are drawn). Mall tiles have no zone/annotation data, so the generator tests exclude any mission with
+`classic-` tiles (`connections`, `annotationJoins`, `edgeBuildingRule`, `mapGenerator`, `shapes`).
+
 **Community missions had no tokens (fixed)**: the converter and the wizard were fine - the *data* was missing. `detect-tokens.py`
 only runs on `raw/<id>.json` records that have `tiles` + `mapFile` (a cropped `work/<id>/map.png`), and only wm-* / kvm-*
 had one. The 12 community missions rebuilt from the fan-made transcriptions (`dd-01..03`, `kvmgn-2a..2c`, `kvmgn-3a..3f`:
@@ -488,7 +510,7 @@ coordinate shift; `detect-rotation.py` now also accepts `kvmgn-*` and agreed wit
 `ZCB_FAMILY_CAP` (default 20): the number of stage-1 candidates kept per token family before the expensive full-resolution
 pass. The faded DD maps lost half their doors at 20 (junk hits outranked the real, washed-out doors in the top 20), so the
 community runs use 80; the committed wm/kvm detections were produced at 20 and left alone. Still without tokens: kvm-09 /
-dd-04 / wm-09 style `mapReady: false` missions (text-only, no placeable map). Tests: `librarySelector.test.ts`
+kvm-09 / wm-09 style `mapReady: false` missions (text-only, no placeable map). Tests: `librarySelector.test.ts`
 ("community library missions carry tokens") fails if any map-ready kvm/kvmgn/dd mission loses its tokens.
 
 **Tile annotations**: faces with *approved* polygon annotations (`tile-annotations.md`) override the 3x3 data in
@@ -745,7 +767,7 @@ the map-ready checks, used after `tile-correlate.py`/overlay verification) and `
 writes work/geometry.json for the overlay tools; `extract-wm09-map.py`, `extract-kvm17-floors.py` crop the missing maps. Library tokens
 now also include `Zombie-*` markers and `Surprise Spawns`.
 
-Outcome: only kvm-09 (F tiles) and dd-04 (Mall 1M-4M, classic-only art) stay text-only. wm-17
+Outcome: only kvm-09 (F tiles) stays text-only (dd-04 became map-ready later, see "Token clamping and the dd-04 mall map"). wm-17
 (3R was really 4V r0), wm-18, wm-32, wm-45, wm-46, wm-52, kvm-07 (AI-verified, user-approved) and kvm-17 (3 boards, floors 2-3 as
 `extraMaps`) are now map-ready. `missionLibrary.tokens.test.ts` asserts start + spawn and coloured objectives per map-ready mission
 (documented art-only exception lists). Caveats: zombie-marker types guessed from ring colour (noted per file); wm-46's open-field joins

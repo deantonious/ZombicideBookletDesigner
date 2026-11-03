@@ -38,6 +38,7 @@ export function ExtraMapPage({
   ribbonEdition,
   campaignGame,
   ribbonLeft = false,
+  pageIndex,
   onEditMap,
 }: {
   mission: Mission;
@@ -48,6 +49,8 @@ export function ExtraMapPage({
   campaignGame: string;
   /** Alternating ribbon: this sheet has its ribbon on the left. */
   ribbonLeft?: boolean;
+  /** 0-based booklet position, for the optional page number under the ribbon. */
+  pageIndex?: number;
   onEditMap: (missionId: string, mapId?: string | null) => void;
 }) {
   const { t } = useTranslation();
@@ -168,7 +171,7 @@ export function ExtraMapPage({
         {dropZoneOverlay}
         <MapLegendBlock {...blockProps} placement="free" />
         <FreeLegend layout={layout} hasLegend={hasLegend} map={map} legendEditHandles={legendEditHandles} />
-        <SideStrip docType={docType} edition={ribbonEdition} left={ribbonLeft} />
+        <SideStrip docType={docType} edition={ribbonEdition} left={ribbonLeft} pageIndex={pageIndex} />
       </Page>
     </div>
   );

@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { CollapsibleSection } from './CollapsibleSection';
 import { useCampaignStore } from '../../store/campaignStore';
 import { downloadCampaignJson, readCampaignFromFile, CampaignImportError } from '../../store/importExport';
 import { createExampleCampaign } from '../../data/exampleCampaign';
@@ -73,6 +74,7 @@ export function Toolbar({ onOpenGenerator, onOpenLibrary }: { onOpenGenerator: (
   }
 
   return (
+    <CollapsibleSection id="actions" title={t('sidebar.actionsTitle')}>
     <div className="sidebar-actions">
       <button type="button" className="btn" onClick={onOpenGenerator}>
         {t('generator.button')}
@@ -111,5 +113,6 @@ export function Toolbar({ onOpenGenerator, onOpenLibrary }: { onOpenGenerator: (
         }}
       />
     </div>
+    </CollapsibleSection>
   );
 }

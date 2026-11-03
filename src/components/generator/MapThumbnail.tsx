@@ -1,5 +1,6 @@
 import { memo, useEffect, useMemo, useRef } from 'react';
-import { tileImageUrl, tokenImageUrl } from '../../data/assetManifest';
+import { tileImageUrl, tokenImageUrl, useTileColourMode } from '../../data/assetManifest';
+import type { TileColourMode } from '../../store/appSettingsStore';
 import type { MapState } from '../../data/types';
 import { buildThumbnailOps, type ThumbnailOps } from './thumbnailOps';
 
@@ -19,9 +20,9 @@ function loadImage(url: string): Promise<HTMLImageElement | null> {
   return p;
 }
 
-async function draw(canvas: HTMLCanvasElement, ops: ThumbnailOps, isCancelled: () => boolean) {
+async function draw(canvas: HTMLCanvasElement, ops: ThumbnailOps, tileColourMode: TileColourMode, isCancelled: () => boolean) {
   const [tileImgs, tokenImgs] = await Promise.all([
-    Promise.all(ops.tiles.map((t) => loadImage(tileImageUrl(t.tileName)))),
+    Promise.all(ops.tiles.map((t) => loadImage(tileImageUrl(t.tileName, tileColourMode)))),
     Promise.all(ops.tokens.map((t) => loadImage(tokenImageUrl(t.tokenName)))),
   ]);
   const ctx = canvas.getContext('2d');
@@ -69,6 +70,7 @@ interface Props {
  */
 export const MapThumbnail = memo(function MapThumbnail({ map, size, label, placeholder, className }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const tileColourMode = useTileColourMode();
   const ops = useMemo(() => buildThumbnailOps(map), [map]);
   const dpr = typeof window === 'undefined' ? 1 : Math.min(2, window.devicePixelRatio || 1);
   const dims = ops ? { w: Math.round((size * ops.width) / Math.max(ops.width, ops.height)), h: Math.round((size * ops.height) / Math.max(ops.width, ops.height)) } : null;
@@ -77,7 +79,7 @@ export const MapThumbnail = memo(function MapThumbnail({ map, size, label, place
     const canvas = ref.current;
     if (!canvas || !ops) return;
     let cancelled = false;
-    const run = () => void draw(canvas, ops, () => cancelled);
+    const run = () => void draw(canvas, ops, tileColourMode, () => cancelled);
     if (typeof IntersectionObserver === 'undefined') {
       run();
       return () => {
@@ -95,7 +97,7 @@ export const MapThumbnail = memo(function MapThumbnail({ map, size, label, place
       cancelled = true;
       io.disconnect();
     };
-  }, [ops, dims?.w, dims?.h]);
+  }, [ops, tileColourMode, dims?.w, dims?.h]);
 
   if (!ops || !dims) {
     return (

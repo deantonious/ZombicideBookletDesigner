@@ -4,6 +4,7 @@ import {
   TOKEN_CATEGORIES,
   TOKEN_EXPANSIONS,
   tileImageUrl,
+  useTileColourMode,
   tokenImageUrl,
   tileExpansion,
   defaultTokenScale,
@@ -110,6 +111,7 @@ export function TilePicker({
   onExpansionChange: (expansion: string) => void;
 }) {
   const { t } = useTranslation();
+  const tileColourMode = useTileColourMode();
 
   const expansionTabs =
     activeGame === 'zombicide2e' ? EXPANSION_TABS : GAMES.find((g) => g.id === activeGame)!.expansions;
@@ -178,7 +180,7 @@ export function TilePicker({
                     <img
                       key={tileName}
                       className="selectable-tile"
-                      src={tileImageUrl(tileName)}
+                      src={tileImageUrl(tileName, tileColourMode)}
                       alt={tileDisplayCode(tileName)}
                       title={tileDisplayCode(tileName)}
                       draggable

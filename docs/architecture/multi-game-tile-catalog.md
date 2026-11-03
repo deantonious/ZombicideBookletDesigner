@@ -155,3 +155,26 @@ consumers need them) but `LIBRARY_ONLY_TILES` keeps them out of the procedural g
 candidate table). No `tileDoors`/annotation (`tile-annotations.md`) data and no `TILE_METADATA` road edges (all indoor/
 courtyard, `[]`). Tests that apply the street/building join rule to every map-ready library mission skip missions
 using these faces (indoor-to-indoor joins are outside that rule). The wizard's tile chips list only generator-eligible tiles.
+
+## Tile colour variants ("Tile colours" app setting)
+
+`appSettingsStore.tileColourMode` ('faded' default | 'vivid', persisted in `zc-app-settings`, control in `AppSettingsPanel`).
+`tileImageUrl(name, mode = store value)` (`assetManifest.ts`, still through `assetUrl()`) resolves:
+faded mode -> `VIVID_ORIGINAL_TILES.has(n) ? tiles-faded/<n>.webp : tiles/<n>.png`; vivid mode -> `VIVID_ORIGINAL_TILES.has(n) ? tiles/<n>.png : tiles-vivid/<n>.webp`.
+`public/images/tiles/*.png` is never modified. The variants (webp q85, identical pixel size and alpha, ~18.4 MB total: tiles-vivid 17 MB / 290 files,
+tiles-faded 1.4 MB / 21 files) and `src/data/tileVariants.generated.ts` come from `python -I scripts/tiles/make-tile-variants.py`
+(re-runnable, ~1 min; `--only <substr>`, `--sheet out.png` for an original|variant contact sheet). Adding a tile set = add its set
+to `FADED_SETS` (or `VIVID_SETS`) in that script and re-run.
+
+**Classification** (interior luma p1 / mean saturation, corner labels and 7% border excluded): faded = 1-21, 22-35, classic-*, fantasy-*, scifi-*,
+western-*; full colour = 36-39 (Squid Game) and aotd-* (dark point 27-33, sat 62-72 vs 14-30 and dark point 110-138 for the rest).
+**Vivid** inverts the wash `c' = d + c*(255-d)/255` -> `c = (c'-d)*255/(255-d)` (clamped; black label ink stays black), then a saturation
+multiplier about the luma and a mild smoothstep S-curve. Parameters (d, sat, curve): 1-21 136/1.45/0.15 (d nudged per tile towards its own p1,
+clamped -10/+8); 22-35 118/1.15/0.15; classic 130/1.65/0.20; fantasy 112/1.70/0.30 (set value only: frame lines at luma 58 make p1 unreliable);
+scifi 108/1.35/0.20 (set value only); western 112/1.60/0.25. **Fade** (full-colour sets): saturation x0.90 then `130 + c*(125/255)`, giving mean sat ~15 and
+median luma ~195 like the 2E faded tiles (17 / 193).
+
+**Consumers re-render/reload on change**: `MapDiagramView`, `TilePicker`, the wizard hover preview and `MapThumbnail` call `useTileColourMode()` and pass the mode
+to `tileImageUrl` (MapThumbnail's URL-keyed image cache needs no change because the URL differs per mode; its draw effect depends on the mode). The
+fabric editor swaps placed tiles in place (see `map-editor.md`). Print uses the same render path, so it follows the setting.
+Known limit: original tiles already faded in the source (e.g. 5V/8V) restore to a slightly dark/blue look; Vivid is an enhancement, not the true art.

@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applyMissionReviews } from '../../src/data/missionReview/merge.ts';
+import { tokenHalfExtents } from './token-footprint.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const RAW = path.join(HERE, 'raw');
@@ -186,6 +187,8 @@ function cleanAuthor(credits) {
 // ---------------------------------------------------------------------------
 // Tiles
 // ---------------------------------------------------------------------------
+/** Toxic City Mall tiles are printed "1M".."8M" on 2nd-edition-box missions (dd-04); the catalog names them classic-toxic-city-mall-<n>M. */
+const aliasTileName = (n) => (/^[1-8]M$/.test(n) ? `classic-toxic-city-mall-${n}` : n);
 function normaliseBoard(rawTiles) {
   if (rawTiles.length === 0) return [];
   const minX = Math.min(...rawTiles.map((t) => t.gridX));
@@ -203,7 +206,7 @@ function layoutTiles(raw) {
     const nb = normaliseBoard(b);
     const width = Math.max(...nb.map((t) => t.gridX)) + 1;
     const list = nb.map((t) => ({
-      tileName: t.tileName,
+      tileName: aliasTileName(t.tileName),
       gridX: t.gridX + offset,
       gridY: t.gridY,
       rotation: t.rotation,
@@ -429,7 +432,7 @@ function build(raw, { id, source, code, tilesOverride, authorDefault, title }) {
   if (source === 'classic' && !verified && !(raw.tilesNeeded ?? []).length) problems.push('no printed "Tiles needed" list to verify the map against');
   if (!tilesOverride && !verified && Array.isArray(raw.tilesNeeded) && raw.tilesNeeded.length) {
     const have = new Set(lay.tiles.map((t) => t.tileName));
-    const need = new Set(source === 'classic' ? raw.tilesNeeded.map((c) => CLASSIC_CODE_TILE.get(c) ?? c) : raw.tilesNeeded);
+    const need = new Set(source === 'classic' ? raw.tilesNeeded.map((c) => CLASSIC_CODE_TILE.get(c) ?? c) : raw.tilesNeeded.map(aliasTileName));
     if (have.size !== need.size || [...have].some((n) => !need.has(n)))
       problems.push(`tile list (${[...have].sort().join(',')}) differs from the PDF's "Tiles needed" (${[...need].sort().join(',')})`);
   }
@@ -1236,6 +1239,67 @@ missions.sort((a, b) => {
   return ka[0] - kb[0] || ka[1] - kb[1] || String(ka[2]).localeCompare(String(kb[2]), 'en', { numeric: true });
 });
 
+// --- token clamping (final pass, after every token source / fix / review / extra-map split) ---------------------------
+// A token's rendered footprint (image natural size x scale, rotated AABB, centred on x/y - see token-footprint.mjs) must lie
+// inside its map: inside the bounding box of the map's tiles and with its centre on a tile (L-shaped maps / holes). Tokens that
+// stick out are shifted inward by the minimum amount; tokens already inside are not touched. Every move is logged in review.md.
+const clampStats = { moved: 0, maxMove: 0, bySource: {} };
+function clampTokens(m, mapLabel, tiles, tokens) {
+  if (!tiles.length || !tokens?.length) return;
+  const x0 = Math.min(...tiles.map((t) => t.gridX)) * GRID;
+  const y0 = Math.min(...tiles.map((t) => t.gridY)) * GRID;
+  const x1 = (Math.max(...tiles.map((t) => t.gridX)) + 1) * GRID;
+  const y1 = (Math.max(...tiles.map((t) => t.gridY)) + 1) * GRID;
+  const EPS = 0.005;
+  for (const t of tokens) {
+    const h = tokenHalfExtents(t);
+    if (!h) continue;
+    const [hw, hh] = h;
+    if (t.x - hw >= x0 - EPS && t.x + hw <= x1 + EPS && t.y - hh >= y0 - EPS && t.y + hh <= y1 + EPS) continue;
+    // allowed centre range (rounded inward so the 2-decimal coordinates keep the footprint inside)
+    const lx = Math.ceil((x0 + hw) * 100) / 100;
+    const hx = Math.floor((x1 - hw) * 100) / 100;
+    const ly = Math.ceil((y0 + hh) * 100) / 100;
+    const hy = Math.floor((y1 - hh) * 100) / 100;
+    if (lx > hx || ly > hy) continue; // map smaller than the token: nothing sensible to do
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    let nx = clamp(t.x, lx, hx);
+    let ny = clamp(t.y, ly, hy);
+    const onTile = (x, y) => tiles.some((u) => x >= u.gridX * GRID && x <= (u.gridX + 1) * GRID && y >= u.gridY * GRID && y <= (u.gridY + 1) * GRID);
+    if (!onTile(nx, ny)) {
+      // hole / concave corner: nearest point (within the allowed range) of any covered cell
+      let best = null;
+      for (const u of tiles) {
+        const cx = clamp(t.x, Math.max(lx, u.gridX * GRID), Math.min(hx, (u.gridX + 1) * GRID));
+        const cy = clamp(t.y, Math.max(ly, u.gridY * GRID), Math.min(hy, (u.gridY + 1) * GRID));
+        const d = Math.hypot(cx - t.x, cy - t.y);
+        if (!best || d < best.d) best = { cx, cy, d };
+      }
+      if (best) {
+        nx = best.cx;
+        ny = best.cy;
+      }
+    }
+    nx = r2(nx);
+    ny = r2(ny);
+    const dx = r2(nx - t.x);
+    const dy = r2(ny - t.y);
+    if (dx === 0 && dy === 0) continue;
+    note(m.id, 'clamp', `${mapLabel}: ${t.tokenName} (${t.x}, ${t.y}) dx ${dx}, dy ${dy}`);
+    t.x = nx;
+    t.y = ny;
+    clampStats.moved++;
+    clampStats.maxMove = Math.max(clampStats.maxMove, Math.hypot(dx, dy));
+    clampStats.bySource[m.source] = (clampStats.bySource[m.source] ?? 0) + 1;
+  }
+}
+for (const m of missions) {
+  if (!m.mapReady) continue;
+  clampTokens(m, 'main', m.tiles, m.tokens);
+  for (const e of m.extraMaps ?? []) clampTokens(m, e.label, e.tiles, e.tokens);
+}
+console.log(`Token clamping: ${clampStats.moved} tokens moved inward (max ${r2(clampStats.maxMove)} px) ${JSON.stringify(clampStats.bySource)}`);
+
 // --- key order for stable output -----------------------------------------------
 const KEY_ORDER = [
   'id', 'source', 'code', 'title', 'author', 'difficulty', 'difficultyLabel', 'survivors', 'survivorNames',
@@ -1296,6 +1360,7 @@ section('Cross-check disagreements (kvm vs fanmade transcription)', 'crosscheck'
 section('Warnings', 'warning');
 section('Other notes', 'info');
 section('Shortened texts (shortened.json)', 'shortened', 'Intro / objectives / rules condensed by hand so the mission fits one booklet page; raw/*.json keeps the original.');
+section('Token clamping', 'clamp', 'Tokens whose rendered footprint stuck out of the map were shifted inward by the minimum amount (final pass, `clampTokens`; footprint math in `token-footprint.mjs`). main / extra map label, token, original x/y, shift.');
 section('Text review (text-review.json)', 'text-review', 'Text corrected against the source sheet; full replacement values applied after shortened.json.');
 section('De-hyphenation', 'dehyphen', 'Final text pass: PDF line-break hyphens and ligature gaps joined when the joined word occurs elsewhere in the corpus (see DEHYPHEN_ALLOW / DEHYPHEN_DENY / SPLIT_PAIRS in build-library.mjs).');
 if (reviewNotes.some((n) => n.kind === 'review')) section('Mission reviews applied', 'review', 'Reconstructions from `scripts/missions/review/` that replaced tiles + tokens.');

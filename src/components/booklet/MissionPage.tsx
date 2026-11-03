@@ -892,7 +892,7 @@ export function MissionPage({
             for the "Material needed: ..." fallback line above, which must
             keep showing the real game name regardless of any ribbon
             override. Don't "simplify" this back to one shared prop. */}
-          <SideStrip docType={docType} edition={ribbonEdition} left={textPageLeft} />
+          <SideStrip docType={docType} edition={ribbonEdition} left={textPageLeft} pageIndex={firstPageIndex} />
         </Page>
       </div>
       {/* Continuation pages: the text flowed past the first page (textFlow.ts).
@@ -920,7 +920,7 @@ export function MissionPage({
                 {isLast && !ownPage && mapSection}
               </main>
               {isLast && !ownPage && mapPageExtras}
-              <SideStrip docType={docType} edition={ribbonEdition} left={pageLeft} />
+              <SideStrip docType={docType} edition={ribbonEdition} left={pageLeft} pageIndex={firstPageIndex + k} />
             </Page>
           </div>
         );
@@ -941,7 +941,7 @@ export function MissionPage({
               {mapSection}
             </main>
             {mapPageExtras}
-            <SideStrip docType={docType} edition={ribbonEdition} left={mapPageLeft} />
+            <SideStrip docType={docType} edition={ribbonEdition} left={mapPageLeft} pageIndex={firstPageIndex + textPages} />
           </Page>
         </div>
       )}
@@ -955,6 +955,7 @@ export function MissionPage({
           ribbonEdition={ribbonEdition}
           campaignGame={campaignGame}
           ribbonLeft={ribbonOnLeft(firstPageIndex + textPages + (ownPage ? 1 : 0) + i, ribbonSide)}
+          pageIndex={firstPageIndex + textPages + (ownPage ? 1 : 0) + i}
           onEditMap={onEditMap}
         />
       ))}

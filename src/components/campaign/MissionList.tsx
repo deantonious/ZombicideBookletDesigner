@@ -1,3 +1,4 @@
+import { CollapsibleSection } from '../layout/CollapsibleSection';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -15,9 +16,10 @@ export function MissionList({
   const reorderMission = useCampaignStore((s) => s.reorderMission);
 
   return (
-    <div>
-      <div className="section-title-row">
-        <span className="section-title">{t('missionList.title')}</span>
+    <CollapsibleSection
+      id="missions"
+      title={t('missionList.title')}
+      actions={
         <button
           type="button"
           className="btn btn-compact"
@@ -28,7 +30,8 @@ export function MissionList({
         >
           {t('missionList.addMission')}
         </button>
-      </div>
+      }
+    >
 
       <ul className="mission-list">
         {missions.map((mission, index) => (
@@ -86,6 +89,6 @@ export function MissionList({
           </li>
         ))}
       </ul>
-    </div>
+    </CollapsibleSection>
   );
 }

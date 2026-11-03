@@ -9,7 +9,7 @@ import { BookletPreview } from '../booklet/BookletPreview';
 import { Toolbar } from './Toolbar';
 import { LanguageSelect } from './LanguageSelect';
 import { ChangelogModal } from './ChangelogModal';
-import { AppSettingsModal } from './AppSettingsModal';
+import { AppSettingsPanel } from './AppSettingsPanel';
 import { LicenseModal } from './LicenseModal';
 import { CampaignGeneratorWizard } from '../generator/CampaignGeneratorWizard';
 import { MissionLibraryModal } from '../library/MissionLibraryModal';
@@ -27,7 +27,6 @@ export function AppShell() {
   // map is clicked in the booklet.
   const [mapModalMapId, setMapModalMapId] = useState<string | null>(null);
   const [changelogOpen, setChangelogOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [licenseOpen, setLicenseOpen] = useState(false);
   const [generatorOpen, setGeneratorOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
@@ -63,14 +62,6 @@ export function AppShell() {
             <button
               type="button"
               className="app-version"
-              onClick={() => setSettingsOpen(true)}
-              title={t('appSettings.title')}
-            >
-              {t('appSettings.button')}
-            </button>
-            <button
-              type="button"
-              className="app-version"
               onClick={() => setLicenseOpen(true)}
               title={t('license.title')}
             >
@@ -79,12 +70,10 @@ export function AppShell() {
             <span>{t('sidebar.autosaveNotice')}</span>
           </div>
           <div className="sidebar-body">
-            <CampaignSettingsForm />
-            <hr />
+            <AppSettingsPanel />
             <CoverPageForm />
-            <hr />
+            <CampaignSettingsForm />
             <MissionList onEditMission={handleEditMission} />
-            <hr />
             <Toolbar onOpenGenerator={() => setGeneratorOpen(true)} onOpenLibrary={() => setLibraryOpen(true)} />
           </div>
           <div className="sidebar-footer">
@@ -104,7 +93,6 @@ export function AppShell() {
         <MapEditModal missionId={selectedMissionId} initialMapId={mapModalMapId} onClose={() => setMapModalOpen(false)} />
       )}
       {changelogOpen && <ChangelogModal onClose={() => setChangelogOpen(false)} />}
-      {settingsOpen && <AppSettingsModal onClose={() => setSettingsOpen(false)} />}
       {licenseOpen && <LicenseModal onClose={() => setLicenseOpen(false)} />}
       {generatorOpen && <CampaignGeneratorWizard onClose={() => setGeneratorOpen(false)} />}
       {libraryOpen && <MissionLibraryModal onClose={() => setLibraryOpen(false)} />}
