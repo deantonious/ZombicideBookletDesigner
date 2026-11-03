@@ -2,7 +2,7 @@
  "schema": "tile-review/1",
  "face": "1R",
  "proposalRevision": 6,
- "reviewedAt": "2026-11-01T22:21:26.830Z",
+ "reviewedAt": "2026-11-02T12:08:19.855Z",
  "status": "approved",
  "comment": "[AI QA: door-6 (bottom border) snapped to the painted gap 0.44-0.52 -> 0.459-0.541]",
  "items": [],

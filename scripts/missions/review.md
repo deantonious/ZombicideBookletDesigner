@@ -77,6 +77,136 @@ Intro / objectives / rules condensed by hand so the mission fits one booklet pag
 - **classic-cp-tlw** (Three Little Wishes): 7414 -> 4150 chars (44% cut)
 - **classic-zf07** (Take It Or Leave It): 14455 -> 4493 chars (69% cut)
 
+## Text review (text-review.json)
+
+Text corrected against the source sheet; full replacement values applied after shortened.json.
+
+- **wm-06** (The Bunnylympics): missing-detail: Dice-icon prefixes lost; players cannot tell which outcome applies to which roll; missing-detail: Die-number prefixes lost; 'Roll a die to know which one' is unresolvable
+- **wm-10** (Josh, an Origin Story): garbled: Stray trailing word 'Survivor' (parser debris) on objective 2
+- **wm-14** (The Ultimate Christmas Dinner): wrong: Only the exit comes last; first two objectives are in any order
+- **wm-18** (Wanda, an Origin Story): wrong: First two objectives are in any order, THEN the Exit objective; missing-detail: Green Objective gives 5AP to all Survivors
+- **wm-23** (The Agatha-pocalypse): garbled: 'can' lost with the zone icon; sentence broken; garbled: stray line break from lost zone icon
+- **wm-27** (The Dead Elite Squad): wrong: First three are any order, THEN reach the Exit; missing-detail: starting hour dropped
+- **wm-28** (A Risky Deal): garbled: parser debris in intro; wrong: first two are any order, THEN reach the Exit; missing-detail: starting hour dropped
+- **wm-30** (A New Dawn - Part IV): garbled: parser debris
+- **wm-31** (A New Dawn - Part V): wrong: first two are any order, THEN reach the Exit
+- **wm-33** (Crazy Taxi): wrong: first two are any order, THEN reach the Exit
+- **wm-34** (Playground Time): wrong: first two are any order, THEN reach the Exit
+- **wm-37** (The Forgotten Warehouse): wrong: first two objectives are unordered, only the exit comes last
+- **wm-38** (Caught by the Jewelry): wrong: Jewelry and Metal bars are unordered, then Attract, then Capture
+- **wm-42** (Mutant Zombies Must Fall): garbled: legend debris at end of last rule; no rules lost
+- **wm-44** (The Classified Files): garbled: card-image text debris appended to Yes Sir! rule
+- **wm-47** (No Kings, Only the Dead): missing-detail: starting Clock hour missing (matters with Dim Light/night rules)
+- **wm-51** (Beer Run): missing-detail: debris removed, skill text moved to Beer Pint
+- **kvm-07** (The Gym): garbled: parser debris at end of last rule
+- **kvm-08** (Hush!): garbled: sentence cut off (also on sheet); complete with Zones
+- **kvm-09** (The Scouts): garbled: truncated mid-sentence
+- **kvm-13** (Black Friday): garbled: truncated; icon lost
+- **kvm-14** (The Pack): garbled: stray 'nv' debris
+- **kvm-16** (Last Shopping): missing-detail: die results and exit numbers lost (dice icons)
+- **kvm-17** (Gozer’s Return): garbled: stair pairing legend lost its icons; garbled
+- **classic-a12** (Alicia): missing-rule: whole rule missing; missing-rule: Alicia rule missing (continues on page 2, footer A12); missing-rule: dice note missing; missing-rule: car and pimpmobile rules missing
+- **classic-a14** (Remote Control): garbled: truncated mid-sentence
+- **classic-a15** (Car Crash): garbled: truncated mid-sentence
+- **classic-a17** (A Stupid Bet): missing-objective: objective 1 missing; missing-detail: timing lost
+- **classic-a28** (The Vault Of Hell): garbled: Emergency Switch rule leaked into objective; missing-rule: add rule; garbled: truncated
+- **classic-a30** (Zombie Burger): garbled: truncated rule; wrong: rules wrongly shown as objectives; move to special rules
+- **classic-a35** (When Santa Came To Town): garbled: remove; garbled: fix titles, separate Christmas Eve rule; garbled: truncated; body sat in objective 4
+- **classic-a37** (Zombie Mutation): garbled: split into two objectives; nothing lost
+- **classic-a38** (Get Off My Lawn): garbled: parser debris; garbled: garbled; the second Farming paragraph (place Objective token = potato, remove 3 cards, redistribute among storage rooms) is lost
+- **classic-a42** (A Strange Call): garbled: empty title; also typo 'fi nd' in objective 1
+- **classic-a44** (Time To Hit The Road): garbled: Car barricades rule truncated mid-sentence
+- **classic-a49** (The Taxi Driver (A Taxi Saga - Part 1)): missing-rule: campaign box on the sheet is absent from the app
+- **classic-a50** (A Little Help From My Friends (A Taxi Saga - Part 2)): missing-rule: campaign box on the sheet is absent from the app
+- **classic-a51** (Not Just A Scratch (A Taxi Saga - Part 3)): missing-rule: campaign box on the sheet is absent from the app
+- **classic-a52** (Worst Case Scenario): wrong: icons dropped, rule is meaningless/self-contradictory
+- **classic-c04** (Save The Cheerleader): wrong: these are Special Rules (right column of page 2), not objectives; wrong: objectives are ordered (Find the girl, then Save Wanda); the lead-in should not be an objective. Set ordered=true; missing-rule: setup line dropped; added to the Wanda rule
+- **classic-c09** (Gauntlet / Extraction): wrong: Mechanics all present, but objective list is muddled; label parts and drop flavor entries
+- **classic-c12** (Axes & Alleys): garbled: one objective split mid-word into two
+- **classic-c13** (Sanctuary): garbled: one objective split mid-sentence into two
+- **classic-c21** (Let’s Walk The Block): garbled: truncated mid-sentence
+- **classic-c22** (Tunnel Rats): garbled: truncated rule
+- **classic-c24** (Want A Mini For Xmas): garbled: truncated rule
+- **classic-c25** (A Star Is Falling): garbled: rule truncated mid-sentence
+- **classic-c32** (Run For It!): missing-rule: numbered setup tokens (5 imprisoned Walkers, Abomination, Berserker Abomination) are defined only in the legend and not stated anywhere in the app text
+- **classic-c35** (Wake-up Call): garbled: stray leading period in 3 rule descriptions (would render a double period)
+- **classic-c37** (Defend The Mall, Save The Baby): garbled: rule truncated mid-sentence
+- **classic-c39** (Who Let The Dogs Out?): garbled: green Spawn Zone effect truncated/lost
+- **classic-c41** (Beans, Bullets & Bandaids): missing-detail: Sub MG missing from the 6-card gun shop deck (objective says six weapons)
+- **classic-c42** (Spring Cleaning): garbled: stray leading period
+- **classic-c43** (The Great Escape): garbled: hyphenation debris and stray leading period
+- **classic-c46** (Subway Cleanout): missing-detail: order flexibility lost
+- **classic-c47** (Coup De Grâce): garbled: stat order scrambled, unlabeled
+- **classic-c49** (Shopping For A New Home): garbled: title lost in parsing
+- **classic-c53** (Crazy Eddie): garbled: special rules swallowed into objective; rules missing from Special rules list
+- **classic-c54** (Raising Old Glory): missing-detail: order rule lost
+- **classic-c58** (Alarming Plan): garbled: parser debris listed as an objective; the only real objective is Make a stand
+- **classic-cbe02** (Operation Tobias): garbled: map-label debris and unseparated area headings inside the rules; missing-detail: final step of Area #3 dropped
+- **classic-ce05** (Up On The Rooftop): missing-rule: Santa playable-character rules and his 3 special skills missing (page 2)
+- **classic-cp-gn1** (Gaming Night 1 - Cars, Food Or Guns): missing-rule: campaign page 1 death/return rule absent from all missions
+- **classic-cp-gn2** (Gaming Night 2 - Black Friday): missing-rule: campaign page 1 death/return rule absent from all missions
+- **classic-cp-gn3** (Gaming Night 3 - Zombie Trap): missing-objective: Zombie Trappers objective only in dropped preamble; objectives start at mission 2; missing-rule: campaign page 1 death/return rule absent from all missions
+- **classic-cp-gn4** (Gaming Night 4 - Tric & Trac): missing-rule: campaign mode rules absent
+- **classic-cp-gn5** (Gaming Night 5 - Bluehand Protocol: Zombicide): missing-rule: campaign page 1 death/return rule absent from all missions
+- **classic-e04** (Toulouse Zombie Show): garbled: police car rule truncated mid-sentence (final word 'Search.' lost at column break)
+- **classic-xh02** (High Security Prison): garbled: mechanics present but buried in debris; cleaned into a compact rule
+- **classic-zf07** (Take It Or Leave It): missing-detail: HMG profile lost; missing-detail: key and tank shell found on a 6 (die-face icon, dropped from text)
+
+## De-hyphenation
+
+Final text pass: PDF line-break hyphens and ligature gaps joined when the joined word occurs elsewhere in the corpus (see DEHYPHEN_ALLOW / DEHYPHEN_DENY / SPLIT_PAIRS in build-library.mjs).
+
+- **wm-44** (The Classified Files): intro: aban-doned -> abandoned; acci-dent. -> accident.
+- **kvm-12** (The crossroad): specialRules[2].description: recommen- ded -> recommended
+- **classic-a42** (A Strange Call): specialRules[3].description: fi rst -> first
+- **classic-a46** (On The Fly): specialRules[2].title: fl own -> flown
+- **classic-a48** (Trick Or Threat): specialRules[2].description: fi rst -> first
+- **classic-c01** (Apartment Assault): objectives[0]: zom-bies! -> zombies!
+- **classic-c01** (Apartment Assault): specialRules[4].description: wea-pon. -> weapon.
+- **classic-c01** (Apartment Assault): specialRules[6].description: Wan-da’s -> Wanda’s
+- **classic-c02** (Under Siege): specialRules[0].description: "Un-der -> "Under; sur-vive -> survive
+- **classic-c02** (Under Siege): specialRules[1].description: expe-rience -> experience
+- **classic-c03** (Car Wash): objectives[1]: Equip-ment -> Equipment
+- **classic-c03** (Car Wash): objectives[2]: mas-ter -> master
+- **classic-c04** (Save The Cheerleader): specialRules[1].description: re-presents -> represents
+- **classic-c04** (Save The Cheerleader): specialRules[2].description: revea-led, -> revealed,
+- **classic-c04** (Save The Cheerleader): specialRules[3].description: Zom-bie -> Zombie
+- **classic-c04** (Save The Cheerleader): specialRules[4].description: ran-domly -> randomly
+- **classic-c05** (Rescuing Samantha): objectives[0]: fol-low -> follow
+- **classic-c05** (Rescuing Samantha): specialRules[0].description: to-ken -> token
+- **classic-c05** (Rescuing Samantha): specialRules[4].description: Un-fortunately, -> Unfortunately,
+- **classic-c05** (Rescuing Samantha): specialRules[7].description: Survi-vor -> Survivor; move-ment-related -> movement-related; frien-ds -> friends
+- **classic-c08** (Belly Of The Beast): objectives[0]: Objec-tive. -> Objective.
+- **classic-c08** (Belly Of The Beast): specialRules[4].description: zom-bies -> zombies
+- **classic-c09** (Gauntlet / Extraction): specialRules[0].description: Zom-bie -> Zombie
+- **classic-c09** (Gauntlet / Extraction): specialRules[5].description: Survi-vor’s -> Survivor’s
+- **classic-c09** (Gauntlet / Extraction): specialRules[6].description: pre-vious -> previous
+- **classic-c09** (Gauntlet / Extraction): specialRules[7].description: Zom-bie -> Zombie
+- **classic-c09** (Gauntlet / Extraction): specialRules[9].description: Objec-tive -> Objective
+- **classic-c10** (Moving On): objectives[1]: remai-ning -> remaining
+- **classic-c10** (Moving On): specialRules[1].description: afte-rwards. -> afterwards.; Le-vel, -> Level,
+- **classic-c11** (Flooded With Zombies): objectives[1]: Objec-tive -> Objective
+- **classic-c11** (Flooded With Zombies): objectives[3]: row-boat, -> rowboat,
+- **classic-c11** (Flooded With Zombies): specialRules[0].description: Zom-bie -> Zombie
+- **classic-c11** (Flooded With Zombies): specialRules[1].description: expe-rience -> experience
+- **classic-c11** (Flooded With Zombies): specialRules[3].description: inven-tory -> inventory
+- **classic-c13** (Sanctuary): specialRules[5].description: elec-tricians -> electricians; Wal-kers -> Walkers
+- **classic-c13** (Sanctuary): specialRules[6].description: zom-bies. -> zombies.
+- **classic-c14** (Do You Want Fries With That?): specialRules[0].description: Sur-vivor -> Survivor
+- **classic-c14** (Do You Want Fries With That?): specialRules[1].description: Zom-bie -> Zombie
+- **classic-c14** (Do You Want Fries With That?): specialRules[2].description: Objec-tive -> Objective
+- **classic-c14** (Do You Want Fries With That?): specialRules[3].description: Objec-tive -> Objective
+- **classic-c14** (Do You Want Fries With That?): specialRules[5].description: Immedia-tely -> Immediately
+- **classic-c15** (Road Closed): specialRules[0].description: expe-rience -> experience
+- **classic-c15** (Road Closed): specialRules[5].description: ex-plode: -> explode:
+- **classic-c16** (The Zomvazion): objectives[1]: ex-plore -> explore
+- **classic-c16** (The Zomvazion): specialRules[0].description: expe-rience -> experience
+- **classic-c16** (The Zomvazion): specialRules[2].description: va-luable -> valuable
+- **classic-c16** (The Zomvazion): specialRules[3].description: trigge-red. -> triggered.
+- **classic-c16** (The Zomvazion): specialRules[4].description: to-kens -> tokens
+- **classic-c19** (A Little Set Back): specialRules[3].description: dif-ferent -> different
+- **classic-c31** (Zombie Factory): specialRules[1].title: seri ous -> serious
+
 ## Low-confidence tiles (map-ready missions, 0.5 <= confidence < 0.7)
 
 - **wm-01** (Amy, an Origin Story): 1V@0.64

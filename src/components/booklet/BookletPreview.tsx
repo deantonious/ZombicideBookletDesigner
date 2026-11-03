@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { usePaginationStore } from '../../store/paginationStore';
 import { missionFirstPageIndexes, resolveRibbonSide } from './ribbonSide';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MissionPage } from './MissionPage';
@@ -30,6 +31,7 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   // (ribbonSide.ts).
   const [paginationByMission, setPaginationByMission] = useState<Record<string, { ownPage: boolean; textPages: number }>>({});
   const handlePagination = useCallback((missionId: string, pagination: { ownPage: boolean; textPages: number }) => {
+    usePaginationStore.getState().setOwnPage(missionId, pagination.ownPage);
     setPaginationByMission((prev) =>
       prev[missionId]?.ownPage === pagination.ownPage && prev[missionId]?.textPages === pagination.textPages
         ? prev

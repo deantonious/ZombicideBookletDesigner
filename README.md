@@ -79,7 +79,7 @@ default campaign.
 
 ## Random campaign generator
 
-The sidebar's **Random campaign...** button opens a five-step wizard that
+The sidebar's **Campaign Generator** button opens a five-step wizard that
 builds a whole campaign for you: pick the expansions you own, the number of
 survivors, the campaign length (a number of missions or total play time), the
 difficulty curve and the mission style (owned expansions include Squid Game: its tiles and tokens are in the map editor and WM50 is in the library, but the random map generator does not use them). Missions can come from a bundled
@@ -94,7 +94,9 @@ missions are partial - add any missing objectives in the map editor.
 
 The first step also offers **quick presets** (Classic run, Rescue mission, Supply run, Hold the fort, Escape, Big board siege, House rules night): one click sets the difficulty curve, map size and options and a theme that makes matching objectives and rules (rescuing trapped survivors, stashes, barricades, closing spawn zones, ...) three times as likely; everything can still be tweaked afterwards. The Map options step has an **optional house rules** switch that appends 1-3 clearly marked "Optional:" rules to each random mission.
 
-An in-app **How it works** guide (button in the wizard header, link in the sidebar; English, Spanish and French) explains the generator for players.
+An in-app **How it works** guide (button in the wizard header; English, Spanish and French) explains the generator for players.
+
+The sidebar's **Mission Library** button (just under Campaign Generator) opens a browsable, searchable catalogue of every library mission the wizard offers, with map previews; **Add to campaign** appends a single mission without running the generator.
 
 See the **[user guide](docs/random-campaign-generator.md)** for every option,
 how random missions are built, and known limitations. (Maintainer docs:

@@ -19,6 +19,9 @@ const OVERRIDES = JSON.parse(fs.readFileSync(path.join(HERE, 'overrides.json'), 
 // shortened.json: hand-condensed intro / objectives / specialRules per id so the text fits one booklet page (raw/*.json stays verbatim).
 const SHORTENED_FILE = path.join(HERE, 'shortened.json');
 const SHORTENED = fs.existsSync(SHORTENED_FILE) ? JSON.parse(fs.readFileSync(SHORTENED_FILE, 'utf8')) : {};
+// text-review.json: full-replacement text corrections found by comparing each mission with its source sheet (applied last).
+const TEXT_REVIEW_FILE = path.join(HERE, 'text-review.json');
+const TEXT_REVIEW = fs.existsSync(TEXT_REVIEW_FILE) ? JSON.parse(fs.readFileSync(TEXT_REVIEW_FILE, 'utf8')) : {};
 
 // ---------------------------------------------------------------------------
 // Tile catalog (mirrors src/data/assetManifest.ts: TILE_NAMES + tileExpansion)
@@ -674,6 +677,23 @@ for (const m of missions) {
   const after = textLen(m);
   note(m.id, 'shortened', `${before} -> ${after} chars (${Math.round((100 * (before - after)) / before)}% cut)`);
 }
+// --- text review (text-review.json): full replacement values, wins over overrides + shortened ---------------------
+{
+  const byId = new Map(missions.map((m) => [m.id, m]));
+  for (const [id, tr] of Object.entries(TEXT_REVIEW)) {
+    if (id === '_comment') continue;
+    const m = byId.get(id);
+    if (!m) {
+      console.warn(`text-review.json: unknown mission id ${id}`);
+      continue;
+    }
+    if (tr.intro !== undefined) m.intro = tr.intro;
+    if (tr.objectives) m.objectives = tr.objectives;
+    if (tr.objectivesOrdered !== undefined) m.objectivesOrdered = tr.objectivesOrdered;
+    if (tr.specialRules) m.specialRules = tr.specialRules.map((r) => ({ title: tidyRuleTitle(r.title), description: r.description }));
+    note(m.id, 'text-review', tr.why ?? 'text corrected');
+  }
+}
 // --- tokens (scripts/missions/tokens/<id>.json from detect-tokens.py) ---------------
 const TOKEN_DIR = path.join(HERE, 'tokens');
 // Vision transcriptions (tokens-vision/<id>.json): tokens read by eye from the printed map, see tokens-vision/README.md.
@@ -1147,6 +1167,69 @@ if (fs.existsSync(ADAPTED_DIR)) {
   }
 }
 
+
+// --- de-hyphenation (final pass, after text-review): PDF line-break hyphens ("Objec-tive") and ligature gaps ("fi rst") ---
+// A break is joined only when the joined word is a standalone word elsewhere in the corpus (or in DEHYPHEN_ALLOW) and the
+// hyphenated form is not a real compound (DEHYPHEN_DENY). Every change is logged in review.md ("De-hyphenation").
+const DEHYPHEN_ALLOW = new Set(['explode', 'explore', 'previous', 'represents', 'recommended', 'flown', 'serious', 'problems', 'electricians']);
+const DEHYPHEN_DENY = new Set(['re-roll', 're-rolled', 're-activates', 're-explored', 're-supply', 'ex-military', 'ex-drivers', 'ex-boss', 'ex-boyfriend', 'ex-customers', 'north-west', 'north-east', 'south-west', 'south-east', 'off-line', 'lock-up', 'lock-ups', 'door-opening', 'check-ups', 'ka-boom', 'break-out']);
+const SPLIT_PAIRS = new Set(['seri ous', 'prob lems', 'fl own', 'fi rst']); // ligature gaps whose joined word may not occur elsewhere
+{
+  const fieldsOf = (m) => [
+    ['intro', () => m.intro, (v) => (m.intro = v)],
+    ...m.objectives.map((_, i) => [`objectives[${i}]`, () => m.objectives[i], (v) => (m.objectives[i] = v)]),
+    ...m.specialRules.flatMap((_, i) => [
+      [`specialRules[${i}].title`, () => m.specialRules[i].title, (v) => (m.specialRules[i].title = v)],
+      [`specialRules[${i}].description`, () => m.specialRules[i].description, (v) => (m.specialRules[i].description = v)],
+    ]),
+  ];
+  const corpus = new Set();
+  for (const m of missions) for (const [, get] of fieldsOf(m)) {
+    for (const w of (get() ?? '').matchAll(/(?<![A-Za-z'’-])[A-Za-z]+(?![A-Za-z'’-])/g)) corpus.add(w[0].toLowerCase());
+  }
+  const known = (w) => corpus.has(w) || DEHYPHEN_ALLOW.has(w);
+  const matchCase = (orig, w) => (orig[0] === orig[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w);
+  let dehyphenCount = 0;
+  for (const m of missions) {
+    for (const [field, get, set] of fieldsOf(m)) {
+      const before = get();
+      if (typeof before !== 'string' || !before) continue;
+      let after = before.replace(/\b([A-Za-z]+)-(\s*)([a-z]+)\b/g, (all, a, sp, b) => {
+        if (DEHYPHEN_DENY.has(`${a}-${b}`.toLowerCase())) return all;
+        const j = (a + b).toLowerCase();
+        return known(j) && j !== a.toLowerCase() && j !== b ? matchCase(a, a + b) : all;
+      });
+      after = after.replace(/(?<![A-Za-z'’-])([A-Za-z]{2,9}) ([a-z]+)(?![A-Za-z’'-])/g, (all, a, b) => {
+        const j = (a + b).toLowerCase();
+        if (SPLIT_PAIRS.has(all.toLowerCase())) return matchCase(a, a + b);
+        // first part is not a word anywhere in the corpus, joined form is (e.g. "fi rst")
+        return !corpus.has(a.toLowerCase()) && /^(fi|fl|ff|ffi|ffl)$/i.test(a) && known(j) ? matchCase(a, a + b) : all;
+      });
+      if (after !== before) {
+        set(after);
+        dehyphenCount++;
+        note(m.id, 'dehyphen', `${field}: ${[...diffWords(before, after)].join('; ')}`);
+      }
+    }
+  }
+  console.log(`De-hyphenation: ${dehyphenCount} fields changed`);
+}
+function* diffWords(a, b) {
+  const x = a.split(/\s+/);
+  const y = b.split(/\s+/);
+  let i = 0;
+  let j = 0;
+  while (i < x.length && j < y.length) {
+    if (x[i] === y[j]) { i++; j++; continue; }
+    // find how many source tokens merged into y[j]
+    let k = i + 1;
+    while (k < x.length && x.slice(i, k).join('').replace(/-/g, '') !== y[j].replace(/-/g, '') && k - i < 4) k++;
+    yield `${x.slice(i, k).join(' ')} -> ${y[j]}`;
+    i = k;
+    j++;
+  }
+}
+
 missions.sort((a, b) => {
   const ka = sortKey(a);
   const kb = sortKey(b);
@@ -1213,6 +1296,8 @@ section('Cross-check disagreements (kvm vs fanmade transcription)', 'crosscheck'
 section('Warnings', 'warning');
 section('Other notes', 'info');
 section('Shortened texts (shortened.json)', 'shortened', 'Intro / objectives / rules condensed by hand so the mission fits one booklet page; raw/*.json keeps the original.');
+section('Text review (text-review.json)', 'text-review', 'Text corrected against the source sheet; full replacement values applied after shortened.json.');
+section('De-hyphenation', 'dehyphen', 'Final text pass: PDF line-break hyphens and ligature gaps joined when the joined word occurs elsewhere in the corpus (see DEHYPHEN_ALLOW / DEHYPHEN_DENY / SPLIT_PAIRS in build-library.mjs).');
 if (reviewNotes.some((n) => n.kind === 'review')) section('Mission reviews applied', 'review', 'Reconstructions from `scripts/missions/review/` that replaced tiles + tokens.');
 
 lines.push('## Low-confidence tiles (map-ready missions, 0.5 <= confidence < 0.7)', '');

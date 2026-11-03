@@ -679,6 +679,11 @@ theme top/bottom margins - header.
   `layout.mapOwnPage ?? 'auto'`, no schema bump. UI: `MapOwnPageSelect` in the
   map modal footer (stores `undefined` for auto). `resetMissionLayout`
   clears it with the rest of `layout`.
+- **Select shows the auto result**: when the stored mode is auto and the map
+  actually landed on its own page, `MapOwnPageSelect` displays "Own page"
+  (read from the non-persisted `paginationStore`, fed by `BookletPreview`'s
+  `handlePagination`). The mission data is not changed; picking Auto still
+  stores `undefined`.
 - **Auto threshold**: own page iff the map beside the text would render below
   `OWN_PAGE_MIN_SCALE` = 0.75 (96 CSS px, ~2.5cm, per 128px native tile cell:
   smaller and tile art/tokens are hard to read in print) AND a page of its own

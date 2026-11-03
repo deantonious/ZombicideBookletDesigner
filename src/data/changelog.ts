@@ -10,6 +10,17 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.13.0',
+    date: '2026-11-03',
+    changes: [
+      'New Mission Library: browse every library mission with a map preview, search and filter them, and add any of them to your campaign.',
+      'The sidebar now starts with the Campaign Generator (renamed from Random Campaign) and the Mission Library buttons; the "How it works" link was removed.',
+      'When a map is moved to its own page automatically, the map editor\'s Map page option now shows "Own page".',
+      'Every library mission was checked against its original sheet: lost objectives and rules, cut-off sentences, missing dice results and weapon stats, and rules shown as objectives were fixed in 70 missions.',
+      'Words broken by line-end hyphens in the mission texts (like "Objec-tive") are joined again.',
+    ],
+  },
+  {
     version: '1.12.0',
     date: '2026-11-03',
     changes: [

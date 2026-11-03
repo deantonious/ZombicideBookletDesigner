@@ -18,7 +18,7 @@ import {
 } from '../../generator/campaignGenerator';
 import { SCORE_TARGET, scoreBand } from '../../generator/difficulty';
 import { expansionGroups } from '../../generator/expansions';
-import { filterLibrary } from '../../generator/librarySelector';
+import { filterLibrary, OFFERED_SOURCES } from '../../generator/librarySelector';
 import { eligibleProceduralTiles } from '../../generator/mapGenerator';
 import { GeneratorError } from '../../generator/missionComposer';
 import { createRng, randomSeed } from '../../generator/rng';
@@ -38,7 +38,7 @@ import { MapThumbnail } from './MapThumbnail';
 import { PickDialog } from './PickDialog';
 import { HowItWorksModal } from './HowItWorksModal';
 
-const SOURCES: LibrarySource[] = ['wm', 'kvm', 'kvmgn', 'dd', 'udo', 'classic'];
+const SOURCES = OFFERED_SOURCES;
 const CURVES: GeneratorSettings['difficultyCurve'][] = ['easy', 'medium', 'hard', 'ramp', 'random'];
 const MODES: GeneratorSettings['mode'][] = ['curated', 'procedural', 'mixed'];
 const STEP_KEYS = ['collection', 'players', 'difficulty', 'map', 'preview'] as const;

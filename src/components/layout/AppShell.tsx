@@ -12,7 +12,7 @@ import { ChangelogModal } from './ChangelogModal';
 import { AppSettingsModal } from './AppSettingsModal';
 import { LicenseModal } from './LicenseModal';
 import { CampaignGeneratorWizard } from '../generator/CampaignGeneratorWizard';
-import { HowItWorksModal } from '../generator/HowItWorksModal';
+import { MissionLibraryModal } from '../library/MissionLibraryModal';
 import { ConfirmModal } from './ConfirmModal';
 import { APP_VERSION } from '../../version';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -30,7 +30,7 @@ export function AppShell() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [licenseOpen, setLicenseOpen] = useState(false);
   const [generatorOpen, setGeneratorOpen] = useState(false);
-  const [howToOpen, setHowToOpen] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
 
   function handleEditMission(missionId: string) {
     selectMission(missionId);
@@ -85,7 +85,7 @@ export function AppShell() {
             <hr />
             <MissionList onEditMission={handleEditMission} />
             <hr />
-            <Toolbar onOpenGenerator={() => setGeneratorOpen(true)} onOpenHowTo={() => setHowToOpen(true)} />
+            <Toolbar onOpenGenerator={() => setGeneratorOpen(true)} onOpenLibrary={() => setLibraryOpen(true)} />
           </div>
           <div className="sidebar-footer">
             <span>{t('sidebar.footer')}</span>
@@ -107,7 +107,7 @@ export function AppShell() {
       {settingsOpen && <AppSettingsModal onClose={() => setSettingsOpen(false)} />}
       {licenseOpen && <LicenseModal onClose={() => setLicenseOpen(false)} />}
       {generatorOpen && <CampaignGeneratorWizard onClose={() => setGeneratorOpen(false)} />}
-      {howToOpen && <HowItWorksModal onClose={() => setHowToOpen(false)} />}
+      {libraryOpen && <MissionLibraryModal onClose={() => setLibraryOpen(false)} />}
       <ConfirmModal />
     </>
   );

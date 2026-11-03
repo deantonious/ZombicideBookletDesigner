@@ -718,3 +718,121 @@
     letter-spacing: 0.04em;
     margin: 0.5em 0 0.25em;
 }
+
+/* Mission Library modal (components/library/MissionLibraryModal.tsx) */
+.library-panel {
+    max-width: 1100px;
+}
+
+.library-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em 0.8em;
+    padding: 0.6em 1em;
+    background: #f2f2f2;
+    border-bottom: 2px solid #000;
+}
+
+.library-search {
+    flex: 1 1 14em;
+    min-width: 10em;
+}
+
+.library-tokens {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+}
+
+.library-count {
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.library-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16em, 1fr));
+    gap: 0.8em;
+}
+
+.library-card,
+.library-card * {
+    text-align: left;
+}
+
+.library-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    border: 2px solid #000;
+    background: #fff;
+    padding: 0.6em;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.library-card-thumb {
+    min-height: 150px;
+    max-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee;
+}
+
+.library-card-thumb .gen-thumb-btn {
+    grid-column: auto;
+    grid-row: auto;
+    max-height: 220px;
+}
+
+.library-card-thumb .gen-thumb {
+    max-height: 220px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.library-card-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.library-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 0;
+}
+
+.library-card-title {
+    font-weight: bold;
+}
+
+.library-card-meta {
+    font-size: 9pt;
+    color: #555;
+}
+
+.library-card-intro {
+    margin: 0;
+    font-size: 9pt;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+}
+
+.library-add {
+    align-self: flex-end;
+    max-width: 100%;
+    box-sizing: border-box;
+}

@@ -760,15 +760,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Setup",
-        "description": "- Place a Red Objective in the building on tile 1R. Then, place the Blue Objective randomly among the remaining Red Objectives, facedown.\n- Notice the Blue, Green, and Red Doors on tile 1R."
+        "description": "Place a Red Objective in the building on tile 1R. Then, place the Blue Objective randomly among the remaining Red Objectives, facedown.\n- Notice the Blue, Green, and Red Doors on tile 1R."
       },
       {
-        "title": "I’m a conceptual driver",
+        "title": "I�m a conceptual driver",
         "description": "The Police Car can be driven. When searching it, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
       },
       {
         "title": "Everybody loves surprises!",
-        "description": "Roll a die each time a Survivor takes a Pimpweapon crate. This die can be re-rolled once if the Survivor has the Lucky Skill. The new result replaces the previous one.\n- The Survivor gets a Molotov taken either from the Equipment deck (shuffle it afterwards), or the discard pile, among those still available. They can then reorganize their inventory for free.\n- The Survivor gets a random Pimpweapon among those still available. They can then reorganize their inventory for free.\n- The Survivor gets a Skill of their choice among those remaining on their ID Card, no matter the Danger Level."
+        "description": "Roll a die each time a Survivor takes a Pimpweapon crate. This die can be re-rolled once if the Survivor has the Lucky Skill. The new result replaces the previous one.\n- 1-2: The Survivor gets a Molotov taken either from the Equipment deck (shuffle it afterwards), or the discard pile, among those still available. They can then reorganize their inventory for free.\n- 3-4: The Survivor gets a random Pimpweapon among those still available. They can then reorganize their inventory for free.\n- 5-6: The Survivor gets a Skill of their choice among those remaining on their ID Card, no matter the Danger Level."
       },
       {
         "title": "Is that an electric guitar?",
@@ -776,7 +776,31 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Bunny challenges!",
-        "description": "Taking a Red Objective assigns a Bunny challenge to the team. Roll a die to know which one players get. Each challenge be done only once: tick the corresponding box when it is accomplished. Re-roll if necessary. Several Bunny challenges may be ongoing at the same time. Taking a Red Objective does not grant Adrenaline Points. Instead, accomplishing a Bunny challenge grants 5 Adrenaline Points to all Survivors.\n- Fight injustice. If there is already an Abomination on the board, replace it with an Abominacop. Then, it gets an extra Activation. If there is no Abominacop on the board, spawn an Abominacop on the nearest Spawn Zone (if several are at the same distance, players choose). This Bunny challenge is accomplished when the Abominacop is eliminated.\n- Help a friend. Place a random Survivor that the players didn’t choose in the nearest Zone containing an Objective token (if several are at the same distance, players choose). If all Objectives are taken, place them on the Survivor Starting Zone instead. They are a Companion to rally. This Bunny challenge is accomplished when the Companion is rallied. If the Companion is eliminated, the game is not lost and this Bunny challenge can be rolled again.\n- Pedal to the metal. Eliminate 10 Zombies (no matter the type) with the Police Car. Set the eliminated Zombie miniatures aside to keep the count until this Bunny challenge is accomplished. When it is done, the miniatures go back to the miniature reserve.\n- Clean my room. Set 10 tokens of player’s choosing in the nearest Zone containing a Pimpweapon Crate (if several are at the same distance, players choose). If all Pimweapon Crates are taken, place them in the building Zone on tile 9R instead. A Survivor standing in the Zone may spend Actions to remove these tokens on a 1-for-1 basis. This Bunny challenge is accomplished when all tokens are removed.\n- Hoard plushies. This Bunny challenge is accomplished when all Survivors’ inventories are full.\n- I didn’t lose the key! Mommy just hasn’t looked for it yet. Roll a die each time a Runner is eliminated. On a 6, place the Green Objective in the Runner’s Zone. This Bunny challenge is accomplished when the Green Objective is taken. From then on, the Green Door can be opened."
+        "description": "Taking a Red Objective assigns a Bunny challenge to the team. Roll a die to know which one players get. Each challenge can be done only once: tick the corresponding box when it is accomplished. Re-roll if necessary. Several Bunny challenges may be ongoing at the same time. Taking a Red Objective does not grant Adrenaline Points. Instead, accomplishing a Bunny challenge grants 5 Adrenaline Points to all Survivors."
+      },
+      {
+        "title": "1: Fight injustice",
+        "description": "If there is already an Abomination on the board, replace it with an Abominacop. Then, it gets an extra Activation. If there is no Abominacop on the board, spawn an Abominacop on the nearest Spawn Zone (if several are at the same distance, players choose). This Bunny challenge is accomplished when the Abominacop is eliminated."
+      },
+      {
+        "title": "2: Help a friend",
+        "description": "Place a random Survivor that the players didn�t choose in the nearest Zone containing an Objective token (if several are at the same distance, players choose). If all Objectives are taken, place them on the Survivor Starting Zone instead. They are a Companion to rally. This Bunny challenge is accomplished when the Companion is rallied. If the Companion is eliminated, the game is not lost and this Bunny challenge can be rolled again."
+      },
+      {
+        "title": "3: Pedal to the metal",
+        "description": "Eliminate 10 Zombies (no matter the type) with the Police Car. Set the eliminated Zombie miniatures aside to keep the count until this Bunny challenge is accomplished. When it is done, the miniatures go back to the miniature reserve."
+      },
+      {
+        "title": "4: Clean my room",
+        "description": "Set 10 tokens of player�s choosing in the nearest Zone containing a Pimpweapon Crate (if several are at the same distance, players choose). If all Pimpweapon Crates are taken, place them in the building Zone on tile 9R instead. A Survivor standing in the Zone may spend Actions to remove these tokens on a 1-for-1 basis. This Bunny challenge is accomplished when all tokens are removed."
+      },
+      {
+        "title": "5: Hoard plushies",
+        "description": "This Bunny challenge is accomplished when all Survivors� inventories are full."
+      },
+      {
+        "title": "6: I didn�t lose the key! Mommy just hasn�t looked for it yet",
+        "description": "Roll a die each time a Runner is eliminated. On a 6, place the Green Objective in the Runner�s Zone. This Bunny challenge is accomplished when the Green Objective is taken. From then on, the Green Door can be opened."
       }
     ],
     "tiles": [
@@ -1409,7 +1433,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "intro": "Josh cursed as he realized his friends were caught by the cops and he was the only one to escape the Subway station. Life was never easy on them. Now, he was on his way to the police station to figure out what bogus charges the cops would pin on his friends, but he quickly realized that while the streets were filled with people, none of whom were alive. Never, ever easy...",
     "objectives": [
       "Find and take the Green Objective.",
-      "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it. Survivor"
+      "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
@@ -2022,7 +2046,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Today is December the 24th. To keep a sense of normalcy in this nightmare we’re living in, we’re just going to focus on preparing a huge Christmas feast for everyone! I’m pretty sure Uncle Clay’s Butchery (rest his poor soul) had some frozen turkeys stocked in his locked freezer before all of this started. It’s time to go shopping for some turkey!",
     "objectives": [
-      "Take the Green Objective (a frozen turkey!).",
+      "Take the Green Objective (a frozen turkey!). This and the next Objective can be accomplished in any order.",
       "Find a Bag of Rice card and a Canned Food card.",
       "Get out! Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn if there are no Zombies in it."
     ],
@@ -2605,9 +2629,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Wanda was working hard at Clancy’s Dinner when the zombie apocalypse started. One moment, it was full of customers, and the next, it was surrounded by infected people. She was ready to fight them or die trying, but her friend Ned convinced her otherwise. He told her that the best plan was to gather weapons and supplies, then find someplace safe. Wanda grabbed an old cleaver from the kitchen, but she had a good feeling she’d soon be slicing zombie heads with something much bigger...",
     "objectives": [
-      "Take at least 2 Red Objectives.",
-      "Gather and keep at least 2 food cards (Bag of Rice, Canned Food, or Water).",
-      "Are we really safe here? Reach the Exit with both Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+      "Stock Up. Accomplish these Objectives in any order: Take at least 2 Red Objectives, and gather and keep at least 2 food cards (Bag of Rice, Canned Food, or Water).",
+      "THEN Are we really safe here? Reach the Exit with both Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
@@ -2617,7 +2640,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "One step beyond",
-        "description": "Each Objective token gives 5 AP for the Survivor who takes it."
+        "description": "Each Objective token gives 5 AP for the Survivor who takes it. The Green Objective gives 5 AP to all Survivors."
       },
       {
         "title": "Just walls",
@@ -3317,7 +3340,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "It’s bath time!",
-        "description": "Once during the game, a Survivor holding Agatha and standing in the indicated bathtub Zone\nspend 1 Action. Add 3 Agatha counters to the pool."
+        "description": "Once during the game, a Survivor holding Agatha and standing in the indicated bathtub Zone (marked 1) can spend 1 Action. Add 3 Agatha counters to the pool."
       },
       {
         "title": "What do we have here? Toys!",
@@ -3325,7 +3348,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "A huge meat grinder",
-        "description": "A huge meat grinder stands in the marked diner Zone\n. Any Survivor standing in this Zone can spend 1 Action and eliminate all Zombies standing in it, gaining all related AP. Using the meat grinder is the only way to eliminate the Abominacop."
+        "description": "A huge meat grinder stands in the marked diner Zone (marked 2). Any Survivor standing in this Zone can spend 1 Action and eliminate all Zombies standing in it, gaining all related AP. Using the meat grinder is the only way to eliminate the Abominacop."
       },
       {
         "title": "Reinforced doors",
@@ -3337,7 +3360,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Cars",
-        "description": "- The Police Car cannot be driven until the Abominacop has been placed on the board. When searching it, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search.\n- The Pimpmobile cannot be driven. It does not hold a Pimpweapon. The first Survivor Searching it takes the hidden Molotov instead. They can reorganize then their inventory for free.\nTHE SAMARITAN’S DAUGHTER\nPlayers may use the Survivor called Gabriel,\nfeatured as a Kickstarter exclusive for Zombicide: 2nd Edition. In that case, Gabriel must carry\nAgatha for the duration of the game."
+        "description": "- The Police Car cannot be driven until the Abominacop has been placed on the board. When searching it, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search.\n- The Pimpmobile cannot be driven. It does not hold a Pimpweapon. The first Survivor Searching it takes the hidden Molotov instead. They can reorganize then their inventory for free."
+      },
+      {
+        "title": "The Samaritan’s Daughter",
+        "description": "Players may use the Survivor called Gabriel, featured as a Kickstarter exclusive for Zombicide: 2nd Edition. In that case, Gabriel must carry Agatha for the duration of the game."
       }
     ],
     "tiles": [
@@ -4016,16 +4043,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "We thought hiding in a military base during the zombie apocalypse was a genius idea, but we were completely wrong! In this area of Fort Hendrix was the barracks of a sniper squad, and to our misfortune, the entire platoon has turned into zombies! But we got a message over the radio. A member of the Elite Squad that was in charge of Dr. Linda Kirkland’s security has taken refuge in one of the barracks and locked herself in there. She has little time until her hideout is invaded by these disgusting monsters! The morning light will give us an advantage to exfiltrate her and find a safe way out of here. That way, we will certainly have a much better chance of surviving out there!\nThis is a standalone Mission, played independently from the Fort Hendrix Campaign.",
     "objectives": [
-      "Rescue the elite soldier.",
-      "Eliminate all Shooter Walkers, both on the board and in the reserve (see Special Rules).",
-      "Find a secure Exit (see Special Rules).",
-      "Reach the Exit Zone with all Survivors and the Elite Soldier. They may escape through this Zone at the end of their Turn as long as there are no Zombies in it. The game is lost if any Survivor or the Elite Soldier is eliminated."
+      "Exterminate the sniper squad. Complete these objectives in any order: Rescue the elite soldier; eliminate all Shooter Walkers, both on the board and in the reserve (see Special Rules); find a secure Exit (see Special Rules).",
+      "THEN Reach the Exit Zone with all Survivors and the Elite Soldier. They may escape through this Zone at the end of their Turn as long as there are no Zombies in it. The game is lost if any Survivor or the Elite Soldier is eliminated."
     ],
     "objectivesOrdered": true,
     "specialRules": [
       {
         "title": "Setup",
-        "description": "- Shuffle the Blue and Green Objectives among the Red Objectives, facedown.\n- Place 3 Shooter Walkers in the indicated Zones.\n- Penny’s miniature represents the elite soldier to save. Place her in the indicated Zone.\n- Replace the standard Equipment decks with Fort Hendrix’ Advanced Equipment decks."
+        "description": "- Starting hour: 10am.\n- Shuffle the Blue and Green Objectives among the Red Objectives, facedown.\n- Place 3 Shooter Walkers in the indicated Zones.\n- Penny’s miniature represents the elite soldier to save. Place her in the indicated Zone.\n- Replace the standard Equipment decks with Fort Hendrix’ Advanced Equipment decks."
       },
       {
         "title": "Facing the sniper squad",
@@ -4156,17 +4181,16 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       "base",
       "zc"
     ],
-    "intro": "Now\nit’s\nundeniable\nthat\nthe\ncapital\nhas fallen! Chaos is rampant and no one knows the whereabouts of the President. One of our Secret Service contacts has notified us that there are two important agents somewhere in the White House. They need to be moved to the presidential bunker for protection as soon as possible. We suggested a deal. We rescue and escort the two Secret Agents in exchange for letting us into the secret bunker. We know there are other groups of survivors around here maybe doing the same (maybe not), so we have to be quick!\nGround Floor\nThis is a standalone Mission, played independently from the Washington, Z.C. Campaign.\nFirst Floor",
+    "intro": "Now it’s undeniable that the capital has fallen! Chaos is rampant and no one knows the whereabouts of the President. One of our Secret Service contacts has notified us that there are two important agents somewhere in the White House. They need to be moved to the presidential bunker for protection as soon as possible. We suggested a deal. We rescue and escort the two Secret Agents in exchange for letting us into the secret bunker. We know there are other groups of survivors around here maybe doing the same (maybe not), so we have to be quick!\nThis is a standalone Mission, played independently from the Washington, Z.C. Campaign.",
     "objectives": [
-      "Rescue both Secret Agents.",
-      "Find the entrance to the Secret Presidential Bunker (Exit).",
-      "Reach the Exit Zone with all Survivors and both rescued Secret Agents. They may escape through this Zone at the end of their Turn as long as there are no Zombies in it. The game is lost if any Survivors or Secret Agents are eliminated."
+      "Save the agents. Complete these objectives in any order: Rescue both Secret Agents; find the entrance to the Secret Presidential Bunker (Exit).",
+      "THEN Reach the Exit Zone with all Survivors and both rescued Secret Agents. They may escape through this Zone at the end of their Turn as long as there are no Zombies in it. The game is lost if any Survivors or Secret Agents are eliminated."
     ],
     "objectivesOrdered": true,
     "specialRules": [
       {
         "title": "Setup",
-        "description": "- Place the Blue and Green Objectives randomly among the Red Objectives, facedown.\n- Survivors start the game separated equally (players choose) among the 2 Starting Zones.\n- Taylor and the President’s miniatures represent the secret agents. Place them in the indicated Zones. They are considered to be Companions.\n- Replace the standard Equipment decks with Washington Z.C.’s Advanced Equipment decks."
+        "description": "- Starting hour: 11am.\n- Place the Blue and Green Objectives randomly among the Red Objectives, facedown.\n- Survivors start the game separated equally (players choose) among the 2 Starting Zones.\n- Taylor and the President’s miniatures represent the secret agents. Place them in the indicated Zones. They are considered to be Companions.\n- Replace the standard Equipment decks with Washington Z.C.’s Advanced Equipment decks."
       },
       {
         "title": "Floors",
@@ -4515,7 +4539,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Open sesame!",
-        "description": "- The Blue Door cannot be opened until all Red Objectives in its map have been taken.\nMap 01\nMap 02\n- The Green Door cannot be opened until all Red Objectives in its map have been taken.\n- The Red Door can’t be opened."
+        "description": "- The Blue Door cannot be opened until all Red Objectives in its map have been taken.\n- The Green Door cannot be opened until all Red Objectives in its map have been taken.\n- The Red Door can’t be opened."
       },
       {
         "title": "Cleaning up the Locust’s shelter",
@@ -4691,9 +4715,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nDear diary,\nWe heard rumors about an abandoned warehouse filled with supplies and decided to check it out. We are running low anyway, and there’s no harm to gather more for our new base. And guess who we came across. I can’t believe it, but Rod is still alive and well... Turns out, he was a traitor all along, big surprise. We were led here by him, and we are now trapped inside with a bunch of zombies. Worst part is we have no idea where he has gone off to. But he can wait. We need to find a way to get out of here in one piece first!",
     "objectives": [
-      "Retrieve the Survivors’ belongings (take both Red Objectives).",
-      "Gain access to the Exit Zone by opening the Blue or Green Door (or both).",
-      "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
+      "Stayin’ Alive! Accomplish these Objectives in any order: Retrieve the Survivors’ belongings (take both Red Objectives); gain access to the Exit Zone by opening the Blue or Green Door (or both).",
+      "THEN Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
@@ -5201,9 +5224,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nFleeing amidst the chaos, we arrived at a large freeway that cut through a part of the city where, in the golden days, was a large shopping center. For now, only traces of those fancy stores remain. And in the middle of it all, a taxi driver is driving around insanely, running over everything he sees! We don’t know what’s going on, but there is not much time to find out. Things are getting more and more dangerous. We must take care of this guy NOW!",
     "objectives": [
-      "Find and plant the explosives to destroy the car. (See below)",
-      "Find the keys (take the Green Objective).",
-      "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
+      "Stayin’ Alive! Accomplish these Objectives in any order: Find and plant the explosives to destroy the car (see below); find the keys (take the Green Objective).",
+      "THEN Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
@@ -5387,9 +5409,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "by Rodrigo Sonnesso and Toi Von Glehn\nThese lovely zombies are surrounding us more and more and it seems that we’re running out of places to hide. Last night, while evading our oh so persistent pursuers, we saw some lights coming from the old school. We think that some incredibly smart kids are using it as a hiding place. Reeeally smart. They must think that they know every corner of that school since they play hide-and-seek all the time. Oh. Oh. Looks like that big group of zombies is about to invade the school at this very moment! Who would have thought? We better hurry and rescue those kids!",
     "objectives": [
-      "Rescue the 4 hidden kids (turning them into Companions).",
-      "Find the Exit.",
-      "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn as long as there are no Zombies in it."
+      "Stayin’ Alive! Accomplish these Objectives in any order: Rescue the 4 hidden kids (turning them into Companions); find the Exit.",
+      "THEN Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn as long as there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
@@ -5869,8 +5890,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Defunct weapons and low ammunition count... No surprise there, considering what we’ve put them through lately. That being said, we’re desperate for supplies. Our old buddy Ned told us (it’s always him, isn’t it?) that there’s an old place downtown that used to be an army warehouse. There’s sure to be weapons and ammo there, right? Well, Ned’s plans have never let us down. So, in we go!",
     "objectives": [
-      "Take all Epic Weapon Crates.",
-      "Find the REALLY Epic Weapon (Blue Objective).",
+      "Getting powerful! Take all Epic Weapon Crates. (This and the next Objective may be done in any order.)",
+      "Find the REALLY Epic Weapon (Blue Objective). (This and the previous Objective may be done in any order; then the last Objective.)",
       "Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of their turn if there are no Zombies in it."
     ],
     "objectivesOrdered": true,
@@ -6044,9 +6065,9 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "They say that zombies retain some traits from when they were still alive. Right now, I’m beginning to believe it because of that weird clown that has been chasing us for miles! Peculiarly, he takes a special interest in shiny objects. We shoot him full of bullets whenever he’s distracted, but it’s never enough to put him down for good. New plan: we’re going to find and use the fanciest necklace in Rio as bait to trap this clown in a place where he won’t be doing any more stalking. I bet that Uruguaiana Street has what we are looking for. Let’s check it out!",
     "objectives": [
-      "Find the Jewelry (Green Objective).",
-      "Collect at least 2 Metal bars (Red Objectives).",
-      "Attract the Shiny Seeker (see Special Rules).",
+      "Stayin' Alive! Find the Jewelry (Green Objective). (This and the next Objective may be done in any order.)",
+      "Collect at least 2 Metal bars (Red Objectives). (This and the previous Objective may be done in any order.)",
+      "Then, in order: Attract the Shiny Seeker (see Special Rules).",
       "Capture the Shiny Seeker (see Special Rules)."
     ],
     "objectivesOrdered": true,
@@ -6921,7 +6942,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Mutant Zombies",
-        "description": "When a Mutant Zombie is defeated, place its miniature near the corresponding Zombie Spawn token (Blue or Green), if still in game. Mutant Zombies spawn in their corresponding Spawn Zone at the start of the next Zombie Phase:\n– Mutant Brute. Same stats as a Brute and counts as normal Brute for extra activations.\n– Radiation. When a Survivor kills the Mutant Brute, roll a die and add 2 to the result. If there are any other Survivors in the Brute Zone, distribute that many Wounds among them. Otherwise, distribute the wounds among Zombies there. You must first assign wounds to Walkers and/or Runners, before assigning to Brutes and/or Abominations.\n– Mutant Runner. Same stats as Runner and counts as normal Runner for extra activations. Immune to Radiation.\n– Radioactive Smoke. Attacks targeting the Mutant Runner’s Zone have -1 to dice roll: Combat. At the end of the Zombie Phase, Zombies in Line of Sight of the Mutant Runner move 2 Zones toward it, ignoring any Survivors in their path.\nSurvivor Starting Zone color base GREEN color base BLUE"
+        "description": "When a Mutant Zombie is defeated, place its miniature near the corresponding Zombie Spawn token (Blue or Green), if still in game. Mutant Zombies spawn in their corresponding Spawn Zone at the start of the next Zombie Phase:\n– Mutant Brute. Same stats as a Brute and counts as normal Brute for extra activations.\n– Radiation. When a Survivor kills the Mutant Brute, roll a die and add 2 to the result. If there are any other Survivors in the Brute Zone, distribute that many Wounds among them. Otherwise, distribute the wounds among Zombies there. You must first assign wounds to Walkers and/or Runners, before assigning to Brutes and/or Abominations.\n– Mutant Runner. Same stats as Runner and counts as normal Runner for extra activations. Immune to Radiation.\n– Radioactive Smoke. Attacks targeting the Mutant Runner’s Zone have -1 to dice roll: Combat. At the end of the Zombie Phase, Zombies in Line of Sight of the Mutant Runner move 2 Zones toward it, ignoring any Survivors in their path."
       }
     ],
     "tiles": [
@@ -7231,7 +7252,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "materials": [
       "base"
     ],
-    "intro": "Rumors travel fast in the apocalypse. Word is there’s a government military base nearby, aban-doned in a hurry when everything fell apart -but not empty. Deep inside, behind locked doors and reinforced walls, something was left behind: confidential documents. No one knows exactly what they contain. Maybe records about how the outbreak started. Maybe proof it wasn’t an acci-dent. Maybe - a cure. The plan is simple: breach the base, find a way into the secure archive room, grab whatever intel we can, and gear up along the way. Military bases are never short on weapons - and we have a feeling we’re going to need them.",
+    "intro": "Rumors travel fast in the apocalypse. Word is there’s a government military base nearby, abandoned in a hurry when everything fell apart -but not empty. Deep inside, behind locked doors and reinforced walls, something was left behind: confidential documents. No one knows exactly what they contain. Maybe records about how the outbreak started. Maybe proof it wasn’t an accident. Maybe - a cure. The plan is simple: breach the base, find a way into the secure archive room, grab whatever intel we can, and gear up along the way. Military bases are never short on weapons - and we have a feeling we’re going to need them.",
     "objectives": [
       "Take the Army Sniper Rifle and the Plenty of Bullets card on tile 8R.",
       "Reach the Secure Archive Room (QR Code Zone on tile 4R) with all Survivors. They may escape through this Zone at the end of their turn as long as there are no Zombies in it.",
@@ -7257,7 +7278,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Yes Sir!",
-        "description": "At the end of every Player Phase, each Walker, Runner, and Abomination in a Zone containing at least 1 Brute (considered an army Sergeant) immediately gains an additional Move Action. Then, all Zombies activate normally during the Zombie Phase. weapons once.\nSurvivor the place of the previous one.\nMay be used in the Backpack.\nSniper.\nStarting Zone\nweapons once. the place of the previous one.\nMay be used in the Backpack."
+        "description": "At the end of every Player Phase, each Walker, Runner, and Abomination in a Zone containing at least 1 Brute (considered an army Sergeant) immediately gains an additional Move Action. Then, all Zombies activate normally during the Zombie Phase."
       }
     ],
     "tiles": [
@@ -7950,7 +7971,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Setup",
-        "description": "– Replace the Zombicide: 2nd Edition’s Equipment, Starting Equipment, and Epic Weapon decks with the corresponding Advanced counterpart in Pariz.\n– Place Marie Antoinette and 8x Walkers as indicated in the map."
+        "description": "– Replace the Zombicide: 2nd Edition’s Equipment, Starting Equipment, and Epic Weapon decks with the corresponding Advanced counterpart in Pariz.\n– Place Marie Antoinette and 8x Walkers as indicated in the map.\n– Starting hour: 7 am."
       },
       {
         "title": "Too Crowded!",
@@ -8680,11 +8701,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Beer Pint",
-        "description": "A Survivor holding at least one Beer Pint (Noise token) token has the +2 Dice: Combat skill. Whenever that Survivor performs a Combat Action and rolls any unmodified result of “1”, lay down their miniature. A Survivor cannot perform any Action, except an Action to get up. Then, they resume their Turn normally. A downed Survivor can still be chosen by other Survivors for Reorganize/Trade Actions, still attract Zombies, and can still be attacked!"
+        "description": "A Survivor holding at least one Beer Pint (Noise token) token has the +2 Dice: Combat skill. Whenever that Survivor performs a Combat Action and rolls any unmodified result of “1”, lay down their miniature. A Survivor cannot perform any Action, except an Action to get up. Then, they resume their Turn normally. A downed Survivor can still be chosen by other Survivors for Reorganize/Trade Actions, still attract Zombies, and can still be attacked!\n+2 Dice: Combat. Each of the Survivor's weapons rolls 2 extra dice with Combat Actions. Dual weapons each gain 2 dice, for a total of +4 dice per Dual Action."
       },
       {
         "title": "Drunken Zombies",
-        "description": "The Green Spawn Zone is inactive and becomes active as soon as the first Beer Pint is brewed.\n+2 DICE: COMBAT"
+        "description": "The Green Spawn Zone is inactive and becomes active as soon as the first Beer Pint is brewed."
       }
     ],
     "tiles": [
@@ -10171,11 +10192,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Cardio Training",
-        "description": ". In this mission Runners get 1 extra Action for each activation(for a total of 3)"
+        "description": "In this mission Runners get 1 extra Action for each activation (for a total of 3)"
       },
       {
         "title": "Weight bench",
-        "description": "In this mission Fatties ) inflict 2 Wounds."
+        "description": "In this mission Fatties inflict 2 Wounds."
       },
       {
         "title": "Sunday Sportsmen",
@@ -10183,7 +10204,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Supply",
-        "description": "Each Objective gives 5 Adrenaline points to the Survivor who takes it. Keep this counter on the Survivor’s Identity Card. It does not take up any space in the Inventory.\nDuring your Activation you may discard an Objective (! Only one per Activation) to gain 1 additional Action."
+        "description": "Each Objective gives 5 Adrenaline points to the Survivor who takes it. Keep this counter on the Survivor�s Identity Card. It does not take up any space in the Inventory.\nDuring your Activation you may discard an Objective (! Only one per Activation) to gain 1 additional Action."
       },
       {
         "title": "Run away!",
@@ -10195,7 +10216,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Good Stuff!",
-        "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free.\n(Balèze"
+        "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
       }
     ],
     "tiles": [
@@ -10425,12 +10446,12 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it."
       },
       {
-        "title": "At least there’s nothing to worry on this side",
-        "description": "The blue and green Spawn Zones are inactive during Spawn Steps. They are still affected by the “Drawing Attention” special rule."
+        "title": "At least there�s nothing to worry on this side",
+        "description": "The blue and green Spawn Zones are inactive during Spawn Steps. They are still affected by the �Drawing Attention� special rule."
       },
       {
         "title": "Drawing attention",
-        "description": "Whenever a Survivor ends his Turn with a Line of Sight to one or more Spawn Zones, immediately draw a Zombie card for these Spawn"
+        "description": "Whenever a Survivor ends his Turn with a Line of Sight to one or more Spawn Zones, immediately draw a Zombie card for these Spawn Zones."
       },
       {
         "title": "Oh, oh, oh!",
@@ -10601,7 +10622,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Educators and childrens",
-        "description": ". The Survivor group must consist of 2 adults and 2 Survivor Kids."
+        "description": "The Survivor group must consist of 2 adults and 2 Survivor Kids."
       },
       {
         "title": "Find the children",
@@ -10609,7 +10630,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Isolated in the forest",
-        "description": "No searh Action is possible in this mission (Ignore the standard digging rules and those presented in the"
+        "description": "No search Action is possible in this mission (Ignore the standard digging rules and those presented in the ITS Rulebook)"
       },
       {
         "title": "Scouting Techniques",
@@ -10893,7 +10914,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "It’s over here!",
-        "description": "When the green objective is taken: place the Exit (in the indicated location) on the Tile where the objective was taken. . At night I die... when the Zombie deck* is exhausted it is not reshuffled, if you have to draw a card from the Zombie deck and it is exhausted: the game is lost. * (Note: for”testers”: a deck of about 40 cards is recommen- ded for the race against time to be effective/interesting in this mission)\n. It passed by here, it will pass by there again... Each Objective gives 5 Adrenaline Points to the Survivor who takes it\n.Leaving the district. Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it.\n. Oh Oh! Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free.\nThis mission has a version for Z. Fantasy: \"KvmBP56 - At the Crossroads\"."
+        "description": "When the green objective is taken: place the Exit (in the indicated location) on the Tile where the objective was taken. . At night I die... when the Zombie deck* is exhausted it is not reshuffled, if you have to draw a card from the Zombie deck and it is exhausted: the game is lost. * (Note: for”testers”: a deck of about 40 cards is recommended for the race against time to be effective/interesting in this mission)\n. It passed by here, it will pass by there again... Each Objective gives 5 Adrenaline Points to the Survivor who takes it\n.Leaving the district. Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it.\n. Oh Oh! Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free.\nThis mission has a version for Z. Fantasy: \"KvmBP56 - At the Crossroads\"."
       }
     ],
     "tiles": [
@@ -11035,12 +11056,12 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "- place the doors open as shown."
       },
       {
-        "title": "There’s movement here!",
-        "description": "Draw a card from the Invasion deck for each Area marked with a"
+        "title": "There�s movement here!",
+        "description": "Draw a card from the Invasion deck for each Area marked with a numbered \"1\" token."
       },
       {
-        "title": "Someone’s been here before ...",
-        "description": "in this mission Survivors cannot perform a Search Action.\n(Note: “Scavenger” skill does not override this special rule: Searching Street Zone is not possible with this skill / The effects of “Hold your nose” skill are not affected and continue to apply)."
+        "title": "Someone�s been here before ...",
+        "description": "in this mission Survivors cannot perform a Search Action.\n(Note: �Scavenger� skill does not override this special rule: Searching Street Zone is not possible with this skill / The effects of �Hold your nose� skill are not affected and continue to apply)."
       },
       {
         "title": "There must be a package of cookies left somewhere...",
@@ -11216,15 +11237,19 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Closed doors",
-        "description": "The green door cannot be opened until the green target has been taken.\nThe blue door cannot be opened until the blue target has been taken. nv"
+        "description": "The green door cannot be opened until the green target has been taken.\nThe blue door cannot be opened until the blue target has been taken."
       },
       {
         "title": "Police car",
-        "description": "When Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search.\n. it will bleed! Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free. ."
+        "description": "When Searching the Police Car, draw cards until a weapon card is drawn. Discard the other cards. The Aaahh!! card triggers the appearance of a Walker as usual and interrupts the Search."
+      },
+      {
+        "title": "it will bleed!",
+        "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
       },
       {
         "title": "Inexorable Pack",
-        "description": ". At each End of Turn phase: advance the farthest Invasion Zone from the Exit Zone to the Exit Zone by 1 Zone (The Starting Invasion Zone first, then Survivors' choice)."
+        "description": "At each End of Turn phase: advance the farthest Invasion Zone from the Exit Zone to the Exit Zone by 1 Zone (The Starting Invasion Zone first, then Survivors' choice)."
       }
     ],
     "tiles": [
@@ -11520,11 +11545,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Surprise!",
-        "description": "In this Mission, the Zombies have the initiative.\nTake an Zombie Spawn Phase Step before the first Survivors' turn.\nEach Objective gives 5 Adrenaline Points to the Survivor who takes it"
+        "description": "In this Mission, the Zombies have the initiative.\nTake an Zombie Spawn Phase Step before the first Survivors' turn."
+      },
+      {
+        "title": "Adrenaline",
+        "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
       },
       {
         "title": "This way!",
-        "description": "No, this way! When the last objective is retrieved, the location of the Exit Zone is designated, roll 1 die:\nto the airport\nto the hopital"
+        "description": "No, this way! When the last objective is retrieved, the location of the Exit Zone is designated, roll 1 die:\n- 1-3: place the Exit Zone at the airport (Exit 1)\n- 4-6: place the Exit Zone at the hospital (Exit 2)"
       },
       {
         "title": "Police car",
@@ -11535,7 +11564,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
       },
       {
-        "title": "It’s powerful!",
+        "title": "It's powerful!",
         "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
       }
     ],
@@ -11694,19 +11723,23 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Setup",
-        "description": "- Do not place Pimpweapon Crate or Objective in the Electro- Cosmic Portal Area (9R).\n- Place the blue and the Green Objectives randomly among the Red Objectives, facedown.\nStairs. An Actor may spend an Action to move quickly from one open door (representing stairs leading from one floor to another) to another open door connected to it.\n- No line of sight can be drawn between two staircases.\n- opening a staircase door immediately opens its \"twin\" (the door connected to it).\nis connected to is connected to"
+        "description": "- Do not place Pimpweapon Crate or Objective in the Electro-Cosmic Portal Area (9R).\n- Place the blue and the Green Objectives randomly among the Red Objectives, facedown."
+      },
+      {
+        "title": "Stairs",
+        "description": "An Actor may spend an Action to move quickly from one open door (representing stairs leading from one floor to another) to another open door connected to it.\n- No line of sight can be drawn between two staircases.\n- opening a staircase door immediately opens its \"twin\" (the door connected to it).\n- Staircase doors are connected by number: 1 to 1, 2 to 2, and blue 1 to blue 1."
       },
       {
         "title": "The electo-cosmic portal",
         "description": "It is inactive at the beginning of the game. becomes active as soon as a Survivor reaches Yellow Danger Level (07AP).\nThis Invasion Zone is the last one to be activated during the Zombies Phase."
       },
       {
-        "title": "It could be useful …",
+        "title": "It could be useful ...",
         "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it"
       },
       {
         "title": "Protons boost ø12",
-        "description": "The blue and green Objectives are Protons-magnetostatic boosts: keep this token on the Survivor’s Identity Card. It does not take up any space in the inventory and can be traded.\nA Survivor with a Proton Pack + Protons Booster has the capacity of his Proton Pack increased: the damage of this one is now 2."
+        "description": "The blue and green Objectives are Protons-magnetostatic boosts: keep this token on the Survivor's Identity Card. It does not take up any space in the inventory and can be traded.\nA Survivor with a Proton Pack + Protons Booster has the capacity of his Proton Pack increased: the damage of this one is now 2."
       },
       {
         "title": "By the will of Gozer",
@@ -11722,7 +11755,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Fire away!",
-        "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free.\nSecond floor\nfloor"
+        "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
       }
     ],
     "tiles": [
@@ -19208,11 +19241,27 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Objectives",
-        "description": "Each Objective gives 5 experience points to the Survivor who takes it. Put the blue Objective at random among the red Objectives. - The blue door can be opned once the blue Objective has been taken. - Taking a red Objective allows to draw Equipment cards until you find a weapon for the Survivor. Ignore and discard other cards (even the Aaahh! cards). The Survivor’s inventory can then be reorganized for free."
+        "description": "Each Objective gives 5 experience points to the Survivor who takes it. Put the blue Objective at random among the red Objectives. - The blue door can be opened once the blue Objective has been taken. - Taking a red Objective allows to draw Equipment cards until you find a weapon for the Survivor. Ignore and discard other cards (even the Aaahh! cards). The Survivor's inventory can then be reorganized for free."
       },
       {
         "title": "Closed rooms",
-        "description": "Some building Zones are isolated by doors. They are considered as seperate buildings when spawning Zombies. Do not spawn Zombies when you open the room with the green Objective."
+        "description": "Some building Zones are isolated by doors. They are considered as separate buildings when spawning Zombies. Do not spawn Zombies when you open the room with the green Objective."
+      },
+      {
+        "title": "Random invasion",
+        "description": "The Spawn Zones are numbered from 1 to 6, going clockwise from the blue Spawn Zone. Don't resolve the Spawn phase as usual. Instead, roll 4 dice and resolve the Spawns in the matching Zones, in ascending order. A single Zone can spawn multiple times during the same turn. You may change the number of dice rolled to adjust the difficulty and average game time (Easy: 3 dice / 60 min, Hard: 5 dice / 150 min)."
+      },
+      {
+        "title": "Alicia",
+        "description": "The green Objective is the 4 months old Alicia. The toddler uses the Loud Skill at the end of each Players' Phase. The Zone where Alicia is discovered doesn't contain Zombies when opened. It's too late to save her mother, but the little girl is alive and kicking. The Survivor taking the green Objective takes the baby, gaining 5 experience points. Featured as the token itself, Alicia takes a slot in the Inventory but is not considered as an Equipment. Of course, she keeps on using the Loud Skill at every Players' Phase. Survivors can trade the token as they would with an Equipment card. The game is lost if the Survivor holding Alicia is eliminated."
+      },
+      {
+        "title": "You can't use cars",
+        "description": ""
+      },
+      {
+        "title": "Pimpmobile",
+        "description": "The pimpmobile can be searched only once. It contains either the Evil Twins or Ma's Shotgun (draw randomly)."
       }
     ],
     "tiles": [
@@ -19878,8 +19927,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "objectivesOrdered": true,
     "specialRules": [
       {
-        "title": "Searching the Zombie feasts’ leftovers",
-        "description": "It’s disgusting, but it has to be done in order to find the green key. Put the green Objective randomly among the red Objectives, face down. Each Objective gives 5 experience points to the Survivor who takes it."
+        "title": "Searching the Zombie feasts' leftovers",
+        "description": "It's disgusting, but it has to be done in order to find the green key. Put the green Objective randomly among the red Objectives, face down. Each Objective gives 5 experience points to the Survivor who takes it."
       },
       {
         "title": "Electrically actuated door",
@@ -19895,7 +19944,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Cooking team",
-        "description": "The cook and his waitresses are still at work. At the beginning of the game, place a Fatty and two Walkers in the Zone marked"
+        "description": "The cook and his waitresses are still at work. At the beginning of the game, place a Fatty and two Walkers in the Zone marked on the map."
       }
     ],
     "tiles": [
@@ -20173,24 +20222,24 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "objectivesOrdered": true,
     "specialRules": [
       {
-        "title": "Don’t spoil the party!",
-        "description": "You can’t fulfill the second objective before the first. That means you can throw a Molotov in the cars’ Zone only if you took all Objectives first. On the other hand, you’re free to use any other weapon on the Zombies piled here."
+        "title": "Don't spoil the party!",
+        "description": "You can't fulfill the second objective before the first. That means you can throw a Molotov in the cars' Zone only if you took all Objectives first. On the other hand, you're free to use any other weapon on the Zombies piled here."
       },
       {
         "title": "The audience is already here",
         "description": "Many infected gathered around both cars. Before the beginning of the game, put 1 Abomination, 3 Fatties, 4 Runners and 10 Walkers in the indicated zone."
       },
       {
-        "title": "Method leads to succes",
-        "description": "Each Objective gives 5 experience points to the Survivor who"
+        "title": "Method leads to success",
+        "description": "Each Objective gives 5 experience points to the Survivor who takes it."
       },
       {
         "title": "What a rumpus",
-        "description": "The hurricane triggered both cars’ alarms. Put 2 Noise tokens, plus 1 per Survivor in the indicated Zone. These tokens aren’t removed (even if a Survivor dies)."
+        "description": "The hurricane triggered both cars' alarms. Put 2 Noise tokens, plus 1 per Survivor in the indicated Zone. These tokens aren't removed (even if a Survivor dies)."
       },
       {
         "title": "The hurricane wrecked these cars",
-        "description": "You can’t Search or drive them."
+        "description": "You can't Search or drive them."
       }
     ],
     "tiles": [
@@ -20837,13 +20886,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "“ I’ll bet you my last chocolate bar that we can kill the A-Bomb lurking in this hospital before noon. ” “ Look, we already came through here. There is no A-Bomb! ” “ So, easy money, then. Right? ” This exchange started us on the most stupid bet we could imagine. Now we are locked up in a hospital with an A-Bomb abomination on our tail. Just great.",
     "objectives": [
-      "Save your life. Reach the Exit Zone with at least one Survivor. Any Survi-vor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+      "Kill the A-Bomb and find the blue key. You choose the order, but you can't exit without the head of this Abomination.",
+      "Save your life. Reach the Exit Zone with at least one Survivor. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
       {
         "title": "Where did we come from?",
-        "description": "The player starting area can be located on any Event trigger. Choose the one you prefer. - Reveal the Event trigger chosen as the player starting area and Spawn Zombies. - Set the A-Bomb on the Spawn Zone closest to the player starting area."
+        "description": "The player starting area can be located on any Event trigger. Choose the one you prefer. Before the first Players' Phase:\n- Reveal the Event trigger chosen as the player starting area and Spawn Zombies.\n- Set the A-Bomb on the Spawn Zone closest to the player starting area."
       },
       {
         "title": "Zombies everywhere!",
@@ -24455,13 +24505,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "intro": "We were exploring an old bank when we discovered an odd door in the vault. It was leading to an underground bunker from the early 60’s, and looked in perfect condition. Then we got through the airlock without sending a scout first... Good news: the vault is huge. Like huge. Bad news: we’re now in hell. There are zombies everywhere, and the airlock is now locked. On second thought, after all, I’m happy we didn’t send a friend alone in this place. And from what I can see, I realize we’re not the first explorers to get trapped here in the past few months. These unfortunate souls.",
     "objectives": [
       "Take at least three Objectives.",
-      "Turn the rotating security gate and get to the Exit with all starting Survivors. Any Survivor may escape through the Exit Zone at the end of his Activation, as long as there are no Zombies in it. • Emergency Switch. Each time a Switch is activated, randomly draw an Objective from the emergency Switch pile. - Red: nothing happens. The Objective token is removed from the pile. - Blue: turn the Rotating Security Door a quarter turn to the"
+      "Turn the rotating security gate and get to the Exit with all starting Survivors. Any Survivor may escape through the Exit Zone at the end of his Activation, as long as there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
       {
         "title": "Setting",
-        "description": "- Set apart one blue and two red Objectives, face down, to form an emergency Switch pile (see “Emergency Switch” below). - Put the purple, white and yellow Objectives randomly among the red Objectives, face down. Each Objective gives 5 experience points to the Survivor who takes it. - Draw a Zombie card and spawn the corresponding Zombies on each room of tile 16P (starting tile)."
+        "description": "- Set apart one blue and two red Objectives, face down, to form an emergency Switch pile (see “Emergency Switch” below).\n- Put the purple, white and yellow Objectives randomly among the red Objectives, face down. Each Objective gives 5 experience points to the Survivor who takes it.\n- Draw a Zombie card and spawn the corresponding Zombies on each room of tile 16P (starting tile)."
       },
       {
         "title": "Hellbound",
@@ -24473,7 +24523,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Deeper underground",
-        "description": "The purple, white, and yellow Spawn Zones aren’t active from the beginning. Each Spawn Zone gets active as soon as the corresponding Switch is"
+        "description": "The purple, white, and yellow Spawn Zones aren’t active from the beginning. Each Spawn Zone gets active as soon as the corresponding Switch is used for the first time."
+      },
+      {
+        "title": "Emergency Switch",
+        "description": "Each time a Switch is activated, randomly draw an Objective from the emergency Switch pile.\n- Red: nothing happens. The Objective token is removed from the pile.\n- Blue: turn the Rotating Security Door a quarter turn to the left or right (you choose)."
       }
     ],
     "tiles": [
@@ -25048,20 +25102,29 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Before the zombies, Fat Joe Burger was a famous place where you could eat amazing burgers with a unique taste. Fat Joe had a “ special ingredient ” in his secret recipe, you see. Well, it seems that this special ingredient has some unpleasant effects on zombies. First, it attracts them. Second, it gives them an otherworldly stink. You can smell them blocks away whenever the wind blows in the wrong direction. And finally, after eating enough of this special ingredient, some zombies mutate beyond recognition and become deadly toxic. All this means that Fat Joe Burger and the vicinity require a zombicide. We will destroy all stocks of the special ingredient that we can find!",
     "objectives": [
-      "Find any stock of Fat Joe’s special ingredient. Take all the Objectives.",
-      "Where is Fat Joe? Eliminating a Fatty grants the Survivor one of the remaining Objectives from the Fat Joe pile (and gives an additional 5 XP).",
-      "Fat Joe’s keys. The blue door can’t be opened until the blue Objective has been taken. The green door can’t be opened until the green Objective has been taken.",
-      "Optional: Zombie Burger. Use this rule if you play with Toxic City Mall. Taking a double-sided red Objective (either by taking it or getting it with the Fat Joe pile) means your team found a stock of Fat Joe’s special ingredient. During the next Spawn Step, draw Zombie cards from the Toxic Zombie pile instead of the classic one. Taking multiple red Objectives during the same Game Turn has no additional effect."
+      "Find any stock of Fat Joe’s special ingredient. Take all the Objectives."
     ],
     "objectivesOrdered": false,
     "specialRules": [
       {
         "title": "Setup: Fat Joe’s keys and special ingredients stocks",
-        "description": "- Put two red Objectives on tiles 1B and 2B. - Shuffle all remaining red Objectives with the blue and the green ones. Randomly put six of them on tiles 5B, 5C, and 6C. Collect the remaining Objectives tokens in a special “Fat Joe” pile face down and near the board. Each Objective gives 5 experience points to the Survivor who takes it. - Optional: If you use Toxic City Mall, place all Toxic Zombie cards in a separate pile."
+        "description": "- Put two red Objectives on tiles 1B and 2B.\n- Shuffle all remaining red Objectives with the blue and the green ones. Randomly put six of them on tiles 5B, 5C, and 6C. Collect the remaining Objectives tokens in a special “Fat Joe” pile face down and near the board. Each Objective gives 5 experience points to the Survivor who takes it.\n- Optional: If you use Toxic City Mall, place all Toxic Zombie cards in a separate pile."
       },
       {
         "title": "Empty metro station",
-        "description": "Nothing to loot there. The starting"
+        "description": "Nothing to loot there. The starting Zone can’t be Searched."
+      },
+      {
+        "title": "Where is Fat Joe?",
+        "description": "Eliminating a Fatty grants the Survivor one of the remaining Objectives from the Fat Joe pile (and gives an additional 5 XP)."
+      },
+      {
+        "title": "Fat Joe’s keys",
+        "description": "The blue door can’t be opened until the blue Objective has been taken. The green door can’t be opened until the green Objective has been taken."
+      },
+      {
+        "title": "Optional: Zombie Burger",
+        "description": "Use this rule if you play with Toxic City Mall. Taking a double-sided red Objective (either by taking it or getting it with the Fat Joe pile) means your team found a stock of Fat Joe’s special ingredient. During the next Spawn Step, draw Zombie cards from the Toxic Zombie pile instead of the classic one. Taking multiple red Objectives during the same Game Turn has no additional effect."
       }
     ],
     "tiles": [
@@ -26320,31 +26383,29 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "intro": "I never believed in Santa, but I never used to believe in zombies either. Now I’ m not saying that thing is definitely the jolly red man, but he keeps muttering “ Naughty ” and, well I can’ t say this any other way, tossing out zombie elves from that oversized sac of his... I swear it feels like we’re in some B-Rated Christmas Horror movie... Anyway, Amy’s grandma had a book of old Christmas stories that said we have to gather “ Symbols of Christmas Cheer ” to stop this thing- even had pictures and everything. Alright gang, let ’s get out there and show these Zombies the true meaning of Christmas!",
     "objectives": [
       "Gather Christmas Cheer! Take all the Objectives to reveal the True Meaning of Christmas - the only way to stop the Santabomination! Each time one is picked up, that Survivor gains 5 experience points. When the last Objective is claimed, that token turns into the True Meaning of Christmas. Place the token in the survivor’s inventory. It doesn’t take any slot, and can be traded like an equipment. If the Survivor carrying the True Meaning of Christmas is killed, it drops in their Zone. Another Survivor may spend an Action to pick it up, not earning XP.",
-      "Take Down the Santabomination! While in the same Zone as the Santabomination, a Survivor with the True Meaning of Christmas can spend an Action to roll a die. On a 3+ the Santabomination is elliminated (on a roll of 2 or less they just didn’t believe hard enough). When this is done the Survivors win the game!",
-      "Objectives (5 XP)",
-      "Randomly among the red Objectives, facedown. They grant XP normally. Taking the green Objective also grants the Survivor the Chainsaw weapon. Taking the blue Objective grants the Survivor the Evil Twins weapon."
+      "Take Down the Santabomination! While in the same Zone as the Santabomination, a Survivor with the True Meaning of Christmas can spend an Action to roll a die. On a 3+ the Santabomination is eliminated (on a roll of 2 or less they just didn’t believe hard enough). When this is done the Survivors win the game!"
     ],
     "objectivesOrdered": false,
     "specialRules": [
       {
-        "title": "At Any Cost:",
-        "description": "Players only lose the game when the last Survivor is elliminated."
+        "title": "At Any Cost",
+        "description": "Players only lose the game when the last Survivor is eliminated."
       },
       {
-        "title": "",
-        "description": "The Santabomination: The Santabomination replaces the Standard Abomination. Any effect applying to the Abomination, is applied to the Santabomination instead. The Santabomination cannot be slain except by the True Meaning of Christmas. Santa activates at the beginning of each Zombie Spawn Phase. After it activates, roll a die for each Survivor in its Line of Sight. On a 3+ it declares that Survivor “Naughty!” and spawns 1 Runner (Zombie Elf) in his Zone. Christmas Eve: If it is Christmas Eve, the"
+        "title": "The Santabomination",
+        "description": "The Santabomination replaces the Standard Abomination. Any effect applying to the Abomination, is applied to the Santabomination instead. The Santabomination cannot be slain except by the True Meaning of Christmas. Santa activates at the beginning of each Zombie Spawn Phase. After it activates, roll a die for each Survivor in its Line of Sight. On a 3+ it declares that Survivor “Naughty!” and spawns 1 Runner (Zombie Elf) in his Zone."
       },
       {
-        "title": "",
-        "description": "Santabomination gets 2 Actions per Activation."
+        "title": "Christmas Eve",
+        "description": "If it is Christmas Eve, the Santabomination gets 2 Actions per Activation."
       },
       {
-        "title": "Old Habits Die Hard:",
+        "title": "Old Habits Die Hard",
         "description": "All Bag of Rice, Canned Food, and Water Items become Milk and Cookies. If attacked by the Santabomination, they may discard 1 Milk and Cookies to stop that attack. During their turn, Survivors may also drop these items in their space for free (place a Noise Token in that space to represent the Milk and Cookies). When the Santabomination activates, if he is within 3 spaces of Milk and Cookies, he prioritizes moving to those spaces. Remove any tokens from spaces he enters."
       },
       {
-        "title": "Christmas Gifts:",
-        "description": "Place the blue and the green"
+        "title": "Christmas Gifts",
+        "description": "Place the blue and the green Objectives randomly among the red Objectives, facedown. They grant XP normally. Taking the green Objective also grants the Survivor the Chainsaw weapon. Taking the blue Objective grants the Survivor the Evil Twins weapon."
       }
     ],
     "tiles": [
@@ -26853,7 +26914,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Dr. Yuval - Journal\nSeptember 17th - The Supply Gathering team reported a new creature, what seems to be a new mutation of zombie. Apparently, the creature tore Jimmy to pieces with a single blow.\nI’m really worried. This means the zombies may never stop mutating...",
     "objectives": [
-      "Assemble C4s: Gather the 3 Objective Tokens Horror Explodes: Kill the Mutated Abomination"
+      "Assemble C4s: Gather the 3 Objective Tokens.",
+      "Horror Explodes: Kill the Mutated Abomination."
     ],
     "objectivesOrdered": false,
     "specialRules": [
@@ -27041,29 +27103,21 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "We’ve been living here for a long time, but life has never been easy. It’s just another day of post-apocalyptic farming: kill some zombies and plant some taters.",
     "objectives": [
-      "Plant enough food. Find the seeds, fertilizer and water to plant 5 potatoes (see Special Rules). od. Find zer and potatoes s)."
+      "Plant enough food. Find the seeds, fertilizer and water to plant 5 potatoes (see Special Rules)."
     ],
     "objectivesOrdered": false,
     "specialRules": [
       {
         "title": "Setup",
-        "description": "- Place a Walker, a Fatty, and a Runner in the indicated Zones - Make a separate Equipment deck with the following 16 cards: Farming Equipment: 3 Water, 3 bags of fertilizer (Bag of Rice), 3 canned seeds (Canned Food) Weapons: Rifl e, Scope, Sub-MG, Katana, Shotgun, Evil Twins and Chainsaw. Then, shuffl e this additional deck and place 4 cards from it in each of the indicated storage rooms, facedown. each of"
+        "description": "- Place a Walker, a Fatty, and a Runner in the indicated Zones\n- Make a separate Equipment deck with the following 16 cards: Farming Equipment: 3 Water, 3 bags of fertilizer (Bag of Rice), 3 canned seeds (Canned Food). Weapons: Rifle, Scope, Sub-MG, Katana, Shotgun, Evil Twins and Chainsaw. Then, shuffle this additional deck and place 4 cards from it in each of the indicated storage rooms, facedown."
       },
       {
         "title": "Limited carry capacity",
         "description": "Each Survivor may carry only one farming Equipment at any time."
       },
       {
-        "title": "Limit",
-        "description": "farming farming"
-      },
-      {
         "title": "Farming",
-        "description": "The camp Zones on tile 7V and 8V represent fertile ground for potato planting. Each of them may receive up to 1 farming Equipment card of each type (Bag Of Rice, Canned Food, or Water). Dropping a farming Equipment in a camp Zone without a potato earns 5 XP to the Survivor. a"
-      },
-      {
-        "title": "Farm",
-        "description": "fertile g up to 1 up to 1 d Canned a ca a camp When a camp Zone has a copy of each farming Equipment, place an Objective token in it, for free. It represents a potato. Then remove all 3 farming Equipment cards, and distribute them among 3 of the storage rooms (your choice). When a When a place a place a Then re them a them a"
+        "description": "The camp Zones on tile 7V and 8V represent fertile ground for potato planting. Each of them may receive up to 1 farming Equipment card of each type (Bag Of Rice, Canned Food, or Water). Dropping a farming Equipment in a camp Zone without a potato earns 5 XP to the Survivor.\nWhen a camp Zone has a copy of each farming Equipment, place an Objective token in it, for free. It represents a potato. Then remove all 3 farming Equipment cards, and distribute them among 3 of the storage rooms (your choice)."
       }
     ],
     "tiles": [
@@ -27686,7 +27740,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "You heard rumors of a convenience store that, by some miracle, is still intact. You managed to reach it silently, avoiding some zombies lurking around. A few seconds after you stepped in, you hear a sound you never guessed you would hear again. A phone was ringing. The surprise was replaced by your survival instinct kicking in. You rushed to answer the phone quickly or the noise would attract unwanted visitors. The call was not very clear but through the garbled static you could hear a male voice: “ ... I’m Bob... at the Power Stat... everything... the transformer will blow up... die... everyone... trapped... ” You hung up, not saying a word. You know the location of the Power Station, but it is such a large area. So... where is Bob?",
     "objectives": [
-      "Find Bob! Take the Objectives until you fi nd the Green one.",
+      "Find Bob! Take the Objectives until you find the Green one.",
       "Rescue Bob! Bob is weak and needs food! (See Special Rule “Rescuing Bob”).",
       "Shut down the system. Bring Bob to the transformer to shut it down. The transformer is represented by the Blue Objective.",
       "Exit. Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
@@ -27706,8 +27760,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "When a Red Objective is found, place the token on the Survivor’s Dashboard. It doesn’t take an inventory slot and can be traded like an Equipment card."
       },
       {
-        "title": "",
-        "description": "Rescuing Bob. The Survivor revealing the Green Objective found Bob. Unfortunately, he is too weak to be moved. Set the Objective back in the Zone where it has been found with its Green side up. To take the Green Objective, a Survivor must fi rst discard a food card (Canned Food, Rice, or Water) in Bob’s Zone. Then, place the Green Objective token on the Survivor’s Dashboard (no additional XP is gained). It doesn’t take an inventory slot and can be traded like an Equipment card."
+        "title": "Rescuing Bob",
+        "description": "The Survivor revealing the Green Objective found Bob. Unfortunately, he is too weak to be moved. Set the Objective back in the Zone where it has been found with its Green side up. To take the Green Objective, a Survivor must first discard a food card (Canned Food, Rice, or Water) in Bob’s Zone. Then, place the Green Objective token on the Survivor’s Dashboard (no additional XP is gained). It doesn’t take an inventory slot and can be traded like an Equipment card."
       },
       {
         "title": "Shutting down the transformer",
@@ -28204,7 +28258,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Car barricades",
-        "description": "Cars across the streets are obstacles between Zones. - Survivors spend 1 additional Move Action to cross a car. - Zombies cannot Move whenever they reach a Zone bordered by a car. When 10 Zombies are blocked this way in a Zone, the car is destroyed and removed from the board. The car no longer hinders Move Actions and"
+        "description": "Cars across the streets are obstacles between Zones. - Survivors spend 1 additional Move Action to cross a car. - Zombies cannot Move whenever they reach a Zone bordered by a car. When 10 Zombies are blocked this way in a Zone, the car is destroyed and removed from the board. The car no longer hinders Move Actions and Zombie movement."
       }
     ],
     "tiles": [
@@ -28677,7 +28731,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "Whenever you trigger an Event, roll the Spawn dice twice. The Survivor who triggered the Event receives 5 XP."
       },
       {
-        "title": "The helicopter can be fl own",
+        "title": "The helicopter can be flown",
         "description": "The Helicopter can carry up to 6 Survivors. It can take off or land on the helipad (tile 9R) and wasteland (tile 7V)."
       }
     ],
@@ -29122,7 +29176,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Trick or Threat?",
-        "description": "Survivors make a choice whenever they open a door: - Trick: The Survivor earns 5 XP. Building Zones that are opened this way for the fi rst time don’t spawn Zombies. Instead, each Spawn Zone will spawn an extra Zombie card during the next Spawn Step (this effects stacks if multiple doors are opened that way). Building Zones opened this way cannot be Searched. Players may mark such Zones to remind them of the effect. - Threat: The Survivor may immediately perform a free Search Action, even if they are not in a building Zone (a Survivor can still only perform a single Search Action during each of their Turns)."
+        "description": "Survivors make a choice whenever they open a door: - Trick: The Survivor earns 5 XP. Building Zones that are opened this way for the first time don’t spawn Zombies. Instead, each Spawn Zone will spawn an extra Zombie card during the next Spawn Step (this effects stacks if multiple doors are opened that way). Building Zones opened this way cannot be Searched. Players may mark such Zones to remind them of the effect. - Threat: The Survivor may immediately perform a free Search Action, even if they are not in a building Zone (a Survivor can still only perform a single Search Action during each of their Turns)."
       }
     ],
     "tiles": [
@@ -29405,6 +29459,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "Gear up",
         "description": "Each Survivor may keep 1 Equipment card (from the Equipment Deck) from this Mission and use it in the next."
+      },
+      {
+        "title": "A Taxi Saga campaign",
+        "description": "A Taxi Saga is a 3-Mission campaign. The same Survivors are kept from one Mission to the next. Any Survivor turned into a Zombivor stays that way until the end of the campaign."
       }
     ],
     "tiles": [
@@ -29558,6 +29616,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "Gear up",
         "description": "Each Survivor may keep 1 Equipment card (from the Equipment Deck) from this Mission to the next."
+      },
+      {
+        "title": "A Taxi Saga campaign",
+        "description": "A Taxi Saga is a 3-Mission campaign. The same Survivors are kept from one Mission to the next. Any Survivor turned into a Zombivor stays that way until the end of the campaign."
       }
     ],
     "tiles": [
@@ -29795,6 +29857,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "A nice shot",
         "description": "The Observation Tower may be climbed from any adjacent Zone."
+      },
+      {
+        "title": "A Taxi Saga campaign",
+        "description": "A Taxi Saga is a 3-Mission campaign. The same Survivors are kept from one Mission to the next. Any Survivor turned into a Zombivor stays that way until the end of the campaign."
       }
     ],
     "tiles": [
@@ -29976,7 +30042,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Special effects!",
-        "description": "Spawn locators and Event Triggers are not used as usual but combined to indicate weak points in the building’s structure. At the start of each Zombies’ Phase, roll a die. If the result matches one of the weak points, resolve these steps in order: 1- If the Event Trigger is on its side, turn it on its side. It indicates that cracks and crevices have appeared. 2- If the Event Trigger is already on its side, put a small Rubble token in the Zone. It indicates that the weak point has collapsed. All Actors in the Zone are eliminated (no XP is gained). Tokens in the Zone are removed from the board."
+        "description": "Spawn locators and Event Triggers are not used as usual but combined to indicate weak points in the building’s structure. At the start of each Zombies’ Phase, roll a die. If the result matches one of the weak points, resolve these steps in order: 1- If the Event Trigger is on its question mark side, turn it on its check mark side. It indicates that cracks and crevices have appeared. 2- If the Event Trigger is already on its check mark side, put a small Rubble token in the Zone. It indicates that the weak point has collapsed. All Actors in the Zone are eliminated (no XP is gained). Tokens in the Zone are removed from the board."
       }
     ],
     "tiles": [
@@ -30379,7 +30445,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Your survivors are getting low on supplies and looking to stay alive. Wanda and Amy mentioned checking out an apartment they both lived in. The problem is that it’s the largest apartment in the city. However, the risk is worth the reward. Josh and Ned think the place could be loaded with supplies. Phil and Doug believe it’s crowded with zombies. Wanda remembers leaving the key to the apartment in the kitchen at her job across the street and Amy has a key to the delivery door at the back of the building.",
     "objectives": [
-      "Follow the plan to organize a nice party in this huge apartment: Retrieve the apartment key from the diner across the street. It’s marked on the map with a blue “X”. Take the blue Objective token. Retrieve Amy’s supplies and delivery door key from her apartment. This time, it’s marked on the map with a green “X”. Take the green Objective token. Find appetizers. Two red “X”s have been set where you can find some. Take the red Objective tokens. Dinner time. Let’s have a fine dinner, never mind the zom-bies! Collect at least one supply card per Survivor still in game. The supply cards can be either Canned Food, Rice or Water cards. You win as soon as you have at least one supply card per Survivor still in game."
+      "Follow the plan to organize a nice party in this huge apartment: Retrieve the apartment key from the diner across the street. It’s marked on the map with a blue “X”. Take the blue Objective token. Retrieve Amy’s supplies and delivery door key from her apartment. This time, it’s marked on the map with a green “X”. Take the green Objective token. Find appetizers. Two red “X”s have been set where you can find some. Take the red Objective tokens. Dinner time. Let’s have a fine dinner, never mind the zombies! Collect at least one supply card per Survivor still in game. The supply cards can be either Canned Food, Rice or Water cards. You win as soon as you have at least one supply card per Survivor still in game."
     ],
     "objectivesOrdered": true,
     "specialRules": [
@@ -30401,7 +30467,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Police came and abandoned a police car",
-        "description": "It’s a good thing, since these cars contain lots of guns! You can Search a police car more than once. Draw cards until you find a wea-pon. Discard the other cards. The Aaahh! cards trigger the appearance of a Walker as usual and interrupt the Search."
+        "description": "It’s a good thing, since these cars contain lots of guns! You can Search a police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! cards trigger the appearance of a Walker as usual and interrupt the Search."
       },
       {
         "title": "This is a pimpmobile",
@@ -30409,7 +30475,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Oops! I forgot about the alarm!",
-        "description": "When you retrieve Wan-da’s key an alarm wails. The alarm echoes out the front of the building and into the subway station across the street. In return, moans and shuffling are heard coming up from deep below. When the blue Objective is taken the blue Zombie Spawn Zone is activated for the rest of the game."
+        "description": "When you retrieve Wanda’s key an alarm wails. The alarm echoes out the front of the building and into the subway station across the street. In return, moans and shuffling are heard coming up from deep below. When the blue Objective is taken the blue Zombie Spawn Zone is activated for the rest of the game."
       }
     ],
     "tiles": [
@@ -30647,11 +30713,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "That’s where we come from",
-        "description": "You can play this Mission after having successfully completed “02 Y-Zone”, from the Zombicide core game. In this case, all Survivors begin \"Un-der Siege\" with the Equipment cards and experience points they had at the end of Y-Zone (Survivors who didn’t sur-vive Y-Zone begin without equipment cards or experience point). The Survivor that was the first to reach the Exit Zone in Y-Zone also receives five more experience points."
+        "description": "You can play this Mission after having successfully completed “02 Y-Zone”, from the Zombicide core game. In this case, all Survivors begin \"Under Siege\" with the Equipment cards and experience points they had at the end of Y-Zone (Survivors who didn’t survive Y-Zone begin without equipment cards or experience point). The Survivor that was the first to reach the Exit Zone in Y-Zone also receives five more experience points."
       },
       {
         "title": "We came from nowhere",
-        "description": "If Under Siege is played as a standalone Mission, all Survivors begin with seven expe-rience points, at the Yellow Danger Level."
+        "description": "If Under Siege is played as a standalone Mission, all Survivors begin with seven experience points, at the Yellow Danger Level."
       },
       {
         "title": "There is an end to this fight!",
@@ -30843,8 +30909,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "intro": "We were having so much fun looting the FBI office!! Josh was trying to short-circuit an electronic safe. It did open, along with all the cells on the floor below... We have no choice but to take another exit, the one from the underground parking lot. This will be fun too!",
     "objectives": [
       "Here is the plan to escape the FBI office building:",
-      "Get the FBI master key. Take the red Objective token on tile 2B. Once taken, treat the Objective token as an Equip-ment card.",
-      "Escape. All Survivors, including the one with the FBI mas-ter key in one hand (occupying a \"card in hand\" inventory slot) must reach the Exit Zone. The Zone must contain no Zombies."
+      "Get the FBI master key. Take the red Objective token on tile 2B. Once taken, treat the Objective token as an Equipment card.",
+      "Escape. All Survivors, including the one with the FBI master key in one hand (occupying a \"card in hand\" inventory slot) must reach the Exit Zone. The Zone must contain no Zombies."
     ],
     "objectivesOrdered": false,
     "specialRules": [
@@ -31102,13 +31168,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "While your team goes to a hospital to scavenge for supplies, you hear screams and cries for help in a nearby building, coming from the second floor! You won’t miss the opportunity to save a life, right?",
     "objectives": [
-      "Let’s do this in the right order:",
       "Find the girl. The places where she can be hidden are marked on the map with a red “X”. Take the red Objective tokens until you find the blue one.",
-      "Save Wanda. Once you save her, reach the Exit Zone with Wanda and at least one other Survivor.",
-      "You can’t drive the police car.",
-      "Zombicide Vet’? You may increase the difficulty by star-ting the game with 7 points of experience for each Survivor."
+      "Save Wanda. Once you save her, reach the Exit Zone with Wanda and at least one other Survivor."
     ],
-    "objectivesOrdered": false,
+    "objectivesOrdered": true,
     "specialRules": [
       {
         "title": "Wanda already has some equipment",
@@ -31116,19 +31179,19 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Two floors building",
-        "description": "Each map depicts a floor of the building. - Map #01 is the ground floor. You can access the second floor from the room containing the open blue door (this re-presents a stairway and cannot be closed). By spending a Move Action there, the Survivor moves to the room with the green open door in Map #02. - Map #02 is the second floor. You can go back to the ground floor by using the green open door, and come in the room with the blue open door, using the rules stated above."
+        "description": "Each map depicts a floor of the building. - Map #01 is the ground floor. You can access the second floor from the room containing the open blue door (this represents a stairway and cannot be closed). By spending a Move Action there, the Survivor moves to the room with the green open door in Map #02. - Map #02 is the second floor. You can go back to the ground floor by using the green open door, and come in the room with the blue open door, using the rules stated above."
       },
       {
         "title": "Zombies from the second floor don’t mind you if you don’t bother them",
-        "description": "When you open the first door of the building, reveal only the Zombies for the ground floor, not for the second floor. When you reach the second floor for the first time, reveal the Zombies for this floor’s rooms, including the one in which the green door is. Once revea-led, the Zombies can use the stairs to travel between floors. There is no line of sight between floors, and using the stairs count as a one-Zone movement."
+        "description": "When you open the first door of the building, reveal only the Zombies for the ground floor, not for the second floor. When you reach the second floor for the first time, reveal the Zombies for this floor’s rooms, including the one in which the green door is. Once revealed, the Zombies can use the stairs to travel between floors. There is no line of sight between floors, and using the stairs count as a one-Zone movement."
       },
       {
         "title": "Closed rooms",
-        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zom-bie spawning purpose only."
+        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
       },
       {
         "title": "Hi, my name’s Wanda!",
-        "description": "Put the blue Objective token ran-domly among the red Objective tokens, face down. When this token is taken: The Survivors who takes it gains five experience points. Wanda appears in the room where the token was taken and is controlled by the player with the fewer Survivors. In case of a tie, the player who takes the blue Objective token chooses which player gets Wanda. Wanda begins with a Flashlight, a Pan and 0 experience points."
+        "description": "No player can start the game with Wanda. Put the blue Objective token randomly among the red Objective tokens, face down. When this token is taken: The Survivors who takes it gains five experience points. Wanda appears in the room where the token was taken and is controlled by the player with the fewer Survivors. In case of a tie, the player who takes the blue Objective token chooses which player gets Wanda. Wanda begins with a Flashlight, a Pan and 0 experience points."
       },
       {
         "title": "Zombies want the girl!",
@@ -31137,6 +31200,14 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "Why policemen are never there when we need them?",
         "description": "At least, they left a police car, probably full of guns. You can Search the police car more than once per game. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+      },
+      {
+        "title": "You can’t drive the police car",
+        "description": "The police car cannot be driven."
+      },
+      {
+        "title": "Zombicide Vet’?",
+        "description": "You may increase the difficulty by starting the game with 7 points of experience for each Survivor."
       }
     ],
     "tiles": [
@@ -31385,7 +31456,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Night falls on Los Vevas, a small dormitory town. Dull and gloomy streets are filled with unhealthy moisture. Samantha slams the door of the little technical room, gasping. She holds her right arm with a sweaty hand. She did not see what it was but that thing fell on her without warning. She inspects her bloody arm. The disgusting wound looks like a bite. Her own sweat begins to irritate the injury. She rips a sleeve of her blouse and ties it unsparingly around the wound. Her cell phone rings from the bottom of her handbag. - Wanda? Is that you? Wanda, my God, I am so afraid! - Where are you, Sam? - In a technical room, at the corner of 5th and 7th. - Are you hurt? You sound out of breath... - Yes, I was bitten but I do not know what it was ... I’m afraid, Wanda. - Do not move, darling, lock the door and don’t open to anyone, we are coming for you. - Be careful, there are strange creatures outside.",
     "objectives": [
-      "Save Samantha! But don’t be stupid, you’ll need lots of things if you hope to survive the zombie invasion. Let’s fol-low this plan:",
+      "Save Samantha! But don’t be stupid, you’ll need lots of things if you hope to survive the zombie invasion. Let’s follow this plan:",
       "Gather useful stuff. You know what to do in case of zombie invasion. Gather food, weapons, radio, and so on. Places where you can find them have been marked on the map with a red “X”. Take all red Objective tokens.",
       "Find a first aid kit. Samantha is badly wounded, she’ll need it. There is a green “X” where the medical office stands. Take the green Objective token.",
       "Samantha passed out and won’t be able to open the technical room door. You will need a lockpick. Find it in the locksmith office. It’s marked with a blue “X” on the map. Take the blue Objective token.",
@@ -31395,7 +31466,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Satisfaction of accomplishment",
-        "description": "Each Objective to-ken gives 5 experience points to the Survivor who takes it."
+        "description": "Each Objective token gives 5 experience points to the Survivor who takes it."
       },
       {
         "title": "Samantha!",
@@ -31411,7 +31482,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "The locksmith office is also watched by the police",
-        "description": "Criminals would enjoy all the tools in this workshop, so there is an alarm that sounds directly in the nearest precinct. Un-fortunately, all the cops (except Phil, of course!) are now zombies… When the blue Objective token is taken, the blue Spawn Zone activates."
+        "description": "Criminals would enjoy all the tools in this workshop, so there is an alarm that sounds directly in the nearest precinct. Unfortunately, all the cops (except Phil, of course!) are now zombies… When the blue Objective token is taken, the blue Spawn Zone activates."
       },
       {
         "title": "Hope you like music…",
@@ -31423,7 +31494,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Samantha is really badly wounded",
-        "description": "The first Survi-vor to enter the Zone where Samantha stands must have the first aid kit (the green Objective token) in his inventory. Once Samantha has been discovered, she will stay with the Survivor who discovered her. Every time the Survivor takes a Move Action, he must spend an extra Move Action to lift Samantha and carry her along (she benefits from any move-ment-related Skills the Survivor may have). If Samantha is left alone, the Mission is lost. You must reach the Exit Zone within 5 turns after Samantha has been discovered. If you fail to do so… Know that Samantha enjoyed her life and made all her frien-ds happy. You have been too slow to save this marvelous woman. Now her hunger for your flesh is growing. You will have to kill her. Hope you can live with this. The mission is lost."
+        "description": "The first Survivor to enter the Zone where Samantha stands must have the first aid kit (the green Objective token) in his inventory. Once Samantha has been discovered, she will stay with the Survivor who discovered her. Every time the Survivor takes a Move Action, he must spend an extra Move Action to lift Samantha and carry her along (she benefits from any movement-related Skills the Survivor may have). If Samantha is left alone, the Mission is lost. You must reach the Exit Zone within 5 turns after Samantha has been discovered. If you fail to do so… Know that Samantha enjoyed her life and made all her friends happy. You have been too slow to save this marvelous woman. Now her hunger for your flesh is growing. You will have to kill her. Hope you can live with this. The mission is lost."
       }
     ],
     "tiles": [
@@ -32062,7 +32133,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "Over time you got used to the horrors that populate the streets these days. Most of those things are killed easily enough with a well-aimed bullet or the swing of an axe. But now a new menace has appeared. You paid a terrible price finding out that nothing you can throw at the creature seems to have any effect. Neither guns nor blades seem to harm this thing and there is no way to stop this Abomination coming after you. So, to get rid of this monstrous thing, you came up with a bold, some would say suicidal, plan: lure the beast inside the old bomb shelter and lock it up there for good. On the downside, you have to use some bait to get the Abomination in there and apparently it’s only interested in human flesh.",
     "objectives": [
-      "You have to trap the Abomination inside the bunker. Here is the plan: Find the bunker key. The places where you can find it are marked with a red “X”. Take the red Objectives until you find the green one. Lure the Abomination into the bunker. Yes, everybody will probably have to play the bait. The bunker is the player starting room, in tile 7B. Lock down the bunker with the Abomination inside. You can lock the green door once you have the green Objec-tive. Flee! Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+      "You have to trap the Abomination inside the bunker. Here is the plan: Find the bunker key. The places where you can find it are marked with a red “X”. Take the red Objectives until you find the green one. Lure the Abomination into the bunker. Yes, everybody will probably have to play the bait. The bunker is the player starting room, in tile 7B. Lock down the bunker with the Abomination inside. You can lock the green door once you have the green Objective. Flee! Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
     ],
     "objectivesOrdered": false,
     "specialRules": [
@@ -32084,7 +32155,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "The bunker door",
-        "description": "The Survivor carrying the green Objective can spend an Action to close the green door if he’s in a Zone adjacent to the green door. His Zone must be free of zom-bies (except for the Abomination, in case the Survivor is crazy enough to lock himself in with it)."
+        "description": "The Survivor carrying the green Objective can spend an Action to close the green door if he’s in a Zone adjacent to the green door. His Zone must be free of zombies (except for the Abomination, in case the Survivor is crazy enough to lock himself in with it)."
       }
     ],
     "tiles": [
@@ -32356,17 +32427,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "We heard the broadcast two days ago, and it took us this long to get to the outskirts. There aren’t so many zombies here, but as soon as we get to the generator, the noise will attract lots of them. All we need now is enough gasoline to last until the transport arrives...",
     "objectives": [
-      "Take all the Objectives and reach the Exit Zone with at least one Gasoline card in a Survivor’s inventory.",
-      "We’ve made it this far, though not without attracting a little attention. The generator is in view, but we still need to get the gas there and hold out for our ride. I just hope we won’t run into one of the Big Guys while we wait...",
-      "Let’s extract everybody! You are going to be saved, one way or another. Here is the plan.",
-      "The generator. Reach the generator (the green “X” on the map) and discard one Gasoline card in the Zone. There must be no Zombies in it.",
-      "Wait until your extraction. Reach the Red Danger Level with at least one Survivor and have this Survivor finish his turn in the generator’s Zone."
+      "Part 1 (Gauntlet). Take all the Objectives and reach the Exit Zone with at least one Gasoline card in a Survivor’s inventory.",
+      "Part 2 (Extraction). The generator. Reach the generator (the green “X” on the map) and discard one Gasoline card in the Zone. There must be no Zombies in it.",
+      "Part 2 (Extraction). Wait until your extraction. Reach the Red Danger Level with at least one Survivor and have this Survivor finish his turn in the generator’s Zone."
     ],
     "objectivesOrdered": false,
     "specialRules": [
       {
         "title": "Closed rooms",
-        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zom-bie spawning purpose only."
+        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
       },
       {
         "title": "Open buildings",
@@ -32386,15 +32455,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Don’t leave anything to zombies",
-        "description": "Keep your Survi-vor’s experience points, Equipment cards and Wounded cards after you finished the Mission. You will begin the next Mission (“Extraction”) with them. If your Survivor has been killed, he begins with nothing (no experience nor Equipment cards). Note: Having Ned along for the Mission is a good idea, seeing as you can already “stock up” in order to survive the Extraction!"
+        "description": "Keep your Survivor’s experience points, Equipment cards and Wounded cards after you finished the Mission. You will begin the next Mission (“Extraction”) with them. If your Survivor has been killed, he begins with nothing (no experience nor Equipment cards). Note: Having Ned along for the Mission is a good idea, seeing as you can already “stock up” in order to survive the Extraction!"
       },
       {
         "title": "You passed the gauntlet",
-        "description": "This Mission follows the pre-vious one, “The Gauntlet”. The Survivors begin with all the experience points, Equipment cards and Wounded cards they had at the end of the Gauntlet."
+        "description": "This Mission follows the previous one, “The Gauntlet”. The Survivors begin with all the experience points, Equipment cards and Wounded cards they had at the end of the Gauntlet."
       },
       {
         "title": "Open building",
-        "description": "Some southern building have an open door. Don’t spawn Zombies in its building Zones. The Zom-bie Spawn Zone acts normally."
+        "description": "Some southern building have an open door. Don’t spawn Zombies in its building Zones. The Zombie Spawn Zone acts normally."
       },
       {
         "title": "Additional gas stock",
@@ -32402,7 +32471,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Hot stuff!",
-        "description": "Someone used some of the generator’s gas to make a Molotov cocktail! A Survivor taking the blue Objec-tive receives 1 Molotov card (if available, 2 if Dave picks it up) but no experience point."
+        "description": "Someone used some of the generator’s gas to make a Molotov cocktail! A Survivor taking the blue Objective receives 1 Molotov card (if available, 2 if Dave picks it up) but no experience point."
       },
       {
         "title": "Gas-powered generator",
@@ -32683,7 +32752,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "intro": "We have been holding out in our downtown apartment since the outbreak but now our food’s run out. Time to make a move and get out of here! All was fine until we turned a corner and ran into what must have been fifty of them. We ran and we’re still running... But we’re tired and hungry and can’t keep this up without food and water.",
     "objectives": [
       "Food and water. There is some food and water in this area! Take this opportunity to eat and drink as much as you can. Zones where you can find food and drinks are marked with a red “X”. Take all the Objective.",
-      "Escape the horde. Reach the Exit Zone with all remai-ning Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies."
+      "Escape the horde. Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies."
     ],
     "objectivesOrdered": false,
     "specialRules": [
@@ -32693,7 +32762,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "The horde",
-        "description": "The Zombies you are trying to outrun reach the board at the second turn and keep on coming afte-rwards. When you spawn the Zombies for the second turn, the Zombie blue Spawn Zone activates. Read the Zombie cards drawn for this Spawn Zone at the Yellow Danger Le-vel, no matter which Danger Level has been reached by the Survivors."
+        "description": "The Zombies you are trying to outrun reach the board at the second turn and keep on coming afterwards. When you spawn the Zombies for the second turn, the Zombie blue Spawn Zone activates. Read the Zombie cards drawn for this Spawn Zone at the Yellow Danger Level, no matter which Danger Level has been reached by the Survivors."
       },
       {
         "title": "You can use the cars",
@@ -32932,19 +33001,19 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "intro": "There’s a major thunderstorm on the way and it looks nasty. These streets flood easily so the gang better find shelter quickly. Josh said he saw an abandoned rowboat not too far from here, and it’s big enough to fit everyone. We’ll have to drag it to the shelter so we can use it once the storm passes. But Amy brings up a good point, what good is a rowboat without any oars? I guess we’ll have to find some along the way.",
     "objectives": [
       "You’ll survive the flood if you manage to follow this 3 steps plan:",
-      "S.O.S. Lucky for the gang, someone abandoned their old rowboat when they left town. Take the green Objec-tive (which represents this boat) and carry it to the shelter (marked by the Exit Zone).",
+      "S.O.S. Lucky for the gang, someone abandoned their old rowboat when they left town. Take the green Objective (which represents this boat) and carry it to the shelter (marked by the Exit Zone).",
       "Row row row your boat. The gang can’t get anywhere after the storm without the rowboat’s oars! They are marked with red “X”. Take each Objective from its current location on the map to the shelter (marked by the Exit Zone).",
-      "And now we play the waiting game. Once the row-boat, all 4 oars, and all remaining Survivors have reached the Exit Zone, you must wait out the storm! All Survivors must last four consecutive game turns at the shelter in order for the Mission to be a success."
+      "And now we play the waiting game. Once the rowboat, all 4 oars, and all remaining Survivors have reached the Exit Zone, you must wait out the storm! All Survivors must last four consecutive game turns at the shelter in order for the Mission to be a success."
     ],
     "objectivesOrdered": true,
     "specialRules": [
       {
         "title": "Closed rooms",
-        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zom-bie spawning purpose only."
+        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
       },
       {
         "title": "Well this is oar-gasmic",
-        "description": "Each Objective gives 10 expe-rience points to the Survivor who takes it for the first time."
+        "description": "Each Objective gives 10 experience points to the Survivor who takes it for the first time."
       },
       {
         "title": "It’s no Titanic",
@@ -32952,7 +33021,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Why couldn’t it be a motorboat?",
-        "description": "Each red Objective token is considered as Equipment and occupies one inven-tory slot of the Survivor who picks it up. They can be traded as any other Equipment cards."
+        "description": "Each red Objective token is considered as Equipment and occupies one inventory slot of the Survivor who picks it up. They can be traded as any other Equipment cards."
       },
       {
         "title": "My kingdom for an oar!",
@@ -33193,8 +33262,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "objectives": [
       "One last sweep. Areas of interest are shown on the map with a red “X”. Visit each of them and take all Objectives.",
       "Food stocking. Find at least 1 Canned Food, 1 Rice and 1 Water cards.",
-      "Leaving the town. Reach the Exit Zone with the remai-",
-      "Ning Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies. Ga-ther the Equipment and Survivors that escaped. You win if you have at least one Canned Food, one Rice and one Water cards."
+      "Leaving the town. Reach the Exit Zone with the remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies. Gather the Equipment and Survivors that escaped. You win if you have at least one Canned Food, one Rice and one Water cards."
     ],
     "objectivesOrdered": false,
     "specialRules": [
@@ -33470,8 +33538,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       "You are going to create a sanctuary against zombies. How? This way:",
       "Shut down the security system. The key to your sanctuary is stored in a secured building with an electrically closed blue door. You just have to shut down the power in the electrical room (there is a blue “X” on the map) and you will be able to open the secured blue door. Take the blue Objective.",
       "Get the green key. It opens your future sanctuary. Take the green Objective.",
-      "Clear it out! The building in the lower right corner of the map must be cleared. Zombies have been entering it from",
-      "The crawl spaces that lead to the back alley. Clear out the Zombies and secure the building. Take all red Objectives to stop the Zombies infiltration. You win when they’re taken and the building contains no Zombies at the end of a Zom-bies' Phase."
+      "Clear it out! The building in the lower right corner of the map must be cleared. Zombies have been entering it from the crawl spaces that lead to the back alley. Clear out the Zombies and secure the building. Take all red Objectives to stop the Zombies infiltration. You win when they’re taken and the building contains no Zombies at the end of a Zombies' Phase."
     ],
     "objectivesOrdered": false,
     "specialRules": [
@@ -33497,11 +33564,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Are they electric zombies?",
-        "description": "They could also be elec-tricians that became zombies as they were working, but it’s less funny. At the beginning of the game, place three Wal-kers in the Zone marked on the map, on the lower left tile 7B."
+        "description": "They could also be electricians that became zombies as they were working, but it’s less funny. At the beginning of the game, place three Walkers in the Zone marked on the map, on the lower left tile 7B."
       },
       {
         "title": "Noisy alarm",
-        "description": "Two sirens have been triggered by zom-bies. Set 5 Noise tokens in each Zone marked on the map. They stay there until the blue Objective is taken. They are then removed as usual."
+        "description": "Two sirens have been triggered by zombies. Set 5 Noise tokens in each Zone marked on the map. They stay there until the blue Objective is taken. They are then removed as usual."
       }
     ],
     "tiles": [
@@ -33723,19 +33790,19 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Yum!",
-        "description": "Each Objective gives 5 experience points to the Sur-vivor who takes it for the first time."
+        "description": "Each Objective gives 5 experience points to the Survivor who takes it for the first time."
       },
       {
         "title": "Closed rooms",
-        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zom-bie spawning purpose only."
+        "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
       },
       {
         "title": "Enough food for the winter",
-        "description": "Place a number of Objec-tive tokens equal to the number of Survivors +2. The first 6 tokens are placed following the map, any remaining tokens are put in the fast-food diner’s biggest room (the one with the blue door)."
+        "description": "Place a number of Objective tokens equal to the number of Survivors +2. The first 6 tokens are placed following the map, any remaining tokens are put in the fast-food diner’s biggest room (the one with the blue door)."
       },
       {
         "title": "Can crates are heavy",
-        "description": "When a Survivor takes an Objec-tive from the fast food place, put the token on his ID card, equipped in hand (he can reorganize his Inventory for free). A Survivor obviously can’t take more than two tokens this way. While carrying two food crates, he can’t use Actions to attack. Dropping a food crate is free (watch your toes!): place the Objective token in the Survivor’s Zone and this Survivor can immediately reorganize his Inventory for free."
+        "description": "When a Survivor takes an Objective from the fast food place, put the token on his ID card, equipped in hand (he can reorganize his Inventory for free). A Survivor obviously can’t take more than two tokens this way. While carrying two food crates, he can’t use Actions to attack. Dropping a food crate is free (watch your toes!): place the Objective token in the Survivor’s Zone and this Survivor can immediately reorganize his Inventory for free."
       },
       {
         "title": "The old chap spoke about “other stuff”",
@@ -33743,7 +33810,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "The old man said we’d better not use the main entrance",
-        "description": "The blue door can be opened like any other door. Opening it activates the restaurant’s alarm. Immedia-tely draw 3 Zombie cards, and place the matching Zombie miniatures on the blue Spawn Zone. Then remove the blue Spawn Zone."
+        "description": "The blue door can be opened like any other door. Opening it activates the restaurant’s alarm. Immediately draw 3 Zombie cards, and place the matching Zombie miniatures on the blue Spawn Zone. Then remove the blue Spawn Zone."
       }
     ],
     "tiles": [
@@ -33974,7 +34041,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Looking for gas cylinders",
-        "description": "Each Objective gives 5 expe-rience points to the Survivor who takes it for the first time."
+        "description": "Each Objective gives 5 experience points to the Survivor who takes it for the first time."
       },
       {
         "title": "Road closed!",
@@ -33994,7 +34061,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Blowing up the cars",
-        "description": "When all six Objective tokens have been placed in the cars’ Zone, any Survivor on the adjacent Zone can spend one Action to make the gas cylinders ex-plode: - Remove the cars and the Objective tokens from the game. - The Survivor blowing up the Zone gains 5 experience points. - Any Zombies (including Abominations) standing in the Zone are eliminated. The Survivor blowing up the Zone gets the experience points. - Any Survivor standing in the cars’ Zone is eliminated and can’t return as a Zombivor."
+        "description": "When all six Objective tokens have been placed in the cars’ Zone, any Survivor on the adjacent Zone can spend one Action to make the gas cylinders explode: - Remove the cars and the Objective tokens from the game. - The Survivor blowing up the Zone gains 5 experience points. - Any Zombies (including Abominations) standing in the Zone are eliminated. The Survivor blowing up the Zone gets the experience points. - Any Survivor standing in the cars’ Zone is eliminated and can’t return as a Zombivor."
       },
       {
         "title": "You cannot use the cars",
@@ -34266,7 +34333,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "intro": "It’s lucky for us that zombies are so stupid. We were able to demolish several parts of the city to seal the zombies in and prevent them from spreading, but we miscalculated. We ran out of explosives before closing the last gap in the wall of debris. Now, we need to hold them off long enough to gather up any remaining supplies, and then cut off their escape once and for all.",
     "objectives": [
       "You can use this miscalculation to your advantage. Follow each step of this plan and everything will be fine:",
-      "Collect explosives and supplies. Since you must ex-plore the area to find more explosives, you should also take any supplies you can find. There is a red “X” on the map wherever useful stuff can be found. Take all the Objectives.",
+      "Collect explosives and supplies. Since you must explore the area to find more explosives, you should also take any supplies you can find. There is a red “X” on the map wherever useful stuff can be found. Take all the Objectives.",
       "Seal off your little town. Neutralize the Spawn Zones (see special rules).",
       "Additional Objective: If players wish, after they have neutralized all of the Spawn Zones, they can continue playing until all Zombies left on the board have been killed. However, the Survivors can still lose the Mission should any Zombies escape from the board during this killing spree."
     ],
@@ -34274,7 +34341,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Enjoy finding useful stuff",
-        "description": "Each Objective gives 5 expe-rience points to the Survivor who takes it."
+        "description": "Each Objective gives 5 experience points to the Survivor who takes it."
       },
       {
         "title": "An Abomination leads the charge",
@@ -34282,15 +34349,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "A heavy metal door",
-        "description": "Such heavy doors only protect va-luable or dangerous stuff...like explosives! Let’s find the key. The blue door cannot be opened until the blue Objective has been taken."
+        "description": "Such heavy doors only protect valuable or dangerous stuff...like explosives! Let’s find the key. The blue door cannot be opened until the blue Objective has been taken."
       },
       {
         "title": "So that was what was making so much noise...",
-        "description": "The storage area has an alarm that a wandering Zombie trigge-red. Once you have the blue key, you can shut it down. The blue Spawn Zone starts the game activated and is removed from the board once the blue Objective has been taken."
+        "description": "The storage area has an alarm that a wandering Zombie triggered. Once you have the blue key, you can shut it down. The blue Spawn Zone starts the game activated and is removed from the board once the blue Objective has been taken."
       },
       {
         "title": "Don’t let zombies invade our haven!",
-        "description": "The Exit Zone contains six permanent Noise tokens. This Zone represents an entry into the sealed town through which the Zombies might invade—and you don’t want that. If a Zombie begins its activation in this Zone, remove it from the board. Mark down that it has successfully escaped (by either using to-kens or by writing it down on a piece of paper). If 10 Zombies leave the board this way, the game is immediately lost."
+        "description": "The Exit Zone contains six permanent Noise tokens. This Zone represents an entry into the sealed town through which the Zombies might invade—and you don’t want that. If a Zombie begins its activation in this Zone, remove it from the board. Mark down that it has successfully escaped (by either using tokens or by writing it down on a piece of paper). If 10 Zombies leave the board this way, the game is immediately lost."
       },
       {
         "title": "Sealing off your private town",
@@ -35068,7 +35135,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Split without enough weapons",
-        "description": "Survivors start in dif-ferent locations and with specific Equipment. The one on tile 6B starts with a Crowbar. The one on tile 7B starts with a Fire Axe."
+        "description": "Survivors start in different locations and with specific Equipment. The one on tile 6B starts with a Crowbar. The one on tile 7B starts with a Fire Axe."
       },
       {
         "title": "Where is the key?",
@@ -35628,7 +35695,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Pimpmobile",
-        "description": "The pimpmobile can be Searched only once. It contains either Ma’s Shotgun or the Evil Twins (draw"
+        "description": "The pimpmobile can be Searched only once. It contains either Ma’s Shotgun or the Evil Twins (draw randomly)."
       },
       {
         "title": "You can use the cars",
@@ -35960,7 +36027,6 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "We are running low on supplies. Again. We have to push our search further and further out from the hideout. We’ve never been to this area before. Something’s got us on edge though; we keep hearing things but can’t see them. Sometimes it’s like it’s coming from...the ground. On top of that, the infected are getting extra active. Maybe they’re running out of food, too. We need to grab what we can and get back home, fast. Look out for creepers.",
     "objectives": [
-      "This plan is very simple:",
       "Find the supplies. Take all the Objectives."
     ],
     "objectivesOrdered": false,
@@ -35979,7 +36045,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "What lies beneath...",
-        "description": "The green door and the blue door represent the entrances to a connected series of maintenance tunnels. They can be opened like any other door, except that when one is opened the other opens as well. This will trigger a Zombie Spawn if it’s the first door opened"
+        "description": "The green door and the blue door represent the entrances to a connected series of maintenance tunnels. They can be opened like any other door, except that when one is opened the other opens as well. This will trigger a Zombie Spawn if it’s the first door opened in a building."
       },
       {
         "title": "Navigating in the dark",
@@ -36601,7 +36667,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Army weapon stock",
-        "description": "The red Objectives represent stashed weapons. When one is picked up, draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker, but keep drawing cards"
+        "description": "The red Objectives represent stashed weapons. When one is picked up, draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker, but keep drawing cards until you find a weapon."
       },
       {
         "title": "Pete was working on a pimpmobile",
@@ -36918,7 +36984,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "This should get you back on your feet",
-        "description": "The poisoned Survivor is cured if he owns both antidote tokens and spends three Actions in a row. Then he no longer suffers from the"
+        "description": "The poisoned Survivor is cured if he owns both antidote tokens and spends three Actions in a row. Then he no longer suffers from the “Final vengeance!” effect."
       }
     ],
     "tiles": [
@@ -38541,7 +38607,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "Each Objective gives 5 experience points to the first Survivor who takes it. Place each taken Objective on the ID Card of the Survivor who took it. The explosives (red) and the detonator (blue) can be exchanged as Equipment cards and occupy one space in the Survivor’s inventory. If any Objective is lost, the Mission fails. To place a red Objective on a Spawn Zone, the Survivor carrying it simply needs to spend an Action while in that Zone."
       },
       {
-        "title": "Give the detonators to daddy if you don’t want a seri ous spanking",
+        "title": "Give the detonators to daddy if you don’t want a serious spanking",
         "description": "The blue Objective can only be taken once the Abomination carrying it has been killed. It follows the Abomination when it moves."
       },
       {
@@ -38800,6 +38866,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "How do we kill these beasts?",
         "description": "When an Abomination is killed, place his miniature on the Player starting area."
+      },
+      {
+        "title": "Cell inhabitants",
+        "description": "Place an Imprisoned Walker in each Zone marked 1, an Abomination in the Zone marked 2, and a Berserker Abomination in the Zone marked 3."
       }
     ],
     "tiles": [
@@ -39706,15 +39776,15 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Reinforced main door with three locks and three keys",
-        "description": ". Once the three red Objectives have been taken, the red door can be opened."
+        "description": "Once the three red Objectives have been taken, the red door can be opened."
       },
       {
         "title": "Green Emergency Exit",
-        "description": ". Once the green Objective has been taken, the green door can be opened."
+        "description": "Once the green Objective has been taken, the green door can be opened."
       },
       {
         "title": "Blue Emergency Exit",
-        "description": ". Once the blue Objective has been taken, the blue door can be opened, and the blue Spawn Zone activates."
+        "description": "Once the blue Objective has been taken, the blue door can be opened, and the blue Spawn Zone activates."
       }
     ],
     "tiles": [
@@ -40356,7 +40426,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "…don’t let the bedbugs bite",
-        "description": "The baby is asleep when the number of Permanent Noise tokens in the starting Zone (marked in green) reaches 0. Remove all Spawn Zone tokens"
+        "description": "The baby is asleep when the number of Permanent Noise tokens in the starting Zone (marked in green) reaches 0. Remove all Spawn Zone tokens from the board."
       }
     ],
     "tiles": [
@@ -40974,7 +41044,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Things just got interesting…",
-        "description": "When a Survivor picks up an Objective, flip it over to reveal its effect. Each Objective gives 5 experience points to the Survivor who takes it. Red: Medical supplies. This is what you came for. Blue: The key to the clinic door. Once the blue Objective has been taken, the blue door can be opened, and the blue Spawn Zone activates. Green: Once the green Objective has been taken, the green Yellow: Once the yellow Objective has been taken, the yellow Spawn Zone activates. Purple: Once the purple Objective has been taken, the purple doors open, releasing the Zombie Dogz from the kennels. White: Once the white Objective has been taken, the white doors open, releasing the Zombie Dogz from the kennels."
+        "description": "When a Survivor picks up an Objective, flip it over to reveal its effect. Each Objective gives 5 experience points to the Survivor who takes it. Red: Medical supplies. This is what you came for. Blue: The key to the clinic door. Once the blue Objective has been taken, the blue door can be opened, and the blue Spawn Zone activates. Green: Once the green Objective has been taken, the green Spawn Zone activates. Yellow: Once the yellow Objective has been taken, the yellow Spawn Zone activates. Purple: Once the purple Objective has been taken, the purple doors open, releasing the Zombie Dogz from the kennels. White: Once the white Objective has been taken, the white doors open, releasing the Zombie Dogz from the kennels."
       },
       {
         "title": "It’s a kennel. What did you expect?",
@@ -41785,7 +41855,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "The Gun Shop",
-        "description": "It’s not the North Pole, but it feels like Christmas there. When setting up the game, form a deck in the Gun Shop with the following cards: - .44 Magnum (x1) - Assault Rifle (x1) - Evil Twins - Ma’s Shotgun - Pa’s Gun When Searching in the shop, randomly draw a card from this deck. Once all cards have been drawn, the Gun Shop can be Searched normally."
+        "description": "It’s not the North Pole, but it feels like Christmas there. When setting up the game, form a deck in the Gun Shop with the following cards: - .44 Magnum (x1) - Assault Rifle (x1) - Evil Twins - Ma’s Shotgun - Pa’s Gun - Sub MG (x1) When Searching in the shop, randomly draw a card from this deck. Once all cards have been drawn, the Gun Shop can be Searched normally."
       },
       {
         "title": "Badly needed",
@@ -42057,7 +42127,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Closing the blocks",
-        "description": ". The red Objectives can’t be taken until the blue Objective has been taken. Taking a red Objective removes the Spawn Zone on which it is set."
+        "description": "The red Objectives can’t be taken until the blue Objective has been taken. Taking a red Objective removes the Spawn Zone on which it is set."
       },
       {
         "title": "Don’t forget the cells",
@@ -42518,12 +42588,12 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "Survivors begin the game without any Equipment cards. Set apart one Claw Hammer, one Fire Axe, one Pistol, and three Nightsticks to form a reserve pile. When a Survivor searches the marked Zone, he receives one of these Equipment cards at random. When this reserve is exhausted, the Zone can be Searched normally. Survivors with a Start with [Equipment] Skill set their starting weapon apart and receive it for free (along with a weapon from the reserve, if any) the first time they Search the marked Zone."
       },
       {
-        "title": "Rescuing some reinforcements…and some more prob lems",
+        "title": "Rescuing some reinforcements…and some more problems",
         "description": "Activating the white Switch opens the white cell doors and activates the white Spawn Zone. Don’t Spawn in cells containing Survivors. The Survivor activating the white Switch for the first time also takes the white Objective and gains 5 experience points. This Switch can only be activated once."
       },
       {
         "title": "Damn green access card",
-        "description": ". Put the green Objective randomly among the red Objectives, face down. This is the green access card. The other red Objectives represent useless stuff: toothpaste, clean socks, sausages, and so on (but you’ll regret leaving them, trust me). They don’t grant any experience points; discard them when they are found. The green Objective grants 5 experience points. Once the green Objective has been found, the green door can be opened."
+        "description": "Put the green Objective randomly among the red Objectives, face down. This is the green access card. The other red Objectives represent useless stuff: toothpaste, clean socks, sausages, and so on (but you’ll regret leaving them, trust me). They don’t grant any experience points; discard them when they are found. The green Objective grants 5 experience points. Once the green Objective has been found, the green door can be opened."
       },
       {
         "title": "The yellow Switch for the rotating security gate",
@@ -43545,7 +43615,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "We have secured a city block from the surface hordes-even an Abomination couldn’t get through these barricades. Unfortunately, we forgot about the subway. The zombies didn’t. Twice we tried to get there, and twice we were forced to retreat. A former inmate says there is a nerve gas canister locked in a jail cell. Someone, he says, had a crazy idea about the end of the world. Well, maybe he was not so crazy after all. If we can get the canister to the subway ventilation system, we could use the vents to flush the subway with the brain destroying gas, making the place safe. Hopefully we can avoid killing ourselves in the process.",
     "objectives": [
-      "Get the nerve gas. Check each cell (there are great red “X”s on them) until you find the right one. Open all cell doors until you find the blue Objective.",
+      "Get the nerve gas. The first and second Mission objectives can be done in any order. Check each cell (there are great red \"X\"s on them) until you find the right one. Open all cell doors until you find the blue Objective.",
       "Override the subway vents and activate them. The white Switch controls the override. The yellow Switch controls the power. Activate both.",
       "Connect the gas canister to the subways vents. The green Objective represents the emergency pump. Take it. Don’t let any Zombie reach the Zone where the green Objective was, or the Mission is lost.",
       "Kill all zombies. The Mission succeeds when the Toxic City Mall Zombie deck (see special rules) runs out of card and all Zombies on the board are eliminated."
@@ -44019,7 +44089,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Or be killed by him",
-        "description": "At the end of each Zombies’ Phase, until he’s eliminated, the madman makes simultaneous Ranged attacks against all indicated Zones on the map. Each of the four attacks is considered silent and has the following characteristics: 4+ 1 4"
+        "description": "At the end of each Zombies’ Phase, until he’s eliminated, the madman makes simultaneous Ranged attacks against all indicated Zones on the map. Each of the four attacks is considered silent and has the following characteristics: Dice: 4, Accuracy: 4+, Damage: 1."
       },
       {
         "title": "Switches",
@@ -44789,8 +44859,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "You can search each pimpmobile only once. Each one contains The Evil Twins, Ma’s Shotgun, or Pa’s Gun (draw randomly)."
       },
       {
-        "title": "",
-        "description": "Blocking car. Any empty car (no Survivors, no stashed Equipment) parked in the street Zone in front of an open Mall door becomes an obstacle as soon as there is no Survivor in its Zone. Place the car token next to the door to block it. Actors can’t go through the door, but they can draw Lines of Sight through it."
+        "title": "Blocking car",
+        "description": "Any empty car (no Survivors, no stashed Equipment) parked in the street Zone in front of an open Mall door becomes an obstacle as soon as there is no Survivor in its Zone. Place the car token next to the door to block it. Actors can’t go through the door, but they can draw Lines of Sight through it."
       },
       {
         "title": "Neutralizing Spawn Zones",
@@ -46033,13 +46103,37 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "objectives": [
       "A pipe bomb should do the trick! There are red “X”s where you can find the two components for a pipe bomb. Take the two red Objectives. Survivors carry, combine, and throw these in the same way Glass Bottles and Gasoline form a Molotov, and they have the same Range.",
       "Flush Eddy out. Throw the pipe bomb into Eddie’s building through an open window and end this mess. (Killing Eddie is worth 5 XP).",
-      "Escape. Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it. • Closed doors. The green door can only be opened once the green Objective has been taken. The blue door can only be opened once the blue Objective has been taken. • Fortress. Eddie is barricaded into the garage building. This building cannot be entered, and the open doors represent open windows. • Raining fire. Eddie has a high-powered rifle and a clear view out of all the open windows (consider Eddy to always be at the correct window when he is about to shoot). At the end of the Players’ Phase, he spends all his Actions firing at the single noisiest street Zone he can see with Survivors standing in it. If no Survivors are in sight, Eddie targets the Zone containing the largest group of Zombies (following normal targeting rules). If more than one eligible target Zone exists, choose one. Treat each shot as a Ranged Attack on that Zone with a high-power rifle: Range: 1-6 Dice: 1 Accuracy: 3+ Damage: 1 • Getting better with practice. Eddie starts with three Actions and gains one additional Action each time the Danger Level increases. • Covering fire. The windows (open doors on the garage building) can be shot at. Any successful Ranged Attack directed at windows will cause Eddie to temporarily lose one Action while ducking for cover. This can reduce Eddie to 0 Actions. A covering fire shot ignores the weapon’s Range. Only one shot per Ranged Action counts for this. • What was that? Detonating the pipe bomb kills Eddie but also activates the blue Spawn Zone!"
+      "Escape. Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
       {
         "title": "Following the plan",
         "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+      },
+      {
+        "title": "Closed doors",
+        "description": "The green door can only be opened once the green Objective has been taken. The blue door can only be opened once the blue Objective has been taken."
+      },
+      {
+        "title": "Fortress",
+        "description": "Eddie is barricaded into the garage building. This building cannot be entered, and the open doors represent open windows."
+      },
+      {
+        "title": "Raining fire",
+        "description": "Eddie has a high-powered rifle and a clear view out of all the open windows (consider Eddy to always be at the correct window when he is about to shoot). At the end of the Players’ Phase, he spends all his Actions firing at the single noisiest street Zone he can see with Survivors standing in it. If no Survivors are in sight, Eddie targets the Zone containing the largest group of Zombies (following normal targeting rules). If more than one eligible target Zone exists, choose one. Treat each shot as a Ranged Attack on that Zone with a high-power rifle:\n- Range: 1-6\n- Dice: 1\n- Accuracy: 3+\n- Damage: 1"
+      },
+      {
+        "title": "Getting better with practice",
+        "description": "Eddie starts with three Actions and gains one additional Action each time the Danger Level increases."
+      },
+      {
+        "title": "Covering fire",
+        "description": "The windows (open doors on the garage building) can be shot at. Any successful Ranged Attack directed at windows will cause Eddie to temporarily lose one Action while ducking for cover. This can reduce Eddie to 0 Actions. A covering fire shot ignores the weapon’s Range. Only one shot per Ranged Action counts for this."
+      },
+      {
+        "title": "What was that?",
+        "description": "Detonating the pipe bomb kills Eddie but also activates the blue Spawn Zone!"
       }
     ],
     "tiles": [
@@ -46288,11 +46382,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "We found a city square where it looks like the police used cars and barricades to make a final stand. Final is the important word, because there isn’t much left of the cops beyond their cars. The zombies are efficient, if nothing else. We also found Old Glory lying there at the base of the flagpole in the middle of the square. She’s bloodied and torn, but there’s still something grand in that old flag. If we could raise her up to full staff, it would show other survivors that some of us are still fighting. There are a few problems. There always are. The cable is broken, the pulley is corroded, and we don’t have anything to fasten her with. And the zombies, of course. Always the zombies...",
     "objectives": [
-      "We need some grease for that pulley. The Fatty Burger in the mall should have plenty. Collect the white Objective token.",
+      "Objectives 1, 2 and 3 can be achieved in any order; objectives 4 and 5 must be achieved after the first three, and in order. We need some grease for that pulley. The Fatty Burger in the mall should have plenty. Collect the white Objective token.",
       "We need to replace the broken cable. The gym should have a cable we can use. Collect the green Objective token.",
       "We also need a way to fasten her to the cable. Handcuffs should do the trick. Collect the red Objective token from the city lock-up.",
       "Get back to the square so we can grease the pulley, attach the cable, fasten her on, and raise her up! (See the Special Rules.)",
-      "Escape. Reach the exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it. For those who, like me, weren’t raised in America, “Old Glory” is the Star-Spangled Banner’s nickname. There is a quite cool story behind it, definitively worth a read!"
+      "Escape. Reach the exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
     ],
     "objectivesOrdered": true,
     "specialRules": [
@@ -47529,14 +47623,13 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "There it is, Evergreen Trading and Financing Corp. Ever since the outbreak, another group has used this as their protective shelter, given the immense security at the former corporate headquarters. Two or three weeks ago, that group was overrun due to an experiment gone wrong. Apparently they were working on a signal that would keep the zombies away, but it turns out it actually had the opposite effect. It attracted berserker zombies, along with causing the whole security system to collapse for nearly an hour. The sole survivor joined us. After returning from a day spent searching for supplies, we found our shelter besieged by a horde of berserkers! Fighting such a massive pack of infected would attract a lot of attention for sure. We need to pull them away. Who knew that a failed experiment would come in so handy? At least it seems like a good plan at the moment. Let’s go!",
     "objectives": [
-      "Son 2: Prison Outbreak.",
       "Make a stand. Empty the Berserker Zombie card pile (see the Special Rules) and kill every Berserker on the board."
     ],
     "objectivesOrdered": false,
     "specialRules": [
       {
-        "title": "During Setup: -",
-        "description": "Place three red, one purple, and one white Spawn Zone randomly on their red face. Do not look where the purple and the white Spawn Zones are! - Create a separate Berserker Zombie card pile with the Berserker cards (#79 to #90). Do not use these cards when spawning Zombies. - Put two green Objectives randomly among the red Objectives, face down."
+        "title": "During Setup",
+        "description": "- Place three red, one purple, and one white Spawn Zone randomly on their red face. Do not look where the purple and the white Spawn Zones are!\n- Create a separate Berserker Zombie card pile with the Berserker cards (#79 to #90). Do not use these cards when spawning Zombies.\n- Put two green Objectives randomly among the red Objectives, face down."
       },
       {
         "title": "Tools of the trade",
@@ -50234,19 +50327,19 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Setup",
-        "description": "- Place the Green Objective randomly among Red Objectives, facedown. - The Blue and the Green Doors can only be opened with Special Rules. - The building is split into 3 Areas as shown on the map. Each Area has its own Special Rules as detailed below. At the start of the game, Survivors can only enter Area #1. The doors straddling each Area isolate the corresponding part of the building. Each Area is considered a seperate building for Zombie spawning purposes only. × AREA #1 SPECIAL RULES"
+        "description": "- Place the Green Objective randomly among Red Objectives, facedown.\n- The Blue and the Green Doors can only be opened with Special Rules.\n- The building is split into 3 Areas as shown on the map. Each Area has its own Special Rules as detailed below. At the start of the game, Survivors can only enter Area #1. The doors straddling each Area isolate the corresponding part of the building. Each Area is considered a seperate building for Zombie spawning purposes only."
       },
       {
-        "title": "Here, Kitty, Kitty!",
-        "description": "Each Objective gives 2 XP to the Survivor who takes it. Taking the Green Objective means Tobias has been found for the first time. She runs away! Apply the following rules, in order: - Remove any Objectives that are still in the Area. - Place the Blue and the Green Objectives randomly among 6 Red Objectives and place 1 of them, facedown, in each Zone of Area #2. - Survivors can now access Area #2. × AREA #2 SPECIAL RULES"
+        "title": "Area #1: Here, Kitty, Kitty!",
+        "description": "Each Objective gives 2 XP to the Survivor who takes it. Taking the Green Objective means Tobias has been found for the first time. She runs away! Apply the following rules, in order:\n- Remove any Objectives that are still in the Area.\n- Place the Blue and the Green Objectives randomly among 6 Red Objectives and place 1 of them, facedown, in each Zone of Area #2.\n- Survivors can now access Area #2."
       },
       {
-        "title": "Wait, come back here!",
-        "description": "Each Objective gives 2 XP to the Survivor who takes it. - When the Blue Objective is taken, open the Blue Door. - When the Green Objective is taken, Tobias has been found (again) and escapes (again!). Apply the following rules, in order: - Open the Blue Door (if it was not already open). AREA #1 AREA #2 AREA #3 - Remove any Objectives that are still in the Area. - Place the Blue and the Green Objectives randomly among 6 Red Objectives and place 1 of them, facedown, in each Zone of Area #3. - Survivors can now access Area #3. × AREA #3 SPECIAL RULES"
+        "title": "Area #2: Wait, come back here!",
+        "description": "Each Objective gives 2 XP to the Survivor who takes it.\n- When the Blue Objective is taken, open the Blue Door.\n- When the Green Objective is taken, Tobias has been found (again) and escapes (again!). Apply the following rules, in order:\n- Open the Blue Door (if it was not already open).\n- Remove any Objectives that are still in the Area.\n- Place the Blue and the Green Objectives randomly among 6 Red Objectives and place 1 of them, facedown, in each Zone of Area #3.\n- Survivors can now access Area #3."
       },
       {
-        "title": "There is no escape!",
-        "description": "Each Objective gives 2 XP to the Survivor who takes it. - When the Blue Objective is taken, open the Green Door - When the Green Objective is taken, the team has captured Tobias at last! Apply the following rules, in order: - Open the Green door (if it was not already open). - Remove any Objectives that are still in the Area."
+        "title": "Area #3: There is no escape!",
+        "description": "Each Objective gives 2 XP to the Survivor who takes it.\n- When the Blue Objective is taken, open the Green Door.\n- When the Green Objective is taken, the team has captured Tobias at last! Apply the following rules, in order:\n- Open the Green door (if it was not already open).\n- Remove any Objectives that are still in the Area.\n- Survivors may now escape!"
       }
     ],
     "tiles": [
@@ -52305,6 +52398,22 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "Gaming Night Mode",
         "description": "The Gaming Night Mode allows you to play all night long without being bothered by sudden death. Defeated Survivors rise up in the middle of the battle to keep on fighting beside their friends. The goal here is simple: never get left out of a game because your Survivors are defeated! To play with the Gaming Night Mode, apply these rules.\n1 - Gaming Night rules replace Resurrection rules (featured in Angry Neighbors).\n2 - When a Survivor is defeated, lay down his miniature. Ignore him for all game effects until his return, as if he was removed from the board.\nAt the beginning of any subsequent Players' Phase, before the first player acts, return the Survivor (in his Survivor or Zombivor aspect, you choose). Discard all of his Equipment and Wounded cards. He loses his experience points as well. Upon his return, he gains:\n- As many experience points as the least experienced Survivor on the board. You don’t have to choose the same Orange and Red Skills as the Survivor previously had.\n- Equipment: Draw Equipment cards until you find two weapons. Discard the other cards (including Aaahh!! cards). Ongoing game effects previously applied to the Survivor are removed.\nIf the odds seem too steep after a team wipe, don’t be afraid to start the Mission again. Having fun shall be the ultimate rule."
+      },
+      {
+        "title": "Santa is playable",
+        "description": "Once the BLUE OBJECTIVE MARKER is discovered, Santa becomes an additional hero using the Santa Player Dashboard (use a Santa model from the VIP #2 box). Players share control of Santa."
+      },
+      {
+        "title": "Bag filled with toys",
+        "description": "Upon finding Santa, each player may draw one card from the Equipment Deck (one time bonus). Santa also gets +1 free Trade Action, usable once per turn."
+      },
+      {
+        "title": "Sees you when you're sleeping",
+        "description": "Santa may look at the top card of the Zombie Deck once per Zombie Phase and, if he chooses, place it at the bottom of the deck. This can be for either Spawn Zone."
+      },
+      {
+        "title": "Knows when you're awake",
+        "description": "As an Action, Santa may clear all Noise Counters from a single space on the board."
       }
     ],
     "tiles": [
@@ -53147,6 +53256,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "Objective: 0 zombies",
         "description": "An Objective can only be taken if there is no Zombie in the whole building containing it. Each Objective gives 5 experience points to the Survivor who takes it. Victory! Your Survivors keep all weapons and Plenty of Ammo cards they have at the end of this Mission and begin the next Mission with them; all other cards in inventories are discarded, including Wounded cards."
+      },
+      {
+        "title": "Gaming Night Mode",
+        "description": "A defeated Survivor is laid down and ignored until the start of a later Players' Phase (before the first player acts), then returns (Survivor or Zombivor, your choice) with no Equipment, Wounded cards or XP. He gains the XP of the least experienced Survivor on the board (Orange/Red Skills may differ) and draws Equipment cards until he finds two weapons (discard the rest, incl. Aaahh!). Replaces Resurrection rules."
       }
     ],
     "tiles": [
@@ -53362,9 +53475,9 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       "Get the hippiemobile's keys (the green Objective in the taxi).",
       "Smash the mall's door with the hippiemobile. There may be Zombies behind it, so knock first.",
       "Grab all Objectives. There's a little armory in there!",
-      "Go deeper into Jefferson Mall. Reach the Exit Zone with all Survivors. A Survivor may escape through this Zone at the end of his turn if it holds no Zombies. To add difficulty, remove the rubble token.",
+      "Go deeper into Jefferson Mall. Reach the Exit Zone with all Survivors. A Survivor may escape through this Zone at the end of his turn if it holds no Zombies.",
       "I want it all. Take all Objectives.",
-      "Escape the Zombie den. Reach the Exit Zone with all Survivors. A Survivor may escape through this Zone at the end of his turn if it holds no Zombies.",
+      "Escape the Zombie den. Reach the Exit Zone with all Survivors. A Survivor may escape through this Zone at the end of his turn if it holds no Zombies. To add difficulty, remove the rubble token.",
       "All you can eat. Take all Objectives.",
       "Leave without looking back. Reach the Exit Zone with all Survivors. A Survivor may escape through this Zone at the end of his turn if it holds no Zombies."
     ],
@@ -53401,6 +53514,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "Pimpmobiles",
         "description": "The pimpmobiles can't be driven. You can Search each only once per game. In the second part the pimpmobile grants Pa's Gun and two Gunblades; in the last part each contains a Gunblade."
+      },
+      {
+        "title": "Gaming Night Mode",
+        "description": "A defeated Survivor is laid down and ignored until the start of a later Players' Phase (before the first player acts), then returns (Survivor or Zombivor, your choice) with no Equipment, Wounded cards or XP. He gains the XP of the least experienced Survivor on the board (Orange/Red Skills may differ) and draws Equipment cards until he finds two weapons (discard the rest, incl. Aaahh!). Replaces Resurrection rules."
       }
     ],
     "tiles": [
@@ -53812,6 +53929,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     ],
     "intro": "We stand before the overcrowded Newhaven County prison: a time bomb that would flood the whole country if its zombies escaped. Conventional cleaning would take months, so we will run in, killing and making lots of noise, lure them into the prison yard and then... bang bang, as usual. Drawback: we must get them all.",
     "objectives": [
+      "A simple plan with a simple objective: Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it.",
       "Take the keys. Take the green and blue Objectives.",
       "Rotate the security gate, open the neutral door in tile 18P, and activate the violet Switch. You choose the order, but all must be done.",
       "Move to the last prison area once you are sure all the Zombies are after you. Once there are no Zombies left in the building (street Zones may still have some), reach the Exit Zone with all Survivors. A Survivor may escape through this Zone at the end of his turn if it holds no Zombies.",
@@ -53858,6 +53976,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "The white Switch for the prison main entry door",
         "description": "Activating the white Switch opens the white prison main entry door; it closes when the Switch is set back. The Survivor using it for the first time also takes the yellow Objective and gains 5 experience points."
+      },
+      {
+        "title": "Gaming Night Mode",
+        "description": "A defeated Survivor is laid down and ignored until the start of a later Players' Phase (before the first player acts), then returns (Survivor or Zombivor, your choice) with no Equipment, Wounded cards or XP. He gains the XP of the least experienced Survivor on the board (Orange/Red Skills may differ) and draws Equipment cards until he finds two weapons (discard the rest, incl. Aaahh!). Replaces Resurrection rules."
       }
     ],
     "tiles": [
@@ -54203,6 +54325,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "Some shopping",
         "description": "Each Objective gives 5 experience points to the Survivor who takes it. You can use the car. You can Search the police car more than once: draw cards until you find a weapon and discard the others. An Aaahh! card spawns a Walker as usual and interrupts the Search."
+      },
+      {
+        "title": "Campaign modes",
+        "description": "Ultrared Mode, Resurrection Mode and Zombivor rules apply to all missions."
       }
     ],
     "tiles": [
@@ -54537,6 +54663,10 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       {
         "title": "The war room",
         "description": "Gather eight Objective tokens, including the blue and the pink, and put them randomly face down in the designated Zone. A Survivor in the war room can spend three Actions to take pictures and receive an Objective token (keep it hidden!). It takes no inventory space, can't be traded or lost to a Wound, and is discarded if the Survivor is eliminated."
+      },
+      {
+        "title": "Gaming Night Mode",
+        "description": "A defeated Survivor is laid down and ignored until the start of a later Players' Phase (before the first player acts), then returns (Survivor or Zombivor, your choice) with no Equipment, Wounded cards or XP. He gains the XP of the least experienced Survivor on the board (Orange/Red Skills may differ) and draws Equipment cards until he finds two weapons (discard the rest, incl. Aaahh!). Replaces Resurrection rules."
       }
     ],
     "tiles": [
@@ -56146,7 +56276,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "That’s where the taxpayers’ money goes",
-        "description": "The police car cannot be used, but it can be Searched. You can Search a police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the"
+        "description": "The police car cannot be used, but it can be Searched. You can Search a police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
       },
       {
         "title": "It smells in here!",
@@ -60070,8 +60200,8 @@ export const MISSION_LIBRARY: LibraryMission[] = [
         "description": "Activating the violet Switch unlocks the violet prison main entry. Once the violet Switch is activated, the violet Spawn Zone will activate during the next Zombie Phase and the violet prison main entry can be opened by any Survivor."
       },
       {
-        "title": "",
-        "description": "The Observation Tower is the one provided exclusively with this Mission. Glue the elements to strong cardboard, cut them out and glue them together! “Observation towers are practical. They allow you to see far, protect yourself. But sometimes, they are also slippery. Falling down is never good, especially not among the Zombies... In short, the life of a sniper isn’t always easy.” - Ned Here’s a little rule for a new kind of observation tower. It is bigger than the one in the base game, and in 3D, which allows for a better overview. Plus, it’s more fun!!! When a Survivor wants to enter the observation tower, he has to use a ladder. There are two ladders in this observation tower: one that takes him from ground level to the first floor and one that takes him from the first floor to the second floor. The first ladder is used as per the original Zombicide rules: in the same way as crossing an open door. If the Survivor wants to go to the second floor, he rolls a die. On a 5 or a 6, he falls to the ground and takes a Wound... But it might be worth it... The benefits of being at the top of this observation tower: - + 2 to max Range. - Crowz cannot reach this level. - The A-Bomb Abomination cannot grab the Survivor(s) that are taking refuge here. However, Zombies can pile up at the foot of the observation tower. They cannot see the Survivor(s), but the noise can attract them (same as when a door is closed). - The Survivor(s) cannot be seen by Zombies if they are on the second floor. A Survivor may also stay on the first floor and enjoy the observation tower’s classic benefits: - +1 to max Range. - Crowz may enter the Zone and attack Survivors. - The A-Bomb Abomination can grab Survivors and draw them to his Zone. Observation tower exterior (top floor) Observation tower interior (top floor) Posters to glue to the outside First level ceiling Top level floor Ground level ceiling; glue the ladder on the next page to this. <--Ground level Ladder to assemble, glue the different steps here → to create your ladder."
+        "title": "Observation Tower",
+        "description": "The 3D Observation Tower is provided exclusively with this Mission. Entering it takes a ladder: ground level to first floor works like crossing an open door; from the first to the second floor, roll a die: on a 5 or 6 the Survivor falls to the ground and takes a Wound.\nSecond floor:\n- +2 to max Range.\n- Crowz cannot reach this level.\n- The A-Bomb Abomination cannot grab the Survivor(s) here. Zombies can pile up at the foot of the tower; they cannot see the Survivor(s), but the noise can attract them (same as when a door is closed).\n- The Survivor(s) cannot be seen by Zombies.\nFirst floor:\n- +1 to max Range.\n- Crowz may enter the Zone and attack Survivors.\n- The A-Bomb Abomination can grab Survivors and draw them to his Zone."
       }
     ],
     "tiles": [
@@ -60710,23 +60840,19 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "specialRules": [
       {
         "title": "Setup",
-        "description": "Same starting Equipment for each team: Claw Hammer, Fire Axe, Pistol and one Nightstick per Survivor (Pans if short). Competitive: the two boards join into one map. Remove the Gasoline cards from the Equipment deck to form a Gasoline deck, and the Tank Shell cards to form an Armory deck (not obtainable by a regular Search; otherwise they count as Equipment). Cars can't be driven or Searched and count as closed doors until a tank destroys them. Tanks pass through barbwire like Abominations. The green door is welded shut."
+        "description": "Starting Equipment per team: Claw Hammer, Fire Axe, Pistol and one Nightstick per Survivor (Pans if short). Competitive: the two boards join into one map. Remove the Gasoline cards from the Equipment deck to form a Gasoline deck, and the Tank Shell cards to form an Armory deck (not found by a regular Search). Cars can't be driven or Searched and count as closed doors until a tank destroys them. Tanks pass through barbwire like Abominations. The green door is welded shut."
       },
       {
         "title": "Objectives and doors",
-        "description": "Each Objective gives 5 experience points. Put the white (violet) Objective randomly among the red ones, face down. The purple Switch or Objective opens the Prison main entry purple door and the purple cell doors, and activates the purple Spawn Zone; the white Switch or Objective opens the white cell doors and activates the white Spawn Zone."
-      },
-      {
-        "title": "Targeting",
-        "description": "A Survivor carrying a Tank Shell is always targeted LAST by Ranged Actions or any Action using the Targeting Priority Order."
+        "description": "Each Objective gives 5 experience points. Put the white (violet) Objective randomly among the red ones, face down. The purple Switch or Objective opens the Prison main entry purple door (its opener gains 5 experience points) and the purple cell doors, and activates the purple Spawn Zone; the white Switch or Objective opens the white cell doors and activates the white Spawn Zone."
       },
       {
         "title": "The tank won't start",
-        "description": "It drives like a car, but a player must first sit in the driver's seat; there is no key, ammo or fuel. Key: when Searching a Zone adjacent to the tank (also a Building Zone with an open door to the tank Zone, or an adjacent car), roll a die instead of drawing a card; Street Zones too (only doors open since the start count). Fuel: two Gasoline cards fill the tank; a Survivor in its Zone may discard one to add it."
+        "description": "It drives like a car, but a player must first sit in the driver's seat. Key: when Searching a Zone adjacent to the tank (also a Building Zone with an open door to the tank Zone, or an adjacent car), roll a die instead of drawing a card; on a 6 the key is found. Street Zones too (only doors open since the start count). Fuel: two Gasoline cards fill the tank; a Survivor in its Zone may discard one to add it."
       },
       {
         "title": "Tank Shells",
-        "description": "Only after the key is found, Search the same way; a success finds one anywhere on the map, Street Zones too. It takes an Inventory slot; tradeable."
+        "description": "Only after the key is found, Search the same way; on a 6 you find one anywhere on the map, Street Zones too. It takes an Inventory slot and is tradeable. A Survivor carrying a Tank Shell is always targeted LAST by Ranged Actions or any Action using the Targeting Priority Order."
       },
       {
         "title": "Moving and crushing",
@@ -60738,11 +60864,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Howitzer and Heavy Machine Gun",
-        "description": "The gunner discards a Tank Shell to fire the Howitzer (others pass him theirs by Trade); with none he uses the Heavy Machine Gun. Both fire in all directions. Howitzer: a die per Actor in the target Zone; each hit kills it outright (regardless of Wounds), Tank Shell carriers last. Noise: 8 tokens per Howitzer shot, 5 per Machine Gun shot, plus the continuous 6."
+        "description": "The gunner discards a Tank Shell to fire the Howitzer (others pass him theirs by Trade); with none he uses the Heavy Machine Gun. Both fire in all directions. Howitzer: range 1-4, a die per Actor in the target Zone; each hit (3+) kills it outright (regardless of Wounds), Tank Shell carriers last. Heavy Machine Gun: range 0-3, 4 dice, 3+, damage 1. Noise: 8 tokens per Howitzer shot, 5 per Machine Gun shot, plus the continuous 6."
       },
       {
         "title": "Immobilized tank",
-        "description": "24 Zombies in its Zone (Abomination = 3, Fatty = 2, others 1) immobilize the tank: red seats count as yellow/blue, it can't move but can shoot, until fewer remain."
+        "description": "24 Zombies in its Zone (Abomination = 3, Fatty = 2, others 1) immobilize the tank: red seats count as yellow/blue and it can't move (it can shoot) until fewer remain."
       },
       {
         "title": "Kaboom!",

@@ -936,3 +936,35 @@ every library mission into campaigns of 25 via `window.__campaignStore`, waits f
 a mission fits when its blocks pack into two columns of `297mm-margins-20px` each (~942 px per column on A4, ~1880 px in total, and
 block-by-block packing wastes some, so aim for `sum <= ~1800`). Char counts are a poor proxy (heights are not linear in characters:
 many short rules cost more than one long one), always re-measure.
+
+## Text review (`scripts/missions/text-review.json`)
+
+Corrections found by comparing every library mission's text with its source sheet (70 missions). Keyed by mission id:
+`{ why, intro?, objectives?, objectivesOrdered?, specialRules? }` plus a top-level `_comment`. Every present field is the **full
+final value** for that mission (not a patch): `intro` / `objectives` / `objectivesOrdered` are replaced, `specialRules` is replaced
+wholesale (titles pass through `tidyRuleTitle`, so no final period). Apply order in `build-library.mjs`: raw -> text clean-up ->
+`overrides.json` -> `shortened.json` -> `text-review.json`, so a review entry wins over both of the others for the fields it names (and
+`missionLibrary.shortened.test.ts` skips fields a review entry overrides). Unknown ids only warn on the console; each applied entry is
+listed in `review.md` ("Text review") with its `why`. `raw/*.json` stays verbatim; edit this file, not the generated TS.
+
+Bug classes it fixed: bold objective lead-ins and whole rules dropped by the PDF text layer; `objectivesPreamble` text that the app never
+shows; rules parsed as objectives (and objectives as rules); truncated sentences; lost dice / stat icons (die-face and range/dice/damage
+icons vanish from the text layer, so the numbers were rewritten in words); and "do these in any order, then exit" objectives, which are
+expressed in the objective wording because `objectivesOrdered` is per mission, not per objective.
+
+Entries must still fit ONE booklet page (see "Shortened texts" for re-measuring). After this pass `classic-zf07` overflowed and was
+condensed in the review entry itself (the `Targeting` rule was merged into `Tank Shells`); all 76 measured missions (the 70 reviewed plus
+the 12 condensed ones) have no continuation page, the tightest sitting at `sum` ~1760-1810 (`cp-bt`, `cp-gn1`, `zf07`, `c54`, `cp-tlw`, `cp-gn5`).
+
+## De-hyphenation (final text pass)
+
+PDF line-break hyphens ("Objec-tive", "Zom-bies") and ligature gaps ("fi rst", "seri ous") survive in `raw/*.json`. The last text step in
+`build-library.mjs` (apply order: raw -> text clean-up -> `overrides.json` -> `shortened.json` -> `text-review.json` -> de-hyphenation, over
+intro, objectives and rule title + description of every mission incl. adapted ones) joins `word-frag` / `word- frag` when the joined word occurs as
+a standalone word elsewhere in the corpus or in `DEHYPHEN_ALLOW`, unless the hyphenated form is in `DEHYPHEN_DENY` (real compounds such as `re-roll`,
+`ka-boom`); `SPLIT_PAIRS` lists known ligature gaps. Every change is listed in `review.md` ("De-hyphenation"); audit it after adding missions
+and extend the deny/allow lists instead of hand-editing generated text. Joining only shortens text, so page-fit is unaffected.
+
+## Mission Library modal
+
+`src/components/library/MissionLibraryModal.tsx`, opened from the sidebar's **Mission Library** button (`AppShell` -> `Toolbar.onOpenLibrary`, second button after Campaign Generator). It loads the lazy chunk via `loadMissionLibrary()` (never import `missionLibrary.generated` statically) and lists only `OFFERED_SOURCES` (exported from `generator/librarySelector.ts`, shared with the wizard's source checkboxes; `fanmade` is never shown). Filters: text (title/code/tags), source, difficulty, and an "Include map tokens" checkbox (default on) that is passed to `libraryMissionToMission(lm, undefined, { includeTokens })`. Cards mount `MapThumbnail` only after an `IntersectionObserver` (rootMargin 200px; renders immediately if IO is missing) reports them near the viewport, because there are ~240 missions; the thumbnail click opens the wizard's `.gen-lightbox` (560px; Escape closes the lightbox first, then the modal). **Add to campaign** appends a fresh `libraryMissionToMission` result named `M<count+1> - <title>` (same convention as `slotsToMissions`), keeps the modal open, flashes "Added" for 1.5s, and cards whose `lm.id` equals any campaign mission's `source.libraryId` show an "In campaign" badge. Adding the same mission twice is allowed. CSS is the `.library-*` block at the end of `styles/generator.css`.

@@ -6,7 +6,7 @@ import { waitForImages } from '../../pdf/waitForRender';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
-export function Toolbar({ onOpenGenerator, onOpenHowTo }: { onOpenGenerator: () => void; onOpenHowTo: () => void }) {
+export function Toolbar({ onOpenGenerator, onOpenLibrary }: { onOpenGenerator: () => void; onOpenLibrary: () => void }) {
   const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
@@ -74,6 +74,12 @@ export function Toolbar({ onOpenGenerator, onOpenHowTo }: { onOpenGenerator: () 
 
   return (
     <div className="sidebar-actions">
+      <button type="button" className="btn" onClick={onOpenGenerator}>
+        {t('generator.button')}
+      </button>
+      <button type="button" className="btn" onClick={onOpenLibrary}>
+        {t('library.button')}
+      </button>
       <button type="button" className="btn" onClick={handlePrint} disabled={preparingPrint}>
         {preparingPrint ? t('toolbar.preparingPrint') : t('toolbar.print')}
       </button>
@@ -85,12 +91,6 @@ export function Toolbar({ onOpenGenerator, onOpenHowTo }: { onOpenGenerator: () 
           {t('toolbar.resetCampaign')}
         </button>
       </div>
-      <button type="button" className="btn" onClick={onOpenGenerator}>
-        {t('generator.button')}
-      </button>
-      <button type="button" className="gen-howto-link" onClick={onOpenHowTo}>
-        {t('generator.howto.button')}
-      </button>
       <div className="btn-row">
         <button type="button" className="btn" onClick={() => downloadCampaignJson(campaign)}>
           {t('toolbar.exportJson')}

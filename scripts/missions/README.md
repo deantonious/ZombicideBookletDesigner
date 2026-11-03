@@ -89,6 +89,8 @@ listed in `review.md`), `kvmgn-2a..2c/3a..3f` and `dd-01..03` (rebuilt from `fan
 * `shortened.json` (keyed by id: `intro`, `objectives`, `specialRules`): hand-condensed texts so a mission fits one booklet page; applied after the clean-up and
   `overrides.json`, listed in `review.md` ("Shortened texts"); `raw/*.json` stays verbatim. Re-measure page counts with `measure-pages.mjs` (dev server + temporary
   playwright): see `docs/architecture/mission-generator.md`, "Shortened texts".
+* `text-review.json` (keyed by id: `why`, `intro`, `objectives`, `objectivesOrdered`, `specialRules`; plus a `_comment`): text corrections found by comparing every mission with its
+  source sheet. Each present field is the FULL final value; applied last (after `shortened.json`), listed in `review.md` ("Text review"). See `docs/architecture/mission-generator.md`, "Text review".
 * Text clean-up: lost `ti`/`ft` ligatures (`Edi’on`), U+FFFD, control-character bullets, leaked map
   legend lines, spacing before `!`/`?`, straight -> typographic apostrophes; rule titles lose a single
   trailing period (the app re-adds it at render time).

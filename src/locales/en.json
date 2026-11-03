@@ -581,8 +581,27 @@
       "label": "Modern Zombicide"
     }
   },
+  "library": {
+    "button": "Mission Library",
+    "title": "Mission Library",
+    "search": "Search title, code or tag",
+    "allSources": "All sources",
+    "allDifficulties": "All difficulties",
+    "tokens": "Include map tokens",
+    "count": "{count} missions",
+    "loading": "Loading mission library…",
+    "empty": "No missions match these filters.",
+    "add": "Add to campaign",
+    "added": "Added ✓",
+    "inCampaign": "In campaign",
+    "close": "Close",
+    "enlarge": "Enlarge map",
+    "survivors": "{range} survivors",
+    "survivorsAny": "any group size",
+    "minutes": "{range} min"
+  },
   "generator": {
-    "button": "Random campaign…",
+    "button": "Campaign Generator",
     "title": "Random Campaign Generator",
     "back": "Back",
     "next": "Next",

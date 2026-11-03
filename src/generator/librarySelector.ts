@@ -4,6 +4,9 @@ import { createMission, createObjective, createSpecialRule } from '../data/facto
 import type { LibraryExtraMap, LibraryMission, LibrarySource, LibraryTile, LibraryToken } from '../data/missionLibrary/types';
 import type { ExtraMap, MapState, Mission } from '../data/types';
 
+/** Library sources the wizard and the Mission Library modal offer (never 'fanmade'). */
+export const OFFERED_SOURCES: LibrarySource[] = ['wm', 'kvm', 'kvmgn', 'dd', 'udo', 'classic'];
+
 /** The subset of generator settings the library filter reads. */
 export interface LibraryFilter {
   ownedExpansions: string[];
