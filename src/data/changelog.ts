@@ -10,6 +10,18 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.12.0',
+    date: '2026-11-03',
+    changes: [
+      'New mission library source: 152 Classic Zombicide (1st edition) fan missions, each with its rebuilt map and the tokens printed on it. Tick the Classic boxes you own in the wizard to use them.',
+      'The wizard\'s collection step now shows one expansions list, grouped into Modern Zombicide and Classic Zombicide.',
+      'A few very long Classic missions have a shortened text so they fit on one page.',
+      'Random maps keep sea, beach, grass, field and paved edges matched to each other, and sea edges always face the board edge.',
+      'Long mission texts now continue from the left column into the right column, then onto extra pages marked "(continued)", with the map placed under the text when it fits.',
+      'The yellow side ribbon can now be always on the right, always on the left or alternating, chosen in the app settings.',
+    ],
+  },
+  {
     version: '1.11.0',
     date: '2026-11-02',
     changes: [

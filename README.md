@@ -19,7 +19,7 @@ tiles — by game, or by game with expansions nested underneath), a License
 button (the tool's non-commercial/fan-made disclaimer — this project doesn't
 own the Zombicide artwork it uses), and an autosave notice; below that are
 campaign-level settings (title, game
-edition, ribbon title, ribbon edition, alternating ribbon sides, page size), the optional cover page
+edition, ribbon title, ribbon edition, page size; the ribbon side - right, left or alternating - is in the app settings), the optional cover page
 settings, the mission list, and the toolbar actions (Print, Load Example,
 Reset Campaign, Export/Import JSON). Editing a mission opens one of two
 modals over the preview, each with a black header, a scrollable body, and
@@ -84,7 +84,7 @@ builds a whole campaign for you: pick the expansions you own, the number of
 survivors, the campaign length (a number of missions or total play time), the
 difficulty curve and the mission style (owned expansions include Squid Game: its tiles and tokens are in the map editor and WM50 is in the library, but the random map generator does not use them). Missions can come from a bundled
 library of 82 published and fan-made missions (original text, tiles and
-rotations; plus 8 missions adapted from Udo's 3D World Zombicide Mission Generator Hall of Fame, rewritten with a credit and a link to the original sheet; story arcs such as *A New Dawn* stay together in order), from
+rotations; plus 8 missions adapted from Udo's 3D World Zombicide Mission Generator Hall of Fame, rewritten with a credit and a link to the original sheet; plus 152 Classic Zombicide (1st edition) fan missions with rebuilt maps and printed tokens, used only when you tick the Classic boxes you own; story arcs such as *A New Dawn* stay together in order), from
 randomly generated maps with composed objectives, special rules and tokens
 (spawns, start zone, exit, crates, doors, cars), or from a mix of both. The
 preview lets you reroll single missions or re-plan from the same seed before
