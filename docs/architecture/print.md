@@ -70,5 +70,57 @@ helper for the print flow below.
 
 - **Extra maps print as one more `.mission-page-row` each** (`ExtraMapPage`, after the mission's text page and optional own-page map), with the same side strip; all are ordinary `.page`s, so `break-after: page` needs no change (verified with `page.pdf()`: text page + 1 extra map = 2 sheets). See `extra-maps.md`.
 
-- **Alternating ribbon** (`.page.ribbon-left`, `.side-strip-left` in `print.css`) is plain per-page CSS, so each printed sheet
+- **Ribbon on the left / alternating** (`.page.ribbon-left`, `.side-strip-left` in `print.css`) is plain per-page CSS, so each printed sheet
   stays independent; checked with `emulateMedia({ media: 'print' })`. See `side-strip-ribbon.md`.
+
+## Text flow across columns and pages
+
+Files: `textFlow.ts` (pure planning, unit tested), `useTextFlow.tsx` (DOM measurement), `MissionPage.tsx` (specs + rendering),
+`.flow-block` / `.flow-measure` / `.text-cont-header` in `print.css`.
+
+**When.** The classic layout (left column: title, description, materials, objectives; right column: special rules) is
+untouched and rendered exactly as before (verified pixel-identical on the example campaign) as long as it fits one page.
+`MissionPage` renders a HIDDEN copy of the text inside the first `.page` (`.flow-measure`: `position:absolute; visibility:hidden`,
+NOT `display:none`/`.no-print`, because print would otherwise zero it and the plan would change under `window.print()`). Same
+page, same `main` padding (incl. `.ribbon-left` swap), same fonts, so the numbers are exact for preview and print alike. It
+holds (a) the classic `.mission-columns` (`data-flow-natural`) and (b) a column with one `.flow-block` wrapper per block
+(`data-flow-stack`). `useTextFlow` reads (a)'s height and each block's height after every commit, on `ResizeObserver` and on
+`document.fonts.ready` (deduplicated by a JSON signature, so no render loop). Flow mode starts iff `naturalHeight >
+PAGE_PX.height - margins.top - margins.bottom`.
+
+**Blocks** (`specs` in `MissionPage`): title+features, description, materials, "Objectives" heading + intro (keep-with-next),
+one block per objective (`<ol start={i+1}>` so numbering continues, `<ul>` otherwise), "Special rules" heading (keep-with-next),
+one block per rule. Each sits in a `display:flow-root` wrapper so its own margins are inside the measured height (the classic
+markup collapses sibling margins, flow-root cannot; `.flow-block .rules .rule` therefore only has a top margin to keep the
+same 10px gap). Block heights are measured; nothing is estimated.
+
+**Planning** (`planFlow`): fill column 0 (left of page 0) until the next block does not fit, continue in the right column,
+then the left column of the next page, etc. A trailing heading moves with the block that did not fit. Column capacity =
+printable page height - `COLUMN_PADDING` (20) - 1px slack; continuation pages also lose `CONT_HEADER_HEIGHT` (28px caption
+row "NAME (continued)", `missionPage.continued`). Blocks are never cut unless one block is taller than a whole column
+(`splitText`: greedy word-boundary cut by binary search against clones of the block with shorter text, fragments
+become extra blocks; continuation fragments hide the rule title/list marker via `.flow-cont`, so the first fragment keeps it).
+`balanceLast` redistributes only the LAST page's blocks over its two columns (same order, different cut, not between a heading
+and its block) to leave room for the map.
+
+**Where the map goes** (`chooseFlowPlan`, reuses `decideMapOwnPage`'s `OWN_PAGE_MIN_SCALE`/`OWN_PAGE_MIN_GAIN` logic through
+the `mapWantsOwnPage(availableHeight)` callback): in 'auto', literal left-first fill if the map fits under the last page's
+text at an acceptable scale; else the balanced last page if it fits then; else the existing own-map-page (literal fill).
+The room under the text comes from the plan (`planAvailableHeight`), not from the live-DOM hook (that one still serves the
+classic layout). The map section, free blocks and layout-editor overlay go on the LAST text page (`lastTextPageRef` is the
+editor's `pageRef`; `lastColumnsRef` feeds `useColumnGaps`); blood stains/artwork stay on page 1.
+`mapOwnPage: 'on'` = own page; `'off'` = map under the text with the balanced last page (may not fit; the user asked for it);
+no tiles = balanced, never an own page.
+
+**Manual overrides (fallback).** In 'auto' a mission with hand-tuned map/legend/diagram layout (`hasManualMapLayout`)
+that needs the flow gets its map on its OWN page (those page-relative offsets cannot be validated against reflowed text; the
+own-page sheet applies them as authored, like 'on'). The layout editor binds to whichever page holds the map. Free-placed
+blocks may still overlap text on the host page, as before.
+
+**Pagination.** `MissionPage` reports `{ ownPage, textPages }` (`onPagination`) so `BookletPreview`/`ribbonSide.ts`
+(`missionSheetCount`, `missionFirstPageIndexes`) count continuation pages for the ribbon parity.
+
+**Limits.** Measurement happens after the first commit, so a mission renders in classic layout for one pre-paint pass before
+switching to flow (a layout effect: no visible flash). Fragments of a split block are cut at words, not hyphenated. The hidden
+copy doubles the text DOM per mission page. Browser-verified (preview and `page.pdf()` under print media): 2-, 3- and 4-sheet
+missions, a 700-word rule split over a column and a page, alternate ribbon across continuation pages.

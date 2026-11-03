@@ -23,6 +23,7 @@ import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from 
 import { nanoid } from 'nanoid';
 import { mapById, missionExtraMaps } from '../data/extraMaps';
 import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
+import { migrateRibbonSide } from '../components/booklet/ribbonSide';
 
 // Which single placed stain/artwork (identified by its own mission, since
 // any visible page's items can be clicked regardless of which mission is
@@ -68,7 +69,7 @@ interface CampaignStoreState {
   loadCampaign: (campaign: Campaign) => void;
   resetCampaign: () => void;
 
-  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition' | 'ribbonAlternate'>>) => void;
+  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition' | 'ribbonSide'>>) => void;
   updateCoverPage: (patch: Partial<CoverPage>) => void;
 
   addMission: () => string;
@@ -222,7 +223,8 @@ export const useCampaignStore = create<CampaignStoreState>()(
 
     loadCampaign: (campaign) =>
       set((state) => {
-        state.campaign = campaign;
+        // Fills ribbonSide from the legacy ribbonAlternate boolean (autosaves).
+        state.campaign = migrateRibbonSide(campaign);
         state.selectedMissionId = campaign.missions[0]?.id ?? null;
         state.activeMissionId = campaign.missions[0]?.id ?? null;
         state.addMode = null;

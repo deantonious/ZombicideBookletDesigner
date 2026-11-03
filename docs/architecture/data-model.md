@@ -44,5 +44,7 @@ imports without it still load. See `sectors.md`.
 
 `MissionLayoutOverrides.legendSize?: { w, h }` (explicit legend box px, from the 2-D corner resize) and `legendFreePosition?: { x, y }` (page-relative top-left of an unsnapped legend) were added later, as were `ExtraMap.layout?: MissionLayoutOverrides` and `ExtraMap.legendPosition?: LegendPosition` (per-map layout for extra maps). All optional, read defensively (`layout ?? {}`, `layoutTarget()`), no `schemaVersion` bump; old saves/imports without them load unchanged. See `legend-sizing.md`, `legend-layout-editor.md`, `extra-maps.md`.
 
-- `Campaign.ribbonAlternate?: boolean` - alternate the side ribbon left/right by page (default off). Optional, no `schemaVersion`
-  bump, loose import. See `side-strip-ribbon.md`.
+- `Campaign.ribbonSide?: 'alternate' | 'right' | 'left'` - side of the yellow ribbon (default right). Optional, no `schemaVersion`
+  bump, loose import. It REPLACES the older boolean `Campaign.ribbonAlternate?` (true = alternate): the old field is still read
+  when `ribbonSide` is absent (`resolveRibbonSide`) and `parseCampaignJson`/`loadCampaign` fill `ribbonSide` from it
+  (`migrateRibbonSide`, old field left in place, never written again). See `side-strip-ribbon.md`.

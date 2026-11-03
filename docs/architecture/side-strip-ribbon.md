@@ -92,19 +92,32 @@ Two things this same field now drives, both documented in
   what actually keeps it clear of the ribbon.
 
 
-## Alternating ribbon (`Campaign.ribbonAlternate`)
+## Ribbon side (`Campaign.ribbonSide`)
 
-Optional toggle ("Alternate Ribbon Sides", `CampaignSettingsForm.tsx`, next to the ribbon fields; en/es/fr
-`campaign.ribbonAlternate*`). Absent/false = ribbon always on the right, byte-identical to before. When on, the ribbon
-alternates by physical page order: page index 0 keeps the right side, index 1 is on the left, etc.
+`Campaign.ribbonSide?: 'alternate' | 'right' | 'left'` (types.ts `RibbonSide`). Edited in the **App Settings modal**
+(`AppSettingsModal.tsx`, select "Side ribbon position", id `app-settings-ribbon-side`, en/es/fr `appSettings.ribbonSide*`),
+not the sidebar form: the select reads/writes the CURRENT campaign through `updateCampaignMeta({ ribbonSide })`, so it is
+exported with the campaign (unlike the other app settings, which are global and not campaign data).
+
+- `'right'` (default; absent = right): every ribbon on the right, byte-identical to before.
+- `'left'`: every sheet has the ribbon on the left with mirrored margins (the cover has no ribbon).
+- `'alternate'`: by physical page order, page index 0 keeps the right side, index 1 is on the left, etc.
+
+**Migration (data-model.md tolerance rules).** The previous boolean `ribbonAlternate` is still READ but never written:
+`resolveRibbonSide(campaign)` (`ribbonSide.ts`) = valid `ribbonSide`, else `ribbonAlternate === true` ? `'alternate'` :
+`'right'` (junk values fall through). `migrateRibbonSide` fills `ribbonSide` from it (leaving the old field in place) and is
+applied by `parseCampaignJson` (import) and `loadCampaign` (IndexedDB autosave); `BookletPreview` also resolves through
+`resolveRibbonSide`, so a campaign that never went through either path (generator output, example campaign) is still right.
 
 **Page parity** (`ribbonSide.ts`): every printed sheet is counted in booklet order - cover (if enabled, index 0, it has
-no ribbon itself), then per mission: text page, own-page main map (if any), one sheet per extra map. `BookletPreview`
-holds `ownPageByMission` (each `MissionPage` reports `decideMapOwnPage`'s result through `onOwnPage`, since that
-decision lives there), derives each mission's `firstPageIndex` with `missionFirstPageIndexes`, and passes it plus
-`ribbonAlternate` down. `MissionPage` gives its own-page sheet `firstPageIndex + 1` and extra map `i`
-`firstPageIndex + 1 + (ownPage ? 1 : 0) + i`. `ribbonOnLeft(index, alternate)` = `alternate && index % 2 === 1`. The
-first render after a decision change re-numbers one pass later (one extra render).
+no ribbon itself), then per mission: its text page(s) (1 + continuation pages when the text flows, see `print.md` "Text
+flow"), the own-page main map (if any), one sheet per extra map. `BookletPreview` holds `paginationByMission`
+(`{ ownPage, textPages }` reported by each `MissionPage` through `onPagination`, since those decisions live there),
+derives each mission's `firstPageIndex` with `missionFirstPageIndexes(campaign, ownPage, textPages)`, and passes it plus
+`ribbonSide` down. `MissionPage` gives continuation page `k` index `firstPageIndex + k`, the own-page map
+`firstPageIndex + textPages`, and extra map `i` `firstPageIndex + textPages + (ownPage ? 1 : 0) + i`.
+`ribbonOnLeft(index, side)`: `'left'` always, `'alternate'` when `index % 2 === 1`, else false. The first render after a
+pagination change re-numbers one pass later (one extra render).
 
 **What mirrors on a left-ribbon page**: `Page` gets `ribbonLeft` (class `.ribbon-left`, which swaps `.page main`'s
 left/right padding from the same `--theme-page-margin-*` vars); `SideStrip left` adds `.side-strip-left`
@@ -114,3 +127,4 @@ the margin box behind free map/legend/diagram clamps is mirrored automatically. 
 and not mirrored: clamp-on-read puts them inside the mirrored box on the flipped page (verified by a solver test).
 Blood stains and artwork keep their stored coordinates and may sit under the ribbon on a flipped page; that is not
 prevented. Print: each page is independent (`break-after: page`), the class/CSS is the same under `@media print`.
+Verified in a browser for left / right / alternate (cover + 3 missions, and a 4-sheet flowed mission with `page.pdf()`).

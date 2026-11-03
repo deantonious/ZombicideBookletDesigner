@@ -714,3 +714,7 @@ theme top/bottom margins - header.
   and the solver budget reclaims the 28px (`ownPageHeaderHeight(hasCaption)` = 0 / 28; `decideMapOwnPage`'s last
   parameter `hasCaption`, passed as `extraMaps.length > 0` by `MissionPage`). On a flipped (left-ribbon) page the map page
   uses mirrored `pageMargins` (`ribbonSide.ts`).
+
+**Text that needs several pages.** When the mission text itself overflows a page it is flowed over continuation pages and the map
+is placed under the last text page (or on its own page) by `chooseFlowPlan`, which uses this section's `decideMapOwnPage`
+threshold logic with the room left under that page's text; see "Text flow across columns and pages" in `print.md`.

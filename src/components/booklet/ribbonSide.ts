@@ -1,18 +1,46 @@
-import type { Campaign, Mission } from '../../data/types';
+import type { Campaign, Mission, RibbonSide } from '../../data/types';
 import { missionExtraMaps } from '../../data/extraMaps';
 
 /**
- * Alternating side ribbon (`Campaign.ribbonAlternate`, see side-strip-ribbon.md).
+ * Side ribbon placement (`Campaign.ribbonSide`, see side-strip-ribbon.md).
  *
- * Pages are counted in print order across the whole booklet (cover first when
- * enabled, then per mission: text page, own-page main map, one per extra map).
- * Page index 0 keeps the ribbon on its normal (right) side, the next page has it
- * on the left, and so on - like a printed book's recto/verso.
+ * - 'right' (default): every sheet has its ribbon on the right.
+ * - 'left': every sheet has it on the left (margins mirrored).
+ * - 'alternate': pages are counted in print order across the whole booklet
+ *   (cover first when enabled, then per mission: text page(s), own-page main
+ *   map, one per extra map). Page index 0 keeps the right side, the next page
+ *   has it on the left, and so on - like a printed book's recto/verso.
  */
 
+export const RIBBON_SIDES: readonly RibbonSide[] = ['alternate', 'right', 'left'];
+
+/**
+ * The effective ribbon side of a campaign. `ribbonSide` wins; otherwise the
+ * legacy boolean `ribbonAlternate` (true -> 'alternate'); otherwise 'right'.
+ * Tolerates any junk value in an imported/autosaved campaign.
+ */
+export function resolveRibbonSide(campaign: { ribbonSide?: unknown; ribbonAlternate?: unknown }): RibbonSide {
+  const side = campaign.ribbonSide;
+  if (side === 'alternate' || side === 'right' || side === 'left') return side;
+  return campaign.ribbonAlternate === true ? 'alternate' : 'right';
+}
+
+/**
+ * Load/import migration: returns the campaign with `ribbonSide` filled in from
+ * the legacy `ribbonAlternate` boolean when it is missing (the old field is left
+ * untouched so older app versions still read it). Returns the same object when
+ * nothing needs to change.
+ */
+export function migrateRibbonSide<T extends { ribbonSide?: unknown; ribbonAlternate?: unknown }>(campaign: T): T {
+  const side = resolveRibbonSide(campaign);
+  return campaign.ribbonSide === side ? campaign : { ...campaign, ribbonSide: side };
+}
+
 /** True when the page at `pageIndex` (0-based, booklet order) carries its ribbon on the left. */
-export function ribbonOnLeft(pageIndex: number, alternate: boolean | undefined): boolean {
-  return !!alternate && pageIndex % 2 === 1;
+export function ribbonOnLeft(pageIndex: number, side: RibbonSide | undefined): boolean {
+  if (side === 'left') return true;
+  if (side === 'alternate') return pageIndex % 2 === 1;
+  return false;
 }
 
 type Margins = { top: number; right: number; bottom: number; left: number };
@@ -22,24 +50,34 @@ export function ribbonPageMargins(margins: Margins, onLeft: boolean): Margins {
   return onLeft ? { ...margins, left: margins.right, right: margins.left } : margins;
 }
 
-/** Number of booklet sheets one mission prints as. */
-export function missionSheetCount(mission: Pick<Mission, 'extraMaps'>, mainMapOnOwnPage: boolean): number {
-  return 1 + (mainMapOnOwnPage ? 1 : 0) + missionExtraMaps(mission).length;
+/**
+ * Number of booklet sheets one mission prints as: its text page(s) (more than
+ * one when the text flows onto continuation pages, see textFlow.ts), the
+ * own-page main map if any, and one per extra map.
+ */
+export function missionSheetCount(
+  mission: Pick<Mission, 'extraMaps'>,
+  mainMapOnOwnPage: boolean,
+  textPages = 1,
+): number {
+  return Math.max(1, textPages) + (mainMapOnOwnPage ? 1 : 0) + missionExtraMaps(mission).length;
 }
 
 /**
  * First page index of every mission, given which missions put their main map on
- * its own page (unknown = false). `coverEnabled` shifts everything by one.
+ * its own page (unknown = false) and how many text pages each prints as (unknown
+ * = 1). An enabled cover shifts everything by one.
  */
 export function missionFirstPageIndexes(
   campaign: Pick<Campaign, 'missions'> & { coverPage?: { enabled?: boolean } },
   ownPageByMission: Record<string, boolean>,
+  textPagesByMission: Record<string, number> = {},
 ): Record<string, number> {
   const result: Record<string, number> = {};
   let index = campaign.coverPage?.enabled ? 1 : 0;
   for (const mission of campaign.missions) {
     result[mission.id] = index;
-    index += missionSheetCount(mission, !!ownPageByMission[mission.id]);
+    index += missionSheetCount(mission, !!ownPageByMission[mission.id], textPagesByMission[mission.id] ?? 1);
   }
   return result;
 }

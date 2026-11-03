@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { missionFirstPageIndexes, missionSheetCount, ribbonOnLeft, ribbonPageMargins } from './ribbonSide';
+import {
+  migrateRibbonSide,
+  missionFirstPageIndexes,
+  missionSheetCount,
+  resolveRibbonSide,
+  ribbonOnLeft,
+  ribbonPageMargins,
+} from './ribbonSide';
+import { parseCampaignJson } from '../../store/importExport';
 import { OWN_PAGE_HEADER_HEIGHT, PAGE_PX, decideMapOwnPage, ownPageHeaderHeight, solveMissionLayout, contentWidthFor, type LayoutInput } from './missionLayout';
 import { getEditionTheme } from '../../data/editionThemes';
 import { getMapEdgeSpans } from '../map/tileDiagram';
@@ -11,12 +19,42 @@ const margins = getEditionTheme('zombicide2e').pageMargins;
 const extra = (id: string): ExtraMap => ({ id, label: '', map: { tiles: [], tokens: [] } });
 
 describe('ribbonOnLeft', () => {
-  it('is always right when the setting is off', () => {
-    for (let i = 0; i < 6; i++) expect(ribbonOnLeft(i, false)).toBe(false);
+  it("'right' and undefined always keep the ribbon on the right", () => {
+    for (let i = 0; i < 6; i++) expect(ribbonOnLeft(i, 'right')).toBe(false);
     expect(ribbonOnLeft(1, undefined)).toBe(false);
   });
-  it('keeps page 1 on the right and alternates', () => {
-    expect([0, 1, 2, 3, 4].map((i) => ribbonOnLeft(i, true))).toEqual([false, true, false, true, false]);
+  it("'left' puts every page's ribbon on the left", () => {
+    for (let i = 0; i < 6; i++) expect(ribbonOnLeft(i, 'left')).toBe(true);
+  });
+  it("'alternate' keeps page 1 on the right and alternates", () => {
+    expect([0, 1, 2, 3, 4].map((i) => ribbonOnLeft(i, 'alternate'))).toEqual([false, true, false, true, false]);
+  });
+});
+
+describe('resolveRibbonSide / migrateRibbonSide', () => {
+  it('prefers ribbonSide, then the legacy boolean, then right', () => {
+    expect(resolveRibbonSide({ ribbonSide: 'left', ribbonAlternate: true })).toBe('left');
+    expect(resolveRibbonSide({ ribbonAlternate: true })).toBe('alternate');
+    expect(resolveRibbonSide({ ribbonAlternate: false })).toBe('right');
+    expect(resolveRibbonSide({})).toBe('right');
+    expect(resolveRibbonSide({ ribbonSide: 'bogus' })).toBe('right');
+    expect(resolveRibbonSide({ ribbonSide: 'bogus', ribbonAlternate: true })).toBe('alternate');
+  });
+  it('migrates the old boolean on load, keeping the old field', () => {
+    expect(migrateRibbonSide({ ribbonAlternate: true })).toEqual({ ribbonAlternate: true, ribbonSide: 'alternate' });
+    expect(migrateRibbonSide({ ribbonAlternate: false })).toEqual({ ribbonAlternate: false, ribbonSide: 'right' });
+    expect(migrateRibbonSide({})).toEqual({ ribbonSide: 'right' });
+  });
+  it('leaves an already migrated campaign untouched (same object)', () => {
+    const c = { ribbonSide: 'left' as const, ribbonAlternate: true };
+    expect(migrateRibbonSide(c)).toBe(c);
+  });
+  it('is applied by campaign import', () => {
+    const base = { schemaVersion: 1, missions: [] };
+    expect(parseCampaignJson({ ...base, ribbonAlternate: true }).ribbonSide).toBe('alternate');
+    expect(parseCampaignJson({ ...base, ribbonAlternate: false }).ribbonSide).toBe('right');
+    expect(parseCampaignJson(base).ribbonSide).toBe('right');
+    expect(parseCampaignJson({ ...base, ribbonSide: 'left' }).ribbonSide).toBe('left');
   });
 });
 
@@ -29,6 +67,13 @@ describe('missionFirstPageIndexes', () => {
     expect(idx[a.id]).toBe(0);
     expect(idx[b.id]).toBe(2); // a: text + map page
     expect(idx[c.id]).toBe(5); // b: text + 2 extras
+  });
+  it('counts continuation text pages', () => {
+    const idx = missionFirstPageIndexes({ missions: [a, b, c] }, { [a.id]: true }, { [a.id]: 3, [b.id]: 2 });
+    expect(idx[a.id]).toBe(0);
+    expect(idx[b.id]).toBe(4); // a: 3 text pages + map page
+    expect(idx[c.id]).toBe(8); // b: 2 text pages + 2 extra maps
+    expect(missionSheetCount(b, false, 3)).toBe(5);
   });
   it('shifts everything by one when the cover is enabled', () => {
     const idx = missionFirstPageIndexes({ missions: [a, c], coverPage: { enabled: true } }, {});

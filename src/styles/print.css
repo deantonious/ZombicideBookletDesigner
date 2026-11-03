@@ -72,7 +72,7 @@
     pointer-events: none;
 }
 
-/* Alternating ribbon (Campaign.ribbonAlternate): the ribbon is on the left, so
+/* Ribbon on the left (Campaign.ribbonSide 'left' / 'alternate'): the ribbon is on the left, so
    the wide ribbon margin and the narrow one swap. Mirrors the solver's mirrored
    pageMargins (ribbonSide.ts). */
 .page.ribbon-left main {
@@ -121,6 +121,63 @@
 .mission-map-section {
     padding: 10px;
 }
+
+/* Text flow across columns and pages (textFlow.ts / useTextFlow.tsx). When the
+   mission text does not fit one page it is cut into blocks; each block sits in a
+   flow-root wrapper so its own margins are inside the height that was measured
+   (no margin collapsing between neighbours, unlike the classic single-page
+   markup, which is left untouched). */
+.flow-block {
+    display: flow-root;
+}
+
+/* Continuation fragment of a long block that was cut at a column/page break:
+   no title, no repeated list marker, no extra gap above. */
+.flow-block.flow-cont .title {
+    display: none;
+}
+
+.flow-block.flow-cont .rule,
+.flow-block.flow-cont .mission-description {
+    margin-top: 0;
+}
+
+/* The classic markup collapses the 10px margins between neighbouring rules to a
+   single 10px gap; a flow-root wrapper cannot collapse with its siblings, so
+   give each rule its gap on top only (same visual spacing). */
+.flow-block .rules .rule {
+    margin: 10px 0 0;
+}
+
+.flow-block.flow-cont .rules .rule {
+    margin-top: 0;
+}
+
+.flow-block.flow-cont li {
+    list-style: none;
+}
+
+/* Hidden copy of the text that is measured to plan the flow. Laid out like the
+   real page (same width, fonts, theme margins) but never visible, clickable or
+   in the way - and NOT display:none, which would also zero it in print. */
+.flow-measure {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Caption of a continuation text page: mission name + "(continued)". Same box
+   as .map-page-header (the flow budget reserves CONT_HEADER_HEIGHT for it). */
+.text-cont-header {
+    color: var(--theme-color-heading, #77787B);
+    font-style: italic;
+    text-transform: uppercase;
+}
+
 
 .page .features {
     font-variation-settings: 'wght' 900;

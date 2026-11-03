@@ -1,4 +1,5 @@
 import { CAMPAIGN_SCHEMA_VERSION, type Campaign } from '../data/types';
+import { migrateRibbonSide } from '../components/booklet/ribbonSide';
 
 export class CampaignImportError extends Error {}
 
@@ -24,7 +25,8 @@ export function parseCampaignJson(raw: unknown): Campaign {
     throw new CampaignImportError('Campaign file is missing its missions list.');
   }
 
-  return candidate as Campaign;
+  // Legacy ribbonAlternate boolean -> ribbonSide (see ribbonSide.ts).
+  return migrateRibbonSide(candidate as Campaign);
 }
 
 export function serializeCampaign(campaign: Campaign): string {

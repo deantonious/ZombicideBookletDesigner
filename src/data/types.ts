@@ -296,6 +296,8 @@ export interface CustomArtwork {
 
 export const CAMPAIGN_SCHEMA_VERSION = 1 as const;
 
+export type RibbonSide = 'alternate' | 'right' | 'left';
+
 export interface Campaign {
   schemaVersion: typeof CAMPAIGN_SCHEMA_VERSION;
   id: string;
@@ -333,9 +335,13 @@ export interface Campaign {
   // simply won't have this key, and absent-means-inherit needs no
   // migration to handle that.
   ribbonEdition?: string;
-  // Alternate the side ribbon between the right (odd booklet pages) and left
-  // (even pages) like a printed book. Absent/false = always on the right.
-  // Optional, no schemaVersion bump (see data-model.md).
+  // Side of the yellow vertical ribbon: 'right' (default), 'left', or
+  // 'alternate' (right on the first sheet, then left/right like a printed
+  // book). Optional, no schemaVersion bump (see data-model.md). Read through
+  // resolveRibbonSide (ribbonSide.ts), which also honours the legacy boolean.
+  ribbonSide?: RibbonSide;
+  // LEGACY (pre ribbonSide): true meant 'alternate', false/absent 'right'.
+  // Still read when ribbonSide is absent; never written any more.
   ribbonAlternate?: boolean;
   // Added after the initial release - same undefined-at-runtime caveat as
   // docType above applies to campaigns predating this field.

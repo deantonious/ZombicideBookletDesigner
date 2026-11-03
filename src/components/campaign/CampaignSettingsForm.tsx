@@ -61,19 +61,6 @@ export function CampaignSettingsForm() {
       </div>
 
       <div className="input-group">
-        <label htmlFor="campaign-ribbon-alternate">{t('campaign.ribbonAlternate')}</label>
-        <label className="toggle-switch" title={t('campaign.ribbonAlternateTooltip')}>
-          <input
-            id="campaign-ribbon-alternate"
-            type="checkbox"
-            checked={campaign.ribbonAlternate ?? false}
-            onChange={(e) => updateCampaignMeta({ ribbonAlternate: e.target.checked })}
-          />
-          <span className="toggle-switch-track" />
-        </label>
-      </div>
-
-      <div className="input-group">
         <label>{t('campaign.pageSize')}</label>
         <label className="toggle-switch page-size-toggle">
           <span className={campaign.pageSize === 'A4' ? 'toggle-option active' : 'toggle-option'}>A4</span>

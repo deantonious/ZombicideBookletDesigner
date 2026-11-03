@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { missionFirstPageIndexes } from './ribbonSide';
+import { missionFirstPageIndexes, resolveRibbonSide } from './ribbonSide';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MissionPage } from './MissionPage';
 import { CoverPage } from './CoverPage';
@@ -23,17 +23,28 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   const editionTheme = getEditionTheme(campaign.edition);
   const editionLabel = t(editionTheme.labelKey);
 
-  // Which missions put their main map on its own page (reported by each
-  // MissionPage, which owns that decision) - needed to number every printed
-  // sheet in order for the alternating ribbon (ribbonSide.ts).
-  const [ownPageByMission, setOwnPageByMission] = useState<Record<string, boolean>>({});
-  const handleOwnPage = useCallback((missionId: string, ownPage: boolean) => {
-    setOwnPageByMission((prev) => (prev[missionId] === ownPage ? prev : { ...prev, [missionId]: ownPage }));
+  // How each mission paginates (reported by its MissionPage, which owns those
+  // decisions): whether its main map is on its own page and how many sheets its
+  // text takes (more than one when the text flows onto continuation pages) -
+  // needed to number every printed sheet in order for the alternating ribbon
+  // (ribbonSide.ts).
+  const [paginationByMission, setPaginationByMission] = useState<Record<string, { ownPage: boolean; textPages: number }>>({});
+  const handlePagination = useCallback((missionId: string, pagination: { ownPage: boolean; textPages: number }) => {
+    setPaginationByMission((prev) =>
+      prev[missionId]?.ownPage === pagination.ownPage && prev[missionId]?.textPages === pagination.textPages
+        ? prev
+        : { ...prev, [missionId]: pagination },
+    );
   }, []);
-  const firstPageIndexes = useMemo(
-    () => missionFirstPageIndexes({ missions: campaign.missions, coverPage: campaign.coverPage }, ownPageByMission),
-    [campaign.missions, campaign.coverPage, ownPageByMission],
-  );
+  const firstPageIndexes = useMemo(() => {
+    const ownPage: Record<string, boolean> = {};
+    const textPages: Record<string, number> = {};
+    for (const [id, p] of Object.entries(paginationByMission)) {
+      ownPage[id] = p.ownPage;
+      textPages[id] = p.textPages;
+    }
+    return missionFirstPageIndexes({ missions: campaign.missions, coverPage: campaign.coverPage }, ownPage, textPages);
+  }, [campaign.missions, campaign.coverPage, paginationByMission]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -97,8 +108,8 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
           ribbonEdition={campaign.ribbonEdition?.trim() || editionLabel}
           campaignGame={editionTheme.id}
           firstPageIndex={firstPageIndexes[mission.id] ?? 0}
-          ribbonAlternate={campaign.ribbonAlternate ?? false}
-          onOwnPage={handleOwnPage}
+          ribbonSide={resolveRibbonSide(campaign)}
+          onPagination={handlePagination}
           onEditMap={onEditMap}
         />
       ))}

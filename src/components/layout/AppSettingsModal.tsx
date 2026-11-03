@@ -1,4 +1,7 @@
 import { useAppSettingsStore, type MaterialsGroupingMode } from '../../store/appSettingsStore';
+import { useCampaignStore } from '../../store/campaignStore';
+import { RIBBON_SIDES, resolveRibbonSide } from '../booklet/ribbonSide';
+import type { RibbonSide } from '../../data/types';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 export function AppSettingsModal({ onClose }: { onClose: () => void }) {
@@ -7,6 +10,15 @@ export function AppSettingsModal({ onClose }: { onClose: () => void }) {
   const setMaterialsGrouping = useAppSettingsStore((s) => s.setMaterialsGrouping);
   const sectorGridDivisions = useAppSettingsStore((s) => s.sectorGridDivisions);
   const setSectorGridDivisions = useAppSettingsStore((s) => s.setSectorGridDivisions);
+  // Campaign setting (exported with the campaign), edited here rather than in the sidebar form.
+  const campaign = useCampaignStore((s) => s.campaign);
+  const updateCampaignMeta = useCampaignStore((s) => s.updateCampaignMeta);
+  const ribbonSide = resolveRibbonSide(campaign);
+  const RIBBON_SIDE_LABEL: Record<RibbonSide, string> = {
+    alternate: 'appSettings.ribbonSideAlternate',
+    right: 'appSettings.ribbonSideRight',
+    left: 'appSettings.ribbonSideLeft',
+  };
 
   return (
     <div className="modal-overlay no-print" onClick={onClose}>
@@ -36,6 +48,21 @@ export function AppSettingsModal({ onClose }: { onClose: () => void }) {
               {Array.from({ length: 9 }, (_, i) => i + 2).map((n) => (
                 <option key={n} value={n}>
                   {n} x {n}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="input-group">
+            <label htmlFor="app-settings-ribbon-side">{t('appSettings.ribbonSide')}</label>
+            <select
+              id="app-settings-ribbon-side"
+              title={t('appSettings.ribbonSideTooltip')}
+              value={ribbonSide}
+              onChange={(e) => updateCampaignMeta({ ribbonSide: e.target.value as RibbonSide })}
+            >
+              {RIBBON_SIDES.map((side) => (
+                <option key={side} value={side}>
+                  {t(RIBBON_SIDE_LABEL[side])}
                 </option>
               ))}
             </select>

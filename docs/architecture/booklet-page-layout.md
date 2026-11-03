@@ -19,6 +19,11 @@ and a `.map-page-header` title row. See `legend-sizing.md`.
 
 A mission with extra maps contributes one further `.mission-page-row` per extra map (`data-map-page`, `data-map-id`, same `data-mission-id`), after the main/map pages. See `extra-maps.md`.
 
-With `Campaign.ribbonAlternate` the ribbon (and the wide margin) alternates sides per sheet, counted across the whole booklet
-in print order; see "Alternating ribbon" in `side-strip-ribbon.md`. Map-only sheets (`.map-page-header`) carry no mission
-title any more: only a map-label caption when the mission has several maps.
+A mission whose text does not fit one page contributes further `.mission-page-row`s right after the first one, one per
+continuation text page (`data-text-page="k"`, same `data-mission-id`), before the own-page map and the extra maps; see "Text
+flow across columns and pages" in `print.md`.
+
+The ribbon side comes from `Campaign.ribbonSide` (`'right'` default, `'left'`, or `'alternate'`, counted across the whole booklet
+in print order including continuation pages); see "Ribbon side" in `side-strip-ribbon.md`. Map-only sheets (`.map-page-header`)
+carry no mission title: only a map-label caption when the mission has several maps. Continuation TEXT pages do carry a caption
+row (`.map-page-header.text-cont-header`: "MISSION NAME (continued)", 28px, `CONT_HEADER_HEIGHT`).
