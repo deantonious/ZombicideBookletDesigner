@@ -1,0 +1,131 @@
+{
+  "id": "classic-a01",
+  "source": "classic",
+  "code": "A1",
+  "title": "Lost!",
+  "difficultyLabel": "Easy",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We are lost. We had lots of zombies behind us, ammunitions were running low... We panicked, and here is the result. We have no idea where we are. Neither do the zombies running after us, but it's not like we can't find zombies anywhere.\nWe'd better calm down. Then we will explore the area to find food, weapons and a map. With method and a little luck, all is going to be fine.",
+  "objectives": [
+    "METHODICALLY explore this Area. Open all doors.",
+    "Replenish supplies! Collect at least one Plenty of ammo card or one supply card per remaining Survivor. The supply cards can be either Canned food, Rice or Water cards.",
+    "Get out! Reach the Exit Zone with the remaining Survivors. It must be empty of Zombies. Gather the Equipment cards and Survivors that escaped: you win if you have at least one Plenty of ammo card or one supply card per remaining Survivor."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "",
+      "description": "A Survivor who finds a supply card (Canned food, Rice or Water cards) when Searching gains 5 experience points (Plenty of ammo cards do not grant any experience points)."
+    }
+  ],
+  "tilesNeeded": [
+    "2B",
+    "2C",
+    "1C",
+    "1B",
+    "4E",
+    "4D"
+  ],
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a01/mission.pdf",
+  "pages": 1,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    72,
+    730,
+    802,
+    1830
+  ],
+  "objectivesPreamble": "Accomplish the following tasks:",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.974,
+      "margin": 0.158,
+      "confidence": 0.974
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.981,
+      "margin": 0.173,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.981,
+      "margin": 0.426,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.984,
+      "margin": 0.32,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.99,
+      "margin": 0.445,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.989,
+      "margin": 0.432,
+      "confidence": 0.989
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    72,
+    730,
+    802,
+    1830
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.983,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

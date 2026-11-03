@@ -1,0 +1,157 @@
+{
+  "id": "classic-c30",
+  "source": "classic",
+  "code": "C30",
+  "title": "Zombies At The Door",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "One door, two doors-how many doors until we get out of here? How many zombies are waiting behind each of them?",
+  "objectives": [
+    "Get out! Reach the Exit Zone with at least one Survivor. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "The blue door.",
+      "description": "Randomly place a red Objective and the blue Objective, face down, in each blue Zone. Once the blue Objective has been taken, the blue door can be opened."
+    },
+    {
+      "title": "Uh-oh. An alarm.",
+      "description": "Once the blue Objective has been taken, the blue Spawn Zone activates."
+    },
+    {
+      "title": "Will you dare open the blue door?",
+      "description": "The blue door can only be opened by a Survivor who has reached the Yellow Danger Level or above."
+    },
+    {
+      "title": "The green door.",
+      "description": "Randomly place a red Objective and the green Objective, face down, in each green Zone. Once the green Objective has been taken, the green door can be opened."
+    },
+    {
+      "title": "You don’t dare open the green door, do you?",
+      "description": "The green door can only be opened by a Survivor who has reached the Orange Danger Level or above."
+    }
+  ],
+  "tilesNeeded": [
+    "3B",
+    "4B",
+    "6C",
+    "6B",
+    "5E",
+    "5F",
+    "5C",
+    "5D"
+  ],
+  "tilesNeededRaw": "3B, 4B, 6C, 6B, 5E, 5F, 5C & 5D.",
+  "credits": [
+    "Sergio Bac"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c30/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "tiles": [
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.987,
+      "margin": 0.264,
+      "confidence": 0.987
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.99,
+      "margin": 0.237,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.984,
+      "margin": 0.173,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-5F",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.957,
+      "margin": 0.247,
+      "confidence": 0.957
+    },
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.982,
+      "margin": 0.09,
+      "confidence": 0.982
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.95,
+      "margin": 0.083,
+      "confidence": 0.95
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 0,
+      "score": 0.993,
+      "margin": 0.576,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 270,
+      "score": 0.99,
+      "margin": 0.584,
+      "confidence": 0.99
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    280.9,
+    132.0,
+    583.0,
+    736.2
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.979,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

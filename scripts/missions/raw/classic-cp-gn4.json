@@ -1,0 +1,238 @@
+{
+  "id": "classic-cp-gn4",
+  "source": "classic",
+  "code": "GN4",
+  "title": "Gaming Night 4 - Tric & Trac",
+  "difficultyLabel": "Special",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "intro": "The apocalypse. The end of the world, and all that crap; Ned predicted this would happen. He never stopped predicting it.\nTurns out, he was not alone. The guys from Guillotine Games and CoolMiniOrNot saw it coming too. They even wrote down all the advice they could think of for surviving a zombie infection. If we could get a copy and spread the information to as many survivors as possible, then humankind might have a chance...\nTo make this work, we need an expert. We need a guy who can decode in a few moments all the information in the game box and transmit it clearly to the silent mass of survivors. We need Mr. Phal.",
+  "objectives": [
+    "Mr. Phal’s office at TricTrac is impregnable. He’s taken shel-ter down there for sure. You just have to clear the passage to his office and rescue him. Simple.",
+    "Mr. Phal has survived the apocalypse. Mr. Phal is hidden in his office. We must clear a path to the offices of TricTrac to rescue him. Take the blue Objective.",
+    "Damn you! Go away! Mr. Phal is safely barricaded in his of-fice and not coming out. You need the key. Find the green key.",
+    "A tour of Paris… Meet at the entrance of the subway. Reach the Exit Zone with all Survivors, Mr. Phal included. The Survivors can escape through this Zone at the end of their turn, as long as there are no Zombies.",
+    "We have Mr. Phal. Things couldn’t be better. Now for the second part of our plan: finding the game box. It wasn’t that simple even before the zombies arrived, and today... Anyway, Mr. Phal says the editors still have a copy in their offices. For sure. We must get into CoolMiniOrNot’s offices and rescue the last copy of ZOMBICIDE on the planet!",
+    "CoolMini’s offices aren’t safe anymore. We must be prepared.",
+    "It got messy here! Find the green key.",
+    "Collector! Search CoolMiniOrNot’s offices and take the last sealed box of Zombicide on Earth.",
+    "Let’s get out of this madhouse! Reach the Exit Zone with at least Mr. Phal. The Survivors can escape through this Zone at the end of their turn, as long as there are no Zombies.",
+    "Let’s just stick to the plan, and everything should end well. In theory.",
+    "Unlimited power! Restore the power. Get the blue Objective.",
+    "Door-to-door. The electrical room is closed. Search the buildings to find the green key.",
+    "Silence, we’re recording. Reach the game store (Zone “1” on the map) to record the last TTTV ever. Give Mr. Phal enough time to demonstrate the game. In order to make the video, Mr. Phal needs a combined total of 12 Ac-tions. Once the 12 Actions have been accumulated, all Survivors gain 5 experience points.",
+    "All good things must come to an end. Reach the Exit zone with at least Mr. Phal. The Survivors can escape through this Zone at the end of their turn, as long as there are no Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Fight for it.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "It’s closed!",
+      "description": "Both doors of Mr. Phal’s office are locked. You cannot open them before taking the green Objective."
+    },
+    {
+      "title": "The green key.",
+      "description": "Place the green Objective face down randomly among the red Objectives. Once a player gets the green Objective, you can open both doors to Mr. Phal’s office."
+    },
+    {
+      "title": "What is this damn noise?",
+      "description": "Place three Noise tokens in Mr. Phal’s office. Keep them there until a player gets the blue Objective."
+    },
+    {
+      "title": "Mr.",
+      "description": "Phal. From the moment he joins the team, Mr. Phal does not count toward the maximum number of Survivors, especially regarding the difficulty (see Toxic City Mall, 7+ Survivors, p. 14). Each player controls Mr. Phal in turn. The first player gets his ID Card along with the First Player token."
+    },
+    {
+      "title": "Wow, I had no idea they published this!",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Nobody knows where the green key is.",
+      "description": "Place the green Objective face down randomly among the red Objectives. Once a player gets the green Objective, you can open the green door."
+    },
+    {
+      "title": "CoolMini Staff.",
+      "description": "They don’t know they’re dead, so they continue producing their games. Place a Toxic Fatty (without its Walker escorts) and two Toxic Runners in Zone “1”."
+    },
+    {
+      "title": "Roll 1d6 and move your goblin forward.",
+      "description": "The warehouse guys are always hiding somewhere, and they don’t feel at ease. Place two Toxic Walkers in each Zone “2”."
+    },
+    {
+      "title": "",
+      "description": "While supplies last! Everybody wants the last box of Zombicide. The blue Spawn Zone becomes active after a player gets the blue Objective."
+    },
+    {
+      "title": "You cannot use cars.",
+      "description": ""
+    },
+    {
+      "title": "The CoolMinimobile is dead. As well.",
+      "description": "But there has to be something good inside. You can search the pimpmobile only once. It contains either Ma’s Shotgun or the Evil Twins (draw randomly)."
+    },
+    {
+      "title": "Mr.",
+      "description": "Phal. From the moment he joins the team, Mr. Phal does not count toward the maximum number of Survivors, especial-ly regarding the difficulty (see Toxic City Mall, 7+ Survivors, p. 14). Each player controls Mr. Phal in turn. The first player gets his ID Card along with the Dave claims that inside his game store, Universal Games from the Parallel World, there was a camera he used to film the g-uh, the games. Of course. If we manage to get there and make a video, then humankind has a chance to survive. Maybe."
+    },
+    {
+      "title": "Some shopping.",
+      "description": "Each Objec-tive gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "I wanna be on TV!",
+      "description": "The blue Zone becomes active as soon as a player gets the blue Objective."
+    },
+    {
+      "title": "The green key.",
+      "description": "Place the green Objective face down randomly among the red Objectives. Once a player gets the green Objective,"
+    },
+    {
+      "title": "You can use the car.",
+      "description": ""
+    },
+    {
+      "title": "Police car.",
+      "description": "You can Search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Mr.",
+      "description": "Phal. From the moment he joins the team, Mr. Phal does not count toward the maximum number of Survivors, especially regarding the difficulty (see Toxic City Mall, 7+ Survivors, p. 14). Each player controls Mr. Phal in turn. The first player gets his ID Card along with the First Player token."
+    }
+  ],
+  "tilesNeeded": [
+    "2B",
+    "4B",
+    "4E",
+    "4M",
+    "5D",
+    "6M",
+    "7B",
+    "7M",
+    "8M"
+  ],
+  "tilesNeededRaw": "2B, 4B, 4E, 4M, 5D, 6M, 7B, 7M & 8M.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": true,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-cp-gn4/mission.pdf",
+  "pages": 4,
+  "warnings": [],
+  "untitledRules": 1,
+  "tiles": [
+    {
+      "tileName": "classic-toxic-city-mall-6M",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.983,
+      "margin": 0.61,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.985,
+      "margin": 0.296,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-toxic-city-mall-7M",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.99,
+      "margin": 0.572,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-toxic-city-mall-4M",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.991,
+      "margin": 0.609,
+      "confidence": 0.991
+    },
+    {
+      "tileName": "classic-toxic-city-mall-8M",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.994,
+      "margin": 0.524,
+      "confidence": 0.994
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.992,
+      "margin": 0.559,
+      "confidence": 0.992
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.993,
+      "margin": 0.28,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.966,
+      "margin": 0.548,
+      "confidence": 0.966
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.98,
+      "margin": 0.516,
+      "confidence": 0.98
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    232.3,
+    384.0,
+    583.7,
+    735.3
+  ],
+  "mapPage": 3,
+  "mapDetection": {
+    "meanScore": 0.986,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

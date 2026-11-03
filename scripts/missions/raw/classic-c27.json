@@ -1,0 +1,180 @@
+{
+  "id": "classic-c27",
+  "source": "classic",
+  "code": "C27",
+  "title": "Breaking Down",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "A wandering horde has chased us out of house and home. We packed our weapons and supplies into the car and headed out, but the horde was too big. Our car hit too many zombies. There’s smoke coming out of both ends, and I’m pretty sure the transmission is totaled. Thankfully, I know where we are. One of the less fortunate survivors we encountered mentioned that his family’s minivan was in the garage right in front of us when the outbreak happened. It’s got a broken driveshaft and no gas, but it’s fine otherwise. Oh, and the garage door is locked down tight. We need to fix the driveshaft, fill the tank, and get out of here. On the bright side, I also heard that a gun collector had stashed his prize weapons around here somewhere. We could really use them, and he’s not going to need them anymore.",
+  "objectives": [
+    "A driveshaft and some fuel. Take the driveshaft from the police car and find two Gasoline cards.",
+    "Repair and refuel the minivan. It’s represented by the pimpmobile on tile 3B.",
+    "Open the roller door. You’ll need to find the green Objective to do this. It’s represented by the blue and green doors on tile 3B.",
+    "Flee the horde! Escape through the Exit Zone with the minivan. The car may escape through this Zone at the end of the driver’s turn, as long as it’s free of Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "This is exactly what we need.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Closed rooms.",
+      "description": "Some building Zones are isolated by doors. They are considered separate buildings for Zombie Spawning only."
+    },
+    {
+      "title": "On the run.",
+      "description": "Each Survivor starts the mission with 7 experience points, at the Yellow Danger Level, and packing a bonus weapon in addition to the standard starting Equipment. Before the game begins, starting with the first player, draw from the Equipment deck until each Survivor gets a weapon. Ignore non-weapon Equipment cards."
+    },
+    {
+      "title": "The gun collector lived near here.",
+      "description": "Place Ma’s Shotgun and the Evil Twins in the Equipment deck AFTER each Survivor receives his bonus weapon. These weapons can be found by Searching around town."
+    },
+    {
+      "title": "Mechanics have Gasoline.",
+      "description": "Before the game begins, remove both Gasoline cards from the Equipment deck, and place one in each mechanic Zone (marked as such on the map). The first Search in these Zones gives the matching Gasoline card. If used, place the Gasoline cards in the discard pile."
+    },
+    {
+      "title": "Where can we find a driveshaft?",
+      "description": "The Survivor who takes the blue Objective receives the driveshaft. The blue Objective token counts as an Equipment card. The driveshaft is very heavy and cumbersome: it can only be placed in one of the hand slots. Losing the driveshaft ends the game."
+    },
+    {
+      "title": "The roller door.",
+      "description": "Put the green Objective randomly among the red Objectives, face down. Once the green Objective has been found, the roller door can be opened. It is represented by both the green and the blue door on tile 3B. Both doors open simultaneously. Opening the roller door is very loud. Treat the Survivor who opens it as having used the Loud Skill."
+    },
+    {
+      "title": "Repairing the minivan.",
+      "description": "A Survivor can spend one Action with either a Gasoline card or the driveshaft to put them in the minivan. Once two Gasoline cards and the driveshaft have been stashed this way, the minivan can be driven. It can be driven through the roller door of tile 3B."
+    },
+    {
+      "title": "Cars around town.",
+      "description": "Cars can’t be Searched or driven. Repairing the minivan allows it to be driven. The minivan seats 6 Survivors."
+    },
+    {
+      "title": "It’s FIXED! Let’s try not to break it again.",
+      "description": "Once repaired, the minivan can only be driven a maximum of 2 Zones per game round."
+    }
+  ],
+  "tilesNeeded": [
+    "2B",
+    "2C",
+    "3B",
+    "3C",
+    "4B",
+    "4C",
+    "4D",
+    "4E"
+  ],
+  "tilesNeededRaw": "2B, 2C, 3B, 3C, 4B, 4C, 4D & 4E.",
+  "credits": [
+    "James Cachia-Garrett"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c27/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "objectivesPreamble": "We need a new car!",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.992,
+      "margin": 0.165,
+      "confidence": 0.992
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.981,
+      "margin": 0.336,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.937,
+      "margin": 0.039,
+      "confidence": 0.937
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.981,
+      "margin": 0.284,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.988,
+      "margin": 0.45,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.984,
+      "margin": 0.424,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.862,
+      "margin": 0.036,
+      "confidence": 0.862
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 180,
+      "score": 0.953,
+      "margin": 0.157,
+      "confidence": 0.953
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    189.3,
+    60.0,
+    527.0,
+    735.3
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.96,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

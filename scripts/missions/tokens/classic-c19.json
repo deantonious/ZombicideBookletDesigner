@@ -1,0 +1,123 @@
+[
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 191.7,
+  "y": 33.1,
+  "rotation": 0,
+  "score": 0.864,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 310.7,
+  "y": 33.1,
+  "rotation": 0,
+  "score": 0.866,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Green",
+  "x": 95.5,
+  "y": 63.0,
+  "rotation": 90,
+  "score": 0.846,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 222.6,
+  "y": 71.0,
+  "rotation": 90,
+  "score": 0.901,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 288.5,
+  "y": 115.2,
+  "rotation": 270,
+  "score": 0.83,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Exit",
+  "x": 12.5,
+  "y": 63.0,
+  "rotation": 90,
+  "score": 0.808,
+  "board": 0,
+  "kind": "exit",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 63.5,
+  "y": 62.9,
+  "rotation": 0,
+  "score": 0.827,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 63.7,
+  "y": 13.4,
+  "rotation": 0,
+  "score": 0.726,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 256.6,
+  "y": 13.4,
+  "rotation": 0,
+  "score": 0.725,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 321.4,
+  "y": 12.8,
+  "rotation": 0,
+  "score": 0.911,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.152,
+  "scale": 0.128
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 128.8,
+  "y": 115.5,
+  "rotation": 0,
+  "score": 0.906,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.152,
+  "scale": 0.128
+ }
+]

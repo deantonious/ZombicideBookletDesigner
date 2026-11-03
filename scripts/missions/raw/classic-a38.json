@@ -1,0 +1,144 @@
+{
+  "id": "classic-a38",
+  "source": "classic",
+  "code": "A38",
+  "title": "Get Off My Lawn",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide",
+    "Rue Morgue"
+  ],
+  "intro": "We’ve been living here for a long time, but life has never been easy. It’s just another day of post-apocalyptic farming: kill some zombies and plant some taters.",
+  "objectives": [
+    "Plant enough food. Find the seeds, fertilizer and water to plant 5 potatoes (see Special Rules). od. Find zer and potatoes s)."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup",
+      "description": "- Place a Walker, a Fatty, and a Runner in the indicated Zones - Make a separate Equipment deck with the following 16 cards: Farming Equipment: 3 Water, 3 bags of fertilizer (Bag of Rice), 3 canned seeds (Canned Food) Weapons: Rifl e, Scope, Sub-MG, Katana, Shotgun, Evil Twins and Chainsaw. Then, shuffl e this additional deck and place 4 cards from it in each of the indicated storage rooms, facedown. each of"
+    },
+    {
+      "title": "Limited carry capacity.",
+      "description": "Each Survivor may carry only one farming Equipment at any time."
+    },
+    {
+      "title": "Limit",
+      "description": "farming farming"
+    },
+    {
+      "title": "Farming.",
+      "description": "The camp Zones on tile 7V and 8V represent fertile ground for potato planting. Each of them may receive up to 1 farming Equipment card of each type (Bag Of Rice, Canned Food, or Water). Dropping a farming Equipment in a camp Zone without a potato earns 5 XP to the Survivor. a"
+    },
+    {
+      "title": "Farm",
+      "description": "fertile g up to 1 up to 1 d Canned a ca a camp When a camp Zone has a copy of each farming Equipment, place an Objective token in it, for free. It represents a potato. Then remove all 3 farming Equipment cards, and distribute them among 3 of the storage rooms (your choice). When a When a place a place a Then re them a them a"
+    }
+  ],
+  "tilesNeeded": [
+    "3R",
+    "7V",
+    "8V"
+  ],
+  "tilesNeededRaw": "3R, 7V, & 8V 7V, & 8V",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a38/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1, Season 3: Rue Morgue.",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      69,
+      1395,
+      1292,
+      1802
+    ],
+    "grid": [
+      3,
+      1
+    ],
+    "cells": [
+      [
+        "7V",
+        0,
+        0
+      ],
+      [
+        "8V",
+        1,
+        0
+      ],
+      [
+        "3R",
+        2,
+        0
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-7V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.899,
+      "margin": 0.589,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-8V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.968,
+      "margin": 0.447,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-3R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.59,
+      "margin": 0.229,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    3,
+    1
+  ],
+  "mapRect": [
+    28.2,
+    569.2,
+    527.1,
+    735.2
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.819,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

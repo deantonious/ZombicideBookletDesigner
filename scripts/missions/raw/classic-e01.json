@@ -1,0 +1,111 @@
+{
+  "id": "classic-e01",
+  "source": "classic",
+  "code": "E1",
+  "title": "A Simple Plan",
+  "difficultyLabel": "Easy",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "The streets are crowded with zombies. Moving around is getting tricky. We decided to use the subway tunnels. The nearest entrance is closed, but we think we can find the key somewhere in that maintenance building. Let’s hope we don’t meet the controller...",
+  "objectives": [
+    "Find the gate key. Get in the maintenance building, and take the blue Objective.",
+    "Flee, you fools! Reach the Exit with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "It’s OK, I got it!",
+      "description": "The blue Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Damn door!",
+      "description": "The blue door cannot be opened until the blue Objective has been taken."
+    },
+    {
+      "title": "Controllers always come in twos.",
+      "description": "During Setup, put one Fatty in the indicated Zone. Beware, there may be two by the time you get on there! This is a nice opportunity to check the Zombie splitting rules."
+    }
+  ],
+  "tilesNeeded": [
+    "2B",
+    "4D",
+    "5B",
+    "7B"
+  ],
+  "tilesNeededRaw": "2B, 4D, 5B & 7B.",
+  "credits": [
+    "An Edge Entertainment Mission"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-e01/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "objectivesPreamble": "To win the game, just follow the plan:",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.988,
+      "margin": 0.564,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.974,
+      "margin": 0.545,
+      "confidence": 0.974
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.955,
+      "margin": 0.523,
+      "confidence": 0.955
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.983,
+      "margin": 0.566,
+      "confidence": 0.983
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    86.5,
+    428.0,
+    383.3,
+    724.9
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.975,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

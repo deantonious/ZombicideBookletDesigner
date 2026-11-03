@@ -17,7 +17,7 @@ import {
   type GeneratorSettings,
 } from '../../generator/campaignGenerator';
 import { SCORE_TARGET, scoreBand } from '../../generator/difficulty';
-import { contributingExpansions } from '../../generator/expansions';
+import { expansionGroups } from '../../generator/expansions';
 import { filterLibrary } from '../../generator/librarySelector';
 import { eligibleProceduralTiles } from '../../generator/mapGenerator';
 import { GeneratorError } from '../../generator/missionComposer';
@@ -38,7 +38,7 @@ import { MapThumbnail } from './MapThumbnail';
 import { PickDialog } from './PickDialog';
 import { HowItWorksModal } from './HowItWorksModal';
 
-const SOURCES: LibrarySource[] = ['wm', 'kvm', 'kvmgn', 'dd', 'udo'];
+const SOURCES: LibrarySource[] = ['wm', 'kvm', 'kvmgn', 'dd', 'udo', 'classic'];
 const CURVES: GeneratorSettings['difficultyCurve'][] = ['easy', 'medium', 'hard', 'ramp', 'random'];
 const MODES: GeneratorSettings['mode'][] = ['curated', 'procedural', 'mixed'];
 const STEP_KEYS = ['collection', 'players', 'difficulty', 'map', 'preview'] as const;
@@ -158,10 +158,8 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
   }, []);
 
   const lib = library ?? [];
-  const visibleExpansions = useMemo(
-    () => contributingExpansions(EXPANSION_TABS.map((e) => e.id), library),
-    [library],
-  );
+  const groups = useMemo(() => expansionGroups(EXPANSION_TABS, library), [library]);
+  const allListed = useMemo(() => groups.flatMap((g) => g.expansions.map((e) => e.id)), [groups]);
   const usesLibrary = settings.mode !== 'procedural';
   const usesRandom = settings.mode !== 'curated';
 
@@ -334,26 +332,27 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
                   <button type="button" className="btn" onClick={() => set('ownedExpansions', ['base'])}>
                     {t('generator.collection.presetCore')}
                   </button>
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => set('ownedExpansions', visibleExpansions)}
-                  >
+                  <button type="button" className="btn" onClick={() => set('ownedExpansions', allListed)}>
                     {t('generator.collection.presetAll')}
                   </button>
                 </div>
-                <div className="gen-choices-inline">
-                  {EXPANSION_TABS.filter((e) => visibleExpansions.includes(e.id)).map((e) => (
-                    <label key={e.id} className="gen-choice">
-                      <input
-                        type="checkbox"
-                        checked={settings.ownedExpansions.includes(e.id)}
-                        onChange={() => set('ownedExpansions', toggleIn(settings.ownedExpansions, e.id))}
-                      />
-                      {t(e.labelKey)}
-                    </label>
-                  ))}
-                </div>
+                {groups.map((g) => (
+                  <div key={g.gameLabelKey} className="gen-expansion-group">
+                    <div className="gen-group-label">{t(g.gameLabelKey)}</div>
+                    <div className="gen-choices-inline">
+                      {g.expansions.map((e) => (
+                        <label key={e.id} className="gen-choice">
+                          <input
+                            type="checkbox"
+                            checked={settings.ownedExpansions.includes(e.id)}
+                            onChange={() => set('ownedExpansions', toggleIn(settings.ownedExpansions, e.id))}
+                          />
+                          {t(e.labelKey)}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
               <div className="gen-summary">
                 {t('generator.collection.counts', { missions: playableCount, tiles: usableTileCount })}

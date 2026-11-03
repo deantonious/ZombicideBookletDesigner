@@ -1,0 +1,10 @@
+{
+  "add": [
+    { "tokenName": "classic-rue-morgue-Helicopter-Red", "x": 333, "y": 327, "rotation": 55, "scale": 0.22 },
+    { "tokenName": "classic-extras-Starting-Area", "x": 332.3, "y": 308.5 }
+  ],
+  "remove": [
+    { "tokenName": "classic-extras-Starting-Area", "x": 332.3, "y": 308.5 }
+  ],
+  "note": "Added the red helicopter on the helipad (start area removed and re-added so it draws on top). The two dark gates beside the helipad have no token art (not added)."
+}

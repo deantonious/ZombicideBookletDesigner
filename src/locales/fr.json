@@ -40,8 +40,6 @@
     "edition": "Édition du Jeu",
     "ribbonTitle": "Titre du Ruban",
     "ribbonEdition": "Édition du Ruban",
-    "ribbonAlternate": "Alterner les côtés du ruban",
-    "ribbonAlternateTooltip": "Place le ruban à droite sur les pages impaires et à gauche sur les pages paires, comme dans un livre imprimé",
     "pageSize": "Format de Page"
   },
   "cover": {
@@ -113,6 +111,7 @@
     "deleteSelected": "Supprimer la Sélection"
   },
   "missionPage": {
+    "continued": "{name} (suite)",
     "survivor": "Survivant",
     "survivors": "Survivants",
     "minutes": "minutes",
@@ -156,7 +155,12 @@
     "materialsGrouping": "Regroupement du matériel nécessaire",
     "materialsGroupingExpansion": "Par jeu et extension",
     "materialsGroupingGame": "Par jeu uniquement",
-    "sectorGridDivisions": "Grille de peinture des secteurs (cases par côté de tuile)"
+    "sectorGridDivisions": "Grille de peinture des secteurs (cases par côté de tuile)",
+    "ribbonSide": "Position du ruban latéral",
+    "ribbonSideAlternate": "Alterner (comme un livre imprimé)",
+    "ribbonSideRight": "Droite",
+    "ribbonSideLeft": "Gauche",
+    "ribbonSideTooltip": "Où se trouve le ruban jaune vertical sur chaque page de cette campagne"
   },
   "maps": {
     "tabsLabel": "Cartes de la mission",
@@ -592,7 +596,7 @@
     },
     "collection": {
       "expansions": "Vos extensions",
-      "expansionsHelp": "Cochez celles que vous possédez. Seuls leurs missions et plateaux sont utilisés.",
+      "expansionsHelp": "Cochez les boîtes que vous possédez et mélangez des extensions de jeux de base différents. Les cartes aléatoires n'utilisent que les plateaux ayant des données du générateur (2e édition) ; les missions du catalogue exigent que toutes leurs boîtes soient cochées.",
       "presetCore": "Boîte de base seulement",
       "presetAll": "Tout",
       "counts": "{missions} missions de la bibliothèque jouables · {tiles} tuiles utilisables pour les cartes aléatoires",
@@ -653,7 +657,8 @@
       "kvm": "Missions de fans Kvm",
       "kvmgn": "Soirées jeu Kvm",
       "dd": "DD",
-      "udo": "Hall of Fame d'Udo (adaptées)"
+      "udo": "Hall of Fame d'Udo (adaptées)",
+      "classic": "Missions fan Classic (1re édition)"
     },
     "map": {
       "title": "Options de la carte aléatoire",

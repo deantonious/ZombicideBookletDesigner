@@ -706,6 +706,9 @@ def extract_pdf(path, render=True, used_ids=None, hashes=None):
     used_ids = used_ids if used_ids is not None else {}
     hashes = hashes if hashes is not None else {}
     base = os.path.basename(path)
+    if base.lower() == "mission.pdf":
+        # references/missions/<source>/<id>/mission.pdf: the parent folder (wm-04, kvm-01, dd-04...) carries the id
+        base = os.path.basename(os.path.dirname(os.path.abspath(path))) + ".pdf"
     warnings = []
     doc = fitz.open(path)
     all_lines, icons_by_page, boxes_by_page = [], {}, {}

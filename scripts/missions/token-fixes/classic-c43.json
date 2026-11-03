@@ -1,0 +1,86 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 38,
+   "y": 136,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 38,
+   "y": 161,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 38,
+   "y": 216.5,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 38,
+   "y": 243.3,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 38,
+   "y": 267,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 38,
+   "y": 288.5,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 92.3,
+   "y": 345,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 116.6,
+   "y": 345,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Prison-Main-Entry-Door-Violet",
+   "x": 173,
+   "y": 72.4,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Switch-Violet",
+   "x": 184.5,
+   "y": 116,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Switch-Yellow",
+   "x": 179,
+   "y": 247,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Rotating-Security-Gate-Front",
+   "x": 237,
+   "y": 190.5,
+   "rotation": 0,
+   "scale": 0.145
+  }
+ ],
+ "note": "Added 8 neutral cell doors, violet prison main entry door, violet + yellow switches, rotating security gate. The green-framed open cell door (x~38,y~188) has no token; numbered armory circle skipped."
+}

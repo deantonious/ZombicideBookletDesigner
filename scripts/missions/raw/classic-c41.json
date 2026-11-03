@@ -1,0 +1,164 @@
+{
+  "id": "classic-c41",
+  "source": "classic",
+  "code": "C41",
+  "title": "Beans, Bullets & Bandaids",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "intro": "We are running low on food, bandages, and other supplies. I have this wicked itch, so some cream would be nice. Ned says he knows of a place, called Pinewoods Outlet Mall. He also says that there is a gun shop there with better hardware than what we’re currently packing. What Ned didn’t say was that the zombies were coming out of the sewers! There had better be some cream for this rash... or maybe I should just wash my underwear.",
+  "objectives": [
+    "Beans, Bullets, and Band-Aids. Collect one card of each type of ammunition (Hollow Points, Plenty of Ammo light and heavy). Also collect a Cookies card, a Rice card, a Canned food card, and a Water card. Each of these cards grants 5 experience points when found. Survivors also need two of the five red Objectives. Each represents medical supplies and grant 5 experience points.",
+    "Gear Up! Collect the six weapons from the Gun Shop.",
+    "One For All. All Survivors must make it out with all the required Equipment cards. Escape with all Survivors through the Exit. Any Survivor may escape through this Zone at the end of his turn, as long as it contains no Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "The Gun Shop.",
+      "description": "It’s not the North Pole, but it feels like Christmas there. When setting up the game, form a deck in the Gun Shop with the following cards: - .44 Magnum (x1) - Assault Rifle (x1) - Evil Twins - Ma’s Shotgun - Pa’s Gun When Searching in the shop, randomly draw a card from this deck. Once all cards have been drawn, the Gun Shop can be Searched normally."
+    },
+    {
+      "title": "Badly needed.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. A Survivor also gains 5 experience points when he finds a food card (Cookies, Canned food, Rice, or Water), a Plenty of Ammo card (light or heavy), or when he takes one of the six Equipment cards from the Gun Shop."
+    },
+    {
+      "title": "%*£$¨^ alarm!",
+      "description": "When the blue Mall door is opened, the blue Spawn Zone activates."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "2C",
+    "3M",
+    "4D",
+    "4E",
+    "4M",
+    "5B",
+    "7M",
+    "8M"
+  ],
+  "tilesNeededRaw": "1C, 2C, 3M, 4D, 4E, 4M, 5B, 7M & 8M.",
+  "credits": [
+    "Jerry Biolchini"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c41/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1, Toxic City Mall.",
+  "objectivesPreamble": "It’s more a shopping list than a plan, but let’s follow it anyway.",
+  "tiles": [
+    {
+      "tileName": "classic-toxic-city-mall-7M",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.889,
+      "margin": 0.564,
+      "confidence": 0.889
+    },
+    {
+      "tileName": "classic-toxic-city-mall-3M",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.979,
+      "margin": 0.579,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.984,
+      "margin": 0.461,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-toxic-city-mall-4M",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.984,
+      "margin": 0.577,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-toxic-city-mall-8M",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.979,
+      "margin": 0.58,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.964,
+      "margin": 0.544,
+      "confidence": 0.964
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.978,
+      "margin": 0.448,
+      "confidence": 0.978
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.954,
+      "margin": 0.538,
+      "confidence": 0.954
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.971,
+      "margin": 0.492,
+      "confidence": 0.971
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    201.3,
+    407.2,
+    527.0,
+    735.7
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.965,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

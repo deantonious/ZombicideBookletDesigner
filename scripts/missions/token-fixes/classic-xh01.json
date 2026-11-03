@@ -1,0 +1,40 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-toxic-city-mall-Rubble-Large",
+   "x": 61,
+   "y": 45,
+   "rotation": 0,
+   "scale": 0.155
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Rubble-Large",
+   "x": 155,
+   "y": 228,
+   "rotation": 0,
+   "scale": 0.083
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Rubble-Large",
+   "x": 230,
+   "y": 328,
+   "rotation": 0,
+   "scale": 0.093
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+   "x": 472.7,
+   "y": 249,
+   "rotation": 270,
+   "scale": 0.17
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+   "x": 472.7,
+   "y": 278,
+   "rotation": 270,
+   "scale": 0.17
+  }
+ ],
+ "note": "Added three rubble piles and the two red mall double doors on the right. Miniatures skipped."
+}

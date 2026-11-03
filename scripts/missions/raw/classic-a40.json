@@ -1,0 +1,156 @@
+{
+  "id": "classic-a40",
+  "source": "classic",
+  "code": "A40",
+  "title": "Infested Tents",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Rue Morgue"
+  ],
+  "intro": "We’ve found a good place to settle for a few days, the only problem is there’s a bunch of tents outside infested by zombies. We must clear it all before night falls. This fire gadget is the perfect tool for this quest. Don’t ask how it works, because we’re not sure either, but it’s fueled by zombies! Fun!!",
+  "objectives": [
+    "Burn the zombie menace. Accomplish these Objectives in any order to win the game:",
+    "Peekaboo! Reveal all tents and kill all Zombies.",
+    "Exterminate. Light all tents on fire. The Missions ends successfully when there are no Zombies left on the board."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Beds only.",
+      "description": "Remove the Administrative and Infirmary tents before setting up the hidden tents."
+    },
+    {
+      "title": "Zombie fuel:",
+      "description": "Survivors may use a free action to pick up a single Zombie they just eliminated with a Melee Action (Abominations are excluded). Place the Zombie’s miniature on the Survivor’s dashboard. The Zombie takes a slot in the inventory and may be discarded or traded normally. Zombies carried this way may be used as fuel for the fire gadget (see below)."
+    },
+    {
+      "title": "Fire gadget:",
+      "description": "The red Objective represents the fire gadget and cannot be taken. Survivors may spend 1 Action in its Zone to discard a Zombie they hold, and set a tent on fire. Then, take the following steps, in this order: -Choose 1 tent and flip it to the revealed side. -Spawn 2 Walkers + 1 Fatty for each GREEN Bed and 1 Runner for each BLUE Bed inside the tent. -Gain 1 XP for each Bed."
+    },
+    {
+      "title": "Emergence:",
+      "description": "During each End Phase, select and flip 1 unrevealed Tent, spawning Zombies as instructed with the fire gadget rule. No XP is gained."
+    }
+  ],
+  "tilesNeeded": [
+    "5R",
+    "6R",
+    "8V",
+    "9V"
+  ],
+  "tilesNeededRaw": "5R, 6R, 8V, & 9V.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a40/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 3: Rue Morgue.",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      69,
+      139,
+      425,
+      1559
+    ],
+    "grid": [
+      1,
+      4
+    ],
+    "cells": [
+      [
+        "5R",
+        0,
+        0
+      ],
+      [
+        "6R",
+        0,
+        1
+      ],
+      [
+        "8V",
+        0,
+        2
+      ],
+      [
+        "9V",
+        0,
+        3
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-5R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.969,
+      "margin": 0.468,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-6R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.987,
+      "margin": 0.45,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-8V",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.784,
+      "margin": 0.469,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-9V",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 0,
+      "score": 0.223,
+      "margin": -0.122,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    1,
+    4
+  ],
+  "mapRect": [
+    28.2,
+    56.7,
+    173.4,
+    636.1
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.741,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

@@ -1,0 +1,166 @@
+{
+  "id": "classic-e13",
+  "source": "classic",
+  "code": "E13",
+  "title": "The Walking Dead",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak"
+  ],
+  "intro": "Translation by Marc Raps\nThe world as we know it no longer exists. The dead have returned to life to devour the living who, in turn, are added to the ranks of the horde. We have to flee, but the city has literally become submerged and it has become impossible to move across the streets. We have discovered an evacuation tunnel. This might be our last chance...",
+  "objectives": [
+    "Enter the building. To achieve this, activate the yellow and the violet switches.",
+    "Find the key to the tunnel vent. Take the blue Objective.",
+    "Escape this hellhole. Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Useful tips.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Security door.",
+      "description": "The main entry door cannot be opened until both the yellow and purple switch have been operated."
+    },
+    {
+      "title": "Metal grid.",
+      "description": "The blue door cannot be opened until the Blue Objective has been taken."
+    },
+    {
+      "title": "What are we looking for already?",
+      "description": "Put the blue Objective randomly among the red Objectives, face down."
+    },
+    {
+      "title": "Dried up.",
+      "description": "You cannot use the cars."
+    },
+    {
+      "title": "Copkillerz.",
+      "description": "You can Search a police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Low rider.",
+      "description": "The pimpmobile can be Searched only once. It contains a random Pimpweapon."
+    },
+    {
+      "title": "They are legion.",
+      "description": "Spawn Zombies at the Yellow Danger Level from the start of the game. If you do not own enough cards that only spawn Walkers, you may use this variant: whenever you need to spawn Zombies when opening a building or during the Spawn step of the Zombies’ Phase, roll a die and spawn as many Walkers as the result in the relevant Zone. Add +1 to the result at the Orange Danger Level and +2 at the Red Danger Level."
+    },
+    {
+      "title": "The walk of the dead.",
+      "description": "Only use Spawn Cards that spawn only Walkers to form the Zombie horde. Watch out for additional activations! Walker cards (16): Numbers 2, 14, 26, 43-54, 92. Walker additional activation cards (4): Numbers 37, 38, 115, 116."
+    },
+    {
+      "title": "The scramble.",
+      "description": "At the end of the Zombies’ Phase, all Walkers within 1 Range of a Survivor move to that Survivor’s Zone, if possible. In case of multiple choices, there is no splitting: players decide the path taken by the Zombies."
+    },
+    {
+      "title": "Special offer at the butcher’s shop.",
+      "description": "Each hit with a weapon can kill as many Walkers as the weapon’s Damage value. For example, two hits with a Shotgun can kill up to four Walkers."
+    }
+  ],
+  "tilesNeeded": [
+    "3P",
+    "4B",
+    "4D",
+    "5E",
+    "6P",
+    "17P"
+  ],
+  "tilesNeededRaw": "3P, 4B, 4D, 5E, 6P & 17P.",
+  "credits": [
+    "An Edge Entertainment Mission"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-e13/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1, Season 2: Prison Outbreak, Walk of the Dead.",
+  "objectivesPreamble": "If we want to get out, we’ll have to play it tight:",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-3P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.892,
+      "margin": 0.544,
+      "confidence": 0.892
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.956,
+      "margin": 0.527,
+      "confidence": 0.956
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.916,
+      "margin": 0.553,
+      "confidence": 0.916
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.91,
+      "margin": 0.555,
+      "confidence": 0.91
+    },
+    {
+      "tileName": "classic-prison-outbreak-17P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.8,
+      "margin": 0.394,
+      "confidence": 0.8
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.957,
+      "margin": 0.595,
+      "confidence": 0.957
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    83.5,
+    307.0,
+    356.6,
+    720.8
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.905,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

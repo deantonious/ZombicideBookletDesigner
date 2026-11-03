@@ -1,0 +1,170 @@
+{
+  "id": "classic-e07",
+  "source": "classic",
+  "code": "E7",
+  "title": "Toxic Lab",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Prison Outbreak",
+    "Toxic City Mall",
+    "Additional Sets"
+  ],
+  "intro": "Translation by Marc Raps\nIt’s become clear: the zombies evolve. From the first Walkers that appeared at the start of the epidemic to the Abominations covered in horny plaques that we found in the prison, there can be no doubt: they change, they adapt, becoming more dangerous every day. It was said we might find some answers in the CDC building, and possibly some solutions to combat this disaster. The thing is, it looks like no one has come out of there since the first days of the invasion. I don’t know what we’re going to find in there, but I think we should expect the worst.....",
+  "objectives": [
+    "Retrieve information about the virus. Take all the red Objectives.",
+    "Do not stay here! Reach the Exit with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Vital data.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Danger: contamination.",
+      "description": "Create a separate deck with the Zombie cards from Toxic City Mall and Toxic Crowd. Once you have passed through the white door, use this deck to spawn only Toxic Zombies inside the building, either during the Spawn Phase, when opening doors or when drawing Aaahh! cards."
+    },
+    {
+      "title": "Hazmat suits.",
+      "description": "During Setup, take 2 Gas masks from the equipment deck and place them beneath the green Objective. The first Survivor who Searches this Zone takes the green Objective and a Gas mask. The next Search produces the second Gas mask. Once both cards are taken, the Zone can be Searched as usual."
+    },
+    {
+      "title": "Carte blanche.",
+      "description": "Activating the white Switch opens the white door, the white cell doors and activates the white Spawn Zone. The Survivor activating the white Switch also takes the white Objective and gains 5 experience points. This Switch can only be activated once."
+    },
+    {
+      "title": "The Yellow Peril.",
+      "description": "When the yellow Switch is activated, the rotating security gate rotates a quarter turn to the left or to the right (choose the direction of rotation each time the Switch is used). The Survivor activating the yellow Switch for the firsttime also takes the yellow Objective. He gains 5 experience points and permanently activates the yellow Spawn Zone."
+    },
+    {
+      "title": "Ultraviolet.",
+      "description": "Activating the violet Switch opens the violet cell doors and activates the violet Spawn Zone. The Survivor activating the violet switcth also takes the violet Objective and gains 5 experience points. This Switch can only be activated once."
+    },
+    {
+      "title": "Seeing red.",
+      "description": "The red Spawn Zone does not spawn Toxic Zombies and is not affected by the “Danger: contamination” rule."
+    }
+  ],
+  "tilesNeeded": [
+    "5P",
+    "6P",
+    "8P",
+    "9P",
+    "10P",
+    "11P",
+    "12P",
+    "15P"
+  ],
+  "tilesNeededRaw": "5P, 6P, 8P, 9P, 10P, 11P, 12P & 15P.",
+  "credits": [
+    "An Edge Mission by MarsEye"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak",
+    "Toxic City Mall",
+    "Additional Sets"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-e07/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 2: Prison Outbreak, Toxic City Mall, Toxic Crowd.",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.984,
+      "margin": 0.481,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-prison-outbreak-12P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.948,
+      "margin": 0.557,
+      "confidence": 0.948
+    },
+    {
+      "tileName": "classic-prison-outbreak-9P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.963,
+      "margin": 0.013,
+      "confidence": 0.963
+    },
+    {
+      "tileName": "classic-prison-outbreak-11P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.98,
+      "margin": 0.569,
+      "confidence": 0.98
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.981,
+      "margin": 0.498,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-prison-outbreak-15P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.984,
+      "margin": 0.518,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-prison-outbreak-10P",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.99,
+      "margin": 0.007,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 270,
+      "score": 0.951,
+      "margin": 0.538,
+      "confidence": 0.951
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    255.1,
+    189.4,
+    527.7,
+    734.6
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.973,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

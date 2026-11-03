@@ -1,0 +1,188 @@
+{
+  "id": "classic-c20",
+  "source": "classic",
+  "code": "C20",
+  "title": "The Secret Prison",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "“ Survivors, you are not alone! The CIA is still operating. Come join us in Atlanta. We have built a bastion against the zombie hordes. Together we can all survive! ” We thought it sounded too good to be true. It was. We weren’t the only survivors to follow this radio message, and we weren’t the first to arrive. Good thing, too. The “ bastion ” was a secret underground prison, and it was clearly better at keeping people in than keeping zombies out. We haven’t found anyone else alive in here, but that doesn’t mean we’re alone.",
+  "objectives": [
+    "Search the office for a clue. The green Objective marks a map and a secret key code for the green door, behind which you will find the elevator to the secret prison.",
+    "Reach the shelter, but don’t forget to gather some supplies. Who knows what awaits in this shelter? Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it. Gather the Equipment cards and Survivors that escaped. You win if you have all nine supply cards (Canned Food, Rice, and Water)."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Successful search.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Searching for supplies.",
+      "description": "When you take a red Objective, draw cards until you find a supply card (Canned Food, Rice, or Water). Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the drawing of cards."
+    },
+    {
+      "title": "The local CIA director had a company pimpmobile!",
+      "description": "The pimpmobile can be Searched only once. It contains either Ma’s Shotgun or the Evil Twins (draw randomly)."
+    },
+    {
+      "title": "Yeah! A police car!",
+      "description": "You can Search police cars more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "You can use the cars.",
+      "description": ""
+    },
+    {
+      "title": "The CIA garage.",
+      "description": "You have to open both doors in tile 3C to get out with the police car. Note that through the garage you can get into the building unnoticed by the zombies (i.e. without activating the blue Spawn Zone, see “Zombies floors” below)."
+    },
+    {
+      "title": "Zombies floors.",
+      "description": "If you open the blue door, the Zombies in the upper floors hear you, and the blue Spawn Zone becomes active. No key is needed to open the blue door, and the Survivor who opens it receives 5 experience points."
+    },
+    {
+      "title": "Stopping the invasion.",
+      "description": "The blue Objective represents a heavy cabinet that can be used to barricade the stairway door. Remove the blue Spawn Zone when you take the blue Objective."
+    },
+    {
+      "title": "Not to worry, you’ve got the key!",
+      "description": "The green door can only be opened once the green Objective has been taken."
+    },
+    {
+      "title": "Other Survivors received the message.",
+      "description": "Play this rule if a Survivor has been eliminated. After opening a building door but before spawning Zombies in the building, place a new Survivor, equipped with a Pan (if available), in the Zone closest to the building door. Don’t spawn Zombies in that Zone. This Survivor begins with 10 experience points."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "2C",
+    "3C",
+    "4C",
+    "4D",
+    "5B",
+    "5E",
+    "6B",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 2C, 3C, 4C, 4D, 5B, 5E, 6B & 7B.",
+  "credits": [
+    "Sven Christian Plangger"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c20/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "objectivesPreamble": "You need to access the CIA secret shelter, but it won’t be easy. Try to follow this plan:",
+  "tiles": [
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.984,
+      "margin": 0.537,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.983,
+      "margin": 0.562,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.98,
+      "margin": 0.559,
+      "confidence": 0.98
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.986,
+      "margin": 0.546,
+      "confidence": 0.986
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.984,
+      "margin": 0.157,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.989,
+      "margin": 0.522,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.882,
+      "margin": 0.537,
+      "confidence": 0.882
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.905,
+      "margin": 0.182,
+      "confidence": 0.905
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.96,
+      "margin": 0.505,
+      "confidence": 0.96
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    28.3,
+    52.8,
+    527.0,
+    551.4
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.962,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

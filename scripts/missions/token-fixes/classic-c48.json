@@ -1,0 +1,39 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 93,
+   "y": 36,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 118,
+   "y": 36,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 37.8,
+   "y": 90,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 37.8,
+   "y": 114.6,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Door-White",
+   "x": 46.5,
+   "y": 10.5,
+   "rotation": 270
+  }
+ ],
+ "note": "Added 4 violet cell doors and the white door at top. Numbered circle skipped."
+}

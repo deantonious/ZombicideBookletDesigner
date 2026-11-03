@@ -1,0 +1,150 @@
+{
+  "id": "classic-a08",
+  "source": "classic",
+  "code": "A8",
+  "title": "Relentless",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Josh returns from scouting with some bad news. Apparently, we're in a neighborhood that tried to make a stand against the zombies for some time. Sadly, they couldn't hold their ground and now the block is under the control of an Abomination. Just our luck: the monster saw Josh. To make matters worse: it's coming right for us and we have nothing to stop it. To top it all off: it's stirring up zombies all around us. There's gonna be a fight!\nIt's been a long time since I've heard a song.",
+  "objectives": [
+    "Eliminate the Abomination and get out. Accomplish the following tasks in this order to win: 1. Eliminate the Abomination. The Molotov Cocktail made with Glass Bottles and Gasoline will help. 2. Reach the Exit Zone with at least one Survivor. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in the Zone.",
+    "Replenish supplies! Collect at least one Plenty of ammo card or one supply card per remaining Survivor. The supply cards can be either Canned food, Rice or Water cards.",
+    "Get out! Reach the Exit Zone with the remaining Survivors. It must be empty of Zombies. Gather the Equipment cards and Survivors that escaped: you win if you have at least one Plenty of ammo card or one supply card per remaining Survivor."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Armory dispersed.",
+      "description": "Before the game begins, set aside the Glass Bottle, Gasoline, Shotgun, Sub MG, and Chainsaw cards. The garage located on tile 3C (top left) contains a Gasoline card which can be taken as an objective (taking it does not earn experience)."
+    },
+    {
+      "title": "Objectives.",
+      "description": "Put the blue and green Objective tokens randomly among all the Objective tokens, face down. Each Objective gives 5 experience points to the Survivor who takes it.\n- Taking a red Objective token gives a Shotgun, Sub MG, or a Chainsaw (draw randomly from the cards set aside) to the Survivor who takes it, and he can reorganize his inventory for free. The Matching Set! Skill works for a Sub MG found this way. Having a Flashlight equipped does not give two cards.\n- Taking the blue Objective token gives equipment as above, but an alarm is also triggered. The blue Zombie Spawn Zone activates.\n- Taking the green Objective token gives Glass Bottles."
+    },
+    {
+      "title": "Relentless.",
+      "description": "At the beginning of the game, place an Abomination in the Exit Zone marked with a yellow \"1\" in a blue dot. Zombie Cards that would normally lead to the appearance of an Abomination instead leads to the appearance of a Fatty plus his two Walker escorts, even if this Abomination is eliminated."
+    },
+    {
+      "title": "Cars.",
+      "description": "Cars cannot be used."
+    },
+    {
+      "title": "Pimpmobile.",
+      "description": "You can Search the pimpmobile only once per game. It contains either Ma's Shotgun, or the Evil Twins (draw randomly)."
+    },
+    {
+      "title": "Police cars.",
+      "description": "You can search a police car more than once. Pick cards until you find a weapon. Discard the cards which are not weapons. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the search."
+    }
+  ],
+  "tilesNeeded": [
+    "3C",
+    "2B",
+    "2C",
+    "7B",
+    "5C",
+    "5D"
+  ],
+  "credits": [
+    "Nicolas Raoult"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a08/mission.pdf",
+  "pages": 1,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    505,
+    1353,
+    1300,
+    1885
+  ],
+  "tiles": [
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.969,
+      "margin": 0.505,
+      "confidence": 0.969
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.979,
+      "margin": 0.135,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.983,
+      "margin": 0.144,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.945,
+      "margin": 0.476,
+      "confidence": 0.945
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.952,
+      "margin": 0.254,
+      "confidence": 0.952
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.941,
+      "margin": 0.277,
+      "confidence": 0.941
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    505,
+    1353,
+    1300,
+    1885
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.962,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

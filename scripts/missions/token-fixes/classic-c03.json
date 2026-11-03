@@ -1,0 +1,19 @@
+{
+  "remove": [
+    { "tokenName": "classic-base-Objective-Red", "x": 61.3, "y": 79.5 },
+    { "tokenName": "classic-base-Objective-Red", "x": 107.0, "y": 79.5 },
+    { "tokenName": "classic-base-Objective-Red", "x": 152.2, "y": 79.5 },
+    { "tokenName": "classic-base-Objective-Red", "x": 196.3, "y": 79.5 }
+  ],
+  "add": [
+    { "tokenName": "classic-base-Car-Police", "x": 62, "y": 66, "rotation": 270 },
+    { "tokenName": "classic-base-Car-Police", "x": 107, "y": 66, "rotation": 270 },
+    { "tokenName": "classic-base-Car-Police", "x": 153, "y": 66, "rotation": 270 },
+    { "tokenName": "classic-base-Car-Police", "x": 198, "y": 66, "rotation": 270 },
+    { "tokenName": "classic-base-Objective-Red", "x": 61.3, "y": 79.5 },
+    { "tokenName": "classic-base-Objective-Red", "x": 107.0, "y": 79.5 },
+    { "tokenName": "classic-base-Objective-Red", "x": 152.2, "y": 79.5 },
+    { "tokenName": "classic-base-Objective-Red", "x": 196.3, "y": 79.5 }
+  ],
+  "note": "Four police cars under the objectives missed by the detector (objectives re-added after the cars so they draw on top). Orange numbered circle skipped."
+}

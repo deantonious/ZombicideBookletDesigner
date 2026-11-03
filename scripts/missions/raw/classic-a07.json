@@ -1,0 +1,122 @@
+{
+  "id": "classic-a07",
+  "source": "classic",
+  "code": "A7",
+  "title": "House Cleaning",
+  "difficultyLabel": "Easy",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We found an abandoned shelter. It needs some work to offer the proper protection and sufficient, if not quite comfortable, living conditions. The first step is to clean the surrounding area of any zombies. If the opportunity arises, we'll also salvage boards, duct tape, nails, tools and anything that could be of use for our newfound haven.\nWe have an urgent matter right now: a police car siren just started wailing a few blocks away. Time to move unless all zombies shamble to our position!",
+  "objectives": [
+    "Cleaning operation. Search each house for spare parts. A red \"X\" has been set in each area to be searched. Take all the Objective tokens.",
+    "Back to shelter! When objective #1 is complete, reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in the Zone."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Police siren.",
+      "description": "The police car's siren is still working. At the beginning of the game, it's on. Any Survivor standing in the police car Zone can spend an Action to switch the police siren on or off. As long as the siren is on, the blue Zombie Spawn Zone is active and three Noise tokens are put on the police car token. These Noise tokens stay on the car token even if it's driven around. They aren't cumulative if the siren is switched multiple times in a single turn and are removed only if the siren is switched off."
+    },
+    {
+      "title": "Alarm!",
+      "description": "Red Objectives tokens mark the places where the spare parts can be found. Each Objective token, either red or blue, gives 5 experience points to the Survivor who takes it.\nPut the blue-sided Objective token randomly among the red Objectives, with the blue face down. It stands for a house alarm triggered by accident. The blue Zombie Spawn Zone becomes permanently active when the blue Objective is revealed. In this case, switching off the police siren doesn't disable the blue Zombie Spawn Zone anymore."
+    },
+    {
+      "title": "You can use the police car.",
+      "description": ""
+    },
+    {
+      "title": "You can Search the police car more than once per game.",
+      "description": "Draw cards until you find a weapon. Discard the other cards. The Aaahh! cards trigger the appearance of a Walker as usual and interrupt the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "5B",
+    "3C",
+    "1B",
+    "2C"
+  ],
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a07/mission.pdf",
+  "pages": 1,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    70,
+    1095,
+    800,
+    1828
+  ],
+  "objectivesPreamble": "The cleaning operation has two steps:",
+  "tiles": [
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.88,
+      "margin": 0.508,
+      "confidence": 0.88
+    },
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.973,
+      "margin": 0.501,
+      "confidence": 0.973
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.982,
+      "margin": 0.572,
+      "confidence": 0.982
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.942,
+      "margin": 0.518,
+      "confidence": 0.942
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    70,
+    1095,
+    800,
+    1828
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.944,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

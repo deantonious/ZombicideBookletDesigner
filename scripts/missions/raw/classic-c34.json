@@ -1,0 +1,169 @@
+{
+  "id": "classic-c34",
+  "source": "classic",
+  "code": "C34",
+  "title": "Storage Wars",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Apparently being crazy runs in Ned’s family. He told us his uncle rented a bunch of storage containers down by the docks and kept his “ valuables ” there, including his defective coin collection, his civil war miniatures, and the keys to his boat. I’m sure the miniatures are nice, but that boat’s our ticket out of the city. I wonder why Ned’s uncle didn’t use it...",
+  "objectives": [
+    "Family heirlooms. Take all the red Objectives.",
+    "Row your boat. Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "“Valuables”.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Green key.",
+      "description": "The green door cannot be opened until the green Objective has been taken."
+    },
+    {
+      "title": "Blue key.",
+      "description": "The blue door cannot be opened until the blue Objective has been taken. Taking the blue Objective also activates the blue Spawn Zone."
+    },
+    {
+      "title": "Ned’s Uncle.",
+      "description": "Looks like Ned’s uncle had the same idea but didn’t make it. Now he’s out to stop you from getting on his boat. Once you obtain all three red Objectives, immediately spawn an Abomination (Ned’s uncle) on the Exit Zone."
+    },
+    {
+      "title": "The return of Ned’s Uncle.",
+      "description": "Ned’s Uncle has eaten all local Abominations. Don’t spawn an Abomination when a Zombie card says so. Instead, spawn a Fatty and its two Walker escorts."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "2B",
+    "2C",
+    "3B",
+    "5B",
+    "5C",
+    "5D",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1C, 2B, 2C, 3B, 5B, 5C, 5D, 5E & 7B.",
+  "credits": [
+    "Matt Turnbull"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c34/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "objectivesPreamble": "Here is the plan:",
+  "tiles": [
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.962,
+      "margin": 0.226,
+      "confidence": 0.962
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.979,
+      "margin": 0.081,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.983,
+      "margin": 0.563,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.985,
+      "margin": 0.061,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.99,
+      "margin": 0.319,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.992,
+      "margin": 0.498,
+      "confidence": 0.992
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.885,
+      "margin": 0.497,
+      "confidence": 0.885
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.987,
+      "margin": 0.133,
+      "confidence": 0.987
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.978,
+      "margin": 0.158,
+      "confidence": 0.978
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    154.2,
+    324.0,
+    527.0,
+    696.8
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.971,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

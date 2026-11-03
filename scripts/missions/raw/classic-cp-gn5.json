@@ -1,0 +1,173 @@
+{
+  "id": "classic-cp-gn5",
+  "source": "classic",
+  "code": "GN5",
+  "title": "Gaming Night 5 - Bluehand Protocol: Zombicide",
+  "difficultyLabel": "Special",
+  "survivors": null,
+  "durationMin": null,
+  "durationMax": null,
+  "materials": [
+    "Rue Morgue"
+  ],
+  "intro": "Do you know the guy we call Bluehand? He’s awesome! Bluehand is the last hope of humanity. He knows exactly what we need to do to get rid of the zombies once and for all... Wait. Actually, he thinks he knows a way to do that, but first he needs some data and stuff to be sure. We must help him! And protect him, of course. Should he die, humanity is doomed.\nWhere does Bluehand want to go? The hospital, naturally. He needs some stuff from there. Of course, this kind of place is crawling with zombies, but I’m sure he has a good reason. He may know everything about everything, but he still needs us to survive.",
+  "objectives": [
+    "Find Bluehand’s stuff. There are red “X”s where it could be. Check every spot until you find the blue and the pink Objectives.",
+    "Get Bluehand out. Reach the Exit Zone with at least one Survivor and Bluehand. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it. If Bluehand dies, the Mission fails. It’s the end of humanity. Victory! A random Survivor gains the Medic Skill for the next Mission. Protect Bluehand until he gets his job done. The Mission succeeds as soon as the 24th Work counter (see the special rules) has been set on the player starting area. Victory! Add a weapon of your choice to the Starting Equipment for the next Mission.",
+    "Take pictures of the war room. Take at least one Objective. Do not look at it until the end.",
+    "Get out! Reach the Exit Zone with at least one Survivor. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it.",
+    "Check the pictures. Reveal the Objectives you took. The Mission is a success if the blue Objectie is among them. Victory! Remove a blue or pink Spawn Zone (your choice) in the next Mission. It’s a two-step protocol:",
+    "Redirect the herd. The blue and pink doors can be opened like neutral doors. Whenever one of them is opened, remove the corresponding Spawn Zone.",
+    "Zombicide! Once both colored doors are opened, the Zombies you kill can’t come back to the board. Set their miniatures aside. If there are no Zombies on the board at an End Phase, the Mission is a success. Congratulations!"
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "",
+      "description": "COLLECTOR! Put the blue and the pink Objectives randomly among the Objectives. Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "",
+      "description": "My name is Bluehand. Choose an unused Survivor. This is Bluehand. He starts the game in the player starting area. Bluehand counts as a Survivor in every respect, save that he doesn’t have Skills and is eliminated when he receives a single Wound. Bluehand plays by himself, following these rules: Move: After all other Survivors have activated, move Bluehand two Zones toward the nearest Objective. In case of a tie, choose one. Bluehand stops his Move whenever he gets in a Zone with a closed door or a Zombie. Once the pink and the blue Objectives have been found, Bluehand moves back toward the Exit Zone, following the shortest path (ignore doors to determine the route). In case of a tie, choose one. Open doors: If Bluehand begins his Activation in front of a closed door, he spends all of his Actions to open it. Taking an Objective: If Bluehand begins his Activation in a Zone with an Objective, he spends all of his Actions to take it (and gains the experience). Melee Combat: If Bluehand begins his Activation in a Zone with Zombies, he spends all his Actions to kill one Zombie of your choice, except Abominations."
+    },
+    {
+      "title": "",
+      "description": "Bluehand knows. Whenever Bluehand finds the blue or the pink Objective, remove the corresponding Spawn Zone."
+    },
+    {
+      "title": "",
+      "description": "Alarms! When the blue door is opened, the blue Spawn Zone activates. When the pink door is opened, the pink Spawn Zone activates. Bluehand just found a scientific device of critical interest, but it’s noisy as hell. He only needs us to hold off the zombies for a short time, so he can get what he came here for."
+    },
+    {
+      "title": "",
+      "description": "Tents. Set the tents randomly. As soon as four tents have been revealed, remove the pink Spawn Zone. Once all tents have been revealed, remove the blue Spawn Zone."
+    },
+    {
+      "title": "",
+      "description": "Work counters. At the beginning of each Game Round, set a Work counter on the player starting area. Use a Skill counter to represent one Work counter, and a Noise token to represent five Work counters (and don’t remove them in the End Phase). If the pink and blue Spawn Zones are removed, and there are no Zombies on the board, add five Work counters instead. Bluehand isn’t quiet about his work, however, and each Work counter acts just like a Noise token."
+    },
+    {
+      "title": "",
+      "description": "Bodyguards! Remove all Work counters as soon as Zombies reach the player starting area. If a Zombie stands in the player starting area, and there are no Work counters left, the game is lost. Bluehand just died! Bluehand says that valuable information is worth a thousand guns. We’re heading to the last war room, a crisis HQ used by the authorities, to get all the intelligence we can about the zombies. We find it, take pictures, and get out. Simple, right? It always sounds so simple..."
+    },
+    {
+      "title": "",
+      "description": "The war room. Gather eight Objective tokens, includin the blue and the pink. Put them randomly, face down, in the designated Zone. Any Survivor standing in the war room can spend three Actions to take pictures and receive an Objective token (keep it hidden!). The token takes up no space in the Survivor’s inventory, can’t be traded or lost to a Wound, and is discarded if the Survivor is eliminated. At last, Bluehand has developed Protocol: Zombicide, his ultimate zombie extermination method. Let’s give it a try! For glory, science, and baby powder!"
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "2R",
+    "3R",
+    "4R",
+    "6R",
+    "7R",
+    "8R",
+    "9R"
+  ],
+  "tilesNeededRaw": "1R, 2R, 3R, 4R, 6R, 7R, 8R & 9R.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": true,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-cp-gn5/mission.pdf",
+  "pages": 4,
+  "warnings": [],
+  "untitledRules": 8,
+  "objectivesPreamble": "Just protect Bluehand while he’s collecting his stuff.",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-6R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.978,
+      "margin": 0.495,
+      "confidence": 0.978
+    },
+    {
+      "tileName": "classic-rue-morgue-7R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.985,
+      "margin": 0.603,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-rue-morgue-2R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.983,
+      "margin": 0.618,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-rue-morgue-8R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.982,
+      "margin": 0.611,
+      "confidence": 0.982
+    },
+    {
+      "tileName": "classic-rue-morgue-9R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.992,
+      "margin": 0.551,
+      "confidence": 0.992
+    },
+    {
+      "tileName": "classic-rue-morgue-1R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.986,
+      "margin": 0.565,
+      "confidence": 0.986
+    },
+    {
+      "tileName": "classic-rue-morgue-4R",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.95,
+      "margin": 0.6,
+      "confidence": 0.95
+    },
+    {
+      "tileName": "classic-rue-morgue-3R",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 270,
+      "score": 0.987,
+      "margin": 0.552,
+      "confidence": 0.987
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    340.3,
+    240.0,
+    583.7,
+    726.6
+  ],
+  "mapPage": 3,
+  "mapDetection": {
+    "meanScore": 0.98,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "classic-c39",
+  "source": "classic",
+  "code": "C39",
+  "title": "Who Let The Dogs Out?",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Prison Outbreak",
+    "Additional Sets"
+  ],
+  "intro": "We really need some meds. We’ve gotten good at staying away from zombies, but we’re suffering the dings, dents, and pains of our new active lifestyle-and the stomach issues of eating scavenged food. The drugstores were cleaned out early. Hospitals are far too dangerous and don’t have much of a supply of drugs anyway. So, we’re going to try a kennel and a clinic that advertised having its own pharmacy. They’re softer targets and fewer people thought about raiding them. Or so we hope.",
+  "objectives": [
+    "Find the key to the clinic door. Find the blue Objective.",
+    "Find the medical supplies. Great red “X”s mark where they could be. Take all 3 red Objectives. Once you have found the third one, picking any additional Objectives is optional.",
+    "No one gets left behind, but don’t let them see which way we’re going! Reach the Exit Zone with all starting Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as no Zombies have line of sight to it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "The key must be around here somewhere.",
+      "description": "Shuffle together (face down) one green, purple, yellow, and three red Objectives. Place four of them randomly in the Zones marked with a “1”. Then add a blue and a white Objective (face down) to the remaining Objectives, mix them in, and place them randomly in the Zones marked with a “2”."
+    },
+    {
+      "title": "Things just got interesting…",
+      "description": "When a Survivor picks up an Objective, flip it over to reveal its effect. Each Objective gives 5 experience points to the Survivor who takes it. Red: Medical supplies. This is what you came for. Blue: The key to the clinic door. Once the blue Objective has been taken, the blue door can be opened, and the blue Spawn Zone activates. Green: Once the green Objective has been taken, the green Yellow: Once the yellow Objective has been taken, the yellow Spawn Zone activates. Purple: Once the purple Objective has been taken, the purple doors open, releasing the Zombie Dogz from the kennels. White: Once the white Objective has been taken, the white doors open, releasing the Zombie Dogz from the kennels."
+    },
+    {
+      "title": "It’s a kennel. What did you expect?",
+      "description": "While setting up the game, put a Zombie Dog in each of the indicated Zones. Do not spawn additional Zombies when the cells’ doors open."
+    }
+  ],
+  "tilesNeeded": [
+    "1P",
+    "5P",
+    "6P",
+    "8P",
+    "10P",
+    "13P"
+  ],
+  "tilesNeededRaw": "1P, 5P, 6P, 8P, 10P & 13P.",
+  "credits": [
+    "Daniel Winterhalter"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak",
+    "Additional Sets"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-c39/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 2: Prison Outbreak, Zombie Dogz.",
+  "objectivesPreamble": "Just follow the plan and nothing bad will happen. Trust me.",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-10P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.954,
+      "margin": 0.508,
+      "confidence": 0.954
+    },
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.814,
+      "margin": 0.449,
+      "confidence": 0.814
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.971,
+      "margin": 0.537,
+      "confidence": 0.971
+    },
+    {
+      "tileName": "classic-prison-outbreak-13P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.708,
+      "margin": 0.32,
+      "confidence": 0.708
+    },
+    {
+      "tileName": "classic-prison-outbreak-1P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.906,
+      "margin": 0.544,
+      "confidence": 0.906
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.982,
+      "margin": 0.505,
+      "confidence": 0.982
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    283.7,
+    57.2,
+    527.0,
+    422.1
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.889,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

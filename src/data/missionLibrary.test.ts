@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TILE_NAMES, tileExpansion } from './assetManifest';
+import { GENERATED_TILES } from './gameManifest.generated';
 import { MISSION_LIBRARY } from './missionLibrary.generated';
 
 const ROTATIONS = [0, 90, 180, 270];
@@ -26,7 +27,8 @@ describe('MISSION_LIBRARY', () => {
   });
 
   it('only uses known tiles with valid rotations on map-ready missions', () => {
-    const names = new Set(TILE_NAMES);
+    // 2E faces plus the generated Classic ids (source 'classic', see classicMissions.test.ts)
+    const names = new Set([...TILE_NAMES, ...GENERATED_TILES.map((t) => t.id)]);
     for (const m of MISSION_LIBRARY) {
       for (const t of m.tiles) {
         expect(names.has(t.tileName), `${m.id} ${t.tileName}`).toBe(true);
@@ -40,7 +42,7 @@ describe('MISSION_LIBRARY', () => {
   });
 
   it('keeps materials consistent with the tiles (tileExpansion)', () => {
-    for (const m of MISSION_LIBRARY) {
+    for (const m of MISSION_LIBRARY.filter((x) => x.source !== 'classic')) {
       expect(m.materials.length, m.id).toBeGreaterThan(0);
       for (const t of m.tiles) expect(m.materials, `${m.id} ${t.tileName}`).toContain(tileExpansion(t.tileName));
     }

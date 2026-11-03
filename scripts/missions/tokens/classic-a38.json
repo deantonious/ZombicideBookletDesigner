@@ -1,0 +1,46 @@
+[
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 8.6,
+  "y": 14.7,
+  "rotation": 90,
+  "score": 0.778,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 8.6,
+  "y": 64.3,
+  "rotation": 90,
+  "score": 0.813,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 8.6,
+  "y": 113.3,
+  "rotation": 90,
+  "score": 0.805,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 276.2,
+  "y": 63.8,
+  "rotation": 0,
+  "score": 0.906,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.16,
+  "scale": 0.135
+ }
+]

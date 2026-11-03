@@ -1,0 +1,137 @@
+{
+  "id": "classic-c29",
+  "source": "classic",
+  "code": "C29",
+  "title": "Let's See More C4",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "I’ve been in those buildings. I can hear them underneath, ready to come through the floor. There must be some sort of nest down there. I say we blow that building sky high and send those things to Hell! Skeeter, an old buddy from the war, had some C4 stashed in his storage unit and probably had a remote detonator in his hovel. Skeeter loved things that went boom! This is our plan: We get in there, get the C4, plant it, blow the building to dust, and get back to camp in time for dinner. Easy as that!",
+  "objectives": [
+    "Where are my detonators? Take the blue Objective.",
+    "Place the C4. Place a red Objective in each of the locations on the map marked with a (1). You’ll need to get them from the storage room first!",
+    "2, 4, 6, 8. Now it’s time to detonate! After you have placed a C4 pack in each Zone marked with a (1), the Survivor with the detonator must spend an Action to detonate them. All marked locations must detonate at least once.",
+    "Yippie Ki Yay, Bullet Sucker! Reach the Exit Zone with at least one Survivor. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "These are selective frequency detonators (and their remote control).",
+      "description": "The blue Objective represents the detonators and their remote control. Place this Objective token on the inventory of the Survivor who took it. The detonators can be exchanged like an Equipment card and take up one space in the Survivor’s inventory. If the blue Objective is lost, the Mission fails. Taking this Objective doesn’t grant experience points."
+    },
+    {
+      "title": "There’s a lotta boom in this room!",
+      "description": "The nine red Objectives on the map represent C4 packets. When a C4 packet is taken with an Action, place the red Objective token on the inventory of the Survivor who took it. The C4 token can be exchanged like an Equipment card and takes up one space in the Survivor’s inventory. If a Survivor carrying a Red Objective is killed, the C4 packet is lost. Taking a red Objective doesn’t grant experience points."
+    },
+    {
+      "title": "Planting C4.",
+      "description": "C4 packets may be placed in any Zone as an Action, but to fulfil this Mission’s objective, one of them must be placed in each of the five Zones marked on the map. If there aren’t enough C4 packet tokens left to detonate all the marked Zones, the Mission fails."
+    },
+    {
+      "title": "Selective frequency detonation.",
+      "description": "As an Action, the Survivor with the blue Objective (the detonator) may detonate one or more planted red C4 tokens. Treat the Zone where the selected C4 is detonated as if it was hit with a Molotov Cocktail."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "2B",
+    "5B",
+    "5C",
+    "5D",
+    "7B"
+  ],
+  "tilesNeededRaw": "1C, 2B, 5B, 5C, 5D & 7B.",
+  "credits": [
+    "Erik Yaple"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c29/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "objectivesPreamble": "Detonate this building. Red on red and so on. Just do everything in the right order, because explosives don’t like it when you mess with them.",
+  "tiles": [
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.977,
+      "margin": 0.486,
+      "confidence": 0.977
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.93,
+      "margin": 0.6,
+      "confidence": 0.93
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.959,
+      "margin": 0.239,
+      "confidence": 0.959
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.926,
+      "margin": 0.067,
+      "confidence": 0.926
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.924,
+      "margin": 0.148,
+      "confidence": 0.924
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.972,
+      "margin": 0.59,
+      "confidence": 0.972
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    51.2,
+    56.7,
+    504.1,
+    736.1
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.948,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

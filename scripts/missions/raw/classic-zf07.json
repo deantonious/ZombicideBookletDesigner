@@ -1,0 +1,297 @@
+{
+  "id": "classic-zf07",
+  "source": "classic",
+  "code": "ZF7",
+  "title": "Take It Or Leave It",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 3,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "The Chief is obsessed with being able to offer the safest possible shelter to us, his “governed ones.” I don’t know the half of it, but he pulled out all the stops to snag reliable information and he finally found an ideal place for us: the death row of the Kirkman power plant.\nWe are responsible for ensuring “rapid” access so that our small “motorized convoy” can reach us “quickly and safely. No matter the cost.“ I’ve agreed to his terms.\nThe National Guard intervened here in the early hours of the epidemic.\nGood. That will help us.\nTwo Missions by XofMdS\nHaving left to scout Adlard, the town next door, they ran into some trouble and only managed to return just now. It’s not a pretty sight. No time to explain, though. Our priority is to “secure the perimeter,” as our favorite former sheriff ordered us to do.\nBecause all of our neighbors have passed the word to dislodge us from our beautiful lodgings, so to speak.\nIt’s not that we’re living in luxury here - we know what this place was used for before - but we’ve gotten used to our concrete block. I’m like the others, ready to do anything to keep it. We’ll have to take out the heavy artillery that the National Guards left here.\nWe’re itching to do so!",
+  "objectives": [
+    "Find as much Gasoline as possible. Take the 4 Objectives. Each holds a Gasoline card.",
+    "Clear the roadblock. Police cars are destroyed as soon as the tank moves over them. Destroying the police cars gives 5 experience points to the Survivor in the driver’s seat.",
+    "[Competitive] Have a fully operational tank. That means you have to be able to move it (i.e. TAKE IT) and to shoot it (i.e. LEAVE IT), when the two Missions are played together. We can breathe easy as soon as this is done:",
+    "Retrieve the tank shells. They are stored in the armory, indicated by the blue Objective. Any Search in the armory allows you to obtain a Tank Shell.",
+    "Arm the turret. At least one Survivor must fire the tank’s Howitzer to bury the entrance. The first shot gives 5 experience point to the Survivor who takes it. The mission is won as soon as all the objectives are fulfilled. You can now choose to add a tank to your game. You have two options, via two game modes: BOOM mode or KABOOM mode. BOOM mode: Bring me back that tank! This objective can be played on all Missions featuring one or more cars and an Exit Zone, provided that the car, the Exit Zone and the Player Starting Area are not on the same tile or adjacent (as they are in mission M08 from Toxic City Mall). To play this mode, all you have to do is replace all the original Mission objectives with the following: bring the tank back to the Exit Zone with at least one Survivor as the driver, and another as the gunner. See the Special Rules on the next pages for details. KABOOM mode! Any Mission that features a car may now include a tank. Always substitute the car farthest from the Player Starting Area for the tank. If there are two cars at equal distance, the players choose which one is substituted. If there is only one car and it is either in the Player Starting Area or on the same tile, you must place the tank in a free Street Zone at least two tiles away from the Player Starting Area. All Mission objectives remain as written, but now you have a tank in your game. Kaboom!"
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Equal opportunities.",
+      "description": "Each team receives the same starting Equipment: a Claw Hammer, Fire Axe, Pistol and enough Nightsticks so that each Survivor gets one card. If there aren’t enough starting Equipment cards, then deal Pans as well."
+    },
+    {
+      "title": "Tank?",
+      "description": "Tank. This Mission uses the tank rules presented in Ravage Respawn #3, page 80."
+    },
+    {
+      "title": "[Competitive].",
+      "description": "TAKE IT and LEAVE IT can both be played on their own. If you use Competitive mode, the two boards are joined to become one map, with each team following its own Misison objectives."
+    },
+    {
+      "title": "Inventory.",
+      "description": "Remove the Gasoline cards from the Equipment deck during Setup and put them aside to create a Gasoline deck. Put the white Objective randomly among the red Objectives, face down. Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Secured door.",
+      "description": "The purple Switch (or the purple Objective_ opens the Prison main entry purple door. The Survivor opening the Prison main entry door gains 5 experience points."
+    },
+    {
+      "title": "Disturbing the peace.",
+      "description": "-- Once the white Objective has been taken (or the white Switch is activated), the white Spawn Zone activates. -- Once the purple Switch is activated (or the purple Objective has been taken), the purple Spawn Zone activates."
+    },
+    {
+      "title": "Roadblock.",
+      "description": "Cars cannot be driven or Searched, and are considered closed doors (that cannot be opened), until destroyed by a tank."
+    },
+    {
+      "title": "Heavy weights.",
+      "description": "Tanks can pass through barbwire fence like an Abomination."
+    },
+    {
+      "title": "How does it open?",
+      "description": "Put the violet Objective randomly among the red Objectives, face down. Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Armory.",
+      "description": "Remove the Tank Shell cards from the Equipment deck during Setup and put them aside to create an Armory deck."
+    },
+    {
+      "title": "On parole.",
+      "description": "-- Once the purple Objective has been taken (or the purple Switch is activated), the purple cell doors open. -- Once the white Switch is activated (or the white Objective has been taken), the white cell doors open."
+    },
+    {
+      "title": "Welded shut.",
+      "description": "The green door has been permanently sealed and can never be opened. A game aid by Stéphane Louis Originally published in Ravage #3 Translated and edited by Marc Raps “Hey! It drives like a crate and acts like one too! Or not...” If you are a fan of zombies, you have no doubt seen the television series The Walking Dead (adapted from a comic book, we know). At the end of the first episode, Days Gone Bye, the main character arrives in Atlanta and flees the hordes of zombies to eventually take refuge in an abandoned tank... and that’s where Stéphane Louis took off to create this game aid. Enjoy! All of these rules apply to both BOOM mode and KABOOM mode."
+    },
+    {
+      "title": "Setup.",
+      "description": "Create a separate deck of Tank Shell cards. This cards cannot be obtained through a regular Search Action. For all other purposes, it counts as an equipment card. See the Tank Shells rules for more details."
+    },
+    {
+      "title": "The Targeting Priority Order is the same as usual with one exception.",
+      "description": "If a Survivor carrying at least one Tank Shell is in a Zone targeted for a Ranged Action, or an Action requiring the use of the Targeting Priority Order, a Survivor carrying a Tank Shell is always targeted LAST. The Survivors may be jaded and stupid, but they’re not dumb enough to shoot a Tank Shell carrier! That said, an unfortunate shot is not impossible, which will lead to: Kaboom! But we’ll get to that later."
+    },
+    {
+      "title": "Hey! It won’t start! I need some gear!",
+      "description": "The tank drives like a car... almost. But before you can start looking for the necessary items, a player must first occupy the driver’s seat for the first time. There, he realizes that there is no key, no ammo, and no fuel. Now the real trouble begins!"
+    },
+    {
+      "title": "The key to the problem.",
+      "description": "To start the tank, you’ll have to find the key. You cannot Search for Tank Shells until the key is found. To find the key, you’ll have to look around. In all Zones directly adjacent to the tank you can decide, during a Search, not to draw a card, but instead to roll a die (see Example 1). On a , the key is found. This works even in a Building Zone, as long as an open door there leads to the tank Zone, or in an adjacent car, following the Car Search rules. The same player can Search the same Zone in successive turns. However, when looking for the key (and the Tank Shells, see below), you may ALSO Search Street Zones. It is assumed, given the situation of his scattered remains, that the driver went out to hide, but was eaten en route, dropping his key somewhere. Use any token/card to represent the key or a custom Key NOTE: In most cases, doors start the game closed. Even if they are opened afterwards, you can only Search a room for the key if the door has been open since the start of the game."
+    },
+    {
+      "title": "The driving force of war.",
+      "description": "We’ll have to find fuel. For this, you’ll need the Gasoline cards. You can find Gasoline cards from the start of the game as they are shuffled through the equipment deck as usual. But be careful, you’re going to need them. It takes two of them to fill up the tank before you can start. Any Survivor standing in the Tank Zone may discard a Gasoline card to fill up the tank’s fuel tank."
+    },
+    {
+      "title": "Tank Shells.",
+      "description": "Surely we will not leave immediately once we have reached the tank. Once the key is found, you will also need Tank Shells, if you want to make Kabooms! Continue Searching as you did for the key, and only once the key has already been found. On a die roll of , you find a Tank Shell. Tank Shells, however, can be found anywhere on the map, not just around the tank, and also in Street Zones. The tank, after all, has been abandoned after a fierce battle. When you find a Tank Shell, it takes up a space in your Inventory. Survivors can trade it normally."
+    },
+    {
+      "title": "The tank works basically like a car that can only move a maximum of one Zone at a time.",
+      "description": "It generates 6 Noise tokens once it’s been started, whether it is moving or not. If it runs over a car, the car is destroyed. If it moves to another Zone, the player who controls the driver rolls one die for each miniature in the Zone the tank leaves and the Zone it reaches (except for the Survivors inside and on the tank). Each , , or is a successful hit that instantly kills the Actor, regardless of Zombie type and Damage required (yes, even the A-Bomb from Rue Morgue is destroyed). The tank crushes everything, even Objectives and special items. Don’t overthink it. The tank crushes and kills EVERYTHING it rolls over in ONE hit on a 3+, and in the modified targeting priority order. NOTE: If a Survivor carrying a Tank Shell is killed (remember that he is the last Actor targeted): Kaboom. See the effects related to the death of a Survivor carrying a Tank Shell in the Kaboom! section below."
+    },
+    {
+      "title": "The tank can carry six Survivors, and Survivors only!",
+      "description": "Zombivors aren’t strong enough to climb the machine without risking losing a leg or something. There are three types of seats in three colors: yellow, red and blue. The yellow and blue seats are ON TOP OF the tank, and the Survivors in them are treated exactly like characters inside a car. The Survivors are less protected sitting atop a tank than they are in a car, but they’re also seated higher. So it evens out! One difference though... Survivors can only shoot in the direction they are facing. The yellow seats only allow you to shoot forwards and to the side of the tank where they are situated. Yellow front/right, yellow front/left. Similarly, the blue seats only allow you to fire backwards, and on the side of the tank where they are situated. Blue rear/right, blue rear/ left (see Example 2). The red seats are the best seats, because they are INSIDE the tank. The one on the left is that of the driver (who must have the key) and the one on the right – the “Ravage Seat” – belongs to the gunner. A great advantage of these two seats is that the two Survivors who are there are unassailable… as long as the tank is not immobilized (see below)! The gunner must discard a Tank Shell from his Inventory to fire the Howitzer. Other Survivors on the tank can pass their Tank Shells to the gunner through a Trade Action. If the gunner has no Tank Shells, he cannot fire the Howitzer, but instead he can use the Heavy Machine Gun. Since the Howitzer and the Heavy Machine Gun are both mounted on the turret, they can fire in all directions. The stats for these weapons are on the next page. Howitzer: For each Actor in the target Zone, roll a die. Each , , or is a successful hit that instantly kills an Actor, regardless of its Zombie type or the number of Wounds the Survivor may have, but following the modified targeting priority order: Survivors carrying a Tank Shell will be hit last. If one or more Survivors carrying at least one Tank Shell is killed, an incident occurs, and Kaboom! (see below). Heavy Machine Gun: NOTE: The tank generates 8 Noise tokens per Howitzer shot and 5 per Heavy Machine Gun shot. This is in addition to the 6 Noise tokens it will make continuously, whether it is moving or not, from the moment it starts."
+    },
+    {
+      "title": "Immobilized Tank.",
+      "description": "To immobilize the tank, there have to be 24 Zombies in the tank’s Zone, and/or an equivalent in Abominations and Fatties. An Abomination counts as three Zombies, a Fatty as two, and the rest as one. So that is 8 Aboms, 12 Fatties, or any possible combination. The immobilized tank has its two red seats treated the same as the yellow and blue seats. Beware of those carrying Tank Shells. If they get wounded and a Tank Shell is snatched by a Zombie, the tank will be of no protection to them (see Kaboom! rules). And of course, an immobilized tank can’t move until it is no longer immobilized (less than 24 Zombies or equivalent in the same Zone). It can, however, shoot!"
+    },
+    {
+      "title": "Kaboom!",
+      "description": "Any Survivor can carry up to five Tank Shells, but be careful! Whenever a Survivor is Wounded and its player decides (or has no other choice than) to discard a Tank Shell, whatever is in that Zone, including the Survivor, goes up in smoke without a dice roll! Everything inside that Zone is destroyed. Only the players on the tank’s red seats are safe and only if the tank is not immobilized! Dropping a Tank Shell on its nose is guaranteed fireworks! Furthermore, any Survivor killed in a Zone because of a Kaboom cannot become a Zombivor. The pieces are just too far apart. Keep in mind that a Tank Shell carrier is targeted last."
+    },
+    {
+      "title": "Zombie reinforcements.",
+      "description": "As long as the Survivors are on foot, before acquiring the tank, the Zombie spawns happen according to the normal rules. However, as soon as the tank fires and/or moves, ALL the spawn numbers are doubled, even if not all characters are in the tank. And of course, if there aren’t enough miniatures, ALL Zombies of the same type gain a free activation as usual. We therefore find ourselves quite easily with 24 Zombies around the tank, which is then immobilized and... you know the rest."
+    },
+    {
+      "title": "For show.",
+      "description": "Remember: having fun shall be the only rule. So if doubt assails you, it can do more damage than a Zombie bite. In the event of any problem interpreting these rules, the players choose how to proceed by finding a compromise that only the wisdom of experienced Survivors can provide. It’s either that, or be left behind as Zombie snacks. Good luck! You’re going to need it. Thanks to Jérémy, Adrien and Fil Nyx for the feedback/ advice/opinions and a BIG thank you to Philippe Beaubrun for removing the last obstacles (now give me back my kidney, please)."
+    }
+  ],
+  "tilesNeeded": [
+    "5P",
+    "11P",
+    "12P",
+    "13P"
+  ],
+  "tilesNeededRaw": "5P, 11P, 12P & 13P.",
+  "credits": [],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-zf07/mission.pdf",
+  "pages": 6,
+  "warnings": [],
+  "materialNeeded": "Season 2: Prison Outbreak, Ravage #3.",
+  "objectivesPreamble": "We’ll be on the right track as soon as this is done:",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      70,
+      1192,
+      1292,
+      1783
+    ],
+    "grid": [
+      4,
+      2
+    ],
+    "cells": [
+      [
+        "4P",
+        0,
+        0
+      ],
+      [
+        "18P",
+        1,
+        0
+      ],
+      [
+        "5P",
+        2,
+        0
+      ],
+      [
+        "12P",
+        3,
+        0
+      ],
+      [
+        "2P",
+        0,
+        1
+      ],
+      [
+        "16P",
+        1,
+        1
+      ],
+      [
+        "11P",
+        2,
+        1
+      ],
+      [
+        "13P",
+        3,
+        1
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-4P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.728,
+      "margin": 0.323,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-18P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.619,
+      "margin": 0.242,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.288,
+      "margin": -0.115,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-12P",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.888,
+      "margin": 0.454,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-2P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.875,
+      "margin": 0.492,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-16P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.756,
+      "margin": 0.378,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-11P",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.856,
+      "margin": 0.33,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-13P",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.807,
+      "margin": 0.44,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    4,
+    2
+  ],
+  "mapRect": [
+    28.6,
+    486.3,
+    527.1,
+    727.5
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.727,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

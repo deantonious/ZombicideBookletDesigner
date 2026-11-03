@@ -1,0 +1,171 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 139,
+   "y": 90.4,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 164,
+   "y": 90.4,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 190.6,
+   "y": 90.4,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 217.7,
+   "y": 90.4,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 244.8,
+   "y": 90.4,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 167.8,
+   "y": 139,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 218.6,
+   "y": 139,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 167.8,
+   "y": 162.6,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 167.8,
+   "y": 187,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 167.8,
+   "y": 210,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 167.8,
+   "y": 233,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 218.6,
+   "y": 162.6,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 218.6,
+   "y": 187,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 218.6,
+   "y": 210,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 218.6,
+   "y": 233,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 106.3,
+   "y": 64.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 58,
+   "y": 116.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 66.7,
+   "y": 244,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 102,
+   "y": 318,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 149.7,
+   "y": 278.8,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 238.8,
+   "y": 278.8,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 141,
+   "y": 324,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 244,
+   "y": 324,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Door-Neutral-Open",
+   "x": 59,
+   "y": 43,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Torn-Barbwire",
+   "x": 45,
+   "y": 269,
+   "rotation": 90,
+   "scale": 0.25
+  }
+ ],
+ "note": "Added 5+2 violet and 8 white kennel doors, open door, torn barbwire and 8 red objective placeholders (the printed X markers where face-down objectives go). Numbered Dogz circles skipped."
+}

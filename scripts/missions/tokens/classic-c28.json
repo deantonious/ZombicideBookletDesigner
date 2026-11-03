@@ -1,0 +1,145 @@
+[
+ {
+  "tokenName": "classic-base-Door-Green-Open",
+  "x": 162.7,
+  "y": 65.9,
+  "rotation": 270,
+  "score": 0.79,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.12,
+  "scale": 0.154
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 93.8,
+  "y": 107.5,
+  "rotation": 90,
+  "score": 0.81,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 185.9,
+  "y": 160.3,
+  "rotation": 0,
+  "score": 0.825,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 93.8,
+  "y": 301.4,
+  "rotation": 90,
+  "score": 0.807,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 162.9,
+  "y": 301.4,
+  "rotation": 270,
+  "score": 0.816,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 93.8,
+  "y": 441.0,
+  "rotation": 90,
+  "score": 0.818,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 188.2,
+  "y": 477.3,
+  "rotation": 180,
+  "score": 0.803,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.12,
+  "scale": 0.154
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 35.0,
+  "y": 495.4,
+  "rotation": 270,
+  "score": 0.819,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.12,
+  "scale": 0.154
+ },
+ {
+  "tokenName": "classic-base-Exit",
+  "x": 6.4,
+  "y": 384.0,
+  "rotation": 270,
+  "score": 0.934,
+  "board": 0,
+  "kind": "exit",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 64.3,
+  "y": 6.7,
+  "rotation": 0,
+  "score": 0.825,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 249.6,
+  "y": 141.1,
+  "rotation": 90,
+  "score": 0.806,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 128.0,
+  "y": 505.3,
+  "rotation": 180,
+  "score": 0.832,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 191.4,
+  "y": 65.4,
+  "rotation": 0,
+  "score": 0.912,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.16,
+  "scale": 0.135
+ }
+]

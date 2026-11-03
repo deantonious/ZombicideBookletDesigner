@@ -1,0 +1,200 @@
+[
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 108.5,
+  "y": 56.6,
+  "rotation": 180,
+  "score": 0.821,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Door-Violet",
+  "x": 236.5,
+  "y": 109.3,
+  "rotation": 0,
+  "score": 0.766,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.12,
+  "scale": 0.154
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 177.9,
+  "y": 146.9,
+  "rotation": 90,
+  "score": 0.839,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 207.2,
+  "y": 147.2,
+  "rotation": 270,
+  "score": 0.822,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.12,
+  "scale": 0.154
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 177.9,
+  "y": 233.0,
+  "rotation": 90,
+  "score": 0.855,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 207.2,
+  "y": 282.9,
+  "rotation": 270,
+  "score": 0.827,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.12,
+  "scale": 0.154
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 107.2,
+  "y": 305.6,
+  "rotation": 180,
+  "score": 0.812,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.134,
+  "scale": 0.172
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral-Open",
+  "x": 147.8,
+  "y": 334.9,
+  "rotation": 0,
+  "score": 0.839,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.12,
+  "scale": 0.154
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 24.3,
+  "y": 19.5,
+  "rotation": 0,
+  "score": 0.86,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.1,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 192.0,
+  "y": 24.6,
+  "rotation": 0,
+  "score": 0.855,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.1,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 198.7,
+  "y": 359.7,
+  "rotation": 0,
+  "score": 0.868,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.1,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 77.1,
+  "y": 375.0,
+  "rotation": 0,
+  "score": 0.868,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.1,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Spawn-Point-Violet",
+  "x": 192.0,
+  "y": 9.0,
+  "rotation": 180,
+  "score": 0.929,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Spawn-Point-White",
+  "x": 8.6,
+  "y": 19.8,
+  "rotation": 90,
+  "score": 0.871,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 55.4,
+  "y": 375.7,
+  "rotation": 0,
+  "score": 0.872,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 193.0,
+  "y": 375.7,
+  "rotation": 0,
+  "score": 0.864,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.2,
+  "scale": 0.178
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 191.7,
+  "y": 191.5,
+  "rotation": 0,
+  "score": 0.888,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.16,
+  "scale": 0.135
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Switch-White",
+  "x": 95.0,
+  "y": 375.5,
+  "rotation": 180,
+  "score": 0.768,
+  "board": 0,
+  "kind": "switch",
+  "sizeFrac": 0.125,
+  "scale": 0.18
+ }
+]

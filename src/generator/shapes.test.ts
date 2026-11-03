@@ -65,7 +65,7 @@ describe('shapesInRange', () => {
 describe('official shapes', () => {
   it('match the non-rectangular boards of the map-ready library, and nothing else is irregular', () => {
     const found = new Set<string>();
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady)) {
+    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'classic')) { // Classic boards (a39 is L-shaped) never feed the 2E procedural shape catalogue
      for (const t of [m.tiles, ...(m.extraMaps ?? []).map((e) => e.tiles)]) {
       const par = t.map((_, i) => i);
       const f = (x: number): number => (par[x] === x ? x : (par[x] = f(par[x])));

@@ -1,0 +1,117 @@
+{
+  "id": "classic-cbe03",
+  "source": "classic",
+  "code": "CBE3",
+  "title": "Final Defense",
+  "difficultyLabel": "Very hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Now that we’ve arrived at the shelter, we must protect it from this final onslaught, lest sheer numbers tear it apart before we can secure it!",
+  "objectives": [
+    "Hardened defenders. Reach the Red Danger Level with all Survivors.",
+    "Lock it down! Get all Survivors in the shelter (Survivor Starting Area) during an End Phase without any Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup.",
+      "description": "- Place an Abomination in the Blue Spawn Zone. - Survivors get these additional cards as Starting Equipment: 1 Katana, 1 Shotgun, and 1 Plenty Of Bullets. - The Equipment deck is not used normally. Instead, take Ma’s Shotgun, The Evil Twins, 2 Molotov, and 20 random Equipment cards. Shuffle them and split them into 3 piles of 8 cards each. Randomly place 1 of these piles, facedown, near each Objective on the board."
+    },
+    {
+      "title": "Limited supplies.",
+      "description": "Survivors may only Search in Zones containing Objectives, drawing from the corresponding pile. Once its pile is empty, a Zone cannot be Searched anymore."
+    },
+    {
+      "title": "Veterans of many battles.",
+      "description": "Each Objective gives 10 XP to the Survivor who takes it."
+    },
+    {
+      "title": "The horde.",
+      "description": "The Blue Spawn Zone always spawns at Red Danger Level."
+    },
+    {
+      "title": "They’re breaking through!",
+      "description": "- At the end of Game Round 3, open the Green door. - At the end of Game Round 4, open the Blue door."
+    }
+  ],
+  "tilesNeeded": [
+    "5B",
+    "5D",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "5B, 5D, 5E & 7B.",
+  "credits": [],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-cbe03/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide: Season 1.",
+  "objectivesPreamble": "Accomplish the Objectives in this order to win the game:",
+  "tiles": [
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.907,
+      "margin": 0.286,
+      "confidence": 0.907
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.802,
+      "margin": 0.211,
+      "confidence": 0.802
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.757,
+      "margin": 0.42,
+      "confidence": 0.757
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.923,
+      "margin": 0.213,
+      "confidence": 0.923
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    300.3,
+    452.0,
+    583.8,
+    735.5
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.847,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

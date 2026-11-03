@@ -1,0 +1,172 @@
+{
+  "id": "classic-c33",
+  "source": "classic",
+  "code": "C33",
+  "title": "Medical Mumbo Jumbo",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We’ve been running for days or maybe weeks. I don’t know, and I don’t care. My gut hurts, and the vomiting won’t stop. Doug says I have appendicitis. Amy found a medical textbook at the local library and says she’s willing to cut me. Imagine, a goth cutting someone else.\nPhil knows where we can get some “ anesthetic ” and where there’s a dental surgery we can use. We just need the keys to the surgery cabinet. Ned says the keys are probably where the poor doctor died, and he claims to know all this dentist’s favorite haunts. Ned scares me sometimes. Why would he stalk a dentist? This might be the last update. If I don’t die in the dentist chair, I’ll likely be consumed by zombies. As always, they’re right behind us.",
+  "objectives": [
+    "Find the anesthetic and the keys to the surgery cabinet. The anesthetic is on the bedside table in the location with the green “X”. The keys could be in any location marked with a red “X”.",
+    "Perform surgery. Don’t be afraid. You are a Survivor. Everything will be okay.",
+    "Find a place to rest. Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as it contains no Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "The patient.",
+      "description": "Before the game begins, roll a die for each Survivor. The lowest result designates the patient (re-roll ties)."
+    },
+    {
+      "title": "On the road.",
+      "description": "The Survivors have been running since they lost their shelter, but they had time to equip themselves. In addition to the normal starting Equipment, distribute a Shotgun, a Sawed-off, a Sub MG, an extra Pistol, and a Rifle."
+    },
+    {
+      "title": "This is not exactly what we were searching for, but...",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Closed rooms.",
+      "description": "Some building Zones are isolated by doors. Consider these separate buildings when spawning Zombies."
+    },
+    {
+      "title": "Where is the dentist’s body?",
+      "description": "Put the blue Objective randomly among the red Objectives, face down. Put the Objective token on the ID Card of the Survivor that finds it. It can be traded as an Equipment card but doesn’t take an Inventory slot. If the Survivor carrying it is eliminated, the game is lost."
+    },
+    {
+      "title": "I’ve found the sleeping p…the anesthetic.",
+      "description": "The anesthetic is represented by the green Objective. Put the Objective token on the ID Card of the Survivor that finds it. It can be traded as an Equipment card but doesn’t take an Inventory slot. If the Survivor carrying it is eliminated, the game is lost."
+    },
+    {
+      "title": "The surgery.",
+      "description": "To perform the surgery, the patient must be in the dentist’s office (on tile 4B) with the Survivor(s) carrying the “anesthetic” (the green Objective) and the surgical cabinet key (the blue Objective). The “surgeon” (any Survivor can be the surgeon, even if he doesn’t have a colored Objective) must spend three Actions to do the surgery. Completing the surgery is worth 5 experience points for both the surgeon and the patient. The patient will only be able to perform Move Actions after undergoing surgery."
+    },
+    {
+      "title": "Noisy cops.",
+      "description": "The police cars cannot be driven or Searched. They may generate Noise if the sirens are stuck on and will be the loudest Zones on the board unless deactivated. Survivors may turn a police car siren on or off by standing in the same Zone and spending one Action. Place a Noise token on the police car to indicate that the siren is on (don’t remove it at the End Phase), remove it immediately when it is turned off. When the game begins, the police car with the Noise token has its siren turned on (see the map)."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "3B",
+    "4B",
+    "4D",
+    "4E",
+    "5C",
+    "6B",
+    "6C"
+  ],
+  "tilesNeededRaw": "1C, 3B, 4B, 4D, 4E, 5C, 6B & 6C.",
+  "credits": [
+    "Tim White"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c33/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "objectivesPreamble": "Modern surgery requires following the prescribed methodology. That’s what Amy said, anyway.",
+  "tiles": [
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.9,
+      "margin": 0.52,
+      "confidence": 0.9
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.935,
+      "margin": 0.594,
+      "confidence": 0.935
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.967,
+      "margin": 0.111,
+      "confidence": 0.967
+    },
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.977,
+      "margin": 0.096,
+      "confidence": 0.977
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.988,
+      "margin": 0.312,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.951,
+      "margin": 0.442,
+      "confidence": 0.951
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 270,
+      "score": 0.859,
+      "margin": 0.445,
+      "confidence": 0.859
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.989,
+      "margin": 0.354,
+      "confidence": 0.989
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    28.3,
+    56.7,
+    366.0,
+    732.0
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.946,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

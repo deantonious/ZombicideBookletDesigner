@@ -1,0 +1,11 @@
+{
+  "add": [
+    { "tokenName": "classic-prison-outbreak-Torn-Barbwire", "x": 84, "y": 188, "rotation": 0, "scale": 0.19 },
+    { "tokenName": "classic-prison-outbreak-Extra-Zone", "x": -24, "y": 68, "rotation": 0, "scale": 0.14 },
+    { "tokenName": "classic-prison-outbreak-Observation-Tower", "x": -24, "y": 147, "rotation": 0, "scale": 0.15 }
+  ],
+  "replace": [
+    { "from": { "tokenName": "classic-base-Spawn-Point-Red", "x": 57, "y": 249 }, "to": { "tokenName": "classic-prison-outbreak-Spawn-Point-Green" } }
+  ],
+  "note": "Bottom spawn is green (green frame). Added barbwire, extra room and observation tower printed beside the map."
+}

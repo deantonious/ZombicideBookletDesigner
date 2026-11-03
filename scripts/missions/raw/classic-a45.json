@@ -1,0 +1,115 @@
+{
+  "id": "classic-a45",
+  "source": "classic",
+  "code": "A45",
+  "title": "The Wild Ride",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "It seemed like a great hiding spot to get some rest and finally get a little sleep. But Survivors don’t sleep soundly, and you awaken to the muffled sounds of zombies trying to break down the doors! You need to escape, and there was a working car outside. It’s your best chance!",
+  "objectives": [
+    "Where are my keys? Take the Blue Objective.",
+    "The great escape. Reach the Exit Zone with the Survivors and the Pimpmobile. Any Survivor may escape through this Zone at the end of their Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup.",
+      "description": "Place 6 Noise tokens atop the Pimpmobile. They are not played normally (see below)."
+    },
+    {
+      "title": "Objectives.",
+      "description": "Each Objective gives 5 XP to the Survivor who takes it. - Place an additional Noise token atop the Pimpmobile every time a Survivor picks a Red Objective. - The Blue Objective is needed to drive the Pimpmobile."
+    },
+    {
+      "title": "Closed rooms.",
+      "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "Road rage.",
+      "description": "The Pimpmobile cannot be Searched, and cannot be driven until the Blue Objective has been found. - The Pimpmobile deals Damage 2. - At the end of each Players’ Phase, remove a Noise token from the Pimpmobile if there are 3 Zombies or more in its Zone. If there are no Noise tokens remaining, the Pimpmobile is destroyed and the game is lost."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "2C"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, & 2C.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a45/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide: Season 1",
+  "objectivesPreamble": "Run! Accomplish the Objectives in this order to win the game:",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.892,
+      "margin": 0.119,
+      "confidence": 0.892
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.903,
+      "margin": 0.313,
+      "confidence": 0.903
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.971,
+      "margin": 0.126,
+      "confidence": 0.971
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.859,
+      "margin": 0.397,
+      "confidence": 0.859
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    163.7,
+    372.0,
+    527.0,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.906,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

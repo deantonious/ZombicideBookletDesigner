@@ -1,0 +1,233 @@
+{
+  "id": "classic-c45",
+  "source": "classic",
+  "code": "C45",
+  "title": "Escape From La Santé",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "La Santé prison. In a vain attempt to find a safe place to shelter and ride out the apocalypse, we decided to break into a prison. Predictably, this turned out to be a very bad idea. Some of the locals are trapped behind bars and need rescued, since most of the other inmates have turned into zombies. We are outnumbered, surrounded, and running low on ammunition. It’s time to make our escape.",
+  "objectives": [
+    "Rescue. Some prisoners are trapped in their cells. Recue those who are still alive. Red “X”s mark the cells containing someone—or a dead body, you can’t know for sure until you open the door. Find the blue and green Objectives. You can still take other Objectives after finding them.",
+    "Resupply. A great white “X” indicates the prison’s storage area. Take the white Objective. You’ll need to activate the rotating security gate to do so.",
+    "Escape. Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Zombies everywhere.",
+      "description": "At the beginning of the game, place all indicated Zombies (Standard and Berserkers of all kinds except Fatty) in the marked Zones."
+    },
+    {
+      "title": "Doing what has to be done.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Only two have survived.",
+      "description": "Put the blue and the green Objectives randomly among the red Objectives, face down. The player who finds either of these Objectives may replace the token with a new Survivor of his choice that he controls from then on. The new Survivor begins without Equipment and experience. If no additional Survivor is available, ignore this rule."
+    },
+    {
+      "title": "A switch for the cells...",
+      "description": "Activating the violet Switch opens the violet cells’ doors. Don’t spawn Zombies in these cells. The Survivor activating the Switch for the first time also takes the matching Objective and gains 5 experience points. The Switch can only be activated once."
+    },
+    {
+      "title": "…And a switch for lots of problems.",
+      "description": "When the yellow Switch is activated, the rotating security gate rotates a quarter turn to the left or to the right. Spawn Zombies in both Zones with open doors, behind the rotating security gate, as if a door leading to this part of the prison had just been opened. The yellow Spawn Zone also activates. The Survivor switching the Switch for the first time also takes the matching Objective and gains 5 experience points. The Switch can only be activated once."
+    },
+    {
+      "title": "A police car.",
+      "description": "You can Search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "You can use the car.",
+      "description": ""
+    }
+  ],
+  "tilesNeeded": [
+    "1P",
+    "2P",
+    "5P",
+    "6P",
+    "7P",
+    "12P",
+    "13P",
+    "16P"
+  ],
+  "tilesNeededRaw": "1P, 2P, 5P, 6P, 7P, 12P, 13P & 16P.",
+  "credits": [
+    "Duncan Callander"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-c45/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 2: Prison Outbreak.",
+  "objectivesPreamble": "Rescue, resupply, and escape in that order.",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      579,
+      382,
+      1289,
+      1802
+    ],
+    "grid": [
+      2,
+      4
+    ],
+    "cells": [
+      [
+        "5P",
+        0,
+        0
+      ],
+      [
+        "6P",
+        1,
+        0
+      ],
+      [
+        "1P",
+        0,
+        1
+      ],
+      [
+        "2P",
+        1,
+        1
+      ],
+      [
+        "12P",
+        0,
+        2
+      ],
+      [
+        "7P",
+        1,
+        2
+      ],
+      [
+        "13P",
+        0,
+        3
+      ],
+      [
+        "16P",
+        1,
+        3
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.947,
+      "margin": 0.44,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.962,
+      "margin": 0.501,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-1P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.989,
+      "margin": 0.358,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-2P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.97,
+      "margin": 0.382,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-12P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.947,
+      "margin": 0.523,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-7P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.988,
+      "margin": 0.605,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-13P",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.531,
+      "margin": 0.175,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-16P",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 180,
+      "score": 0.884,
+      "margin": 0.419,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    236.2,
+    155.9,
+    525.9,
+    735.2
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.902,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

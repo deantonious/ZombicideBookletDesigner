@@ -5,7 +5,9 @@ import { rotatedCells, type RotatedCell } from '../data/tileZones';
 import type { PlacedTile, PlacedToken } from '../data/types';
 import { boardEdgeMouths, streetGraph, type StreetMouth } from './connections';
 import { DOOR_ROTATION, doorSpots, type WorldDoorSpot } from './doorSpots';
-import { rotatedAnchors } from '../data/tileAnnotations/rotate';
+import { flatPoly } from '../data/tileAnnotations/arc';
+import { pointInPoly } from '../data/tileAnnotations/geometry';
+import { rotatedAnchors, rotatedZones } from '../data/tileAnnotations/rotate';
 import type { AnchorKind } from '../data/tileAnnotations/types';
 import { approvedAnnotation } from './annotations';
 import { BALANCE, maxCarsFor, PLACEMENT_RULES } from './placementStats';
@@ -202,7 +204,17 @@ export function placeTokensDetailed(tiles: PlacedTile[], plan: TokenPlan, rng: R
     const orient: 'h' | 'v' = hStraight && !vStraight ? 'h' : vStraight ? 'v' : alongCount('h') > alongCount('v') ? 'h' : 'v';
     // Thin strips (rendered over a building cell of the 3x3 grid) are streets for routing, but a car needs real asphalt.
     const zc = grids[c.tile][c.row][c.col];
-    const asphalt = zc.kind === 'street' && !zc.open;
+    let asphalt = zc.kind === 'street' && !zc.open;
+    if (asphalt) {
+      // The 3x3 grid is coarse: on an approved face the real zone at the cell centre must be street too (e.g. the 29R arch foot).
+      const t = tiles[c.tile];
+      const ann = approvedAnnotation(t.tileName);
+      if (ann) {
+        const pt: [number, number] = [c.x / GRID_SIZE - t.gridX, c.y / GRID_SIZE - t.gridY];
+        const z = rotatedZones(ann, t.rotation).find((q) => pointInPoly(pt, flatPoly(q)));
+        if (z && z.kind !== 'street') asphalt = false;
+      }
+    }
     return {
       x: c.x,
       y: c.y,
@@ -593,6 +605,14 @@ export function placeTokensDetailed(tiles: PlacedTile[], plan: TokenPlan, rng: R
         if (tryPlace(sp, DOOR_TOKEN_DIST, TOKEN_NAMES_USED.doorOpen('Red'))) placed++;
       }
       for (let i = placed; i < wantOpen; i++) shortfalls.push('open door');
+    }
+
+    // Last resort: every interior doorway was crowded by another token (start zone, objective...): squeeze one in with the tight
+    // clearance (as the coloured doors do) rather than leave a map that has interior doorways without any closed door.
+    if (placedCount === 0) {
+      for (const s of rng.shuffle(spots.filter((x) => x.kind === 'interior'))) {
+        if (tryPlace(s, DOOR_TOKEN_DIST_TIGHT)) break;
+      }
     }
 
     // Exterior doors are closed by default, so a map with no interior doorway legitimately has no Closed token.

@@ -1,0 +1,151 @@
+{
+  "id": "classic-c16",
+  "source": "classic",
+  "code": "C16",
+  "title": "The Zomvazion",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "It's lucky for us that zombies are so stupid. We were able to demolish several parts of the city to seal the zombies in and prevent them from spreading, but we miscalculated. We ran out of explosives before closing the last gap in the wall of debris. Now, we need to hold them off long enough to gather up any remaining supplies, and then cut off their escape once and for all.",
+  "objectives": [
+    "You can use this miscalculation to your advantage. Follow each step of this plan and everything will be fine:",
+    "Collect explosives and supplies. Since you must ex-plore the area to find more explosives, you should also take any supplies you can find. There is a red “X” on the map wherever useful stuff can be found. Take all the Objectives.",
+    "Seal off your little town. Neutralize the Spawn Zones (see special rules).",
+    "Additional Objective: If players wish, after they have neutralized all of the Spawn Zones, they can continue playing until all Zombies left on the board have been killed. However, the Survivors can still lose the Mission should any Zombies escape from the board during this killing spree."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Enjoy finding useful stuff.",
+      "description": "Each Objective gives 5 expe-rience points to the Survivor who takes it."
+    },
+    {
+      "title": "An Abomination leads the charge.",
+      "description": "At the beginning of the game, put an Abomination in the marked Zone."
+    },
+    {
+      "title": "A heavy metal door.",
+      "description": "Such heavy doors only protect va-luable or dangerous stuff...like explosives! Let’s find the key. The blue door cannot be opened until the blue Objective has been taken."
+    },
+    {
+      "title": "So that was what was making so much noise...",
+      "description": "The storage area has an alarm that a wandering Zombie trigge-red. Once you have the blue key, you can shut it down. The blue Spawn Zone starts the game activated and is removed from the board once the blue Objective has been taken."
+    },
+    {
+      "title": "Don’t let zombies invade our haven!",
+      "description": "The Exit Zone contains six permanent Noise tokens. This Zone represents an entry into the sealed town through which the Zombies might invade—and you don’t want that. If a Zombie begins its activation in this Zone, remove it from the board. Mark down that it has successfully escaped (by either using to-kens or by writing it down on a piece of paper). If 10 Zombies leave the board this way, the game is immediately lost."
+    },
+    {
+      "title": "Sealing off your private town.",
+      "description": "Once all Objectives have been taken, any Survivor can spend one Action to neutralize a Spawn Zone in the Zone he is in. The Zone must contain no Zombie. Remove the Spawn Zone from the game."
+    },
+    {
+      "title": "You cannot use the car.",
+      "description": ""
+    },
+    {
+      "title": "Hey, a police car that we haven’t searched!",
+      "description": "You can Search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "4C",
+    "1C",
+    "2C",
+    "2B",
+    "7B",
+    "1B"
+  ],
+  "tilesNeededRaw": "4C, 1C, 2C, 2B, 7B & 1B.",
+  "credits": [
+    "Ian Summerfield"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c16/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "tiles": [
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.974,
+      "margin": 0.584,
+      "confidence": 0.974
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.851,
+      "margin": 0.42,
+      "confidence": 0.851
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.945,
+      "margin": 0.159,
+      "confidence": 0.945
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.943,
+      "margin": 0.145,
+      "confidence": 0.943
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.842,
+      "margin": 0.493,
+      "confidence": 0.842
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.91,
+      "margin": 0.437,
+      "confidence": 0.91
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    28.5,
+    296.8,
+    328.3,
+    745.6
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.911,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

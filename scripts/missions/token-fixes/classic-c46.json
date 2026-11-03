@@ -1,0 +1,107 @@
+{
+ "replace": [
+  {
+   "from": {
+    "tokenName": "classic-prison-outbreak-Door-Violet-Open",
+    "x": 122.7,
+    "y": 144.3
+   },
+   "to": {
+    "tokenName": "classic-prison-outbreak-Door-Violet"
+   }
+  }
+ ],
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 13.4,
+   "y": 36,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 13.4,
+   "y": 87.3,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 39,
+   "y": 36,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 39,
+   "y": 87.3,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 64.6,
+   "y": 36,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 64.6,
+   "y": 87.3,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 90,
+   "y": 36,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 90,
+   "y": 87.3,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 115.5,
+   "y": 36,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 115.5,
+   "y": 87.3,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Switch-Yellow",
+   "x": 317,
+   "y": 264.7,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+   "x": 366.5,
+   "y": 168.7,
+   "rotation": 0,
+   "scale": 0.18
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+   "x": 43.6,
+   "y": 366.5,
+   "rotation": 90,
+   "scale": 0.18
+  }
+ ],
+ "note": "Added 5 violet + 5 neutral cell doors, yellow switch, 2 mall double doors; violet door is closed. Numbered circles skipped."
+}

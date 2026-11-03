@@ -1,0 +1,209 @@
+{
+  "id": "classic-e11",
+  "source": "classic",
+  "code": "E11",
+  "title": "Another Christmas In The Trenches",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "intro": "Bail. Translation by Marc Raps.\nWe just realized today is December 25th and we almost forgot to celebrate Christmas. Just because it’s the end of the world doesn’t mean we’re going to deprive ourselves of a good feast! Head to the mall to find some food and drinks! Since it’s Christmas, Josh has suggested we go across the rooftops and take the chimney into the neighboring warehouse. The good thing about this is that it will allow us to avoid the infected... ... The bad news is that we don’t know what’s waiting for us downstairs.",
+  "objectives": [
+    "Bring back the food and drinks. Take the blue and green Objectives.",
+    "Avoid Bad Santa. Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Home Alone.",
+      "description": "Do not spawn any Zombies in the Starting Area or in the adjacent room. These rooms cannot be Searched."
+    },
+    {
+      "title": "We got some nice presents for you.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "A lovely cheese pizza, just for me.",
+      "description": "Put the blue and green Objectives among the red Objectives, face down. They represent the food and the drinks. Each takes up one space in the inventory. If one of these Objectives is lost, the Mission fails immediately."
+    },
+    {
+      "title": "Suck brick, kid.",
+      "description": "The blue Spawn Zone activates when the blue Objective is taken. The green Spawn Zone activates when the green Objective is taken."
+    },
+    {
+      "title": "They came back from Paris?",
+      "description": "During Setup, create a separate deck with only Toxic Zombie cards. Use only this deck when spawning Zombies inside the Mall, either when opening doors or during the Zombie Spawning Phase."
+    },
+    {
+      "title": "The sound of a tool chest, falling down the stairs.",
+      "description": "The yellow Spawn Zone activates when the Mall double door is opened."
+    },
+    {
+      "title": "Make it three scoops.",
+      "description": "The pimpmobile cannot be used."
+    },
+    {
+      "title": "Get your ugly, yella, no-good keister off my property!",
+      "description": "The pimpmobile can be Searched only once. It contains Pa’s Gun."
+    },
+    {
+      "title": "Merry Christmas, ya filthy animal!",
+      "description": "Deep in the warehouse, amidst tons of garbage, is the old Mall Santa, now transformed into a terror worse than an Abomination (must be the garbage?). If you have it, use the Zombie Santa Claus from VIP #2. Otherwise, a Standard Abomination will suffice. Place the figure in the Zone indicated on the map. Bad Santa is considered a Standard Abomination, with an exception to the following rule: when it is killed, Bad Santa will be resurrected during the next Zombie Phase! Bad Santa is not activated during the turn in which it resurrects. The first Survivor to kill him gains 5 experience points. The next kills do not grant any experience points."
+    }
+  ],
+  "tilesNeeded": [
+    "1M",
+    "2M",
+    "3C",
+    "3M",
+    "4D",
+    "4M"
+  ],
+  "tilesNeededRaw": "1M, 2M, 3C, 3M, 4D & 4M.",
+  "credits": [
+    "Jean-Philippe Guillemain & Jean Le"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-e11/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1, Toxic City Mall.",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      69,
+      781,
+      758,
+      1806
+    ],
+    "grid": [
+      2,
+      3
+    ],
+    "cells": [
+      [
+        "4M",
+        0,
+        0
+      ],
+      [
+        "3M",
+        1,
+        0
+      ],
+      [
+        "2M",
+        0,
+        1
+      ],
+      [
+        "1M",
+        1,
+        1
+      ],
+      [
+        "4D",
+        0,
+        2
+      ],
+      [
+        "3C",
+        1,
+        2
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-toxic-city-mall-4M",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.894,
+      "margin": 0.514,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-3M",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.907,
+      "margin": 0.558,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-2M",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.863,
+      "margin": 0.505,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-1M",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.786,
+      "margin": 0.352,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.974,
+      "margin": 0.533,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.351,
+      "margin": 0.093,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    28.2,
+    318.6,
+    309.3,
+    736.8
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.796,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

@@ -1,0 +1,140 @@
+{
+  "id": "classic-a50",
+  "source": "classic",
+  "code": "A50",
+  "title": "A Little Help From My Friends (a Taxi Saga - Part 2)",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "The taxi driver rescued us from a grisly death, but now he has a request. He wants us to rescue his driver friends who are trying to survive inside their own cars. He will use his car to support the rescue and we will receive a good night’s sleep inside the prison. Maybe it is worth it after all...",
+  "objectives": [
+    "Rescue the drivers. Take all Objectives.",
+    "A good night of sleep. Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of the Turn as long as there are no Zombies in it. This Mission can only be played with Prison Outbreak Survivors. The players lose if all Survivors are Zombivors."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup.",
+      "description": "If continuing from the first part of this campaign, there is no Starting Equipment. Instead, each Survivor starts with an Equipment card they kept from the previous Mission."
+    },
+    {
+      "title": "Follow me.",
+      "description": "Each Objective gives 5 XP to the Survivor who takes it."
+    },
+    {
+      "title": "Taxi driver.",
+      "description": "The Taxi cannot be driven using the regular rules. Instead, the Taxi driver is already behind the wheel! Any Survivor having a Line Of Sight on the Taxi (including being in the Taxi) may spend 1 Action to have it Move (and potentially perform a Car Attack) as if the Survivor was the Driver."
+    },
+    {
+      "title": "They are coming.",
+      "description": "When the Green Objective is taken, the Green spawn zone activates and the prison door opens. The Yellow Spawn Zone activates when the Yellow Objective is taken."
+    },
+    {
+      "title": "Gear up.",
+      "description": "Each Survivor may keep 1 Equipment card (from the Equipment Deck) from this Mission to the next."
+    }
+  ],
+  "tilesNeeded": [
+    "3P",
+    "4P",
+    "5P",
+    "8P",
+    "17P",
+    "18P"
+  ],
+  "tilesNeededRaw": "3P, 4P, 5P, 8P, 17P, & 18P.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": true,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-a50/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "subtitle": "A TAXI SAGA - PART 2",
+  "materialNeeded": "Season 2:  Prison Outbreak.",
+  "objectivesPreamble": "Accomplish the Objectives in this order to win the game:",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.989,
+      "margin": 0.661,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-prison-outbreak-17P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.977,
+      "margin": 0.501,
+      "confidence": 0.977
+    },
+    {
+      "tileName": "classic-prison-outbreak-18P",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.982,
+      "margin": 0.491,
+      "confidence": 0.982
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.985,
+      "margin": 0.653,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-prison-outbreak-4P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.949,
+      "margin": 0.507,
+      "confidence": 0.949
+    },
+    {
+      "tileName": "classic-prison-outbreak-3P",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.963,
+      "margin": 0.491,
+      "confidence": 0.963
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    28.3,
+    471.0,
+    393.3,
+    714.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.974,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

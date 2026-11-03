@@ -1,0 +1,233 @@
+{
+  "id": "classic-ce01",
+  "source": "classic",
+  "code": "CE1",
+  "title": "A Date Beneath The Mistletoe",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak"
+  ],
+  "intro": "Translation by Marc Raps\nTradition is tradition... If we disregard tradition just because a pack of Zombies invaded the city, we might as well stop fighting. And besides, I like this custom! Back before the brain eaters arrived, I always arranged for a pretty girl to kiss me underneath the mistletoe to start the new year off right. I won’t let these creatures stop me from upholding the tradition! So we’ll get out of this prison before the clock strikes twelve, join the three girls who were signalling at us from the other side of the street and kiss until all our troubles are forgotten!",
+  "objectives": [
+    "Cooperate so that both groups of Survivors can get out of the prison.",
+    "Reach the rendezvous point (Exit Zone) and find your other half before the stroke of midnight for a long and passionate kiss."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Separated to rejoin.",
+      "description": "Place 3 male Survivors on the first Starting Zone and 3 female Survivors on the second."
+    },
+    {
+      "title": "Deck the halls!",
+      "description": "To ensure that everyone can open doors, the starting equipment consists of 2 Fire Axes, 2 Claw Hammers and 2 Crowbars, distributed randomly."
+    },
+    {
+      "title": "Color coded!",
+      "description": "Once a colored Objective has been taken by a Survivor, all doors in the corresponding color can be opened."
+    },
+    {
+      "title": "Open the cages!",
+      "description": "Once the violet Objective is taken, the violet doors can be opened. All violet cell doors open automatically, spawning Zombies inside the cells."
+    },
+    {
+      "title": "Kept in freedom.",
+      "description": "At the beginning of the game, only the red Spawn Zones are active. Each time a colored Objective is taken, the corresponding Spawn Zone is activated."
+    },
+    {
+      "title": "Happy New Year!",
+      "description": "Now it’s time for kisses! Whenever a male Survivor and a female Survivor find themselves together on the Exit Zone at the end of the players’ phase and there are no Zombies in it, the game ends for this couple. The mission is succesful when all Survivors have found their other half and have embraced each other long and lovingly!"
+    },
+    {
+      "title": "New Year’s Eve gifts.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    }
+  ],
+  "tilesNeeded": [
+    "1P",
+    "5P",
+    "6P",
+    "9P",
+    "10P",
+    "12P",
+    "15P",
+    "16P"
+  ],
+  "tilesNeededRaw": "1P, 5P, 6P, 9P, 10P, 12P, 15P & 16P.",
+  "credits": [
+    "Hervé Fortin"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-ce01/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1, Season 2: Prison Outbreak.",
+  "verifiedMap": {
+    "page": 1,
+    "rect": [
+      208,
+      125,
+      1047,
+      1800
+    ],
+    "grid": [
+      2,
+      4
+    ],
+    "cells": [
+      [
+        "11P",
+        0,
+        0
+      ],
+      [
+        "16P",
+        1,
+        0
+      ],
+      [
+        "5P",
+        0,
+        1
+      ],
+      [
+        "10P",
+        1,
+        1
+      ],
+      [
+        "9P",
+        0,
+        2
+      ],
+      [
+        "6P",
+        1,
+        2
+      ],
+      [
+        "12P",
+        0,
+        3
+      ],
+      [
+        "15P",
+        1,
+        3
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-11P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.998,
+      "margin": 0.515,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-16P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.908,
+      "margin": 0.538,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.977,
+      "margin": 0.522,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-10P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.99,
+      "margin": -0.006,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-9P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.991,
+      "margin": 0.001,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.986,
+      "margin": 0.494,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-12P",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 180,
+      "score": 0.978,
+      "margin": 0.582,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-15P",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.969,
+      "margin": 0.537,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    84.9,
+    51.0,
+    427.2,
+    734.4
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.975,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

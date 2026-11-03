@@ -1,0 +1,156 @@
+{
+  "id": "classic-a32",
+  "source": "classic",
+  "code": "A32",
+  "title": "Go To Bed",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 150,
+  "durationMax": 150,
+  "materials": [
+    "Rue Morgue"
+  ],
+  "intro": "In the old world, getting a bed was quite easy as long as you had the money. Money is not an issue anymore, but finding an appropriate bed is harder nonetheless. I don’t mean just any rotten, vermin-filled mattress. The best models around, and the most resilient to zombies, are the army folding beds. These are all over the refugee camps the government set up before it became futile to host anybody. The only drawback is finding someone inside: dying in your bed is no longer the best option, especially for the poor souls who might dispose of your decaying body days or weeks after you’re gone!",
+  "objectives": [
+    "Explore the tents until you find enough beds. See “Finding a bed” under the Special Rules. This objective is fulfilled once your team has a bed for each Survivor.",
+    "Good night my darlings! Reach the Exit Zone with all starting Survivors. Any Survivor may escape through this Zone at the end of his Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setting the scene:",
+      "description": "- Set the tents at random. - Set aside each Equipment pile from the Zombicide core boxes and any expansions you chose to use. - Set aside one blue, one pink, and as many red Objective tokens as you have starting Survivors. Place all of these randomly, face down, into a Bed pile."
+    },
+    {
+      "title": "Finding a bed.",
+      "description": "Draw an Objective from the Bed pile each time a Survivor reveals a tent card. - Red: The Survivor earns the usual 5 XP and finds an army bed. The Objective is kept in the Inventory, occupying a slot. It can be traded. If it is destroyed or lost, the Mission fails. - Blue or pink: The Survivor earns 5 XP. Spawn a Crawler in all beds on all revealed tent cards that match the color of the bed(s) on the tent card that the Survivor has just revealed."
+    },
+    {
+      "title": "Complications.",
+      "description": "Whenever a “6” is rolled during the Spawn Step, Spawn a Zombie Crawler on each bed."
+    },
+    {
+      "title": "Optional: “sectorize” equipment distribution.",
+      "description": "If you use Season 2: Prison Outbreak, Angry Neighbors and/or Toxic City Mall, the Equipment deck from which you draw changes according to the tile the Survivor Searches: - 1R: Season 3: Rue Morgue - 6V: Season 2: Prison Outbreak - 7V: Angry Neighbors - 9V: Toxic City Mall You can draw from either deck for the tent standing on both the 7V and 9V tiles. You may replace any missing Equipment pile with Season 3: Rue Morgue’s Equipment pile."
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "6V",
+    "7V",
+    "9V"
+  ],
+  "tilesNeededRaw": "1R, 6V, 7V & 9V.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a32/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 3: Rue Morgue. (Optional: Zom­ bicide: Season1, Season 2: Prison Outbreak, Angry",
+  "objectivesPreamble": "Find as many beds as needed for your party and escape with them. Here is the plan.",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      695,
+      1205,
+      1292,
+      1802
+    ],
+    "grid": [
+      2,
+      2
+    ],
+    "cells": [
+      [
+        "1R",
+        0,
+        0
+      ],
+      [
+        "6V",
+        1,
+        0
+      ],
+      [
+        "9V",
+        0,
+        1
+      ],
+      [
+        "7V",
+        1,
+        1
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.986,
+      "margin": 0.65,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.916,
+      "margin": 0.588,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-9V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.329,
+      "margin": 0.054,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-7V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.447,
+      "margin": 0.157,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    283.6,
+    491.6,
+    527.1,
+    735.2
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.669,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

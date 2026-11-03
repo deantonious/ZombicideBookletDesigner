@@ -1,0 +1,169 @@
+{
+  "id": "classic-a39",
+  "source": "classic",
+  "code": "A39",
+  "title": "Dude, Where's Our Keys?",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Rue Morgue"
+  ],
+  "intro": "The scavenging mission was a success. We found the replacement parts for the generator at home. There was only one casualty: Todd, the chopper pilot. It's okay, because nobody really liked Todd anyway, and others can fly the chopper... But wait. Did anyone get the keys from the corpse? No? You have got to be kidding me.",
+  "objectives": [
+    "Get us a crowbar! Find the Blue Objective.",
+    "Retrieve the key. Get the Pink Objective.",
+    "Reach the Exit with all starting Survivors. The game is won when all Survivors stand in the Exit Zone during an End Phase, without any Zombies in it. Be careful! The game is lost whenever a Zombie stands in the Exit Zone, without any Survivor in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup. –",
+      "description": "Place the blue Objective face down among the red Objective tokens. – Remove all Crowbar equipment cards from the game. A single one can be found by taking the Blue Objective. – The helicopter can't be fl own."
+    },
+    {
+      "title": "Looking for the keys.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. – The Blue door cannot be opened until the Blue Objective has been taken. – Taking the Pink Objective also grants the Survivor a Crowbar card. They may reorganize their inventory for free."
+    },
+    {
+      "title": "Zombie Rush.",
+      "description": "After the Pink Objective is taken, roll an additional Spawn Die each time a “6” is rolled during the Spawn Phase (the rule doesn’t apply to these extra dice)."
+    }
+  ],
+  "tilesNeeded": [
+    "2R",
+    "3R",
+    "4R",
+    "5R",
+    "9V"
+  ],
+  "tilesNeededRaw": "2R, 3R, 4R, 5R, & 9V. Season 3:",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a39/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 3: Rue Morgue.",
+  "objectivesPreamble": "aterial needed: ue Morgue. 2R, 3R, 4R, es needed: R, & 9V. Get us out of here! Accomplish the Objectives in this order to win the game:",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      70,
+      610,
+      665,
+      1800
+    ],
+    "grid": [
+      2,
+      4
+    ],
+    "cells": [
+      [
+        "9V",
+        1,
+        0
+      ],
+      [
+        "5R",
+        1,
+        1
+      ],
+      [
+        "3R",
+        1,
+        2
+      ],
+      [
+        "4R",
+        0,
+        3
+      ],
+      [
+        "2R",
+        1,
+        3
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-9V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.632,
+      "margin": 0.295,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-5R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.972,
+      "margin": 0.611,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-3R",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.882,
+      "margin": 0.49,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-4R",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.858,
+      "margin": 0.573,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-2R",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 270,
+      "score": 0.916,
+      "margin": 0.526,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    28.6,
+    248.9,
+    271.3,
+    734.4
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.852,
+    "holes": 3,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

@@ -1,0 +1,115 @@
+{
+  "id": "classic-a27",
+  "source": "classic",
+  "code": "A27",
+  "title": "The Red Cap's Lair",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Rue Morgue",
+    "Angry Neighbors"
+  ],
+  "intro": "We had an unusual encounter while looking for supplies: Red Cap Ben*, a moody guy renowned for being a hardcore and paranoid survivalist, came to us asking for help. We’re always wary about traps, but we know Ben and saw how much of a pain it is for him to ask for a favor. It was clear on his face it was not a lie. Ben’s shelter was assaulted by zombies, and he left in a hurry after barricading it. Three days has passed and the zombies are still hanging around. He desperately needs “ something ” he left inside, and can’t get access on his own. After a small talk, he even offered to share. What could a guy like him need so desperately? Perhaps this little raid could earn us the Red Cap’s sympathy. That would prove invaluable.",
+  "objectives": [
+    "Raid and loot: Activate all Event triggers and take all Objectives."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Looking for…",
+      "description": "Each Event token gives 5 experience points to the Survivor who activates it."
+    },
+    {
+      "title": "…Antiseptics, a dynamo, handmade soap, a water purifier.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Anti-survivor barricades.",
+      "description": "Barricades can only be destroyed by Zombies."
+    },
+    {
+      "title": "Infected space.",
+      "description": "Tent tokens lap over two tiles. They belong to both for bed spawning."
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "4R",
+    "11V",
+    "12R"
+  ],
+  "tilesNeededRaw": "1R, 4R, 11V & 12R.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue",
+    "Angry Neighbors"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a27/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 3: Rue Morgue, Angry Neighbors.",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-1R",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.915,
+      "margin": 0.488,
+      "confidence": 0.915
+    },
+    {
+      "tileName": "classic-angry-neighbors-12R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.88,
+      "margin": 0.493,
+      "confidence": 0.88
+    },
+    {
+      "tileName": "classic-rue-morgue-4R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.928,
+      "margin": 0.636,
+      "confidence": 0.928
+    },
+    {
+      "tileName": "classic-angry-neighbors-11V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.933,
+      "margin": 0.495,
+      "confidence": 0.933
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    28.3,
+    348.0,
+    391.7,
+    711.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.914,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

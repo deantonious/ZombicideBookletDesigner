@@ -1,0 +1,133 @@
+{
+  "id": "classic-a37",
+  "source": "classic",
+  "code": "A37",
+  "title": "Zombie Mutation",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 3,
+    "max": 6
+  },
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Dr. Yuval - Journal\nSeptember 17th - The Supply Gathering team reported a new creature, what seems to be a new mutation of zombie. Apparently, the creature tore Jimmy to pieces with a single blow.\nI’m really worried. This means the zombies may never stop mutating...",
+  "objectives": [
+    "Assemble C4s: Gather the 3 Objective Tokens Horror Explodes: Kill the Mutated Abomination"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Zombie Mutation.",
+      "description": "Place the Abomination miniature in the indicated Zone. The Abomination figure represents the Mutated Abomination."
+    },
+    {
+      "title": "Bigger and Stronger!",
+      "description": "The Mutated Abomination has the same stats as the normal Abomination except it cannot be killed. If it attacks any Survivor, the Survivor is immediately killed."
+    },
+    {
+      "title": "Explosive Coordination:",
+      "description": "The only way to kill the Mutated Abomination is by deploying, in the same turn, all three Objective tokens in the same Location as the Abomination."
+    },
+    {
+      "title": "Assembling:",
+      "description": "A Survivor may spend one Action to pick up or drop Objective tokens. The first time a token is picked up, that Survivor gains 5 experience points."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "2C",
+    "5B",
+    "5C"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 2C, 5B & 5C.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a37/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide Season 1.",
+  "tiles": [
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.993,
+      "margin": 0.088,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.981,
+      "margin": 0.153,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.988,
+      "margin": 0.433,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.972,
+      "margin": 0.074,
+      "confidence": 0.972
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.982,
+      "margin": 0.166,
+      "confidence": 0.982
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.963,
+      "margin": 0.458,
+      "confidence": 0.963
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    28.2,
+    402.7,
+    527.1,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.98,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

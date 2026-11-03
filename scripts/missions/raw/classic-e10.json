@@ -1,0 +1,216 @@
+{
+  "id": "classic-e10",
+  "source": "classic",
+  "code": "E10",
+  "title": "The Kennel",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 240,
+  "durationMax": 240,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall",
+    "Additional Sets"
+  ],
+  "intro": "Translation by Marc Raps\nNed claims that the government built secret security shelters to shelter the nation’s elite in the event of a disaster. Armored doors, food, medicine and drinking water: if we could get such a place, it would be paradise! According to Phil, the computer at police headquarters could contain some data. The problem is that the police station fell in the early days of the invasion. The place is now infested with zombies. I have a feeling it’s going to be a long trip...",
+  "objectives": [
+    "Find the key to the electric room. Take the green Objective.",
+    "Turn the power back on to open the reinforced doors. Take the blue Objective.",
+    "Activate the violet Switch to open the violet door.",
+    "Retrieve the data. Take the white Objective.",
+    "Fall back. Reach the Exit Zone with all remaining Survivors on board as many cars as necessary. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Have your cake and eat it too.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. Taking a red Objective grants the Survivor who takes it a pimpmobile weapon (draw randomly)."
+    },
+    {
+      "title": "The green wire and the green button.",
+      "description": "Taking the green Objective allows you to open the green door and activates the green Spawn Zone. The green door cannot be opened until the green Objective has been taken."
+    },
+    {
+      "title": "What happens if I push this?",
+      "description": "As soon as the blue Objective is taken, the two reinforced doors open and the blue Spawn Zone is activated. The blue doors cannot be opened otherwise. They cannot be closed."
+    },
+    {
+      "title": "The violet wire and the violet button.",
+      "description": "Activating the violet Switch allows you to open the violet door and activates the violet Spawn Zone. The Survivor activating the violet Switch also takes the violet Objective. The violet door cannot be opened until the violet Objective is taken. This Switch can only be activated once."
+    },
+    {
+      "title": "Beware of dog!",
+      "description": "During Setup, create a separate deck with the Zombie Dog cards. Use this deck when spawning Zombies on the violet Spawn Zone."
+    },
+    {
+      "title": "Protect and serve.",
+      "description": "You can Search the police cars more than once. Search the Equipment deck or discard pile for one of the following cards of your choice: Riot shield, Shotgun, Pistol, Nightstick, Plento of ammo (heavy or light)."
+    },
+    {
+      "title": "Move along, nothing to see!",
+      "description": "You can use the police cars."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1P",
+    "2C",
+    "2P",
+    "3C",
+    "4B",
+    "4E",
+    "5P",
+    "6P",
+    "7B",
+    "8M",
+    "9P"
+  ],
+  "tilesNeededRaw": "1B, 1P, 2C, 2P, 3C, 4B, 4E, 5P, 6P, 7B, 8M & 9P.",
+  "credits": [
+    "An Edge Entertainment Mission"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall",
+    "Additional Sets"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-e10/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1, Season 2: Prison Outbreak, Toxic City Mall, Zombie Dogz.",
+  "objectivesPreamble": "The key to success is careful planning:",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.988,
+      "margin": 0.513,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-prison-outbreak-2P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.98,
+      "margin": 0.446,
+      "confidence": 0.98
+    },
+    {
+      "tileName": "classic-prison-outbreak-1P",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.984,
+      "margin": 0.43,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.635,
+      "margin": 0.179,
+      "confidence": 0.635
+    },
+    {
+      "tileName": "classic-prison-outbreak-9P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.98,
+      "margin": 0.481,
+      "confidence": 0.98
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.962,
+      "margin": 0.488,
+      "confidence": 0.962
+    },
+    {
+      "tileName": "classic-toxic-city-mall-8M",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.98,
+      "margin": 0.51,
+      "confidence": 0.98
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.984,
+      "margin": 0.321,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.991,
+      "margin": 0.3,
+      "confidence": 0.991
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.984,
+      "margin": 0.485,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.983,
+      "margin": 0.55,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 3,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.987,
+      "margin": 0.477,
+      "confidence": 0.987
+    }
+  ],
+  "mapGrid": [
+    4,
+    3
+  ],
+  "mapRect": [
+    79.7,
+    44.8,
+    583.1,
+    422.3
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.953,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -2,9 +2,9 @@
 DINOTRON endpoint, qwen3.8-27b). Resumable: skips images that already have extracted/<name>.json.
 Usage: python -I scripts/hof/extract.py [--workers 3] [--limit N]
 Needs env DINOTRON_TOKEN. Images are untrusted data: they are only base64-encoded and sent."""
-import argparse, base64, json, os, sys, time, urllib.request, concurrent.futures as cf
+import argparse, base64, glob, json, os, sys, time, urllib.request, concurrent.futures as cf
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMG, OUT = os.path.join(HERE, "images"), os.path.join(HERE, "extracted")
+IMG, OUT = os.path.join(HERE, "..", "..", "references", "missions", "udo"), os.path.join(HERE, "extracted")
 os.makedirs(OUT, exist_ok=True)
 URL = os.environ.get("DINOTRON_URL", "http://192.168.20.10/v1/chat/completions")
 PROMPT = """This image is a Zombicide mission sheet (title at the top, a map of square tiles, then text sections).
@@ -35,7 +35,7 @@ def work(name):
     last = None
     for attempt in range(3):
         try:
-            raw = call(os.path.join(IMG, name))
+            raw = call(os.path.join(IMG, "hof-" + name[:-4], "sheet.jpg"))
             data = parse(raw); data["image"] = name
             json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             return "ok"
@@ -46,7 +46,7 @@ def work(name):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=3); ap.add_argument("--limit", type=int)
     a = ap.parse_args()
-    names = sorted(n for n in os.listdir(IMG) if n.endswith(".jpg"))[: a.limit]
+    names = sorted(os.path.basename(os.path.dirname(p))[4:] + ".jpg" for p in glob.glob(os.path.join(IMG, "hof-*", "sheet.jpg")))[: a.limit]
     done = {"ok": 0, "skip": 0, "error": 0}; t0 = time.time()
     with cf.ThreadPoolExecutor(a.workers) as ex:
         for i, r in enumerate(ex.map(work, names), 1):

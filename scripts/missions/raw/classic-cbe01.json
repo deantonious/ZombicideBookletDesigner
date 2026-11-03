@@ -1,0 +1,129 @@
+{
+  "id": "classic-cbe01",
+  "source": "classic",
+  "code": "CBE1",
+  "title": "The Escape",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "What is going on? The city is in chaos and people are going crazy, turning into those... things. We need to get out of here but we can’t just abandon everyone... Can we?",
+  "objectives": [
+    "Rescue Survivors. Take at least 3 Objectives.",
+    "Get out of here! Any Survivor may escape through the Exit Zone or the Blue Spawn Zone at the end of their turn as long as there are no Zombies in it. This Mission is failed if any starting Survivor is eliminated."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Survivor group.",
+      "description": "Objectives represent Survivors to save and don’t grant XP. Each time one is taken, place a random Survivor miniature in the same Zone, called a companion. When found, a companion has no Experience Points and no Equipment. The companion now forms a group with the Survivor who took the Objective, called the leader, and is under their player’s control. A group may have serveral companions but always has a single leader. Companions follow the leader wherever they go and don’t perform other Actions. They share all their leader’s Skills in order to stay in the same Zone at any time. Companions can be selected for a Trade Action. If Survivors in the Zone suffer Wounds, the player may share them among the group in any way they please. At the start of each of their turns, a player may choose a new leader among their group of Survivors, using their Dashboard for that turn."
+    },
+    {
+      "title": "Infected?!",
+      "description": "At the start of each player’s turn, roll a die for each Survivor who got picked up as a companion (even if they are a current leader). On a roll of 6, replace that Survivor with a Walker. If they are Wounded, replace them on a 5+. Discard their Dashboard and full inventory. If the Survivor was a leader, the player must now select another one."
+    },
+    {
+      "title": "It’s Getting Worse...",
+      "description": "When the second Objective is taken, the Blue Spawn Zone becomes active. Immediately open the Blue door and spawn a Zombie card on the Blue Spawn Zone."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "5B",
+    "5C",
+    "6B",
+    "6C",
+    "7B"
+  ],
+  "tilesNeededRaw": "1C, 5B, 5C, 6B, 6C & 7B.",
+  "credits": [],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-cbe01/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide: Season 1.",
+  "objectivesPreamble": "Complete the Objectives in order:",
+  "tiles": [
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.949,
+      "margin": 0.579,
+      "confidence": 0.949
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.98,
+      "margin": 0.099,
+      "confidence": 0.98
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.977,
+      "margin": 0.564,
+      "confidence": 0.977
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.815,
+      "margin": 0.043,
+      "confidence": 0.815
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.94,
+      "margin": 0.17,
+      "confidence": 0.94
+    },
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.946,
+      "margin": 0.112,
+      "confidence": 0.946
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    85.0,
+    370.3,
+    328.4,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.935,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

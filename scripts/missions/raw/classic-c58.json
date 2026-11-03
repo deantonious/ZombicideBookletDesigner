@@ -1,0 +1,166 @@
+{
+  "id": "classic-c58",
+  "source": "classic",
+  "code": "C58",
+  "title": "Alarming Plan",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak"
+  ],
+  "intro": "There it is, Evergreen Trading and Financing Corp. Ever since the outbreak, another group has used this as their protective shelter, given the immense security at the former corporate headquarters. Two or three weeks ago, that group was overrun due to an experiment gone wrong. Apparently they were working on a signal that would keep the zombies away, but it turns out it actually had the opposite effect. It attracted berserker zombies, along with causing the whole security system to collapse for nearly an hour. The sole survivor joined us. After returning from a day spent searching for supplies, we found our shelter besieged by a horde of berserkers! Fighting such a massive pack of infected would attract a lot of attention for sure. We need to pull them away. Who knew that a failed experiment would come in so handy? At least it seems like a good plan at the moment. Let’s go!",
+  "objectives": [
+    "son 2: Prison Outbreak.",
+    "Make a stand. Empty the Berserker Zombie card pile (see the Special Rules) and kill every Berserker on the board."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "During Setup: -",
+      "description": "Place three red, one purple, and one white Spawn Zone randomly on their red face. Do not look where the purple and the white Spawn Zones are! - Create a separate Berserker Zombie card pile with the Berserker cards (#79 to #90). Do not use these cards when spawning Zombies. - Put two green Objectives randomly among the red Objectives, face down."
+    },
+    {
+      "title": "Tools of the trade.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. Taking a green Objective also grants the Survivor a random Pimpmobile weapon (Evil Twins, Gunblade, or Ma’s Shotgun)."
+    },
+    {
+      "title": "A foolproof system.",
+      "description": "The white Switch can only be used after the white Objective has been taken. Activating the white Switch opens all white doors. The white doors all close when the white Switch is returned to its original setting."
+    },
+    {
+      "title": "Is this really a good idea?",
+      "description": "The violet Switch can be used only once. When it is used, open all violet cell doors. Then, flip the Spawn Zones, and remove all of them except the purple and the white. From now on, during the Spawn Phase: - Violet Spawn Zone: Spawn four Berserker Zombie cards from the Berserker Zombie pile. When the Berserker Zombie pile runs out, don't reshuffle its cards to create a new one. It's now empty! - White Spawn Zone: Spawn one Zombie card from the Standard Zombie pile."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "2B",
+    "4C",
+    "4D",
+    "5B",
+    "5P",
+    "6C",
+    "6P",
+    "17P"
+  ],
+  "tilesNeededRaw": "1C, 2B, 4C, 4D, 5B, 5P, 6C, 6P & 17P.",
+  "credits": [
+    "Samuel Udd"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c58/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Zombicide Season 1, Zombicide Sea­",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.988,
+      "margin": 0.506,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.984,
+      "margin": 0.589,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.955,
+      "margin": 0.574,
+      "confidence": 0.955
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.952,
+      "margin": 0.529,
+      "confidence": 0.952
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.981,
+      "margin": 0.479,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-prison-outbreak-17P",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.979,
+      "margin": 0.538,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.993,
+      "margin": 0.496,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.981,
+      "margin": 0.531,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.993,
+      "margin": 0.551,
+      "confidence": 0.993
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    143.0,
+    348.0,
+    527.0,
+    732.0
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.979,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

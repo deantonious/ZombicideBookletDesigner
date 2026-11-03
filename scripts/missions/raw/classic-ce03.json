@@ -1,0 +1,175 @@
+{
+  "id": "classic-ce03",
+  "source": "classic",
+  "code": "CE3",
+  "title": "Disturbances",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 4
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "intro": "Translation by Marc Raps\n3! 2! 1! Happy New Year! It feels good! After a difficult start of the year, we finally found a safe place. So we decided to celebrate the transition into the new year, regardless of the noise we made. Besides, we won’t risk waking the neighbors, since the neighborhood is deserted. At least... it was. Our cries of joy attracted them, our barricades have finally come down. The party is over, back to work!",
+  "objectives": [
+    "The new year is also the time for New Year’s resolutions. If our barricades are giving way, it’s because we’ve botched the job. This time, no half measures. We’ll search the neighborhood for some quality tools (red Objectives).",
+    "If we want to continue the party, we must make sure there will be no more uninvited guests. Once we’ve found the required material, we’ll reconstruct the barricades.",
+    "Once we’ve made sure we’re the only ones inside the hideout, we’ll continue the party where we left off!"
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Zombies have entered!",
+      "description": "At the start of the game, place one Survivor on each Zone marked with a “1” on the map. Then pull a Spawn card for each Zone adjacent to the Survivors and place the Zombies where indicated. Discard and ignore Manhole cards (41, 42, 119 and 120) and Extra Activation cards (37 to 40 and 115 to 118)."
+    },
+    {
+      "title": "Solid material.",
+      "description": "Shuffle 8 red, 1 blue, 1 green, 1 yellow and 1 violet Objective, face down, and place them randomly at the locations indicated on the map."
+    },
+    {
+      "title": "Search every corner!",
+      "description": "At the cost of one Action, a Survivor may reveal an Objective. If it is: - a red Objective, the Survivor places it in his Inventory. It occupies one space, just like any Equipment card. - the blue Objective, the blue Spawn Zone is activated. - the green Objective, the green Spawn Zone is activated. - the yellow Objective, draw cards until you find a Ranged weapon. The “Aaahh!” cards trigger the appearance of a Walker as usual and interrupt the Search. - the white Objective, draw cars until you find a Melee weapon. The “Aaahh!” cards trigger the appearance of a Walker as usual and interrupt the Search."
+    },
+    {
+      "title": "Precious tools.",
+      "description": "A red Objective token can not be discarded. If a Survivor carrying a red Objective is eliminated, the Objective token falls to the ground in the Zone where he was. They can then be picked up by another Survivor at the cost of one Action."
+    },
+    {
+      "title": "To work!",
+      "description": "When a Survivor has 2 red Objectives in his Inventory, he may, by discarding them at the price of 4 Actions in a row, complete a barricade."
+    },
+    {
+      "title": "Craftmanship!",
+      "description": "Once a barricade has been completed, it can not be destroyed."
+    },
+    {
+      "title": "Shelter.",
+      "description": "The Mission is succesful when all Survivors are located inside the main building, all barricades have been completed and all Zombies still present inside the hideout have been eliminated. Let the party continue!"
+    },
+    {
+      "title": "Each Objective gives 5 experience points to the Survivor who takes it.",
+      "description": "Each barricade gives 5 experience points to the Survivor who completed it."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "2C",
+    "3M",
+    "4M",
+    "5P",
+    "6P"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 2C, 3M, 4M, 5P & 6P.",
+  "credits": [
+    "Mathieu Hanquer"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-ce03/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1, Toxic City Mall, Season 2: Prison Outbreak.",
+  "tiles": [
+    {
+      "tileName": "classic-toxic-city-mall-4M",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.875,
+      "margin": 0.497,
+      "confidence": 0.875
+    },
+    {
+      "tileName": "classic-toxic-city-mall-3M",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.879,
+      "margin": 0.503,
+      "confidence": 0.879
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.944,
+      "margin": 0.376,
+      "confidence": 0.944
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.947,
+      "margin": 0.14,
+      "confidence": 0.947
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.964,
+      "margin": 0.149,
+      "confidence": 0.964
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.944,
+      "margin": 0.402,
+      "confidence": 0.944
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.99,
+      "margin": 0.554,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-prison-outbreak-5P",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 270,
+      "score": 0.993,
+      "margin": 0.529,
+      "confidence": 0.993
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    85.0,
+    51.0,
+    427.2,
+    733.9
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.942,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

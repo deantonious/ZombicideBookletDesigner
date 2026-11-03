@@ -1,0 +1,75 @@
+{
+  "remove": [
+    {
+      "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+      "x": 126.4,
+      "y": 72.2
+    },
+    {
+      "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+      "x": 197.0,
+      "y": 89.9
+    },
+    {
+      "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+      "x": 206.1,
+      "y": 188.2
+    }
+  ],
+  "replace": [
+    {
+      "from": {
+        "tokenName": "classic-base-Spawn-Point-Red",
+        "x": 264.3,
+        "y": 7.0
+      },
+      "to": {
+        "tokenName": "classic-extras-Spawn-Token-Pink-1",
+        "scale": 0.17
+      }
+    }
+  ],
+  "add": [
+    {
+      "tokenName": "classic-rue-morgue-Helicopter-Red",
+      "x": 50,
+      "y": 181,
+      "rotation": 0,
+      "scale": 0.25
+    },
+    {
+      "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+      "x": 364,
+      "y": 84,
+      "rotation": 17
+    },
+    {
+      "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+      "x": 209,
+      "y": 232,
+      "rotation": 69
+    },
+    {
+      "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+      "x": 240,
+      "y": 165,
+      "rotation": 0,
+      "scale": 0.175
+    },
+    {
+      "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+      "x": 298,
+      "y": 112,
+      "rotation": 90,
+      "scale": 0.175
+    },
+    {
+      "tokenName": "classic-rue-morgue-Stairs",
+      "x": 97,
+      "y": 186,
+      "rotation": 90,
+      "scale": 0.11
+    }
+  ],
+  "note": "Removed 3 duplicate mall doors, added 2 missed mall doors + 2 City Mall double doors, stairs, helicopter; pink spawn."
+}

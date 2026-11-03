@@ -1,0 +1,233 @@
+[
+ {
+  "tokenName": "classic-prison-outbreak-Door-Violet",
+  "x": 187.8,
+  "y": 76.6,
+  "rotation": 0,
+  "score": 0.763,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 108.2,
+  "y": 93.6,
+  "rotation": 180,
+  "score": 0.952,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 93.9,
+  "y": 113.9,
+  "rotation": 90,
+  "score": 0.911,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Green-Open",
+  "x": 158.7,
+  "y": 133.3,
+  "rotation": 180,
+  "score": 0.88,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Green-Open",
+  "x": 224.6,
+  "y": 133.3,
+  "rotation": 180,
+  "score": 0.884,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 124.0,
+  "y": 157.8,
+  "rotation": 270,
+  "score": 0.913,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Door-Violet",
+  "x": 338.4,
+  "y": 182.1,
+  "rotation": 90,
+  "score": 0.77,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 124.0,
+  "y": 223.7,
+  "rotation": 270,
+  "score": 0.908,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 260.0,
+  "y": 223.7,
+  "rotation": 90,
+  "score": 0.905,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Objective-Violet",
+  "x": 275.0,
+  "y": 149.6,
+  "rotation": 0,
+  "score": 0.88,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 67.4,
+  "y": 151.5,
+  "rotation": 0,
+  "score": 0.828,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Objective-White",
+  "x": 274.9,
+  "y": 165.8,
+  "rotation": 0,
+  "score": 0.888,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 66.7,
+  "y": 234.1,
+  "rotation": 0,
+  "score": 0.829,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 192.3,
+  "y": 110.4,
+  "rotation": 0,
+  "score": 0.774,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 377.9,
+  "y": 146.9,
+  "rotation": 90,
+  "score": 0.784,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 6.4,
+  "y": 192.0,
+  "rotation": 270,
+  "score": 0.77,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 107.8,
+  "y": 249.9,
+  "rotation": 180,
+  "score": 0.782,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 273.6,
+  "y": 249.9,
+  "rotation": 180,
+  "score": 0.786,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 64.5,
+  "y": 64.0,
+  "rotation": 0,
+  "score": 0.916,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.152,
+  "scale": 0.128
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Switch-White",
+  "x": 291.8,
+  "y": 149.8,
+  "rotation": 0,
+  "score": 0.82,
+  "board": 0,
+  "kind": "switch",
+  "sizeFrac": 0.135,
+  "scale": 0.194
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Switch-Violet",
+  "x": 291.8,
+  "y": 165.1,
+  "rotation": 0,
+  "score": 0.777,
+  "board": 0,
+  "kind": "switch",
+  "sizeFrac": 0.135,
+  "scale": 0.192
+ }
+]

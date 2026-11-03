@@ -1,0 +1,41 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 89.5,
+   "y": 394.8,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 89.5,
+   "y": 419.8,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 9.7,
+   "y": 473,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 35.2,
+   "y": 473,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Prison-Main-Entry-Door-Violet",
+   "x": 45,
+   "y": 370,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Door-White",
+   "x": 124,
+   "y": 412.6,
+   "rotation": 270
+  }
+ ],
+ "note": "Added 4 violet cell doors, violet main-entry door and white door missed by detector."
+}

@@ -38,3 +38,7 @@ scripts/hof/images/
 scripts/hof/extracted/
 scripts/hof/*.log
 scripts/hof/__pycache__/
+
+# source mission pdfs/images (third-party, local only; see references/README.md)
+references/missions/
+scripts/references/__pycache__/

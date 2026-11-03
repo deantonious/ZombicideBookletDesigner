@@ -1,0 +1,139 @@
+{
+  "id": "classic-a26",
+  "source": "classic",
+  "code": "A26",
+  "title": "The Tunnel - Part 2",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 8
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Rue Morgue",
+    "Angry Neighbors"
+  ],
+  "intro": "Okay, I admit that exploring the tunnel was a bad idea. Turns out this isn’t one tunnel but a whole bunch of underground passages. And... we got lost on our way home. To make matters worse, zombies are close on our heels. I can see some light! Let’s get out, wherever we are, and seal this maze forever! I prefer finding my way home in broad daylight.",
+  "objectives": [
+    "Shut the tunnels! Use Molotov Cocktails on the blue and the pink Spawn Zones to collapse the tunnels (see the Special Rules)."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Crawling out.",
+      "description": "Drawing a blue or green bed card allow the Zombies in Hole Zones to immediately resolve 3 Move Actions. They effectively get out of the holes!"
+    },
+    {
+      "title": "Oooh shiny!",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. The Survivor also receives a random pimpweapon."
+    },
+    {
+      "title": "Noises in the dark.",
+      "description": "The blue and the pink Spawn Zones are active from the start."
+    },
+    {
+      "title": "Thanks, Mr. Molotov!",
+      "description": "Put the blue and the green Objectives randomly among the red Objectives, face down. Taking either of these Objectives grants the Survivor a Molotov Cocktail. If no Molotov Cocktail card is available, the Survivor only gets the experience points."
+    },
+    {
+      "title": "Fire in the hole!",
+      "description": "Throwing a Molotov on a Hole Zone removes the Spawn Zone as well. The Survivor gets an additional 10 experience points."
+    }
+  ],
+  "tilesNeeded": [
+    "2R",
+    "4R",
+    "7R",
+    "8R",
+    "10V",
+    "12V"
+  ],
+  "tilesNeededRaw": "2R, 4R, 7R, 8R, 10V & 12V.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue",
+    "Angry Neighbors"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a26/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 3: Rue Morgue, Angry Neighbors.",
+  "tiles": [
+    {
+      "tileName": "classic-angry-neighbors-10V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.988,
+      "margin": 0.669,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-rue-morgue-2R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.843,
+      "margin": 0.554,
+      "confidence": 0.843
+    },
+    {
+      "tileName": "classic-rue-morgue-4R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.915,
+      "margin": 0.655,
+      "confidence": 0.915
+    },
+    {
+      "tileName": "classic-rue-morgue-8R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.879,
+      "margin": 0.529,
+      "confidence": 0.879
+    },
+    {
+      "tileName": "classic-rue-morgue-7R",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.916,
+      "margin": 0.542,
+      "confidence": 0.916
+    },
+    {
+      "tileName": "classic-angry-neighbors-12V",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.987,
+      "margin": 0.689,
+      "confidence": 0.987
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    28.3,
+    252.0,
+    350.6,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.922,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

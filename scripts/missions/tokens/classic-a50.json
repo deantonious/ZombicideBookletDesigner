@@ -1,0 +1,200 @@
+[
+ {
+  "tokenName": "classic-prison-outbreak-Car-Muscle-Car",
+  "x": 322.9,
+  "y": 13.4,
+  "rotation": 0,
+  "score": 0.72,
+  "board": 0,
+  "kind": "car",
+  "sizeFrac": 0.4,
+  "scale": 0.205
+ },
+ {
+  "tokenName": "classic-base-Car-Pimpmobile",
+  "x": 196.2,
+  "y": 65.9,
+  "rotation": 270,
+  "score": 0.876,
+  "board": 0,
+  "kind": "car",
+  "sizeFrac": 0.4,
+  "scale": 0.205
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Car-Taxi",
+  "x": 124.5,
+  "y": 193.9,
+  "rotation": 270,
+  "score": 0.888,
+  "board": 0,
+  "kind": "car",
+  "sizeFrac": 0.4,
+  "scale": 0.205
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Car-Hippiemobile",
+  "x": 329.3,
+  "y": 243.2,
+  "rotation": 180,
+  "score": 0.665,
+  "board": 0,
+  "kind": "car",
+  "sizeFrac": 0.4,
+  "scale": 0.205
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 285.9,
+  "y": 65.6,
+  "rotation": 90,
+  "score": 0.862,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 163.0,
+  "y": 192.3,
+  "rotation": 270,
+  "score": 0.954,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 205.9,
+  "y": 192.3,
+  "rotation": 270,
+  "score": 0.933,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 296.8,
+  "y": 192.3,
+  "rotation": 270,
+  "score": 0.953,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 339.7,
+  "y": 205.4,
+  "rotation": 270,
+  "score": 0.953,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Exit",
+  "x": 19.5,
+  "y": 65.3,
+  "rotation": 90,
+  "score": 0.835,
+  "board": 0,
+  "kind": "exit",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Objective-Green",
+  "x": 322.9,
+  "y": 13.4,
+  "rotation": 0,
+  "score": 0.763,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 176.5,
+  "y": 57.4,
+  "rotation": 0,
+  "score": 0.826,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Objective-Yellow",
+  "x": 329.9,
+  "y": 244.2,
+  "rotation": 0,
+  "score": 0.919,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 124.8,
+  "y": 6.7,
+  "rotation": 0,
+  "score": 0.786,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Spawn-Point-Yellow",
+  "x": 259.8,
+  "y": 7.0,
+  "rotation": 0,
+  "score": 0.736,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-prison-outbreak-Spawn-Point-Green",
+  "x": 377.9,
+  "y": 128.6,
+  "rotation": 90,
+  "score": 0.748,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 196.2,
+  "y": 249.9,
+  "rotation": 180,
+  "score": 0.802,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 71.5,
+  "y": 198.1,
+  "rotation": 0,
+  "score": 0.914,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.152,
+  "scale": 0.128
+ }
+]

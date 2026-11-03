@@ -1,0 +1,99 @@
+{
+ "replace": [
+  {
+   "from": {
+    "tokenName": "classic-prison-outbreak-Door-Violet",
+    "x": 187.8,
+    "y": 76.6
+   },
+   "to": {
+    "tokenName": "classic-prison-outbreak-Prison-Main-Entry-Door-Violet"
+   }
+  }
+ ],
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 266.5,
+   "y": 86.1,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 290.9,
+   "y": 86.1,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 315.6,
+   "y": 86.1,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 343.9,
+   "y": 86.1,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 367.9,
+   "y": 86.1,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 348,
+   "y": 170,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 366.5,
+   "y": 170,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 295.6,
+   "y": 218.2,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 295.6,
+   "y": 242.6,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Door-White",
+   "x": 66.9,
+   "y": 174.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Door-Violet",
+   "x": 66.9,
+   "y": 204.8,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Rotating-Security-Gate-Front",
+   "x": 192,
+   "y": 189,
+   "rotation": 0,
+   "scale": 0.145
+  }
+ ],
+ "note": "Violet main entry door (was small violet door); added 9 cell doors, white + violet doors left, rotating gate (cannot rotate)."
+}

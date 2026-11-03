@@ -1,0 +1,18 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Door-Violet",
+   "x": 235.6,
+   "y": 121,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+   "x": 82.6,
+   "y": 125,
+   "rotation": 90,
+   "scale": 0.36
+  }
+ ],
+ "note": "Added missed violet door and the long mall double door beside the car lot."
+}

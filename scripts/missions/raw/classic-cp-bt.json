@@ -1,0 +1,282 @@
+{
+  "id": "classic-cp-bt",
+  "source": "classic",
+  "code": "BT",
+  "title": "Boomtown",
+  "difficultyLabel": "Special",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Beaumont used to be a nice city whose main activity was a huge game factory. Half the town, if not more, used to work there. And they oftten called for backups in nearby suburbs for the Christmas shipping. The whole Beaumont was throbbing with the pulse of its twin tidal waves: the first in the morning, when employees checked in, and then in the evening, when they came back home. The city attracted lots of people and thus was very crowded. Now, this happy workforce has turned into a zombie legion. This is a real problem, because Beaumont’s zombies kept their “tidal wave” habit, but for hunting. When a pack of them encounters resistance, you can be sure the swarm moves for the kill in the next hours. They already attacked us several times in nearby towns and now represent a serious threat to our turf. After a hot debate, we decided Beaumont would take too much effort to redeem, and had to be erased from the surface of the Earth. We’ll collect every flammable substance in the nearby towns, each and every available explosive device, and turn Beaumont into... Boomtown.\nJosh made conctact with several people who faced an unusual zombie invasion two days ago. They spotted a whole zombie column coming their way and would need some help to get out. The thing is, zombie reinforcements will be here by the time we make our way, and will probably attract local zombies as well. We have to get everyone out, or the entire Boomtown will be upon us.",
+  "objectives": [
+    "Take all the explosives packages (the Objectives). They take some place in your pockets, so only keep your best equipment.",
+    "Escape the scene with the explosives. Any Survivor may escape through the Exit Zone at the end of his turn, as long as there are no Zombies. Rush hour! The Exit Zone leads to an escape tunnel. Reach the Exit Zone with all Survivors. Any Survivor may escape through the Exit Zone at the end of his turn, as long as there are no Zombies. Scout the area for explosive stuff and come back before it’s too late. Objective tokens stand for dangerous material easily turned into explosives. Here’s the plan:",
+    "Grab all what can burn or explode (the Objectives) and drop them on the Exit Zone.",
+    "Reach the Exit Zone with all Survivors. Any Survivor may escape through the Exit Zone at the end of his turn, as long as there are no Zombies. We’re almost done with the explosives, although I wouldn’t mind having some more. The next step is getting a car fast enough to drive us to Boomtown as soon as possible, and strong enough to sustain heavy zombie damage. We need a muscle car. These babies are now quite rare and consume lots and lots of gasoline, a scarce resource nowadays. Wanda knows where we could find a muscle car, in a big family business a friend of hers used to run. I bet we’re not the first ones to try to get this car. I expect some bad company. Ah. I could grab some batteries, too. And components for my favorite combined weapon: a sandwich. Get a car strong enough to go to Boomtown. Take at least 2 Objectives, then reach the Exit Zone with all Survivors and the car. Any Survivor may escape through the Exit Zone at the end of his turn, as long as there are no Zombies. SPECIAL: Gasoline Equipment cards in escapees’ inventories count as Objectives to fulfill the Mission. “WELCOME TO BEAUMONT”, said the board at the entrance of this zombie town. Everything was eerily silent for a place reputedly overcrowded with infected. For a moment, we believed every last one of them was now walking to our own territory. We were heading for downtown after planting some explosives, then understood our mistake. They are roaming in the sewers! Now, zombies are erupting from below, almost everywhere, like undead out of their concrete graves. We may turn this to our advantage: if we make enough noise, we could lure the entire horde to the area we already packed with explosives. It will be tight. Destroy cars to clear the path. Follow these steps:",
+    "Each sewer Spawn Zone can be neutralized if you destroy a pimpmobile above it. Neutralize all four Spawn Zones using the pimpmobiles.",
+    "Find the key to the Exit and escape the scene. Any Survivor may escape through the Exit Zone at the end of his turn, as long as there are no Zombies. Turn Beaumont into Boomtown. Follow these steps:",
+    "Tune all detonators. Take all Objectives, in any order you want.",
+    "Back to safety! Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through the Exit Zone at the end of his turn, as long as there are no Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Bystanders.",
+      "description": "Each"
+    },
+    {
+      "title": "Shadow of the beast.",
+      "description": "Zombie cards don’t spawn Abominations. Spawn Fatties with their two Walker escorts instead."
+    },
+    {
+      "title": "Explosive packages (with a surprise).",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. They mark the place where Doug’s explosives are stored. Each of them takes a slot in inventory, and has to be carried away through the Exit Zone. Put the blue-sided Objective randomly among them, face down. When the latter is revealed, replace it with an Abomination."
+    },
+    {
+      "title": "You can’t use cars.",
+      "description": ""
+    },
+    {
+      "title": "Pimpmobile wreckage.",
+      "description": "The pimpmobile can be searched only once. It contains either the Evil Twins or Ma’s Shotgun (draw randomly)."
+    },
+    {
+      "title": "Police car wreckage.",
+      "description": "You can search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "A suitable projectile.",
+      "description": "The police car sitting in the garage can’t be searched. It has been (badly) altered to use an unstable fuel, and has serious leakage issues. It can be driven out if both the garage doors are opened. It can also be specifically targeted at by a Ranged attack (ignore the Priority Targeting Rules). On a succesful hit, the car explodes with a Molotov effect. Remove the car token, and any Spawn Zone token in its Zone. Another Boomtown zombie squad is coming right in front of us. We have to escape before getting cornered, it’s a matter of minutes. Fortunately, Josh knows the block and its former inhabitatns. A family he hanged with used to customize its member’s cars and weapons. If we act fast and smart, we could find cool stuff as well as a way to get out."
+    },
+    {
+      "title": "Cool stuff.",
+      "description": "If you are bold enough to take it, each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Doors, keys and an alarm.",
+      "description": "Put the blue and green Objectives randomly among the Objectives, face down. The blue and green doors cannot be opened until the corresponding Objectives have been found. The blue Spawn Zone activates when the blue Objective is taken."
+    },
+    {
+      "title": "Collector weapons!",
+      "description": "Finding the double-faced red Objective either grants the Evil Twins or Ma’s Shotgun (draw randomly)."
+    },
+    {
+      "title": "You can use cars.",
+      "description": "As potent as they are, Doug’s explosives won’t be enough to blast an entire sombie army. We’ll use them as igniters to engulf Boomtown in a giant pyre. The thing is, we need some “fuel” to spread the destruction for maximum effect: chemicals, gasoline, domestic stuff mixed into low-tech explosives, etc. Ned’s help will be invaluable here. That’s not our only problem. Another zombie wave is hitting the place we want to explore. The people we rescued before could provide a barrage fire while we search the area for suitable material, but they are so weak and hungry that we need to feed them first. We must hurry, though, they won’t hold for long."
+    },
+    {
+      "title": "A dangerous mix.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it for the first time. Each of them occupies a slot in Inventory and can be carried around like an Equipment card. It can be dropped on the Zone the Survivor stands in (free Action), and taken back again afterwards."
+    },
+    {
+      "title": "Time is running out.",
+      "description": "Put aside 10 Skill counters standing for time counters for the incoming invasion. - Each time Zombies get an extra activation (by Zombie cards or lack of Zombies), discard a Skill counter. The swarm is closing in. - Discard any Canned Food, Rice or Water card to put back a time counter (max: 10 counters). Feeding your support team’s bought you some time. The game is lost if the last time counter is discarded."
+    },
+    {
+      "title": "Closed doors.",
+      "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "You can use cars.",
+      "description": ""
+    },
+    {
+      "title": "Police car.",
+      "description": "You can search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Batteries or sandwich com ponents, not to be mixed up.",
+      "description": "Each Objective gives 5 experience points to the survivor who takes it."
+    },
+    {
+      "title": "Closed doors.",
+      "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "I’d better spare the gas for the car.",
+      "description": "Gasoline Equipment cards count as Objectives to fulfill"
+    },
+    {
+      "title": "Red Zones.",
+      "description": "Several Zones are marked as Red on the map. Read the Red Danger Level line when you use Zombie cards to spawn Zombies in these Zones, independently of the current Danger Level."
+    },
+    {
+      "title": "The garage.",
+      "description": "The twin colored doors on tile 3B stand for the garage’s great door. They can only be opened from the inside. The car can go in and out of the garage if both doors are opened. It can’t go into other building Zones."
+    },
+    {
+      "title": "You can use the car.",
+      "description": ""
+    },
+    {
+      "title": "Pimpmobile.",
+      "description": "The pimpmobile can be searched only once. It contains either the Evil Twins or Ma’s Shotgun (draw randomly)."
+    },
+    {
+      "title": "It’s not the green key, but it can help.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. They are revealed when a Zombie spawn is resolved in their Zone."
+    },
+    {
+      "title": "Pleased to meet you, Mr. A!",
+      "description": "Put the blue Objective randomly among the Objectives, face down. When it is revealed, place an Abomination in its Zone."
+    },
+    {
+      "title": "The green door.",
+      "description": "Put the green Objective randomly among the Objectives, face down. The green door cannot be opened until it has been taken."
+    },
+    {
+      "title": "Closed doors.",
+      "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "Danger Zones.",
+      "description": "Several Zones are marked with colors (yellow, orange and red) on the map. Read the corresponding Danger Level line when you use Zombie cards to spawn Zombies in these Zones, independently of the current Danger Level."
+    },
+    {
+      "title": "You can use cars.",
+      "description": ""
+    },
+    {
+      "title": "Aim at the tank!",
+      "description": "You can shoot a pimpmobile if it stands in a Spawn Zone without any Actor. If the Ranged attack is a success, the pimpmobile explodes. Remove the Spawn Zone token, and put the pimpmobile token as to block the Street Zone. The Zone the pimpmobile exploded in cannot be used until the end of the Mission, and blocks lines of sight. Use all four pimpmobiles to destroy the four Spawn Zones! TIP: If you own Toxic City Mall, you can replace destroyed cars with small fiery rubble tokens."
+    },
+    {
+      "title": "Pimpmobile.",
+      "description": "Each pimpmobile can be searched only once. It contains either the Evil Twins or Ma’s Shotgun (draw randomly). If both weapons have already been drawn, it can’t be searched."
+    },
+    {
+      "title": "Tic, tac, tic, tac...",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. We made it. Beaumont’s zombies are on our heels and coming from all blocks to get us. Luckily, we planted many explosives here, along with gasoline and flammable chemicals. All we have to do now is tune the detonators and escape before the city undergoes an extrime architectural makeover. Wait a minute. That means getting around the block to handle sensitive explosives while the battle rages all around. Then going back against the zombie flow. Ah ah, nothing too fancy. I’ll sure enjoy my canned doggy food tonight. Hey, I’ll even heat it up in Boomtown’s pyre. Yummy!"
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "2C",
+    "5B",
+    "5C",
+    "5D",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 2C, 5B, 5C, 5D, 5E & 7B.",
+  "credits": [
+    "Edge Entertainment"
+  ],
+  "isCampaign": true,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-cp-bt/mission.pdf",
+  "pages": 8,
+  "warnings": [],
+  "objectivesPreamble": "Bring them back alive. Any Bystander (see Special rules) or Survivor may escape through the Exit Zone at the end of his turn, as long as there are no Zombies. You win the game when at least one Survivor per player and at least 6 Bystanders have been evacuated. gives 5 experience points to the Survivor who takes it. It also stands for a Bystander. - Count it as a Survivor at all times. It is eliminated by the first Wound it endures. - Don’t remove the Objective token from the board once taken. It is attached to the Survivor who rescued him. Bystanders can’t do anything but Moving along with his rescuer and escape through the Exit Zone. - If its rescuer is eliminated, all his Bystanders are lost as well (even if he comes back as a Zombivor). TIP: Feel free to replace Objective tokens with Survivor miniatures if you own enough of them! • Closed doors. Some building Zones are isolated by doors. They are considered as separate buildings for Zombie spawning purpose only. • You can’t use cars. • Pimpmobile. The pimpmobile can be searched only once. It contains either the Evil Twins or Ma’s Shotgun (draw randomly). • Police car. You can search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search. Doug is a man of secrets. After we decided to gather lots of explosives, he told us about the caches he settled in a remote corner of the suburbs, waiting for the right moment to use them. There is a catch, however: it’s been some time since he made his way back here to check if everything was OK. Yep, the last time he did, an Abomination was roaming around. Follow these steps to win the game:",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.995,
+      "margin": 0.148,
+      "confidence": 0.995
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.97,
+      "margin": 0.226,
+      "confidence": 0.97
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.996,
+      "margin": 0.12,
+      "confidence": 0.996
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.816,
+      "margin": 0.449,
+      "confidence": 0.816
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.977,
+      "margin": 0.257,
+      "confidence": 0.977
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.972,
+      "margin": 0.077,
+      "confidence": 0.972
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.993,
+      "margin": 0.448,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.965,
+      "margin": 0.154,
+      "confidence": 0.965
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.986,
+      "margin": 0.359,
+      "confidence": 0.986
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    178.3,
+    384.0,
+    525.9,
+    732.0
+  ],
+  "mapPage": 7,
+  "mapDetection": {
+    "meanScore": 0.963,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "replace": [
+    { "from": { "tokenName": "classic-base-Spawn-Point-Red", "x": 63.7, "y": 65.9 }, "to": { "tokenName": "classic-extras-Spawn-Token-Pink-1", "rotation": 270, "scale": 0.178 } }
+  ],
+  "note": "The Spawn Zone in the hole at the top left is pink on the page (detected as red)."
+}

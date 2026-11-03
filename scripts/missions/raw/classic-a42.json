@@ -1,0 +1,150 @@
+{
+  "id": "classic-a42",
+  "source": "classic",
+  "code": "A42",
+  "title": "A Strange Call",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "You heard rumors of a convenience store that, by some miracle, is still intact. You managed to reach it silently, avoiding some zombies lurking around. A few seconds after you stepped in, you hear a sound you never guessed you would hear again. A phone was ringing. The surprise was replaced by your survival instinct kicking in. You rushed to answer the phone quickly or the noise would attract unwanted visitors. The call was not very clear but through the garbled static you could hear a male voice: “ ... I’m Bob... at the Power Stat... everything... the transformer will blow up... die... everyone... trapped... ” You hung up, not saying a word. You know the location of the Power Station, but it is such a large area. So... where is Bob?",
+  "objectives": [
+    "Find Bob! Take the Objectives until you fi nd the Green one.",
+    "Rescue Bob! Bob is weak and needs food! (See Special Rule “Rescuing Bob”).",
+    "Shut down the system. Bring Bob to the transformer to shut it down. The transformer is represented by the Blue Objective.",
+    "Exit. Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup.",
+      "description": "- Place the Green Objective randomly among the Red Objectives, facedown. - Place the Blue Objective in the designated Zone. The Blue Objective represents the transformer. It cannot be taken."
+    },
+    {
+      "title": "Looking for Bob.",
+      "description": "Each Objective gives 5 Adrenaline Points to the Survivor who takes it. Be careful, the Green one cannot be taken when it’s found (see below “Rescuing Bob.”)."
+    },
+    {
+      "title": "Tools, not Bob.",
+      "description": "When a Red Objective is found, place the token on the Survivor’s Dashboard. It doesn’t take an inventory slot and can be traded like an Equipment card."
+    },
+    {
+      "title": "",
+      "description": "Rescuing Bob. The Survivor revealing the Green Objective found Bob. Unfortunately, he is too weak to be moved. Set the Objective back in the Zone where it has been found with its Green side up. To take the Green Objective, a Survivor must fi rst discard a food card (Canned Food, Rice, or Water) in Bob’s Zone. Then, place the Green Objective token on the Survivor’s Dashboard (no additional XP is gained). It doesn’t take an inventory slot and can be traded like an Equipment card."
+    },
+    {
+      "title": "Shutting down the transformer.",
+      "description": "To shut down the transformer, the Survivor escorting Bob (carrying the Green Objective) must be in the Zone containing the Blue Objective without any Zombies. The Survivor spends 1 Action and rolls a die: on a 5+, the transformer is shut down. On any other result, the transformer explodes (see below “The Explosion!”). Add 1 to the dice result for each Tools (Red Objective) all the Survivors possess. In either case, the transformer is off-line and the Survivors have to exit the map."
+    },
+    {
+      "title": "The explosion!",
+      "description": "If the Survivors fail the roll to shut down the transformer, it explodes during the next End Phase. All Actors in the Generator Zone (the Blue Objective’s Zone) are immediately killed."
+    },
+    {
+      "title": "Campaign.",
+      "description": "If the Mission ends in a success, Survivors can keep 1 Equipment card of their choice for the next Mission."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "2C",
+    "4E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 2C, 4E & 7B.",
+  "credits": [
+    "Marcelo 'Groo'"
+  ],
+  "isCampaign": true,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a42/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "untitledRules": 1,
+  "materialNeeded": "Zombicide: Season 1.",
+  "objectivesPreamble": "Accomplish the Objectives in this order to win the game:",
+  "tiles": [
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.948,
+      "margin": 0.362,
+      "confidence": 0.948
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.966,
+      "margin": 0.126,
+      "confidence": 0.966
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.985,
+      "margin": 0.605,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.972,
+      "margin": 0.38,
+      "confidence": 0.972
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.881,
+      "margin": 0.459,
+      "confidence": 0.881
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.966,
+      "margin": 0.161,
+      "confidence": 0.966
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    84.7,
+    402.8,
+    584.2,
+    735.6
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.953,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

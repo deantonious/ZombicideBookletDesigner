@@ -1,0 +1,108 @@
+{
+  "id": "classic-c07",
+  "source": "classic",
+  "code": "C7",
+  "title": "300",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We have been cornered in a big house. The four doors are destroyed. Zombies keep on coming. We can't flee. Let's take our weapons and prepare for a real... ZOMBICIDE!\nSimple as it seems, this Mission is perfect to introduce new players to core game mechanics in a fun yet tactical way. You could even invite Santa to play it!",
+  "objectives": [
+    "The Survivors have to kill 300 Zombies. Add together the experience points on Survivors' Identity Cards to track the body count. If a Survivor dies, his experience points still count towards this total."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Abomination counts as 5 Zombies.",
+      "description": "Killing an Abomination add 5 to the body count rather than just one."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "1B",
+    "2C",
+    "2B"
+  ],
+  "credits": [
+    "Rafael Roca"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c07/mission.pdf",
+  "pages": 2,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    530,
+    1040,
+    1290,
+    1800
+  ],
+  "tiles": [
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.989,
+      "margin": 0.348,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.99,
+      "margin": 0.327,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.989,
+      "margin": 0.082,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.989,
+      "margin": 0.138,
+      "confidence": 0.989
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    530,
+    1040,
+    1290,
+    1800
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.989,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

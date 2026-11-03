@@ -1,0 +1,301 @@
+{
+  "id": "classic-c36",
+  "source": "classic",
+  "code": "C36",
+  "title": "Zombie Musical",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "intro": "Let’s look at this mission like a musical, all right? Because killing zombies over and over could drive us nuts if we are not careful. We need to figure out new ways of looking at what we are doing. Or maybe we’ve already gone insane, and this is how it shows.",
+  "objectives": [
+    "Overture: the storage key. There is a white “X” where it’s located. Take the white Objective.",
+    "First Opus (pianissimo): get the Ultrared stuff. Take all Ultrared weapons.",
+    "Second Opus (fortissimo): use the Ultrared stuff. Reach the Red Danger Level with all Survivors.",
+    "The Grand Finale! Reach the Exit Zone with all remaining Survivors. At least one of them must be driving the taxi. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "You have found an entrance ticket.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "A zombie spectator is already seated in his special box.",
+      "description": "When setting up the game, put a Toxic Abomination in the indicated Zone."
+    },
+    {
+      "title": "Stage setting.",
+      "description": "Place all Ultrared weapons in the indicated Zone. When a Survivor Searches the Zone, he receives the Ultrared weapon of his choice from among those remaining and 5 experience points. Please note the left building on tile 18P has no door and cannot be entered. This is intentional."
+    },
+    {
+      "title": "First Opus (pianissimo).",
+      "description": "Taking the white Objective opens all white cell doors. Once this Objective has been taken, the white door leading to the Ultrared weapons can be opened, and the white Spawn Zone activates."
+    },
+    {
+      "title": "The Grand Finale (Taxi-ssimo).",
+      "description": "Once the blue Objective has been taken, both blue doors can be opened, and the blue Spawn Zone activates. The taxi can be driven out if both garage doors are opened."
+    },
+    {
+      "title": "You can use cars.",
+      "description": ""
+    },
+    {
+      "title": "Things forgotten in a Taxi.",
+      "description": "You can Search taxis more than once. They are Searched just like a building Zone but Flashlight cards have no effect. The Aaahh! card triggers the appearance of a Walker as usual."
+    }
+  ],
+  "tilesNeeded": [
+    "1M",
+    "1P",
+    "2B",
+    "2M",
+    "3B",
+    "4M",
+    "5E",
+    "6C",
+    "6M",
+    "8P",
+    "9P"
+  ],
+  "tilesNeededRaw": "1M, 1P, 2B, 2M, 3B, 4M, 5E, 6C, 6M, 8P, 9P",
+  "credits": [
+    "Hervé Fortin"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c36/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1, Toxic City Mall, Season 2:",
+  "objectivesPreamble": "Here is the music. I mean, the plan.",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      69,
+      888,
+      1292,
+      1804
+    ],
+    "grid": [
+      4,
+      3
+    ],
+    "cells": [
+      [
+        "9P",
+        0,
+        0
+      ],
+      [
+        "1M",
+        1,
+        0
+      ],
+      [
+        "4M",
+        2,
+        0
+      ],
+      [
+        "6M",
+        3,
+        0
+      ],
+      [
+        "18P",
+        0,
+        1
+      ],
+      [
+        "6C",
+        1,
+        1
+      ],
+      [
+        "5E",
+        2,
+        1
+      ],
+      [
+        "2M",
+        3,
+        1
+      ],
+      [
+        "8P",
+        0,
+        2
+      ],
+      [
+        "1P",
+        1,
+        2
+      ],
+      [
+        "2B",
+        2,
+        2
+      ],
+      [
+        "3B",
+        3,
+        2
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-9P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.964,
+      "margin": 0.599,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-1M",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.96,
+      "margin": 0.57,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-4M",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.986,
+      "margin": 0.639,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-6M",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.992,
+      "margin": 0.685,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-18P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.988,
+      "margin": 0.478,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.975,
+      "margin": 0.514,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.953,
+      "margin": 0.575,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-2M",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.984,
+      "margin": 0.579,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.955,
+      "margin": 0.599,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-1P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.987,
+      "margin": 0.475,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.955,
+      "margin": 0.557,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 3,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.925,
+      "margin": 0.607,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    4,
+    3
+  ],
+  "mapRect": [
+    28.2,
+    362.3,
+    527.1,
+    736.0
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.969,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

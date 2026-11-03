@@ -1,0 +1,196 @@
+{
+  "id": "classic-a43",
+  "source": "classic",
+  "code": "A43",
+  "title": "A Survivor Of His World",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Weakened by his wounds, Bob asked you for a favour which you agreed to in the heat of the moment. You need to rescue his daughter and wife.\nThey're trapped inside one of the buildings nearby. There is a catch, however. The transformer being inactive means the whole region is drowned in darkness. A fitting setting for a rescue, don’t you think?",
+  "objectives": [
+    "Find Bob’s family. Find the Green and the Blue Objectives. They represent his daughter and wife, respectively. Red Objectives spread through the buildings represent useful tools (see Special Rules).",
+    "Family fi rst! Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup.",
+      "description": "- Place the Blue and the Green Objectives randomly among the Red Objectives, facedown. - Distribute any Equipment kept from the previous Mission (A Strange Call) to their respective owners. - Survivors having played the previous Mission start with 5 XP."
+    },
+    {
+      "title": "The night is dark and full of terrors.",
+      "description": "It is early night and without the transformer, it is hard for Survivors to see. All Ranged Attack have a -1 max Range penalty (to a minimum of 0). Survivors with an equipped Flashlight ignore this penalty."
+    },
+    {
+      "title": "Look what I found!",
+      "description": "Each Objective gives 5 Experience Points to the Survivor who takes it."
+    },
+    {
+      "title": "Not your wife.",
+      "description": "Each Red Objective gives the Survivor a Flashlight. Take one from the Equipment deck (if any are available), then shuffl e the deck. If they found a Flashlight this way, the Survivor can reorganize their inventory for free."
+    },
+    {
+      "title": "Where is my family?",
+      "description": "The Blue and the Green Objectives are Bob’s wife and daughter. Once they have been found, you can escape!"
+    },
+    {
+      "title": "Campaign.",
+      "description": "If the Mission ends in a success, each Survivor can keep 1 Equipment card of their choice for the next Mission."
+    }
+  ],
+  "tilesNeeded": [
+    "2B",
+    "2C",
+    "5B",
+    "5D",
+    "5E",
+    "5F"
+  ],
+  "tilesNeededRaw": "2B, 2C, 5B, 5D, 5E, & 5F.",
+  "credits": [
+    "Marcelo 'Groo'"
+  ],
+  "isCampaign": true,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a43/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide: Season 1.",
+  "objectivesPreamble": "Accomplish the Objectives in this order to win the game:",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      70,
+      1192,
+      983,
+      1800
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "cells": [
+      [
+        "2B",
+        0,
+        0
+      ],
+      [
+        "5B",
+        1,
+        0
+      ],
+      [
+        "2C",
+        2,
+        0
+      ],
+      [
+        "5F",
+        0,
+        1
+      ],
+      [
+        "5D",
+        1,
+        1
+      ],
+      [
+        "5E",
+        2,
+        1
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.968,
+      "margin": 0.118,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.981,
+      "margin": 0.25,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.971,
+      "margin": 0.17,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-5F",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.947,
+      "margin": 0.256,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.953,
+      "margin": 0.267,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.924,
+      "margin": 0.204,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    28.6,
+    486.3,
+    401.1,
+    734.4
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.957,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

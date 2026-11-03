@@ -40,8 +40,6 @@
     "edition": "Edición del Juego",
     "ribbonTitle": "Título de la Cinta",
     "ribbonEdition": "Edición de la Cinta",
-    "ribbonAlternate": "Alternar lados de la cinta",
-    "ribbonAlternateTooltip": "Pone la cinta a la derecha en las páginas impares y a la izquierda en las pares, como en un libro impreso",
     "pageSize": "Tamaño de Página"
   },
   "cover": {
@@ -113,6 +111,7 @@
     "deleteSelected": "Eliminar Selección"
   },
   "missionPage": {
+    "continued": "{name} (continuación)",
     "survivor": "Superviviente",
     "survivors": "Supervivientes",
     "minutes": "minutos",
@@ -156,7 +155,12 @@
     "materialsGrouping": "Agrupación de Material Necesario",
     "materialsGroupingExpansion": "Por juego y expansión",
     "materialsGroupingGame": "Solo por juego",
-    "sectorGridDivisions": "Cuadrícula de pintura de sectores (celdas por lado de loseta)"
+    "sectorGridDivisions": "Cuadrícula de pintura de sectores (celdas por lado de loseta)",
+    "ribbonSide": "Posición de la cinta lateral",
+    "ribbonSideAlternate": "Alternar (como un libro impreso)",
+    "ribbonSideRight": "Derecha",
+    "ribbonSideLeft": "Izquierda",
+    "ribbonSideTooltip": "Dónde está la cinta amarilla vertical en cada página de esta campaña"
   },
   "maps": {
     "tabsLabel": "Mapas de la misión",
@@ -592,7 +596,7 @@
     },
     "collection": {
       "expansions": "Tus expansiones",
-      "expansionsHelp": "Marca las que tienes. Solo se usan misiones y losetas de estas.",
+      "expansionsHelp": "Marca las cajas que tienes y mezcla expansiones de distintos juegos base. Los mapas aleatorios solo usan losetas con datos del generador (2.ª edición); las misiones del catálogo necesitan tener marcadas todas sus cajas.",
       "presetCore": "Solo caja base",
       "presetAll": "Todo",
       "counts": "{missions} misiones de la biblioteca jugables · {tiles} losetas utilizables en mapas aleatorios",
@@ -653,7 +657,8 @@
       "kvm": "Misiones de fans Kvm",
       "kvmgn": "Noches de juego Kvm",
       "dd": "DD",
-      "udo": "Salón de la Fama de Udo (adaptadas)"
+      "udo": "Salón de la Fama de Udo (adaptadas)",
+      "classic": "Misiones fan de Classic (1.ª edición)"
     },
     "map": {
       "title": "Opciones del mapa aleatorio",

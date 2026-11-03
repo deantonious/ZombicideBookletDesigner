@@ -415,7 +415,17 @@ export function composeProceduralMissionDetailed(opts: ComposeOptions): { missio
     const caps: RuleCaps = { special: !safe && !!opts.specialTokens, pariz: hasPariz, abominations: !safe && !!opts.abominations, extraMaps: splitTiles.length > 0 };
     const obj = pickObjectives(opts, plan, r.fork('objectives'), tiles.length);
     const rules = pickRules(opts, plan, obj.tags, r.fork('rules'), caps);
-    const report = placeTokensDetailed(tiles, plan, r.fork('tokens'));
+    let report = placeTokensDetailed(tiles, plan, r.fork('tokens'));
+    // Few street mouths: when the Exit / Starting Spawn / start zone did not fit, retry dropping a coloured spawn first
+    // (as splitMaps does for the extra maps) instead of discarding the whole attempt. Only taken on such a shortfall.
+    for (let k = 1; k < 6 && report.shortfalls.some((x) => x === 'start zone' || x === 'starting spawn' || x === 'exit'); k++) {
+      const retry = placeTokensDetailed(tiles, { ...plan, spawns: Math.max(1, plan.spawns - Math.floor(k / 2)) }, r.fork(`tokens-retry-${k}`));
+      if (!retry.shortfalls.some((x) => x === 'start zone' || x === 'starting spawn' || x === 'exit')) {
+        report = retry;
+        plan.spawns = Math.max(1, plan.spawns - Math.floor(k / 2));
+        break;
+      }
+    }
     const valid = !report.shortfalls.some((x) => REQUIRED_SHORTFALLS.includes(x) && (x !== 'doors' || plan.doors));
     const names = report.tokens.map((t) => t.tokenName);
     const count = (re: RegExp) => names.filter((n) => re.test(n)).length;

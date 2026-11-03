@@ -10,10 +10,10 @@ Requires Python 3 with `PyMuPDF` (`fitz`), `numpy`, `Pillow`, `opencv-python`.
 ## Re-running
 
 ```bash
-D="D:/MEGAsync/Personal/Juegos/Zombicide Compilation"
+R=references/missions   # source PDFs mirrored by scripts/references/build-references.py (see references/README.md)
 
 # 1. text + tile layout + map/page renders  (~2 min; add --no-render to skip PNGs)
-python -I scripts/missions/extract.py "$D/WM" "$D"/Kvm[0-9]*.pdf "$D/DD4_-_A_Shopping_Experience.pdf"
+python -I scripts/missions/extract.py $R/wm/*/mission.pdf $R/kvm/*/mission.pdf $R/dd/dd-04/mission.pdf
 
 # 2. rotation / face detection, written back into raw/*.json  (add --debug for work/<id>/rotation-debug.png)
 python -I scripts/missions/detect-rotation.py --debug [id ...]
@@ -86,6 +86,9 @@ listed in `review.md`), `kvmgn-2a..2c/3a..3f` and `dd-01..03` (rebuilt from `fan
 * `overrides.json` (keyed by id): any `LibraryMission` field (replaces; `null` deletes), `addTags` /
   `removeTags`, `raw` (merged into the raw record before mapping), `textFixes` (`[from, to]` string
   replacements on every text field), `why` (reason, shown in `review.md`).
+* `shortened.json` (keyed by id: `intro`, `objectives`, `specialRules`): hand-condensed texts so a mission fits one booklet page; applied after the clean-up and
+  `overrides.json`, listed in `review.md` ("Shortened texts"); `raw/*.json` stays verbatim. Re-measure page counts with `measure-pages.mjs` (dev server + temporary
+  playwright): see `docs/architecture/mission-generator.md`, "Shortened texts".
 * Text clean-up: lost `ti`/`ft` ligatures (`Edi’on`), U+FFFD, control-character bullets, leaked map
   legend lines, spacing before `!`/`?`, straight -> typographic apostrophes; rule titles lose a single
   trailing period (the app re-adds it at render time).
@@ -131,3 +134,22 @@ Detector v2 additions: car templates (`Car-PoliceCar`, `Car-PimpMobile`), `Noise
 
 See `tokens-vision/README.md`. Tools: `token-grid.py` (overlay), `token-brief.mjs`, `token-check.mjs`, `tile-correlate.py`,
 `extract-wm09-map.py`, `extract-kvm17-floors.py`; `build-library.mjs --geometry`. Overrides added: `tileFixes`, `skipFanmade`.
+
+## Classic (1st edition) missions
+
+`extract-classic.py` (text from `references/missions/classic/**/mission.pdf` + hand transcriptions in `classic-manual.json`) and `classic-map.py` (tile-art
+correlation, `--debug` overlays in `work/classic/`) write `raw/classic-<id>.json`; `npm run missions:build` turns them into source `classic`. Details, the
+physical-tile rule and results: `docs/architecture/mission-generator.md` ("Classic missions").
+
+All 152 Classic missions are map-ready. 29 of them use the hand-verified `verifiedMap` in `classic-manual.json` (map page/rect/grid/cells, optional `boards` for
+separate floors, rotation measured by `classic-map.py`, confidence 1, exempt from the 0.6 floor and the printed-list check; the map can be on any page): see the doc above.
+
+Tokens: `python -I scripts/missions/detect-classic-tokens.py [--debug] [--patch] [--only=car,door] [classic-a09 ...]` template-matches the printed spawns, start /
+exit areas, doors, objectives, cars and the expansion tokens (prison switches / doors, Rue Morgue spawn locators / event triggers, Toxic City Mall barricades / doors)
+with the app's own Classic token art, writes `tokens/classic-<id>.json` and `work/classic/<id>/tokens-debug.png`; `build-library.mjs` reads them like the other
+`tokens/*.json` (names already final, `scale` = printed size). A full run takes ~30 min (10 processes); `--patch` redoes only the cheap edge-sliver / small-start
+pass, `--only=` redoes some kinds. See the "Tokens" part of the Classic section in `docs/architecture/mission-generator.md`.
+
+Hand fixes: `token-fixes/classic-<id>.json` (`add` / `remove` / `replace`, library units 128/tile) are applied by `build-library.mjs` on top of the detected tokens and survive detector
+re-runs (a remove/replace that matches nothing fails the build). Review a mission with `python -I scripts/missions/token-review.py classic-a03` (page map vs app render with the current
+tokens and a labelled grid, `work/token-review/`), edit the fix file, `npm run missions:build`, re-render. Format, units and the Classic token-name list: `token-fixes/README.md`.

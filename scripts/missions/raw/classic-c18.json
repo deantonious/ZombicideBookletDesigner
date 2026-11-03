@@ -1,0 +1,164 @@
+{
+  "id": "classic-c18",
+  "source": "classic",
+  "code": "C18",
+  "title": "Dry Run",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 2,
+    "max": 4
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "All highways are lost highways nowadays. Freedom is the open road, a shotgun, and a can of beans. Our chariot is the next best thing to a tank: an easily repairable, heavy bit of police-issue machinery. It can crush zombies without taking a dent, unlike the shattered plastic and fiberglass wrecks littering the roadside.\nThing is, the last three gas stations were tapped out. We're watching the arrow hovering near E and wondering how much further we could have gone driving plastic and fiberglass. The next gas station is miles down the road, and we won't make it on fumes. Maybe we can siphon some gas from the cars we drove past, at least enough to make it to the next station. That hardware store should have a gas can.\nFunny, you know, I didn't notice the moans until the engine cut out. Let's get a move on!",
+  "objectives": [
+    "Get the cans. The green \"X\" shows where they are.",
+    "Siphon the pimpmobiles. The pimpmobiles stopped here because their drivers were dead or zombified, so their tanks must still contain some fuel.",
+    "Fill your own tank. You'll need a can full of fuel to do this!",
+    "Continue your journey. At least one Survivor must reach the Exit Zone with the police car. The car may escape through this Zone at the end of its driver's turn, as long as the Zone is free of Zombies. An escaped car is removed from the board, with its passengers and their Equipment, upon reaching the empty Exit Zone."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setting up the game.",
+      "description": "Put aside all Glass Bottles cards and all Gasoline cards before the game begins."
+    },
+    {
+      "title": "Where are the cans?",
+      "description": "The green Objective can't be taken, but a Survivor can spend one Action to Search the Zone where it is. He receives 5 experience points and one Glass Bottles card, which represents an empty can. When all the Glass Bottles are taken, ignore this special rule."
+    },
+    {
+      "title": "Here is the fuel!",
+      "description": "A Survivor with a Glass Bottles card in his Inventory can spend one Action to Search the Zone where a pimpmobile stands. He receives a Gasoline card, which represents a can full of fuel. Each pimpmobile can only be searched once this way."
+    },
+    {
+      "title": "Refuelling.",
+      "description": "A Survivor with a Gasoline card in his Inventory can spend one Action in the Zone where the police car stands to fill it, discarding the Gasoline card. Once two Actions have been spent this way, the police car can be driven."
+    },
+    {
+      "title": "Don't waste the fuel!",
+      "description": "You can't create Molotov cocktails in this Mission."
+    },
+    {
+      "title": "We said, don't waste the fuel!",
+      "description": "Pimpmobiles can't be driven."
+    },
+    {
+      "title": "Out of gas.",
+      "description": "The police car can't be driven until its tank has been filled (see \"Refuelling\")."
+    },
+    {
+      "title": "Hey, it's your car!",
+      "description": "Of course, you have already taken anything useful from your car. The police car can't be searched."
+    },
+    {
+      "title": "What's in the trunk?",
+      "description": "Each pimpmobile can be searched only once. It contains either the Evil Twins or Ma's Shotgun (draw randomly)."
+    }
+  ],
+  "tilesNeeded": [
+    "5B",
+    "5C",
+    "5D",
+    "5E",
+    "5F",
+    "6B"
+  ],
+  "credits": [
+    "John Holt"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c18/mission.pdf",
+  "pages": 2,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    993,
+    108,
+    1267,
+    1760
+  ],
+  "objectivesPreamble": "Refuelling on a highway by siphoning from wrecked cars. Never thought you would do something like that, did you?",
+  "tiles": [
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.966,
+      "margin": 0.497,
+      "confidence": 0.966
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.976,
+      "margin": 0.137,
+      "confidence": 0.976
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.929,
+      "margin": 0.176,
+      "confidence": 0.929
+    },
+    {
+      "tileName": "classic-base-5F",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 180,
+      "score": 0.963,
+      "margin": 0.27,
+      "confidence": 0.963
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 0,
+      "gridY": 4,
+      "rotation": 0,
+      "score": 0.961,
+      "margin": 0.194,
+      "confidence": 0.961
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 0,
+      "gridY": 5,
+      "rotation": 180,
+      "score": 0.978,
+      "margin": 0.402,
+      "confidence": 0.978
+    }
+  ],
+  "mapGrid": [
+    1,
+    6
+  ],
+  "mapRect": [
+    993,
+    108,
+    1267,
+    1760
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.962,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

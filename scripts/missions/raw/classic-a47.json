@@ -1,0 +1,131 @@
+{
+  "id": "classic-a47",
+  "source": "classic",
+  "code": "A47",
+  "title": "Christmas Lights",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "It ’s that time of the year again! Sometimes keeping the morale high is more important than food or weapons. So you guys have a plan. How about wiring and lighting up that huge Christmas Tree that was abandoned downtown? It ’ll be dark and dangerous since the whole area is out of power. But it ’s worth the risk!",
+  "objectives": [
+    "Lights On! Take all Red Objectives during the same Players’ Phase.",
+    "Over the hills we go! Reach the Exit with all Survivors. Any Survivor may escape through this Zone at the end of the Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Pitch Black.",
+      "description": "Until all Red Objectives are taken, Ranged weapons’ Accuracy is automatically set to 5+, (Accuracy modifi ers, like the +1 to dice roll: Ranged Skill for example, still apply). Weapons that automatically hit the target Zone, like Molotov Cocktails, ignore this rule."
+    },
+    {
+      "title": "Turn the switches on.",
+      "description": "Each Objective gives 5 Experience Points to the Survivor who takes it. - All Red Objectives must be taken during the same Players’ Phase. - The Blue Objective represents the Christmas Tree and can’t be taken. When all Red Objectives are taken, all the lights and noises from the tree suddenly attract Zombies. Add 3 Noise tokens in the Blue Objective’s Zone. They are not removed during the End Phase."
+    },
+    {
+      "title": "Pimpmobile.",
+      "description": "The Pimpmobile can be Searched only once. It contains either Ma’s Shotgun or the Evil Twins (draw randomly). It cannot be driven."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "2C",
+    "5B",
+    "5E",
+    "6B",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 2C, 5B, 5E, 6B, & 7B.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a47/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide: Season 1.",
+  "objectivesPreamble": "Celebrate the Christmas Spirit! Accomplish the Objectives in this order to win the game:",
+  "tiles": [
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.971,
+      "margin": 0.535,
+      "confidence": 0.971
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.967,
+      "margin": 0.53,
+      "confidence": 0.967
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.928,
+      "margin": 0.293,
+      "confidence": 0.928
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.981,
+      "margin": 0.568,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.974,
+      "margin": 0.239,
+      "confidence": 0.974
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.988,
+      "margin": 0.502,
+      "confidence": 0.988
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    28.3,
+    468.2,
+    401.7,
+    717.0
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.968,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

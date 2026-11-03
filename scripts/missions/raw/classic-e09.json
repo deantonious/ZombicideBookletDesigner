@@ -1,0 +1,123 @@
+{
+  "id": "classic-e09",
+  "source": "classic",
+  "code": "E9",
+  "title": "Vet's Day",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 30,
+  "durationMax": 30,
+  "materials": [
+    "Zombicide",
+    "Additional Sets"
+  ],
+  "intro": "Translation by Marc Raps\nFinding medicines is becoming more and more complicated. It would be a shame to escape the zombies only to die of an infection. Gathering antibiotics is becoming vital. We’ve spotted a small veterinary unit. We’re going for a walk. If the medicine works for a dog, there’s no reason it won’t work for us. Who wants some extra sugar?",
+  "objectives": [
+    "It’s OK, I’ve got it! Find the key to the veterinary unit: take the blue Objective.",
+    "Is there anyone here? Enter the veterinary unit: open the blue door.",
+    "Pooch medicine. Find the antibiotics: take the red Objective.",
+    "Leg it, and fast! Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Just what I was looking for!",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Wow, there’s a grid.",
+      "description": "The blue door cannot be opened until the blue Objective has been taken."
+    },
+    {
+      "title": "Silent alarm.",
+      "description": "Dogs have fine hearing: they hear things you don’t. Taking the blue Objective activates the blue Spawn Zone."
+    },
+    {
+      "title": "Bad dog!",
+      "description": "During Setup, create a separate deck with the Zombie Dog cards. Use this deck when spawning Zombies on the blue Spawn Zone."
+    },
+    {
+      "title": "Problems with PETA.",
+      "description": "Burn the dog kennels! You can destroy the blue Spawn Zone by spending an Action in the Zone and discarding a Gasoline card, as long as there are no Zombies in it."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "5B",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1C, 5B, 5E & 7B.",
+  "credits": [
+    "Edge Entertainment"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Additional Sets"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-e09/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1, Zombie Dogz.",
+  "objectivesPreamble": "If we do as we said, we should be fine.",
+  "tiles": [
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.976,
+      "margin": 0.087,
+      "confidence": 0.976
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.964,
+      "margin": 0.185,
+      "confidence": 0.964
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.964,
+      "margin": 0.571,
+      "confidence": 0.964
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.943,
+      "margin": 0.516,
+      "confidence": 0.943
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    85.5,
+    428.2,
+    389.7,
+    733.0
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.962,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

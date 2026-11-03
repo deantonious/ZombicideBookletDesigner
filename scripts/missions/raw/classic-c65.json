@@ -1,0 +1,144 @@
+{
+  "id": "classic-c65",
+  "source": "classic",
+  "code": "C65",
+  "title": "Between The Hammer And The Anvil",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "“ So this is the ‘secure precinct’ you want us to use as a haven? ” “Well, uh, last time I was here, it was heavily secured. Electronic doors, cameras everywhere... ” “Yeah, great; sounds nice. But right now, there’s no power, and the gate is wide open. This place is probably packed with zombies! ” “Whatever. There are more right behind us, so we don’t have a choice. At least we can manually close the gate. I think I remember where the gate control room key is. It’s...uh...huh. Around here somewhere... ” “Yeah, yeah. If you find anything to barricade ourselves against the zombies already inside our ‘haven’, that’d be great. Otherwise, we’re going to discover what it is like to be between the hammer and the anvil. ”",
+  "objectives": [
+    "Get the green key to the gate control room. Find and take the green Objective.",
+    "Close the gate. Use the blue Objective to close the gate.",
+    "Barricade the precinct. Deactivate the three Spawn Zones inside the precinct."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Where the hell is the key?",
+      "description": "The potential locations of the green key have been marked with red “X”. Put the green Objective randomly among the red Objectives, face down. Each Objective gives 5 experience points to the Survivor who takes it. Once the green Objective has been taken, the green door can be opened. Remove all remaining red Objectives."
+    },
+    {
+      "title": "Manually closing the gate.",
+      "description": "A Survivor standing in the Zone with the blue Objective can spend one Action to close one of the five doors that make up the gate. When all five doors are closed, the gate is closed. Closing one of these doors gives 5 experience points to the Survivor who closes it. The blue Objective can’t be taken."
+    },
+    {
+      "title": "The gate is a bit noisy.",
+      "description": "As soon as one Action is spent to begin closing the gate, the blue Spawn Zone activates."
+    },
+    {
+      "title": "No zombie admittance.",
+      "description": "A Survivor standing in a Spawn Zone can spend one Action to remove the Spawn Zone, as long as there are no Zombies in it."
+    },
+    {
+      "title": "Derelict car.",
+      "description": "The car can’t be driven."
+    },
+    {
+      "title": "Police car = guns!",
+      "description": "You can Search a police car more than once. Draw cards until you find a weapon. Discard the other cards. The “Aaahh!” card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "2C",
+    "4E",
+    "5C",
+    "5D",
+    "7B"
+  ],
+  "tilesNeededRaw": "1C, 2C, 4E, 5C, 5D & 7B.",
+  "credits": [
+    "Stanislas Gayot"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c65/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "objectivesPreamble": "It’s barely a plan, but here it is.",
+  "tiles": [
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.904,
+      "margin": 0.31,
+      "confidence": 0.904
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.926,
+      "margin": 0.245,
+      "confidence": 0.926
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.984,
+      "margin": 0.517,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.788,
+      "margin": 0.334,
+      "confidence": 0.788
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.965,
+      "margin": 0.594,
+      "confidence": 0.965
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.927,
+      "margin": 0.449,
+      "confidence": 0.927
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    28.4,
+    372.0,
+    271.6,
+    736.7
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.916,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

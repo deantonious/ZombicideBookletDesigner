@@ -1,0 +1,9 @@
+{
+  "remove": [
+    { "tokenName": "classic-prison-outbreak-Door-Violet", "x": 236.5, "y": 109.3 }
+  ],
+  "add": [
+    { "tokenName": "classic-prison-outbreak-Switch-Violet", "x": 107.5, "y": 16, "rotation": 0, "scale": 0.18 }
+  ],
+  "note": "The violet 'door' at the right of tile 1,0 was a false detection; the printed violet Switch is at the top of tile 0,0 next to the white spawn."
+}

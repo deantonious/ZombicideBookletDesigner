@@ -1,0 +1,82 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 106.5,
+   "y": 125.1,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 194.9,
+   "y": 125.1,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 59.9,
+   "y": 254.8,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 107.6,
+   "y": 254.8,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 151.3,
+   "y": 254.8,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 197.8,
+   "y": 254.8,
+   "rotation": 0,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 90.2,
+   "y": 136.7,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 90.2,
+   "y": 189.1,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 217,
+   "y": 139.6,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 217,
+   "y": 239.7,
+   "rotation": 90,
+   "scale": 0.23
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 295,
+   "y": 264.7,
+   "rotation": 90,
+   "scale": 0.23
+  }
+ ],
+ "note": "Added 11 neutral cell doors (alarmed lock-up doors)."
+}

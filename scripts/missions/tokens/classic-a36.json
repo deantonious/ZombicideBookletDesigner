@@ -1,0 +1,222 @@
+[
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 361.0,
+  "y": 122.4,
+  "rotation": 0,
+  "score": 0.864,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 193.9,
+  "y": 176.8,
+  "rotation": 180,
+  "score": 0.929,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 156.5,
+  "y": 177.1,
+  "rotation": 180,
+  "score": 0.926,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-rue-morgue-Door-Pink-Open",
+  "x": 217.4,
+  "y": 191.0,
+  "rotation": 90,
+  "score": 0.811,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 148.2,
+  "y": 207.2,
+  "rotation": 0,
+  "score": 0.874,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-base-Door-Neutral",
+  "x": 185.0,
+  "y": 207.2,
+  "rotation": 0,
+  "score": 0.875,
+  "board": 0,
+  "kind": "door",
+  "sizeFrac": 0.13,
+  "scale": 0.166
+ },
+ {
+  "tokenName": "classic-rue-morgue-Spawn-Locator-1",
+  "x": 42.2,
+  "y": 9.0,
+  "rotation": 0,
+  "score": 0.97,
+  "board": 0,
+  "kind": "locator",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-rue-morgue-Spawn-Locator-2",
+  "x": 85.8,
+  "y": 9.0,
+  "rotation": 0,
+  "score": 0.98,
+  "board": 0,
+  "kind": "locator",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-rue-morgue-Spawn-Locator-3",
+  "x": 375.7,
+  "y": 42.2,
+  "rotation": 0,
+  "score": 0.953,
+  "board": 0,
+  "kind": "locator",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-rue-morgue-Spawn-Locator-4",
+  "x": 375.7,
+  "y": 85.8,
+  "rotation": 0,
+  "score": 0.978,
+  "board": 0,
+  "kind": "locator",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-rue-morgue-Spawn-Locator-5",
+  "x": 8.6,
+  "y": 332.5,
+  "rotation": 0,
+  "score": 0.959,
+  "board": 0,
+  "kind": "locator",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-rue-morgue-Spawn-Locator-6",
+  "x": 9.0,
+  "y": 375.7,
+  "rotation": 0,
+  "score": 0.953,
+  "board": 0,
+  "kind": "locator",
+  "sizeFrac": 0.095,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 149.9,
+  "y": 31.8,
+  "rotation": 0,
+  "score": 0.909,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 234.4,
+  "y": 64.2,
+  "rotation": 0,
+  "score": 0.928,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-base-Objective-Red",
+  "x": 360.5,
+  "y": 192.5,
+  "rotation": 0,
+  "score": 0.918,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-rue-morgue-Objective-Pink",
+  "x": 194.4,
+  "y": 280.2,
+  "rotation": 0,
+  "score": 0.95,
+  "board": 0,
+  "kind": "objective",
+  "sizeFrac": 0.108,
+  "scale": 0.192
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 64.3,
+  "y": 9.0,
+  "rotation": 0,
+  "score": 0.781,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 375.4,
+  "y": 64.3,
+  "rotation": 90,
+  "score": 0.83,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-base-Spawn-Point-Red",
+  "x": 9.0,
+  "y": 353.9,
+  "rotation": 270,
+  "score": 0.809,
+  "board": 0,
+  "kind": "spawn",
+  "sizeFrac": 0.19,
+  "scale": 0.169
+ },
+ {
+  "tokenName": "classic-extras-Starting-Area",
+  "x": 332.3,
+  "y": 308.5,
+  "rotation": 0,
+  "score": 0.908,
+  "board": 0,
+  "kind": "start",
+  "sizeFrac": 0.152,
+  "scale": 0.128
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-toxic-city-mall-Rubble-Large",
+   "x": 64,
+   "y": 122,
+   "rotation": 0,
+   "scale": 0.135
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Rubble-Large",
+   "x": 234.5,
+   "y": 275,
+   "rotation": 0,
+   "scale": 0.135
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+   "x": 174.5,
+   "y": 22,
+   "rotation": 75,
+   "scale": 0.207
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+   "x": 46.5,
+   "y": 232.7,
+   "rotation": 105,
+   "scale": 0.207
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+   "x": 142.5,
+   "y": 83.2,
+   "rotation": 0,
+   "scale": 0.22
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Double-Door-Red-Closed",
+   "x": 14.5,
+   "y": 167.6,
+   "rotation": 0,
+   "scale": 0.22
+  }
+ ],
+ "remove": [
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+   "x": 180.6,
+   "y": 71.5
+  }
+ ],
+ "note": "Removed duplicate mall door; added 2 rubble, 2 tilted mall doors, 2 red mall double doors."
+}

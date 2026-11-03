@@ -1,0 +1,155 @@
+{
+  "id": "classic-a03",
+  "source": "classic",
+  "code": "A3",
+  "title": "Wanda’s Revenge",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Wanda has a score to settle with two guys from her past life, before the zombies.\nThe first one is her ex-boss. We all have seen or heard about this kind of boss, who retains one dollar from your tips for every missing cent on a bill, who sets cameras everywhere in his restaurant (yep, even in the girls' toilet) because he thinks that his employees are stealing from him, who makes employees pay to use the toilets (which are, after all, reserved for the customers, and employees aren't customers, are they?).\nThe second guy is a clingy ex-boyfriend. The painful type of ex-boyfriend, who is absolutely unable to understand the meaning of several useful expressions: \"no\", \"we're done\", \"stop pestering me\" and so on. Of course, he was a regular customer of Wanda's drive-in, coming for breakfast, for lunch, for dinner and for one or two hundred coffees.\nAll these guys probably became zombies, so... payback time! Let's do it survivors style, with guns and teamwork!",
+  "objectives": [
+    "Find the clingy ex-boyfriend and the fat boss. Wanda designated her clingy ex-boyfriend as \"green Objective\" and her fat ex-boss as \"blue Objective\". She knows where they lived and the places they used to go. She made a map and marked those places with a red \"X\". We just have to find where they are now and let Wanda have a sweet vengeance. It means once we have found the green Objective a Runner will appear and once we found the blue Objective, a Fatty will appear. We just have to take them down.",
+    "Let's finish the job with all the other painful customers. Since we are there, let's offer Wanda a complete revenge. We are going to head for the drive-in and kill everybody (i.e. all Zombies within the building Zones of the 6B and 6C tiles, both those already there and those who are going to spawn after opening the first door). The drive-in must be empty and no Zombies must get out. Otherwise... the mission fails and Wanda gets quite disappointed.",
+    "Go home and make Wanda enjoy her revenge. Reach the Exit Zone with all the Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in the Zone."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Wanda's six-step revenge program.",
+      "description": "Each of the six Objective tokens gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Clingy ex-boyfriend's step.",
+      "description": "Put the green Objective token randomly among the Objective tokens, face down. When this token is taken, a Runner immediately appears in the Zone where the token was. Kill the Runner to achieve this objective. If other Runners join the Zone where the clingy ex-boyfriend is, lay down the Clingy ex-boyfriend Runner to know where he is. Killing the clingy ex-boyfriend gives five extra experience points to Wanda if she takes part in the Mission, on top of the normal one point for the Survivor who kills him. Revenge is sweet!"
+    },
+    {
+      "title": "Fat boss step.",
+      "description": "Put the blue Objective token randomly among the Objective tokens, face down. When this token is taken, a Fatty immediately appears in the Zone where the token was. Kill the Fatty to achieve this objective. If other Fatties join the Zone where the fat boss is, lay down the fat boss Fatty to know where he is. Killing the fat boss gives five extra experience points to Wanda if she takes part in the Mission, on top of the normal one point for the Survivor who kills him. Vengeance!"
+    },
+    {
+      "title": "Note:",
+      "description": "If either the clingy ex-boyfriend or the fat boss ever need to split, play them just like the Abomination: do not add an extra Zombie figure and choose which path they take."
+    },
+    {
+      "title": "Ex-customers never leave the drive-in.",
+      "description": "Incredible. They became zombies while they were eating burgers and now they're still waiting for some more French fries (or so we suppose). They could wait for a long time, since the cook became a zombie too. At the beginning of the game place 2 Fatties and 4 Walkers in each Zone marked on the map."
+    },
+    {
+      "title": "You can use cars.",
+      "description": ""
+    },
+    {
+      "title": "You can search each pimpmobile only once per game.",
+      "description": "It contains either Ma's Shotgun, or the Evil Twins (draw randomly). Only the weapons that have not yet been taken can be inside them. When there are no more... there are no more."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "5E",
+    "6B",
+    "1B",
+    "5B",
+    "6C"
+  ],
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a03/mission.pdf",
+  "pages": 2,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    355,
+    1178,
+    1290,
+    1800
+  ],
+  "objectivesPreamble": "Wanda has a clear plan for her revenge. Let's do it as she wants.",
+  "tiles": [
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.969,
+      "margin": 0.353,
+      "confidence": 0.969
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.979,
+      "margin": 0.205,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.967,
+      "margin": 0.131,
+      "confidence": 0.967
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.987,
+      "margin": 0.341,
+      "confidence": 0.987
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.937,
+      "margin": 0.181,
+      "confidence": 0.937
+    },
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.7,
+      "margin": 0.085,
+      "confidence": 0.7
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    355,
+    1178,
+    1290,
+    1800
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.923,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "classic-a22",
+  "source": "classic",
+  "code": "A22",
+  "title": "Corpse Piles",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Rue Morgue"
+  ],
+  "intro": "This block seems untouched and full of promise. We have seen an armory, a garage, some interesting shops, and nothing has been plundered yet! And the damn hospital is why. Emergency plans required the inhabitants to gather here, and lots of people followed the plan with obvious consequences: zombies everywhere. Now, each room and corridor in this place is piled with corpses. Some of them hide zombies. We must kill them all if we want to get a nice shopping party. And believe me, it only sounds simple. We are going to have a hell of a day.",
+  "objectives": [
+    "Check all corpse piles and kill anything that moves. The Mission succeeds as soon as the last Spawn Zone is removed (see the Special Rules)."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Don’t check these corpse piles.",
+      "description": "I’ve seen something moving! Upon drawing an extra activation card, flip any revealed Event Triggers on tiles where no Survivor stands to their unrevealed side. These Event Triggers can be activated again as soon as a Survivor ends a Move Action on their tiles’ surface. Oh yeah!"
+    },
+    {
+      "title": "Piles checked!",
+      "description": "As soon as the last Zombie is killed or Moves away from a tile with a revealed Event Trigger, remove the Event Trigger and the Spawn Zone from the tile. Set the matching Spawn Locator(s) on another Spawn Zone of your choice. When the last Spawn Zone is removed that way, the Mission succeeds."
+    }
+  ],
+  "tilesNeeded": [
+    "1V",
+    "2V",
+    "4V",
+    "5V"
+  ],
+  "tilesNeededRaw": "1V, 2V, 4V & 5V.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a22/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 3: Rue Morgue.",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-4V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.963,
+      "margin": 0.627,
+      "confidence": 0.963
+    },
+    {
+      "tileName": "classic-rue-morgue-2V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.989,
+      "margin": 0.681,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-rue-morgue-5V",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.99,
+      "margin": 0.656,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-rue-morgue-1V",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.989,
+      "margin": 0.578,
+      "confidence": 0.989
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    186.8,
+    396.0,
+    527.0,
+    736.2
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.983,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

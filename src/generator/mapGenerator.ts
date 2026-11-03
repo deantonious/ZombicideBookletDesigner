@@ -4,6 +4,8 @@ import { LIBRARY_ONLY_TILES, rotatedArcs, TILE_ZONES } from '../data/tileZones';
 import type { PlacedTile, TileRotation } from '../data/types';
 import { edgesCompatible, streetGraph, tileAdjacencies, type PlacedRef } from './connections';
 import { annotationEpoch } from './annotations';
+import { rotatedEdgeTerrain, terrainCompatible, type Terrain } from './edgeTerrain';
+import type { TileEdge } from '../data/tileMetadata';
 import type { Rng } from './rng';
 import type { BoardShape } from './shapes';
 
@@ -109,6 +111,8 @@ interface Cand {
   num: string;
   /** No asphalt street at all (mansion interiors, fields). */
   streetless: boolean;
+  /** Edge terrain in board space (edge-terrain rule, see edgeTerrain.ts). */
+  terrain: Record<TileEdge, Terrain | undefined>;
 }
 
 let CANDS: Cand[] | null = null;
@@ -128,7 +132,19 @@ function cands(): Cand[] {
     if (LIBRARY_ONLY_TILES.has(name)) continue;
     const z = TILE_ZONES[name];
     const streetless = z.edgeStreets.length === 0 && !z.cells.some((row, r) => row.some((k, c) => k === 'street' && !z.open[r][c]));
-    for (const rotation of ROTATIONS) out.push({ idx: out.length, tileName: name, rotation, num: tileNumber(name), streetless });
+    for (const rotation of ROTATIONS) out.push({
+      idx: out.length,
+      tileName: name,
+      rotation,
+      num: tileNumber(name),
+      streetless,
+      terrain: {
+        top: rotatedEdgeTerrain(name, rotation, 'top'),
+        right: rotatedEdgeTerrain(name, rotation, 'right'),
+        bottom: rotatedEdgeTerrain(name, rotation, 'bottom'),
+        left: rotatedEdgeTerrain(name, rotation, 'left'),
+      },
+    });
   }
   CANDS = out;
   CAND_COUNT = out.length;
@@ -144,8 +160,8 @@ function compat(a: Cand, b: Cand, rel: number): boolean {
   if (hit) return hit === 1;
   const offset = ((rel % 3) - 1) * 0.5 as 0 | 0.5 | -0.5;
   const ok = rel < 3
-    ? edgesCompatible(a, 'right', b, 'left', offset)
-    : edgesCompatible(a, 'bottom', b, 'top', offset);
+    ? terrainCompatible(a.terrain.right, b.terrain.left) && edgesCompatible(a, 'right', b, 'left', offset)
+    : terrainCompatible(a.terrain.bottom, b.terrain.top) && edgesCompatible(a, 'bottom', b, 'top', offset);
   memo![key] = ok ? 1 : 2;
   return ok;
 }
@@ -219,6 +235,11 @@ export function generateMap(opts: GenerateMapOptions): PlacedTile[] | null {
     nbrs[adj.b].push({ other: adj.a, first: false, rel });
   }
 
+  // Edge-terrain sea rule: per cell, the edges that have a neighbour (a sea edge must face the board edge).
+  const joinedEdges: TileEdge[][] = nbrs.map((list) => [
+    ...new Set(list.map((nb): TileEdge => (nb.first ? (nb.rel < 3 ? 'right' : 'bottom') : nb.rel < 3 ? 'left' : 'top'))),
+  ]);
+
   const toTiles = (assign: Cand[]): PlacedTile[] =>
     assign.map((c, i) => makeTile(c.tileName, shape.cells[i].gridX, shape.cells[i].gridY, c.rotation));
 
@@ -241,6 +262,7 @@ export function generateMap(opts: GenerateMapOptions): PlacedTile[] | null {
       const out: Cand[] = [];
       for (const c of base) {
         if (!f && used.has(c.num)) continue;
+        if (joinedEdges[cell].some((e) => c.terrain[e] === 'sea')) continue;
         let ok = true;
         for (const nb of nbrs[cell]) {
           const o = assign[nb.other];

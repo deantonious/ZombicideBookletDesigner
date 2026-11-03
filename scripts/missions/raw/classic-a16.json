@@ -1,0 +1,132 @@
+{
+  "id": "classic-a16",
+  "source": "classic",
+  "code": "A16",
+  "title": "A Sea Of Tents",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Rue Morgue"
+  ],
+  "intro": "An emergency refugee camp set up in a remote street. A sea of tents, apparently untouched, in which only the wind moves. We hope it might house lots of interesting loot. On the other hand, if this place wasn't plundered long ago, I can see only one reason: it's filled with zombies. Let's explore, and then we'll find out what to do.",
+  "objectives": [
+    "Scavenge the area. Reveal all tents and triggers. The Mission succeeds as soon as the last trigger or the last tent is revealed."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "A sea of tents.",
+      "description": "Set the tents randomly."
+    },
+    {
+      "title": "Zombie watchers.",
+      "description": "The Zombies are waiting for a free and easy meal. The blue and pink Spawn Zones aren't active until the corresponding door is opened."
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "4V",
+    "5R",
+    "6V",
+    "7R",
+    "8R"
+  ],
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a16/mission.pdf",
+  "pages": 1,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    70,
+    1010,
+    1290,
+    1822
+  ],
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-6V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.911,
+      "margin": 0.512,
+      "confidence": 0.911
+    },
+    {
+      "tileName": "classic-rue-morgue-4V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.858,
+      "margin": 0.517,
+      "confidence": 0.858
+    },
+    {
+      "tileName": "classic-rue-morgue-7R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.958,
+      "margin": 0.53,
+      "confidence": 0.958
+    },
+    {
+      "tileName": "classic-rue-morgue-8R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.925,
+      "margin": 0.588,
+      "confidence": 0.925
+    },
+    {
+      "tileName": "classic-rue-morgue-5R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.823,
+      "margin": 0.467,
+      "confidence": 0.823
+    },
+    {
+      "tileName": "classic-rue-morgue-1R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.928,
+      "margin": 0.508,
+      "confidence": 0.928
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    70,
+    1010,
+    1290,
+    1822
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.901,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

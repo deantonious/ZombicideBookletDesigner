@@ -1,0 +1,138 @@
+{
+  "id": "classic-a15",
+  "source": "classic",
+  "code": "A15",
+  "title": "Car Crash",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We easily forget zombies aren’t the only threat we have to face, even if we meet them daily. There was a hurricane last night. The wind blew off some roofs and billboards. One of the latter fell on a pair of cars crashed on a crossroads. Both their alarms triggered and are now making a noise so loud it lures all zombies on the block... This is the perfect time to quietly loot the surroundings and burn an entire zombie cluster. We just have to find stuff to make a Molotov Cocktail!",
+  "objectives": [
+    "Search all buildings on the block. Zombies are stupidly staring at the cars and are fascinated by the noise. Seize this opportunity to explore the surroundings. There is a red “X” in all Zones containing something useful: clean clothes, medical supplies, spare batteries, etc. Take all Objectives.",
+    "Torch the zombie crowd. All these zombies gathered around two cars are too tempting targets. Moreover, the crowd may turn to a riot by the time the battereis are out. No one wants a zombie riot, this is too dangerous. Throw a Molotov on the Zone containing both cars. Of course, you have to assemble it first."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Don’t spoil the party!",
+      "description": "You can’t fulfill the second objective before the first. That means you can throw a Molotov in the cars’ Zone only if you took all Objectives first. On the other hand, you’re free to use any other weapon on the Zombies piled here."
+    },
+    {
+      "title": "The audience is already here.",
+      "description": "Many infected gathered around both cars. Before the beginning of the game, put 1 Abomination, 3 Fatties, 4 Runners and 10 Walkers in the indicated zone."
+    },
+    {
+      "title": "Method leads to succes.",
+      "description": "Each Objective gives 5 experience points to the Survivor who"
+    },
+    {
+      "title": "What a rumpus.",
+      "description": "The hurricane triggered both cars’ alarms. Put 2 Noise tokens, plus 1 per Survivor in the indicated Zone. These tokens aren’t removed (even if a Survivor dies)."
+    },
+    {
+      "title": "The hurricane wrecked these cars.",
+      "description": "You can’t Search or drive them."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "5B",
+    "5C",
+    "5D",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 5B, 5C, 5D, 5E & 7B.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a15/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "objectivesPreamble": "Here’s the plan, victory relies on you. To win the game, complete these steps in order:",
+  "tiles": [
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.841,
+      "margin": 0.445,
+      "confidence": 0.841
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.834,
+      "margin": 0.245,
+      "confidence": 0.834
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.869,
+      "margin": 0.071,
+      "confidence": 0.869
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.872,
+      "margin": 0.407,
+      "confidence": 0.872
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.891,
+      "margin": 0.534,
+      "confidence": 0.891
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.828,
+      "margin": 0.243,
+      "confidence": 0.828
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    229.8,
+    286.4,
+    527.5,
+    732.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.856,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

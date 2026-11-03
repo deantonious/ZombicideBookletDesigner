@@ -1,0 +1,7 @@
+{
+  "add": [
+    { "tokenName": "classic-toxic-city-mall-Barricade-Complete", "x": 86, "y": 110.5, "rotation": 90 },
+    { "tokenName": "classic-toxic-city-mall-Barricade-Complete", "x": 86, "y": 142.5, "rotation": 90 }
+  ],
+  "note": "Added 2 vertical barricades; 12 noise tokens and zombie figures skipped."
+}

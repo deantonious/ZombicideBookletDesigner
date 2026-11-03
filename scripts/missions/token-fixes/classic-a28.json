@@ -1,0 +1,9 @@
+{
+  "remove": [
+    { "tokenName": "classic-prison-outbreak-Door-Violet", "x": 108.5, "y": 237.9 }
+  ],
+  "add": [
+    { "tokenName": "classic-prison-outbreak-Switch-Violet", "x": 248, "y": 312, "rotation": 90, "scale": 0.18 }
+  ],
+  "note": "The violet 'door' in the middle was a false detection; the real violet Switch sits on the right edge of tile 3,2. Rotating gate / start-area frame not printed as separate tokens."
+}

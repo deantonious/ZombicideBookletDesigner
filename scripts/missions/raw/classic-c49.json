@@ -1,0 +1,185 @@
+{
+  "id": "classic-c49",
+  "source": "classic",
+  "code": "C49",
+  "title": "Shopping For A New Home",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "intro": "Our safe house was destroyed by the growing horde a few days ago. We have been wandering around the city for days. We just entered one of the first areas that got overrun. The buildings seem mostly intact. I guess people were too surprised to think about looting. One of these buildings is an abandoned shopping mall. It could serve well as a refuge, if we can secure it first. We can’t pass up a temporary roof over our heads and enough food to last us a while. It is worth the risk...it has to be. We need to bar the doors and clear out the infected. It even has a taco place. I miss tacos.",
+  "objectives": [
+    "Cut the roll-down door to make an exit for the cars. Both garage bays have high security locks on the roll-down doors that must be cut with a torch. Find the acetylene gas tank (blue Objective) and the blow torch (green Objective) to cut the locks.",
+    "Find gas for the cars. One can of gas should move all four cars down the street. You need at least one Gasoline card in any Survivor’s inventory to move the four cars in front of the four smashed doors of the Mall.",
+    "Clear the Mall. Destroy the four Spawn Zones in the building, and kill any remaining Zombies in the Mall."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Useful things.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "The acetylene tank and the cutting torch.",
+      "description": "Put the blue and green Objectives randomly among the red Objectives, face down. Once both Objectives have been taken, the blue and the green doors can be opened. All garage doors have to be opened to let the cars out."
+    },
+    {
+      "title": "Roll-down doors are noisy.",
+      "description": "When the blue door is opened, the blue Spawn Zone activates. When the green door is opened, the green Spawn Zone activates."
+    },
+    {
+      "title": "Car repaired!",
+      "description": "You can use cars."
+    },
+    {
+      "title": "Police car servicing.",
+      "description": "You can Search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "What’s in this pimpmobile?",
+      "description": "You can search each pimpmobile only once. Each one contains The Evil Twins, Ma’s Shotgun, or Pa’s Gun (draw randomly)."
+    },
+    {
+      "title": "",
+      "description": "Blocking car. Any empty car (no Survivors, no stashed Equipment) parked in the street Zone in front of an open Mall door becomes an obstacle as soon as there is no Survivor in its Zone. Place the car token next to the door to block it. Actors can’t go through the door, but they can draw Lines of Sight through it."
+    },
+    {
+      "title": "Neutralizing Spawn Zones.",
+      "description": "Any Survivor can spend an Action to remove a Mall Spawn Zone he stands in, as long as there are no Zombies in the Zone."
+    }
+  ],
+  "tilesNeeded": [
+    "1M",
+    "2M",
+    "3B",
+    "3C",
+    "3M",
+    "4E",
+    "5B",
+    "5C",
+    "7B"
+  ],
+  "tilesNeededRaw": "1M, 2M, 3B, 3C, 3M, 4E, 5B, 5C & 7B.",
+  "credits": [
+    "Scott LeBlanc"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c49/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "untitledRules": 1,
+  "materialNeeded": "Season 1, Toxic City Mall.",
+  "objectivesPreamble": "This trip to the mall won’t be as easy as buying new shoes. You will have to work hard to meet the objectives in this order to succeed.",
+  "tiles": [
+    {
+      "tileName": "classic-toxic-city-mall-1M",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.979,
+      "margin": 0.529,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.971,
+      "margin": 0.056,
+      "confidence": 0.971
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.766,
+      "margin": 0.033,
+      "confidence": 0.766
+    },
+    {
+      "tileName": "classic-toxic-city-mall-3M",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.973,
+      "margin": 0.633,
+      "confidence": 0.973
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.952,
+      "margin": 0.529,
+      "confidence": 0.952
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.992,
+      "margin": 0.577,
+      "confidence": 0.992
+    },
+    {
+      "tileName": "classic-toxic-city-mall-2M",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.989,
+      "margin": 0.532,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.974,
+      "margin": 0.118,
+      "confidence": 0.974
+    },
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.716,
+      "margin": 0.049,
+      "confidence": 0.716
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    28.3,
+    324.0,
+    416.0,
+    711.7
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.924,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "add": [
+    { "tokenName": "classic-rue-morgue-Helicopter-Red", "x": 192, "y": 81, "rotation": 55, "scale": 0.205 }
+  ],
+  "note": "Added the red helicopter (tail pointing up-right) on the wasteland tile; it was missed by the detector."
+}

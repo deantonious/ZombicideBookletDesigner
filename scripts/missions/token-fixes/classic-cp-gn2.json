@@ -1,0 +1,18 @@
+{
+ "add": [
+  {
+   "tokenName": "classic-toxic-city-mall-Mall-Door-Closed",
+   "x": 26,
+   "y": 211,
+   "rotation": 340,
+   "scale": 0.192
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Barricade-Complete",
+   "x": 167,
+   "y": 90,
+   "rotation": 330
+  }
+ ],
+ "note": "Missed tilted mall door and tilted barricade."
+}

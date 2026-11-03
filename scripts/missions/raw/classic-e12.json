@@ -1,0 +1,129 @@
+{
+  "id": "classic-e12",
+  "source": "classic",
+  "code": "E12",
+  "title": "Streets Of Rage",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "intro": "It's happening everywhere. There are too many of them. The streets are crawling with infected and our defenses will not last long. We have to fall back. We will go through the sewers, but first, we have to find a map of the sewers.\nIf I had known this, I would have brought my rubber boots...",
+  "objectives": [
+    "The green key. Take the green Objective to open the green door.",
+    "The security code. Take the violet Objective to open the violet door.",
+    "Find the sewer map. Take the blue Objective.",
+    "Escape through the sewers. Reach the Exit Zone with all remainning Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Duck hunting.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. Set aside a Rifle and a Scope. The Survivor who takes the red Objective also gains the Sniper Rifle."
+    },
+    {
+      "title": "The key to the fields.",
+      "description": "Put the green Objective randomly among the red Objectives, face down. The green door cannot be opened until the green Objective has been taken."
+    },
+    {
+      "title": "Security code.",
+      "description": "The violet door cannot be opened until the violet Objective has been taken."
+    },
+    {
+      "title": "Fort Alamo.",
+      "description": "The barricades can be reconstructed."
+    },
+    {
+      "title": "I was afraid this might happen.",
+      "description": "Both blue Spawn Zones activate as soon as the blue Objective is taken."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "2B",
+    "4P",
+    "5D"
+  ],
+  "tilesNeededRaw": "1C, 2B, 4P, 5D.",
+  "credits": [
+    "Edge Entertainment (translation by Marc Raps)"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-e12/mission.pdf",
+  "pages": 1,
+  "warnings": [
+    "no intro parsed"
+  ],
+  "untitledRules": 2,
+  "materialNeeded": "Season 1, Season 2: Prison Outbreak, Toxic City Mall.",
+  "objectivesPreamble": "Do as I say, and everything will be fine:",
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-4P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.839,
+      "margin": 0.41,
+      "confidence": 0.839
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.902,
+      "margin": 0.499,
+      "confidence": 0.902
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.955,
+      "margin": 0.585,
+      "confidence": 0.955
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.797,
+      "margin": 0.303,
+      "confidence": 0.797
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    27.7,
+    441.1,
+    323.0,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.874,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

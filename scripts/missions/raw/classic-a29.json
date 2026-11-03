@@ -1,0 +1,133 @@
+{
+  "id": "classic-a29",
+  "source": "classic",
+  "code": "A29",
+  "title": "A Game Called Survival",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We worked hard to fill a couple cars’ tanks, and are travelling to our next destination. We’re making a halt in one of these small towns sprouting along the highway, to plunder the stuff we will need in our next shelter. More often than not, these pit stops are still filled with goodies. We must keep an eye on the former inhabitants, though. They surely offered little to no resistance, and were mass-turned into zombies fairly quickly. Don’t think too much about what happened here and what you’re doing. We’re not here to stay, anyway.",
+  "objectives": [
+    "Harvest like it is zombie apocalypse. As soon as the first Game Round begins, your team has 60 minutes to take all Objectives."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Follow your instinct.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. Keep it on the Survivor’s ID Card. It doesn’t take a space in the Inventory. The token can be discarded whenever Zombies receives an extra Activation: the Survivor may immediately use the Zombie Link Skill (one use per discarded Objective token, several tokens can be discarded in a row)."
+    },
+    {
+      "title": "Locked doors.",
+      "description": "Put the blue and green Objectives randomly among the red Objectives, face down. Once the blue Objective has been taken, the blue door can be opened. Once the green Objective has been taken, the green door can be opened."
+    },
+    {
+      "title": "Police cars.",
+      "description": "Police cars can be Searched more than once. Draw Equipment cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Low budget police cars.",
+      "description": "Each police car can be used once to attack Zombies. It stops in the first Zone it attacks: the attack is performed as usual, then the car is broken. It can’t be driven or Searched anymore. You can turn it to its Pimpmobile side to remember it’s broken."
+    }
+  ],
+  "tilesNeeded": [
+    "5B",
+    "5C",
+    "5D",
+    "5E",
+    "6B",
+    "6C"
+  ],
+  "tilesNeededRaw": "5B, 5C, 5D, 5E, 6B & 6C.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a29/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "tiles": [
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.91,
+      "margin": 0.151,
+      "confidence": 0.91
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.838,
+      "margin": 0.267,
+      "confidence": 0.838
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.93,
+      "margin": 0.125,
+      "confidence": 0.93
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.902,
+      "margin": 0.178,
+      "confidence": 0.902
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.866,
+      "margin": 0.217,
+      "confidence": 0.866
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.946,
+      "margin": 0.152,
+      "confidence": 0.946
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    28.3,
+    312.0,
+    310.6,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.899,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

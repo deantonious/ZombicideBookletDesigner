@@ -1,0 +1,276 @@
+{
+  "id": "classic-cp-tlw",
+  "source": "classic",
+  "code": "TLW",
+  "title": "Three Little Wishes",
+  "difficultyLabel": "Special",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "intro": "We’ve survived so far against the zombies, sometimes with extreme prejudice. Death is tricky, however. Minor inconveniences and illnesses may kill us slowly and silently. Our guns are useless against the flu and toothaches. We could use a doctor.\nWe had heard a lot of fuss from the nearby county prison, so we went to investigate. It seems some people managed to survive but got trapped in the small facility. They are obviously amateurs, ordinary people lucky enough to survive this long but not able to go much longer. Let’s help them. If they know the area, they might have valuable information.",
+  "objectives": [
+    "Enter the prison. Activate the yellow Switch to rotate the security gate and access the cells.",
+    "Open the cells. The only way to explore the cells is to open them. Activate the violet and the white Switches.",
+    "Save the trapped guys. Some coloured Objectives hide among the red ones and represent people to save. Take all non-red Objectives. Double-sided red Objectives are...Zombies!",
+    "Exit. Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it. Time for a nice and well-organized zombicide. Here is the plan:",
+    "Clean each shop. There is a red “X” in each shop to help you remember if the place has been cleaned. Take all Objectives.",
+    "Report to the doc. Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies. Strategy is the key to success. We have a plan!",
+    "Find the green key to the hardware store. There are red “X”s showing where it could be. Take the red Objectives until you find the green one. Taking Objectives thereafter still grants you an experience bonus.",
+    "Recover a portable generator. There is a blue “X” in the hardware store where you can find one. Take the blue Objective.",
+    "Take the portable generator into the medical office. There is an Exit Zone to indicate the medical office. It will not be as easy as you think, because the generator is really heavy. Reach the Exit Zone with the blue Objective token.",
+    "Let the doc make his check-ups. Each Survivor has to be checked by standing in the medical office at an End Phase. You’ll have to wait for your turn: the doc can only tend to one Survivor per round."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "The yellow switch for the rotating security gate.",
+      "description": "When the yellow Switch is activated, the rotating security gate rotates a quarter turn to the left or to the right (choose the direction of rotation each time the Switch is used). The Survivor switching the yellow Switch for the first time also takes the yellow Objective token and gains 5 experience points."
+    },
+    {
+      "title": "The violet switch for the violet doors.",
+      "description": "Activating the violet Switch opens all violet cell doors. The Survivor switching the violet Switch for the first time also takes the violet Objective and gains 5 experience points. The violet doors close when the violet Switch is set back to its original setting."
+    },
+    {
+      "title": "The white switch for the white doors.",
+      "description": "Activating the white Switch opens all white cell doors. The Survivor switching the white Switch for the first time also takes the white Objective and gains 5 experience points. The white doors close when the white Switch is set back to its original setting."
+    },
+    {
+      "title": "Surprise cells.",
+      "description": "Put two blue and two green Objectives randomly among the ten red Objectives, face down. Set one Objective in each cell. Reveal an Objective when its matching door is opened. If it’s double red-faced, remove it and spawn Zombies in the cell. If the Objective is blue or green, leave it for Survivors to take and don’t spawn Zombies in the cell."
+    },
+    {
+      "title": "Saving people.",
+      "description": "Each blue or green Objective gives 5 experience points to the Survivor who takes it. Those survivors had something better than information: a doctor-a dentist, actually. We could all really use a check-up, though I haven’t been flossing. Who knows when we’ll get this opportunity again? First, however, the doc wants to save his community. They could plunder the nearby mall for blankets, clothes, and food if only it was secure. Unable to turn down a zombicide offer, we headed to the mall, only to find it was overcrowded with zombies. Now we’ve got a real horde on our heels, and we are in the last aisle in the building. We are going to take the supplies ourselves and give them to the doc."
+    },
+    {
+      "title": "Black Friday frenzy.",
+      "description": "Put two blue and one yellow Objectives randomly among the nine red Objectives, face down. Set one Objective in each shop. When a shop door is opened, spawn Zombies inside, but in a different fashion: flip the Objective inside and spawn Zombies corresponding to the line matching the Objective’s color (blue, yellow, or red), regardless of the current Danger Level. Leave the Objective token for Survivors to take."
+    },
+    {
+      "title": "Supplies for the needy.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. After we fed, clothed, and brought warmth to his people, the doc agreed to lead us to his office. There is a problem, though. It’s on the ground floor of a zombie-swarmed building, in a zombie-infested area, and the power’s still out. We must find a generator in the nearby hardware store, and then keep the infected away while the doc takes care of us, one at a time. 5C, 5E & 7B."
+    },
+    {
+      "title": "Someone was ready to defend his shelter.",
+      "description": "And this “someone” probably never had the opportunity to do so. Put a Molotov cocktail in the Zone marked “1” on the map."
+    },
+    {
+      "title": "Things that have to be done.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. Put the green Objective randomly among the red Objectives, face down. The green door can only be opened once the green Objective has been taken."
+    },
+    {
+      "title": "They won’t give us the keys easily.",
+      "description": "There was a big battle in the main building. When you Spawn Zombies in a Zone containing a red Objective, don’t read the Zombie card as usual. Read the Red Danger Level line, regardless of the current Danger Level."
+    },
+    {
+      "title": "The portable generator.",
+      "description": "The blue Objective stands for a portable generator. Put it on the ID Card of the Survivor who took it. The token counts as an Equipment card but doesn’t take a spot in the Inventory. The Survivor carrying this heavy portable generator can’t move as fast as usual: his Movement is limited to two Zones per Players’ Phase, regardless of any Move-related Skills he (or his teammates) might possess. This Movement restriction doesn’t apply if the carrier is in a car. Don’t forget you can trade the generator! Remove the blue Objective when its carrier reaches the medical office. If the generator is lost, the game is lost as well."
+    },
+    {
+      "title": "Death from above.",
+      "description": "Taking the blue Objective is the final step in awakening wandering Zombies in the upper floors of the medical office. Once the blue Objective has been taken, the blue Spawn Zone activates."
+    },
+    {
+      "title": "What’s up, doc?",
+      "description": "Reaching the medical office with the blue Objective activates the tools the doc needs to treat your team. During each subsequent End Phase, put a Noise token on the ID Card of a single Survivor standing in the Exit Zone. He has been checked! The game is won when all Survivors have been checked."
+    },
+    {
+      "title": "Enjoy the drive-by shooting…",
+      "description": "Because you can drive cars!"
+    },
+    {
+      "title": "Pimpmobile.",
+      "description": "You can search each pimpmobile only once per game. Each contains the Evil Twins, Ma’s Shotgun, Pa’s Pistol, or a Gunblade (draw randomly)."
+    },
+    {
+      "title": "Police car.",
+      "description": "You can Search a police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "4B",
+    "4D"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 4B, 4D,",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": true,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide",
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-cp-tlw/mission.pdf",
+  "pages": 5,
+  "warnings": [],
+  "objectivesPreamble": "The cells are locked. Most of them hold Zombies, but the last contains people to rescue. The plan is quite simple.",
+  "verifiedMap": {
+    "page": 3,
+    "rect": [
+      599,
+      139,
+      1431,
+      1802
+    ],
+    "grid": [
+      2,
+      4
+    ],
+    "cells": [
+      [
+        "7B",
+        0,
+        0
+      ],
+      [
+        "1C",
+        1,
+        0
+      ],
+      [
+        "1B",
+        0,
+        1
+      ],
+      [
+        "4B",
+        1,
+        1
+      ],
+      [
+        "2B",
+        0,
+        2
+      ],
+      [
+        "4D",
+        1,
+        2
+      ],
+      [
+        "5E",
+        0,
+        3
+      ],
+      [
+        "5C",
+        1,
+        3
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.987,
+      "margin": 0.541,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.945,
+      "margin": 0.386,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.879,
+      "margin": 0.299,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.951,
+      "margin": 0.469,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.908,
+      "margin": 0.512,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.988,
+      "margin": 0.491,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 270,
+      "score": 0.992,
+      "margin": 0.378,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 90,
+      "score": 0.993,
+      "margin": 0.283,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    244.4,
+    56.7,
+    583.8,
+    735.2
+  ],
+  "mapPage": 3,
+  "mapDetection": {
+    "meanScore": 0.955,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

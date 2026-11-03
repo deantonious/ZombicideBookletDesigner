@@ -1,0 +1,139 @@
+{
+  "id": "classic-c11",
+  "source": "classic",
+  "code": "C11",
+  "title": "Flooded With Zombies",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "There’s a major thunderstorm on the way and it looks nasty. These streets flood easily so the gang better find shelter quickly. Josh said he saw an abandoned rowboat not too far from here, and it’s big enough to fit everyone. We’ll have to drag it to the shelter so we can use it once the storm passes. But Amy brings up a good point, what good is a rowboat without any oars? I guess we’ll have to find some along the way.",
+  "objectives": [
+    "You’ll survive the flood if you manage to follow this 3 steps plan:",
+    "S.O.S. Lucky for the gang, someone abandoned their old rowboat when they left town. Take the green Objec-tive (which represents this boat) and carry it to the shelter (marked by the Exit Zone).",
+    "Row row row your boat. The gang can’t get anywhere after the storm without the rowboat’s oars! They are marked with red “X”. Take each Objective from its current location on the map to the shelter (marked by the Exit Zone).",
+    "And now we play the waiting game. Once the row-boat, all 4 oars, and all remaining Survivors have reached the Exit Zone, you must wait out the storm! All Survivors must last four consecutive game turns at the shelter in order for the Mission to be a success."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Closed rooms.",
+      "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zom-bie spawning purpose only."
+    },
+    {
+      "title": "Well this is oar-gasmic.",
+      "description": "Each Objective gives 10 expe-rience points to the Survivor who takes it for the first time."
+    },
+    {
+      "title": "It’s no Titanic.",
+      "description": "But the rowboat is pretty big. The green Objective token is considered as Equipment and occupies two inventory slots of the Survivor who picks it up. It can’t be traded. The Survivor who carries it to the shelter must spend an extra Action at the beginning of his turn in order to lift and carry the rowboat. Otherwise, he can’t move. Both doors in tile 3B must be open in order to fit the rowboat into the building."
+    },
+    {
+      "title": "Why couldn’t it be a motorboat?",
+      "description": "Each red Objective token is considered as Equipment and occupies one inven-tory slot of the Survivor who picks it up. They can be traded as any other Equipment cards."
+    },
+    {
+      "title": "My kingdom for an oar!",
+      "description": "If a Zombie takes an oar after attacking or if a Survivor carrying one of these oars dies, the oar is taken away by the Zombies and lost. Mission failed."
+    }
+  ],
+  "tilesNeeded": [
+    "5B",
+    "6B",
+    "5C",
+    "2C",
+    "1C",
+    "3B"
+  ],
+  "tilesNeededRaw": "5B, 6B, 5C, 2C, 1C & 3B.",
+  "credits": [
+    "Stephen D. Forchielli"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c11/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "tiles": [
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.969,
+      "margin": 0.106,
+      "confidence": 0.969
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.981,
+      "margin": 0.581,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.941,
+      "margin": 0.117,
+      "confidence": 0.941
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.877,
+      "margin": 0.421,
+      "confidence": 0.877
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.975,
+      "margin": 0.566,
+      "confidence": 0.975
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.952,
+      "margin": 0.509,
+      "confidence": 0.952
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    145.7,
+    480.0,
+    528.4,
+    735.5
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.949,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -1,0 +1,170 @@
+{
+ "replace": [
+  {
+   "from": {
+    "tokenName": "classic-prison-outbreak-Door-Violet-Open",
+    "x": 389.6,
+    "y": 61.6
+   },
+   "to": {
+    "tokenName": "classic-base-Door-Green-Open",
+    "scale": 0.118
+   }
+  },
+  {
+   "from": {
+    "tokenName": "classic-prison-outbreak-Door-Violet-Open",
+    "x": 347.4,
+    "y": 74.1
+   },
+   "to": {
+    "tokenName": "classic-base-Door-Green-Open",
+    "scale": 0.118
+   }
+  }
+ ],
+ "remove": [
+  {
+   "tokenName": "classic-prison-outbreak-Door-Violet",
+   "x": 405.9,
+   "y": 143.4
+  }
+ ],
+ "add": [
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 368.2,
+   "y": 45.4,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 423.8,
+   "y": 10.5,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 423.8,
+   "y": 35.7,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 300.8,
+   "y": 111.3,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 348.5,
+   "y": 110.3,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-White",
+   "x": 343.6,
+   "y": 147.5,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 476.7,
+   "y": 87,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 500.6,
+   "y": 87,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 423.8,
+   "y": 137,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 473.5,
+   "y": 137,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 423.8,
+   "y": 188.7,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 474.2,
+   "y": 188.7,
+   "rotation": 90
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 366.3,
+   "y": 168.4,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Cell-Door-Violet",
+   "x": 367.6,
+   "y": 205.6,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Door-Neutral",
+   "x": 225.8,
+   "y": 154.8,
+   "rotation": 135,
+   "scale": 0.118
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Prison-Main-Entry-Door-Violet",
+   "x": 120.7,
+   "y": 231.4,
+   "rotation": 90,
+   "scale": 0.15
+  },
+  {
+   "tokenName": "classic-prison-outbreak-Switch-Violet",
+   "x": 145.4,
+   "y": 188.2,
+   "rotation": 0
+  },
+  {
+   "tokenName": "classic-base-Objective-Blue",
+   "x": 326.6,
+   "y": 112.2,
+   "rotation": 45
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 406.4,
+   "y": 212.6,
+   "rotation": 45
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 493.6,
+   "y": 212.6,
+   "rotation": 45
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 406.4,
+   "y": 237.2,
+   "rotation": 45
+  },
+  {
+   "tokenName": "classic-base-Objective-Red",
+   "x": 493.6,
+   "y": 237.2,
+   "rotation": 45
+  }
+ ],
+ "note": "Added cell doors, switch, 45-degree objectives (blue and 4 red diamonds) and door, violet main entry door; two green open doors fixed; false violet door removed. Tanks have no art."
+}

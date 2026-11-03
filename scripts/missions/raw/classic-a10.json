@@ -1,0 +1,135 @@
+{
+  "id": "classic-a10",
+  "source": "classic",
+  "code": "A10",
+  "title": "Zombies & Cars",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "This is only a tiny town, but it has not been plundered yet because it’s swarming with zombies. Moreover, there are two gas stations. The cars here may be functional! It sounds good, because I need a break.",
+  "objectives": [
+    "Gather supplies. Take all Objectives.",
+    "Find some food. Collect at least one supply card per remaining Survivor. The supply cards can be either Canned Food, Rice or Water cards.",
+    "Keep on moving. Reach the Exit Zone with the remaining Survivors in one or more cars. A Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies. Gather the Equipment cards and Survivors that escaped: you win if you have at least one supply card per remaining Survivor."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Batteries!",
+      "description": "Clothes! Toothpaste! Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Enter the pimpmobiles.",
+      "description": "Cars can enter the garage Zones if the two corresponding garage doors are opened. Cars can’t go in other building Zones."
+    },
+    {
+      "title": "You can use cars.",
+      "description": ""
+    },
+    {
+      "title": "Pimpmobile.",
+      "description": "Each pimpmobile can be searched only once. It contains either the Evil Twins or Ma’s Shotgun (draw randomly)."
+    }
+  ],
+  "tilesNeeded": [
+    "3B",
+    "3C",
+    "4B",
+    "4C",
+    "4D",
+    "4E"
+  ],
+  "tilesNeededRaw": "3B, 3C, 4B, 4C, 4D & 4E.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a10/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "objectivesPreamble": "Accomplish the following tasks in this order:",
+  "tiles": [
+    {
+      "tileName": "classic-base-3C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.818,
+      "margin": 0.03,
+      "confidence": 0.818
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.993,
+      "margin": 0.011,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.987,
+      "margin": 0.504,
+      "confidence": 0.987
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.981,
+      "margin": 0.544,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.959,
+      "margin": 0.444,
+      "confidence": 0.959
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.976,
+      "margin": 0.457,
+      "confidence": 0.976
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    225.1,
+    51.0,
+    527.0,
+    503.9
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.952,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

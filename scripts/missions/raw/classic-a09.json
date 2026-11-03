@@ -1,0 +1,110 @@
+{
+  "id": "classic-a09",
+  "source": "classic",
+  "code": "A9",
+  "title": "Keepsake Junction",
+  "difficultyLabel": "Easy",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We did really stupid things at first, like vowing to “protect” civilians. We defined “civilians” as the ones who didn’t take arms to defend themselves. Easy prey for zombies, we thought. We finally understood a “civilian” was just an unborn zombie, not infected yet, but soon-to-be. To keep this important lesson, we regularly go into some kind of training grounds we called Keepsake Junction. We select a beautiful junction. We make lots of noise to lure zombies and we do our best to “hold the line” as long as we can. When we’re about to break, we get out. At this very moment we say the ritual sentence: “that was plainly dumb...”",
+  "objectives": [
+    "Take all objectives.",
+    "Get to Red Level with at least one Survivor."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Hey, I found a ghetto blaster!",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. Put the blue Objective at random among the red Objectives. The blue Spawn Zone is activated when the blue Objective is taken."
+    },
+    {
+      "title": "You can use the police car.",
+      "description": ""
+    },
+    {
+      "title": "Police car.",
+      "description": "You can Search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! Card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "2C",
+    "5C",
+    "5F"
+  ],
+  "tilesNeededRaw": "1B, 2C, 5C & 5F.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a09/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "objectivesPreamble": "Accomplish all the following tasks in this order:",
+  "tiles": [
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.99,
+      "margin": 0.539,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.963,
+      "margin": 0.384,
+      "confidence": 0.963
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.923,
+      "margin": 0.526,
+      "confidence": 0.923
+    },
+    {
+      "tileName": "classic-base-5F",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.969,
+      "margin": 0.425,
+      "confidence": 0.969
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    199.5,
+    324.1,
+    583.7,
+    707.9
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.961,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

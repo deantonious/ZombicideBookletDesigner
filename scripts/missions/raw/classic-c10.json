@@ -1,0 +1,137 @@
+{
+  "id": "classic-c10",
+  "source": "classic",
+  "code": "C10",
+  "title": "Moving On",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We have been holding out in our downtown apartment since the outbreak but now our food’s run out. Time to make a move and get out of here! All was fine until we turned a corner and ran into what must have been fifty of them. We ran and we’re still running... But we’re tired and hungry and can’t keep this up without food and water.",
+  "objectives": [
+    "Food and water. There is some food and water in this area! Take this opportunity to eat and drink as much as you can. Zones where you can find food and drinks are marked with a red “X”. Take all the Objective.",
+    "Escape the horde. Reach the Exit Zone with all remai-ning Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "It’s so good to eat and drink!",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "The horde.",
+      "description": "The Zombies you are trying to outrun reach the board at the second turn and keep on coming afte-rwards. When you spawn the Zombies for the second turn, the Zombie blue Spawn Zone activates. Read the Zombie cards drawn for this Spawn Zone at the Yellow Danger Le-vel, no matter which Danger Level has been reached by the Survivors."
+    },
+    {
+      "title": "You can use the cars.",
+      "description": ""
+    },
+    {
+      "title": "Pimpmobile.",
+      "description": "The pimpmobile can be searched only once. It contains either Ma’s Shotgun, or the Evil Twins (draw randomly)."
+    },
+    {
+      "title": "Police car.",
+      "description": "You can search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "4B",
+    "2C",
+    "4C",
+    "3B",
+    "1C",
+    "2B"
+  ],
+  "tilesNeededRaw": "4B, 2C, 4C, 3B, 1C & 2B.",
+  "credits": [
+    "Troy Mackaway"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c10/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "tiles": [
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.962,
+      "margin": 0.522,
+      "confidence": 0.962
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.985,
+      "margin": 0.106,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.94,
+      "margin": 0.477,
+      "confidence": 0.94
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.704,
+      "margin": 0.307,
+      "confidence": 0.704
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.979,
+      "margin": 0.53,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.952,
+      "margin": 0.191,
+      "confidence": 0.952
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    144.3,
+    480.0,
+    527.0,
+    735.4
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.92,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

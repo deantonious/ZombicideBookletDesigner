@@ -56,7 +56,8 @@ describe('libraryMissionToMission', () => {
 const DETECTED = import.meta.glob<{ default: { tokenName: string; board: number; x: number; y: number }[] }>('../../scripts/missions/tokens/*.json', { eager: true });
 
 describe('library tokens', () => {
-  const withTokens = MISSION_LIBRARY.filter((m) => m.tokens && m.tokens.length > 0);
+  // Classic missions use Classic token art, may overhang the board edge and have their own checks (classicMissions.test.ts)
+  const withTokens = MISSION_LIBRARY.filter((m) => m.source !== 'classic' && m.tokens && m.tokens.length > 0);
   it('exist for many missions and are flagged partial', () => {
     expect(withTokens.length).toBeGreaterThan(40);
     for (const m of withTokens) {

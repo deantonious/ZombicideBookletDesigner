@@ -1,0 +1,145 @@
+{
+  "id": "classic-a33",
+  "source": "classic",
+  "code": "A33",
+  "title": "Drive By Bombing",
+  "difficultyLabel": "Very hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 45,
+  "durationMax": 45,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Night is falling and we don’t have time to clean out the block. So Phil came up with a risky but fun idea: lure the zombies to us and blast them in the quickest available way. Buuuut... Ned and Wanda showed a little too much enthusiasm and made the infected come before we were fully prepared. The daily challenge is exploring the houses nearby to look for bottled gas, stuff the tanks in cars, and blow the zombie herd away. Hurry up - they’re coming! Ready? Steady? GO!",
+  "objectives": [
+    "Blast all Spawn Zones. Either use a Molotov or perform a drive-by bombing (see special rules) on each ACTIVE Spawn Zone. The blue Spawn Zone can be ignored unless it gets activated—then it has to be blasted. The Mission fails when a Survivor is eliminated."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setting the scene:",
+      "description": "Put the blue and the green Objectives randomly among the red Objectives, face down."
+    },
+    {
+      "title": "Bottled gas.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. Place a red Objective in the Inventory of the Survivor who takes it. It occupies a slot and can be traded. If it is destroyed or lost, the Mission fails. The blue and green Objectives are discarded once they are found."
+    },
+    {
+      "title": "Drive-by bombing.",
+      "description": "A Survivor carrying a red Objective can spend one Action to place it in a car they are occupying. Set the red Objective on the car token. A car with a red Objective can be shot at with a Ranged Action (with the same priority order as a Survivor). The car explodes when a “6” is obtained with any Ranged Action targeting it, generating a Molotov effect in the zone it occupies. The shooting Survivor earns all XP. This rule may be used to neutralize active Spawn Zones."
+    },
+    {
+      "title": "Blocking zombies’ path.",
+      "description": "A Zombie Spawn token is removed whenever a Molotov effect is applied in its Zone. Set the token on any other active Spawn Zone, increasing its Spawn rate! The Mission succeeds as soon as there is no other Spawn Zone to put the tokens on."
+    },
+    {
+      "title": "It smells… GAS!",
+      "description": "The gas tank you just found is leaking! When the blue Objective is found, keep it in the Zone and apply the following effects: - The blue Spawn Zone activates. - At the end of the current Players’ Phase, discard the blue Objective. All Actors in the blue Objective’s building are eliminated. No XP is gained."
+    },
+    {
+      "title": "Metal shutter.",
+      "description": "The green door cannot be opened by normal means. Instead, the green door opens when the green Objective is taken. Immediately resolve a Zombie Spawn in the building. Yes, the key may be behind the green door. Bad luck."
+    },
+    {
+      "title": "Cars can be used.",
+      "description": "- You can Search a Pimpmobile only once. It contains either the Ma’s Shotgun or the Evil Twins (choose randomly). - You can Search a Police Car more than once. Draw cards until you find a weapon. Discard the other cards. The “Aaahh!!” card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "5B",
+    "5D",
+    "5E"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 5B, 5D & 5E.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a33/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Zombicide Season 1.",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.975,
+      "margin": 0.521,
+      "confidence": 0.975
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.968,
+      "margin": 0.305,
+      "confidence": 0.968
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.979,
+      "margin": 0.355,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.943,
+      "margin": 0.188,
+      "confidence": 0.943
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.942,
+      "margin": 0.204,
+      "confidence": 0.942
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.991,
+      "margin": 0.31,
+      "confidence": 0.991
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    28.3,
+    396.0,
+    527.0,
+    728.4
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.966,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

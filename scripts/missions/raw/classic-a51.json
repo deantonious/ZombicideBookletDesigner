@@ -1,0 +1,132 @@
+{
+  "id": "classic-a51",
+  "source": "classic",
+  "code": "A51",
+  "title": "Not Just A Scratch (a Taxi Saga - Part 3)",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "After a restful night in Prison, we woke up and saw that Robert, the Taxi Driver, is in a rage and has shaved his head into a mohawk. Haven’t we seen this in a movie before? “That berserker guy scratched my Taxi! Are you ready to dish out some payback? ”",
+  "objectives": [
+    "Reach the Red Danger Level with at least 1 Survivor.",
+    "Reach the Exit Zone with the Taxi driver and all Survivors. Any Survivor may escape through this Zone at the end of the Turn as long as there are no Zombies in it. The Taxi driver may escape in the same way at the end of any Action performed with him."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup.",
+      "description": "- Set Walkers and a Berserker Abomination in the indicated Zones. - Choose a Survivor: they get 2 Noise tokens. They are used as counters for the Angry Taxi Driver rules below. - If continuing from previous parts of this campaign, there is no Starting Equipment. Instead, each Survivor starts with an Equipment card they kept from the previous Mission."
+    },
+    {
+      "title": "Angry taxi driver.",
+      "description": "The Taxi cannot be driven or entered. At the end of each Zombies’ Phase, the Taxi driver moves 2 Zones (no more, no less), in a direction chosen by the players. It is considered a regular Car Attack with the following changes: it hits on 3+ and deals 2 Damage per Hit. The Survivor given the counters may freely discard 1 of them and choose 1 of the following: - The Taxi moves only 1 Zone. - The Taxi moves 4 Zones."
+    },
+    {
+      "title": "A nice shot.",
+      "description": "The Observation Tower may be climbed from any adjacent Zone."
+    }
+  ],
+  "tilesNeeded": [
+    "1P",
+    "2P",
+    "3P",
+    "4P",
+    "9P",
+    "10P"
+  ],
+  "tilesNeededRaw": "1P, 2P, 3P, 4P, 9P, & 10P.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": true,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-a51/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "subtitle": "A TAXI SAGA - PART 3",
+  "materialNeeded": "Season 2: Prison Outbreak.",
+  "objectivesPreamble": "Run’em over. Accomplish these Objectives in order to win the game.",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-4P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.986,
+      "margin": 0.498,
+      "confidence": 0.986
+    },
+    {
+      "tileName": "classic-prison-outbreak-10P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.983,
+      "margin": 0.0,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-prison-outbreak-1P",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.985,
+      "margin": 0.357,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-prison-outbreak-3P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.974,
+      "margin": 0.467,
+      "confidence": 0.974
+    },
+    {
+      "tileName": "classic-prison-outbreak-9P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.989,
+      "margin": 0.005,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-prison-outbreak-2P",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.981,
+      "margin": 0.487,
+      "confidence": 0.981
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    28.3,
+    480.0,
+    393.3,
+    723.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.983,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

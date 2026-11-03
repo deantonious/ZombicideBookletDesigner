@@ -1,0 +1,131 @@
+{
+  "id": "classic-a25",
+  "source": "classic",
+  "code": "A25",
+  "title": "The Tunnel - Part 1",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 8
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Rue Morgue",
+    "Angry Neighbors"
+  ],
+  "intro": "We don’t know who dug this tunnel, and that’s quite intriguing. We’re going down to get answers. Who knows? There might be survivors on the other side. A shelter, friends perhaps... maybe even food!",
+  "objectives": [
+    "You just reached the end of the tunnel. Check the other side. Take all the Objectives. Be careful! You definitely don’t want to fight zombies in a tunnel. The Mission fails as soon as a Zombie reaches the Player Starting Area."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "We could use some help.",
+      "description": "Each Survivor begins the game with a Companion (see Angry Neighbors) of their player’s choice."
+    },
+    {
+      "title": "Hey, look what I found!",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "This is no heaven.",
+      "description": "You’ll soon discover why they barricaded the doors. Destroyed barricades can be rebuilt."
+    }
+  ],
+  "tilesNeeded": [
+    "1R",
+    "3R",
+    "4R",
+    "6R",
+    "10R",
+    "11V"
+  ],
+  "tilesNeededRaw": "1R, 3R, 4R, 6R, 10R & 11V.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "rue-morgue",
+  "requiredBoxes": [
+    "Rue Morgue",
+    "Angry Neighbors"
+  ],
+  "pdf": "references/missions/classic/rue-morgue/classic-a25/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 3: Rue Morgue, Angry Neighbors.",
+  "tiles": [
+    {
+      "tileName": "classic-angry-neighbors-11V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.933,
+      "margin": 0.456,
+      "confidence": 0.933
+    },
+    {
+      "tileName": "classic-angry-neighbors-10R",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.936,
+      "margin": 0.514,
+      "confidence": 0.936
+    },
+    {
+      "tileName": "classic-rue-morgue-4R",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.99,
+      "margin": 0.676,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-rue-morgue-1R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.926,
+      "margin": 0.479,
+      "confidence": 0.926
+    },
+    {
+      "tileName": "classic-rue-morgue-6R",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.98,
+      "margin": 0.481,
+      "confidence": 0.98
+    },
+    {
+      "tileName": "classic-rue-morgue-3R",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.992,
+      "margin": 0.512,
+      "confidence": 0.992
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    85.0,
+    402.9,
+    583.7,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.96,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

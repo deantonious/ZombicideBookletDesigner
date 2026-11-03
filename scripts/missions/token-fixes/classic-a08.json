@@ -1,0 +1,7 @@
+{
+  "add": [
+    { "tokenName": "classic-base-Exit", "x": 14.5, "y": 247, "rotation": 0 },
+    { "tokenName": "classic-base-Spawn-Point-Red", "x": 247, "y": 13, "rotation": 0 }
+  ],
+  "note": "Added the lower-left EXIT and the red Spawn Zone at the top of the third column (under the copyright text); both missed by the detector."
+}

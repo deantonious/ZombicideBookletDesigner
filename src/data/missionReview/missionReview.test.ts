@@ -152,7 +152,7 @@ describe('committed proposals and reviews', () => {
   it('cover every library mission and validate without errors', () => {
     const proposals = Object.entries(proposalFiles).map(([p, v]) => [p.replace(/^.*\/(.+)\.json$/, '$1'), v] as const);
     // adapted missions (source 'udo') carry their own verified map data (scripts/missions/adapted) and have no review proposal
-    expect(proposals.length).toBe(MISSION_LIBRARY.filter((m) => m.source !== 'udo').length);
+    expect(proposals.length).toBe(MISSION_LIBRARY.filter((m) => m.source !== 'udo' && m.source !== 'classic').length);
     for (const [id, a] of proposals) {
       expect(a.missionId, id).toBe(id);
       expect(lib.has(id), id).toBe(true);

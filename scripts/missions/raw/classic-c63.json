@@ -1,0 +1,148 @@
+{
+  "id": "classic-c63",
+  "source": "classic",
+  "code": "C63",
+  "title": "The Tatoo",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "Watts had a very peculiar neighbour who believed in the coming apocalypse. I guess he was on to something. Anyway, the guy ended up transforming his trailer into a stronghold with plenty of food and survival gear. It opens only by scanning a specific bar code that the guy had tattooed on his hand. Watts had forgotten all about it until he found the mental institute’s list of patients. Guess what? The guy is on that list! The things we do for a bunch of sparkling water bottles...",
+  "objectives": [
+    "Free the guy. Set the Berserker Abomination free. It’s actually locked in the padded cells.",
+    "Free the tattoo. Chop off the guy’s left hand by rolling a successful Melee Action on the Berserker Abomination. The Equipment used for that task doesn’t need Characteristics that could actually kill the Abomination, since you don’t want to kill it…yet! Being one-hand doesn’t change anything about the Berserker Abomination.",
+    "Free yourselves. Reach the Exit Zone with all Survivors and the tattooed hand. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "A veteran’s start.",
+      "description": "After the starting Equipment has been distributed, every Survivor gets to draw from the Equipment deck until he gets a weapon. If a Survivor draws an “Aaahh!” card, he stops drawing, gets no weapon, and a Walker is placed in the Survivors’ starting area. Other Survivors may still draw cards. These draws are not Search Actions."
+    },
+    {
+      "title": "Bar code behind bars.",
+      "description": "Put a red Objective token on the Berserker Abomination. This is the tattoo (and the hand beneath). The Survivor who takes this Objective gets 5 experience points and puts the tattoo Objective in his inventory. Treat it like an Equipment card. The game is lost if the tattoo is discarded."
+    },
+    {
+      "title": "Asylum compound.",
+      "description": "When revealing any building room, apply the Danger Level above the current Danger Level (Yellow instead of Blue, for example). Red is the maximum. This rule doesn’t apply for Zombie spawning (Zombie Phase / Step 2)."
+    },
+    {
+      "title": "Disable the security locks.",
+      "description": "Activating the purple Switch opens the purple cells doors. The purple prison main entry door doesn’t open, but it can be opened after activating the Switch. The purple Spawn Zone activates. The Survivor activating a Switch for the first time also gains 5 experience points. The Switch can only be activated once."
+    },
+    {
+      "title": "Rotating security gate.",
+      "description": "When the yellow Switch is activated: - The rotating security gate rotates a quarter turn to the left or to the right (choose the direction of rotation each time the Switch is used). - The yellow Spawn Zones receives a Skill counter (see “More rotating security gates?”)."
+    },
+    {
+      "title": "More rotating security gates?",
+      "description": "The yellow Spawn Zone receives one Spawn card per Skill counter on it. It doesn’t spawn if there is no Skill counter."
+    },
+    {
+      "title": "The hippiemobile.",
+      "description": "It can be Searched once, giving two Gunblades. It can be driven."
+    }
+  ],
+  "tilesNeeded": [
+    "3P",
+    "4P",
+    "8P",
+    "9P",
+    "17P",
+    "18P"
+  ],
+  "tilesNeededRaw": "3P, 4P, 8P, 9P, 17P & 18P.",
+  "credits": [
+    "Christophe Müller de Schongor"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-c63/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Zombicide Season 2: Prison Outbreak.",
+  "objectivesPreamble": "This is the three-step plan we figured out to get our hands on this hand:",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.803,
+      "margin": 0.427,
+      "confidence": 0.803
+    },
+    {
+      "tileName": "classic-prison-outbreak-3P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.922,
+      "margin": 0.546,
+      "confidence": 0.922
+    },
+    {
+      "tileName": "classic-prison-outbreak-9P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.968,
+      "margin": 0.593,
+      "confidence": 0.968
+    },
+    {
+      "tileName": "classic-prison-outbreak-4P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.8,
+      "margin": 0.424,
+      "confidence": 0.8
+    },
+    {
+      "tileName": "classic-prison-outbreak-17P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.973,
+      "margin": 0.433,
+      "confidence": 0.973
+    },
+    {
+      "tileName": "classic-prison-outbreak-18P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.975,
+      "margin": 0.492,
+      "confidence": 0.975
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    28.3,
+    312.0,
+    310.7,
+    735.5
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.907,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

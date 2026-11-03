@@ -1,0 +1,165 @@
+{
+  "id": "classic-c12",
+  "source": "classic",
+  "code": "C12",
+  "title": "Axes & Alleys",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 60,
+  "durationMax": 60,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We are getting ready to leave the city, but we are making one last sweep through the neighbourhood looking for any supplies we can bring with us. There are lots of infected here... I worry about stumbling upon a nest. We have to be careful.",
+  "objectives": [
+    "One last sweep. Areas of interest are shown on the map with a red “X”. Visit each of them and take all Objectives.",
+    "Food stocking. Find at least 1 Canned Food, 1 Rice and 1 Water cards.",
+    "Leaving the town. Reach the Exit Zone with the remai-",
+    "ning Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies. Ga-ther the Equipment and Survivors that escaped. You win if you have at least one Canned Food, one Rice and one Water cards."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Looking for supplies.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "You’ve found the nest.",
+      "description": "You’re so lucky. Put the blue Objective randomly among the Objectives, face down. When this Objective is taken, replace it by the blue Spawn Zone, draw immediately a Zombie card and place the requested Zombies in the Zone. Extra activations and sewer spawning Zombie cards are ignored for this draw."
+    },
+    {
+      "title": "You can’t use the car.",
+      "description": ""
+    },
+    {
+      "title": "A derelict police car.",
+      "description": "This car doesn’t work anymore, but maybe the previous owner forgot some weapons in the trunk? You can Search the police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "4E",
+    "6B",
+    "5C",
+    "1C",
+    "5B",
+    "5D",
+    "3B",
+    "2C",
+    "5F"
+  ],
+  "tilesNeededRaw": "4E, 6B, 5C, 1C, 5B, 5D, 3B, 2C & 5F.",
+  "credits": [
+    "Lucas McDaniel"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c12/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "tiles": [
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.981,
+      "margin": 0.566,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-6B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.992,
+      "margin": 0.543,
+      "confidence": 0.992
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.941,
+      "margin": 0.096,
+      "confidence": 0.941
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.989,
+      "margin": 0.48,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.983,
+      "margin": 0.095,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.988,
+      "margin": 0.261,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.968,
+      "margin": 0.57,
+      "confidence": 0.968
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.976,
+      "margin": 0.524,
+      "confidence": 0.976
+    },
+    {
+      "tileName": "classic-base-5F",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.939,
+      "margin": 0.303,
+      "confidence": 0.939
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    28.3,
+    352.6,
+    411.0,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.973,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

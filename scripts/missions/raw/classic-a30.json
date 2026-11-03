@@ -1,0 +1,128 @@
+{
+  "id": "classic-a30",
+  "source": "classic",
+  "code": "A30",
+  "title": "Zombie Burger",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Before the zombies, Fat Joe Burger was a famous place where you could eat amazing burgers with a unique taste. Fat Joe had a “ special ingredient ” in his secret recipe, you see. Well, it seems that this special ingredient has some unpleasant effects on zombies. First, it attracts them. Second, it gives them an otherworldly stink. You can smell them blocks away whenever the wind blows in the wrong direction. And finally, after eating enough of this special ingredient, some zombies mutate beyond recognition and become deadly toxic. All this means that Fat Joe Burger and the vicinity require a zombicide. We will destroy all stocks of the special ingredient that we can find!",
+  "objectives": [
+    "Find any stock of Fat Joe’s special ingredient. Take all the Objectives.",
+    "Where is Fat Joe? Eliminating a Fatty grants the Survivor one of the remaining Objectives from the Fat Joe pile (and gives an additional 5 XP).",
+    "Fat Joe’s keys. The blue door can’t be opened until the blue Objective has been taken. The green door can’t be opened until the green Objective has been taken.",
+    "Optional: Zombie Burger. Use this rule if you play with Toxic City Mall. Taking a double-sided red Objective (either by taking it or getting it with the Fat Joe pile) means your team found a stock of Fat Joe’s special ingredient. During the next Spawn Step, draw Zombie cards from the Toxic Zombie pile instead of the classic one. Taking multiple red Objectives during the same Game Turn has no additional effect."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Setup: Fat Joe’s keys and special ingredients stocks.",
+      "description": "- Put two red Objectives on tiles 1B and 2B. - Shuffle all remaining red Objectives with the blue and the green ones. Randomly put six of them on tiles 5B, 5C, and 6C. Collect the remaining Objectives tokens in a special “Fat Joe” pile face down and near the board. Each Objective gives 5 experience points to the Survivor who takes it. - Optional: If you use Toxic City Mall, place all Toxic Zombie cards in a separate pile."
+    },
+    {
+      "title": "Empty metro station.",
+      "description": "Nothing to loot there. The starting"
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "2B",
+    "5B",
+    "5D",
+    "6C",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 2B, 5B, 5D, 6C & 7B.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a30/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide Season 1. (Optional: Toxic",
+  "tiles": [
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.856,
+      "margin": 0.099,
+      "confidence": 0.856
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.955,
+      "margin": 0.53,
+      "confidence": 0.955
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.937,
+      "margin": 0.214,
+      "confidence": 0.937
+    },
+    {
+      "tileName": "classic-base-6C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.977,
+      "margin": 0.568,
+      "confidence": 0.977
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.963,
+      "margin": 0.567,
+      "confidence": 0.963
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.968,
+      "margin": 0.484,
+      "confidence": 0.968
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    283.6,
+    52.2,
+    527.0,
+    417.1
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.943,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

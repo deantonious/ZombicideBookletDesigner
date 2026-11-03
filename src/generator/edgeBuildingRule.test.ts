@@ -161,7 +161,7 @@ describe('official joins vs the building rule (report)', () => {
     let slop = 0;
     const big: string[] = [];
     const fb: string[] = [];
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'udo' && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)))) {
+    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'udo' && x.source !== 'classic' && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)))) {
      for (const tiles of [m.tiles, ...(m.extraMaps ?? []).map((e) => e.tiles)]) {
       for (const a of tileAdjacencies(tiles)) {
         joins++;

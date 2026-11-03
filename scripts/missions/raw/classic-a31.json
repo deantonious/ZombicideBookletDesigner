@@ -1,0 +1,140 @@
+{
+  "id": "classic-a31",
+  "source": "classic",
+  "code": "A31",
+  "title": "Just A Nightmare",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 150,
+  "durationMax": 150,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "Night after night, I wake up from this horrible nightmare. I’m in a prison. All the doors are wide open. Zombies are coming from everywhere. I can’t see an exit. No escape. I don’t need to explain how it ends, right? Last night, I woke up with an idea. I’m a survivor. I zombicide. I don’t escape the zombie invasion, I face it-and it’s fun! This is a zombie nightmare, so I don’t have to fear it. I will go to bed, face it, and it will be fun!",
+  "objectives": [
+    "Reach the Orange Danger Level with all Survivors. Zombicide time!",
+    "Find the exit. Take the Objectives until you find the Yellow one. Replace it with the Exit token.",
+    "Get out of this nightmare. Reach the Exit Zone with all starting Survivors. Any Survivor may escape through this Zone at the end of his Turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup: A prison for your soul.",
+      "description": "- Place one yellow and three red Objectives randomly, face down. These Objectives can’t be taken until all Survivors have reached the Orange Danger Level. Each Objective gives 5 experience points to the Survivor who takes it. - Spawn Zombies in the building Zones of the starting tile (14P)."
+    },
+    {
+      "title": "From the black depths of your imagination.",
+      "description": "- Each Game Round, before the First Player begins, spawn Zombies in every building Zone on the starting tile (14P). - Each time a Survivor enters a tile without another Survivor on it, Spawn Zombies in every building Zone on the tile."
+    },
+    {
+      "title": "I see rotten people!",
+      "description": "The purple and the white Spawn Zones are inactive from the beginning. Flip the corresponding token to its active red side whenever a Zombie enters its Zone."
+    },
+    {
+      "title": "Switches of triumphant will.",
+      "description": "- Activate the purple Switch to flip the purple Spawn Zone token to its inactive purple side. - Activate the white Switch to flip the white Spawn Zone token to its inactive white side. Activating a Switch gives 5 experience points to the Survivor who activates it. A Switch cannot be activated if the corresponding colored token already shows its colored side."
+    },
+    {
+      "title": "Optional: shifting memories.",
+      "description": "If you use Season 3: Rue Morgue, Angry Neighbors and/or Toxic City Mall, place the corresponding Equipment cards and Zombie cards in separate piles. Start the game using the Prison Outbreak cards. Each time a Survivor reaches a new Danger Level, draw a card from each Zombie pile, shuffle them, and draw one at random. Until a Survivor reaches a new Danger Level, draw from the Equipment and Zombie piles of the corresponding box."
+    }
+  ],
+  "tilesNeeded": [
+    "8P",
+    "11P",
+    "12P",
+    "13P",
+    "14P",
+    "15P"
+  ],
+  "tilesNeededRaw": "8P, 11P, 12P, 13P, 14P & 15P.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-a31/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 2: Prison Outbreak. (Optional: Zombicide Season 1, Season 3: Rue Morgue, Angry",
+  "objectivesPreamble": "You aren’t trapped with a bunch of Zombies. They are trapped with you! Complete these objectives in the indicated order to win the game.",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-12P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.995,
+      "margin": 0.519,
+      "confidence": 0.995
+    },
+    {
+      "tileName": "classic-prison-outbreak-13P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.993,
+      "margin": 0.479,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.994,
+      "margin": 0.537,
+      "confidence": 0.994
+    },
+    {
+      "tileName": "classic-prison-outbreak-14P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.945,
+      "margin": 0.509,
+      "confidence": 0.945
+    },
+    {
+      "tileName": "classic-prison-outbreak-11P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.983,
+      "margin": 0.605,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-prison-outbreak-15P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.983,
+      "margin": 0.578,
+      "confidence": 0.983
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    169.8,
+    161.4,
+    527.0,
+    697.2
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.982,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

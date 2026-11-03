@@ -1,0 +1,15 @@
+{
+  "add": [
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 16.9, "y": 190.6, "rotation": 0, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 64.5, "y": 172.3, "rotation": 270, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 64.5, "y": 205.7, "rotation": 270, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 64.5, "y": 238.6, "rotation": 270, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 113, "y": 190.6, "rotation": 0, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 145, "y": 190.6, "rotation": 0, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 192.7, "y": 172.3, "rotation": 270, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 192.7, "y": 205.7, "rotation": 270, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 192.7, "y": 238.6, "rotation": 270, "scale": 0.225 },
+    { "tokenName": "classic-rue-morgue-Tent-Back", "x": 129, "y": 238.6, "rotation": 270, "scale": 0.225 }
+  ],
+  "note": "10 face-down tents (Tent-Back) on the lower half were missed. Tents are placed randomly in the real game."
+}

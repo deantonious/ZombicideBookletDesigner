@@ -40,8 +40,6 @@
     "edition": "Game Edition",
     "ribbonTitle": "Ribbon Title",
     "ribbonEdition": "Ribbon Edition",
-    "ribbonAlternate": "Alternate Ribbon Sides",
-    "ribbonAlternateTooltip": "Put the ribbon on the right of odd pages and the left of even pages, like a printed book",
     "pageSize": "Page Size"
   },
   "cover": {
@@ -113,6 +111,7 @@
     "deleteSelected": "Delete Selected"
   },
   "missionPage": {
+    "continued": "{name} (continued)",
     "survivor": "Survivor",
     "survivors": "Survivors",
     "minutes": "minutes",
@@ -156,7 +155,12 @@
     "materialsGrouping": "Material Needed Grouping",
     "materialsGroupingExpansion": "By game and expansion",
     "materialsGroupingGame": "By game only",
-    "sectorGridDivisions": "Sector paint grid (cells per tile side)"
+    "sectorGridDivisions": "Sector paint grid (cells per tile side)",
+    "ribbonSide": "Side ribbon position",
+    "ribbonSideAlternate": "Alternate (like a printed book)",
+    "ribbonSideRight": "Right",
+    "ribbonSideLeft": "Left",
+    "ribbonSideTooltip": "Where the yellow vertical ribbon sits on every page of this campaign"
   },
   "maps": {
     "tabsLabel": "Mission maps",
@@ -592,7 +596,7 @@
     },
     "collection": {
       "expansions": "Your expansions",
-      "expansionsHelp": "Tick the boxes you own. Only missions and tiles from these are used.",
+      "expansionsHelp": "Tick the boxes you own, and mix expansions from different base games. Random maps only use tiles that have generator data (2nd edition); library missions need all of their boxes ticked.",
       "presetCore": "Core box only",
       "presetAll": "Everything",
       "counts": "{missions} library missions playable · {tiles} tiles usable for random maps",
@@ -653,7 +657,8 @@
       "kvm": "Kvm fan missions",
       "kvmgn": "Kvm Gaming Nights",
       "dd": "DD",
-      "udo": "Udo's Hall of Fame (adapted)"
+      "udo": "Udo's Hall of Fame (adapted)",
+      "classic": "Classic fan missions (1st edition)"
     },
     "map": {
       "title": "Random map options",

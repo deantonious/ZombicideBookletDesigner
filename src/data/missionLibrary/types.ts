@@ -1,7 +1,7 @@
 import type { Difficulty, TileRotation } from '../types';
 
 /** Where a curated library mission comes from (official lines + fan-made). */
-export type LibrarySource = 'wm' | 'kvm' | 'kvmgn' | 'dd' | 'fanmade' | 'udo';
+export type LibrarySource = 'wm' | 'kvm' | 'kvmgn' | 'dd' | 'fanmade' | 'udo' | 'classic';
 
 /** The original a library mission was adapted from (`udo` source): a versioned pointer, not a copy. */
 export interface LibraryReference {
@@ -34,7 +34,10 @@ export interface LibraryMission {
   survivorNames?: string[];
   durationMin: number;
   durationMax: number;
-  /** Expansion ids as returned by `tileExpansion()`: 'base','zc','fh','rio','pariz','cbe2','sg'. */
+  /**
+   * Expansion ids as returned by `tileExpansion()`: 'base','zc','fh','rio','pariz','cbe2','sg'. Classic (1st edition) missions use the
+   * `CLASSIC_EXPANSIONS` ids ('classic-base', 'classic-prison-outbreak', ...) so a 2E collection never admits them.
+   */
   materials: string[];
   intro: string;
   objectives: string[];

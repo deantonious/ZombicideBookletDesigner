@@ -1,0 +1,186 @@
+{
+  "id": "classic-a52",
+  "source": "classic",
+  "code": "A52",
+  "title": "Worst Case Scenario",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 4
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Toxic City Mall",
+    "Rue Morgue"
+  ],
+  "intro": "This sounds like the pitch for one of those crappy movies. Four cool characters throwing punchlines while fighting zombies right in the middle of an earthquake. Scarier than VolcanOcotpus, bloodier than TsunamiGator. DeathQuake, soon in theatres worldwide. Not much hope this will get us an Oscar...",
+  "objectives": [
+    "We’ll need that, for sure. Take all Objectives.",
+    "Cut! Reach the Helicopter. Any Survivor may escape through this Zone at the end of their Turn as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Setup.",
+      "description": "Put a Blue and a Pink Objective randomly among the Red Objectives, facedown."
+    },
+    {
+      "title": "Plot twist!",
+      "description": "Each Objective gives 5 Experience Points to the Survivor who takes it. When the Blue or the Pink Objective is taken, the Spawn Zone of the corresponding color becomes active."
+    },
+    {
+      "title": "Special effects!",
+      "description": "Spawn locators and Event Triggers are not used as usual but combined to indicate weak points in the building’s structure. At the start of each Zombies’ Phase, roll a die. If the result matches one of the weak points, resolve these steps in order: 1- If the Event Trigger is on its side, turn it on its side. It indicates that cracks and crevices have appeared. 2- If the Event Trigger is already on its side, put a small Rubble token in the Zone. It indicates that the weak point has collapsed. All Actors in the Zone are eliminated (no XP is gained). Tokens in the Zone are removed from the board."
+    }
+  ],
+  "tilesNeeded": [
+    "1M",
+    "2M",
+    "2V",
+    "5M",
+    "6V",
+    "9R"
+  ],
+  "tilesNeededRaw": "1M, 2M, 2V, 5M 6V, & 9R.",
+  "credits": [
+    "Charlène Chacha"
+  ],
+  "isCampaign": false,
+  "box": "toxic-city-mall",
+  "requiredBoxes": [
+    "Toxic City Mall",
+    "Rue Morgue"
+  ],
+  "pdf": "references/missions/classic/toxic-city-mall/classic-a52/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide: Rue Morgue, Toxic City Mall",
+  "objectivesPreamble": "Aaaaaand action! Accomplish the objectives in this order to win the game:",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      69,
+      1176,
+      964,
+      1773
+    ],
+    "grid": [
+      3,
+      2
+    ],
+    "cells": [
+      [
+        "2V",
+        0,
+        0
+      ],
+      [
+        "6V",
+        1,
+        0
+      ],
+      [
+        "2M",
+        2,
+        0
+      ],
+      [
+        "9R",
+        0,
+        1
+      ],
+      [
+        "1M",
+        1,
+        1
+      ],
+      [
+        "5M",
+        2,
+        1
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-rue-morgue-2V",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.914,
+      "margin": 0.628,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-6V",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.852,
+      "margin": 0.447,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-2M",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.921,
+      "margin": 0.508,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-rue-morgue-9R",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.582,
+      "margin": 0.245,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-1M",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.848,
+      "margin": 0.452,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-toxic-city-mall-5M",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.82,
+      "margin": 0.476,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    28.2,
+    479.8,
+    393.3,
+    723.4
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.823,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

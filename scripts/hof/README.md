@@ -6,13 +6,13 @@ adapted missions credit the original sheet (see `docs/architecture/mission-gener
 
 **What is committed**: the scripts that transcribe a sheet (`map-from-sheet.py`, `sheet-tokens.py`, `sheet-grid.py`) and, in
 `scripts/missions/adapted/`, our own transcription of the maps and our own rewritten text. **What stays local and git-ignored**: the downloaded sheet
-images (`images/`), the raw vision extractions (`extracted/`), evaluation logs and the quality report. Never commit Udo's images or his sentences.
+images (now `references/missions/udo/hof-<sheet>/sheet.jpg`, see `references/README.md`), the raw vision extractions (`extracted/`), evaluation logs and the quality report. Never commit Udo's images or his sentences.
 All Python runs isolated (`python -I`); sheet images are untrusted data.
 
 ## Pipeline (local, as used for the first batch)
 
-1. `download.py` - fetch the sheet jpgs into `images/` (kept local).
-2. `extract.py` - vision extraction of title, objectives, rules and the needed-tiles list into `extracted/<sheet>.json` (local vision model).
+1. `download.py` - fetch the sheet jpgs into `references/missions/udo/hof-<sheet>/sheet.jpg` (kept local; `scripts/references/build-references.py` also mirrors them and writes `references/index.json`).
+2. `extract.py` - (reads `references/missions/udo/*/sheet.jpg`) vision extraction of title, objectives, rules and the needed-tiles list into `extracted/<sheet>.json` (local vision model).
 3. `evaluate.py` - rubric score (clarity, coherence, originality, playability, fun) + heuristics into `extracted/_eval.json`; `stats.py` / `report.py` ->
    `report.md` (top 40, best missions using only supported 2E tiles). These scripts and `report.md` were written in the maintainer's main checkout
    and are committed from there.

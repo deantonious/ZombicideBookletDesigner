@@ -1,0 +1,166 @@
+{
+  "id": "classic-a34",
+  "source": "classic",
+  "code": "A34",
+  "title": "Zombicide 101",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We just set up in this area and discovered something unusual about the zombies here. They lay ambushes for anyone wandering around the buildings. We found their main nest after a couple hours of research, and we are going to purge them all. This is our town now. Time for Zombicide!",
+  "objectives": [
+    "Purge the district. Reach these objectives in any order to win the game:",
+    "Take all Red Objectives.",
+    "Throw a Molotov in the Green Objective’s Zone (see Special Rules).",
+    "Clear all buildings of Zombies. The Mission fails when a Survivor is eliminated."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Zombie rush.",
+      "description": "Doors open as soon as a Survivor ends an Action in their Zone. If a building is opened this way, set a Zombie Spawn token in the building’s Objective Zone. Then spawn Zombies normally, including an additional Spawn for the Spawn Zone. If no Zombie Spawn token is available, the door cannot be opened until such a token is available."
+    },
+    {
+      "title": "This is my turf.",
+      "description": "Each Red Objective gives 5 experience points to the Survivor who takes it. The corresponding Zombie Spawn token is removed as well. The Green Objective cannot be taken. It is removed, along with its corresponding Zombie Spawn token, by throwing a Molotov in its Zone. Removing the Green Objective earns the Survivor 5 experience points."
+    },
+    {
+      "title": "Cars can be used.",
+      "description": "- The Pimpmobile may be Searched only once. It contains either Ma’s Shotgun or the Evil Twins (choose randomly). - The Police Car may be Searched more than once. Draw cards until you find a weapon. Discard the other cards. The “Aaahh!!” card triggers the appearance of a Walker as usual and interrupts the Search."
+    },
+    {
+      "title": "Hidden threat (optional).",
+      "description": "The Blue Spawn Zone is not active. Replace it with an active Red Spawn Zone during Setup to set the Mission’s difficulty to “hard”."
+    }
+  ],
+  "tilesNeeded": [
+    "1C",
+    "2B",
+    "2C",
+    "3B",
+    "4D",
+    "5B",
+    "5C",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1C, 2B, 2C, 3B, 4D, 5B, 5C, 5E & 7B.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a34/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Zombicide Season 1.",
+  "tiles": [
+    {
+      "tileName": "classic-base-3B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.988,
+      "margin": 0.536,
+      "confidence": 0.988
+    },
+    {
+      "tileName": "classic-base-5C",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.901,
+      "margin": 0.116,
+      "confidence": 0.901
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.93,
+      "margin": 0.173,
+      "confidence": 0.93
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.977,
+      "margin": 0.509,
+      "confidence": 0.977
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.873,
+      "margin": 0.468,
+      "confidence": 0.873
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.992,
+      "margin": 0.129,
+      "confidence": 0.992
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.99,
+      "margin": 0.065,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.949,
+      "margin": 0.187,
+      "confidence": 0.949
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.994,
+      "margin": 0.605,
+      "confidence": 0.994
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    187.9,
+    396.2,
+    527.0,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.955,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

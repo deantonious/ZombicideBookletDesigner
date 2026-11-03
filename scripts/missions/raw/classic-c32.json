@@ -1,0 +1,133 @@
+{
+  "id": "classic-c32",
+  "source": "classic",
+  "code": "C32",
+  "title": "Run For It!",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "We thought we could get in, get the riot gear, and get out. With all we’ve gone through to get this far, we thought that gear would make us safer. The place was quiet. We didn’t see or hear anything. We thought it would be a walk in the park. We were wrong! Everything seemed fine until we stumbled into the wrong rooms. Even with all the infected we’ve seen, nothing prepared us for these two. Our only chance now is to RUN!",
+  "objectives": [
+    "Escape! Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it. - Superior Escape: All Survivors reach the Exit Zone. - Acceptable Losses: No more than 1 Survivor dies. - This Could Mean the End: More than 1 Survivor dies. - Complete Failure: All Survivors die."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "The violet Switch.",
+      "description": "Activating the violet Switch opens the violet cell doors and activates the violet Spawn Zone. The violet Spawn Zone only activates after the violet Switch is activated. The Switch can’t be set back into its original position."
+    },
+    {
+      "title": "The white Switch.",
+      "description": "Activating the white Switch opens the white cell doors and activates the white Spawn Zone. The white Spawn Zone only activates after the white Switch is activated. The Switch can’t be set back into its original position."
+    },
+    {
+      "title": "The yellow Switch for the rotating security gate.",
+      "description": "When the yellow Switch is activated, the rotating security gate rotates a quarter turn to the left or to the right (choose the direction of rotation each time the Switch is used)."
+    },
+    {
+      "title": "How do we kill these beasts?",
+      "description": "When an Abomination is killed, place his miniature on the Player starting area."
+    }
+  ],
+  "tilesNeeded": [
+    "8P",
+    "11P",
+    "12P",
+    "14P",
+    "15P",
+    "16P"
+  ],
+  "tilesNeededRaw": "8P, 11P, 12P, 14P, 15P & 16P.",
+  "credits": [
+    "Sean McDonald"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-c32/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season2: Prison Outbreak.",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-11P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.993,
+      "margin": 0.497,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.89,
+      "margin": 0.413,
+      "confidence": 0.89
+    },
+    {
+      "tileName": "classic-prison-outbreak-14P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.955,
+      "margin": 0.484,
+      "confidence": 0.955
+    },
+    {
+      "tileName": "classic-prison-outbreak-16P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.987,
+      "margin": 0.564,
+      "confidence": 0.987
+    },
+    {
+      "tileName": "classic-prison-outbreak-15P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.994,
+      "margin": 0.574,
+      "confidence": 0.994
+    },
+    {
+      "tileName": "classic-prison-outbreak-12P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.992,
+      "margin": 0.527,
+      "confidence": 0.992
+    }
+  ],
+  "mapGrid": [
+    2,
+    3
+  ],
+  "mapRect": [
+    52.5,
+    60.0,
+    502.8,
+    735.4
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.969,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "classic-c40",
+  "source": "classic",
+  "code": "C40",
+  "title": "Brotherly Love",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Prison Outbreak"
+  ],
+  "intro": "Sledge was Grindlock’s brother-in-metal. Apparently, he was too metal for the rest of the world to handle, though, and got locked up just weeks before the outbreak. Never one to leave a friend, Grindlock saw this new world as the perfect setting to find Sledge and become brothers-in-blood. Well, we found the prison, but it had been overrun long ago. If Grindlock’s old friend is anything like him, Sledge has probably become the biggest, baddest, most metal infected out there.Grindlock can be very convincing, though. Somehow, he talked us into doing the respectful thing: namely, releasing Sledge from his imprisonment and letting him go to whatever hell he had promised to meet Grindlock in. So here we are, breaking into prison to find Sledge and put him out of his misery. Easy, right? “ Hey Grindlock. What did you mean when you said Sledge probably hasn’t changed much from when he was alive? ” “You’ll see. ”",
+  "objectives": [
+    "Duties of a brother. Kill Sledge and escape with all Survivors through the Exit. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "We’ve already searched there.",
+      "description": "The starting room Zone cannot be Searched."
+    },
+    {
+      "title": "Accomplishing a sacred duty.",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "The Sledge!",
+      "description": "While setting up the game, put a Berserker Abomination in the designated Zone. This is Sledge. Sledge is a Berserker Abomination on a completely different scale and can only be killed by a Survivor at the Orange Danger Level or higher (in addition to using a suitable weapon). Otherwise, it behaves as a normal Berserker Abomination. When Sledge is defeated for the first time, lay down his miniature instead of removing it. During the next Zombies’ Phase, he spends an entire activation getting back up on his feet. This only happens once per game. Experience for killing an Abomination is awarded as normal, once for the first time he is killed and again for the second time."
+    },
+    {
+      "title": "The great berserker.",
+      "description": "Whenever an Abomination would spawn and Sledge is still alive, instead, open all closed doors in the same Zone as Sledge! If there are no closed doors in that Zone, Sledge gets an additional activation. If Sledge is dead, spawn an Abomination as normal."
+    },
+    {
+      "title": "Sledge containment: purple doors.",
+      "description": "Sledge was sealed off in the dining hall. But if he’s even half as difficult to contain as a zombie as he was in life, he won’t stay there long once we start stirring up the hornets’ nest. None of the purple doors can be opened by normal means. When Sledge eventually breaks open the purple door containing him, he causes the system to malfunction. All purple doors of all types are opened."
+    },
+    {
+      "title": "Containing the flow.",
+      "description": "The white Spawn Zone starts activated. Activating the white Switch opens all white cell doors and deactivates the white Spawn Zone (remove it from the game). The white door stays open. The Switch doesn’t grant any experience gain and can’t be set back in its original position."
+    }
+  ],
+  "tilesNeeded": [
+    "6P",
+    "8P",
+    "10P",
+    "11P",
+    "13P",
+    "14P",
+    "15P"
+  ],
+  "tilesNeededRaw": "6P, 8P, 10P, 11P, 13P, 14P, 15P",
+  "credits": [
+    "Samuel Udd"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-c40/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 2: Prison Outbreak.",
+  "verifiedMap": {
+    "page": 0,
+    "rect": [
+      582,
+      383,
+      1292,
+      1801
+    ],
+    "grid": [
+      2,
+      4
+    ],
+    "cells": [
+      [
+        "16P",
+        0,
+        0
+      ],
+      [
+        "10P",
+        1,
+        0
+      ],
+      [
+        "14P",
+        0,
+        1
+      ],
+      [
+        "6P",
+        1,
+        1
+      ],
+      [
+        "13P",
+        0,
+        2
+      ],
+      [
+        "8P",
+        1,
+        2
+      ],
+      [
+        "15P",
+        0,
+        3
+      ],
+      [
+        "11P",
+        1,
+        3
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-16P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.882,
+      "margin": 0.435,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-10P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.994,
+      "margin": 0.568,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-14P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.994,
+      "margin": 0.496,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.993,
+      "margin": 0.612,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-13P",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 270,
+      "score": 0.795,
+      "margin": 0.35,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-8P",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.96,
+      "margin": 0.535,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-15P",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 0,
+      "score": 0.961,
+      "margin": 0.512,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-prison-outbreak-11P",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 0,
+      "score": 0.995,
+      "margin": 0.598,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    237.5,
+    156.3,
+    527.1,
+    734.8
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.947,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

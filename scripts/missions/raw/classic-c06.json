@@ -1,0 +1,139 @@
+{
+  "id": "classic-c06",
+  "source": "classic",
+  "code": "C6",
+  "title": "Shortcut",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We were glad to use the CD sound system at full volume on our drive back \"home\". Phil knew the roads, because he had been patrolling them some days before, so we paid no attention. Suddenly, he stopped. Something was on the way.",
+  "objectives": [
+    "Find the chainsaws. The places where you can find Chainsaw cards are marked on the map.",
+    "Clear the way out. Two electric poles fell and are blocking the road. They are represented by both pairs of Objective tokens over tiles 2B/7B and 5E/1B. Use chainsaws to cut them.",
+    "Drive out. Reach the Exit Zone with all Survivors and the car. Any Survivor may escape through this Zone at the end of his turn, as long as it's free of Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Survivor's car.",
+      "description": "The Survivors have got the pimpmobile from a previous Mission. It can be driven, but not searched. At the beginning, place the Survivors inside or outside the car as you wish. Declare who's in the driver's seat."
+    },
+    {
+      "title": "Chainsaws.",
+      "description": "Put one \"Chainsaw\" card on each Zone marked on the map. The first Search on these Zones gives the matching Chainsaw card."
+    },
+    {
+      "title": "Electric poles.",
+      "description": "They have to be cut into pieces so the car will not be damaged. A Survivor with an equipped Chainsaw can spend an Action in the same Zone as an Objective token to make a cut: remove an Objective token and gain 5XP."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "2B",
+    "4D",
+    "5B",
+    "5E",
+    "7B"
+  ],
+  "credits": [
+    "Céline Egel"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c06/mission.pdf",
+  "pages": 1,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    355,
+    1178,
+    1290,
+    1800
+  ],
+  "objectivesPreamble": "You must clear the way out in order to escape!",
+  "tiles": [
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.981,
+      "margin": 0.584,
+      "confidence": 0.981
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.969,
+      "margin": 0.572,
+      "confidence": 0.969
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.923,
+      "margin": 0.164,
+      "confidence": 0.923
+    },
+    {
+      "tileName": "classic-base-5B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 90,
+      "score": 0.948,
+      "margin": 0.169,
+      "confidence": 0.948
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.955,
+      "margin": 0.528,
+      "confidence": 0.955
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.913,
+      "margin": 0.51,
+      "confidence": 0.913
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    355,
+    1178,
+    1290,
+    1800
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.948,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -329,5 +329,9 @@
       "2R": 0.9,
       "35V": 0.9
     }
-  }
+  },
+  "classic-a35": { "title": "When Santa Came To Town", "why": "the PDF title block is split around the code (WHEN / CAME TO TOWN)" },
+  "classic-a49": { "title": "The Taxi Driver (A Taxi Saga - Part 1)" },
+  "classic-a50": { "title": "A Little Help From My Friends (A Taxi Saga - Part 2)" },
+  "classic-a51": { "title": "Not Just A Scratch (A Taxi Saga - Part 3)" }
 }

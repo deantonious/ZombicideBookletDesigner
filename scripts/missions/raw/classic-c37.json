@@ -1,0 +1,138 @@
+{
+  "id": "classic-c37",
+  "source": "classic",
+  "code": "C37",
+  "title": "Defend The Mall, Save The Baby",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 180,
+  "durationMax": 180,
+  "materials": [
+    "Toxic City Mall"
+  ],
+  "intro": "“ I told you this was a bad idea. I told you! We need to leave. NOW! ” “We’re not leaving her like this! She’s in LABOR, for heaven’s sake! She wouldn’t stand a chance. ” *sigh* “ Great. Two more mouths to feed... ” “ Ah, quit complaining. Get everyone on barricades. Do whatever it takes! Just don’t let THEM get in here! ”",
+  "objectives": [
+    "Protect the baby and his mother. Prevent any Zombies from entering the Player Starting Area (marked in green). If a Zombie enters the Player Starting Area, the Mission is lost.",
+    "The best defense is a good offense. Once the baby is born and asleep (see special rules), clear the board of all remaining Zombies. If at any time there are no Zombies on the board, you win."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "We need better weapons…",
+      "description": "Do not distribute starting equipment as normal. Instead randomly deal a Baseball Bat, a Chainsaw, a Fire Axe, a Katana, and enough Pans and/or Nightsticks so that each Survivor has one card."
+    },
+    {
+      "title": "…and this place is full of them!",
+      "description": "Remove all supply cards (Canned Food, Bag of Rice, and Water) from the Equipment deck. They should not be used in this Mission."
+    },
+    {
+      "title": "Look what I found!",
+      "description": "Remove a Sub MG, a Shotgun, an Assault Rifle, and a .44 Magnum from the Equipment deck. Shuffle these cards and place them face down at the side of the map. Whenever a Survivor collects a red Objective, he gains 5 experience points and one random card from this pile. If a Survivor with the Matching Set Skill receives either the Sub MG or .44 Magnum, he should also receive a second Sub MG or .44 Magnum from the Equipment deck, if available. The Survivor may then rearrange his Inventory for free."
+    },
+    {
+      "title": "Collector weapons!",
+      "description": "When a Survivor takes the blue Objective, he gains 5 experience points and Pa’s Gun. When a Survivor takes the green Objective, he gains 5 experience points and one other random pimpmobile weapon."
+    },
+    {
+      "title": "They must be stopped.",
+      "description": "The barricades shown on the map are Permanent Defensive Structures. They may not be removed, either by Survivors or Zombie activations. They block movement and line of sight for both Survivors and Zombies. Survivors may make Ranged Attacks through Permanent Defensive Structures from any adjacent Zone. Ranged Attacks from further away, however, are blocked."
+    },
+    {
+      "title": "This shop has been looted.",
+      "description": "The starting Zone (marked in green) may not be Searched."
+    },
+    {
+      "title": "Childbirth is noisy…",
+      "description": "Before the baby is born: 1 – At the start of the Players’ Phase of every game turn until the baby is born, add one Permanent Noise token to the starting Zone (marked in green). Permanent Noise tokens aren’t removed at the end of the turn. 2 – Then, roll two dice and add the results. If the total is greater than or equal to the number of Permanent Noise tokens present in the starting Zone (marked in green), add one more Permanent Noise token to that Zone."
+    },
+    {
+      "title": "…and almost unpredictable!",
+      "description": "The baby is born when the number of Permanent Noise tokens in the starting Zone (marked in green) reaches 13."
+    },
+    {
+      "title": "Sleep tight…",
+      "description": "After the baby is born: 1 – At the start of the Players’ Phase of every game turn until the baby is asleep, remove one Permanent Noise token from the starting Zone (marked in green). 2 – Then, roll two dice and add the results. If the total is less than or equal to the number of Permanent Noise tokens present in the starting Zone (marked in green), remove one more Permanent Noise token from that Zone."
+    },
+    {
+      "title": "…don’t let the bedbugs bite.",
+      "description": "The baby is asleep when the number of Permanent Noise tokens in the starting Zone (marked in green) reaches 0. Remove all Spawn Zone tokens"
+    }
+  ],
+  "tilesNeeded": [
+    "1M",
+    "2M",
+    "3M",
+    "5M"
+  ],
+  "tilesNeededRaw": "1M, 2M, 3M & 5M.",
+  "credits": [
+    "Scott Hill"
+  ],
+  "isCampaign": false,
+  "box": "toxic-city-mall",
+  "requiredBoxes": [
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/toxic-city-mall/classic-c37/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Toxic City Mall.",
+  "tiles": [
+    {
+      "tileName": "classic-toxic-city-mall-1M",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.915,
+      "margin": 0.535,
+      "confidence": 0.915
+    },
+    {
+      "tileName": "classic-toxic-city-mall-2M",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.81,
+      "margin": 0.415,
+      "confidence": 0.81
+    },
+    {
+      "tileName": "classic-toxic-city-mall-3M",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.909,
+      "margin": 0.647,
+      "confidence": 0.909
+    },
+    {
+      "tileName": "classic-toxic-city-mall-5M",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.757,
+      "margin": 0.485,
+      "confidence": 0.757
+    }
+  ],
+  "mapGrid": [
+    2,
+    2
+  ],
+  "mapRect": [
+    85.0,
+    58.3,
+    583.7,
+    557.0
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.848,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

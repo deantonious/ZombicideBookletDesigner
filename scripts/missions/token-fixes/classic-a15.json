@@ -1,0 +1,7 @@
+{
+  "add": [
+    { "tokenName": "classic-base-Car-Police", "x": 127, "y": 108, "rotation": 0 },
+    { "tokenName": "classic-base-Door-Neutral", "x": 163, "y": 8, "rotation": 0 }
+  ],
+  "note": "Police car hidden behind the Pimpmobile and a door on the top edge of tile column 1 (clipped by the page) were missed. Orange numbered circle and caution signs skipped."
+}

@@ -1,0 +1,32 @@
+{
+ "replace": [
+  {
+   "from": {
+    "tokenName": "classic-base-Door-Green",
+    "x": 185.6,
+    "y": 91.5
+   },
+   "to": {
+    "tokenName": "classic-base-Door-Blue",
+    "scale": 0.108
+   }
+  }
+ ],
+ "add": [
+  {
+   "tokenName": "classic-base-Car-Police",
+   "x": 14.5,
+   "y": 65.7,
+   "rotation": 90,
+   "scale": 0.16
+  },
+  {
+   "tokenName": "classic-toxic-city-mall-Rubble-Large",
+   "x": 209,
+   "y": 205,
+   "rotation": 0,
+   "scale": 0.155
+  }
+ ],
+ "note": "Door is blue; added police car and rubble."
+}

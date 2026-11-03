@@ -1,0 +1,114 @@
+{
+  "id": "classic-a02",
+  "source": "classic",
+  "code": "A2",
+  "title": "Roundabout",
+  "difficultyLabel": "Easy",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "Ned thinks his bunker key might be in his old friend's home. Ned spent the night before the zombie invasion with his buddy, playing a MMORPG and eating pizza. Cold pizza. Ned used to have an exciting life. The house is on an ugly street, with a traffic circle as its only point of interest. It's packed with cars and, of course, their ex-drivers. The vehicles ran out of gas, and these guys just stayed here because they didn't want to abandon their cars.\nWe don't really care about Ned's key, but he won't stop complaining until we search this place. Under other circumstances, I might find this funny.",
+  "objectives": [
+    "Where's the key? I thought you had it! Take all three objective tokens. The key could be under either one. Well... actually it isn't, but you must check. Once you've taken all the objectives, get all starting Survivors to the Exit Zone. Then the REAL mission begins: convincing Ned that you have fully and seriously searched the place and didn't find his key. But that's another story, isn't it?"
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Cars can't be driven.",
+      "description": ""
+    },
+    {
+      "title": "Could the key be here?",
+      "description": "Taking an objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "Have you ever seen zombies circling a traffic circle?",
+      "description": "Put 3 Walkers in each of the nine Zones marked with a \"3\". Yep, you guessed it: They are actually walking around the traffic circle. Just don't expect them to follow the traffic laws if they see some fresh meat."
+    },
+    {
+      "title": "Woohoo, a pimpmobile! Damn. Out of gas.",
+      "description": "You can search a pimpmobile only once. It contains either Ma's Shotgun, or the Evil Twins (choose randomly). Some Missions may contain many pimpmobiles. In this case, you can only get the weapons that haven't been obtained yet. When there are no more...there are no more."
+    },
+    {
+      "title": "Out of gas but packed with weapons.",
+      "description": "You can search a police car more than once. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the search."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "2B",
+    "7B"
+  ],
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-a02/mission.pdf",
+  "pages": 1,
+  "imageOnly": true,
+  "transcribed": "by hand from the page images (the PDF has no text layer)",
+  "warnings": [],
+  "mapRectManual": [
+    0,
+    70,
+    1413,
+    1285,
+    1818
+  ],
+  "tiles": [
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.961,
+      "margin": 0.535,
+      "confidence": 0.961
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 90,
+      "score": 0.605,
+      "margin": 0.291,
+      "confidence": 0.605
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.935,
+      "margin": 0.583,
+      "confidence": 0.935
+    }
+  ],
+  "mapGrid": [
+    3,
+    1
+  ],
+  "mapRect": [
+    70,
+    1413,
+    1285,
+    1818
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.834,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

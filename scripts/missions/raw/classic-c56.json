@@ -1,0 +1,170 @@
+{
+  "id": "classic-c56",
+  "source": "classic",
+  "code": "C56",
+  "title": "Smash And Grab",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We’ve had a good run in this bunker, but our supplies have finally run out. The two nearby structures should solve our immediate problems, namely ammo and food. This area was swarming with zombies a week ago, but now it’s a ghost town. Still, we better make this fast before we attract any unwanted attention from the hungry locals.",
+  "objectives": [
+    "Re-supply... Red “X”s indicate things we need. Collect all the red Objectives.",
+    "Store... Store three food cards (Canned Food, Rice, or Water) and three Plenty Of Ammo cards (light or heavy) in the bunker (see Special Rules).",
+    "...And back to shelter. You win as soon as the six cards and all remaining Survivors are in the Player Starting Area, if there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "No access.",
+      "description": "The northern building (tile 5D) and southern building (tile 5E) have no doors on purpose."
+    },
+    {
+      "title": "Closed rooms.",
+      "description": "Some building Zones are isolated by doors. They count as separate buildings for Zombie spawning purpose only."
+    },
+    {
+      "title": "We need this!",
+      "description": "Each Objective gives 5 experience points to the Survivor who takes it. When an Objective is taken, draw Equipment cards until you find one of the following: - Canned Food - Plenty Of Ammo (any type) - Rice - Water - Aaahh! Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual."
+    },
+    {
+      "title": "We’ve bled this place dry!",
+      "description": "The starting Zone can’t be Searched."
+    },
+    {
+      "title": "Storing carefully.",
+      "description": "Survivors can transfer any Canned Food, Rice, Water, or Plenty Of Ammo card from their Inventory to the bunker (Player Starting Area) Zone. To do so, the Survivor spends one Action per card. Set the item card either on the Player Starting Area or off to the side of the board to represent the bunker’s stockpile."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "2C",
+    "4B",
+    "4C",
+    "5D",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 2C, 4B, 4C, 5D, 5E & 7B.",
+  "credits": [
+    "Bryan Sharkey"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c56/mission.pdf",
+  "pages": 1,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "objectivesPreamble": "Such a simple plan must work!",
+  "tiles": [
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.989,
+      "margin": 0.304,
+      "confidence": 0.989
+    },
+    {
+      "tileName": "classic-base-5D",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.985,
+      "margin": 0.296,
+      "confidence": 0.985
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.983,
+      "margin": 0.107,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.986,
+      "margin": 0.551,
+      "confidence": 0.986
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.958,
+      "margin": 0.551,
+      "confidence": 0.958
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.982,
+      "margin": 0.514,
+      "confidence": 0.982
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.99,
+      "margin": 0.101,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.979,
+      "margin": 0.286,
+      "confidence": 0.979
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 2,
+      "gridY": 2,
+      "rotation": 180,
+      "score": 0.993,
+      "margin": 0.319,
+      "confidence": 0.993
+    }
+  ],
+  "mapGrid": [
+    3,
+    3
+  ],
+  "mapRect": [
+    28.3,
+    372.0,
+    391.7,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.983,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

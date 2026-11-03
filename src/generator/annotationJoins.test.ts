@@ -41,7 +41,7 @@ describe('connector join rule on the proposals (--include-proposed data)', () =>
     const bad: string[] = [];
     let count = 0;
     // Squid Game faces (library only) are indoor-to-indoor joins the street/building connector rule does not model.
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)))) {
+    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'classic' && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName)))) {
       const t = m.tiles;
       for (const a of tileAdjacencies(t)) {
         count++;

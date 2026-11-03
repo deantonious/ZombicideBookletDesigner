@@ -1,0 +1,263 @@
+{
+  "id": "classic-c04",
+  "source": "classic",
+  "code": "C4",
+  "title": "Save The Cheerleader",
+  "difficultyLabel": "Medium",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "While your team goes to a hospital to scavenge for supplies, you hear screams and cries for help in a nearby building, coming from the second floor! You won’t miss the opportunity to save a life, right?",
+  "objectives": [
+    "Let’s do this in the right order:",
+    "Find the girl. The places where she can be hidden are marked on the map with a red “X”. Take the red Objective tokens until you find the blue one.",
+    "Save Wanda. Once you save her, reach the Exit Zone with Wanda and at least one other Survivor.",
+    "You can’t drive the police car.",
+    "Zombicide Vet’? You may increase the difficulty by star-ting the game with 7 points of experience for each Survivor."
+  ],
+  "objectivesOrdered": false,
+  "specialRules": [
+    {
+      "title": "Wanda already has some equipment.",
+      "description": "Put aside a Flashlight and a Pan cards from the Equipment deck."
+    },
+    {
+      "title": "Two floors building.",
+      "description": "Each map depicts a floor of the building. - Map #01 is the ground floor. You can access the second floor from the room containing the open blue door (this re-presents a stairway and cannot be closed). By spending a Move Action there, the Survivor moves to the room with the green open door in Map #02. - Map #02 is the second floor. You can go back to the ground floor by using the green open door, and come in the room with the blue open door, using the rules stated above."
+    },
+    {
+      "title": "Zombies from the second floor don’t mind you if you don’t bother them.",
+      "description": "When you open the first door of the building, reveal only the Zombies for the ground floor, not for the second floor. When you reach the second floor for the first time, reveal the Zombies for this floor’s rooms, including the one in which the green door is. Once revea-led, the Zombies can use the stairs to travel between floors. There is no line of sight between floors, and using the stairs count as a one-Zone movement."
+    },
+    {
+      "title": "Closed rooms.",
+      "description": "Some building Zones are isolated by doors. They are considered as separate buildings for Zom-bie spawning purpose only."
+    },
+    {
+      "title": "Hi, my name’s Wanda!",
+      "description": "Put the blue Objective token ran-domly among the red Objective tokens, face down. When this token is taken: The Survivors who takes it gains five experience points. Wanda appears in the room where the token was taken and is controlled by the player with the fewer Survivors. In case of a tie, the player who takes the blue Objective token chooses which player gets Wanda. Wanda begins with a Flashlight, a Pan and 0 experience points."
+    },
+    {
+      "title": "Zombies want the girl!",
+      "description": "Double red-sided Objective tokens stand for a horde of zombies attracted by Wanda’s cries! Draw and resolve two Zombie cards in the room where the Objective was taken. The Survivor who revealed the Objective token receives only 1 experience point."
+    },
+    {
+      "title": "Why policemen are never there when we need them?",
+      "description": "At least, they left a police car, probably full of guns. You can Search the police car more than once per game. Draw cards until you find a weapon. Discard the other cards. The Aaahh! card triggers the appearance of a Walker as usual and interrupts the Search."
+    }
+  ],
+  "tilesNeeded": [
+    "2B",
+    "4E",
+    "2C",
+    "4C",
+    "1B",
+    "4B",
+    "1C",
+    "4D"
+  ],
+  "tilesNeededRaw": "2B, 4E, 2C & 4C / 1B, 4B, 1C & 4D.",
+  "credits": [
+    "Regis Lutter"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c04/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "verifiedMap": {
+    "page": 0,
+    "grid": [
+      5,
+      2
+    ],
+    "boards": [
+      {
+        "page": 0,
+        "rect": [
+          83,
+          983,
+          925,
+          1828
+        ],
+        "grid": [
+          2,
+          2
+        ],
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "page": 1,
+        "rect": [
+          587,
+          992,
+          1430,
+          1830
+        ],
+        "grid": [
+          2,
+          2
+        ],
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "cells": [
+      [
+        "2B",
+        0,
+        0
+      ],
+      [
+        "4E",
+        1,
+        0
+      ],
+      [
+        "1B",
+        3,
+        0
+      ],
+      [
+        "4B",
+        4,
+        0
+      ],
+      [
+        "2C",
+        0,
+        1
+      ],
+      [
+        "4C",
+        1,
+        1
+      ],
+      [
+        "1C",
+        3,
+        1
+      ],
+      [
+        "4D",
+        4,
+        1
+      ]
+    ]
+  },
+  "transcribed": "text patched by hand from the page images",
+  "tiles": [
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.974,
+      "margin": 0.167,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-4E",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.983,
+      "margin": 0.307,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 3,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.964,
+      "margin": 0.3,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 4,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.973,
+      "margin": 0.272,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.965,
+      "margin": 0.123,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.964,
+      "margin": 0.492,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 3,
+      "gridY": 1,
+      "rotation": 180,
+      "score": 0.96,
+      "margin": 0.27,
+      "confidence": 1.0,
+      "verified": true
+    },
+    {
+      "tileName": "classic-base-4D",
+      "gridX": 4,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.983,
+      "margin": 0.42,
+      "confidence": 1.0,
+      "verified": true
+    }
+  ],
+  "mapGrid": [
+    5,
+    2
+  ],
+  "mapRect": [
+    33.9,
+    401.1,
+    377.4,
+    745.8
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.971,
+    "holes": 2,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  },
+  "tilesNotPrinted": []
+}

@@ -1,0 +1,155 @@
+{
+  "id": "classic-c28",
+  "source": "classic",
+  "code": "C28",
+  "title": "King Rotbelly",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 4,
+    "max": 6
+  },
+  "durationMin": 90,
+  "durationMax": 90,
+  "materials": [
+    "Zombicide"
+  ],
+  "intro": "We were getting the hang of this whole “ battling tooth and nail for survival ” thing ‘til that festering tub of pus showed up. Everywhere he goes, the zombies flock to him. We’d call him a leader if he had, you know, a brain.",
+  "objectives": [
+    "Kill Rotbelly. It’s an Abomination, so this won’t be easy.",
+    "Back home. Reach the Exit Zone with all remaining Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as it’s free of Zombies."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Rotbelly is here!",
+      "description": "At the start of the game, place an Abomination in the Zone marked on the map. This is Rotbelly!"
+    },
+    {
+      "title": "We’ll have to head out.",
+      "description": "Survivors cannot Search the Zone they start in."
+    },
+    {
+      "title": "King Rotbelly’s Zombie Court.",
+      "description": "The Abomination acts like a mobile Spawn Zone. During the Spawn phase, draw an additional Zombie card and place the indicated Zombies in Rotbelly’s Zone."
+    },
+    {
+      "title": "No hurry for Rotbelly.",
+      "description": "When Rotbelly has to move, roll a die. On a result of 4 or more, it stays where it is. On a result of 3 or less, it moves normally."
+    }
+  ],
+  "tilesNeeded": [
+    "1B",
+    "1C",
+    "2B",
+    "2C",
+    "4B",
+    "4C",
+    "5E",
+    "7B"
+  ],
+  "tilesNeededRaw": "1B, 1C, 2B, 2C, 4B, 4C, 5E & 7B.",
+  "credits": [
+    "Ron Price"
+  ],
+  "isCampaign": false,
+  "box": "zombicide",
+  "requiredBoxes": [
+    "Zombicide"
+  ],
+  "pdf": "references/missions/classic/zombicide/classic-c28/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 1.",
+  "objectivesPreamble": "Kill Rotbelly and escape with your life.",
+  "tiles": [
+    {
+      "tileName": "classic-base-1C",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.993,
+      "margin": 0.399,
+      "confidence": 0.993
+    },
+    {
+      "tileName": "classic-base-7B",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.983,
+      "margin": 0.524,
+      "confidence": 0.983
+    },
+    {
+      "tileName": "classic-base-4B",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.99,
+      "margin": 0.555,
+      "confidence": 0.99
+    },
+    {
+      "tileName": "classic-base-2C",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.984,
+      "margin": 0.12,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-1B",
+      "gridX": 0,
+      "gridY": 2,
+      "rotation": 90,
+      "score": 0.984,
+      "margin": 0.394,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-base-4C",
+      "gridX": 1,
+      "gridY": 2,
+      "rotation": 0,
+      "score": 0.978,
+      "margin": 0.516,
+      "confidence": 0.978
+    },
+    {
+      "tileName": "classic-base-5E",
+      "gridX": 0,
+      "gridY": 3,
+      "rotation": 0,
+      "score": 0.973,
+      "margin": 0.619,
+      "confidence": 0.973
+    },
+    {
+      "tileName": "classic-base-2B",
+      "gridX": 1,
+      "gridY": 3,
+      "rotation": 180,
+      "score": 0.984,
+      "margin": 0.163,
+      "confidence": 0.984
+    }
+  ],
+  "mapGrid": [
+    2,
+    4
+  ],
+  "mapRect": [
+    189.3,
+    60.0,
+    527.0,
+    735.3
+  ],
+  "mapPage": 1,
+  "mapDetection": {
+    "meanScore": 0.984,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "classic-a19",
+  "source": "classic",
+  "code": "A19",
+  "title": "Psychiatrics",
+  "difficultyLabel": "Hard",
+  "survivors": {
+    "min": 6,
+    "max": 6
+  },
+  "durationMin": 120,
+  "durationMax": 120,
+  "materials": [
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "intro": "The first part of our plan worked just fine, but the second, easier part of our plan became an epic failure. We left our cars near a psychiatric hospital, which seemed almost intact and ready for plunder. We thought it would be easy to find some medical stuff here. We don’t usually hang around hospitals, as these places are hell on Earth, but we felt a psychiatric one would be less crowded. Just as we were approaching, we woke a zombie horde. We decided to face it in a place of our choosing, somewhere easy to defend: the psychiatric hospital. When we reached it, we found it wasn’t as empty as we thought. We have a good solution for that, however: Zombicide!",
+  "objectives": [
+    "Open the yellow door. You can either use the yellow Switch or find the yellow key.",
+    "Grab the restricted medical stuff. These are indicated by the blue and green Objectives. You’ll have to use both the purple and the white Switches to open the doors leading to them.",
+    "Get back home. Reach the Exit Zone with all Survivors. Any Survivor may escape through this Zone at the end of his turn, as long as there are no Zombies in it."
+  ],
+  "objectivesOrdered": true,
+  "specialRules": [
+    {
+      "title": "Medical stuff.",
+      "description": "Always useful. Each Objective gives 5 experience points to the Survivor who takes it."
+    },
+    {
+      "title": "One way to open the yellow door.",
+      "description": "Put the yellow Objective randomly among the red Objectives, face down. Once the yellow Objective has been taken, the yellow door can be opened."
+    },
+    {
+      "title": "An unpredictable door system.",
+      "description": "Put the yellow Spawn Zone randomly among the red Spawn Zones, face down. Once the yellow Switch is activated, flip all Spawn Zones and remove the yellow one."
+    },
+    {
+      "title": "Switches!",
+      "description": "Each Switch can only be activated once. - Activating the violet Switch opens the violet doors (the prison main entry door, the standard violet door and the violet cell doors). The Survivor activating this Switch also takes the violet Objective and gains 5 experience points. - Activating the white Switch opens the white doors (the white cell doors and the standard white door). The Survivor activating this Switch also takes the white Objective and gains 5 experience points. - Activating the yellow Switch allows the yellow door to be opened. It doesn’t grant experience points."
+    },
+    {
+      "title": "Our escape cars.",
+      "description": "They can be driven. The pimpmobile and the hippiemobile can be Searched only once. Each contains a Gunblade."
+    }
+  ],
+  "tilesNeeded": [
+    "6P",
+    "9P",
+    "11P",
+    "12P",
+    "14P",
+    "16P"
+  ],
+  "tilesNeededRaw": "6P, 9P, 11P, 12P, 14P & 16P.",
+  "credits": [
+    "Guillotine Games"
+  ],
+  "isCampaign": false,
+  "box": "prison-outbreak",
+  "requiredBoxes": [
+    "Prison Outbreak",
+    "Toxic City Mall"
+  ],
+  "pdf": "references/missions/classic/prison-outbreak/classic-a19/mission.pdf",
+  "pages": 2,
+  "warnings": [],
+  "materialNeeded": "Season 2: Prison Outbreak.",
+  "objectivesPreamble": "Something will come out of this mess. Here is the plan:",
+  "tiles": [
+    {
+      "tileName": "classic-prison-outbreak-11P",
+      "gridX": 0,
+      "gridY": 0,
+      "rotation": 270,
+      "score": 0.995,
+      "margin": 0.567,
+      "confidence": 0.995
+    },
+    {
+      "tileName": "classic-prison-outbreak-14P",
+      "gridX": 1,
+      "gridY": 0,
+      "rotation": 0,
+      "score": 0.984,
+      "margin": 0.556,
+      "confidence": 0.984
+    },
+    {
+      "tileName": "classic-prison-outbreak-6P",
+      "gridX": 2,
+      "gridY": 0,
+      "rotation": 180,
+      "score": 0.893,
+      "margin": 0.565,
+      "confidence": 0.893
+    },
+    {
+      "tileName": "classic-prison-outbreak-12P",
+      "gridX": 0,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.91,
+      "margin": 0.477,
+      "confidence": 0.91
+    },
+    {
+      "tileName": "classic-prison-outbreak-16P",
+      "gridX": 1,
+      "gridY": 1,
+      "rotation": 270,
+      "score": 0.899,
+      "margin": 0.421,
+      "confidence": 0.899
+    },
+    {
+      "tileName": "classic-prison-outbreak-9P",
+      "gridX": 2,
+      "gridY": 1,
+      "rotation": 0,
+      "score": 0.9,
+      "margin": 0.576,
+      "confidence": 0.9
+    }
+  ],
+  "mapGrid": [
+    3,
+    2
+  ],
+  "mapRect": [
+    85.0,
+    402.9,
+    583.7,
+    735.3
+  ],
+  "mapPage": 0,
+  "mapDetection": {
+    "meanScore": 0.93,
+    "holes": 0,
+    "guessedFaces": false,
+    "unknownPrinted": []
+  }
+}
