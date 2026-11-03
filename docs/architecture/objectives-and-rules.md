@@ -63,6 +63,24 @@ The handle is also a real `<button>`, so `ArrowUp`/`ArrowDown` on a focused
 handle calls `onReorder` directly - keyboard parity with the mouse, and the
 only way to reorder for a user who can't drag.
 
+### Mission list reuses the same pattern
+
+`MissionList.tsx` (sidebar) drag-reorders missions the same way: a `<button
+draggable>` grip (`⠿`) on the left of each `<li>` is the drag source, the `<li>`
+is the drop target, ArrowUp/ArrowDown on the focused grip reorders from the
+keyboard, and the grip's `click` is stopped so it doesn't open the mission. The
+store action is `moveMission(fromIndex, toIndex)` (silent no-op for same/out of
+range index; it replaced the old `reorderMission(id, +-1)` and the up/down
+buttons). Feedback is `.dragging` (semi-transparent) plus a
+`.drag-over-before`/`.drag-over-after` indicator line (side chosen from drag
+direction), styled in `sidebar.css`. Native DnD only: no touch support, same as
+objectives.
+
+`sidebar.css` also forces `[hidden]` collapsible bodies to `display: none
+!important`: the two-column `display: grid` packing rules use `:has(#id)`
+selectors whose ID specificity beat the plain `div[hidden]` rule, which made the
+App Settings / Campaign Settings sections impossible to collapse.
+
 ## Rule-title punctuation
 
 `print.css` used to blindly append a period after every special rule's

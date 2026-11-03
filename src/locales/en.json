@@ -55,8 +55,6 @@
   "missionList": {
     "title": "Missions",
     "untitled": "Untitled mission",
-    "moveUp": "Move up",
-    "moveDown": "Move down",
     "deleteMission": "Delete mission",
     "confirmDelete": "Delete \"{name}\"? This cannot be undone.",
     "confirmDeleteTitle": "Delete Mission",

@@ -55,8 +55,6 @@
   "missionList": {
     "title": "Misiones",
     "untitled": "Misión sin título",
-    "moveUp": "Subir",
-    "moveDown": "Bajar",
     "deleteMission": "Eliminar misión",
     "confirmDelete": "¿Eliminar \"{name}\"? Esto no se puede deshacer.",
     "confirmDeleteTitle": "Eliminar Misión",

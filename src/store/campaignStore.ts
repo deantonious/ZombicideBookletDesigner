@@ -75,7 +75,7 @@ interface CampaignStoreState {
   addMission: () => string;
   appendMissions: (missions: Mission[]) => void;
   removeMission: (missionId: string) => void;
-  reorderMission: (missionId: string, direction: -1 | 1) => void;
+  moveMission: (fromIndex: number, toIndex: number) => void;
   selectMission: (missionId: string | null) => void;
   setActiveMissionId: (missionId: string | null) => void;
   updateMissionMeta: (
@@ -290,13 +290,15 @@ export const useCampaignStore = create<CampaignStoreState>()(
         if (state.selectedArtwork?.missionId === missionId) state.selectedArtwork = null;
       }),
 
-    reorderMission: (missionId, direction) =>
+    moveMission: (fromIndex, toIndex) =>
       set((state) => {
-        const idx = state.campaign.missions.findIndex((m: Mission) => m.id === missionId);
-        const target = idx + direction;
-        if (idx === -1 || target < 0 || target >= state.campaign.missions.length) return;
-        const [mission] = state.campaign.missions.splice(idx, 1);
-        state.campaign.missions.splice(target, 0, mission);
+        const missions = state.campaign.missions;
+        const last = missions.length - 1;
+        // Silent no-op for same-index or out-of-range (drop on self, arrow key at the ends).
+        if (fromIndex === toIndex) return;
+        if (fromIndex < 0 || fromIndex > last || toIndex < 0 || toIndex > last) return;
+        const [mission] = missions.splice(fromIndex, 1);
+        missions.splice(toIndex, 0, mission);
       }),
 
     selectMission: (missionId) =>
@@ -377,12 +379,12 @@ export const useCampaignStore = create<CampaignStoreState>()(
         mission.objectives = mission.objectives.filter((o: Objective) => o.id !== objectiveId);
       }),
 
-    // Same splice-out/splice-in shape as reorderMission above, but on the
+    // Same splice-out/splice-in shape as moveMission above, but on the
     // mission's own objectives array and by explicit index rather than a
     // +-1 direction - the drag handle in ObjectivesEditor knows exactly
     // which row it was dropped on, not just "up" or "down". Silently a
     // no-op for an out-of-range toIndex/fromIndex or a same-index drop,
-    // same as reorderMission's own out-of-range guard.
+    // same as moveMission's own out-of-range guard.
     reorderObjective: (missionId, fromIndex, toIndex) =>
       set((state) => {
         const mission = findMission(state.campaign, missionId);

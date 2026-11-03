@@ -10,6 +10,15 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.14.1',
+    date: '2026-11-04',
+    changes: [
+      "The sidebar has a new, more compact Zombicide look: black section bars with hazard stripes, matching fields and buttons.",
+      "Reorder missions by dragging them in the sidebar (or with the arrow keys on the grip); the up/down buttons were removed.",
+      "Fixed App Settings and Campaign Settings not collapsing in the sidebar.",
+    ],
+  },
+  {
     version: '1.14.0',
     date: '2026-11-04',
     changes: [

@@ -55,8 +55,6 @@
   "missionList": {
     "title": "Missions",
     "untitled": "Mission sans titre",
-    "moveUp": "Monter",
-    "moveDown": "Descendre",
     "deleteMission": "Supprimer la mission",
     "confirmDelete": "Supprimer « {name} » ? Cette action est irréversible.",
     "confirmDeleteTitle": "Supprimer la Mission",

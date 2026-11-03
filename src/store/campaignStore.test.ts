@@ -31,14 +31,44 @@ describe('campaignStore', () => {
     expect(state.selectedMissionId).toBeNull();
   });
 
-  it('reorders missions', () => {
-    const { addMission, reorderMission } = useCampaignStore.getState();
-    const a = addMission();
-    const b = addMission();
-    const c = addMission();
-    reorderMission(a, 1);
-    const order = useCampaignStore.getState().campaign.missions.map((m) => m.id);
-    expect(order).toEqual([b, a, c]);
+  describe('moveMission', () => {
+    const setup = () => {
+      const { addMission } = useCampaignStore.getState();
+      return [addMission(), addMission(), addMission()];
+    };
+    const order = () => useCampaignStore.getState().campaign.missions.map((m) => m.id);
+
+    it('moves a mission down and up', () => {
+      const [a, b, c] = setup();
+      useCampaignStore.getState().moveMission(0, 1);
+      expect(order()).toEqual([b, a, c]);
+      useCampaignStore.getState().moveMission(2, 0);
+      expect(order()).toEqual([c, b, a]);
+    });
+
+    it('moves first to last and last to first', () => {
+      const [a, b, c] = setup();
+      useCampaignStore.getState().moveMission(0, 2);
+      expect(order()).toEqual([b, c, a]);
+      useCampaignStore.getState().moveMission(2, 0);
+      expect(order()).toEqual([a, b, c]);
+    });
+
+    it('is a no-op for the same index', () => {
+      const [a, b, c] = setup();
+      useCampaignStore.getState().moveMission(1, 1);
+      expect(order()).toEqual([a, b, c]);
+    });
+
+    it('is a no-op for out-of-range indexes', () => {
+      const [a, b, c] = setup();
+      const { moveMission } = useCampaignStore.getState();
+      moveMission(-1, 1);
+      moveMission(0, -1);
+      moveMission(0, 3);
+      moveMission(3, 0);
+      expect(order()).toEqual([a, b, c]);
+    });
   });
 
   it('manages objectives and special rules independently per mission', () => {

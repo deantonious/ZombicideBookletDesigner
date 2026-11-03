@@ -1,0 +1,490 @@
+/* Left sidebar restyle. Everything is scoped under `.app-sidebar` so modals
+   (which reuse .input-group / .btn / .icon-btn / .toggle-switch) are not
+   affected. Loaded after editor.css so equal-or-higher specificity wins. */
+
+.app-sidebar {
+    /* Shared tokens */
+    --sb-yellow: #fecc00;
+    --sb-black: #000;
+    --sb-danger: #be1e2d;
+    --sb-field-h: 30px;
+    --sb-small-h: 22px;
+    --sb-border-w: 2px;
+    --sb-border: var(--sb-border-w) solid var(--sb-black);
+    --sb-pad-x: 8px;
+    --sb-gap: 6px;
+    --sb-section-pad: 8px 10px 10px;
+    --sb-font-size: 9.5pt;
+    --sb-display: Interstate, Overpass, Arial, sans-serif;
+}
+
+.app-sidebar > .title {
+    padding: 7px 10px;
+}
+
+.app-sidebar .sidebar-meta {
+    padding: 4px 10px;
+}
+
+.app-sidebar .sidebar-body {
+    padding: 8px 0 6px;
+}
+
+.app-sidebar .sidebar-footer {
+    padding: 6px 10px;
+}
+
+/* ---------- Section headers ---------- */
+.app-sidebar .collapsible-section {
+    border-top: none;
+    padding-bottom: 0;
+}
+
+.app-sidebar .collapsible-section + .collapsible-section {
+    margin-top: 4px;
+}
+
+.app-sidebar .section-title-row {
+    position: relative;
+    margin: 0;
+    min-height: 30px;
+    padding: 0 8px 0 4px;
+    gap: 8px;
+    background: var(--sb-black);
+}
+
+/* Hazard-stripe accent under an expanded header */
+.app-sidebar .collapsible-section:not(.is-collapsed) > .section-title-row::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 4px;
+    background: repeating-linear-gradient(-45deg, var(--sb-yellow) 0 6px, var(--sb-black) 6px 12px);
+}
+
+.app-sidebar .collapsible-toggle {
+    padding: 4px 4px;
+    gap: 6px;
+    color: #fff;
+}
+
+.app-sidebar .collapsible-toggle .section-title {
+    margin: 0;
+    font-family: var(--sb-display);
+    font-size: 11pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+}
+
+.app-sidebar .collapsible-toggle:hover .section-title {
+    color: var(--sb-yellow);
+}
+
+.app-sidebar .collapsible-toggle:focus-visible {
+    outline: 2px solid var(--sb-yellow);
+    outline-offset: -2px;
+}
+
+.app-sidebar .collapsible-chevron {
+    font-size: 10pt;
+    width: 1em;
+    text-align: center;
+    color: var(--sb-yellow);
+}
+
+/* A collapsed body must never be re-shown by a layout rule (the two-column
+   `display: grid` packing below has ID selectors, which outrank this one). */
+.app-sidebar .collapsible-section > [hidden] {
+    display: none !important;
+}
+
+.app-sidebar .collapsible-section > div:not(.section-title-row) {
+    padding: var(--sb-section-pad);
+}
+
+/* ---------- Labels ---------- */
+.app-sidebar .input-group {
+    margin: 0 0 var(--sb-gap);
+}
+
+.app-sidebar .input-group:last-child {
+    margin-bottom: 0;
+}
+
+.app-sidebar .input-group > label:not(.toggle-switch) {
+    margin-bottom: 2px;
+    font-family: var(--sb-display);
+    font-size: 8.5pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    text-align: left;
+}
+
+/* ---------- Fields ---------- */
+.app-sidebar input:not([type='checkbox']):not([type='file']),
+.app-sidebar select,
+.app-sidebar textarea {
+    height: var(--sb-field-h);
+    padding: 0 var(--sb-pad-x);
+    border: var(--sb-border);
+    border-radius: 0;
+    background-color: #fff;
+    color: var(--sb-black);
+    font-family: inherit;
+    font-size: var(--sb-font-size);
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.app-sidebar textarea {
+    height: auto;
+    padding: 5px var(--sb-pad-x);
+    line-height: 1.3;
+}
+
+.app-sidebar input:not([type='checkbox']):not([type='file']):focus,
+.app-sidebar select:focus,
+.app-sidebar textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--sb-yellow);
+}
+
+.app-sidebar select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 26px;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px 8px;
+}
+
+.app-sidebar .language-select {
+    height: 24px;
+    padding: 0 22px 0 6px;
+    font-size: 8pt;
+    width: auto;
+    background-position: right 6px center;
+}
+
+/* ---------- Toggles ---------- */
+.app-sidebar .toggle-switch {
+    gap: 8px;
+    min-height: var(--sb-field-h);
+    font-family: var(--sb-display);
+    font-size: 9pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.app-sidebar .toggle-switch-track {
+    width: 36px;
+    height: 20px;
+    box-sizing: border-box;
+    border: var(--sb-border);
+    border-radius: 0;
+    background: #fff;
+}
+
+.app-sidebar .toggle-switch-track::before {
+    top: 2px;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    background: var(--sb-black);
+}
+
+.app-sidebar .toggle-switch input:checked + .toggle-switch-track {
+    background: var(--sb-black);
+}
+
+.app-sidebar .toggle-switch input:checked + .toggle-switch-track::before {
+    transform: translateX(16px);
+    background: var(--sb-yellow);
+}
+
+.app-sidebar .toggle-switch input:focus-visible + .toggle-switch-track {
+    box-shadow: 0 0 0 3px var(--sb-yellow);
+}
+
+/* Header toggle on the black bar */
+.app-sidebar .section-title-row > .toggle-switch {
+    min-height: 0;
+}
+
+.app-sidebar .section-title-row > .toggle-switch .toggle-switch-track {
+    border-color: var(--sb-yellow);
+    background: var(--sb-black);
+}
+
+.app-sidebar .section-title-row > .toggle-switch .toggle-switch-track::before {
+    background: #777;
+}
+
+.app-sidebar .section-title-row > .toggle-switch input:checked + .toggle-switch-track {
+    background: var(--sb-yellow);
+}
+
+.app-sidebar .section-title-row > .toggle-switch input:checked + .toggle-switch-track::before {
+    background: var(--sb-black);
+}
+
+.app-sidebar .section-title-row > .toggle-switch input:focus-visible + .toggle-switch-track {
+    box-shadow: 0 0 0 2px #fff;
+}
+
+/* Label + toggle on one row (page size, page numbers) */
+.app-sidebar .input-group:has(> .toggle-switch) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.app-sidebar .input-group > .toggle-switch {
+    margin: 0;
+}
+
+.app-sidebar .page-size-toggle {
+    margin: 0;
+    min-height: 0;
+}
+
+.app-sidebar .toggle-option {
+    font-size: 9pt;
+    font-weight: 900;
+    color: #888;
+}
+
+.app-sidebar .toggle-option.active {
+    color: var(--sb-black);
+}
+
+/* ---------- Buttons ---------- */
+.app-sidebar .btn {
+    margin: 0;
+    height: var(--sb-field-h);
+    padding: 0 10px;
+    border: var(--sb-border);
+    border-radius: 0;
+    font-family: var(--sb-display);
+    font-size: 10pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    font-variation-settings: normal;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-sidebar .btn:focus-visible {
+    outline: 2px solid var(--sb-yellow);
+    outline-offset: 1px;
+}
+
+.app-sidebar .btn.btn-danger {
+    border-color: var(--sb-danger);
+}
+
+.app-sidebar .btn.btn-compact {
+    height: var(--sb-small-h);
+    padding: 0 8px;
+    font-size: 8.5pt;
+    background: var(--sb-yellow);
+    box-shadow: -2px 2px 0 0 rgb(255 255 255 / 55%);
+    border-color: var(--sb-yellow);
+}
+
+.app-sidebar .btn.btn-compact:hover {
+    background: #fff;
+}
+
+.app-sidebar .sidebar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 10px;
+    /* room for the buttons' offset shadow */
+    padding-left: 13px;
+    padding-bottom: 12px;
+}
+
+.app-sidebar .sidebar-actions .btn,
+.app-sidebar .sidebar-actions .btn-row .btn {
+    width: 100%;
+    flex: none;
+    min-width: 0;
+}
+
+.app-sidebar .sidebar-actions .btn-row {
+    display: contents;
+}
+
+.app-sidebar .sidebar-actions > .btn:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+/* ---------- Cover illustration ---------- */
+.app-sidebar .cover-illustration-controls {
+    gap: 6px;
+    align-items: stretch;
+}
+
+.app-sidebar .cover-illustration-thumb {
+    max-height: 84px;
+    border: var(--sb-border);
+}
+
+.app-sidebar .cover-illustration-overlay button {
+    padding: 4px;
+    font-family: var(--sb-display);
+    font-size: 8pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    font-variation-settings: normal;
+    letter-spacing: 0.06em;
+}
+
+/* ---------- Mission list ---------- */
+.app-sidebar .mission-list {
+    margin: 0;
+}
+
+.app-sidebar .mission-list li {
+    min-height: var(--sb-field-h);
+    box-sizing: border-box;
+    padding: 0 4px 0 var(--sb-pad-x);
+    gap: 4px;
+    margin-bottom: 4px;
+    border: var(--sb-border);
+    background: #fff;
+    font-family: var(--sb-display);
+    font-size: 10pt;
+    font-weight: 700;
+    font-stretch: condensed;
+    letter-spacing: 0.02em;
+}
+
+.app-sidebar .mission-list li:last-child {
+    margin-bottom: 0;
+}
+
+.app-sidebar .mission-list li:hover {
+    background: #fff6c9;
+}
+
+.app-sidebar .mission-list li.active {
+    background: var(--sb-yellow);
+    font-weight: 900;
+    box-shadow: -3px 3px 0 0 rgb(0 0 0 / 75%);
+}
+
+/* Drag-to-reorder (same pattern as objectives; see objectives-and-rules.md) */
+.app-sidebar .mission-list li {
+    position: relative;
+}
+
+.app-sidebar .mission-list li.dragging {
+    opacity: 0.4;
+}
+
+.app-sidebar .mission-list li.drag-over-before::before,
+.app-sidebar .mission-list li.drag-over-after::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    height: 4px;
+    background: var(--sb-danger);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--sb-black);
+    pointer-events: none;
+}
+
+.app-sidebar .mission-list li.drag-over-before::before {
+    top: -5px;
+}
+
+.app-sidebar .mission-list li.drag-over-after::after {
+    bottom: -5px;
+}
+
+.app-sidebar .mission-list .drag-handle {
+    width: 16px;
+    height: var(--sb-small-h);
+    padding: 0;
+    margin-left: -4px;
+    color: var(--sb-black);
+    font-size: 12pt;
+    line-height: 1;
+    touch-action: none;
+}
+
+.app-sidebar .mission-list .drag-handle:focus-visible {
+    outline: 2px solid var(--sb-black);
+    box-shadow: 0 0 0 4px var(--sb-yellow);
+}
+
+.app-sidebar .icon-btn {
+    width: var(--sb-small-h);
+    height: var(--sb-small-h);
+    border: var(--sb-border);
+    border-radius: 0;
+    font-size: 9.5pt;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+}
+
+.app-sidebar .icon-btn:focus-visible {
+    outline: 2px solid var(--sb-black);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 4px var(--sb-yellow);
+}
+
+.app-sidebar .icon-btn-danger {
+    color: var(--sb-danger);
+    border-color: var(--sb-danger);
+}
+
+/* ---------- Two-column packing for short fields ---------- */
+.app-sidebar .collapsible-section > div:has(#campaign-doc-type),
+.app-sidebar .collapsible-section > div:has(#app-settings-tile-colours) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 10px;
+}
+
+.app-sidebar .collapsible-section > div:has(#campaign-doc-type) > .input-group,
+.app-sidebar .collapsible-section > div:has(#app-settings-tile-colours) > .input-group {
+    min-width: 0;
+}
+
+.app-sidebar .input-group:has(#campaign-title),
+.app-sidebar .input-group:has(#campaign-edition),
+.app-sidebar .input-group:has(.page-size-toggle),
+.app-sidebar .input-group:has(#app-settings-materials-grouping),
+.app-sidebar .input-group:has(#app-settings-sector-divisions),
+.app-sidebar .input-group:has(#app-settings-page-numbers) {
+    grid-column: 1 / -1;
+}
+
+.app-sidebar .cover-illustration-thumb {
+    max-height: 64px;
+}
+
+.app-sidebar .sidebar-actions {
+    padding-bottom: 8px;
+}
