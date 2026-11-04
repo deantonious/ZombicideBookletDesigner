@@ -1,183 +1,222 @@
-# Zombicide Campaign Builder
+<div align="center">
 
-A fully client-side webapp for designing Zombicide mission booklets: build a
-campaign of missions, place tiles/tokens from any of six supported
-Zombicide game lines (Classic, Modern, Fantasy, Western, SciFi Zombicide,
-and Army of The Dead) on a map, write objectives and special rules,
-decorate with blood stains and item artwork, then print the whole booklet
-(use your browser's print dialog to save it as a PDF).
-Everything runs in the browser — there is no backend and no database. Work
-is auto-saved to the browser's IndexedDB, with JSON export/import for backup
-or moving between devices.
+# 🧟 Zombicide Campaign Builder
 
-## Layout
+**Design, illustrate and print your own Zombicide mission booklets, right in your browser.**
 
-The booklet preview is always visible as the main view. The top of the left
-sidebar shows the app logo; its foot shows the autosave notice, the app version (click for the changelog), a License & Credits
-button (the tool's non-commercial/fan-made disclaimer — this project doesn't
-own the Zombicide artwork it uses — plus credits for every mission source in the library) and the language selector. In between are collapsible sections (state remembered in the browser; App Settings starts collapsed, holding material grouping, sector grid, tile colours, ribbon side and optional booklet page numbers - all saved with the campaign, so loading a campaign restores them). On a phone the app shows a "use a desktop" screen instead. Sections:
-campaign-level settings (title, game
-edition, ribbon title, ribbon edition, page size; the ribbon side - right, left or alternating - is in the app settings), the optional cover page
-settings, the mission list, and the toolbar actions (Print, Load Example,
-Reset Campaign, Export/Import JSON). Editing a mission opens one of two
-modals over the preview, each with a black header, a scrollable body, and
-every action button in a footer at the bottom:
+<img src="public/social-preview.jpg" alt="Zombicide Campaign Builder" width="720">
 
-- **Mission modal** (click a mission row, or "Add Mission") — name,
-  difficulty/survivors/duration, description, then objectives and special
-  rules side by side in two columns.
-- **Tile colours** (App Settings section) — Faded (the printed-mission-map look, default) or Vivid (restored contrast and colour). Applies to the editor, booklet, print and thumbnails; Squid Game / Army of the Dead tiles, which ship in full colour, are faded to match in Faded mode.
-- **Additional maps** — a mission can have more than one map (separate boards played at the same time, like the official "A New Dawn - Part IV"). Tabs above the map editor add (+), rename (double-click), reorder (drag) and delete maps; each extra map prints on its own page with its own legend. For a building with several storeys, draw two zones with one tile of gap on a single map.
-- **Big maps get their own page** — when a mission's map would print too small beside the text, it moves to a second page (title + the map as large as fits, with its legend). A "Map page" selector in the map modal's footer overrides it (Auto / Own page / Same page).
-- **Map modal** (🗺 button on a mission row, or click a mission's map
-  directly in the preview) — the Fabric.js tile/token editor for that
-  mission's map. A game-selector row at the top picks which of the six
-  supported game lines' tiles/tokens the picker below shows. Drag tiles/
-  tokens from the picker onto the canvas to place them; a selected tile or
-  token shows a small rotate icon in one corner (inside the art for tiles,
-  just outside for small tokens) — drag *that* to rotate, drag anywhere
-  else on the piece to move it. The footer holds Clear, Auto (reset
-  layout) and Autosize Legend buttons, a Legend on/off toggle, and a Tile
-  Diagram on/off toggle.
+*A free, unofficial, fan-made tool. No account, no backend: your work stays in your browser.*
 
-Blood stains and item artwork live directly on the page, not in a form: two
-floating panels — Artwork and Stains — sit to the left of whichever mission
-page is currently scrolled into view, and can be dragged anywhere in the
-work panel by their header. Click a glyph/image in either panel, then click
-the page to drop one where you clicked (centered exactly on the click
-point); clicking the same swatch again cancels without placing anything.
-Click an existing stain or artwork to select it — its swatch highlights in
-the panel, a drag-to-rotate handle and a drag-to-resize handle appear
-around it, and clicking a *different* swatch while it's selected retypes it
-instead of placing a new one. A selected item can be deleted with the
-Delete key or the panel's **Delete** button. **Randomize** scatters a
-chosen count of random stains, avoiding the mission's own text and map so
-nothing gets covered. Uploaded artwork is added to a campaign-wide library
-(with its own remove button) so it can be reused on any mission page.
+</div>
 
-Each mission's map also shows a legend box listing the distinct token
-types actually placed with their count — no manual upkeep needed. Hovering
-the map in the booklet preview reveals drag handles. The legend's move
-handle snaps it to whichever side of the map you drag it to (a dashed
-outline follows the cursor and it lands where you drop it); drag it well
-away from the map to unsnap it and place it anywhere on the page, and back
-next to an edge to snap it on again (left alone, it defaults to below a map
-that's wider than it is tall, and to the side otherwise). The legend can be
-resized freely from any of its four corners, even past the map's own edge,
-and its icons rearrange and scale to fill the box with minimal gaps. The
-map can be resized from any of its four corners and dragged anywhere on
-the page. Extra maps (Map 2, Map 3...) get the same controls on their own
-pages. All of this manual positioning/sizing can be undone per map with the
-map modal's Auto (reset layout) button, which acts on the selected map tab,
-if you'd rather have the automatic layout.
+Zombicide Campaign Builder lets you lay out whole campaigns of missions that look like the official booklets: a tile and token map editor, objectives and special rules, blood stains and item artwork, an auto-generated token legend and a printable page layout. There is also a random campaign generator and a library of 240+ published and fan-made missions to start from.
 
-Use **Load Example** (sidebar) to load a complete 3-mission sample campaign
-— a good way to see a finished booklet, or a starting point to copy from.
-Use **Reset Campaign** to clear everything and start over from a blank
-default campaign.
+## Table of contents
 
-## Random campaign generator
+- [Features](#-features)
+- [Screenshots](#-screenshots)
+- [Quick start](#-quick-start)
+- [How to use it](#-how-to-use-it)
+- [Inline symbols reference](#-inline-symbols-reference)
+- [Mission sources and credits](#-mission-sources-and-credits)
+- [Data and persistence](#-data-and-persistence)
+- [Development](#-development)
+- [Deploying to Apache shared hosting](#-deploying-to-classic-apache-shared-hosting)
+- [Project structure](#-project-structure)
+- [Contributing](#-contributing)
+- [License and disclaimer](#-license-and-disclaimer)
 
-The sidebar's **Campaign Generator** button opens a five-step wizard that
-builds a whole campaign for you: pick the expansions you own, the number of
-survivors, the campaign length (a number of missions or total play time), the
-difficulty curve and the mission style (owned expansions include Squid Game: its tiles and tokens are in the map editor and WM50 is in the library, but the random map generator does not use them). Missions can come from a bundled
-library of 82 published and fan-made missions (original text, tiles and
-rotations; plus 8 missions adapted from Udo's 3D World Zombicide Mission Generator Hall of Fame, rewritten with a credit and a link to the original sheet; plus 152 Classic Zombicide (1st edition) fan missions with rebuilt maps and printed tokens, used only when you tick the Classic boxes you own; story arcs such as *A New Dawn* stay together in order), from
-randomly generated maps with composed objectives, special rules and tokens
-(spawns, start zone, exit, crates, doors, cars), or from a mix of both. The
-preview lets you reroll single missions or re-plan from the same seed before
-creating the campaign, which then replaces the current one (export first if you
-want to keep it) and can be edited like any other. Tokens imported from library
-missions are partial - add any missing objectives in the map editor.
+## ✨ Features
 
-The first step also offers **quick presets** (Classic run, Rescue mission, Supply run, Hold the fort, Escape, Big board siege, House rules night): one click sets the difficulty curve, map size and options and a theme that makes matching objectives and rules (rescuing trapped survivors, stashes, barricades, closing spawn zones, ...) three times as likely; everything can still be tweaked afterwards. The Map options step has an **optional house rules** switch that appends 1-3 clearly marked "Optional:" rules to each random mission.
+### Booklet and printing
+- The always-visible preview **is** the print layout. Press **Print** and choose "Save as PDF" in your browser's dialog (crisp vector text, no separate PDF export).
+- Per-campaign visual theme (fonts, colours, background art) driven by the Game Edition, with the yellow side **ribbon** (always right, always left, or alternating like a printed book) and optional **page numbers**.
+- Optional illustrated **cover page** with a draggable title, edition, illustration and caption.
+- Page sizes: A4 and the original Zombicide booklet size.
+- Long mission text flows from the left column into the right column, then onto extra pages marked "(continued)". A map that would print too small moves to its own page (Auto / Own page / Same page).
+- A **required-tiles diagram** and a "Material needed" list, grouped by game (or by game and expansion), with a fixed colour per game line.
+- Map, legend and diagram can be dragged and resized on the page; Auto buttons reset to the automatic layout.
 
-An in-app **How it works** guide (button in the wizard header; English, Spanish and French) explains the generator for players.
+### Map editor
+- **Multi-game tile catalog**: Classic, Modern, Fantasy, Western and SciFi Zombicide, Army of The Dead, plus the Squid Game expansion tiles and tokens.
+- Drag tiles and tokens from the picker, rotate with a corner handle, place tiles in half-tile steps (tiles cannot overlap).
+- **Tokens** such as doors, spawn zones, objectives, survivors, zombies, noise, start and exit. The legend lists the token types you actually placed, with counts.
+- **Sectors**: paint named sector areas (Sector A, B, C...) with the official yellow-and-black dashed border, with their own legend chips.
+- **Multiple maps per mission** (tabs to add, rename, reorder, delete), each with an optional caption and its own page and legend.
+- Faded (printed look) or Vivid tile colours.
+- The printed map outline follows the real shape of the placed tiles.
 
-The sidebar's **Mission Library** button (just under Campaign Generator) opens a browsable, searchable catalogue of every library mission the wizard offers, with map previews; **Add to campaign** appends a single mission without running the generator.
+### Mission text
+- Name, difficulty, survivors, duration and description.
+- **Objectives** (Ordered or Unordered, drag to reorder) and **special rules**.
+- **Inline symbols**: dice faces and game icons typed as `[d3]` or `[noise]` and shown as small pictures. A symbol bar pops up while you type ([reference](#-inline-symbols-reference)).
 
-See the **[user guide](docs/random-campaign-generator.md)** for every option,
-how random missions are built, and known limitations. (Maintainer docs:
-`docs/architecture/mission-generator.md`.)
+### Decoration
+- **Blood stains**: click to place, drag to rotate and resize, or **Randomize** a scatter that avoids your text and map.
+- **Item artwork**: 80+ built-in item illustrations plus your own uploads in a campaign-wide library.
+- Floating Artwork and Stains panels follow whichever page you are looking at.
 
-## Development
+### Campaigns
+- Any number of missions; drag to reorder in the sidebar.
+- Settings (grouping, sector grid, tile colours, ribbon side, page numbers) are **saved with the campaign**.
+- **Autosave** to the browser plus **JSON export / import**.
+- **Load Example** loads a finished 3-mission sample campaign.
+
+### Mission Library and Campaign Generator
+- **Mission Library**: browse and search 240+ missions with map previews and add any of them to your campaign.
+- **Campaign Generator**: a five-step wizard that builds a whole campaign from the expansions you own, survivors, length, difficulty curve and style (library missions, random maps, or a mix), with presets, house rules, seeds and per-mission rerolls. See the [generator user guide](docs/random-campaign-generator.md).
+
+### Everything else
+- Available in **English, Spanish and French**.
+- Desktop only: phones get a screen asking you to open the app on a desktop or laptop.
+- In-app changelog (click the version number in the sidebar) and a License & Credits dialog.
+
+## 📸 Screenshots
+
+| | |
+|---|---|
+| ![App overview](docs/screenshots/01-app-overview.png) | ![A finished mission page](docs/screenshots/03-mission-page-closeup.png) |
+| The app: sidebar and booklet preview | A finished mission page |
+| ![Map editor](docs/screenshots/04-map-editor.png) | ![Mission editor](docs/screenshots/05-mission-modal.png) |
+| The tile and token map editor | The mission editor |
+| ![Floating panels](docs/screenshots/02-mission-page.png) | ![Generator](docs/screenshots/10-generator-step1.png) |
+| Artwork and Stains panels | Campaign Generator, step 1 |
+| ![Generator preview](docs/screenshots/13-generator-preview.png) | ![Generated mission](docs/screenshots/14-generated-mission.png) |
+| Generator preview | A generated mission |
+
+Some screenshots predate the latest sidebar redesign.
+
+## 🚀 Quick start
+
+Run it locally with Node.js 20.19 or newer:
+
+```bash
+git clone https://github.com/deantonious/ZombicideBookletDesigner.git
+cd ZombicideBookletDesigner
+npm install
+npm run dev
+```
+
+Open the address Vite prints (usually http://localhost:5173). To host your own copy, see [Deploying](#-deploying-to-classic-apache-shared-hosting).
+
+## 🧭 How to use it
+
+1. **Start a campaign.** Click **Load Example** to see a finished booklet, or set the title, game edition and page size in the sidebar. Optionally enable the cover page.
+2. **Add a mission.** Click **Add Mission**, then fill in the name, difficulty, survivors and duration. Alternatively use the **Mission Library** to add an existing mission, or the **Campaign Generator** to build a whole campaign (it replaces the current one, so export first).
+3. **Build the map.** Click the mission's map in the preview (or its map button) to open the map editor. Pick a game line, drag tiles onto the canvas, then add tokens and sectors. Use the tabs for extra maps.
+4. **Write the text.** Add objectives and special rules. Type symbols such as `[d6]` or `[spawn]`, or use the symbol bar.
+5. **Decorate.** Use the floating Artwork and Stains panels, then drag the map, legend and diagram into place on the page.
+6. **Print.** Click **Print** and pick "Save as PDF" in your browser's print dialog. Use **Export JSON** to back up your campaign.
+
+## 🎲 Inline symbols reference
+
+Type these tokens in descriptions, objectives and special rules (lowercase, in square brackets). Unknown brackets stay as plain text.
+
+| Token | Shows |
+|---|---|
+| `[d1]` to `[d6]` | Die face 1 to 6 |
+| `[noise]` | Noise token |
+| `[door]` | Door |
+| `[objective]` | Objective (white) |
+| `[objective-red]`, `[objective-blue]`, `[objective-green]` | Coloured objectives |
+| `[spawn]` | Spawn zone |
+| `[exit]` | Exit |
+
+## 📚 Mission sources and credits
+
+Every mission in the Mission Library and the Campaign Generator was designed by someone else. Thank you to all of them. The same list is in the app under **License & Credits**.
+
+| Source | Missions | Notes |
+|---|---|---|
+| Official weekly missions | 50 | Published by CMON / Guillotine Games (Zombicide 2nd edition). Missions without a named designer are credited to the publisher. |
+| KristovM fan missions | 19 | Fan missions by KristovM, shared with the community. |
+| KristovM Gaming Nights | 9 | Gaming-night mission arcs by KristovM. |
+| KristovM DD missions | 4 | Fan missions by KristovM. |
+| [Udo's Hall of Fame (adapted)](https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/) | 8 | Maps and ideas from Udo's 3D World Zombicide Mission Generator Hall of Fame; the text was rewritten for this tool. |
+| Classic fan missions (1st edition) | 152 | Collected on [Board Game Compendium](https://boardgamecompendium.com/). Rights belong to their designers (and to Guillotine Games / Edge Entertainment for their published missions). |
+
+<details>
+<summary>Official weekly mission designers</summary>
+
+Henrique Garrigós, Keli L. Cruz, Ken Kelvin Oliveira, Rodrigo Sonnesso, Toi Von Glehn, and the publisher.
+
+</details>
+
+<details>
+<summary>Classic fan mission designers (67)</summary>
+
+Aaron Lococo, Adam Decker, Alvaro Royo Andreu, Andrea Marcone, Arnd Felten, Artur Rymanowski, Billy Hayes, Bryan Sharkey, Caroline and Gareth Brough, Céline Egel, Céline Mathieu, Charlène Chacha, Charlène Daubelcour, Christophe Müller de Schongor, Claudiu Gîlmeanu, Clay Marcum, Daniel Winterhalter, Dorian Daubet-Lajus, Duncan Callander, Erik Yaple, Fábio M. Roncaratti, Geoffrey Fosseux, Hervé Fortin, Ian Summerfield, James Cachia-Garrett, Jason Mac Dougall, Jason Wilkins, Jean-Philippe Guillemain & Jean Le, Jeffrey Alley, Jerry Biolchini, John Holt, Julien Le Jeune, Justin Graves, Kevin Fisher, Lachlan Abrahams, Lucas McDaniel, Marc Declais, Marc Raps, Marcelo 'Groo', Marcus Polhmann, Mark Broadbridge, MarsEye, Mathieu Hanquer, Matt Hibbard, Matt Turnbull, Michael Baxter, Nicolas Raoult, Paul Cooper, Paul Murray, Rafael Roca, Regis Lutter, Ron Price, Samuel Udd, Scott Hill, Scott LeBlanc, Sean McDonald, Sergio Bac, Simone Burgio, Stanislas Gayot, Stéphane Blanc-Santelli, Stephen D. Forchielli, Sven Christian Plangger, Tim Thorson, Tim White, Toma LaLiada, Troy Mackaway, Xavier Hernandez.
+
+</details>
+
+## 💾 Data and persistence
+
+- Campaigns **auto-save to the browser's IndexedDB** as you work. This is per site and per browser, so it is tied to the domain or subdirectory you deployed to, and clearing site data removes it.
+- **Export JSON / Import JSON** backs up a campaign to a file or moves it to another browser or device.
+- **Print** uses the browser's native print dialog on the same layout as the preview. There is no separate PDF export.
+- **Load Example** and **Reset Campaign** replace the loaded campaign after an in-app confirmation.
+- Nothing is uploaded anywhere; there is no backend or database.
+
+## 🛠 Development
+
+Stack: React 19, TypeScript, Vite, Zustand + immer, Fabric.js v7, idb-keyval, nanoid, vitest.
 
 ```bash
 npm install
 npm run dev       # start the dev server
-npm run test      # run the unit test suite (vitest)
-npm run lint      # lint
+npm run test      # unit tests (vitest)
+npm run lint      # lint (oxlint)
 npm run build     # type-check + production build into dist/
+npm run verify    # type-check + lint + tests in one go
+npm run preview   # serve the production build locally
 ```
 
-## Deploying to classic Apache shared hosting
+Data pipelines (rarely needed, see the architecture docs):
 
-This app is 100% static files — no PHP, no Node runtime, no database needed
-on the server. Deployment is just:
+```bash
+npm run import-tiles       # multi-game tile catalog import
+npm run missions:build     # rebuild the mission library
+npm run missions:credits   # regenerate the mission designer credits
+npm run tiles:seed         # seed tile annotation proposals
+npm run tiles:build        # build reviewed tile annotations
+npm run annotator          # tile annotator tool
+```
 
-1. `npm run build` — produces a `dist/` folder containing `index.html`, a
-   handful of hashed JS/CSS bundles, and the `images/`/`fonts/` assets.
-2. Upload the **contents** of `dist/` (not the folder itself) to wherever
-   you want the app to live on your host — the root of the site, or any
-   subdirectory (e.g. `public_html/campaigns/`). Plain FTP/SFTP or your
-   host's file manager both work fine.
-3. That's it. No `.htaccess` is required — the app doesn't use client-side
-   routing, so there's no server-side rewrite rule to configure.
+## 🌐 Deploying to classic Apache shared hosting
 
-The build is configured with a relative base path (`base: './'` in
-`vite.config.ts`), so it works correctly whether it ends up at your domain
-root or several directories deep — the same `dist/` output can be dropped
-anywhere without rebuilding.
+This app is 100% static files: no PHP, no Node runtime, no database needed on the server.
 
-## Data & persistence
+1. `npm run build` produces a `dist/` folder with `index.html`, a handful of hashed JS/CSS bundles, and the `images/` and `fonts/` assets.
+2. Upload the **contents** of `dist/` (not the folder itself) to the root of your site or any subdirectory (for example `public_html/campaigns/`), using FTP/SFTP or your host's file manager.
+3. That's it. No `.htaccess` is required: there is no client-side routing, so no rewrite rule is needed.
 
-- Campaigns auto-save to the browser's IndexedDB as you work (per-origin,
-  so it's tied to whatever domain/subdirectory you deployed to — clearing
-  site data/cookies for that site will remove it).
-- Use **Export JSON** / **Import JSON** in the toolbar to back up a campaign
-  to a file or move it to another browser/device.
-- **Print** uses the browser's native print dialog against the same page
-  layout as the on-screen preview — use "Save as PDF" in that dialog to get
-  a PDF. There is no separate PDF export.
-- **Load Example** replaces the currently loaded campaign (with an in-app
-  confirmation dialog) with a freshly-generated 3-mission sample.
-- **Reset Campaign** replaces the currently loaded campaign (with an
-  in-app confirmation dialog) with a blank default campaign.
+The build uses a relative base path (`base: './'` in `vite.config.ts`), so the same `dist/` works at a domain root or several directories deep without rebuilding.
 
-## Project structure
+## 🗂 Project structure
 
-- `src/data/` — campaign/mission data model, asset manifests, factories,
-  shared map-grid geometry constants, `tileMetadata.ts` (which tile edges
-  connect to a street, used to build/verify connected maps),
-  `editionThemes.ts` (the booklet's per-campaign visual theme system —
-  fonts/colors/background art per Game Edition), `gameColors.ts` (fixed
-  accent color per Zombicide game line), and `exampleCampaign.ts` (the
-  sample campaign behind "Load Example")
-- `src/store/` — Zustand store, IndexedDB persistence, JSON import/export,
-  plus a couple of small standalone stores for app-wide UI state that
-  isn't tied to any one campaign: `dialogStore.ts` (in-app confirm/alert
-  dialogs, replacing `window.confirm`/`alert`) and `appSettingsStore.ts`
-  (persisted app preferences, e.g. the App Settings sidebar section's grouping mode)
-- `src/components/layout/` — the app shell chrome: `AppShell`, `Toolbar`,
-  `ChangelogModal`, `AppSettingsPanel`, `CollapsibleSection`, `ConfirmModal`, `LanguageSelect`
-- `src/components/map/` — the Fabric.js-based tile/token map editor
-  (`MapEditor`, `useFabricCanvas`, `TilePicker`, `GameSelectorRow` (the
-  game-line picker above `TilePicker`), `tileDiagram.ts`)
-- `src/components/mission/` — `MissionEditModal`/`MapEditModal` (the two
-  modals), mission settings/objectives/rules forms, `StainTypePicker`
-  (shared visual glyph picker)
-- `src/components/booklet/` — the printable page layout: `Page`,
-  `MissionPage` (click-to-add and selection for stains/artwork on its own
-  page), `MissionLayoutEditor` (the map/legend/diagram drag-and-resize
-  handles), `FloatingToolbars` (the single Artwork/Stains panel pair,
-  floating and draggable, targeting whichever mission is scrolled into
-  view), `StainSelectionHandles`/`ArtworkSelectionHandles` (rotate/resize a
-  selection), `TokenLegendBox`, `MapDiagramView`, `TileDiagramView`,
-  `SideStrip`, `BloodStainOverlay`, `ArtworkOverlay`, `BookletPreview` —
-  shared by the always-visible on-screen preview and browser print
-- `src/pdf/` — `waitForRender.ts` (`waitForImages`), used by the Print
-  button to wait for images to finish loading before printing
+- `src/data/` - data model, asset manifests, tile metadata, edition themes, example campaign
+- `src/store/` - Zustand store, IndexedDB persistence, JSON import/export, dialog and app-settings stores
+- `src/components/layout/` - app shell: sidebar, toolbar, changelog, license, settings
+- `src/components/map/` - Fabric.js tile and token map editor
+- `src/components/mission/` - mission and map edit modals, forms, pickers
+- `src/components/booklet/` - printable page layout shared by the preview and print
+- `src/generator/` - random campaign generator
+- `src/locales/` - English, Spanish and French strings
+- `scripts/`, `tools/` - offline pipelines for tiles, the mission library and tile annotation
+- `docs/` - generator user guide, screenshots and per-subsystem architecture notes
+- `public/` - images, fonts and other static assets
 
-See `CLAUDE.md` for architecture notes, non-obvious implementation details,
-and gotchas worth knowing before making further changes.
+## 🤝 Contributing
+
+Architecture notes, gotchas and design history live in [`AGENTS.md`](AGENTS.md) (an index) and one file per subsystem under [`docs/architecture/`](docs/architecture/). Read the relevant doc before touching a subsystem.
+
+## ⚖️ License and disclaimer
+
+This tool is free, non-commercial, and made by fans for Zombicide players. It exists purely to help players design, print and share their own custom Zombicide campaigns; nothing here is sold.
+
+All Zombicide artwork, tiles, tokens, illustrations and trademarks belong to their original rights holders (CMON / Guillotine Games and the respective illustrators). The author does not own or claim rights to that material; it is used only to let existing Zombicide owners lay out and print materials for their own personal, non-commercial use.
+
+This project is unofficial and fan-made. It is not affiliated with, endorsed by, or sponsored by CMON, Guillotine Games, or any Zombicide rights holder. If a rights holder would like any material removed, please reach out and it will be taken down promptly.
+
+This repository does not currently include a `LICENSE` file, so no open-source license is granted for the code. Mission texts remain the property of their designers (see credits above).
