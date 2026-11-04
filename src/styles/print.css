@@ -831,24 +831,18 @@
     flex-direction: column-reverse;
 }
 
-/* The strip's yellow triangles are a tiled SVG background, not discrete
-   elements, so they naturally repeat to fill however long the strip
-   renders (a taller/wider legend just gets more triangles, never bigger
-   ones) without any JS measuring the strip's length. Sourced from
-   public/images/legend_triangle.svg (a down-pointing triangle, viewBox
-   0 0 28 19) rather than a hand-typed polygon, and rotated per position -
-   see the ::before rules below. --legend-triangle-size/-gap/-edge-gap are
-   the knobs: how big one triangle renders (along its own pointing axis),
-   how much empty space separates one triangle from the next along the
-   strip, and how much empty space separates a triangle from the strip's
-   own long edges. Retuning the look is now just changing these three
-   numbers, not re-deriving polygon coordinates by hand. size + 2x edge-gap
-   controls the strip's own thickness, which MissionLayout's
-   LEGEND_CHROME_WIDTH assumes is ~30px - keep them roughly in sync if these
-   ever change a lot (see missionLayout.ts's comment on that constant).
-   container-type:size turns this element into a query container so the
-   pos-right/pos-left rules below can size their (rotated) pattern in terms
-   of this element's own real height via cqh units - see those rules. */
+/* The strip's yellow triangles are real inline <svg> elements (see
+   TokenLegendBox.tsx), not a tiled CSS background: Chrome rasterizes
+   repeated background images, and transformed backgrounds, at screen
+   resolution when printing (pixelated), whereas inline SVG prints as
+   vectors. 64 triangles are rendered into .token-legend-triangles, which is
+   absolutely positioned (so they never affect the legend's size) inside a
+   strip of fixed thickness with overflow hidden. Triangles that do not fit
+   along the strip wrap onto a second line outside the strip, so only whole
+   triangles show, spread evenly (space-evenly). --legend-triangle-size/-gap/
+   -edge-gap are the knobs. size + 2x edge-gap is the strip's thickness,
+   which MissionLayout's LEGEND_CHROME_WIDTH assumes is ~30px (see
+   missionLayout.ts). */
 .token-legend-strip {
     --legend-triangle-size: 14px;
     --legend-triangle-gap: 8px;
@@ -857,34 +851,6 @@
     background-color: #000;
     overflow: hidden;
     position: relative;
-    container-type: size;
-}
-
-/* The triangle pattern lives on a pseudo-element, not directly on
-   .token-legend-strip's own background, so pos-right/pos-left can rotate
-   just the pattern (below) without rotating the strip's own layout box.
-   background-size intentionally requests a wider box than the triangle's
-   own 28:19 aspect ratio would fill - the SVG's default
-   preserveAspectRatio="xMidYMid meet" centers it within that box with equal
-   blank margin on both sides, and that margin, doubled by the repeat,
-   becomes the visible gap between consecutive triangles.
-   background-repeat: space (not repeat) along the tiled axis is what
-   guarantees no triangle is ever cut off at an end: it renders as many
-   whole tiles as fit without clipping and only stretches the *gap* between
-   them to use up any remainder, never a partial tile. Combined with each
-   position's box below being deliberately inset from the strip's true
-   edges by --legend-triangle-edge-gap, the outermost triangles also never
-   sit flush against the strip's ends - there's always at least edge-gap of
-   plain black between a triangle and the strip's border, so the whole
-   group reads as centered with intentional black margin on the sides
-   rather than cut off. */
-.token-legend-strip::before {
-    content: '';
-    position: absolute;
-    background-image: url(/images/legend_triangle.svg);
-    background-repeat: space no-repeat;
-    background-position: center;
-    background-size: calc(var(--legend-triangle-size) * 28 / 19 + var(--legend-triangle-gap)) var(--legend-triangle-size);
 }
 
 .token-legend.pos-right .token-legend-strip,
@@ -899,58 +865,34 @@
     align-self: stretch;
 }
 
-/* pos-top needs no rotation - the source SVG already points down, toward a
-   legend positioned below the map. No rotation means no risk of the pattern
-   outgrowing the strip's own box, so top/bottom stay flush with it; only
-   the two sides are inset, reserving the guaranteed edge margin described
-   above along the axis the triangles actually repeat on. */
-.token-legend.pos-top .token-legend-strip::before {
-    inset: 0 var(--legend-triangle-edge-gap);
+.token-legend-triangles {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-content: flex-start;
+    padding: var(--legend-triangle-edge-gap);
+    gap: var(--legend-triangle-edge-gap) var(--legend-triangle-gap);
+    overflow: hidden;
 }
 
-/* pos-bottom's legend sits above the map, so its triangles need to point up
-   instead - a plain 180deg turn of the down-pointing base pattern. Rotating
-   a box around its own center by exactly 180deg can't change its bounding
-   footprint, so (like pos-top) this can use the same inset. */
-.token-legend.pos-bottom .token-legend-strip::before {
-    inset: 0 var(--legend-triangle-edge-gap);
-    transform: rotate(180deg);
+.token-legend.pos-right .token-legend-triangles,
+.token-legend.pos-left .token-legend-triangles {
+    flex-direction: column;
 }
 
-/* pos-right/pos-left need the triangles rotated 90deg to point sideways
-   instead of down. Unlike the 180deg case above, rotating a non-square box
-   90deg swaps its visual footprint (a thin, tall strip's pattern would
-   become short and wide), so this can't reuse an inset fit directly.
-   Instead the pseudo is authored pre-rotation as a *horizontal* strip (same
-   orientation as pos-top) whose width is 100cqh - exactly the real strip's
-   own height, read via the container-type:size above - so after rotating
-   it, that width becomes the visual height and lands exactly on the real
-   box with no oversizing/clipping-by-ancestor needed. The 2x edge-gap
-   shrink (centered via top/left 50% + the translate below) is the same
-   guaranteed-margin inset as pos-top/pos-bottom, just expressed in cqh
-   instead of a plain edge inset since the axis being inset is the one that
-   only exists post-rotation. */
-.token-legend.pos-right .token-legend-strip::before,
-.token-legend.pos-left .token-legend-strip::before {
-    top: 50%;
-    left: 50%;
-    width: calc(100cqh - 2 * var(--legend-triangle-edge-gap));
-    height: calc(var(--legend-triangle-size) + 2 * var(--legend-triangle-edge-gap));
+.token-legend-triangle {
+    flex: none;
+    fill: rgb(255, 203, 5);
+    width: calc(var(--legend-triangle-size) * 28 / 19);
+    height: var(--legend-triangle-size);
 }
 
-/* Rotating clockwise turns "points down" into "points left" - correct for
-   pos-right, whose strip sits on the legend's left edge (the edge facing
-   the map, since the legend itself is to the map's right). */
-.token-legend.pos-right .token-legend-strip::before {
-    transform: translate(-50%, -50%) rotate(90deg);
-}
-
-/* Rotating counter-clockwise turns "points down" into "points right" -
-   correct for pos-left, whose strip sits on the legend's right edge (facing
-   the map, which is to the legend's own right when the legend is on the
-   map's left). */
-.token-legend.pos-left .token-legend-strip::before {
-    transform: translate(-50%, -50%) rotate(-90deg);
+.token-legend.pos-right .token-legend-triangle,
+.token-legend.pos-left .token-legend-triangle {
+    width: var(--legend-triangle-size);
+    height: calc(var(--legend-triangle-size) * 28 / 19);
 }
 
 .token-legend-grid {

@@ -133,3 +133,5 @@ block. It must populate `[data-flow-text]` with `fillRichText(el, text)` (from
 `[d6]` text instead of the rendered symbol. Symbol tokens never contain
 whitespace and `splitText` splits on whitespace, so a token is never cut
 across fragments/pages. See `objectives-and-rules.md`.
+
+**Gotcha - rasterized backgrounds in print:** Chrome rasterizes repeated CSS background images (and transformed backgrounds) at screen resolution when printing, so they come out pixelated. The legend triangles are therefore inline `<svg>` elements (`TokenLegendBox`) laid out with a flex-wrap overflow trick (`.token-legend-triangles`), not a tiled background. Don't use `background-image` for print-critical vector art.

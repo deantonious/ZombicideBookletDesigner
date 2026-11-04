@@ -10,6 +10,13 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.18.1',
+    date: '2026-11-05',
+    changes: [
+      'The yellow triangles on map legends now print sharp instead of pixelated.',
+    ],
+  },
+  {
     version: '1.18.0',
     date: '2026-11-04',
     changes: [

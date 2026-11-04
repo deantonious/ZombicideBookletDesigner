@@ -13,6 +13,15 @@ import {
   useLegendItemSize,
 } from './useLegendFit';
 
+// Inline-SVG strip triangles (vector in print); points toward the map.
+const TRIANGLE_COUNT = 64;
+const TRIANGLE_GEOMETRY: Record<Exclude<LegendPosition, 'auto'>, { vb: string; pts: string }> = {
+  top: { vb: '0 0 28 19', pts: '0,0 13.75,19 27.5,0' },
+  bottom: { vb: '0 0 28 19', pts: '0,19 13.75,0 27.5,19' },
+  right: { vb: '0 0 19 28', pts: '19,0 0,13.75 19,27.5' },
+  left: { vb: '0 0 19 28', pts: '0,0 19,13.75 0,27.5' },
+};
+
 export function TokenLegendBox({
   tokens,
   sectors,
@@ -136,11 +145,19 @@ export function TokenLegendBox({
           gridAutoRows: `calc(${measured.itemH}px * var(--legend-item-scale))`,
         }
       : { gridTemplateColumns: `repeat(${columns}, 70px)` };
+  const tri = TRIANGLE_GEOMETRY[position];
+  const triangles = Array.from({ length: TRIANGLE_COUNT }, (_, i) => (
+    <svg key={i} className="token-legend-triangle" viewBox={tri.vb} preserveAspectRatio="none">
+      <polygon points={tri.pts} />
+    </svg>
+  ));
   const className = `token-legend pos-${position}${sized ? ' sized' : ''}${free ? ' free' : ''}`;
 
   return (
     <div className={className} style={boxStyle}>
-      <div className="token-legend-strip" aria-hidden="true" ref={stripRef} />
+      <div className="token-legend-strip" aria-hidden="true" ref={stripRef}>
+        <div className="token-legend-triangles">{triangles}</div>
+      </div>
       <div className="token-legend-grid" style={gridStyle}>
         {renderItems()}
       </div>
