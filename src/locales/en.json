@@ -22,6 +22,8 @@
     "autosaveNotice": "Changes are autosaved in this browser",
     "actionsTitle": "Actions",
     "footer": "Created with <3 by deantonious",
+    "kofi": "Buy me a coffee",
+    "kofiTitle": "Support this project on Ko-fi",
     "language": "Language"
   },
   "toolbar": {
@@ -152,6 +154,7 @@
     "rights": "All Zombicide artwork, tiles, tokens, illustrations, and trademarks belong to their original rights holders (CMON / Guillotine Games and the respective illustrators). The author of this tool does not own or claim any rights to that material — it is used here only to let existing Zombicide owners lay out and print materials for their own personal, non-commercial use.",
     "affiliation": "This project is unofficial and fan-made. It is not affiliated with, endorsed by, or sponsored by CMON, Guillotine Games, or any Zombicide rights holder.",
     "removal": "If a rights holder would like any material removed, please reach out and it will be taken down promptly.",
+    "support": "This tool is free. If it helped you, you can support its development on Ko-fi.",
     "credits": {
       "title": "Credits",
       "intro": "Every mission in the Mission Library and the Campaign Generator was designed by someone else. Thank you to all of them.",

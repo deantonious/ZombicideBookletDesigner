@@ -126,6 +126,16 @@ textarea::placeholder {
     border-top: 1px solid #ccc;
 }
 
+.sidebar-footer .kofi-link {
+    color: #c0392b;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.sidebar-footer .kofi-link:hover {
+    text-decoration: underline;
+}
+
 .sidebar-footer-row {
     display: flex;
     align-items: center;

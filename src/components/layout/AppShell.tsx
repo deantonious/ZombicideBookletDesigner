@@ -82,7 +82,12 @@ export function AppShell() {
               </div>
               <LanguageSelect />
             </div>
-            <span>{t('sidebar.footer')}</span>
+            <span>
+              {t('sidebar.footer')} <span aria-hidden="true">&middot;</span>{' '}
+              <a className="kofi-link" href="https://ko-fi.com/deantonious" target="_blank" rel="noopener noreferrer" title={t('sidebar.kofiTitle')}>
+                <span aria-hidden="true">&#9749;</span> {t('sidebar.kofi')}
+              </a>
+            </span>
           </div>
         </aside>
         <main className="app-main">

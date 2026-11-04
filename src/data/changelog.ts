@@ -14,6 +14,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: '2026-11-04',
     changes: [
       "The first time you open the app it loads the example campaign, so there is something to look at right away.",
+      "Added a Ko-fi link (sidebar footer and License & Credits) to support the project.",
     ],
   },
   {

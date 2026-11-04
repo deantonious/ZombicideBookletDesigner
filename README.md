@@ -8,6 +8,8 @@
 
 *A free, unofficial, fan-made tool. No account, no backend: your work stays in your browser.*
 
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20the%20project-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/deantonious)
+
 </div>
 
 Zombicide Campaign Builder lets you lay out whole campaigns of missions that look like the official booklets: a tile and token map editor, objectives and special rules, blood stains and item artwork, an auto-generated token legend and a printable page layout. There is also a random campaign generator and a library of 240+ published and fan-made missions to start from.
@@ -25,6 +27,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - [Deploying to Apache shared hosting](#-deploying-to-classic-apache-shared-hosting)
 - [Project structure](#-project-structure)
 - [Contributing](#-contributing)
+- [Support](#-support)
 - [License and disclaimer](#-license-and-disclaimer)
 
 ## ✨ Features
@@ -210,6 +213,12 @@ The build uses a relative base path (`base: './'` in `vite.config.ts`), so the s
 ## 🤝 Contributing
 
 Architecture notes, gotchas and design history live in [`AGENTS.md`](AGENTS.md) (an index) and one file per subsystem under [`docs/architecture/`](docs/architecture/). Read the relevant doc before touching a subsystem.
+
+## ☕ Support
+
+This tool is free and always will be. If it helped you build a great campaign, you can support its development on Ko-fi. Thank you!
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20the%20project-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/deantonious)
 
 ## ⚖️ License and disclaimer
 

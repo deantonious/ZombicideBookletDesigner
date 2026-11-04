@@ -35,6 +35,12 @@ export function LicenseModal({ onClose }: { onClose: () => void }) {
           <p>{t('license.rights')}</p>
           <p>{t('license.affiliation')}</p>
           <p>{t('license.removal')}</p>
+          <p className="kofi-support">
+            {t('license.support')}{' '}
+            <a href="https://ko-fi.com/deantonious" target="_blank" rel="noopener noreferrer">
+              &#9749; {t('sidebar.kofi')}
+            </a>
+          </p>
 
           <h3 className="credits-heading">{t('license.credits.title')}</h3>
           <p>{t('license.credits.intro')}</p>

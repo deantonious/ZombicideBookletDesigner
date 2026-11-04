@@ -22,6 +22,8 @@
     "autosaveNotice": "Los cambios se guardan automáticamente en este navegador",
     "actionsTitle": "Acciones",
     "footer": "Creado con <3 por deantonious",
+    "kofi": "Invítame a un café",
+    "kofiTitle": "Apoya este proyecto en Ko-fi",
     "language": "Idioma"
   },
   "toolbar": {
@@ -152,6 +154,7 @@
     "rights": "Todas las ilustraciones, losetas, fichas y marcas registradas de Zombicide pertenecen a sus titulares originales (CMON / Guillotine Games y los respectivos ilustradores). El autor de esta herramienta no posee ni reclama ningún derecho sobre ese material — se utiliza aquí únicamente para que los propietarios de Zombicide puedan maquetar e imprimir materiales para su uso personal y no comercial.",
     "affiliation": "Este proyecto es no oficial y hecho por aficionados. No está afiliado, respaldado ni patrocinado por CMON, Guillotine Games, ni ningún titular de derechos de Zombicide.",
     "removal": "Si algún titular de derechos desea que se retire algún material, por favor póngase en contacto y se eliminará con prontitud.",
+    "support": "Esta herramienta es gratuita. Si te ha sido útil, puedes apoyar su desarrollo en Ko-fi.",
     "credits": {
       "title": "Créditos",
       "intro": "Cada misión de la Biblioteca de misiones y del Generador de campañas fue diseñada por otras personas. Gracias a todas ellas.",
