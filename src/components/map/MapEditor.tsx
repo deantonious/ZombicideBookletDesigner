@@ -5,20 +5,21 @@ import {
   useImperativeHandle,
   useRef,
   useState,
-  type CSSProperties,
   type DragEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { mapById } from '../../data/extraMaps';
-import { useFabricCanvas, MAP_CANVAS_SIZE, EDITOR_ZOOM } from './useFabricCanvas';
-import { clampPointToTiles, tileOverlaps } from './tileDiagram';
+import { useFabricCanvas } from './useFabricCanvas';
+import { useMapViewport, DEFAULT_EDITOR_ZOOM } from './useMapViewport';
+import { clampPointToTiles, getTileBounds, tileOverlaps } from './tileDiagram';
 import { brushCellAt, sectorContainsCell, sectorLabelPoint } from './sectorGeometry';
 import { SectorOverlay } from './SectorOverlay';
 import { SectorPanel } from './SectorPanel';
 import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import { useTranslation } from '../../i18n/LocaleContext';
-import { snapGridCoord } from '../../data/mapGeometry';
+import { snapGridCoord, GRID_SIZE, MAP_CANVAS_SIZE } from '../../data/mapGeometry';
+import { worldExtent } from './sectorMarkup';
 import type { MapSector, PlacedTile, SectorRect } from '../../data/types';
 import { TilePicker, PICKER_DRAG_MIME, type PickerDragPayload } from './TilePicker';
 import { GameSelectorRow } from './GameSelectorRow';
@@ -34,23 +35,6 @@ export interface MapEditorHandle {
   clear: () => void;
   deleteSelected: () => void;
 }
-
-// The canvas's own backing resolution (see EDITOR_ZOOM's doc comment) -
-// fixed regardless of viewport size, so it never blurs. The *displayed*
-// size is fit to the modal's canvas column via a CSS transform on Fabric's
-// own wrapper div (see the scale-box below), never upscaled past this
-// native size since that's already the sharpest it renders.
-const NATIVE_CANVAS_SIZE = MAP_CANVAS_SIZE * EDITOR_ZOOM;
-// Not a "don't shrink further than usable" UX floor - the canvas column is
-// flex: 1 with min-height: 0 (see .map-canvas-viewport), so it always
-// reports the modal's true remaining space and the canvas should always
-// fully fit it. This is only a divide-by-zero/degenerate-box safety net
-// for the one frame before the first ResizeObserver measurement, or an
-// absurdly small window - a real UX floor would make the scale-box bigger
-// than its flex container and get silently clipped by overflow: hidden
-// instead of visibly shrinking, which was caught by a throwaway Playwright
-// measurement showing exactly this at a 900x600 window.
-const MIN_CANVAS_SCALE = 0.05;
 
 const NO_SECTORS: MapSector[] = [];
 const cellKey = (c: SectorRect) => `${c.x},${c.y},${c.w},${c.h}`;
@@ -87,18 +71,8 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
   );
   const canvasRef = useFabricCanvas(canvasEl, missionId, handleTileSelected, !sectorMode, mapId);
   const viewportRef = useRef<HTMLDivElement | null>(null);
-  const scaleBoxRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const viewportSize = useContainerSize(viewportRef);
-  // Shrink-to-fit only - never grows past the canvas's own native
-  // resolution (scale 1) even if the modal has room to spare, and never
-  // shrinks below a usable floor. Fabric's pointer math already accounts
-  // for a CSS-scaled canvas element (Canvas._getPointerImpl multiplies by
-  // canvas.width / boundingClientRect.width), so drag/rotate/click stay
-  // accurate at any scale - no changes needed in useFabricCanvas.ts.
-  const rawScale = viewportSize
-    ? Math.min(1, viewportSize.width / NATIVE_CANVAS_SIZE, viewportSize.height / NATIVE_CANVAS_SIZE)
-    : 1;
-  const canvasScale = Math.max(rawScale, MIN_CANVAS_SCALE);
   const mission = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId));
   const clearMap = useCampaignStore((s) => s.clearMap);
   const removeTile = useCampaignStore((s) => s.removeTile);
@@ -111,6 +85,20 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
   // The map being edited (null = main map) - see extra-maps.md.
   const map = mission ? mapById(mission, mapId) : undefined;
   const sectors = map?.sectors ?? NO_SECTORS;
+  const { view, getView, fit, zoomIn, zoomOut } = useMapViewport(canvasRef, canvasEl, viewportRef, viewportSize, map);
+  // The HTML sector layer covers the tiles + sectors (not the whole world);
+  // placed in world space by a wrapper that applies the current view.
+  const overlayExtent = (() => {
+    const b = getTileBounds(map?.tiles ?? []);
+    return (
+      worldExtent(sectors, b && { minX: b.minX * GRID_SIZE, minY: b.minY * GRID_SIZE, maxX: (b.maxX + 1) * GRID_SIZE, maxY: (b.maxY + 1) * GRID_SIZE }) ?? {
+        originX: 0,
+        originY: 0,
+        width: MAP_CANVAS_SIZE,
+        height: MAP_CANVAS_SIZE,
+      }
+    );
+  })();
   // Deleted/never-set active id falls back to the first sector.
   const effectiveActiveId = sectors.some((sec) => sec.id === activeSectorId) ? activeSectorId : (sectors[0]?.id ?? null);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -152,13 +140,18 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [deleteSelected, sectorMode]);
 
-  // Pointer position -> world px, via the scale-box's rendered footprint
-  // (same conversion as handleDrop).
-  function pointerToWorld(e: ReactPointerEvent<Element>) {
-    const rect = scaleBoxRef.current?.getBoundingClientRect();
+  // Screen position -> world px: the stage fills the viewport, so
+  // world = (client - stage origin - pan) / zoom. Used by sector painting and
+  // handleDrop.
+  function clientToWorld(clientX: number, clientY: number) {
+    const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return null;
-    const totalZoom = EDITOR_ZOOM * canvasScale;
-    return { x: (e.clientX - rect.left) / totalZoom, y: (e.clientY - rect.top) / totalZoom };
+    const v = getView();
+    return { x: (clientX - rect.left - v.panX) / v.zoom, y: (clientY - rect.top - v.panY) / v.zoom };
+  }
+
+  function pointerToWorld(e: ReactPointerEvent<Element>) {
+    return clientToWorld(e.clientX, e.clientY);
   }
 
   function paintAt(world: { x: number; y: number }, sectorId: string) {
@@ -259,8 +252,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
     e.preventDefault();
     setIsDragOver(false);
     const raw = e.dataTransfer.getData(PICKER_DRAG_MIME);
-    const scaleBox = scaleBoxRef.current;
-    if (!raw || !map || !scaleBox) return;
+    if (!raw || !map) return;
     let payload: PickerDragPayload;
     try {
       payload = JSON.parse(raw);
@@ -268,17 +260,11 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
       return;
     }
 
-    // Screen pixels -> "world" coordinates (the same unzoomed, unscaled
-    // space tile.gridX/gridY and token.x/y are stored in - see
-    // useFabricCanvas.ts's EDITOR_ZOOM comment). The scale-box's own
-    // rendered box is exactly the canvas's footprint (no extra centering
-    // offset to account for), and its total on-screen magnification versus
-    // that world space is EDITOR_ZOOM (Fabric's own viewport zoom) times
-    // canvasScale (this component's CSS fit-to-viewport shrink).
-    const rect = scaleBox.getBoundingClientRect();
-    const totalZoom = EDITOR_ZOOM * canvasScale;
-    const worldX = (e.clientX - rect.left) / totalZoom;
-    const worldY = (e.clientY - rect.top) / totalZoom;
+    // Screen pixels -> world coordinates (the unbounded space tile.gridX/
+    // gridY and token.x/y are stored in), through the current pan/zoom.
+    const world = clientToWorld(e.clientX, e.clientY);
+    if (!world) return;
+    const { x: worldX, y: worldY } = world;
 
     if (payload.kind === 'tile') {
       // Same half-cell snap as the canvas's own drag-move
@@ -316,7 +302,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
           />
         ) : (
           <TilePicker
-            canvasScale={canvasScale}
+            viewZoom={view.zoom}
             activeGame={activeGame}
             activeExpansion={activeExpansion}
             onExpansionChange={setActiveExpansion}
@@ -330,39 +316,53 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
         >
-          <div
-            className="map-canvas-scale-box"
-            ref={scaleBoxRef}
-            style={
-              {
-                width: NATIVE_CANVAS_SIZE * canvasScale,
-                height: NATIVE_CANVAS_SIZE * canvasScale,
-                '--zcb-canvas-scale': canvasScale,
-              } as CSSProperties
-            }
-          >
-            <canvas ref={setCanvasEl} width={NATIVE_CANVAS_SIZE} height={NATIVE_CANVAS_SIZE} />
+          <div className="map-canvas-stage" ref={stageRef}>
+            <canvas ref={setCanvasEl} />
             {/* Sector NAMES only (plus grip/brush hover) - the shapes are drawn
                inside the Fabric canvas between tiles and tokens (see
                useFabricCanvas), so tokens cover the dashes but not the names.
                Visible in tile mode (pointer-events: none via CSS), captures
-               the pointer in sector mode. */}
-            <SectorOverlay
-              layer="labels"
-              sectors={sectors}
-              originX={0}
-              originY={0}
-              width={MAP_CANVAS_SIZE}
-              height={MAP_CANVAS_SIZE}
-              activeId={sectorMode ? effectiveActiveId : null}
-              editing={sectorMode}
-              hoverCell={sectorMode ? hoverCell : null}
-              labelOverride={labelDrag}
-              onPointerDown={sectorMode ? handleSectorPointerDown : undefined}
-              onPointerMove={sectorMode ? handleSectorPointerMove : undefined}
-              onPointerUp={sectorMode ? handleSectorPointerUp : undefined}
-              onPointerLeave={sectorMode ? handleSectorPointerLeave : undefined}
-            />
+               the pointer in sector mode. The wrapper maps world px to
+               screen px with the current pan/zoom (origin included). */}
+            <div
+              className="map-sector-overlay-wrap"
+              style={{
+                width: overlayExtent.width,
+                height: overlayExtent.height,
+                transform: `translate(${view.panX + overlayExtent.originX * view.zoom}px, ${view.panY + overlayExtent.originY * view.zoom}px) scale(${view.zoom})`,
+              }}
+            >
+              <SectorOverlay
+                layer="labels"
+                sectors={sectors}
+                originX={overlayExtent.originX}
+                originY={overlayExtent.originY}
+                width={overlayExtent.width}
+                height={overlayExtent.height}
+                activeId={sectorMode ? effectiveActiveId : null}
+                editing={sectorMode}
+                hoverCell={sectorMode ? hoverCell : null}
+                labelOverride={labelDrag}
+                onPointerDown={sectorMode ? handleSectorPointerDown : undefined}
+                onPointerMove={sectorMode ? handleSectorPointerMove : undefined}
+                onPointerUp={sectorMode ? handleSectorPointerUp : undefined}
+                onPointerLeave={sectorMode ? handleSectorPointerLeave : undefined}
+              />
+            </div>
+          </div>
+          <div className="map-zoom-controls" title={t('mapView.hint')}>
+            <button type="button" onClick={zoomOut} aria-label={t('mapView.zoomOut')} title={t('mapView.zoomOut')}>
+              −
+            </button>
+            <span className="map-zoom-readout" data-testid="map-zoom-readout">
+              {Math.round((view.zoom / DEFAULT_EDITOR_ZOOM) * 100)}%
+            </span>
+            <button type="button" onClick={zoomIn} aria-label={t('mapView.zoomIn')} title={t('mapView.zoomIn')}>
+              +
+            </button>
+            <button type="button" className="map-zoom-fit" onClick={fit} title={t('mapView.fit')}>
+              {t('mapView.fit')}
+            </button>
           </div>
         </div>
       </div>

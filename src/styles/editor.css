@@ -763,23 +763,17 @@ textarea::placeholder {
     min-height: 0;
 }
 
-/* Right column: fits the fixed-resolution Fabric canvas (see MapEditor's
-   NATIVE_CANVAS_SIZE) to whatever's left beside the browser column -
-   shrinks on a short/narrow modal, never grows past native resolution (see
-   MapEditor's canvasScale). min-width: 0 lets it actually shrink below the
-   canvas's intrinsic size instead of forcing the row wider than the modal
-   (the default flex min-width is auto, i.e. "at least my content's size").
-   overflow: hidden is a sub-pixel-rounding safety net, not load-bearing -
-   the scale-box's own width/height are set in JS to exactly match the
-   scaled footprint. */
+/* Right column: the pan/zoom viewport (see MapEditor / useMapViewport). The
+   Fabric canvas is sized to this box; min-width: 0 lets it shrink with the
+   modal instead of forcing the row wider. overflow: hidden clips the sector
+   label layer, which is positioned/scaled in world space. */
 .map-canvas-viewport {
     flex: 1 1 auto;
     min-width: 0;
     min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
     overflow: hidden;
+    background: #f2f0ea;
 }
 
 /* Drag-and-drop target feedback (see MapEditor's isDragOver/handleDrop) -
@@ -791,24 +785,69 @@ textarea::placeholder {
     background: rgba(69, 144, 176, 0.08);
 }
 
-.map-canvas-scale-box {
-    position: relative;
+/* Fills the viewport; Fabric's .canvas-container (the canvas) is sized to it
+   in JS, the sector label layer sits over it. */
+.map-canvas-stage {
+    position: absolute;
+    inset: 0;
 }
 
-/* Fabric wraps the <canvas> passed to it in its own auto-generated
-   `.canvas-container` div (replacing the original element in place, then
-   appending the lower+upper canvases inside it) - this targets that
-   wrapper, not the canvas element itself, so both stacked canvases scale
-   together. transform-origin: top left matches the scale-box's own
-   width/height (NATIVE_CANVAS_SIZE * scale), so the scaled box exactly
-   fills its container with no leftover gap on any side. Fabric's own
-   pointer-position math already divides by the canvas element's
-   getBoundingClientRect() size (which reflects this transform), so
-   clicking/dragging/rotating stay accurate at any scale - see MapEditor's
-   canvasScale comment. */
-.map-canvas-scale-box > .canvas-container {
-    transform: scale(var(--zcb-canvas-scale, 1));
-    transform-origin: top left;
+/* World-space wrapper for the editor's sector labels: width/height/transform
+   are set inline (translate to the extent's origin incl. pan, then scale by
+   the view zoom). Never captures events itself - the svg inside does in
+   sector mode. */
+.map-sector-overlay-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.map-zoom-controls {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.map-zoom-controls button {
+    min-width: 28px;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.map-zoom-controls button:hover {
+    background: #eef6fa;
+    border-color: #4590b0;
+}
+
+.map-zoom-readout {
+    min-width: 44px;
+    text-align: center;
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+}
+
+.map-zoom-controls .map-zoom-fit {
+    font-weight: normal;
+    margin-left: 4px;
 }
 
 .empty-hint {
@@ -1442,12 +1481,6 @@ textarea::placeholder {
 .sector-mode-btn.active {
     background: #4590b0;
     color: #fff;
-}
-
-.map-canvas-scale-box > .map-sector-overlay {
-    width: 100%;
-    height: 100%;
-    z-index: 3;
 }
 
 /* Capture mode: swallow pointer events (Fabric underneath is also told to

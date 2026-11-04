@@ -89,15 +89,61 @@ export function sectorShapesMarkup(sectors: MapSector[], idPrefix: string): stri
   return out;
 }
 
-/** Standalone SVG document of the sector shapes over world area
- * [0,width]x[0,height], rasterized at `pixelScale` px per world px - for
- * loading as a Fabric image (see useFabricCanvas). Null when nothing to draw. */
-export function sectorShapesSvgDocument(sectors: MapSector[], width: number, height: number, pixelScale: number): string | null {
+/** World-px area an editor-side layer should cover. */
+export interface WorldExtent {
+  originX: number;
+  originY: number;
+  width: number;
+  height: number;
+}
+
+/** Bounding box of the sectors' rects (plus optional extra bounds), padded by
+ * one cell and snapped out to whole cells so it stays stable while painting.
+ * Null when there is nothing to cover. */
+export function worldExtent(
+  sectors: MapSector[],
+  extra?: { minX: number; minY: number; maxX: number; maxY: number } | null,
+): WorldExtent | null {
+  let minX = extra?.minX ?? Infinity;
+  let minY = extra?.minY ?? Infinity;
+  let maxX = extra?.maxX ?? -Infinity;
+  let maxY = extra?.maxY ?? -Infinity;
+  for (const sec of sectors) {
+    for (const r of sec.rects) {
+      minX = Math.min(minX, r.x);
+      minY = Math.min(minY, r.y);
+      maxX = Math.max(maxX, r.x + r.w);
+      maxY = Math.max(maxY, r.y + r.h);
+    }
+  }
+  if (!Number.isFinite(minX)) return null;
+  const originX = (Math.floor(minX / GRID_SIZE) - 1) * GRID_SIZE;
+  const originY = (Math.floor(minY / GRID_SIZE) - 1) * GRID_SIZE;
+  return {
+    originX,
+    originY,
+    width: (Math.ceil(maxX / GRID_SIZE) + 1) * GRID_SIZE - originX,
+    height: (Math.ceil(maxY / GRID_SIZE) + 1) * GRID_SIZE - originY,
+  };
+}
+
+/** Standalone SVG document of the sector shapes over the world area
+ * [originX, originX+width] x [originY, originY+height], rasterized at
+ * `pixelScale` px per world px - for loading as a Fabric image placed at
+ * left/top = origin (see useFabricCanvas). Null when nothing to draw. */
+export function sectorShapesSvgDocument(
+  sectors: MapSector[],
+  originX: number,
+  originY: number,
+  width: number,
+  height: number,
+  pixelScale: number,
+): string | null {
   const inner = sectorShapesMarkup(sectors, 'zcb-sectors');
   if (!inner) return null;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width * pixelScale}" height="${height * pixelScale}" ` +
-    `viewBox="0 0 ${width} ${height}">${inner}</svg>`
+    `viewBox="${originX} ${originY} ${width} ${height}">${inner}</svg>`
   );
 }
 

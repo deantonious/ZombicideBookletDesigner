@@ -7,7 +7,7 @@ import { tileImageUrl, tokenImageUrl, useTileColourMode } from '../../data/asset
 import { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS, snapGridCoord } from '../../data/mapGeometry';
 import { tileSizeRatio, tileLaneOffset, LANE_STEP } from '../../data/tileShapeOverrides';
 import { clampPointToTiles, tileOverlaps } from './tileDiagram';
-import { sectorShapesSvgDocument } from './sectorMarkup';
+import { sectorShapesSvgDocument, worldExtent } from './sectorMarkup';
 import type { PlacedTile, TileRotation } from '../../data/types';
 
 const selectMap = (mission: Mission | undefined, mapId: string | null) =>
@@ -16,16 +16,9 @@ const selectMap = (mission: Mission | undefined, mapId: string | null) =>
 
 export { GRID_SIZE, MAP_CANVAS_SIZE, MAP_GRID_CELLS };
 
-// Visual-only magnification of the editor canvas - every stored coordinate
-// (tile.gridX/gridY, token.x/y, GRID_SIZE itself) stays in the original
-// MAP_CANVAS_SIZE "world" space that the store/print output share; this
-// only scales what's rendered on screen via Fabric's viewport zoom, so
-// nothing outside the editor (TilePicker's cascade math, print/diagram
-// rendering) needs to know about it. Placed tiles/tokens were hard to work
-// with at native 128px/cell - see MapEditor's <canvas> width/height, which
-// must be pre-sized to the zoomed dimensions to avoid a flash of the
-// smaller canvas before this effect runs.
-export const EDITOR_ZOOM = 1.5;
+// The canvas element is sized to the editor viewport and its pan/zoom is
+// Fabric's viewportTransform, owned by useMapViewport.ts (world coordinates -
+// tile.gridX/gridY, token.x/y - are unbounded and never scaled by it).
 
 type ObjectKind = 'tile' | 'token';
 // zcbName is the placed tile/token's own name (tile.tileName/token.tokenName)
@@ -232,12 +225,8 @@ export function useFabricCanvas(
     if (!canvasEl) return;
 
     const objects = objectsRef.current;
-    const canvas = new Canvas(canvasEl, {
-      selection: false,
-      width: MAP_CANVAS_SIZE * EDITOR_ZOOM,
-      height: MAP_CANVAS_SIZE * EDITOR_ZOOM,
-    });
-    canvas.setZoom(EDITOR_ZOOM);
+    // Size and zoom/pan are set by useMapViewport (its own effects).
+    const canvas = new Canvas(canvasEl, { selection: false });
     canvasRef.current = canvas;
 
     canvas.on('object:moving', (e) => {
@@ -547,17 +536,21 @@ export function useFabricCanvas(
     };
   }, [tileColourMode, canvasEl]);
 
-  // Sector shapes -> one Fabric image (see sectorImageRef). Rasterized at
-  // 2x the canvas's own on-screen resolution (EDITOR_ZOOM) so it stays crisp
-  // under the editor zoom and on HiDPI screens. Rebuilt whenever the store's
+  // Sector shapes -> one Fabric image (see sectorImageRef). Rasterized over the
+  // sectors' own world extent at a fixed 3 px per world px. Rebuilt whenever the store's
   // sectors change (each painted cell); the old image is only swapped out
   // once the new one has loaded, so painting never flickers.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let cancelled = false;
-    const pixelScale = EDITOR_ZOOM * 2;
-    const svg = sectorShapesSvgDocument(sectors ?? [], MAP_CANVAS_SIZE, MAP_CANVAS_SIZE, pixelScale);
+    // Covers the sectors' own extent (not the whole world); fixed
+    // resolution so it stays crisp at max zoom, capped for huge extents.
+    const extent = worldExtent(sectors ?? []);
+    const pixelScale = extent ? Math.min(3, 8192 / Math.max(extent.width, extent.height)) : 1;
+    const svg = extent
+      ? sectorShapesSvgDocument(sectors ?? [], extent.originX, extent.originY, extent.width, extent.height, pixelScale)
+      : null;
     const swap = (next: FabricImage | null) => {
       if (sectorImageRef.current) canvas.remove(sectorImageRef.current);
       sectorImageRef.current = next;
@@ -576,8 +569,8 @@ export function useFabricCanvas(
       img.set({
         originX: 'left',
         originY: 'top',
-        left: 0,
-        top: 0,
+        left: extent!.originX,
+        top: extent!.originY,
         scaleX: 1 / pixelScale,
         scaleY: 1 / pixelScale,
         selectable: false,

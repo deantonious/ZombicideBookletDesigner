@@ -79,17 +79,14 @@ center-drag still just moves (`_currentTransform.action` never becomes
 on-canvas render size**, not the browser's default (a snapshot of the
 picker thumbnail at its fixed CSS size — 128px tiles / 64px tokens,
 unrelated to how big the item renders once dropped: a tile fills one
-`GRID_SIZE` cell at `EDITOR_ZOOM * canvasScale` — which itself shrinks/
-grows with the modal's size — and a token is further scaled per-asset by
-`defaultTokenScale`). `handleDragStart` clones the source `<img>`,
+`GRID_SIZE` cell at the editor's current view zoom (`viewZoom` prop, from
+`useMapViewport`, changes as the user zooms), and a token is further scaled per-asset by `defaultTokenScale`). `handleDragStart` clones the source `<img>`,
 resizes it to the real target dimensions, and calls
 `dataTransfer.setDragImage` on it (positioned off-screen, removed on the
 next tick — the browser snapshots it synchronously at dragstart, so it's
 safe to discard right after), centered under the cursor to match
 `MapEditor`'s `handleDrop`, which always treats the raw drop point as the
-new object's center. Requires `canvasScale` threaded down from
-`MapEditor` as a prop, since the picker itself has no reason to otherwise
-know the canvas's current fit-to-viewport scale.
+new object's center. Requires `viewZoom` threaded down from `MapEditor` as a prop.
 
 **Half-cell snapping and overlap rejection.** Tiles snap to steps of half a
 cell on both axes (`SNAP_STEP = 0.5`, `snapGridCoord(px)` in
@@ -125,6 +122,40 @@ positioned chips) are covered in `legend-sizing.md` / `print.md`.
 sits above the canvas. The sector shapes are a Fabric image kept between the
 tiles and the tokens (`restackSectors`, called at the end of every reconcile
 pass) - see `sectors.md`.
+
+## Viewport: pan, zoom, unbounded world (`useMapViewport.ts`)
+
+The world is unbounded: `snapGridCoord` only clamps to +-`MAP_WORLD_LIMIT_CELLS` (100) as a sanity limit, so
+tiles can be dropped/dragged to negative grid coords (left of / above the existing map) and tokens to any x/y over a
+tile. No migration or normalisation is needed: print, `tileDiagram.ts` bounds/chips and `MapDiagramView` are all
+relative to the tiles' bounding-box min corner. The old fixed 5x5 board / CSS shrink-to-fit scale-box
+(`canvasScale`, `--zcb-canvas-scale`) is gone.
+
+- The Fabric `<canvas>` fills `.map-canvas-viewport` (`.map-canvas-stage` is a plain `position:absolute; inset:0` div).
+  `useMapViewport` sizes it with `canvas.setDimensions` in its own effect (deps `[viewportSize, canvasEl]`) -
+  `useFabricCanvas`'s creation/reconcile effects get NO new deps and the canvas is created with Fabric's default size.
+- View = Fabric `viewportTransform` `[z,0,0,z,panX,panY]`, always changed via `zoomToPoint` / `setViewportTransform` /
+  `relativePan` and mirrored into React state (`view`) for the sector-label wrapper, picker ghost and zoom readout.
+  Coordinate math (`clientToWorld` in `MapEditor`, used by `handleDrop` and sector painting) reads the CURRENT view
+  straight from Fabric (`getView()`), not the state, so it can't be a frame stale: world = (client - stage rect - pan) / zoom.
+- Zoom 0.15-3 (`MIN/MAX_EDITOR_ZOOM`); `DEFAULT_EDITOR_ZOOM` 1.5 is the cap used by fit and counts as "100%" in the
+  readout. Wheel (DOM-level, `passive:false`, `0.999 ** deltaY`) zooms around the cursor; `+`/`=`/`-`/`0` keys (same
+  INPUT/TEXTAREA/SELECT guard as Delete, no Ctrl/Meta/Alt) and the bottom-right `.map-zoom-controls` cluster zoom about the
+  viewport centre / fit.
+- Pan: left-drag on EMPTY canvas (Fabric `mouse:down` with no target; `selection` is false) and middle-drag anywhere
+  (DOM capture-phase pointer handler, plus a `mousedown` preventDefault to kill browser autoscroll). Cursor `grab`/`grabbing`
+  via `canvas.defaultCursor`. In sector mode the label overlay captures left-drags inside its box (tiles + sectors + 1 cell
+  padding); dragging outside it still pans (`skipTargetFind` => no target).
+- Fit: the first viewport measurement fits tiles' rects + tokens (+0.5 cell padding, capped at 1.5, centred; empty map =
+  the 0..640 area). Tiles changing never refits; a later viewport resize keeps the world point at the viewport centre
+  fixed (pan shifts by half the size delta). The "Fit" button / `0` re-run it. Extra-map tabs remount `MapEditor`
+  (`key`), so each map is fitted fresh.
+- Background: filled `#f2f0ea` on the lower canvas in a `before:render` handler (Fabric fires it after `clearContext`,
+  before objects, ctx still untransformed). There is deliberately **no grid** - cell grid lines were tried and removed
+  at the user's request.
+- Gotcha: the HTML `SectorOverlay layer="labels"` sits in `.map-sector-overlay-wrap`, an absolutely positioned div with
+  `transform: translate(panX + originX*zoom, panY + originY*zoom) scale(zoom)` (`transform-origin: 0 0`), width/height =
+  the extent. The translate must include the extent origin * zoom (the svg viewBox starts at the origin).
 
 **Extra maps.** `MapEditModal` shows a `MapTabs` strip above the canvas and passes `mapId` (null = main map) to `MapEditor`, which passes it to `useFabricCanvas` and to every store map action (optional trailing `mapId` arg). `MapEditor` is rendered with `key={mapId ?? 'main'}` so each map gets a fresh Fabric canvas; the reconcile effect's dependency arrays are unchanged (it just selects the map's tiles/tokens/sectors). `mapIdRef` mirrors `missionIdRef` for the `object:modified`/`mouse:down` handlers created once in effect 1. See `extra-maps.md`.
 

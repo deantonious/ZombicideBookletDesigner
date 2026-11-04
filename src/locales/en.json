@@ -32,8 +32,8 @@
     "preparingPrint": "Preparing…",
     "loadExample": "Load Example",
     "resetCampaign": "Reset Campaign",
-    "exportJson": "Export JSON",
-    "importJson": "Import JSON",
+    "exportJson": "Export",
+    "importJson": "Import",
     "confirmImport": "Importing will replace the currently loaded campaign. Continue?",
     "confirmImportTitle": "Import Campaign",
     "confirmLoadExample": "Loading the example campaign will replace the currently loaded campaign. Continue?",
@@ -204,6 +204,12 @@
     "reorderHint": "Drag a tab to reorder, or press Alt+Left / Alt+Right",
     "confirmDeleteTitle": "Delete map?",
     "confirmDelete": "This removes \"{name}\" and every tile, token and sector on it. This can't be undone."
+  },
+  "mapView": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit map",
+    "hint": "Scroll to zoom · drag empty space to pan"
   },
   "sectors": {
     "defaultPrefix": "Sector",

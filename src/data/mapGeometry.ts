@@ -11,8 +11,15 @@ export const MAP_CANVAS_SIZE = GRID_SIZE * MAP_GRID_CELLS;
 export const SNAP_STEP = 0.5;
 
 /**
+ * The editor's world is unbounded (negative grid coords are fine: everything
+ * downstream is relative to the tiles' bounding box); this is only a sanity
+ * clamp against runaway values, in cells from the origin on each axis.
+ */
+export const MAP_WORLD_LIMIT_CELLS = 100;
+
+/**
  * Pixel center coordinate (on one axis) -> snapped grid coordinate in cell
- * units, clamped so the tile's cell stays on the board. Shared by the
+ * units, clamped only to +-MAP_WORLD_LIMIT_CELLS. Shared by the
  * canvas's drag/modify handlers and the picker's drop handler so a dropped
  * tile lands exactly where a dragged-and-released one would. `step` is
  * overridable (1 = whole cells) for a narrow tile's lane axis, where a
@@ -20,5 +27,5 @@ export const SNAP_STEP = 0.5;
  */
 export function snapGridCoord(px: number, step = SNAP_STEP): number {
   const snapped = Math.round((px - GRID_SIZE / 2) / GRID_SIZE / step) * step;
-  return Math.min(Math.max(snapped, 0), MAP_GRID_CELLS - 1);
+  return Math.min(Math.max(snapped, -MAP_WORLD_LIMIT_CELLS), MAP_WORLD_LIMIT_CELLS);
 }

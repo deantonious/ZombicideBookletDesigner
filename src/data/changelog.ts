@@ -10,6 +10,16 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.17.0',
+    date: '2026-11-04',
+    changes: [
+      "The map editor can now zoom: scroll the mouse wheel, use the + / - buttons in the canvas corner, or press + / - (0 fits the whole map).",
+      "Pan around the map by dragging empty space or with the middle mouse button.",
+      "The map opens centered and has no fixed edge any more: you can add tiles to the left of or above the existing map without moving everything.",
+      "The Import and Export buttons are now simply labelled Import and Export.",
+    ],
+  },
+  {
     version: '1.16.0',
     date: '2026-11-04',
     changes: [

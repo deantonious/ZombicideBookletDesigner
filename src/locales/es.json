@@ -32,8 +32,8 @@
     "preparingPrint": "Preparando…",
     "loadExample": "Cargar Ejemplo",
     "resetCampaign": "Reiniciar Campaña",
-    "exportJson": "Exportar JSON",
-    "importJson": "Importar JSON",
+    "exportJson": "Exportar",
+    "importJson": "Importar",
     "confirmImport": "Importar reemplazará la campaña cargada actualmente. ¿Continuar?",
     "confirmImportTitle": "Importar Campaña",
     "confirmLoadExample": "Cargar la campaña de ejemplo reemplazará la campaña actual. ¿Continuar?",
@@ -204,6 +204,12 @@
     "reorderHint": "Arrastra una pestaña para reordenar, o pulsa Alt+Izquierda / Alt+Derecha",
     "confirmDeleteTitle": "¿Eliminar mapa?",
     "confirmDelete": "Esto elimina \"{name}\" y todas sus losetas, fichas y sectores. No se puede deshacer."
+  },
+  "mapView": {
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "fit": "Ajustar mapa",
+    "hint": "Rueda para zoom · arrastra el espacio vacío para mover"
   },
   "sectors": {
     "defaultPrefix": "Sector",

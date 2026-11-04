@@ -2,9 +2,8 @@ import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 
 /**
  * ResizeObserver-based measurement of a ref'd element's content box - used
- * by MapEditor to fit the fixed-resolution Fabric canvas to whatever space
- * the modal's canvas row actually has (see MAP_CANVAS_SIZE/EDITOR_ZOOM in
- * useFabricCanvas.ts). Returns null before the first measurement; the
+ * by MapEditor to size the Fabric canvas to whatever space the modal's
+ * canvas row actually has (see useMapViewport.ts). Returns null before the first measurement; the
  * caller falls back to a sensible default for that one pre-paint render,
  * same idiom as useAvailableMapSectionHeight in the booklet layout code.
  */

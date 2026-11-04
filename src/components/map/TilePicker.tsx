@@ -15,7 +15,7 @@ import { tileDisplayCode } from '../../data/tileDisplay';
 import { tileSizeRatio } from '../../data/tileShapeOverrides';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { tokenDisplayName } from '../../i18n/tokenNames';
-import { GRID_SIZE, EDITOR_ZOOM } from './useFabricCanvas';
+import { GRID_SIZE } from './useFabricCanvas';
 import { EXPANSION_TABS, type AnyGameId } from './useGameSelector';
 
 /** Native HTML5 drag-and-drop payload dropped onto MapEditor's canvas -
@@ -52,8 +52,7 @@ const TOKEN_CATEGORY_IDS: TokenCategoryId[] = ['doors', 'other', 'objectives', '
  * at its picker CSS size (128px tiles / 64px tokens, both fixed regardless
  * of what's being dragged) - completely unrelated to how big the item
  * actually renders once dropped: a tile fills one GRID_SIZE cell at
- * `EDITOR_ZOOM * canvasScale` (which shrinks/grows with the modal's own
- * size), and a token is further scaled per-asset by `defaultTokenScale` to
+ * the editor's current view zoom (it changes as the user zooms the map), and a token is further scaled per-asset by `defaultTokenScale` to
  * normalize wildly different native art resolutions (see that function's
  * comment) down to a roughly-consistent on-map size. That mismatch is what
  * made dragging feel "wrong sized" - an item picked up as a fixed 64-128px
@@ -63,12 +62,12 @@ const TOKEN_CATEGORY_IDS: TokenCategoryId[] = ['doors', 'other', 'objectives', '
  * the raw drop point as the new object's center - makes the drag preview a
  * true preview instead of a fixed-size stand-in.
  */
-function handleDragStart(e: DragEvent<HTMLImageElement>, payload: PickerDragPayload, canvasScale: number) {
+function handleDragStart(e: DragEvent<HTMLImageElement>, payload: PickerDragPayload, viewZoom: number) {
   e.dataTransfer.effectAllowed = 'copy';
   e.dataTransfer.setData(PICKER_DRAG_MIME, JSON.stringify(payload));
 
   const img = e.currentTarget;
-  const totalZoom = EDITOR_ZOOM * canvasScale;
+  const totalZoom = viewZoom;
   const tileRatio = payload.kind === 'tile' ? tileSizeRatio(payload.name) : null;
   const displayW =
     payload.kind === 'tile'
@@ -96,12 +95,13 @@ function handleDragStart(e: DragEvent<HTMLImageElement>, payload: PickerDragPayl
 }
 
 export function TilePicker({
-  canvasScale,
+  viewZoom,
   activeGame,
   activeExpansion,
   onExpansionChange,
 }: {
-  canvasScale: number;
+  // Current editor view zoom (world px -> screen px), for the drag ghost size.
+  viewZoom: number;
   // Game selection now lives one level up (see useGameSelector/
   // GameSelectorRow, rendered by MapEditor as its own full-width row above
   // the browser/canvas columns) - TilePicker is a controlled component for
@@ -184,7 +184,7 @@ export function TilePicker({
                       alt={tileDisplayCode(tileName)}
                       title={tileDisplayCode(tileName)}
                       draggable
-                      onDragStart={(e) => handleDragStart(e, { kind: 'tile', name: tileName }, canvasScale)}
+                      onDragStart={(e) => handleDragStart(e, { kind: 'tile', name: tileName }, viewZoom)}
                     />
                   ))
                 : section.names.map((tokenName) => (
@@ -195,7 +195,7 @@ export function TilePicker({
                       alt={tokenDisplayName(tokenName, t)}
                       title={tokenDisplayName(tokenName, t)}
                       draggable
-                      onDragStart={(e) => handleDragStart(e, { kind: 'token', name: tokenName }, canvasScale)}
+                      onDragStart={(e) => handleDragStart(e, { kind: 'token', name: tokenName }, viewZoom)}
                     />
                   ))}
             </div>

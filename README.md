@@ -44,6 +44,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 ### Map editor
 - **Multi-game tile catalog**: Classic, Modern, Fantasy, Western and SciFi Zombicide, Army of The Dead, plus the Squid Game expansion tiles and tokens.
 - Drag tiles and tokens from the picker, rotate with a corner handle, place tiles in half-tile steps (tiles cannot overlap).
+- Zoom with the mouse wheel or the corner buttons, pan by dragging empty space, and build outward in any direction: the map opens centered and has no fixed edge.
 - **Tokens** such as doors, spawn zones, objectives, survivors, zombies, noise, start and exit. The legend lists the token types you actually placed, with counts.
 - **Sectors**: paint named sector areas (Sector A, B, C...) with the official yellow-and-black dashed border, with their own legend chips.
 - **Multiple maps per mission** (tabs to add, rename, reorder, delete), each with an optional caption and its own page and legend.
@@ -111,7 +112,7 @@ Open the address Vite prints (usually http://localhost:5173). To host your own c
 3. **Build the map.** Click the mission's map in the preview (or its map button) to open the map editor. Pick a game line, drag tiles onto the canvas, then add tokens and sectors. Use the tabs for extra maps.
 4. **Write the text.** Add objectives and special rules. Type symbols such as `[d6]` or `[spawn]`, or use the symbol bar.
 5. **Decorate.** Use the Artwork and Blood Stains sections in the sidebar, then drag the map, legend and diagram into place on the page.
-6. **Print.** Click **Print** and pick "Save as PDF" in your browser's print dialog. Use **Export JSON** to back up your campaign.
+6. **Print.** Click **Print** and pick "Save as PDF" in your browser's print dialog. Use **Export** to back up your campaign as a JSON file.
 
 ## 🎲 Inline symbols reference
 
@@ -157,7 +158,7 @@ Aaron Lococo, Adam Decker, Alvaro Royo Andreu, Andrea Marcone, Arnd Felten, Artu
 ## 💾 Data and persistence
 
 - Campaigns **auto-save to the browser's IndexedDB** as you work. This is per site and per browser, so it is tied to the domain or subdirectory you deployed to, and clearing site data removes it.
-- **Export JSON / Import JSON** backs up a campaign to a file or moves it to another browser or device.
+- **Export / Import** backs up a campaign to a file or moves it to another browser or device.
 - **Print** uses the browser's native print dialog on the same layout as the preview. There is no separate PDF export.
 - **Load Example** and **Reset Campaign** replace the loaded campaign after an in-app confirmation.
 - Nothing is uploaded anywhere; there is no backend or database.

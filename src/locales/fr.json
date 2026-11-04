@@ -32,8 +32,8 @@
     "preparingPrint": "Préparation…",
     "loadExample": "Charger l'Exemple",
     "resetCampaign": "Réinitialiser la Campagne",
-    "exportJson": "Exporter en JSON",
-    "importJson": "Importer un JSON",
+    "exportJson": "Exporter",
+    "importJson": "Importer",
     "confirmImport": "L'importation remplacera la campagne actuellement chargée. Continuer ?",
     "confirmImportTitle": "Importer la Campagne",
     "confirmLoadExample": "Charger la campagne d'exemple remplacera la campagne actuelle. Continuer ?",
@@ -204,6 +204,12 @@
     "reorderHint": "Glissez un onglet pour le réordonner, ou Alt+Gauche / Alt+Droite",
     "confirmDeleteTitle": "Supprimer la carte ?",
     "confirmDelete": "Ceci supprime « {name} » ainsi que toutes ses tuiles, jetons et secteurs. Action irréversible."
+  },
+  "mapView": {
+    "zoomIn": "Zoom avant",
+    "zoomOut": "Zoom arrière",
+    "fit": "Ajuster la carte",
+    "hint": "Molette pour zoomer · glisser l'espace vide pour déplacer"
   },
   "sectors": {
     "defaultPrefix": "Secteur",

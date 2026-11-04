@@ -41,7 +41,7 @@ layers (`SectorOverlay`'s `layer="shapes" | "labels"`):
   can't go between them. The shapes are instead rasterized into a single
   non-interactive Fabric image (`sectorImageRef` in `useFabricCanvas`, own
   `[sectors, canvasEl]` effect, swapped only once the new image has loaded so
-  painting doesn't flicker; 2x `EDITOR_ZOOM` resolution). `restackSectors`
+  painting doesn't flicker; fixed 3 px per world px, capped for huge extents, over the sectors' own `worldExtent` (rect bounds + 1 cell, whole cells) with the image placed at left/top = the extent origin - sector coords may be negative, see `map-editor.md` "Viewport"). `restackSectors`
   runs after every reconcile pass and every image swap and sinks every tile
   to the bottom, then puts the image right above them: reconcile's token
   stacking (`tiles.length + token.order`) doesn't know the image exists, and
@@ -49,7 +49,7 @@ layers (`SectorOverlay`'s `layer="shapes" | "labels"`):
   tile landed above the sectors before this (caught in browser
   verification). The image is not in `objectsRef`, so reconcile never touches
   it. The names stay in the HTML `SectorOverlay layer="labels"` above the
-  whole canvas, which is also the sector-mode pointer-capture layer.
+  whole canvas (inside a world-space transform wrapper covering tiles + sectors + 1 cell), which is also the sector-mode pointer-capture layer.
 
 **Shapes are inline-styled markup** (`sectorMarkup.ts`: `sectorShapesMarkup`,
 `sectorShapesSvgDocument`, `dashesMarkup`), not React + CSS classes: an SVG
