@@ -41,7 +41,7 @@ import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { ExtraMapPage } from './ExtraMapPage';
 import { mapCaptionVisible, missionExtraMaps } from '../../data/extraMaps';
-import { MapCaption } from './MapCaption';
+import { MapCaption, MapCaptionSpacer, mapCaptionClearance } from './MapCaption';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -562,6 +562,7 @@ export function MissionPage({
       // it is measured from the live columns.
       availableHeight: Math.max(0, (flow ? flow.availableHeight : (measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT)) - inlineCaptionH),
       pageMargins: hostMargins,
+      mapCaptionClearance: mapCaptionClearance(hasMapCaption, 'inline'),
       columnGapLeft: columnGaps?.left ?? null,
       columnGapRight: columnGaps?.right ?? null,
       columnTextRightOfLeft: columnGaps?.columnTextRightOfLeft ?? null,
@@ -569,7 +570,7 @@ export function MissionPage({
       measuredLegendAlong,
       overrides: layoutOverrides,
     }),
-    [decisionInput, flow, measuredHeight, hostMargins, columnGaps, measuredLegendAlong, layoutOverrides, inlineCaptionH],
+    [decisionInput, flow, measuredHeight, hostMargins, columnGaps, measuredLegendAlong, layoutOverrides, inlineCaptionH, hasMapCaption],
   );
   // Map on its own page? (decideMapOwnPage: pure, override-free, so it can't
   // flip with where the map currently renders - see missionLayout.ts and
@@ -604,6 +605,7 @@ export function MissionPage({
             ...layoutInput,
             availableHeight: ownPageDecision.ownAvailableHeight,
             pageMargins: mapPageMargins,
+            mapCaptionClearance: mapCaptionClearance(hasMapCaption, 'page'),
             legendPosition,
             measuredLegendAlong: ownPageDecision.ownLegendPosition ? null : layoutInput.measuredLegendAlong,
             columnGapLeft: null,
@@ -702,6 +704,7 @@ export function MissionPage({
       ? (artworks.find((a) => a.id === selectedArtwork.artworkId) ?? null)
       : null;
 
+  const mapCaptionNode = hasMapCaption ? <MapCaption label={mainMapLabel} variant={ownPage ? 'page' : 'inline'} /> : undefined;
   // The map itself (plus the 'beside' diagram row); the attached legend is added by MapLegendBlock.
   const mapNode = (
     <>
@@ -715,6 +718,7 @@ export function MissionPage({
             resizeHandle={mapResizeHandle}
             moveHandle={mapMoveHandle}
             campaignGame={campaignGame}
+            caption={mapCaptionNode}
           />
           <TileDiagramView
             tiles={mission.map.tiles}
@@ -732,6 +736,7 @@ export function MissionPage({
           moveHandle={mapMoveHandle}
           onDiagramMovePointerDown={layout.diagramPlacement === 'inline' ? onDiagramMovePointerDown : undefined}
           campaignGame={campaignGame}
+          caption={mapCaptionNode}
         />
       )}
     </>
@@ -742,7 +747,7 @@ export function MissionPage({
   // text columns on the mission page or alone on the map page.
   const mapSection = (
     <div className="mission-map-section" ref={mapSectionRef}>
-      {hasMapCaption && !ownPage && <MapCaption label={mainMapLabel} variant="inline" />}
+      {hasMapCaption && <MapCaptionSpacer variant={ownPage ? 'page' : 'inline'} />}
       {layout.diagramPlacement === 'above' && (
         <TileDiagramView
           tiles={mission.map.tiles}
@@ -947,7 +952,6 @@ export function MissionPage({
             onClick={handlePageClick}
           >
             <main>
-              {hasMapCaption && <MapCaption label={mainMapLabel} variant="page" />}
               {mapSection}
             </main>
             {mapPageExtras}

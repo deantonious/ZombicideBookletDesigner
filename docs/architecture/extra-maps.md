@@ -41,10 +41,19 @@ store explicit labels ("Map 2", "Catacombs"...).
 
 ## Map name captions (`MapCaption`, `mapCaptionVisible`)
 
-One shared look (`src/components/booklet/MapCaption.tsx`): `variant="inline"` = small bold `.map-caption-inline` line above a
-map that shares its page with the text (in flow, `INLINE_CAPTION_HEIGHT` 18px subtracted from the solver's
-`availableHeight`, no more zero-height trick); `variant="page"` = the 28px `.map-page-header` on map-only pages
-(`OWN_PAGE_HEADER_HEIGHT`). Visibility per map: `Mission.mapLabelVisible?` (main) / `ExtraMap.labelVisible?` (extras):
+One shared look (`src/components/booklet/MapCaption.tsx`), and the caption RIDES ON THE MAP: `MapCaption` is passed to
+`MapDiagramView` as its `caption` prop and rendered as an absolutely positioned child of `.map-diagram` (`.map-caption-float`:
+`left: 0; bottom: calc(100% + 4px + var(--map-caption-lift, 0px))`), so its left edge = the map's left edge and its bottom =
+map top - 4px in every placement (auto, centred, manual flow offset, free `mapPosition`, extra pages, live while dragging in
+`MissionLayoutEditor`; same DOM for print). `variant="inline"` = 18px / 10pt bold (map shares the page with text);
+`variant="page"` = 28px / 13pt (map-only pages). Space is reserved by an in-flow `MapCaptionSpacer` at the top of
+`.mission-map-section` (`INLINE_CAPTION_HEIGHT` 18px, subtracted from the solver's `availableHeight`; or
+`OWN_PAGE_HEADER_HEIGHT` 28px on map-only pages) plus the map's own 10px top margin (>= caption + 4px gap). Drag bounds:
+`LayoutInput.mapCaptionClearance` (`mapCaptionClearance(visible, variant)` = height + 4) is added to the map element's
+`BlockElement.captionClearance` so `blockYMinAt` stops the map rising until its CAPTION (not just the map) clears the text
+columns, and the free `mapPosition.y` clamp is `marginBox.top + clearance`. A free-placed map may still be dropped over
+text (by design, it paints in front), the caption goes with it. With a 'top' legend the caption is lifted above the legend
+(`--map-caption-lift` set by `MapLegendBlock`) and the legend element carries the clearance. Visibility per map: `Mission.mapLabelVisible?` (main) / `ExtraMap.labelVisible?` (extras):
 `undefined` = auto (main shown only when the mission has extra maps; extras always shown), `true` = always (even a
 single-map mission, text `mapLabel || "Map 1"`), `false` = hidden (no header, the 28px/18px budget is reclaimed so the map
 can grow). `mapCaptionVisible(mission, mapId?)` in `extraMaps.ts` is the single reader. Store:

@@ -1408,3 +1408,29 @@
     font-weight: bold;
     line-height: 1;
 }
+
+/* Map-name caption (MapCaption.tsx): a child of .map-diagram, riding on the map's top-left corner - left edge on the
+   map's left edge, bottom MAP_CAPTION_GAP (4px) above its top edge. --map-caption-lift raises it over a 'top' legend.
+   The room above the map is reserved by .map-caption-spacer (in flow) + the solver's mapCaptionClearance. */
+.map-caption-float {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 4px + var(--map-caption-lift, 0px));
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    line-height: 1;
+    font-weight: bold;
+    text-align: left;
+}
+
+.map-caption-float-inline {
+    height: 18px;
+    font-size: 10pt;
+}
+
+.map-caption-float-page {
+    height: 28px;
+    font-size: 13pt;
+}

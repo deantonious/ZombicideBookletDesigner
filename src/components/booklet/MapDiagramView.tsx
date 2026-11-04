@@ -17,6 +17,7 @@ export function MapDiagramView({
   moveHandle,
   onDiagramMovePointerDown,
   campaignGame,
+  caption,
 }: {
   map: MapState;
   onClick?: (e: MouseEvent<HTMLDivElement>) => void;
@@ -46,6 +47,8 @@ export function MapDiagramView({
    * (the 'above'/'beside' placements render their own standalone
    * TileDiagramView instead, with their own handler - see MissionPage). */
   onDiagramMovePointerDown?: (e: ReactPointerEvent<HTMLDivElement>) => void;
+  /** Map-name caption (MapCaption), rendered as a child of the map box so it rides on its top-left corner. */
+  caption?: ReactNode;
 }) {
   const { t } = useTranslation();
   const tileColourMode = useTileColourMode();
@@ -68,6 +71,7 @@ export function MapDiagramView({
     const { width, height } = getMapPixelSize(map.tiles);
     return (
       <div className="map-diagram">
+        {caption}
         <div
           className="map-diagram-scale map-diagram-scale-empty"
           style={{ width: Math.round(width * displayScale), height: Math.round(height * displayScale) }}
@@ -92,6 +96,7 @@ export function MapDiagramView({
 
   return (
     <div className={onClick ? 'map-diagram clickable' : 'map-diagram'} onClick={onClick} title={onClick ? t('missionPage.editMapHint') : undefined}>
+      {caption}
       <div
         className="map-diagram-scale"
         style={{ width: Math.round(width * displayScale), height: Math.round(height * displayScale) }}

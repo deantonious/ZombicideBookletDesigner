@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { LegendPosition, MapState } from '../../data/types';
 import { TokenLegendBox } from './TokenLegendBox';
-import type { LayoutResult } from './missionLayout';
+import { MAP_LEGEND_GAP, type LayoutResult } from './missionLayout';
 
 type LegendSide = Exclude<LegendPosition, 'auto'>;
 
@@ -35,7 +35,16 @@ export function MapLegendBlock({
   if (placement === 'flow' && layout.mapPlacement !== 'flow') return null;
   if (placement === 'free' && !(layout.mapPlacement === 'free' && layout.mapPosition)) return null;
   const inner = (
-    <div className={`map-and-legend pos-${legendPosition}`} style={placement === 'flow' ? flowStyle : undefined}>
+    <div
+      className={`map-and-legend pos-${legendPosition}`}
+      style={{
+        ...(placement === 'flow' ? flowStyle : undefined),
+        // A 'top' legend sits above the map: lift the caption over it so it never covers the legend.
+        ...(legendPosition === 'top' && hasLegend && layout.legendPlacement !== 'free'
+          ? ({ '--map-caption-lift': `${layout.legendHeight + MAP_LEGEND_GAP}px` } as CSSProperties)
+          : undefined),
+      }}
+    >
       {mapNode}
       {hasLegend && layout.legendPlacement !== 'free' && (
         <TokenLegendBox

@@ -438,6 +438,8 @@ export interface BlockElement {
   relLeft: number;
   relRight: number;
   topOffset: number;
+  /** Extra clearance (px) the element needs ABOVE its top edge - the map-name caption that rides on the map. */
+  captionClearance?: number;
 }
 
 /**
@@ -499,7 +501,7 @@ export function blockYMinAt(free: BlockFreeSpace, x: number): number {
       const elRight = x + el.relRight;
       const overlaps = elLeft < obstacle.right - EPS && elRight > obstacle.left + EPS;
       if (overlaps) {
-        result = Math.max(result, obstacle.bottom - el.topOffset);
+        result = Math.max(result, obstacle.bottom + (el.captionClearance ?? 0) - el.topOffset);
       }
     }
   }
@@ -566,6 +568,9 @@ export interface LayoutInput {
    * ribbon or the page's own physical margins. `right` is specifically the
    * ribbon's own clearance - see side-strip-ribbon.md. */
   pageMargins: { top: number; right: number; bottom: number; left: number };
+  /** Height (px, caption + gap) of the visible map-name caption that rides above the map's top-left
+   * corner (MapCaption); 0/absent = hidden. Bounds how far the map may rise toward text / the page top. */
+  mapCaptionClearance?: number;
   mapNativeWidth: number;
   mapNativeHeight: number;
   /** Distinct token names; 0 = no legend at all. */
@@ -1842,11 +1847,12 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // `blockWidth` - the two only differ when the legend renders wider than
   // the map (blockWidth = max of the two), which is exactly the case the
   // whole-block fallback got wrong.
+  const capC = Math.max(0, input.mapCaptionClearance ?? 0);
   const elements: BlockElement[] = [];
   if (legendIsSide && attachedLegend) {
     const renderedLegendWidth = legendWidth;
     if (legendPosition === 'right') {
-      elements.push({ relLeft: 0, relRight: mapW, topOffset: 0 });
+      elements.push({ relLeft: 0, relRight: mapW, topOffset: 0, captionClearance: capC });
       elements.push({
         relLeft: mapW + MAP_LEGEND_GAP,
         relRight: mapW + MAP_LEGEND_GAP + renderedLegendWidth,
@@ -1860,19 +1866,21 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
         relLeft: renderedLegendWidth + MAP_LEGEND_GAP,
         relRight: renderedLegendWidth + MAP_LEGEND_GAP + mapW,
         topOffset: 0,
+        captionClearance: capC,
       });
     }
   } else if (legendPosition === 'top' && attachedLegend) {
-    elements.push({ relLeft: legendAlongOffset, relRight: legendAlongOffset + renderedAlong, topOffset: 0 });
+    // The caption is lifted above the legend here (see MapLegendBlock), so the legend carries the clearance.
+    elements.push({ relLeft: legendAlongOffset, relRight: legendAlongOffset + renderedAlong, topOffset: 0, captionClearance: capC });
     elements.push({ relLeft: 0, relRight: mapW + besideExtra, topOffset: legendHeight + MAP_LEGEND_GAP });
   } else if (legendPosition === 'bottom' && attachedLegend) {
-    elements.push({ relLeft: 0, relRight: mapW + besideExtra, topOffset: 0 });
+    elements.push({ relLeft: 0, relRight: mapW + besideExtra, topOffset: 0, captionClearance: capC });
     elements.push({ relLeft: legendAlongOffset, relRight: legendAlongOffset + renderedAlong, topOffset: mapH + MAP_LEGEND_GAP });
   } else {
     // No legend - the map is the block's only top-edge element (its span
     // equals the whole block's, since blockWidth reduces to just mapW/
     // mapW+besideExtra with no legend term).
-    elements.push({ relLeft: 0, relRight: blockWidth, topOffset: 0 });
+    elements.push({ relLeft: 0, relRight: blockWidth, topOffset: 0, captionClearance: capC });
   }
 
   // Note: H and blockAvailableH (the SIZING budget above) are deliberately
@@ -1949,7 +1957,7 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
     const maxY = Math.max(marginBox.top, marginBox.bottom - blockHeight);
     mapPosition = {
       x: clamp(overrides.mapPosition!.x, marginBox.left, maxX),
-      y: clamp(overrides.mapPosition!.y, marginBox.top, maxY),
+      y: clamp(overrides.mapPosition!.y, marginBox.top + capC, Math.max(marginBox.top + capC, maxY)),
     };
   }
   const mapPlacement: 'flow' | 'free' = mapPosition ? 'free' : 'flow';

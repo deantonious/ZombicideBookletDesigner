@@ -1095,3 +1095,7 @@ Each of the four `pos-*` variants needs its own polygon (tip direction) and
 `pos-right`/`pos-left` strips, `repeat-x` for the horizontal
 `pos-top`/`pos-bottom` ones).
 
+
+## Map caption clearance
+
+The map-name caption rides above the map (see extra-maps.md "Map name captions"). `LayoutInput.mapCaptionClearance` (caption height + 4px) widens the upward drag bound of the map element (`BlockElement.captionClearance` in `blockYMinAt`) and the free `mapPosition.y` minimum, so the caption never rises over text columns when the map is moved in the layout editor.

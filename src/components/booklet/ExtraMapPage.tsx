@@ -19,7 +19,7 @@ import {
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { mapCaptionVisible, missionExtraMaps } from '../../data/extraMaps';
-import { MapCaption } from './MapCaption';
+import { MapCaption, MapCaptionSpacer, mapCaptionClearance } from './MapCaption';
 import type { ExtraMap, Mission, MissionLayoutOverrides, PageSize } from '../../data/types';
 
 const NO_OVERRIDES: MissionLayoutOverrides = {};
@@ -88,6 +88,7 @@ export function ExtraMapPage({
       pageWidth: PAGE_PX[pageSize].width,
       pageHeight: PAGE_PX[pageSize].height,
       pageMargins,
+      mapCaptionClearance: mapCaptionClearance(captionVisible, 'page'),
       mapNativeWidth: mapSize.width,
       mapNativeHeight: mapSize.height,
       legendEntryCount: effectiveEntryCount,
@@ -147,6 +148,7 @@ export function ExtraMapPage({
       resizeHandle={mapResizeHandle}
       moveHandle={mapMoveHandle}
       campaignGame={campaignGame}
+      caption={captionVisible ? <MapCaption label={label} variant="page" /> : undefined}
     />
   );
   const blockProps = {
@@ -166,8 +168,8 @@ export function ExtraMapPage({
     <div className="mission-page-row" data-mission-id={mission.id} data-map-page="true" data-map-id={extra.id}>
       <Page ref={pageRef} size={pageSize} ribbonLeft={ribbonLeft} onClick={() => clearSelection()}>
         <main>
-          {captionVisible && <MapCaption label={label} variant="page" />}
           <div className="mission-map-section" ref={mapSectionRef}>
+            {captionVisible && <MapCaptionSpacer variant="page" />}
             <MapLegendBlock {...blockProps} placement="flow" flowStyle={flowStyle} />
           </div>
         </main>

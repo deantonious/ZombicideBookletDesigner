@@ -10,6 +10,14 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.15.1',
+    date: '2026-11-04',
+    changes: [
+      "The map name now sits on the top-left corner of the map and moves with it, including when you drag the map in the layout editor.",
+      "Fixed the map name not showing when the tile list sits beside the map.",
+    ],
+  },
+  {
     version: '1.15.0',
     date: '2026-11-04',
     changes: [
