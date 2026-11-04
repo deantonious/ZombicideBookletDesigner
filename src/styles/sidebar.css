@@ -1,22 +1,7 @@
-/* Left sidebar restyle. Everything is scoped under `.app-sidebar` so modals
-   (which reuse .input-group / .btn / .icon-btn / .toggle-switch) are not
-   affected. Loaded after editor.css so equal-or-higher specificity wins. */
-
-.app-sidebar {
-    /* Shared tokens */
-    --sb-yellow: #fecc00;
-    --sb-black: #000;
-    --sb-danger: #be1e2d;
-    --sb-field-h: 30px;
-    --sb-small-h: 22px;
-    --sb-border-w: 2px;
-    --sb-border: var(--sb-border-w) solid var(--sb-black);
-    --sb-pad-x: 8px;
-    --sb-gap: 6px;
-    --sb-section-pad: 8px 10px 10px;
-    --sb-font-size: 9.5pt;
-    --sb-display: Interstate, Overpass, Arial, sans-serif;
-}
+/* Left sidebar restyle. Rules are scoped under `.app-sidebar` so modals (which
+   reuse .input-group / .btn / .icon-btn) are not affected. The design tokens
+   (--sb-*) and the field / .toggle-switch looks are global, in editor.css.
+   Loaded after editor.css so equal-or-higher specificity wins. */
 
 .app-sidebar > .title {
     padding: 8px 10px;
@@ -125,97 +110,8 @@
     text-align: left;
 }
 
-/* ---------- Fields ---------- */
-.app-sidebar input:not([type='checkbox']):not([type='file']),
-.app-sidebar select,
-.app-sidebar textarea {
-    height: var(--sb-field-h);
-    padding: 0 var(--sb-pad-x);
-    border: var(--sb-border);
-    border-radius: 0;
-    background-color: #fff;
-    color: var(--sb-black);
-    font-family: inherit;
-    font-size: var(--sb-font-size);
-    line-height: 1;
-    box-sizing: border-box;
-}
-
-.app-sidebar textarea {
-    height: auto;
-    padding: 5px var(--sb-pad-x);
-    line-height: 1.3;
-}
-
-.app-sidebar input:not([type='checkbox']):not([type='file']):focus,
-.app-sidebar select:focus,
-.app-sidebar textarea:focus {
-    outline: none;
-    box-shadow: 0 0 0 3px var(--sb-yellow);
-}
-
-.app-sidebar select {
-    appearance: none;
-    -webkit-appearance: none;
-    padding-right: 26px;
-    cursor: pointer;
-    text-overflow: ellipsis;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 8px center;
-    background-size: 12px 8px;
-}
-
-.app-sidebar .language-select {
-    height: 24px;
-    padding: 0 22px 0 6px;
-    font-size: 8pt;
-    width: auto;
-    background-position: right 6px center;
-}
-
-/* ---------- Toggles ---------- */
-.app-sidebar .toggle-switch {
-    gap: 8px;
-    min-height: var(--sb-field-h);
-    font-family: var(--sb-display);
-    font-size: 9pt;
-    font-weight: 900;
-    font-stretch: condensed;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-}
-
-.app-sidebar .toggle-switch-track {
-    width: 36px;
-    height: 20px;
-    box-sizing: border-box;
-    border: var(--sb-border);
-    border-radius: 0;
-    background: #fff;
-}
-
-.app-sidebar .toggle-switch-track::before {
-    top: 2px;
-    left: 2px;
-    width: 12px;
-    height: 12px;
-    border-radius: 0;
-    background: var(--sb-black);
-}
-
-.app-sidebar .toggle-switch input:checked + .toggle-switch-track {
-    background: var(--sb-black);
-}
-
-.app-sidebar .toggle-switch input:checked + .toggle-switch-track::before {
-    transform: translateX(16px);
-    background: var(--sb-yellow);
-}
-
-.app-sidebar .toggle-switch input:focus-visible + .toggle-switch-track {
-    box-shadow: 0 0 0 3px var(--sb-yellow);
-}
+/* Fields and toggles use the global look (editor.css); only sidebar-specific
+   variants follow. */
 
 /* Header toggle on the black bar */
 .app-sidebar .section-title-row > .toggle-switch {
@@ -258,16 +154,6 @@
 .app-sidebar .page-size-toggle {
     margin: 0;
     min-height: 0;
-}
-
-.app-sidebar .toggle-option {
-    font-size: 9pt;
-    font-weight: 900;
-    color: #888;
-}
-
-.app-sidebar .toggle-option.active {
-    color: var(--sb-black);
 }
 
 /* ---------- Buttons ---------- */
@@ -490,9 +376,51 @@
 }
 
 .app-sidebar .input-group.stacked-toggle > .toggle-switch {
-    align-self: flex-start;
+    align-self: stretch;
     min-height: var(--sb-field-h);
     align-items: center;
+}
+
+.app-sidebar .input-group.stacked-toggle {
+    gap: 2px;
+}
+
+.app-sidebar .stacked-toggle .page-size-toggle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 6px;
+    width: 100%;
+    position: relative;
+}
+
+.app-sidebar .stacked-toggle .page-size-toggle > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.app-sidebar .stacked-toggle .page-size-toggle > .toggle-option {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.app-sidebar .stacked-toggle .page-size-toggle > .toggle-option:first-child {
+    grid-column: 1;
+    justify-self: end;
+    text-align: right;
+    max-width: 100%;
+}
+
+.app-sidebar .stacked-toggle .page-size-toggle > .toggle-switch-track {
+    grid-column: 2;
+}
+
+.app-sidebar .stacked-toggle .page-size-toggle > .toggle-option:last-child {
+    grid-column: 3;
+    justify-self: start;
+    text-align: left;
+    max-width: 100%;
 }
 
 .app-sidebar .input-group:has(#campaign-title),

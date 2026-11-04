@@ -1,12 +1,19 @@
 import { useMemo, useRef, type MouseEvent } from 'react';
 import { Page } from './Page';
+import { PageDecorations, usePageDecorationClick } from './PageDecorations';
+import { extraPageKey } from '../../data/decorationPages';
 import { SideStrip } from './SideStrip';
 import { MapDiagramView } from './MapDiagramView';
+import { TileDiagramView } from './TileDiagramView';
 import { MapLegendBlock, FreeLegend } from './MapLegendBlock';
 import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { nonEmptySectors } from '../map/sectorGeometry';
-import { getMapEdgeSpans, getMapPixelSize, legalLegendSides, resolveLegendPosition } from '../map/tileDiagram';
+import {
+  getInlineTileDiagramRect,
+  getMapEdgeSpans,
+  getMapPixelSize,
+  getTileBounds, legalLegendSides, resolveLegendPosition } from '../map/tileDiagram';
 import { ribbonPageMargins } from './ribbonSide';
 import { getEditionTheme } from '../../data/editionThemes';
 import {
@@ -18,7 +25,7 @@ import {
 } from './missionLayout';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
-import { mapCaptionVisible, missionExtraMaps } from '../../data/extraMaps';
+import { mapCaptionVisible, mapDiagramEnabled, mapLegendEnabled, missionExtraMaps } from '../../data/extraMaps';
 import { MapCaption, MapCaptionSpacer, mapCaptionClearance } from './MapCaption';
 import type { ExtraMap, Mission, MissionLayoutOverrides, PageSize } from '../../data/types';
 
@@ -27,7 +34,7 @@ const NO_OVERRIDES: MissionLayoutOverrides = {};
 /**
  * One extra map (Mission.extraMaps entry) on its own booklet page: the
  * map label caption (no mission title), the map and its own legend,
- * sized by the same solver as a map-on-its-own-page (no diagram). Its layout
+ * sized by the same solver as a map-on-its-own-page, with its own required-tiles diagram. Its layout
  * overrides / legend side live on the ExtraMap itself and are edited with the
  * same useMissionLayoutEditor as the main map. See extra-maps.md.
  */
@@ -56,7 +63,9 @@ export function ExtraMapPage({
 }) {
   const { t } = useTranslation();
   const addMode = useCampaignStore((s) => s.addMode);
-  const clearSelection = useCampaignStore((s) => s.clearSelection);
+  const pageKey = extraPageKey(extra.id);
+  const existingPages = useMemo(() => new Set([pageKey]), [pageKey]);
+  const handlePageClick = usePageDecorationClick(mission.id, pageKey);
   const map = extra.map;
   const captionVisible = mapCaptionVisible(mission, extra.id);
   const pageMargins = useMemo(
@@ -75,8 +84,14 @@ export function ExtraMapPage({
     legendPosition === 'left' || legendPosition === 'right',
   );
   const entryCount = new Set(map.tokens.map((token) => token.tokenName)).size + nonEmptySectors(map.sectors).length;
-  const effectiveEntryCount = (mission.legendEnabled ?? true) ? entryCount : 0;
+  const effectiveEntryCount = mapLegendEnabled(mission, extra.id) ? entryCount : 0;
   const hasLegend = effectiveEntryCount > 0;
+  // Required-tiles diagram, computed from this map's own tiles exactly as MissionPage does for the main map.
+  const diagramEnabled = mapDiagramEnabled(mission, extra.id);
+  const tileBounds = useMemo(() => getTileBounds(map.tiles), [map.tiles]);
+  const inlineTileDiagramRect = useMemo(() => getInlineTileDiagramRect(map.tiles), [map.tiles]);
+  const effectiveDiagramCols = diagramEnabled && tileBounds ? tileBounds.maxX - tileBounds.minX + 1 : 0;
+  const effectiveDiagramRows = diagramEnabled && tileBounds ? tileBounds.maxY - tileBounds.minY + 1 : 0;
 
   const layoutInput = useMemo<LayoutInput>(
     () => ({
@@ -93,9 +108,9 @@ export function ExtraMapPage({
       mapNativeHeight: mapSize.height,
       legendEntryCount: effectiveEntryCount,
       legendPosition,
-      diagramCols: 0,
-      diagramRows: 0,
-      inlineRectNative: null,
+      diagramCols: effectiveDiagramCols,
+      diagramRows: effectiveDiagramRows,
+      inlineRectNative: diagramEnabled ? inlineTileDiagramRect : null,
       columnGapLeft: null,
       columnGapRight: null,
       edgeSpansNative: edgeSpans,
@@ -111,6 +126,10 @@ export function ExtraMapPage({
       mapSize.height,
       effectiveEntryCount,
       legendPosition,
+      effectiveDiagramCols,
+      effectiveDiagramRows,
+      diagramEnabled,
+      inlineTileDiagramRect,
       edgeSpans,
       measuredLegendAlong,
       overrides,
@@ -119,7 +138,8 @@ export function ExtraMapPage({
   );
   const layout = useMemo(() => solveMissionLayout(layoutInput), [layoutInput]);
 
-  const { mapResizeHandle, mapMoveHandle, legendEditHandles, dropZoneOverlay } = useMissionLayoutEditor({
+  const hasDiagram = layout.diagramPlacement !== 'none';
+  const { mapResizeHandle, mapMoveHandle, legendEditHandles, onDiagramMovePointerDown, dropZoneOverlay } = useMissionLayoutEditor({
     missionId: mission.id,
     mapId: extra.id,
     pageRef,
@@ -127,7 +147,7 @@ export function ExtraMapPage({
     layoutInput,
     legendPosition,
     hasLegend,
-    hasDiagram: false,
+    hasDiagram,
     legalSides,
   });
 
@@ -139,18 +159,35 @@ export function ExtraMapPage({
 
   const extraIdx = missionExtraMaps(mission).findIndex((f) => f.id === extra.id);
   const label = extra.label.trim() || t('maps.mapN', { n: extraIdx + 2 });
-  const mapNode = (
-    <MapDiagramView
-      map={map}
-      onClick={handleMapClick}
-      inlineTileDiagramRect={null}
-      displayScale={layout.mapScale}
-      resizeHandle={mapResizeHandle}
-      moveHandle={mapMoveHandle}
-      campaignGame={campaignGame}
-      caption={captionVisible ? <MapCaption label={label} variant="page" /> : undefined}
-    />
-  );
+  const captionNode = captionVisible ? <MapCaption label={label} variant="page" /> : undefined;
+  const mapNode =
+    layout.diagramPlacement === 'beside' ? (
+      <div className="map-row">
+        <MapDiagramView
+          map={map}
+          onClick={handleMapClick}
+          inlineTileDiagramRect={null}
+          displayScale={layout.mapScale}
+          resizeHandle={mapResizeHandle}
+          moveHandle={mapMoveHandle}
+          campaignGame={campaignGame}
+          caption={captionNode}
+        />
+        <TileDiagramView tiles={map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
+      </div>
+    ) : (
+      <MapDiagramView
+        map={map}
+        onClick={handleMapClick}
+        inlineTileDiagramRect={layout.inlineRect}
+        displayScale={layout.mapScale}
+        resizeHandle={mapResizeHandle}
+        moveHandle={mapMoveHandle}
+        onDiagramMovePointerDown={layout.diagramPlacement === 'inline' ? onDiagramMovePointerDown : undefined}
+        campaignGame={campaignGame}
+        caption={captionNode}
+      />
+    );
   const blockProps = {
     layout,
     legendPosition,
@@ -166,16 +203,31 @@ export function ExtraMapPage({
   };
   return (
     <div className="mission-page-row" data-mission-id={mission.id} data-map-page="true" data-map-id={extra.id}>
-      <Page ref={pageRef} size={pageSize} ribbonLeft={ribbonLeft} onClick={() => clearSelection()}>
+      <Page
+        ref={pageRef}
+        size={pageSize}
+        className={addMode ? 'stain-add-mode' : undefined}
+        ribbonLeft={ribbonLeft}
+        onClick={handlePageClick}
+      >
         <main>
           <div className="mission-map-section" ref={mapSectionRef}>
             {captionVisible && <MapCaptionSpacer variant="page" />}
+            {layout.diagramPlacement === 'above' && (
+              <TileDiagramView tiles={map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
+            )}
             <MapLegendBlock {...blockProps} placement="flow" flowStyle={flowStyle} />
           </div>
         </main>
         {dropZoneOverlay}
         <MapLegendBlock {...blockProps} placement="free" />
+        {layout.diagramPlacement === 'free' && layout.diagramPosition && (
+          <div className="tile-diagram-free" style={{ left: layout.diagramPosition.x, top: layout.diagramPosition.y }}>
+            <TileDiagramView tiles={map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
+          </div>
+        )}
         <FreeLegend layout={layout} hasLegend={hasLegend} map={map} legendEditHandles={legendEditHandles} />
+        <PageDecorations mission={mission} pageKey={pageKey} existingPages={existingPages} pageRef={pageRef} />
         <SideStrip docType={docType} edition={ribbonEdition} left={ribbonLeft} pageIndex={pageIndex} />
       </Page>
     </div>

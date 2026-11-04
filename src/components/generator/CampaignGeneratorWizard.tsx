@@ -576,24 +576,27 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
                     )}
                   </div>
                   <div className="gen-section">
-                    <label className="gen-choice">
+                    <label className="toggle-switch">
                       <input type="checkbox" checked={settings.keepArcs} onChange={(e) => set('keepArcs', e.target.checked)} />
+                      <span className="toggle-switch-track" />
                       {t('generator.style.keepArcs')}
                     </label>
-                    <label className="gen-choice">
+                    <label className="toggle-switch">
                       <input
                         type="checkbox"
                         checked={settings.mapReadyOnly}
                         onChange={(e) => set('mapReadyOnly', e.target.checked)}
                       />
+                      <span className="toggle-switch-track" />
                       {t('generator.style.mapReadyOnly')}
                     </label>
-                    <label className="gen-choice">
+                    <label className="toggle-switch">
                       <input
                         type="checkbox"
                         checked={settings.libraryTokens}
                         onChange={(e) => set('libraryTokens', e.target.checked)}
                       />
+                      <span className="toggle-switch-track" />
                       {t('generator.style.libraryTokens')}
                     </label>
                   </div>
@@ -735,32 +738,39 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
               <div className="gen-map-options">
                 <h4 style={{ marginBottom: '0.3em' }}>{t('generator.map.optionsTitle')}</h4>
                 <div className="gen-options-grid">
-              <label className="gen-choice">
+              <label className="toggle-switch">
                 <input type="checkbox" checked={settings.cars} onChange={(e) => set('cars', e.target.checked)} />
+                <span className="toggle-switch-track" />
                 {t('generator.map.cars')}
               </label>
-              <label className="gen-choice">
+              <label className="toggle-switch">
                 <input type="checkbox" checked={settings.doors} onChange={(e) => set('doors', e.target.checked)} />
+                <span className="toggle-switch-track" />
                 {t('generator.map.doors')}
               </label>
-              <label className="gen-choice">
+              <label className="toggle-switch">
                 <input type="checkbox" checked={settings.openDoors && settings.doors} disabled={!settings.doors} onChange={(e) => set('openDoors', e.target.checked)} />
+                <span className="toggle-switch-track" />
                 {t('generator.map.openDoors')}
               </label>
-              <label className="gen-choice">
+              <label className="toggle-switch">
                 <input type="checkbox" checked={settings.abominations} onChange={(e) => set('abominations', e.target.checked)} />
+                <span className="toggle-switch-track" />
                 {t('generator.map.abominations')}
               </label>
-              <label className="gen-choice">
+              <label className="toggle-switch">
                 <input type="checkbox" checked={settings.specialTokens} onChange={(e) => set('specialTokens', e.target.checked)} />
+                <span className="toggle-switch-track" />
                 {t('generator.map.specialTokens')}
               </label>
-              <label className="gen-choice">
+              <label className="toggle-switch">
                 <input type="checkbox" checked={settings.campaignArc} onChange={(e) => set('campaignArc', e.target.checked)} />
+                <span className="toggle-switch-track" />
                 {t('generator.map.campaignArc')}
               </label>
-              <label className="gen-choice">
+              <label className="toggle-switch">
                 <input type="checkbox" checked={settings.houseRules} onChange={(e) => set('houseRules', e.target.checked)} />
+                <span className="toggle-switch-track" />
                 {t('generator.map.houseRules')}
               </label>
                 </div>

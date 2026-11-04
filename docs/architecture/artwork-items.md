@@ -39,3 +39,9 @@ the selected artwork if one's selected - see the Add-mode note in `floating-tool
 an upload behaves exactly like clicking its own thumbnail immediately
 after it appears.
 
+**Per-page.** `PlacedArtwork.page` works exactly like `BloodStain.page`
+(undefined = first page; `'text-<k>'`, `'map'`, `'extra-<id>'`; unknown pages
+fall back to the first page via `resolveDecorationPage`) - see "Per-page
+decorations" in `blood-stains.md`. `artworkAspects` now lives in
+`PageDecorations` (one per rendered page) rather than `MissionPage`. `removeMap`
+drops artwork placed on that extra map's page. Randomize does not touch artwork.

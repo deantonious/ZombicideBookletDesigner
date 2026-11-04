@@ -1070,6 +1070,13 @@ because there were two separate places the map used to lose:
   | `.map-and-legend-free` | 4 (was 1) |
   | `.tile-diagram-free` | 5 (was 2) |
 
+  `.map-and-legend-free` is `pointer-events: none` (its box is the whole
+  block's bounding rectangle, incl. empty space under a short side legend, and
+  would otherwise swallow clicks on stains/artwork showing through); the map
+  (`.map-diagram.clickable`, placeholder, `.layout-handle`s), legend and
+  diagram opt back in with `pointer-events: auto`. `.tile-diagram-free` and
+  `.token-legend-free` hug their content, so they keep `auto`.
+
   `.map-and-legend-free` going to 4 is the actual fix for the map. `.page
   main` going from 2 to 3 lets the IN-FLOW map (nested inside `main`) beat
   stains/artwork.

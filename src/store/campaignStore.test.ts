@@ -404,3 +404,47 @@ describe('appendMissions', () => {
     expect(selectedMissionId).toBe(extra[0].id);
   });
 });
+
+describe('per-page stains and artwork', () => {
+  it('stores the page on added stains and artwork', () => {
+    const { addMission, addBloodStain, addArtwork } = useCampaignStore.getState();
+    const m = addMission();
+    addBloodStain(m, { page: 'text-1' });
+    addBloodStain(m);
+    addArtwork(m, { page: 'map' });
+    const mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.bloodStains.map((s) => s.page)).toEqual(['text-1', undefined]);
+    expect(mission.artworks[0].page).toBe('map');
+  });
+
+  it('removeMap drops that extra map stains and artwork only', () => {
+    const { addMission, addMap, addBloodStain, addArtwork, removeMap } = useCampaignStore.getState();
+    const m = addMission();
+    const a = addMap(m);
+    const b = addMap(m);
+    addBloodStain(m, { page: `extra-${a}` });
+    addBloodStain(m, { page: `extra-${b}` });
+    addBloodStain(m);
+    addArtwork(m, { page: `extra-${a}` });
+    addArtwork(m, { page: `extra-${b}` });
+    removeMap(m, a);
+    const mission = useCampaignStore.getState().campaign.missions[0];
+    expect(mission.bloodStains.map((s) => s.page)).toEqual([`extra-${b}`, undefined]);
+    expect(mission.artworks.map((x) => x.page)).toEqual([`extra-${b}`]);
+  });
+
+  it('regenerateRandomBloodStains replaces only first-page stains', () => {
+    const { addMission, addBloodStain, regenerateRandomBloodStains } = useCampaignStore.getState();
+    const m = addMission();
+    addBloodStain(m);
+    addBloodStain(m, { page: 'text-1' });
+    regenerateRandomBloodStains(m, [
+      { type: 'X', offsetX: 5, offsetY: 5, rotation: 0, size: 40 },
+      { type: 'X', offsetX: 6, offsetY: 6, rotation: 0, size: 40 },
+    ]);
+    const stains = useCampaignStore.getState().campaign.missions[0].bloodStains;
+    expect(stains).toHaveLength(3);
+    expect(stains.filter((s) => s.page === undefined)).toHaveLength(2);
+    expect(stains.filter((s) => s.page === 'text-1')).toHaveLength(1);
+  });
+});

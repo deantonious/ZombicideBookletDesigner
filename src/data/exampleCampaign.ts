@@ -8,14 +8,15 @@ import {
   createObjective,
   createSpecialRule,
 } from './factories';
+import { extraPageKey } from './decorationPages';
 import { GRID_SIZE } from './mapGeometry';
 import { assetUrl } from './assetManifest';
 import { DEFAULT_EDITION_THEME_ID } from './editionThemes';
 import { createTokenFactory, makeTile, roadPoint, roomPoint, spawnRotationForEdge, streetMouth } from './mapPlacement';
 import type { Campaign, ExtraMap, LegendPosition, Mission } from './types';
 
-function stain(type: string, offsetX: number, offsetY: number, rotation: number, size: number) {
-  return createBloodStain({ type, offsetX, offsetY, rotation, size });
+function stain(type: string, offsetX: number, offsetY: number, rotation: number, size: number, page?: string) {
+  return createBloodStain({ type, offsetX, offsetY, rotation, size, ...(page ? { page } : {}) });
 }
 
 // Map-design rules (tile uniqueness, street pairing, spawn/exit/start-zone
@@ -84,14 +85,14 @@ function missionOne(): Mission {
       ],
     },
     bloodStains: [
-      stain('=', 571, 425, 255, 56),
-      stain('y', 72, 1041, 315, 71),
+      stain('=', 533, 448, 255, 104),
+      stain('y', 79, 1008, 315, 71),
       stain('D', 721, 1065, 75, 67),
       stain('J', 658, 598, 195, 68),
-      stain('ò', 335, 123, 60, 63),
+      stain('ò', 294, 78, 60, 63),
     ],
-    artworks: [createArtwork({ source: assetUrl('images/items/food.png'), offsetX: 645, offsetY: 495, rotation: 0, size: 110 })],
-    layout: { diagramPosition: { x: 500, y: 420 } },
+    artworks: [createArtwork({ source: assetUrl('images/items/food.png'), offsetX: 574, offsetY: 451, rotation: 0, size: 175 })],
+    layout: { diagramPosition: { x: 625, y: 912 } },
   });
 }
 
@@ -179,10 +180,19 @@ function missionTwo(): Mission {
     bloodStains: [
       stain('F', 697, 55, 45, 72),
       stain('l', 150, 700, 320, 56),
-      stain('9', 500, 980, 0, 64),
-      stain('g', 559, 484, 0, 199),
+      stain('9', 387, 1057, 0, 64),
+      stain('g', 606, 715, 0, 199),
     ],
-    artworks: [createArtwork({ source: assetUrl('images/items/toolkit.png'), offsetX: 595, offsetY: 520, rotation: 0, size: 170 })],
+    artworks: [createArtwork({ source: assetUrl('images/items/toolkit.png'), offsetX: 604, offsetY: 715, rotation: 0, size: 170 })],
+    layout: {
+      diagramPosition: { x: 494, y: 473 },
+      mapScale: 1.062,
+      mapOffsetX: 136,
+      mapOffsetY: 0,
+      legendWidth: 307,
+      legendAlongOffset: 0,
+      mapPosition: { x: 72, y: 598 },
+    },
   });
 }
 
@@ -202,6 +212,7 @@ function radioTowerMap(): ExtraMap {
     id: nanoid(),
     label: 'Radio Tower',
     labelVisible: true,
+    layout: { diagramPosition: { x: 488, y: 531 } },
     map: {
       tiles: [makeTile('3R', 0, 0, 90), makeTile('4R', 1, 0, 90)],
       tokens: [
@@ -222,6 +233,8 @@ function radioTowerMap(): ExtraMap {
 
 function missionThree(): Mission {
   const makeToken = createTokenFactory();
+  const radioTower = radioTowerMap();
+  const extraPage = extraPageKey(radioTower.id);
   // 3x3 grid city: an east-west boulevard between rows 0 and 1 crossing a
   // full-height north-south avenue between columns 0 and 1 (2V/16V lanes
   // over 17V/18V lanes over 8V/5V lanes). All four tiles around the
@@ -315,16 +328,28 @@ function missionThree(): Mission {
       ],
     },
     bloodStains: [
-      stain('g', 708, 1018, 330, 67),
+      stain('g', 683, 1039, 330, 67),
       stain('-', 77, 633, 75, 60),
       stain('R', 298, 761, 270, 56),
       stain('=', 72, 126, 105, 67),
       stain('X', 266, 885, 15, 70),
-      stain('9', 593, 538, 0, 64),
+      stain('9', 514, 510, 0, 64),
+      stain('h', 330, 731, 0, 127, extraPage),
+      stain('i', 715, 61, 0, 64, extraPage),
     ],
-    artworks: [createArtwork({ source: assetUrl('images/items/axe.png'), offsetX: 575, offsetY: 568, rotation: 14, size: 140 })],
-    layout: { diagramPosition: { x: 527, y: 970 } },
-    extraMaps: [radioTowerMap()],
+    artworks: [
+      createArtwork({ source: assetUrl('images/items/axe.png'), offsetX: 637, offsetY: 1018, rotation: 14, size: 140 }),
+      createArtwork({
+        source: assetUrl('images/items/advanced_night_vision_goggles.png'),
+        offsetX: 399,
+        offsetY: 681,
+        rotation: 346,
+        size: 207,
+        page: extraPage,
+      }),
+    ],
+    layout: { diagramPosition: { x: 517, y: 506 } },
+    extraMaps: [radioTower],
   });
 }
 

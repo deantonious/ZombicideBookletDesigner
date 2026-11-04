@@ -6,31 +6,67 @@ body {
     margin: 0;
 }
 
-/* Base form-control look, replacing browser defaults. Bare element
-   selectors (not classes) so more specific per-context rules elsewhere
-   (.repeatable-input, .language-select, etc.) can still override
-   individual properties like padding/font-size without fighting this. */
-input,
+/* Shared UI tokens (formerly scoped to .app-sidebar) so sidebar, modals and
+   dialogs all share one field/toggle look. */
+:root {
+    accent-color: var(--sb-black);
+    --sb-yellow: #fecc00;
+    --sb-black: #000;
+    --sb-danger: #be1e2d;
+    --sb-field-h: 30px;
+    --sb-small-h: 22px;
+    --sb-border-w: 2px;
+    --sb-border: var(--sb-border-w) solid var(--sb-black);
+    --sb-pad-x: 8px;
+    --sb-gap: 6px;
+    --sb-section-pad: 8px 10px 10px;
+    --sb-font-size: 9.5pt;
+    --sb-display: Interstate, Overpass, Arial, sans-serif;
+}
+
+/* Base form-control look: square 2px black border, yellow focus ring, fixed
+   30px height. :where() keeps specificity at 0,0,1 so ANY per-context class
+   rule (.repeatable-input, .gen-number, .map-tab-input, ...) can override
+   individual properties. Checkbox/radio/file/range/color/hidden stay native. */
+:where(input:not([type='checkbox'], [type='radio'], [type='file'], [type='range'], [type='color'], [type='hidden'])),
 select,
 textarea {
+    height: var(--sb-field-h);
+    padding: 0 var(--sb-pad-x);
+    border: var(--sb-border);
+    border-radius: 0;
+    background-color: #fff;
+    color: var(--sb-black);
     font-family: inherit;
-    font-size: 10pt;
-    padding: 6px 8px;
-    border: 1px solid #000;
-    background: #fff;
-    color: #000;
+    font-size: var(--sb-font-size);
+    line-height: 1;
     box-sizing: border-box;
 }
 
 textarea {
+    height: auto;
+    padding: 5px var(--sb-pad-x);
+    line-height: 1.3;
     resize: vertical;
 }
 
-input:focus,
+:where(input:not([type='checkbox'], [type='radio'], [type='file'], [type='range'], [type='color'], [type='hidden'])):focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid #fecc00;
-    outline-offset: -1px;
+    outline: none;
+    box-shadow: 0 0 0 3px var(--sb-yellow);
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 26px;
+    cursor: pointer;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px 8px;
 }
 
 input::placeholder,
@@ -69,12 +105,11 @@ textarea::placeholder {
 }
 
 .language-select {
+    height: 24px;
+    padding: 0 22px 0 6px;
     font-size: 8pt;
-    background: #fff;
-    color: #000;
-    border: 1px solid #999;
-    padding: 1px 3px;
-    cursor: pointer;
+    width: auto;
+    background-position: right 6px center;
     flex-shrink: 0;
 }
 
@@ -350,15 +385,32 @@ textarea::placeholder {
     margin: 0;
 }
 
-/* Generic two-state pill switch, used for sidebar form toggles (page size,
-   include-cover-page) - a bigger sibling of the old floating toolbar's `.mode-switch`
-   which is deliberately compact for the toolbar instead. */
+/* Generic square toggle switch (36x20 track, square knob; checked = black
+   track + yellow knob). Used everywhere: sidebar, modals, dialogs. */
 .toggle-switch {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
+    gap: 8px;
+    min-height: var(--sb-field-h);
     cursor: pointer;
     user-select: none;
+    font-family: var(--sb-display);
+    font-size: 9pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* beat `.input-group label` (12pt bold) */
+.input-group .toggle-switch {
+    font-size: 9pt;
+    font-weight: 900;
+}
+
+.toggle-switch:has(input:disabled) {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 .toggle-switch input {
@@ -371,9 +423,11 @@ textarea::placeholder {
 .toggle-switch-track {
     position: relative;
     width: 36px;
-    height: 18px;
-    background: #ccc;
-    border-radius: 9px;
+    height: 20px;
+    box-sizing: border-box;
+    border: var(--sb-border);
+    border-radius: 0;
+    background: #fff;
     flex-shrink: 0;
     transition: background-color 0.15s;
 }
@@ -383,31 +437,37 @@ textarea::placeholder {
     position: absolute;
     top: 2px;
     left: 2px;
-    width: 14px;
-    height: 14px;
-    background: #fff;
-    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+    background: var(--sb-black);
     transition: transform 0.15s;
 }
 
 .toggle-switch input:checked + .toggle-switch-track {
-    background: #000;
+    background: var(--sb-black);
 }
 
 .toggle-switch input:checked + .toggle-switch-track::before {
-    transform: translateX(18px);
-    background: #fecc00;
+    transform: translateX(16px);
+    background: var(--sb-yellow);
+}
+
+.toggle-switch input:focus-visible + .toggle-switch-track {
+    box-shadow: 0 0 0 3px var(--sb-yellow);
 }
 
 .toggle-option {
-    font-size: 10pt;
-    font-weight: normal;
-    color: #999;
+    font-family: inherit;
+    font-size: 9pt;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #888;
 }
 
 .toggle-option.active {
-    font-weight: bold;
     color: #000;
+    font-weight: 700;
 }
 
 .page-size-toggle {
@@ -419,6 +479,7 @@ textarea::placeholder {
    being squeezed by the section title in the narrow .mission-editor-column. */
 .objectives-order-toggle {
     flex-shrink: 0;
+    min-height: 0;
 }
 
 .cover-illustration-controls {
@@ -908,21 +969,24 @@ textarea::placeholder {
     min-height: 3em;
     font-family: inherit;
     font-size: 10pt;
-    padding: 4px;
+    padding: 4px 6px;
 }
 
 .repeatable-input {
+    height: auto;
+    min-height: 26px;
     font-family: inherit;
     font-size: 9pt;
     line-height: 1;
-    padding: 2px 6px;
+    padding: 3px 6px;
     box-sizing: border-box;
 }
 
 .input-inline-title {
+    height: auto;
     font-weight: bold;
     font-size: 10pt;
-    padding: 4px;
+    padding: 4px 6px;
 }
 
 .booklet-pages .mission-page-row {
@@ -1161,7 +1225,7 @@ textarea::placeholder {
 }
 
 .stain-count-label input {
-    width: 3.2em;
+    width: 4.2em;
 }
 
 .btn-compact {
@@ -1569,16 +1633,17 @@ textarea::placeholder {
 .sector-panel-row input[type='text'] {
     flex: 1 1 auto;
     min-width: 0;
-    padding: 4px 6px;
+    height: auto;
+    padding: 3px 6px;
     font-size: 1.1em;
     font-weight: 600;
-    border: 1px solid transparent;
+    border: 2px solid transparent;
     background: transparent;
 }
 
 .sector-panel-row input[type='text']:hover,
 .sector-panel-row input[type='text']:focus {
-    border-color: #bbb;
+    border-color: #000;
     background: #fff;
 }
 
@@ -1607,16 +1672,31 @@ textarea::placeholder {
 
 
 /* Map-page select in MapEditModal's footer (MapOwnPageSelect). */
-.map-own-page-select {
+.map-own-page-select,
+label.map-own-page-select {
     display: flex;
     align-items: center;
-    gap: 0.4em;
-    font-size: 10pt;
-    font-weight: bold;
+    gap: 8px;
+    white-space: nowrap;
+    font-family: var(--sb-display);
+    font-size: 9pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .map-own-page-select select {
-    font-size: 10pt;
+    font-family: Overpass, Arial, sans-serif;
+    font-size: var(--sb-font-size);
+    font-weight: normal;
+    font-stretch: normal;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.map-footer-legend-controls .toggle-switch {
+    white-space: nowrap;
 }
 
 /* Map tabs above the map editor canvas (MapTabs / extra-maps.md). A real tab
@@ -1751,8 +1831,9 @@ textarea::placeholder {
     text-transform: inherit;
     color: #000;
     margin: 3px 6px;
+    height: auto;
     padding: 2px 4px;
-    border: 1px solid #000;
+    border: 2px solid #000;
     background: #fffbe0;
     min-width: 5em;
     max-width: 14em;

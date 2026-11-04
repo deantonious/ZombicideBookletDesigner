@@ -31,17 +31,6 @@ export function AppSettingsFields() {
   return (
     <>
       <div className="input-group">
-        <label htmlFor="app-settings-materials-grouping">{t('appSettings.materialsGrouping')}</label>
-        <select
-          id="app-settings-materials-grouping"
-          value={materialsGrouping}
-          onChange={(e) => setMaterialsGrouping(e.target.value as MaterialsGroupingMode)}
-        >
-          <option value="expansion">{t('appSettings.materialsGroupingExpansion')}</option>
-          <option value="game">{t('appSettings.materialsGroupingGame')}</option>
-        </select>
-      </div>
-      <div className="input-group">
         <label htmlFor="app-settings-sector-divisions" title={t('appSettings.sectorGridDivisionsTooltip')}>
           {t('appSettings.sectorGridDivisions')}
         </label>
@@ -59,18 +48,6 @@ export function AppSettingsFields() {
         </select>
       </div>
       <div className="input-group">
-        <label htmlFor="app-settings-tile-colours">{t('appSettings.tileColours')}</label>
-        <select
-          id="app-settings-tile-colours"
-          title={t('appSettings.tileColoursTooltip')}
-          value={tileColourMode}
-          onChange={(e) => setTileColourMode(e.target.value as TileColourMode)}
-        >
-          <option value="faded">{t('appSettings.tileColoursFaded')}</option>
-          <option value="vivid">{t('appSettings.tileColoursVivid')}</option>
-        </select>
-      </div>
-      <div className="input-group">
         <label htmlFor="app-settings-ribbon-side">{t('appSettings.ribbonSide')}</label>
         <select
           id="app-settings-ribbon-side"
@@ -84,6 +61,42 @@ export function AppSettingsFields() {
             </option>
           ))}
         </select>
+      </div>
+      <div className="input-group stacked-toggle">
+        <label htmlFor="app-settings-materials-grouping">{t('appSettings.materialsGrouping')}</label>
+        <label className="toggle-switch page-size-toggle">
+          <span className={materialsGrouping === 'game' ? 'toggle-option active' : 'toggle-option'}>
+            {t('appSettings.materialsGroupingGameShort')}
+          </span>
+          <input
+            id="app-settings-materials-grouping"
+            type="checkbox"
+            checked={materialsGrouping === 'expansion'}
+            onChange={(e) => setMaterialsGrouping(e.target.checked ? 'expansion' : 'game')}
+          />
+          <span className="toggle-switch-track" />
+          <span className={materialsGrouping === 'expansion' ? 'toggle-option active' : 'toggle-option'}>
+            {t('appSettings.materialsGroupingExpansionShort')}
+          </span>
+        </label>
+      </div>
+      <div className="input-group stacked-toggle">
+        <label htmlFor="app-settings-tile-colours">{t('appSettings.tileColours')}</label>
+        <label className="toggle-switch page-size-toggle" title={t('appSettings.tileColoursTooltip')}>
+          <span className={tileColourMode === 'faded' ? 'toggle-option active' : 'toggle-option'}>
+            {t('appSettings.tileColoursFadedShort')}
+          </span>
+          <input
+            id="app-settings-tile-colours"
+            type="checkbox"
+            checked={tileColourMode === 'vivid'}
+            onChange={(e) => setTileColourMode(e.target.checked ? 'vivid' : 'faded')}
+          />
+          <span className="toggle-switch-track" />
+          <span className={tileColourMode === 'vivid' ? 'toggle-option active' : 'toggle-option'}>
+            {t('appSettings.tileColoursVividShort')}
+          </span>
+        </label>
       </div>
       <div className="input-group stacked-toggle">
         <label htmlFor="app-settings-page-size">{t('campaign.pageSize')}</label>
@@ -103,7 +116,8 @@ export function AppSettingsFields() {
       </div>
       <div className="input-group stacked-toggle">
         <label htmlFor="app-settings-page-numbers">{t('appSettings.pageNumbers')}</label>
-        <label className="toggle-switch">
+        <label className="toggle-switch page-size-toggle">
+          <span className={pageNumbers ? 'toggle-option' : 'toggle-option active'}>{t('appSettings.pageNumbersOff')}</span>
           <input
             id="app-settings-page-numbers"
             type="checkbox"
@@ -112,6 +126,7 @@ export function AppSettingsFields() {
             onChange={(e) => setPageNumbers(e.target.checked)}
           />
           <span className="toggle-switch-track" />
+          <span className={pageNumbers ? 'toggle-option active' : 'toggle-option'}>{t('appSettings.pageNumbersOn')}</span>
         </label>
       </div>
     </>

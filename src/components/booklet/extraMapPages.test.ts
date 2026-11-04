@@ -7,7 +7,7 @@ import { missionPageCount } from '../../data/extraMaps';
 import type { MapState } from '../../data/types';
 
 // The input ExtraMapPage builds for an extra map.
-function extraMapInput(map: MapState, legendEntryCount: number): LayoutInput {
+function extraMapInput(map: MapState, legendEntryCount: number, diagram = false): LayoutInput {
   const margins = getEditionTheme('zombicide2e').pageMargins;
   const size = getMapPixelSize(map.tiles);
   return {
@@ -20,8 +20,8 @@ function extraMapInput(map: MapState, legendEntryCount: number): LayoutInput {
     mapNativeHeight: size.height,
     legendEntryCount,
     legendPosition: 'right',
-    diagramCols: 0,
-    diagramRows: 0,
+    diagramCols: diagram ? 2 : 0,
+    diagramRows: diagram ? 1 : 0,
     inlineRectNative: null,
     columnGapLeft: null,
     columnGapRight: null,
@@ -47,6 +47,20 @@ describe('extra map pages', () => {
     expect(layout.mapScale).toBeGreaterThan(0.75);
     expect(layout.diagramPlacement).toBe('none');
     expect(layout.mapPlacement).toBe('flow');
+  });
+
+  it('gives an extra map with tiles a diagram, none when disabled, and clamps a free position', () => {
+    const on = solveMissionLayout(extraMapInput(twoTiles, 1, true));
+    expect(on.diagramPlacement).not.toBe('none');
+    const off = solveMissionLayout(extraMapInput(twoTiles, 1, false));
+    expect(off.diagramPlacement).toBe('none');
+    const free = solveMissionLayout({
+      ...extraMapInput(twoTiles, 1, true),
+      overrides: { diagramPosition: { x: -500, y: 99999 } },
+    });
+    expect(free.diagramPlacement).toBe('free');
+    expect(free.diagramPosition!.x).toBeGreaterThanOrEqual(0);
+    expect(free.diagramPosition!.y).toBeLessThan(PAGE_PX.A4.height);
   });
 
   it('page count is text page + optional main map page + one per extra map', () => {

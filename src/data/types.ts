@@ -90,6 +90,12 @@ export interface ExtraMap {
   // Caption visibility: undefined = auto (shown), true = shown, false = hidden
   // (the page then has no header and the map may use that height).
   labelVisible?: boolean;
+  // Legend on/off for this map: undefined = shown. Independent of the mission's
+  // (main map's) `legendEnabled`.
+  legendEnabled?: boolean;
+  // Required-tiles diagram on/off for this map: undefined = shown. Independent of the
+  // mission's (main map's) `diagramEnabled`. Its placement/position overrides live in `layout`.
+  diagramEnabled?: boolean;
 }
 
 export interface BloodStain {
@@ -99,6 +105,10 @@ export interface BloodStain {
   offsetY: number;
   rotation: number;
   size: number;
+  // Which booklet page of the mission this sits on: undefined = the first
+  // page (all older saves); 'text-<k>' continuation text page k, 'map' the
+  // main map's own page, 'extra-<ExtraMap.id>'. See decorationPages.ts.
+  page?: string;
 }
 
 export interface PlacedArtwork {
@@ -113,6 +123,10 @@ export interface PlacedArtwork {
   // Rendered width in px; height follows the image's own natural aspect
   // ratio (see ArtworkOverlay) rather than being stored separately.
   size: number;
+  // Which booklet page of the mission this sits on: undefined = the first
+  // page (all older saves); 'text-<k>' continuation text page k, 'map' the
+  // main map's own page, 'extra-<ExtraMap.id>'. See decorationPages.ts.
+  page?: string;
 }
 
 // User-adjustable overrides for the mission page's map/legend/diagram

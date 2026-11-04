@@ -374,10 +374,18 @@
    within main, a much lower bar than this free wrapper's, which is a
    sibling of main itself and has to out-rank main's own stacking context
    entirely. */
+/* pointer-events: none (NOT auto): this wrapper's box is the whole map+legend
+   block's bounding rectangle - e.g. a side legend shorter than the map leaves
+   an empty area beneath it - and at z-index 4 it would swallow clicks meant
+   for a blood stain / placed artwork (z-index 1) showing through that empty
+   area, making them unselectable. Only the visible, interactive descendants
+   opt back in (below; pointer-events is inherited, so a child set to auto
+   carries its own subtree). Stains genuinely UNDER the visible map/legend stay
+   unclickable by design - they are painted behind it. */
 .map-and-legend-free {
     position: absolute;
     z-index: 4;
-    pointer-events: auto;
+    pointer-events: none;
 }
 
 /* Unlike the flow case (a marginLeft/marginTop inline style computed from
@@ -419,7 +427,8 @@
 }
 
 .map-and-legend-free .map-diagram.clickable,
-.map-and-legend-free .map-diagram-placeholder {
+.map-and-legend-free .map-diagram-placeholder,
+.map-and-legend-free .layout-handle {
     pointer-events: auto;
 }
 

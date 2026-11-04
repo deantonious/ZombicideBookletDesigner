@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createExampleCampaign } from './exampleCampaign';
-import { mapCaptionVisible, missionMaps } from './extraMaps';
+import { mapCaptionVisible, mapDiagramEnabled, mapLegendEnabled, missionMaps } from './extraMaps';
 import { useCampaignStore } from '../store/campaignStore';
 import type { ExtraMap, Mission } from './types';
 
@@ -47,5 +47,48 @@ describe('example campaign map names', () => {
         expect(mapCaptionVisible(mission, ref.id), `${mission.name}/${ref.label}`).toBe(true);
       }
     }
+  });
+});
+
+describe('mapLegendEnabled / setLegendEnabled', () => {
+  it('main and extra maps are independent, default shown', () => {
+    expect(mapLegendEnabled({})).toBe(true);
+    expect(mapLegendEnabled({ legendEnabled: false })).toBe(false);
+    expect(mapLegendEnabled({ extraMaps: [extra()] }, 'x1')).toBe(true);
+    expect(mapLegendEnabled({ legendEnabled: false, extraMaps: [extra()] }, 'x1')).toBe(true);
+    expect(mapLegendEnabled({ legendEnabled: true, extraMaps: [extra({ legendEnabled: false })] }, 'x1')).toBe(false);
+    expect(mapLegendEnabled({ legendEnabled: true, extraMaps: [extra({ legendEnabled: false })] })).toBe(true);
+    expect(mapLegendEnabled({ extraMaps: [extra()] }, 'nope')).toBe(true);
+  });
+  it('turning an extra off leaves the main and other extras alone', () => {
+    const s = useCampaignStore.getState();
+    const mid = s.addMission();
+    const a = s.addMap(mid, 'A');
+    const b = s.addMap(mid, 'B');
+    useCampaignStore.getState().setLegendEnabled(mid, a, false);
+    useCampaignStore.getState().setLegendEnabled(mid, 'nope', false);
+    const m = useCampaignStore.getState().campaign.missions.find((x) => x.id === mid)!;
+    expect(mapLegendEnabled(m, a)).toBe(false);
+    expect(mapLegendEnabled(m, b)).toBe(true);
+    expect(mapLegendEnabled(m)).toBe(true);
+    useCampaignStore.getState().setLegendEnabled(mid, null, false);
+    const m2 = useCampaignStore.getState().campaign.missions.find((x) => x.id === mid)!;
+    expect(mapLegendEnabled(m2)).toBe(false);
+    expect(mapLegendEnabled(m2, b)).toBe(true);
+  });
+});
+
+describe('mapDiagramEnabled / setDiagramEnabled', () => {
+  it('is per map, default shown', () => {
+    expect(mapDiagramEnabled({})).toBe(true);
+    expect(mapDiagramEnabled({ diagramEnabled: false, extraMaps: [extra()] }, 'x1')).toBe(true);
+    expect(mapDiagramEnabled({ extraMaps: [extra({ diagramEnabled: false })] }, 'x1')).toBe(false);
+    const s = useCampaignStore.getState();
+    const mid = s.addMission();
+    const a = s.addMap(mid, 'A');
+    useCampaignStore.getState().setDiagramEnabled(mid, a, false);
+    const m = useCampaignStore.getState().campaign.missions.find((x) => x.id === mid)!;
+    expect(mapDiagramEnabled(m, a)).toBe(false);
+    expect(mapDiagramEnabled(m)).toBe(true);
   });
 });

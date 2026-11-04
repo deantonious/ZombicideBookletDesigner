@@ -24,7 +24,7 @@ disabled) while the cover is in view. Selection/Delete act on the mission the
 selected item belongs to (`selectedStain`/`selectedArtwork` carry `missionId`).
 Randomize looks up the page via `document.querySelector('[data-mission-id=...] .page')`.
 
-**Placement still happens in `MissionPage`'s click handler** (only the page
+**Placement still happens in the page's click handler** (`usePageDecorationClick` in `PageDecorations.tsx`, attached to every booklet page of a mission - first, continuation, own map page and each extra map page - and storing that page's key in `page`; only the page
 knows page-relative coordinates); the sections only own the pickers, Randomize,
 Delete and the artwork upload. Because the sections are in the sidebar, no
 overlay sits over the page, so the `<main>` `pointer-events: none` rule in

@@ -51,8 +51,6 @@ The example doubles as a feature showcase (`exampleCampaign.test.ts` enforces it
 
 - **Map names**: every map is named and its caption forced on (`mapLabelVisible: true` / `labelVisible: true`): M1 "The Supermarket Block",
   M2 "The Clinic District", M3 "The Crossroads" + "Radio Tower" (guarded by `mapCaption.test.ts`). The inline caption costs 18px of map
-  height (`INLINE_CAPTION_HEIGHT`). M3's free tile diagram sits at `diagramPosition (527, 970)`, under the right-hand legend
-  (it used to overlap the legend's last row) and inside the 40px bottom margin; M2's toolkit artwork was nudged up so it
-  clears the caption. Auto layout would push M3's map to its own page, which is why the diagram stays free-placed.
+  height (`INLINE_CAPTION_HEIGHT`). The layouts, stains and artwork are hand-tuned positions: each mission has a `diagramPosition`, and M2's map is free-placed at (72, 598) with `mapScale` 1.062 and `legendWidth` 307. M3's Radio Tower page has its own stains plus a night-vision-goggles artwork (`page: extraPageKey(...)`, see `blood-stains.md`).
 
 The reusable placement helpers (`makeTile`, `createTokenFactory`, `roadPoint`, `streetMouth`, `roomPoint`, `spawnRotationForEdge`) and the map-design rules comment live in `src/data/mapPlacement.ts`.

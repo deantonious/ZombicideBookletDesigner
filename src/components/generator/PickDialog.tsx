@@ -33,8 +33,10 @@ export function PickDialog({ candidates, query, onQuery, showAll, onShowAll, use
             aria-label={t('generator.pick.search')}
             onChange={(e) => onQuery(e.target.value)}
           />
-          <label className="gen-choice">
-            <input type="checkbox" checked={showAll} onChange={(e) => onShowAll(e.target.checked)} /> {t('generator.pick.showAll')}
+          <label className="toggle-switch">
+            <input type="checkbox" checked={showAll} onChange={(e) => onShowAll(e.target.checked)} />
+            <span className="toggle-switch-track" />
+            {t('generator.pick.showAll')}
           </label>
           <button type="button" className="btn" onClick={onClose}>
             {t('common.cancel')}

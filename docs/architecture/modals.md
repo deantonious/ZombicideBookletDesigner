@@ -66,3 +66,28 @@ Note: App Settings is no longer a modal. Its controls (`AppSettingsFields` in `A
 
 - The sidebar header is `Logo` (`components/layout/Logo.tsx`): inline-SVG emblem (`LogoEmblem.tsx`, also copied statically to `public/favicon.svg`) plus live-text wordmark in Interstate; the `h1` is visually hidden. `.sidebar-body` has no top padding so the black header and the first section header form one block.
 - `App.tsx` renders `DesktopOnlyScreen` instead of the editor when `useIsPhone()` matches `screen and ((pointer: coarse) and (max-width: 1024px)), screen and (max-width: 600px)`; "Continue anyway" sets a sessionStorage flag. Strings under `desktopOnly.*` in the locale files.
+
+## Shared field and toggle look
+
+The sidebar's field and toggle styling is global, not sidebar-scoped. The
+`--sb-*` tokens live on `:root` in `editor.css`, along with the base
+input/select/textarea look (2px black border, 30px height, yellow 3px focus
+ring, chevron on selects) and the square `.toggle-switch` (36x20 track, black
+when checked with a yellow knob; `:has(input:disabled)` dims it). The base
+field selector uses `:where()` (specificity 0,0,1) and excludes
+checkbox/radio/file/range/color/hidden, so per-context class rules
+(`.repeatable-input`, `.gen-number`, `.map-tab-input`, the sector rename
+input) can resize or restyle individual fields without fighting it. Compact
+inline inputs must set `height: auto` themselves. `sidebar.css` keeps only
+sidebar-specific variants (black header-bar toggle, label/toggle row layout).
+Boolean settings in modals use `.toggle-switch`; multi-select list items
+(generator expansions and sources) stay plain checkboxes.
+
+Two-option switches (`.toggle-switch.page-size-toggle` with a `.toggle-option` span on each side of the track:
+Campaign Settings' material grouping Game/Expansion, tile colours Faded/Vivid, page size A4/Zombicide, page
+numbers Off/On, and the mission modal's Unordered/Ordered objectives) show the option names in regular case
+(`.toggle-option`: 9pt, grey; `.active`: bold black) so they read differently from the bold uppercase field
+titles. In the sidebar's two-column `.stacked-toggle` cells the switch is a `minmax(0,1fr) auto minmax(0,1fr)`
+grid (left option right-aligned, track centred, right option left-aligned), so every track in a column lines up
+whatever the label lengths. Campaign Settings order: sector grid | ribbon side, grouping | tile colours,
+page size | page numbers.

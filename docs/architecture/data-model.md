@@ -62,3 +62,5 @@ imports without it still load. See `sectors.md`.
 ## Load-time text repair
 
 `loadCampaign` and `parseCampaignJson` run `repairCampaignText` (`src/data/textRepair.ts`) after `migrateRibbonSide`: it turns stray U+FFFD characters in mission name/description/objective/rule text into curly apostrophes or quotes, returning the same object when nothing needed fixing.
+
+`BloodStain.page` / `PlacedArtwork.page` (optional): the booklet page the item is on; `undefined` = the mission's first page. Keys `'text-<k>'`, `'map'`, `'extra-<id>'`; see `blood-stains.md` (per-page decorations) and `src/data/decorationPages.ts`.

@@ -131,7 +131,7 @@ Verified in a browser for left / right / alternate (cover + 3 missions, and a 4-
 
 ## Page numbers (`Campaign.settings.pageNumbers`)
 
-Optional campaign app setting (stored on the campaign, see `data-model.md`; default ON for new campaigns, OFF-equivalent never assumed: legacy campaigns adopt the last-used value; read via `useCampaignSetting('pageNumbers')`), toggle switch (the shared `.toggle-switch` markup, `role="switch"`) in `AppSettingsPanel`,
+Optional campaign app setting (stored on the campaign, see `data-model.md`; default ON for new campaigns, OFF-equivalent never assumed: legacy campaigns adopt the last-used value; read via `useCampaignSetting('pageNumbers')`), two-option Off/On toggle switch (the shared `.toggle-switch page-size-toggle` markup, `role="switch"`, `appSettings.pageNumbersOff/On`) in `AppSettingsPanel`,
 `appSettings.pageNumbers` en/es/fr). Every `SideStrip` call site now also gets `pageIndex` (the same 0-based booklet index
 used for `ribbonOnLeft`: `firstPageIndex`, `+ k` for continuation pages, `+ textPages` for the own-page map,
 `+ textPages + (ownPage ? 1 : 0) + i` for extra maps - `ExtraMapPage` takes it as a prop). `SideStrip` reads the setting

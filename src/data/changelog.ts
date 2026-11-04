@@ -10,6 +10,20 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.18.0',
+    date: '2026-11-04',
+    changes: [
+      "The Legend and Tile diagram switches in the map editor now apply only to the selected map, so hiding the legend on an extra map no longer hides it on the others.",
+      "Extra maps now get their own required-tiles diagram, placed automatically or dragged anywhere on their page, just like the main map.",
+      "Blood stains and artwork can be placed on every page of a mission, including continued text pages, the map's own page and extra map pages. Randomize only replaces the stains on the mission's first page.",
+      "Stains and artwork next to a moved map and legend can be selected again (the empty space beside the legend no longer blocks clicks).",
+      "The map editor's Auto button is now called Autoadjust Layout.",
+      "Toggle switches and input fields share the sidebar's black-and-yellow style everywhere, including the map editor, Campaign Generator and Mission Library.",
+      "Material grouping (Game / Expansion), tile colours (Faded / Vivid) and page numbers (Off / On) are now aligned switches in Campaign Settings.",
+      "The example campaign has updated layouts, stains and artwork, including decorations on the Radio Tower map page.",
+    ],
+  },
+  {
     version: '1.17.0',
     date: '2026-11-04',
     changes: [

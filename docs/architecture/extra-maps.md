@@ -31,8 +31,8 @@ Helpers in `src/data/extraMaps.ts`: `missionExtraMaps`, `mapById(mission, mapId?
 `kind`; for a future "duplicate mission"), `missionPageCount`, and `layoutTarget(mission, mapId?)` -> `{ layout,
 legendPosition }` (the mission's for the main map, the extra map's for an extra; unknown id -> empty defaults, read-only
 view). Layout is per map: `Mission.layout`/`legendPosition` belong to the main map, each `ExtraMap` has its own
-`layout`/`legendPosition` (legend side/size/free position, map scale/offset/position). `mapOwnPage` and the diagram
-overrides are main-map-only (extra maps always get their own page and have no diagram). Both fields are optional, no
+`layout`/`legendPosition` (legend side/size/free position, map scale/offset/position). `mapOwnPage` is main-map-only (extra maps always get their own page). Diagram overrides
+(`diagramPlacement`/`diagramPosition`) live in the extra's own `layout`. Both fields are optional, no
 `schemaVersion` bump (`data-model.md`).
 
 Labels: a blank label shows the translated default `maps.mapN` ("Map {n}"): main = Map 1, extras = Map 2, Map 3... by
@@ -57,7 +57,7 @@ text (by design, it paints in front), the caption goes with it. With a 'top' leg
 `undefined` = auto (main shown only when the mission has extra maps; extras always shown), `true` = always (even a
 single-map mission, text `mapLabel || "Map 1"`), `false` = hidden (no header, the 28px/18px budget is reclaimed so the map
 can grow). `mapCaptionVisible(mission, mapId?)` in `extraMaps.ts` is the single reader. Store:
-`setMapLabelVisible(missionId, mapId | null, visible)`. Editor: an eye button (`data-testid="map-name-toggle"`,
+`setMapLabelVisible(missionId, mapId | null, visible)`; `setLegendEnabled(missionId, mapId | null, enabled)` and `setDiagramEnabled(missionId, mapId | null, enabled)` likewise for the legend and diagram. Editor: an eye button (`data-testid="map-name-toggle"`,
 `aria-pressed`, slashed when hidden) on the active tab in `MapTabs`, next to the rename pencil. No schema bump; old saves
 read as auto.
 
@@ -98,8 +98,12 @@ blank-labelled map and selects it. A mission with only the main map still shows 
   scrolled into view. Delete/Backspace on a focused tab `stopPropagation`s so the editor's delete-selected-tile shortcut
   (a window listener) does not fire.
 - Footer **Clear**, **Reset layout** and **Autosize legend** act on the selected tab's map (`ResetLayoutButton`/
-  `AutosizeLegendButton` take `mapId`). The diagram toggle and the own-page select are hidden for extra maps (they have
-  no diagram and always get their own page); the legend on/off toggle stays mission-wide.
+  `AutosizeLegendButton` take `mapId`). The own-page select is hidden for extra maps (they always get their own page); the
+  diagram on/off toggle is per map (`ExtraMap.diagramEnabled`, `mapDiagramEnabled(mission, mapId?)`,
+  `setDiagramEnabled(missionId, mapId | null, enabled)`; main = `Mission.diagramEnabled`); the legend on/off toggle is per map
+  (`ExtraMap.legendEnabled`, read by `mapLegendEnabled(mission, mapId?)` in `extraMaps.ts`, written by
+  `setLegendEnabled(missionId, mapId | null, enabled)`; main map = `Mission.legendEnabled`). Old saves with the mission
+  legend disabled now show extra maps' legends (no migration, no schemaVersion bump).
 - Footer **Clear** clears only the selected map. Clicking an extra map's page in the booklet opens the editor on it
   (`onEditMap(missionId, mapId?)`, `AppShell.mapModalMapId`). `MapEditor` is keyed by map so each gets a fresh Fabric
   canvas. See `map-editor.md`, `modals.md`.
@@ -109,14 +113,16 @@ blank-labelled map and selects it. A mission with only the main map still shows 
 `MissionPage` renders its normal page(s) (text page, plus the main map's own page if `decideMapOwnPage` says so), then one
 `ExtraMapPage` per extra map. An extra page is a `.mission-page-row` (same `data-mission-id`, plus `data-map-page`,
 `data-map-id`) with a `.map-page-header` ("Mission name - Map label"), the map and its own `TokenLegendBox` (that map's
-tokens/sectors, honouring `mission.legendEnabled`). Its size comes from `solveMissionLayout` with the own-page budget
-(page height - margins - `OWN_PAGE_HEADER_HEIGHT`), no diagram, with the extra map's own `layout` overrides and
+tokens/sectors, honouring the extra's own `legendEnabled`). Its size comes from `solveMissionLayout` with the own-page budget
+(page height - margins - `OWN_PAGE_HEADER_HEIGHT`), with the map's own required-tiles diagram (computed from the extra's tiles like
+`MissionPage`: `diagramCols/Rows` gated on `mapDiagramEnabled`, `inlineRectNative`; placed 'above'/'beside'/'inline'/'free' by the
+solver, dragged via the layout editor with `mapId`), with the extra map's own `layout` overrides and
 `legendPosition` (auto when unset). Extra maps always get their own page. `ExtraMapPage` runs the full layout editor
 (`useMissionLayoutEditor({ mapId: extra.id, ... })`: map resize/move, legend resize/move/unsnap, free legend) and renders
 through the shared `MapLegendBlock`/`FreeLegend`, with its own `useMeasuredLegendAlong` measurement; see
 `legend-layout-editor.md`. The map in flow is now centred like the main map (`marginLeft: layout.mapOffsetX`, auto right
 margin) instead of being left-aligned. The main map's caption follows "Map name captions" above. "Material needed"
-lists every map's tiles (main first); the required-tiles diagram stays main-map-only. Each sheet has the side strip;
+lists every map's tiles (main first); each extra map has its own diagram on its page. Each sheet has the side strip;
 nothing numbers pages, so no counter changed. `contentWidthFor` lives in `missionLayout.ts`. A 2x1 map fills the content
 width and a 1x2 map the page height (the scale is not capped at native size).
 
@@ -135,7 +141,7 @@ WM30 prints a text page + "Map 1" page + "Map 2" page, each with its own legend.
 ## Not done / limits
 
 - Thumbnails (sidebar, generator `MapThumbnail`) and the generator's analysis show the main map only.
-- Blood stains/artwork stay on the mission's first page; extra map pages have none.
+- Blood stains/artwork can be placed on extra map pages too (`BloodStain.page`/`PlacedArtwork.page` = `'extra-<id>'`, see `blood-stains.md`); `removeMap` deletes them with the map.
 - Example campaign: M3 has a second map, "Radio Tower" (see `example-campaign.md`).
 
 Update: the extra map page header is now just the map label (no mission name); the budget is still

@@ -18,8 +18,9 @@ suppresses the synthetic `click` in most modern browsers, but that
 behavior isn't universal, hence the explicit `stopPropagation` too.
 
 `regenerateRandomBloodStains(missionId, stains)` is deliberately
-page-size-agnostic in the store — it just atomically replaces
-`mission.bloodStains` with whatever array it's given. The *caller*
+page-size-agnostic in the store — it atomically replaces the **first-page**
+stains (`page === undefined`) with the array it's given and keeps stains
+placed on other pages (see "Per-page decorations" below). The *caller*
 (`StainsSection` in `DecorationSections.tsx`, acting on `activeMissionId`) computes random positions from the live `.page` element's
 own `getBoundingClientRect()` (via a ref), not a hardcoded pixel-size table
 per `PageSize` — more robust if the page's CSS dimensions/padding ever
@@ -48,3 +49,33 @@ map-editor handler — see `empty-map-placeholder.md`) opt back
 into `pointer-events: auto` explicitly; add the same override for any
 future interactive element placed inside `main`.
 
+
+## Per-page decorations (`page`)
+
+`BloodStain.page` / `PlacedArtwork.page` (optional string) say which booklet
+page of the mission the item is on. `undefined` = the mission's first page, so
+every older save is unchanged (no `schemaVersion` bump). Other keys, built by
+`src/data/decorationPages.ts`: `'text-<k>'` (continuation text page k,
+1-based, as `data-text-page`), `'map'` (the main map's own page),
+`'extra-<ExtraMap.id>'`. **Resolver fallback:** `resolveDecorationPage(page,
+existingKeys)` maps a key whose page does not currently exist (the map is no
+longer on its own page, the text no longer flows to page k, ...) to the first
+page, so items are never lost or invisible; the stored `page` is left as is, so
+the item returns to its page if the layout flips back. `removeMap` deletes the
+stains/artwork of `'extra-<mapId>'`. Randomize only replaces first-page stains.
+
+Rendering and click handling are shared: `PageDecorations.tsx` exports
+`PageDecorations` (renders one page's items after resolving, plus the selection
+handles, which receive the ref of the page the item is ON, and the page's
+`artworkAspects` state) and `usePageDecorationClick(missionId, pageKey)` /
+`usePageDecorationClickFor(missionId)` (places the armed item with that page
+key, else deselects). `MissionPage` uses it for the first page, each
+continuation page (each has its own ref), and the own map page; `ExtraMapPage`
+uses it too (its `<Page>` gets `stain-add-mode`; its map click ignores clicks
+while `addMode` is armed, like `MissionPage`'s).
+
+A free-placed map+legend (`.map-and-legend-free`, z-index 4) is
+`pointer-events: none` with interactive descendants opting back in, because its
+bounding box (e.g. the empty area under a short side legend) used to swallow
+clicks on stains/artwork showing through. Stains truly under the visible
+map/legend stay unclickable by design.

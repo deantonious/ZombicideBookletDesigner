@@ -1,15 +1,13 @@
 import { nonEmptySectors } from '../map/sectorGeometry';
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { createRef, useEffect, useMemo, useRef, type MouseEvent, type RefObject } from 'react';
 import { Page } from './Page';
 import { RichText } from './richText';
 import { SideStrip } from './SideStrip';
 import { TileDiagramView } from './TileDiagramView';
 import { MapDiagramView } from './MapDiagramView';
 import { MapLegendBlock, FreeLegend } from './MapLegendBlock';
-import { BloodStainOverlay } from './BloodStainOverlay';
-import { StainSelectionHandles } from './StainSelectionHandles';
-import { ArtworkOverlay } from './ArtworkOverlay';
-import { ArtworkSelectionHandles } from './ArtworkSelectionHandles';
+import { PageDecorations, usePageDecorationClickFor } from './PageDecorations';
+import { FIRST_PAGE, MAP_PAGE_KEY, existingDecorationPages, textPageKey } from '../../data/decorationPages';
 import {
   getInlineTileDiagramRect,
   getMapEdgeSpans,
@@ -40,7 +38,7 @@ import { useColumnGaps } from './useColumnGaps';
 import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { ExtraMapPage } from './ExtraMapPage';
-import { mapCaptionVisible, missionExtraMaps } from '../../data/extraMaps';
+import { mapCaptionVisible, mapLegendEnabled, missionExtraMaps } from '../../data/extraMaps';
 import { MapCaption, MapCaptionSpacer, mapCaptionClearance } from './MapCaption';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useCampaignSetting } from '../../store/campaignSettingsHooks';
@@ -208,7 +206,6 @@ export function MissionPage({
   // artworks/layout were added after the initial release - see Mission's
   // comment in types.ts - a mission loaded before these fields existed
   // won't have them.
-  const artworks = mission.artworks ?? [];
   const layoutOverrides = mission.layout ?? {};
 
   const columnsRef = useRef<HTMLDivElement>(null);
@@ -238,7 +235,7 @@ export function MissionPage({
   // legendEntryCount (see missionLayout.ts's own `hasLegend`), so zeroing
   // it out here is what lets the map grow into the freed space instead of
   // still leaving a gap for a legend that no longer renders.
-  const effectiveEntryCount = (mission.legendEnabled ?? true) ? entryCount : 0;
+  const effectiveEntryCount = mapLegendEnabled(mission, null) ? entryCount : 0;
   // Same reclaim-the-space pattern as effectiveEntryCount above, for
   // DiagramEnabledToggle - zeroing both dimensions is exactly the "mission
   // has no tiles" path the solver's hasDiagram check already takes, so no
@@ -634,75 +631,25 @@ export function MissionPage({
       mapId: null,
     });
 
-  // Add-mode/selection is shared app-wide (one floating toolbar, not one
-  // per mission page) - see DecorationSections.tsx.
+  // Add-mode/selection is shared app-wide (one sidebar section, not one
+  // per mission page) - see DecorationSections.tsx. Placement/selection per
+  // page lives in PageDecorations.tsx.
   const addMode = useCampaignStore((s) => s.addMode);
-  const setAddMode = useCampaignStore((s) => s.setAddMode);
-  const stainType = useCampaignStore((s) => s.stainType);
-  const artworkSource = useCampaignStore((s) => s.artworkSource);
-  const selectedStain = useCampaignStore((s) => s.selectedStain);
-  const selectedArtwork = useCampaignStore((s) => s.selectedArtwork);
-  const selectStain = useCampaignStore((s) => s.selectStain);
-  const selectArtwork = useCampaignStore((s) => s.selectArtwork);
-  const clearSelection = useCampaignStore((s) => s.clearSelection);
-  const setStainType = useCampaignStore((s) => s.setStainType);
-  const setArtworkSource = useCampaignStore((s) => s.setArtworkSource);
-  const addBloodStain = useCampaignStore((s) => s.addBloodStain);
-  const addArtwork = useCampaignStore((s) => s.addArtwork);
-
-  const [artworkAspects, setArtworkAspects] = useState<Record<string, number>>({});
-
-  // A picker click "arms" addMode (see DecorationSections.tsx) instead of a
-  // persistent toggle - placing one item here disarms it again, so the
-  // next plain page click doesn't drop a second, unwanted item.
-  function handlePageClick(e: MouseEvent<HTMLDivElement>) {
-    if (addMode === 'stain') {
-      const rect = e.currentTarget.getBoundingClientRect();
-      addBloodStain(missionId, {
-        type: stainType,
-        offsetX: Math.round(e.clientX - rect.left),
-        offsetY: Math.round(e.clientY - rect.top),
-      });
-      setAddMode(null);
-      return;
-    }
-    if (addMode === 'artwork') {
-      const rect = e.currentTarget.getBoundingClientRect();
-      addArtwork(missionId, {
-        source: artworkSource,
-        offsetX: Math.round(e.clientX - rect.left),
-        offsetY: Math.round(e.clientY - rect.top),
-      });
-      setAddMode(null);
-      return;
-    }
-    clearSelection();
-  }
-
-  function handleSelectStain(stain: { id: string; type: string }) {
-    selectStain(missionId, stain.id);
-    setStainType(stain.type);
-  }
-
-  function handleSelectArtwork(artwork: { id: string; source: string }) {
-    selectArtwork(missionId, artwork.id);
-    setArtworkSource(artwork.source);
-  }
+  const extraMapIdsKey = extraMaps.map((f) => f.id).join('|');
+  const existingPages = useMemo(
+    () => existingDecorationPages({ textPages, ownPage, extraMapIds: extraMapIdsKey ? extraMapIdsKey.split('|') : [] }),
+    [textPages, ownPage, extraMapIdsKey],
+  );
+  const pageClickFor = usePageDecorationClickFor(missionId);
+  // One ref per page so each page's selection handles measure against it.
+  const textPageRefs = useRef<Record<number, RefObject<HTMLDivElement | null>>>({});
+  const textPageRef = (k: number) => (textPageRefs.current[k] ??= createRef<HTMLDivElement>());
 
   function handleMapClick(e: MouseEvent<HTMLDivElement>) {
     if (addMode) return;
     e.stopPropagation();
     onEditMap(missionId);
   }
-
-  const activeStain =
-    selectedStain?.missionId === missionId
-      ? (mission.bloodStains.find((s) => s.id === selectedStain.stainId) ?? null)
-      : null;
-  const activeArtwork =
-    selectedArtwork?.missionId === missionId
-      ? (artworks.find((a) => a.id === selectedArtwork.artworkId) ?? null)
-      : null;
 
   const mapCaptionNode = hasMapCaption ? <MapCaption label={mainMapLabel} variant={ownPage ? 'page' : 'inline'} /> : undefined;
   // The map itself (plus the 'beside' diagram row); the attached legend is added by MapLegendBlock.
@@ -834,7 +781,7 @@ export function MissionPage({
           size={pageSize}
           className={addMode ? 'stain-add-mode' : undefined}
           ribbonLeft={textPageLeft}
-          onClick={handlePageClick}
+          onClick={pageClickFor(FIRST_PAGE)}
         >
           {/* Hidden copy of the text, laid out at the real column width, that
               useTextFlow measures (classic two-column height + one wrapper per
@@ -873,37 +820,7 @@ export function MissionPage({
 
           {mapOnFirstPage && mapPageExtras}
 
-          {mission.bloodStains.map((stain) => (
-            <BloodStainOverlay
-              key={stain.id}
-              missionId={missionId}
-              stain={stain}
-              selected={activeStain?.id === stain.id}
-              onSelect={() => handleSelectStain(stain)}
-            />
-          ))}
-
-          {activeStain && <StainSelectionHandles missionId={missionId} stain={activeStain} pageRef={pageRef} />}
-
-          {artworks.map((artwork) => (
-            <ArtworkOverlay
-              key={artwork.id}
-              missionId={missionId}
-              artwork={artwork}
-              selected={activeArtwork?.id === artwork.id}
-              onSelect={() => handleSelectArtwork(artwork)}
-              onAspectRatio={(ratio) => setArtworkAspects((prev) => ({ ...prev, [artwork.id]: ratio }))}
-            />
-          ))}
-
-          {activeArtwork && (
-            <ArtworkSelectionHandles
-              missionId={missionId}
-              artwork={activeArtwork}
-              aspectRatio={artworkAspects[activeArtwork.id] ?? 1}
-              pageRef={pageRef}
-            />
-          )}
+          <PageDecorations mission={mission} pageKey={FIRST_PAGE} existingPages={existingPages} pageRef={pageRef} />
 
           {/* Ribbon uses ribbonEdition, NOT edition - `edition` stays reserved
             for the "Material needed: ..." fallback line above, which must
@@ -921,11 +838,11 @@ export function MissionPage({
         return (
           <div className="mission-page-row" data-mission-id={missionId} data-text-page={k} key={`text-page-${k}`}>
             <Page
-              ref={isLast ? lastTextPageRef : undefined}
+              ref={isLast ? lastTextPageRef : textPageRef(k)}
               size={pageSize}
               className={addMode ? 'stain-add-mode' : undefined}
               ribbonLeft={pageLeft}
-              onClick={handlePageClick}
+              onClick={pageClickFor(textPageKey(k))}
             >
               <main>
                 <div className="map-page-header text-cont-header">
@@ -937,6 +854,12 @@ export function MissionPage({
                 {isLast && !ownPage && mapSection}
               </main>
               {isLast && !ownPage && mapPageExtras}
+              <PageDecorations
+                mission={mission}
+                pageKey={textPageKey(k)}
+                existingPages={existingPages}
+                pageRef={isLast ? lastTextPageRef : textPageRef(k)}
+              />
               <SideStrip docType={docType} edition={ribbonEdition} left={pageLeft} pageIndex={firstPageIndex + k} />
             </Page>
           </div>
@@ -949,12 +872,13 @@ export function MissionPage({
             size={pageSize}
             className={addMode ? 'stain-add-mode' : undefined}
             ribbonLeft={mapPageLeft}
-            onClick={handlePageClick}
+            onClick={pageClickFor(MAP_PAGE_KEY)}
           >
             <main>
               {mapSection}
             </main>
             {mapPageExtras}
+            <PageDecorations mission={mission} pageKey={MAP_PAGE_KEY} existingPages={existingPages} pageRef={mapPageRef} />
             <SideStrip docType={docType} edition={ribbonEdition} left={mapPageLeft} pageIndex={firstPageIndex + textPages} />
           </Page>
         </div>

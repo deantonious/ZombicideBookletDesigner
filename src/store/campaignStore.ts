@@ -23,6 +23,7 @@ import { createArtwork, createBloodStain, createCampaign, createCoverPage, creat
 import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from '../data/assetManifest';
 import { nanoid } from 'nanoid';
 import { mapById, missionExtraMaps } from '../data/extraMaps';
+import { extraPageKey } from '../data/decorationPages';
 import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
 import { repairCampaignText } from '../data/textRepair';
 import { migrateRibbonSide } from '../components/booklet/ribbonSide';
@@ -141,6 +142,8 @@ interface CampaignStoreState {
   renameMap: (missionId: string, mapId: string | null, label: string) => void;
   /** Show/hide a map's name caption (null = main map). */
   setMapLabelVisible: (missionId: string, mapId: string | null, visible: boolean) => void;
+  setLegendEnabled: (missionId: string, mapId: string | null, enabled: boolean) => void;
+  setDiagramEnabled: (missionId: string, mapId: string | null, enabled: boolean) => void;
   // Moves an EXTRA map one place earlier (-1) / later (+1) among the extras
   // (the main map always stays first).
   reorderMap: (missionId: string, mapId: string, direction: -1 | 1) => void;
@@ -584,6 +587,16 @@ export const useCampaignStore = create<CampaignStoreState>()(
         const mission = findMission(state.campaign, missionId);
         if (!mission?.extraMaps) return;
         mission.extraMaps = mission.extraMaps.filter((f) => f.id !== mapId);
+        // Stains/artwork placed on that map's page go with it.
+        const pageKey = extraPageKey(mapId);
+        mission.bloodStains = mission.bloodStains.filter((s: BloodStain) => s.page !== pageKey);
+        if (mission.artworks) mission.artworks = mission.artworks.filter((a: PlacedArtwork) => a.page !== pageKey);
+        if (state.selectedStain?.missionId === missionId && !mission.bloodStains.some((s: BloodStain) => s.id === state.selectedStain?.stainId)) {
+          state.selectedStain = null;
+        }
+        if (state.selectedArtwork?.missionId === missionId && !(mission.artworks ?? []).some((a: PlacedArtwork) => a.id === state.selectedArtwork?.artworkId)) {
+          state.selectedArtwork = null;
+        }
         // Back to a single-map mission: drop the (now unused) main label and
         // the empty array so exported JSON stays identical to a pre-extra-maps one.
         if (mission.extraMaps.length === 0) {
@@ -615,6 +628,30 @@ export const useCampaignStore = create<CampaignStoreState>()(
         }
         const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
         if (extra) extra.labelVisible = visible;
+      }),
+
+    setLegendEnabled: (missionId, mapId, enabled) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        if (mapId === null) {
+          mission.legendEnabled = enabled;
+          return;
+        }
+        const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (extra) extra.legendEnabled = enabled;
+      }),
+
+    setDiagramEnabled: (missionId, mapId, enabled) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        if (mapId === null) {
+          mission.diagramEnabled = enabled;
+          return;
+        }
+        const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (extra) extra.diagramEnabled = enabled;
       }),
 
     reorderMap: (missionId, mapId, direction) =>
@@ -686,9 +723,14 @@ export const useCampaignStore = create<CampaignStoreState>()(
       set((state) => {
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
-        mission.bloodStains = stains.map((stain) => ({ id: nanoid(), ...stain }));
+        // Only the first page is randomized; stains on other pages are kept.
+        mission.bloodStains = [
+          ...stains.map((stain) => ({ id: nanoid(), ...stain })),
+          ...mission.bloodStains.filter((s: BloodStain) => s.page !== undefined),
+        ];
         if (state.selectedStain?.missionId === missionId) {
-          state.selectedStain = null;
+          const sel = state.selectedStain.stainId;
+          if (!mission.bloodStains.some((s: BloodStain) => s.id === sel)) state.selectedStain = null;
         }
       }),
 

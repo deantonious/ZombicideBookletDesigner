@@ -26,6 +26,29 @@ export function mapCaptionVisible(
   return extra ? (extra.labelVisible ?? true) : false;
 }
 
+/**
+ * Is the legend of a map shown? `undefined` = shown. `mapId` null/undefined = the main map (`mission.legendEnabled`),
+ * otherwise that extra map's own `legendEnabled`; an unknown id -> true.
+ */
+export function mapLegendEnabled(
+  mission: Pick<Mission, 'extraMaps' | 'legendEnabled'>,
+  mapId?: string | null,
+): boolean {
+  if (mapId == null) return mission.legendEnabled ?? true;
+  const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+  return extra ? (extra.legendEnabled ?? true) : true;
+}
+
+/** Is the required-tiles diagram of a map shown? Same rules as `mapLegendEnabled` (main = `mission.diagramEnabled`). */
+export function mapDiagramEnabled(
+  mission: Pick<Mission, 'extraMaps' | 'diagramEnabled'>,
+  mapId?: string | null,
+): boolean {
+  if (mapId == null) return mission.diagramEnabled ?? true;
+  const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+  return extra ? (extra.diagramEnabled ?? true) : true;
+}
+
 /** The MapState a map id refers to; null/undefined = the main map. Unknown id -> undefined. */
 export function mapById(mission: Mission, mapId?: string | null): MapState | undefined {
   if (mapId == null) return mission.map;

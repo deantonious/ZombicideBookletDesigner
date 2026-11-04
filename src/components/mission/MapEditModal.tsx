@@ -58,16 +58,12 @@ export function MapEditModal({
               <ResetLayoutButton missionId={missionId} mapId={mapId} />
               <AutosizeLegendButton missionId={missionId} mapId={mapId} />
               <div className="input-group reset-layout-group">
-                <LegendEnabledToggle missionId={missionId} />
+                <LegendEnabledToggle missionId={missionId} mapId={mapId} />
               </div>
-              {mapId == null && (
-                <>
-                  <div className="input-group reset-layout-group">
-                    <DiagramEnabledToggle missionId={missionId} />
-                  </div>
-                  <MapOwnPageSelect missionId={missionId} />
-                </>
-              )}
+              <div className="input-group reset-layout-group">
+                <DiagramEnabledToggle missionId={missionId} mapId={mapId} />
+              </div>
+              {mapId == null && <MapOwnPageSelect missionId={missionId} />}
             </div>
           </div>
           {/* Next to Done rather than with the editing actions on the left,

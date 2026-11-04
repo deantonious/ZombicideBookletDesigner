@@ -111,7 +111,7 @@
 }
 
 .gen-number {
-    width: 5em;
+    width: 6em;
 }
 
 .gen-choice {
@@ -696,8 +696,15 @@
     }
 }
 
-.gen-options-grid .gen-choice {
+.gen-options-grid .gen-choice,
+.gen-options-grid .toggle-switch {
     text-align: left;
+}
+
+/* Stacked on/off settings inside a wizard section (one toggle per row) */
+.gen-section > .toggle-switch {
+    display: flex;
+    width: fit-content;
 }
 
 @media (max-width: 640px) {
@@ -739,11 +746,7 @@
     min-width: 10em;
 }
 
-.library-tokens {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-}
+/* .library-tokens is also a .toggle-switch; the toggle supplies the layout */
 
 .library-count {
     font-weight: bold;

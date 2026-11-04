@@ -39,7 +39,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - Page sizes: A4 and the original Zombicide booklet size.
 - Long mission text flows from the left column into the right column, then onto extra pages marked "(continued)". A map that would print too small moves to its own page (Auto / Own page / Same page).
 - A **required-tiles diagram** and a "Material needed" list, grouped by game (or by game and expansion), with a fixed colour per game line.
-- Map, legend and diagram can be dragged and resized on the page; Auto buttons reset to the automatic layout.
+- Map, legend and diagram can be dragged and resized on the page; the Autoadjust Layout button resets to the automatic layout.
 
 ### Map editor
 - **Multi-game tile catalog**: Classic, Modern, Fantasy, Western and SciFi Zombicide, Army of The Dead, plus the Squid Game expansion tiles and tokens.
@@ -47,7 +47,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - Zoom with the mouse wheel or the corner buttons, pan by dragging empty space, and build outward in any direction: the map opens centered and has no fixed edge.
 - **Tokens** such as doors, spawn zones, objectives, survivors, zombies, noise, start and exit. The legend lists the token types you actually placed, with counts.
 - **Sectors**: paint named sector areas (Sector A, B, C...) with the official yellow-and-black dashed border, with their own legend chips.
-- **Multiple maps per mission** (tabs to add, rename, reorder, delete), each with an optional caption and its own page and legend.
+- **Multiple maps per mission** (tabs to add, rename, reorder, delete), each with an optional caption and its own page, legend and required-tiles diagram (each switchable per map).
 - Faded (printed look) or Vivid tile colours.
 - The printed map outline follows the real shape of the placed tiles.
 
@@ -59,7 +59,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 ### Decoration
 - **Blood stains**: click to place, drag to rotate and resize, or **Randomize** a scatter that avoids your text and map.
 - **Item artwork**: 80+ built-in item illustrations plus your own uploads in a campaign-wide library.
-- **Artwork** and **Blood Stains** sections in the sidebar: pick an item or stain, then click a page to place it. Randomize applies to the page you are looking at.
+- **Artwork** and **Blood Stains** sections in the sidebar: pick an item or stain, then click any page of a mission (including extra map pages) to place it. Randomize applies to the first page of the mission you are looking at.
 
 ### Campaigns
 - Any number of missions; drag to reorder in the sidebar.

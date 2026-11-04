@@ -226,8 +226,9 @@ export function MissionLibraryModal({ onClose }: { onClose: () => void }) {
               </option>
             ))}
           </select>
-          <label className="library-tokens">
+          <label className="toggle-switch library-tokens">
             <input type="checkbox" checked={includeTokens} onChange={(e) => setIncludeTokens(e.target.checked)} />
+            <span className="toggle-switch-track" />
             {t('library.tokens')}
           </label>
           <span className="library-count">{t('library.count', { count: filtered.length })}</span>
