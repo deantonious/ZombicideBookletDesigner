@@ -7,6 +7,8 @@ builds a full 3-mission campaign from the same factories the store uses
 (`createMission`/`createObjective`/`createSpecialRule`/`createBloodStain`),
 not a frozen JSON blob — every load gets fresh `nanoid()` ids.
 
+It is also loaded automatically on first launch (no autosave in IndexedDB at all, in `App.tsx`'s boot effect); an autosaved empty campaign (after Reset Campaign) stays empty.
+
 Tile layouts are hand-picked combinations of tile name + rotation verified
 against `tileMetadata.ts` to pair correctly (see `tile-road-connectivity.md`). Three placement
 helpers cover the three kinds of spots a token goes: `roadPoint(gridX,

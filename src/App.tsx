@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useCampaignStore } from './store/campaignStore';
+import { createExampleCampaign } from './data/exampleCampaign';
 import { loadPersistedCampaign, startAutosave } from './store/persistence';
 import { DesktopOnlyScreen } from './components/layout/DesktopOnlyScreen';
 import { useIsPhone, readOverride, writeOverride } from './hooks/useIsPhone';
@@ -17,22 +18,21 @@ function MainApp() {
   const { t } = useTranslation();
   const [ready, setReady] = useState(false);
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
-  const resetCampaign = useCampaignStore((s) => s.resetCampaign);
 
   useEffect(() => {
     let cancelled = false;
     loadPersistedCampaign().then((persisted) => {
       if (cancelled) return;
-      // No autosave: resetCampaign also syncs the settings mirror to the fresh defaults.
-      if (persisted) loadCampaign(persisted);
-      else resetCampaign();
+      // First launch (no autosave at all) shows the example; an autosaved empty
+      // campaign (user reset it) stays empty. loadCampaign syncs the settings mirror.
+      loadCampaign(persisted ?? createExampleCampaign());
       startAutosave();
       setReady(true);
     });
     return () => {
       cancelled = true;
     };
-  }, [loadCampaign, resetCampaign]);
+  }, [loadCampaign]);
 
   if (!ready) return <p>{t('app.loading')}</p>;
 

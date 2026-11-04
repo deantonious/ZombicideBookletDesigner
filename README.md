@@ -61,7 +61,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - Any number of missions; drag to reorder in the sidebar.
 - Settings (grouping, sector grid, tile colours, ribbon side, page numbers) are **saved with the campaign**.
 - **Autosave** to the browser plus **JSON export / import**.
-- **Load Example** loads a finished 3-mission sample campaign.
+- **Load Example** loads a finished 3-mission sample campaign (it also opens automatically the first time you launch the app).
 
 ### Mission Library and Campaign Generator
 - **Mission Library**: browse and search 240+ missions with map previews and add any of them to your campaign.
@@ -84,8 +84,8 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 | Artwork and Stains panels | Campaign Generator, step 1 |
 | ![Generator preview](docs/screenshots/13-generator-preview.png) | ![Generated mission](docs/screenshots/14-generated-mission.png) |
 | Generator preview | A generated mission |
-
-Some screenshots predate the latest sidebar redesign.
+| ![Extra map page](docs/screenshots/17-extra-map-page.png) | ![License and credits](docs/screenshots/16-license-credits.png) |
+| An extra map on its own booklet page | License & Credits dialog |
 
 ## 🚀 Quick start
 

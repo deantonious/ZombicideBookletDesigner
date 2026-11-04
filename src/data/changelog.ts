@@ -10,6 +10,13 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.15.2',
+    date: '2026-11-04',
+    changes: [
+      "The first time you open the app it loads the example campaign, so there is something to look at right away.",
+    ],
+  },
+  {
     version: '1.15.1',
     date: '2026-11-04',
     changes: [
