@@ -635,7 +635,7 @@ export function MissionPage({
     });
 
   // Add-mode/selection is shared app-wide (one floating toolbar, not one
-  // per mission page) - see FloatingToolbars.tsx.
+  // per mission page) - see DecorationSections.tsx.
   const addMode = useCampaignStore((s) => s.addMode);
   const setAddMode = useCampaignStore((s) => s.setAddMode);
   const stainType = useCampaignStore((s) => s.stainType);
@@ -652,7 +652,7 @@ export function MissionPage({
 
   const [artworkAspects, setArtworkAspects] = useState<Record<string, number>>({});
 
-  // A picker click "arms" addMode (see FloatingToolbars) instead of a
+  // A picker click "arms" addMode (see DecorationSections.tsx) instead of a
   // persistent toggle - placing one item here disarms it again, so the
   // next plain page click doesn't drop a second, unwanted item.
   function handlePageClick(e: MouseEvent<HTMLDivElement>) {

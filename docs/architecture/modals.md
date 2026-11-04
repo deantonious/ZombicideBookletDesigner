@@ -60,7 +60,7 @@ and sector with no undo. `ConfirmModal` renders after `MapEditModal` in
 stacks the confirm on top of the open map editor.
 
 
-Note: App Settings is no longer a modal. It is a collapsible sidebar section (`AppSettingsPanel.tsx`); all sidebar sections use `CollapsibleSection.tsx` (state in localStorage `zc-sidebar-collapsed`, App Settings collapsed by default; collapsed bodies stay mounted with `hidden`).
+Note: App Settings is no longer a modal. Its controls (`AppSettingsFields` in `AppSettingsPanel.tsx`) render under "Layout & display" inside the Campaign Settings sidebar section; all sidebar sections use `CollapsibleSection.tsx` (state in localStorage `zc-sidebar-collapsed`; collapsed bodies stay mounted with `hidden`).
 
 ## Sidebar logo and desktop-only screen
 

@@ -50,10 +50,10 @@ interface CampaignStoreState {
   // list, distinct from selectedMissionId (which is the target of an
   // explicit edit action and controls which mission a modal shows). Also
   // the target mission for the floating stain/artwork toolbars' add-mode
-  // and Regenerate actions (see FloatingToolbars.tsx).
+  // and Regenerate actions (see DecorationSections.tsx).
   activeMissionId: string | null;
 
-  // Floating stain/artwork toolbar state (FloatingToolbars.tsx) - ephemeral
+  // Stain/artwork sidebar-section state (DecorationSections.tsx) - ephemeral
   // view state, not persisted, same reasoning as activeMissionId above.
   // Rendered once for the whole app (not per mission page), so this can't
   // live as local component state the way it used to when each mission

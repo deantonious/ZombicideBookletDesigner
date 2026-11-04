@@ -134,7 +134,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
 
   // Del/Backspace (labeled "Supr" on Spanish keyboards - same key, same
   // KeyboardEvent.key value regardless of layout) deletes whatever's
-  // selected on the canvas, mirroring the Delete-key handling FloatingToolbars
+  // selected on the canvas, mirroring the Delete-key handling DecorationSections
   // already has for blood stains/artwork - same INPUT/TEXTAREA/SELECT guard
   // so it doesn't fire while e.g. the Legend Position <select> has focus.
   useEffect(() => {

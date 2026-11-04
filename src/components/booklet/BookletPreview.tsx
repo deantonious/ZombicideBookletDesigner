@@ -4,7 +4,6 @@ import { missionFirstPageIndexes, resolveRibbonSide } from './ribbonSide';
 import { useCampaignStore } from '../../store/campaignStore';
 import { MissionPage } from './MissionPage';
 import { CoverPage } from './CoverPage';
-import { FloatingToolbars } from './FloatingToolbars';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { editionThemeCssVars, getEditionTheme } from '../../data/editionThemes';
 
@@ -73,8 +72,8 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
         // mission page has scrolled into the band) - otherwise
         // activeMissionId is left stuck at whatever it was previously (the
         // first mission, per loadCampaign's initial default), and
-        // FloatingToolbars keeps rendering on top of the cover instead of
-        // hiding like it's supposed to with no mission in view.
+        // the sidebar's Stains section keeps targeting the first mission while
+        // the cover is in view instead of showing "no mission in view".
         setActiveMissionId(current);
       },
       { root: null, rootMargin: '0px 0px -70% 0px', threshold: 0 },
@@ -96,7 +95,6 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
 
   return (
     <div className="booklet-pages" ref={containerRef} style={editionThemeCssVars(editionTheme)}>
-      <FloatingToolbars pageSize={campaign.pageSize} />
       {coverEnabled && <CoverPage campaign={campaign} />}
       {campaign.missions.map((mission) => (
         <MissionPage

@@ -20,7 +20,7 @@ behavior isn't universal, hence the explicit `stopPropagation` too.
 `regenerateRandomBloodStains(missionId, stains)` is deliberately
 page-size-agnostic in the store — it just atomically replaces
 `mission.bloodStains` with whatever array it's given. The *caller*
-(`MissionPage`) computes random positions from the live `.page` element's
+(`StainsSection` in `DecorationSections.tsx`, acting on `activeMissionId`) computes random positions from the live `.page` element's
 own `getBoundingClientRect()` (via a ref), not a hardcoded pixel-size table
 per `PageSize` — more robust if the page's CSS dimensions/padding ever
 change. It also reject-and-resamples (up to 20 attempts) against a second
@@ -28,7 +28,7 @@ ref on `<main>` so random stains land outside the actual mission
 text/map content, not just anywhere on the page.
 
 **Selecting a stain** (click, tracked as `selectedStain` in the store - see
-the floating toolbars doc, `floating-toolbars.md`, for why this moved out of `MissionPage`
+the sidebar-sections doc, `floating-toolbars.md`, for why this moved out of `MissionPage`
 local state) shows `StainSelectionHandles`: a dashed bounding box with a
 drag-to-rotate handle and a drag-to-resize handle, both writing straight to
 the store. There is no separate numeric-offset/rotation/size form anymore —

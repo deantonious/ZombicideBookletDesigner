@@ -58,7 +58,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 ### Decoration
 - **Blood stains**: click to place, drag to rotate and resize, or **Randomize** a scatter that avoids your text and map.
 - **Item artwork**: 80+ built-in item illustrations plus your own uploads in a campaign-wide library.
-- Floating Artwork and Stains panels follow whichever page you are looking at.
+- **Artwork** and **Blood Stains** sections in the sidebar: pick an item or stain, then click a page to place it. Randomize applies to the page you are looking at.
 
 ### Campaigns
 - Any number of missions; drag to reorder in the sidebar.
@@ -72,6 +72,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 
 ### Everything else
 - Available in **English, Spanish and French**.
+- Resizable sidebar: drag its right edge (double-click to reset); the width is remembered.
 - Desktop only: phones get a screen asking you to open the app on a desktop or laptop.
 - In-app changelog (click the version number in the sidebar) and a License & Credits dialog.
 
@@ -109,7 +110,7 @@ Open the address Vite prints (usually http://localhost:5173). To host your own c
 2. **Add a mission.** Click **Add Mission**, then fill in the name, difficulty, survivors and duration. Alternatively use the **Mission Library** to add an existing mission, or the **Campaign Generator** to build a whole campaign (it replaces the current one, so export first).
 3. **Build the map.** Click the mission's map in the preview (or its map button) to open the map editor. Pick a game line, drag tiles onto the canvas, then add tokens and sectors. Use the tabs for extra maps.
 4. **Write the text.** Add objectives and special rules. Type symbols such as `[d6]` or `[spawn]`, or use the symbol bar.
-5. **Decorate.** Use the floating Artwork and Stains panels, then drag the map, legend and diagram into place on the page.
+5. **Decorate.** Use the Artwork and Blood Stains sections in the sidebar, then drag the map, legend and diagram into place on the page.
 6. **Print.** Click **Print** and pick "Save as PDF" in your browser's print dialog. Use **Export JSON** to back up your campaign.
 
 ## 🎲 Inline symbols reference

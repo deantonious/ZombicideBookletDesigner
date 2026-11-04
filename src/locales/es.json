@@ -20,6 +20,7 @@
   "sidebar": {
     "title": "Constructor de Campañas Zombicide",
     "autosaveNotice": "Los cambios se guardan automáticamente en este navegador",
+    "resize": "Arrastra para cambiar el ancho de la barra lateral (doble clic para restablecer)",
     "actionsTitle": "Acciones",
     "footer": "Creado con <3 por deantonious",
     "kofi": "Invítame a un café",
@@ -133,12 +134,14 @@
     "customTitle": "Ilustración personalizada",
     "removeFromLibrary": "Eliminar de la biblioteca"
   },
-  "floatingToolbars": {
+  "decorations": {
     "artwork": "Ilustración",
-    "stains": "Manchas",
+    "stains": "Manchas de sangre",
     "upload": "Subir",
     "delete": "Eliminar",
-    "randomize": "Aleatorizar"
+    "randomize": "Aleatorizar",
+    "appliesTo": "Se aplica a: {name}",
+    "noMission": "Ninguna misión a la vista"
   },
   "bookletPreview": {
     "emptyHint": "Añade una misión desde la barra lateral para empezar a construir tu folleto de campaña."
@@ -174,11 +177,11 @@
     }
   },
   "appSettings": {
-    "title": "Configuración de la Aplicación",
     "materialsGrouping": "Agrupación de Material Necesario",
     "materialsGroupingExpansion": "Por juego y expansión",
     "materialsGroupingGame": "Solo por juego",
-    "sectorGridDivisions": "Cuadrícula de pintura de sectores (celdas por lado de loseta)",
+    "sectorGridDivisions": "Cuadrícula de pintura de sectores de loseta",
+    "sectorGridDivisionsTooltip": "Celdas por lado de loseta",
     "tileColours": "Colores de las losetas",
     "tileColoursFaded": "Desvaído (aspecto impreso)",
     "tileColoursVivid": "Vivo (color restaurado)",

@@ -7,10 +7,11 @@ import { MissionEditModal } from '../mission/MissionEditModal';
 import { MapEditModal } from '../mission/MapEditModal';
 import { BookletPreview } from '../booklet/BookletPreview';
 import { Toolbar } from './Toolbar';
+import { ArtworkSection, StainsSection, useDecorationKeys } from './DecorationSections';
 import { Logo } from './Logo';
+import { SidebarResizer } from './SidebarResizer';
 import { LanguageSelect } from './LanguageSelect';
 import { ChangelogModal } from './ChangelogModal';
-import { AppSettingsPanel } from './AppSettingsPanel';
 import { LicenseModal } from './LicenseModal';
 import { CampaignGeneratorWizard } from '../generator/CampaignGeneratorWizard';
 import { MissionLibraryModal } from '../library/MissionLibraryModal';
@@ -22,6 +23,7 @@ export function AppShell() {
   const { t } = useTranslation();
   const selectedMissionId = useCampaignStore((s) => s.selectedMissionId);
   const selectMission = useCampaignStore((s) => s.selectMission);
+  useDecorationKeys();
   const [modalOpen, setModalOpen] = useState(false);
   const [mapModalOpen, setMapModalOpen] = useState(false);
   // Extra map the map editor opens on (null = main map) - set when an extra
@@ -52,10 +54,11 @@ export function AppShell() {
         <aside className="app-sidebar titled-container">
           <div className="title"><h1 className="visually-hidden-title">{t('sidebar.title')}</h1><Logo title={t('sidebar.title')} /></div>
           <div className="sidebar-body">
-            <AppSettingsPanel />
-            <CoverPageForm />
             <CampaignSettingsForm />
+            <CoverPageForm />
             <MissionList onEditMission={handleEditMission} />
+            <ArtworkSection />
+            <StainsSection />
             <Toolbar onOpenGenerator={() => setGeneratorOpen(true)} onOpenLibrary={() => setLibraryOpen(true)} />
           </div>
           <div className="sidebar-footer">
@@ -90,6 +93,7 @@ export function AppShell() {
             </span>
           </div>
         </aside>
+        <SidebarResizer label={t('sidebar.resize')} />
         <main className="app-main">
           <BookletPreview onEditMap={handleEditMap} />
         </main>

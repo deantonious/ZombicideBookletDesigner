@@ -10,6 +10,17 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.16.0',
+    date: '2026-11-04',
+    changes: [
+      "The Artwork and Blood Stains panels are now collapsible sections in the sidebar (under Missions) instead of floating over the booklet. Pick an item or stain, then click a page to place it; Escape cancels.",
+      "Randomize shows which mission it applies to (the one in view). The booklet area no longer reserves side gutters for the old panels.",
+      "The sidebar width is adjustable: drag its right edge (double-click to reset, or focus it and use the arrow keys). The Artwork and Blood Stains grids now fill the full sidebar width.",
+      "Scrollbars throughout the app are restyled in black and yellow.",
+      "App Settings now live inside Campaign Settings, laid out in compact two-column rows (page size sits next to page numbers), and Campaign Settings moved above the Cover Page.",
+    ],
+  },
+  {
     version: '1.15.2',
     date: '2026-11-04',
     changes: [

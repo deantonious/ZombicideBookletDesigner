@@ -49,7 +49,7 @@ imports without it still load. See `sectors.md`.
   when `ribbonSide` is absent (`resolveRibbonSide`) and `parseCampaignJson`/`loadCampaign` fill `ribbonSide` from it
   (`migrateRibbonSide`, old field left in place, never written again). See `side-strip-ribbon.md`.
 
-- `Campaign.settings?: CampaignSettings` - the App Settings panel values `materialsGrouping` ('game'|'expansion'), `tileColourMode`
+- `Campaign.settings?: CampaignSettings` - the "Layout & display" fields of Campaign Settings (formerly the App Settings panel) - `materialsGrouping` ('game'|'expansion'), `tileColourMode`
   ('faded'|'vivid'), `pageNumbers` (bool), `sectorGridDivisions` (2..10). Optional, NO `schemaVersion` bump; exported JSON includes it.
   The campaign is the source of truth (`useCampaignSetting(key)` in `campaignSettingsHooks.ts`, edits via `updateCampaignSettings`).
   `normalizeCampaignSettings` (`data/campaignSettings.ts`) is the single validator (bad enum/non-boolean -> fallback, grid clamped),

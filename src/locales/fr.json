@@ -20,6 +20,7 @@
   "sidebar": {
     "title": "Créateur de Campagnes Zombicide",
     "autosaveNotice": "Les modifications sont enregistrées automatiquement dans ce navigateur",
+    "resize": "Faites glisser pour redimensionner la barre latérale (double-clic pour réinitialiser)",
     "actionsTitle": "Actions",
     "footer": "Créé avec <3 par deantonious",
     "kofi": "Offrez-moi un café",
@@ -133,12 +134,14 @@
     "customTitle": "Illustration personnalisée",
     "removeFromLibrary": "Retirer de la bibliothèque"
   },
-  "floatingToolbars": {
+  "decorations": {
     "artwork": "Illustration",
-    "stains": "Taches",
+    "stains": "Taches de sang",
     "upload": "Téléverser",
     "delete": "Supprimer",
-    "randomize": "Aléatoire"
+    "randomize": "Aléatoire",
+    "appliesTo": "S'applique à : {name}",
+    "noMission": "Aucune mission en vue"
   },
   "bookletPreview": {
     "emptyHint": "Ajoutez une mission depuis la barre latérale pour commencer à créer votre livret de campagne."
@@ -174,11 +177,11 @@
     }
   },
   "appSettings": {
-    "title": "Paramètres de l'application",
     "materialsGrouping": "Regroupement du matériel nécessaire",
     "materialsGroupingExpansion": "Par jeu et extension",
     "materialsGroupingGame": "Par jeu uniquement",
-    "sectorGridDivisions": "Grille de peinture des secteurs (cases par côté de tuile)",
+    "sectorGridDivisions": "Grille de peinture des secteurs des tuiles",
+    "sectorGridDivisionsTooltip": "Cases par côté de tuile",
     "tileColours": "Couleurs des tuiles",
     "tileColoursFaded": "Délavé (aspect imprimé)",
     "tileColoursVivid": "Vif (couleurs restaurées)",

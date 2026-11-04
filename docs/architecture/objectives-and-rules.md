@@ -79,7 +79,7 @@ objectives.
 `sidebar.css` also forces `[hidden]` collapsible bodies to `display: none
 !important`: the two-column `display: grid` packing rules use `:has(#id)`
 selectors whose ID specificity beat the plain `div[hidden]` rule, which made the
-App Settings / Campaign Settings sections impossible to collapse.
+Campaign Settings section impossible to collapse.
 
 ## Rule-title punctuation
 

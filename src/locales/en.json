@@ -20,6 +20,7 @@
   "sidebar": {
     "title": "Zombicide Campaign Builder",
     "autosaveNotice": "Changes are autosaved in this browser",
+    "resize": "Drag to resize the sidebar (double-click to reset)",
     "actionsTitle": "Actions",
     "footer": "Created with <3 by deantonious",
     "kofi": "Buy me a coffee",
@@ -133,12 +134,14 @@
     "customTitle": "Custom artwork",
     "removeFromLibrary": "Remove from library"
   },
-  "floatingToolbars": {
+  "decorations": {
     "artwork": "Artwork",
-    "stains": "Stains",
+    "stains": "Blood Stains",
     "upload": "Upload",
     "delete": "Delete",
-    "randomize": "Randomize"
+    "randomize": "Randomize",
+    "appliesTo": "Applies to: {name}",
+    "noMission": "No mission in view"
   },
   "bookletPreview": {
     "emptyHint": "Add a mission from the sidebar to start building your campaign booklet."
@@ -174,11 +177,11 @@
     }
   },
   "appSettings": {
-    "title": "App Settings",
     "materialsGrouping": "Material Needed Grouping",
     "materialsGroupingExpansion": "By game and expansion",
     "materialsGroupingGame": "By game only",
-    "sectorGridDivisions": "Sector paint grid (cells per tile side)",
+    "sectorGridDivisions": "Tile Sector Paint Grid",
+    "sectorGridDivisionsTooltip": "Cells per tile side",
     "tileColours": "Tile colours",
     "tileColoursFaded": "Faded (printed look)",
     "tileColoursVivid": "Vivid (restored colour)",

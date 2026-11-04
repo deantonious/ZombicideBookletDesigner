@@ -2,11 +2,11 @@ import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import type { MaterialsGroupingMode, TileColourMode } from '../../data/types';
 import { useCampaignStore } from '../../store/campaignStore';
 import { RIBBON_SIDES, resolveRibbonSide } from '../booklet/ribbonSide';
-import type { RibbonSide } from '../../data/types';
+import type { PageSize, RibbonSide } from '../../data/types';
 import { useTranslation } from '../../i18n/LocaleContext';
-import { CollapsibleSection } from './CollapsibleSection';
 
-export function AppSettingsPanel() {
+/** Layout & display controls, rendered inside the Campaign Settings section. */
+export function AppSettingsFields() {
   const { t } = useTranslation();
   // All App Settings are campaign fields (Campaign.settings).
   const materialsGrouping = useCampaignSetting('materialsGrouping');
@@ -29,7 +29,7 @@ export function AppSettingsPanel() {
   };
 
   return (
-    <CollapsibleSection id="appSettings" title={t('appSettings.title')}>
+    <>
       <div className="input-group">
         <label htmlFor="app-settings-materials-grouping">{t('appSettings.materialsGrouping')}</label>
         <select
@@ -42,8 +42,11 @@ export function AppSettingsPanel() {
         </select>
       </div>
       <div className="input-group">
-        <label htmlFor="app-settings-sector-divisions">{t('appSettings.sectorGridDivisions')}</label>
+        <label htmlFor="app-settings-sector-divisions" title={t('appSettings.sectorGridDivisionsTooltip')}>
+          {t('appSettings.sectorGridDivisions')}
+        </label>
         <select
+          title={t('appSettings.sectorGridDivisionsTooltip')}
           id="app-settings-sector-divisions"
           value={sectorGridDivisions}
           onChange={(e) => setSectorGridDivisions(Number(e.target.value))}
@@ -82,8 +85,25 @@ export function AppSettingsPanel() {
           ))}
         </select>
       </div>
-      <div className="input-group">
-        <label className="toggle-switch" htmlFor="app-settings-page-numbers">
+      <div className="input-group stacked-toggle">
+        <label htmlFor="app-settings-page-size">{t('campaign.pageSize')}</label>
+        <label className="toggle-switch page-size-toggle">
+          <span className={campaign.pageSize === 'A4' ? 'toggle-option active' : 'toggle-option'}>A4</span>
+          <input
+            id="app-settings-page-size"
+            type="checkbox"
+            checked={campaign.pageSize === 'Zombicide'}
+            onChange={(e) => updateCampaignMeta({ pageSize: (e.target.checked ? 'Zombicide' : 'A4') as PageSize })}
+          />
+          <span className="toggle-switch-track" />
+          <span className={campaign.pageSize === 'Zombicide' ? 'toggle-option active' : 'toggle-option'}>
+            Zombicide
+          </span>
+        </label>
+      </div>
+      <div className="input-group stacked-toggle">
+        <label htmlFor="app-settings-page-numbers">{t('appSettings.pageNumbers')}</label>
+        <label className="toggle-switch">
           <input
             id="app-settings-page-numbers"
             type="checkbox"
@@ -92,9 +112,8 @@ export function AppSettingsPanel() {
             onChange={(e) => setPageNumbers(e.target.checked)}
           />
           <span className="toggle-switch-track" />
-          <span>{t('appSettings.pageNumbers')}</span>
         </label>
       </div>
-    </CollapsibleSection>
+    </>
   );
 }

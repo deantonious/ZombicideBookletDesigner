@@ -79,13 +79,16 @@ textarea::placeholder {
 }
 
 .app-shell {
+    position: relative;
     display: flex;
     height: 100vh;
     box-sizing: border-box;
 }
 
 .app-sidebar {
-    width: 440px;
+    /* --sidebar-width is set on <html> by SidebarResizer (default 440px);
+       the clamp keeps it sane when the window shrinks. */
+    width: clamp(320px, var(--sidebar-width, 440px), max(320px, min(720px, 50vw)));
     flex-shrink: 0;
     border-right: 3px solid #000;
     overflow-y: auto;
@@ -154,22 +157,10 @@ textarea::placeholder {
     overflow-y: auto;
     box-sizing: border-box;
     background: #ececec;
-    /* Horizontal padding reserves room for the floating Artwork/Stains
-       toolbars, which sit in the gutter to the left of the centered page
-       (see .floating-toolbars-left) - without it, on any viewport not wide
-       enough to leave the toolbars' full width clear on each side of the
-       page, they'd get clipped by this element's overflow (setting
-       overflow-y also forces overflow-x to auto per spec, and content
-       extending past a scrollport's start edge at scrollLeft 0 is
-       unreachable - there's no negative scroll in LTR). Padding keeps that
-       space inside the normal scrollable flow instead, so a too-narrow
-       window scrolls to reveal the toolbars rather than permanently hiding
-       part of them. Needs to clear the wider panel (artwork, currently
-       --artwork-toolbar-width in .floating-toolbars-left, ~304px) plus its
-       24px margin-right, with a little slack - recheck this if that width
-       ever changes (e.g. another column added). Zeroed out for print
+    /* (Used to reserve a 350px gutter each side for the floating Artwork/
+       Stains panels; those now live in the sidebar.) Zeroed out for print
        (print.css). */
-    padding: 2em 350px;
+    padding: 2em;
 }
 
 .sidebar-actions {
@@ -360,7 +351,7 @@ textarea::placeholder {
 }
 
 /* Generic two-state pill switch, used for sidebar form toggles (page size,
-   include-cover-page) - a bigger sibling of FloatingToolbars' `.mode-switch`
+   include-cover-page) - a bigger sibling of the old floating toolbar's `.mode-switch`
    which is deliberately compact for the toolbar instead. */
 .toggle-switch {
     display: inline-flex;
@@ -1091,7 +1082,7 @@ textarea::placeholder {
 }
 
 /* Every row now only ever contains .page - the floating toolbars below are
-   no longer a sibling inside it (see FloatingToolbars.tsx), so this is just
+   no longer a sibling inside it (they moved to the sidebar), so this is just
    plain centering. */
 .mission-page-row {
     width: fit-content;
@@ -1102,152 +1093,18 @@ textarea::placeholder {
     margin: 0;
 }
 
-/* Floating Blood Stains / Artwork toolbars (FloatingToolbars.tsx) -
-   rendered once for the whole booklet, not per mission page, and always
-   targeting whichever mission is currently scrolled into view.
-   `position: sticky` keeps the anchor in view while scrolling without any
-   JS scroll listener; sizing/centering it exactly like a .page of the
-   current page size (width + margin:0 auto) means its horizontal position
-   always lines up with the actual pages, so the default (undragged) stack
-   of boxes - absolutely positioned just outside the anchor's left edge -
-   floats in the right place regardless of which mission is active or how
-   tall its page content is. Once a panel has been dragged (see
-   FloatingToolbars' useDraggablePanel hook), it switches to `position:
-   fixed` with an explicit left/top and escapes this flow entirely - see
-   `.stain-toolbar.dragging` below. */
-.floating-toolbars-anchor {
-    position: sticky;
-    top: 100px;
-    height: 0;
-    margin: 0 auto;
-    /* position: sticky always establishes its own stacking context, so
-       without an explicit z-index here, the inner `.dragging` panel's own
-       z-index only wins against elements *inside* this same context - it
-       can't out-stack a `.page` (position: relative, z-index: auto) that
-       simply comes later in the DOM, which is what let a dragged panel
-       render invisibly behind whichever page it was dropped onto. */
-    z-index: 10;
-}
-
-.floating-toolbars-anchor[data-page-size="A4"] {
-    width: 21cm;
-}
-
-.floating-toolbars-anchor[data-page-size="Zombicide"] {
-    width: 23.09cm;
-}
-
-/* Not a flex column anymore - see .stain-toolbar's `position: absolute`
-   below. Each panel's *default* top is computed in FloatingToolbars.tsx
-   (measured off the artwork panel's actual rendered height via
-   ResizeObserver) and applied as an inline style, instead of letting a flex
-   column auto-stack them. A flex column here would mean dragging the
-   artwork panel to `position: fixed` (see `.dragging` below) removes it
-   from the flex flow entirely, collapsing the gap it left behind and
-   yanking the stains panel up to fill it - the two panels' positions must
-   stay independent of each other's drag state. This wrapper still needs an
-   explicit width since its children are now individually absolutely
-   positioned (and so no longer contribute to an auto-sized parent) - sized
-   to the wider of the two panels (artwork, ~304px) so `right: 100%` still
-   pins the same visual gutter position as before. */
-.floating-toolbars-left {
-    position: absolute;
-    top: 0;
-    right: 100%;
-    margin-right: 24px;
-    /* Shared with .artwork-toolbar below via this custom property so the
-       two widths can't drift apart - this wrapper's own width has to match
-       the wider panel (artwork) for `right: 100%` to pin the same gutter
-       position its children actually occupy. The trailing +24px isn't part
-       of the column math - it's clearance for .artwork-picker-grid's own
-       vertical scrollbar (always present, see its comment), which is
-       "classic" (space-reserving, not overlay) on Windows Chrome/Edge and
-       otherwise eats straight into the row width flex-wrap uses to decide
-       when to wrap, silently dropping 3 columns to 2. Windows scrollbars
-       are typically ~17px, so this is deliberately a few px past that
-       rather than cutting it exactly to the edge. */
-    --artwork-toolbar-width: calc(3 * 84px + 2 * 4px + 1.5em + 2px + 24px);
-    width: var(--artwork-toolbar-width);
-}
-
-.stain-toolbar {
-    position: absolute;
-    left: 0;
-    /* Without this, `width` below sets only the content box and the
-       panel's own padding/border add ~20px on top of it - which silently
-       ate into .floating-toolbars-left's margin-right gap (the panel's
-       true rendered right edge landed well past where `width` implied). */
-    box-sizing: border-box;
+/* Sidebar Artwork / Blood Stains sections (DecorationSections.tsx). */
+.decoration-section {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
     gap: 0.5em;
-    padding: 0.75em;
-    background: #fff;
-    border: 1px solid #000;
-    height: fit-content;
+    margin: 0 10px;
 }
 
-/* Each panel's width is sized to its own grid content - snug against
-   exactly the target column count for its own thumbnail size and gap, not
-   shared between the two panels, since the artwork (84px) and stain (30px)
-   thumbnails are different sizes and a one-size-fits-all width left one of
-   them with wasted trailing space. Expressed as calc() off the grid math
-   (n * item + (n-1) * gap, plus this box's own padding/border since it's
-   border-box - see .stain-toolbar above) rather than a hand-measured
-   pixel constant, so it stays exact if the item size, gap, or padding ever
-   change instead of silently drifting back out of sync with the grid. */
-.artwork-toolbar {
-    /* 3 columns @ 84px + 4px gaps, capped to 4 visible rows with the rest
-       scrollable (see .artwork-picker-grid's max-height) - the library grew
-       too long for 5 columns of small swatches to stay legible. See
-       --artwork-toolbar-width above. */
-    width: var(--artwork-toolbar-width);
-    top: 0;
-}
-
-.stains-toolbar {
-    /* 6 columns @ 30px + 4px gaps */
-    width: calc(6 * 30px + 5 * 4px + 1.5em + 2px);
-}
-
-/* Applied once a panel has been dragged at least once - takes it out of
-   the anchored flex stack and pins it wherever the user dropped it,
-   relative to the viewport (so it keeps floating in place while
-   `.app-main` scrolls, same as the undragged sticky position did). */
-.stain-toolbar.dragging {
-    position: fixed;
-    z-index: 20;
-}
-
-.stain-toolbar-label {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4em;
-    font-weight: bold;
+.decoration-target {
+    margin: 0;
     font-size: 9pt;
-    text-transform: uppercase;
-    cursor: grab;
-}
-
-.stain-toolbar-label:active {
-    cursor: grabbing;
-}
-
-/* Small six-dot grip glyph indicating the label bar is a drag handle - a
-   tiled radial-gradient rather than a Unicode glyph so it renders
-   identically regardless of whether the current font ships a grip-like
-   character. */
-.drag-handle-icon {
-    display: inline-block;
-    width: 8px;
-    height: 12px;
-    flex-shrink: 0;
-    background-image: radial-gradient(circle, currentColor 1px, transparent 1.3px);
-    background-size: 4px 4px;
-    background-repeat: repeat;
-    opacity: 0.6;
+    color: #555;
 }
 
 .toolbar-actions-row {
@@ -1477,14 +1334,15 @@ textarea::placeholder {
 }
 
 .stain-type-picker {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
     gap: 4px;
 }
 
 .stain-type-option {
-    width: 30px;
-    height: 30px;
+    width: 100%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
     padding: 0;
     display: flex;
     align-items: center;
@@ -1516,13 +1374,14 @@ textarea::placeholder {
 }
 
 .artwork-picker-grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
     gap: 4px;
-    /* Capped to 4 rows @ 84px + 4px gaps, with the rest reachable by
+    /* Capped to ~4 rows (300px), with the rest reachable by
        scrolling - the Armory pack pushed the library past 80 entries, far
        too many to lay out unbounded (see artwork-items.md). */
-    max-height: calc(4 * 84px + 3 * 4px);
+    max-height: 300px;
+    padding: 6px 6px 0 0;
     overflow-y: auto;
 }
 
@@ -1531,8 +1390,9 @@ textarea::placeholder {
 }
 
 .artwork-picker-option {
-    width: 84px;
-    height: 84px;
+    width: 100%;
+    aspect-ratio: 1;
+    box-sizing: border-box;
     padding: 3px;
     display: flex;
     align-items: center;
@@ -1983,3 +1843,80 @@ textarea::placeholder {
     pointer-events: none;
     vertical-align: middle;
 }
+
+/* Sidebar resize handle (SidebarResizer.tsx) - a sibling of the sidebar in
+   .app-shell so it doesn't scroll with the sidebar's content. */
+.sidebar-resizer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(clamp(320px, var(--sidebar-width, 440px), max(320px, min(720px, 50vw))) - 1px);
+    width: 6px;
+    z-index: 5;
+    cursor: col-resize;
+    touch-action: none;
+    background: transparent;
+    transition: background 0.1s;
+}
+
+.sidebar-resizer:hover,
+.sidebar-resizer:focus-visible,
+.sidebar-resizer.dragging {
+    background: #fecc00;
+    outline: none;
+}
+
+body.sidebar-resizing {
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: col-resize;
+}
+
+@media print {
+    .sidebar-resizer {
+        display: none !important;
+    }
+}
+
+/* Scrollbars - black/yellow to match the UI. Screen only; print has none. */
+@media screen {
+    /* Standard properties for Firefox only: Chromium 121+ ignores the
+       ::-webkit-scrollbar rules below whenever these are set. */
+    @supports not selector(::-webkit-scrollbar) {
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #fecc00 #e4e4e4;
+        }
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #e4e4e4;
+        border-left: 1px solid #bbb;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #fecc00;
+        border: 2px solid #000;
+        border-radius: 0;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ffe066;
+    }
+
+    ::-webkit-scrollbar-corner {
+        background: #e4e4e4;
+    }
+
+    /* Black surfaces (full-screen overlays on black) */
+    .desktop-only-screen::-webkit-scrollbar-track {
+        background: #000;
+        border-left-color: #333;
+    }
+}
+

@@ -50,7 +50,7 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/print.md`](docs/architecture/print.md) | the `window.print()` flow, print CSS, `BookletPreview`/`MissionPage` as shared render path |
 | [`docs/architecture/side-strip-ribbon.md`](docs/architecture/side-strip-ribbon.md) | `SideStrip.tsx`, `Campaign.ribbonEdition` |
 | [`docs/architecture/booklet-page-layout.md`](docs/architecture/booklet-page-layout.md) | `.mission-page-row` page centering |
-| [`docs/architecture/floating-toolbars.md`](docs/architecture/floating-toolbars.md) | `FloatingToolbars.tsx`, implicit add-mode arming, panel dragging |
+| [`docs/architecture/floating-toolbars.md`](docs/architecture/floating-toolbars.md) | `DecorationSections.tsx` (sidebar Artwork / Blood Stains sections), implicit add-mode arming, Escape/Delete keys |
 | [`docs/architecture/blood-stains.md`](docs/architecture/blood-stains.md) | `BloodStainOverlay`, `StainSelectionHandles`, the `<main>` `pointer-events` gotcha |
 | [`docs/architecture/artwork-items.md`](docs/architecture/artwork-items.md) | `ArtworkOverlay`, `ArtworkSelectionHandles`, `ArtworkPicker`, `Campaign.customArtworks` |
 | [`docs/architecture/testing-approach.md`](docs/architecture/testing-approach.md) | writing/running tests, the disposable-Playwright-script workflow |

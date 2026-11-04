@@ -469,12 +469,34 @@
     min-width: 0;
 }
 
+/* Half-width cells: one-line ellipsized labels keep controls aligned across a row */
+.app-sidebar .collapsible-section > div:has(#campaign-doc-type) > .input-group > label:not(.toggle-switch) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.app-sidebar .collapsible-section > div:has(#campaign-doc-type) > .input-group select {
+    min-width: 0;
+    width: 100%;
+    text-overflow: ellipsis;
+}
+
+.app-sidebar .input-group.stacked-toggle:has(> .toggle-switch) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+.app-sidebar .input-group.stacked-toggle > .toggle-switch {
+    align-self: flex-start;
+    min-height: var(--sb-field-h);
+    align-items: center;
+}
+
 .app-sidebar .input-group:has(#campaign-title),
-.app-sidebar .input-group:has(#campaign-edition),
-.app-sidebar .input-group:has(.page-size-toggle),
-.app-sidebar .input-group:has(#app-settings-materials-grouping),
-.app-sidebar .input-group:has(#app-settings-sector-divisions),
-.app-sidebar .input-group:has(#app-settings-page-numbers) {
+.app-sidebar .input-group:has(#campaign-edition) {
     grid-column: 1 / -1;
 }
 

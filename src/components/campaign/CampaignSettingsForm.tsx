@@ -2,7 +2,7 @@ import { CollapsibleSection } from '../layout/CollapsibleSection';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { EDITION_THEMES, getEditionTheme } from '../../data/editionThemes';
-import type { PageSize } from '../../data/types';
+import { AppSettingsFields } from '../layout/AppSettingsPanel';
 
 export function CampaignSettingsForm() {
   const { t } = useTranslation();
@@ -60,21 +60,7 @@ export function CampaignSettingsForm() {
         />
       </div>
 
-      <div className="input-group">
-        <label>{t('campaign.pageSize')}</label>
-        <label className="toggle-switch page-size-toggle">
-          <span className={campaign.pageSize === 'A4' ? 'toggle-option active' : 'toggle-option'}>A4</span>
-          <input
-            type="checkbox"
-            checked={campaign.pageSize === 'Zombicide'}
-            onChange={(e) => updateCampaignMeta({ pageSize: (e.target.checked ? 'Zombicide' : 'A4') as PageSize })}
-          />
-          <span className="toggle-switch-track" />
-          <span className={campaign.pageSize === 'Zombicide' ? 'toggle-option active' : 'toggle-option'}>
-            Zombicide
-          </span>
-        </label>
-      </div>
+      <AppSettingsFields />
     </CollapsibleSection>
   );
 }

@@ -19,14 +19,14 @@ that first `onLoad` fires.
 The store has a single `addMode: 'stain' | 'artwork' | null` (not two
 independent booleans) so turning one add mode on always turns the other
 off. `selectStain`/`selectArtwork` each clear the other's selection, so
-`FloatingToolbars`'s single shared Delete-key effect only ever has one
+`DecorationSections.tsx`'s single shared Delete-key effect (`useDecorationKeys`) only ever has one
 candidate to act on regardless of which page it came from.
 
 **Custom-uploaded artwork is a campaign-wide library, not per-mission or
 per-toolbar-instance.** `Campaign.customArtworks: CustomArtwork[]` (added
 after the initial release - same undefined-at-runtime caveat as
 `docType`/`coverPage`) holds `{ id, source }` entries, managed via the
-store's `addCustomArtwork`/`removeCustomArtwork`. `ArtworkPicker` renders
+store's `addCustomArtwork`/`removeCustomArtwork`. `ArtworkPicker` (now inside the sidebar's Artwork section, full-width auto-fill grid, capped to 300px then scrolls) renders
 these alongside the built-in `public/images/items` thumbnails
 (`ITEM_NAMES`/`itemImageUrl` in `assetManifest.ts`), each with its own
 small remove ("×") button - removing one only deletes it from the library,
@@ -34,7 +34,7 @@ it doesn't touch any `PlacedArtwork` instance already placed on a page
 using that image (those keep their own `source` data URL independently).
 Uploading (`readFileAsDataUrl` in `src/utils/`, shared with `CoverPageForm` -
 no backend) adds a new library entry and routes it through the same
-`handleArtworkSourceChange` a picker click uses (arms `addMode`, or retypes
+`handleArtworkSourceChange` (in `ArtworkSection`) a picker click uses (arms `addMode`, or retypes
 the selected artwork if one's selected - see the Add-mode note in `floating-toolbars.md`), so
 an upload behaves exactly like clicking its own thumbnail immediately
 after it appears.

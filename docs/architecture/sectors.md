@@ -9,7 +9,7 @@ sector).
 
 **Stored as world-px rects, not grid indices.** `MapSector.rects` is a
 normalized union of `{x,y,w,h}` in the same unzoomed world space as
-`PlacedToken.x/y`. The App Settings brush resolution (`sectorGridDivisions`,
+`PlacedToken.x/y`. The Campaign Settings (Layout & display) brush resolution (`sectorGridDivisions`,
 2-10, default 5) therefore only changes the *brush*; existing sectors never
 get reinterpreted. Sectors live in world space like tokens: moving a tile
 later does not move a sector. `MapState.sectors` is optional (always read as

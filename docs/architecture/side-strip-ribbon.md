@@ -94,8 +94,8 @@ Two things this same field now drives, both documented in
 
 ## Ribbon side (`Campaign.ribbonSide`)
 
-`Campaign.ribbonSide?: 'alternate' | 'right' | 'left'` (types.ts `RibbonSide`). Edited in the **App Settings sidebar section**
-(`AppSettingsPanel.tsx`, select "Side ribbon position", id `app-settings-ribbon-side`, en/es/fr `appSettings.ribbonSide*`),
+`Campaign.ribbonSide?: 'alternate' | 'right' | 'left'` (types.ts `RibbonSide`). Edited under **Campaign Settings > Layout & display**
+(`AppSettingsPanel.tsx` `AppSettingsFields`, select "Side ribbon position", id `app-settings-ribbon-side`, en/es/fr `appSettings.ribbonSide*`),
 not the sidebar form: the select reads/writes the CURRENT campaign through `updateCampaignMeta({ ribbonSide })`, so it is
 exported with the campaign (unlike the other app settings, which are global and not campaign data).
 

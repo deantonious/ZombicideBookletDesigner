@@ -2,7 +2,7 @@ import { useCallback, useId, useState, type ReactNode } from 'react';
 
 const STORAGE_KEY = 'zc-sidebar-collapsed';
 // Sections that start collapsed until the user opens them.
-const DEFAULT_COLLAPSED: Record<string, boolean> = { appSettings: true };
+const DEFAULT_COLLAPSED: Record<string, boolean> = {};
 
 function readState(): Record<string, boolean> {
   try {
