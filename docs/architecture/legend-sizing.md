@@ -715,9 +715,13 @@ theme top/bottom margins - header.
   page 2 also `data-map-page`.
 
 - **Header on the map page**: the map-only page has NO mission title. `.map-page-header` is only a 28px map-label caption
-  (`OWN_PAGE_HEADER_HEIGHT`), rendered only when the mission has several maps; a single map on its own page has no header
+  (`OWN_PAGE_HEADER_HEIGHT`), rendered only when the map's name is visible (`mapCaptionVisible`: auto = several maps, or the explicit
+  `mapLabelVisible`/`labelVisible` flag, see `extra-maps.md`); a hidden name leaves no header
   and the solver budget reclaims the 28px (`ownPageHeaderHeight(hasCaption)` = 0 / 28; `decideMapOwnPage`'s last
-  parameter `hasCaption`, passed as `extraMaps.length > 0` by `MissionPage`). On a flipped (left-ribbon) page the map page
+  parameter `hasCaption`, passed as `mapCaptionVisible(mission)` by `MissionPage`). When the map shares the page with the
+  text, the caption is the in-flow `.map-caption-inline` line (`INLINE_CAPTION_HEIGHT` = 18px) and that height is
+  subtracted from `availableHeight` in `MissionPage` (layout input and the flow plan's `mapWantsOwnPage`) so map/legend/
+  diagram never overlap it. On a flipped (left-ribbon) page the map page
   uses mirrored `pageMargins` (`ribbonSide.ts`).
 
 **Text that needs several pages.** When the mission text itself overflows a page it is flowed over continuation pages and the map

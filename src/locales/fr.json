@@ -12,6 +12,11 @@
     "reset": "Réinitialiser",
     "reorder": "Glisser pour réordonner"
   },
+  "desktopOnly": {
+    "heading": "Veuillez utiliser un ordinateur",
+    "message": "Le Créateur de campagne nécessite un écran plus grand pour concevoir des cartes et imprimer des livrets. Ouvrez-le dans le navigateur d'un ordinateur de bureau ou portable.",
+    "continue": "Continuer quand même"
+  },
   "sidebar": {
     "title": "Créateur de Campagnes Zombicide",
     "autosaveNotice": "Les modifications sont enregistrées automatiquement dans ce navigateur",
@@ -140,13 +145,30 @@
     "title": "Journal des modifications"
   },
   "license": {
-    "button": "Licence",
-    "title": "Licence et avertissement",
+    "button": "Licence et crédits",
+    "title": "Licence et crédits",
     "intro": "Cet outil est gratuit, à but non lucratif, et créé par des fans pour les joueurs de Zombicide.",
     "purpose": "Il existe uniquement pour aider les joueurs à concevoir, imprimer et partager leurs propres campagnes et missions Zombicide avec la communauté. Rien n'est vendu ici, et aucun profit n'en est tiré.",
     "rights": "Toutes les illustrations, tuiles, jetons et marques déposées de Zombicide appartiennent à leurs ayants droit d'origine (CMON / Guillotine Games et les illustrateurs respectifs). L'auteur de cet outil ne possède ni ne revendique aucun droit sur ce matériel — il n'est utilisé ici que pour permettre aux propriétaires de Zombicide de mettre en page et d'imprimer des documents pour leur usage personnel et non commercial.",
     "affiliation": "Ce projet est non officiel et créé par des fans. Il n'est affilié à, approuvé par, ni sponsorisé par CMON, Guillotine Games, ou tout autre ayant droit de Zombicide.",
-    "removal": "Si un ayant droit souhaite le retrait d'un contenu, merci de nous contacter — il sera retiré rapidement."
+    "removal": "Si un ayant droit souhaite le retrait d'un contenu, merci de nous contacter — il sera retiré rapidement.",
+    "credits": {
+      "title": "Crédits",
+      "intro": "Chaque mission de la Bibliothèque de missions et du Générateur de campagne a été conçue par d'autres personnes. Merci à toutes.",
+      "designers": "Concepteurs :",
+      "wm": "Missions hebdomadaires officielles",
+      "wmNote": "Publiées par CMON / Guillotine Games (Zombicide 2e édition). Les missions sans concepteur nommé ci-dessous sont attribuées à l'éditeur.",
+      "kvm": "Missions de fans de KristovM",
+      "kvmNote": "Missions de fans de KristovM, partagées avec la communauté.",
+      "kvmgn": "KristovM Gaming Nights",
+      "kvmgnNote": "Arcs de missions pour soirées de jeu par KristovM.",
+      "dd": "Missions DD de KristovM",
+      "ddNote": "Missions de fans de KristovM.",
+      "udo": "Hall of Fame d'Udo (adaptées)",
+      "udoNote": "Cartes et idées du Hall of Fame du Zombicide Mission Generator d'Udo's 3D World ; le texte des missions a été réécrit pour cet outil.",
+      "classic": "Missions de fans classiques (1re édition)",
+      "classicNote": "Missions de Zombicide 1re édition réunies sur Board Game Compendium. Les droits d'origine appartiennent à leurs concepteurs (et à Guillotine Games / Edge Entertainment pour leurs missions publiées)."
+    }
   },
   "appSettings": {
     "title": "Paramètres de l'application",
@@ -170,6 +192,7 @@
     "add": "Ajouter une carte",
     "mapN": "Carte {n}",
     "rename": "Renommer la carte (double-clic sur l'onglet)",
+    "showName": "Afficher le nom de la carte sur la page (basculer)",
     "renameInput": "Nom de la carte",
     "delete": "Supprimer la carte",
     "reorderHint": "Glissez un onglet pour le réordonner, ou Alt+Gauche / Alt+Droite",
@@ -676,9 +699,9 @@
     },
     "source": {
       "wm": "Missions hebdomadaires officielles",
-      "kvm": "Missions de fans Kvm",
-      "kvmgn": "Soirées jeu Kvm",
-      "dd": "DD",
+      "kvm": "Missions de fans de KristovM",
+      "kvmgn": "Soirées jeu de KristovM",
+      "dd": "Missions DD de KristovM",
       "udo": "Hall of Fame d'Udo (adaptées)",
       "classic": "Missions fan Classic (1re édition)"
     },
@@ -891,5 +914,22 @@
       "houseRules": "Soirée règles maison",
       "houseRulesHelp": "Règles maison facultatives sur chaque mission aléatoire et courbe de difficulté aléatoire."
     }
+  },
+  "symbols": {
+    "insert": "Insérer un symbole",
+    "d1": "Dé 1",
+    "d2": "Dé 2",
+    "d3": "Dé 3",
+    "d4": "Dé 4",
+    "d5": "Dé 5",
+    "d6": "Dé 6",
+    "noise": "Bruit",
+    "door": "Porte",
+    "objective": "Objectif",
+    "objectiveRed": "Objectif rouge",
+    "objectiveBlue": "Objectif bleu",
+    "objectiveGreen": "Objectif vert",
+    "spawn": "Apparition",
+    "exit": "Sortie"
   }
 }

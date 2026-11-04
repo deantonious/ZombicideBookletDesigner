@@ -1,4 +1,7 @@
 import { CAMPAIGN_SCHEMA_VERSION, type Campaign } from '../data/types';
+import { repairCampaignText } from '../data/textRepair';
+import { withCampaignSettings } from '../data/campaignSettings';
+import { lastUsedSettings } from './appSettingsStore';
 import { migrateRibbonSide } from '../components/booklet/ribbonSide';
 
 export class CampaignImportError extends Error {}
@@ -26,7 +29,8 @@ export function parseCampaignJson(raw: unknown): Campaign {
   }
 
   // Legacy ribbonAlternate boolean -> ribbonSide (see ribbonSide.ts).
-  return migrateRibbonSide(candidate as Campaign);
+  // Missing/invalid settings -> last-used values; present ones win (data-model.md).
+  return withCampaignSettings(repairCampaignText(migrateRibbonSide(candidate as Campaign)), lastUsedSettings());
 }
 
 export function serializeCampaign(campaign: Campaign): string {

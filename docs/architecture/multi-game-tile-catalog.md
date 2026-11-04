@@ -158,7 +158,7 @@ using these faces (indoor-to-indoor joins are outside that rule). The wizard's t
 
 ## Tile colour variants ("Tile colours" app setting)
 
-`appSettingsStore.tileColourMode` ('faded' default | 'vivid', persisted in `zc-app-settings`, control in `AppSettingsPanel`).
+`Campaign.settings.tileColourMode` ('faded' default | 'vivid'; stored on the campaign, mirrored to `appSettingsStore` so non-React `tileImageUrl` can read it; control in `AppSettingsPanel`).
 `tileImageUrl(name, mode = store value)` (`assetManifest.ts`, still through `assetUrl()`) resolves:
 faded mode -> `VIVID_ORIGINAL_TILES.has(n) ? tiles-faded/<n>.webp : tiles/<n>.png`; vivid mode -> `VIVID_ORIGINAL_TILES.has(n) ? tiles/<n>.png : tiles-vivid/<n>.webp`.
 `public/images/tiles/*.png` is never modified. The variants (webp q85, identical pixel size and alpha, ~18.4 MB total: tiles-vivid 17 MB / 290 files,

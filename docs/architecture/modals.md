@@ -61,3 +61,8 @@ stacks the confirm on top of the open map editor.
 
 
 Note: App Settings is no longer a modal. It is a collapsible sidebar section (`AppSettingsPanel.tsx`); all sidebar sections use `CollapsibleSection.tsx` (state in localStorage `zc-sidebar-collapsed`, App Settings collapsed by default; collapsed bodies stay mounted with `hidden`).
+
+## Sidebar logo and desktop-only screen
+
+- The sidebar header is `Logo` (`components/layout/Logo.tsx`): inline-SVG emblem (`LogoEmblem.tsx`, also copied statically to `public/favicon.svg`) plus live-text wordmark in Interstate; the `h1` is visually hidden. `.sidebar-body` has no top padding so the black header and the first section header form one block.
+- `App.tsx` renders `DesktopOnlyScreen` instead of the editor when `useIsPhone()` matches `screen and ((pointer: coarse) and (max-width: 1024px)), screen and (max-width: 600px)`; "Continue anyway" sets a sessionStorage flag. Strings under `desktopOnly.*` in the locale files.

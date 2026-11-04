@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type DragEvent, type KeyboardEvent } from 
 import { useCampaignStore } from '../../store/campaignStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
-import { missionExtraMaps } from '../../data/extraMaps';
+import { mapCaptionVisible, missionExtraMaps } from '../../data/extraMaps';
 
 /**
  * Tab strip above the map editor canvas (MapEditModal): the main map ("Map 1"
@@ -31,6 +31,7 @@ export function MapTabs({
   const addMap = useCampaignStore((s) => s.addMap);
   const removeMap = useCampaignStore((s) => s.removeMap);
   const renameMap = useCampaignStore((s) => s.renameMap);
+  const setMapLabelVisible = useCampaignStore((s) => s.setMapLabelVisible);
   const moveMap = useCampaignStore((s) => s.moveMap);
   const reorderMap = useCampaignStore((s) => s.reorderMap);
 
@@ -224,6 +225,23 @@ export function MapTabs({
         {active && !isEditing && (
           <button type="button" className="map-tab-icon" title={t('maps.rename')} aria-label={t('maps.rename')} onClick={() => startEdit(key)}>
             {'✎'}
+          </button>
+        )}
+        {active && !isEditing && mission && (
+          <button
+            type="button"
+            className="map-tab-icon map-tab-eye"
+            title={t('maps.showName')}
+            aria-label={t('maps.showName')}
+            aria-pressed={mapCaptionVisible(mission, mapId)}
+            data-testid="map-name-toggle"
+            onClick={() => setMapLabelVisible(missionId, mapId, !mapCaptionVisible(mission, mapId))}
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+              <circle cx="12" cy="12" r="3" />
+              {!mapCaptionVisible(mission, mapId) && <path d="M3 21L21 3" />}
+            </svg>
           </button>
         )}
         {mapId !== null && !isEditing && (

@@ -1,4 +1,5 @@
-import { useAppSettingsStore, type MaterialsGroupingMode, type TileColourMode } from '../../store/appSettingsStore';
+import { useCampaignSetting } from '../../store/campaignSettingsHooks';
+import type { MaterialsGroupingMode, TileColourMode } from '../../data/types';
 import { useCampaignStore } from '../../store/campaignStore';
 import { RIBBON_SIDES, resolveRibbonSide } from '../booklet/ribbonSide';
 import type { RibbonSide } from '../../data/types';
@@ -7,14 +8,16 @@ import { CollapsibleSection } from './CollapsibleSection';
 
 export function AppSettingsPanel() {
   const { t } = useTranslation();
-  const materialsGrouping = useAppSettingsStore((s) => s.materialsGrouping);
-  const setMaterialsGrouping = useAppSettingsStore((s) => s.setMaterialsGrouping);
-  const sectorGridDivisions = useAppSettingsStore((s) => s.sectorGridDivisions);
-  const setSectorGridDivisions = useAppSettingsStore((s) => s.setSectorGridDivisions);
-  const tileColourMode = useAppSettingsStore((s) => s.tileColourMode);
-  const setTileColourMode = useAppSettingsStore((s) => s.setTileColourMode);
-  const pageNumbers = useAppSettingsStore((s) => s.pageNumbers);
-  const setPageNumbers = useAppSettingsStore((s) => s.setPageNumbers);
+  // All App Settings are campaign fields (Campaign.settings).
+  const materialsGrouping = useCampaignSetting('materialsGrouping');
+  const sectorGridDivisions = useCampaignSetting('sectorGridDivisions');
+  const tileColourMode = useCampaignSetting('tileColourMode');
+  const pageNumbers = useCampaignSetting('pageNumbers');
+  const updateCampaignSettings = useCampaignStore((s) => s.updateCampaignSettings);
+  const setMaterialsGrouping = (materialsGrouping: MaterialsGroupingMode) => updateCampaignSettings({ materialsGrouping });
+  const setSectorGridDivisions = (sectorGridDivisions: number) => updateCampaignSettings({ sectorGridDivisions });
+  const setTileColourMode = (tileColourMode: TileColourMode) => updateCampaignSettings({ tileColourMode });
+  const setPageNumbers = (pageNumbers: boolean) => updateCampaignSettings({ pageNumbers });
   // Campaign setting (exported with the campaign), edited here rather than in the campaign form.
   const campaign = useCampaignStore((s) => s.campaign);
   const updateCampaignMeta = useCampaignStore((s) => s.updateCampaignMeta);

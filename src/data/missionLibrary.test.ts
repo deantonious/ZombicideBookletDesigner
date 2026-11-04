@@ -22,7 +22,8 @@ describe('MISSION_LIBRARY', () => {
       expect(m.durationMin, m.id).toBeLessThanOrEqual(m.durationMax);
       expect(DIFFICULTIES, m.id).toContain(m.difficulty);
       expect(m.specialRules.every((r) => r.title.trim() !== '' || r.description.trim() !== ''), m.id).toBe(true);
-      expect(m.intro, m.id).not.toContain('\uFFFD');
+      const texts = [m.title, m.intro, ...m.objectives, ...m.specialRules.flatMap((r) => [r.title, r.description])];
+      for (const t of texts) expect(t, m.id).not.toContain('\uFFFD');
     }
   });
 

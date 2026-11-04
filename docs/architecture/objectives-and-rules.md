@@ -107,3 +107,39 @@ period where the title span used to render.
 rule descriptions - those have never had automatic punctuation, and the
 smart-period rule is scoped to special rule titles only, the one place the
 app has ever inserted punctuation on the author's behalf.
+
+## Inline symbols (dice and icons in mission text)
+
+Mission description, objectives, rule titles and rule descriptions can embed
+symbols as plain-text tokens in the existing string fields (no data model or
+`schemaVersion` change): dice `[d1]`..`[d6]`, icons `[noise]`, `[door]`,
+`[objective]`, `[objective-red|blue|green]`, `[spawn]`, `[exit]`. Matching is
+case-sensitive (lowercase only); any unknown `[...]` stays literal text.
+
+- `src/components/booklet/richText.tsx` owns the `TEXT_SYMBOLS` registry
+  (`token`, i18n `label`, `kind: 'die' | 'image'`, `pips` / `tokenName`),
+  the pure `parseRichText`, the `<RichText text>` React renderer and the
+  imperative `fillRichText(el, text)`. Both renderers derive from one element
+  descriptor function so their markup is identical. Dice are inline SVG (fills,
+  no background-image, so they print); icons are `<img>` via `tokenImageUrl()`
+  (subpath-safe). `.text-symbol` CSS lives in `print.css` (applies to preview
+  and print). Image symbols keep their PNG aspect: each has an `aspect`
+  (w/h, measured from the PNG; door/objective/spawn/exit are rectangular, noise
+  is square), emitted as `--aspect` on a `.text-symbol--image` span (fixed 1.25em
+  height, width = 1.25em*aspect) so text-flow measurement is correct before the
+  image loads. Dice stay square. Picker buttons grow (min-width 28px) to fit them.
+- `MissionPage.tsx` wraps every one of those fields in `<RichText>`; rule
+  titles go through `withTerminalPeriod` first.
+- `SymbolPicker.tsx` is a floating popover (`role="toolbar"`, portal to
+  `document.body`, `position: fixed`, z-index above the modal), rendered as a
+  sibling after the description textarea, each objective input and each rule
+  description. It listens to focus/input/blur/Escape on the target field: shown
+  only while the field is focused, placed below the field left-aligned in a single light row (flips
+  above when no room, clamped to the viewport), repositioned on scroll
+  (capture)/resize/value change. Escape hides it until next focus/typing (it
+  does not stop propagation). Buttons `preventDefault` on mousedown so the field
+  never blurs; click inserts the token at the caret (replacing the selection)
+  and restores focus after it. `.text-symbol` is 1.25em in the booklet.
+- **Adding a symbol:** add a `TEXT_SYMBOLS` entry (image tokens must name an
+  entry in `TOKEN_NAMES`; `richText.test.ts` checks this), then add its
+  `symbols.<key>` label to every file in `src/locales/`.

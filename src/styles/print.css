@@ -197,6 +197,26 @@
     color: #ed1c24;
 }
 
+.text-symbol {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: -0.25em;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+.text-symbol--image {
+    width: calc(1.25em * var(--aspect, 1));
+}
+
+.text-symbol > img,
+.text-symbol > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .page .mission-description {
     font-size: 8.5pt;
     font-family: var(--theme-font-description, GorriSans);
@@ -1372,19 +1392,18 @@
     line-height: 1;
 }
 
-/* Extra maps (docs/architecture/extra-maps.md): the map
-   label next to the title on a map page, and for the main map on the text
-   page a zero-height caption that overflows upward into the map section's
-   own padding, so it never changes the solver's height budget. */
+/* Extra maps (docs/architecture/extra-maps.md): the map name caption. The inline
+   variant sits in flow above a map that shares its page with the mission text;
+   its height is budgeted by INLINE_CAPTION_HEIGHT in missionLayout.ts (keep in sync). */
 .map-caption {
     font-weight: normal;
 }
 
 .map-caption-inline {
-    height: 0;
-    overflow: visible;
-    position: relative;
-    top: -12px;
+    box-sizing: border-box;
+    height: 18px;
+    display: flex;
+    align-items: center;
     font-size: 10pt;
     font-weight: bold;
     line-height: 1;

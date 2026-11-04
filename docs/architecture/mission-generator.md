@@ -81,6 +81,7 @@ python -I scripts/missions/extract.py $R/wm/*/mission.pdf $R/kvm/*/mission.pdf $
 python -I scripts/missions/detect-rotation.py --debug [id ...]   # rotation / R-V face per tile, written into raw/*.json
 python -I scripts/missions/report.py                              # -> scripts/missions/report.md (human summary)
 npm run missions:build                                            # raw/*.json + overrides.json -> missionLibrary.generated.ts + review.md
+npm run missions:credits                                          # missionLibrary.generated.ts -> src/data/missionCredits.generated.ts (designer lists for the License & Credits dialog; rerun after missions:build)
 ```
 
 `extract.py` overwrites `raw/<id>.json`, so rotations must be re-detected
@@ -968,6 +969,8 @@ wholesale (titles pass through `tidyRuleTitle`, so no final period). Apply order
 `overrides.json` -> `shortened.json` -> `text-review.json`, so a review entry wins over both of the others for the fields it names (and
 `missionLibrary.shortened.test.ts` skips fields a review entry overrides). Unknown ids only warn on the console; each applied entry is
 listed in `review.md` ("Text review") with its `why`. `raw/*.json` stays verbatim; edit this file, not the generated TS.
+
+Text-review runs after `cleanText` (which repairs U+FFFD), so it can reintroduce replacement characters: `build-library.mjs` now throws (naming mission id and field) if any U+FFFD survives in title/intro/objectives/rule text after this block, and `missionLibrary.test.ts` asserts the same. Campaigns already saved/imported with U+FFFD are repaired on load by `src/data/textRepair.ts` (`repairCampaignText`, called from `loadCampaign` and `parseCampaignJson`).
 
 Bug classes it fixed: bold objective lead-ins and whole rules dropped by the PDF text layer; `objectivesPreamble` text that the app never
 shows; rules parsed as objectives (and objectives as rules); truncated sentences; lost dice / stat icons (die-face and range/dice/damage

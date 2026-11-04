@@ -1,3 +1,4 @@
+import { nanoid } from 'nanoid';
 import {
   createArtwork,
   createBloodStain,
@@ -11,7 +12,7 @@ import { GRID_SIZE } from './mapGeometry';
 import { assetUrl } from './assetManifest';
 import { DEFAULT_EDITION_THEME_ID } from './editionThemes';
 import { createTokenFactory, makeTile, roadPoint, roomPoint, spawnRotationForEdge, streetMouth } from './mapPlacement';
-import type { Campaign, LegendPosition, Mission } from './types';
+import type { Campaign, ExtraMap, LegendPosition, Mission } from './types';
 
 function stain(type: string, offsetX: number, offsetY: number, rotation: number, size: number) {
   return createBloodStain({ type, offsetX, offsetY, rotation, size });
@@ -30,6 +31,8 @@ function missionOne(): Mission {
   // 270 to the south and east.
   return createMission({
     name: 'M1 - First Light',
+    mapLabel: 'The Supermarket Block',
+    mapLabelVisible: true,
     difficulty: 'easy',
     survivors: 4,
     duration: 30,
@@ -38,9 +41,9 @@ function missionOne(): Mission {
       'and the crossroads outside are already crawling. Grab what you can from the supermarket and slip ' +
       'away south before the horde notices anyone was ever here.',
     objectives: [
-      createObjective({ text: 'Take the blue Objective: the Ration Kit left on the supermarket shelves.' }),
-      createObjective({ text: 'Take the red Objective: the car keys somewhere in the garden shop.' }),
-      createObjective({ text: 'Reach the Exit zone with every Survivor. A Survivor standing there may escape at the end of their Turn.' }),
+      createObjective({ text: 'Take the [objective-blue] Objective: the Ration Kit left on the supermarket shelves.' }),
+      createObjective({ text: 'Take the [objective-red] Objective: the car keys somewhere in the garden shop.' }),
+      createObjective({ text: 'Reach the [exit] Exit zone with every Survivor. A Survivor standing there may escape at the end of their Turn.' }),
     ],
     specialRules: [
       createSpecialRule({
@@ -49,11 +52,11 @@ function missionOne(): Mission {
       }),
       createSpecialRule({
         title: "Don't Wake the Street",
-        description: 'At the end of any Round in which a Survivor made Noise in a street zone, add one Walker to the nearest Spawn zone.',
+        description: 'At the end of any Round in which a Survivor made [noise] Noise in a street zone, add one Walker to the nearest [spawn] Spawn zone.',
       }),
       createSpecialRule({
         title: 'The Ration Kit',
-        description: 'The blue Objective gives no Adrenaline. Instead, while carried, all Food Equipment cards count as full heals.',
+        description: 'The [objective-blue] Objective gives no Adrenaline. Instead, while carried, all Food Equipment cards count as full heals.',
       }),
     ],
     legendPosition: 'auto' as LegendPosition,
@@ -87,7 +90,7 @@ function missionOne(): Mission {
       stain('J', 658, 598, 195, 68),
       stain('ò', 335, 123, 60, 63),
     ],
-    artworks: [createArtwork({ source: assetUrl('images/items/food.png'), offsetX: 196, offsetY: 743, rotation: 0, size: 220 })],
+    artworks: [createArtwork({ source: assetUrl('images/items/food.png'), offsetX: 645, offsetY: 495, rotation: 0, size: 110 })],
     layout: { diagramPosition: { x: 500, y: 420 } },
   });
 }
@@ -104,6 +107,8 @@ function missionTwo(): Mission {
   // and the corner block.
   return createMission({
     name: 'M2 - The Clinic Job',
+    mapLabel: 'The Clinic District',
+    mapLabelVisible: true,
     difficulty: 'medium',
     survivors: 4,
     duration: 45,
@@ -113,27 +118,27 @@ function missionTwo(): Mission {
       'stock behind a coded storeroom door. The bad news: everyone else left alive in this city has ' +
       'had the same idea.',
     objectives: [
-      createObjective({ text: 'Take both green Objectives: the staff keycards that open the clinic storeroom.' }),
+      createObjective({ text: 'Take both [objective-green] Objectives: the staff keycards that open the clinic storeroom.' }),
       createObjective({ text: 'Open the Supply Crate in the clinic storeroom and take the antibiotics.' }),
-      createObjective({ text: 'Take the red Objective: the supplier’s delivery manifest in the apartment office.' }),
-      createObjective({ text: 'Escape at least 3 Survivors through the Exit zone, antibiotics in hand.' }),
+      createObjective({ text: 'Take the [objective-red] Objective: the supplier’s delivery manifest in the apartment office.' }),
+      createObjective({ text: 'Escape at least 3 Survivors through the [exit] Exit zone, antibiotics in hand.' }),
     ],
     specialRules: [
       createSpecialRule({
         title: 'Coded Door',
-        description: 'The Supply Crate cannot be opened until both green Objectives have been taken.',
+        description: 'The storeroom [door] door and its Supply Crate stay shut until both [objective-green] Objectives have been taken.',
       }),
       createSpecialRule({
         title: 'Rival Scavengers',
-        description: 'The first time each building zone is searched, roll a die. On a 1, resolve a Zombie card there instead of drawing Equipment.',
+        description: 'The first time each building zone is searched, roll a die. [d1]: resolve a Zombie card there instead of drawing Equipment. [d2]-[d3]: search as normal. [d4]-[d5]: search as normal, and the Search makes no Noise. [d6]: the rival crew left a stash, so draw one extra Equipment card.',
       }),
       createSpecialRule({
         title: 'Heavy Haul',
-        description: 'The Survivor carrying the antibiotics cannot Run and makes Noise in every zone they enter.',
+        description: 'The Survivor carrying the antibiotics cannot Run and makes [noise] Noise in every zone they enter.',
       }),
       createSpecialRule({
         title: 'The Manifest',
-        description: 'The red Objective gives 5 Adrenaline and reveals the location of the next stash: keep it for the campaign.',
+        description: 'The [objective-red] Objective gives 5 Adrenaline and reveals the location of the next stash: keep it for the campaign.',
       }),
     ],
     legendPosition: 'auto' as LegendPosition,
@@ -177,8 +182,42 @@ function missionTwo(): Mission {
       stain('9', 500, 980, 0, 64),
       stain('g', 559, 484, 0, 199),
     ],
-    artworks: [createArtwork({ source: assetUrl('images/items/toolkit.png'), offsetX: 557, offsetY: 472, rotation: 0, size: 190 })],
+    artworks: [createArtwork({ source: assetUrl('images/items/toolkit.png'), offsetX: 595, offsetY: 520, rotation: 0, size: 170 })],
   });
+}
+
+// M3's second board, "Radio Tower". Design decisions for a split-group map:
+// - Tile numbers are unique per MISSION, so it uses 3R/4R, which the main map
+//   (2, 5, 6, 8, 9, 16, 17, 18, 19) does not.
+// - 2x1, both tiles rotated 90 so a north-south boulevard runs between them
+//   (3R's right strip + 4R's left strip) and their outer strips run off the
+//   top/bottom edges. Neither tile has a corner arc.
+// - It has its own Survivor Starting Zone (the split group) and its own
+//   spawns at the boulevard's mouths, but NO Exit: a mission has exactly one
+//   Exit (on the main map); the "Split Up" rule lets Map 2 Survivors count as
+//   being in it once the radio Objective is taken.
+function radioTowerMap(): ExtraMap {
+  const makeToken = createTokenFactory();
+  return {
+    id: nanoid(),
+    label: 'Radio Tower',
+    labelVisible: true,
+    map: {
+      tiles: [makeTile('3R', 0, 0, 90), makeTile('4R', 1, 0, 90)],
+      tokens: [
+        makeToken('Spawn-Red', streetMouth(2, 1, 'top', 1).x, streetMouth(2, 1, 'top', 1).y, {
+          rotation: spawnRotationForEdge('top'),
+        }),
+        makeToken('Spawn-Red', streetMouth(2, 1, 'bottom', 1).x, streetMouth(2, 1, 'bottom', 1).y, {
+          rotation: spawnRotationForEdge('bottom'),
+        }),
+        // The radio shop: 3R's store room (rotated 90).
+        makeToken('Objective-White', roomPoint(0, 0, 0.5, 0.65).x, roomPoint(0, 0, 0.5, 0.65).y),
+        // The diner the second group holes up in (4R rotated 90).
+        makeToken('Survivor Starting Zone', roomPoint(1, 0, 0.5, 0.65).x, roomPoint(1, 0, 0.5, 0.65).y),
+      ],
+    },
+  };
 }
 
 function missionThree(): Mission {
@@ -193,6 +232,8 @@ function missionThree(): Mission {
   // cars block the boulevard's east arm.
   return createMission({
     name: 'M3 - Last Stand at the Crossroads',
+    mapLabel: 'The Crossroads',
+    mapLabelVisible: true,
     difficulty: 'hard',
     survivors: 6,
     duration: 60,
@@ -202,26 +243,33 @@ function missionThree(): Mission {
       'block from the pickup, the horde has smelled the engines, and the boulevard outside is already ' +
       'walled off with wrecks.',
     objectives: [
-      createObjective({ text: 'Take all three red Objectives: fuel canisters the convoy needs.' }),
+      createObjective({ text: 'Take all three [objective-red] Objectives: fuel canisters the convoy needs.' }),
       createObjective({ text: 'Open the armory: the Supply Crate stashed under the pool table.' }),
-      createObjective({ text: 'Hold out, then run: at least 4 Survivors must be in the Exit zone at the end of Round 12.' }),
+      createObjective({ text: 'Radio Tower (Map 2): take the [objective] Objective to patch the convoy radio through.' }),
+      createObjective({ text: 'Hold out, then run: at least 4 Survivors must be in the [exit] Exit zone at the end of Round 12.' }),
     ],
     specialRules: [
       createSpecialRule({
         title: 'They Just Keep Coming',
-        description: 'At the end of every Zombie Phase, add one Walker to each red Spawn zone.',
+        description: 'At the end of every Zombie Phase, add one Walker to each red [spawn] Spawn zone.',
       }),
       createSpecialRule({
         title: 'Fuel Run',
-        description: 'Each red Objective taken lets the Survivors immediately remove one red Spawn zone of their choice from the board.',
+        description: 'Each [objective-red] Objective taken lets the Survivors immediately remove one red [spawn] Spawn zone of their choice from the board.',
       }),
       createSpecialRule({
         title: 'Roadblock',
         description: 'The two abandoned cars block the boulevard: Zombies treat them as walls. A Survivor may climb over one for 1 extra Movement point, and may Search the police car once.',
       }),
       createSpecialRule({
+        title: 'Split Up',
+        description:
+          'Three Survivors start on each map. The maps are separate: no movement, line of sight or trading between them. ' +
+          'Once the [objective] Objective on Map 2 is taken, every Survivor still on Map 2 counts as standing in the [exit] Exit zone.',
+      }),
+      createSpecialRule({
         title: 'No Stragglers',
-        description: 'The convoy does not wait. Any Survivor not in the Exit zone at the end of Round 12 is lost.',
+        description: 'The convoy does not wait. Any Survivor not in the [exit] Exit zone at the end of Round 12 is lost.',
       }),
     ],
     legendPosition: 'auto' as LegendPosition,
@@ -274,8 +322,9 @@ function missionThree(): Mission {
       stain('X', 266, 885, 15, 70),
       stain('9', 593, 538, 0, 64),
     ],
-    artworks: [createArtwork({ source: assetUrl('images/items/axe.png'), offsetX: 550, offsetY: 499, rotation: 14, size: 216 })],
-    layout: { diagramPosition: { x: 527, y: 915 } },
+    artworks: [createArtwork({ source: assetUrl('images/items/axe.png'), offsetX: 575, offsetY: 568, rotation: 14, size: 140 })],
+    layout: { diagramPosition: { x: 527, y: 970 } },
+    extraMaps: [radioTowerMap()],
   });
 }
 

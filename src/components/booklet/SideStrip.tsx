@@ -1,4 +1,4 @@
-import { useAppSettingsStore } from '../../store/appSettingsStore';
+import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 
 /**
  * `pageIndex` is the sheet's 0-based position in the booklet (cover = 0 when
@@ -16,7 +16,7 @@ export function SideStrip({
   left?: boolean;
   pageIndex?: number;
 }) {
-  const pageNumbers = useAppSettingsStore((s) => s.pageNumbers);
+  const pageNumbers = useCampaignSetting('pageNumbers');
   return (
     <div className={left ? 'side-strip side-strip-left' : 'side-strip'}>
       <div className="strip-title">

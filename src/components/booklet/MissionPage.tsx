@@ -1,6 +1,7 @@
 import { nonEmptySectors } from '../map/sectorGeometry';
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Page } from './Page';
+import { RichText } from './richText';
 import { SideStrip } from './SideStrip';
 import { TileDiagramView } from './TileDiagramView';
 import { MapDiagramView } from './MapDiagramView';
@@ -22,6 +23,7 @@ import { tileDisplayCode } from '../../data/tileDisplay';
 import { gameColor } from '../../data/gameColors';
 import { GAME_TABS, expansionLabelKeyFor, gameAndExpansionForTile, type AnyGameId } from '../map/useGameSelector';
 import {
+  INLINE_CAPTION_HEIGHT,
   PAGE_PX,
   contentWidthFor,
   decideMapOwnPage,
@@ -38,9 +40,10 @@ import { useColumnGaps } from './useColumnGaps';
 import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { ExtraMapPage } from './ExtraMapPage';
-import { missionExtraMaps } from '../../data/extraMaps';
+import { mapCaptionVisible, missionExtraMaps } from '../../data/extraMaps';
+import { MapCaption } from './MapCaption';
 import { useCampaignStore } from '../../store/campaignStore';
-import { useAppSettingsStore } from '../../store/appSettingsStore';
+import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { withTerminalPeriod } from '../../utils/text';
 import type { Difficulty, Mission, PageSize, RibbonSide } from '../../data/types';
@@ -145,7 +148,7 @@ export function MissionPage({
     }
   }
 
-  // Global (non-campaign) UI preference - see appSettingsStore.ts. 'game'
+  // Campaign App Setting (Campaign.settings). 'game'
   // mode collapses the above (game, expansion) grouping down to one flat
   // bullet per game, merging all of a game's expansions' tiles together.
   // 'expansion' mode keeps the per-expansion breakdown but nests it as a
@@ -153,7 +156,7 @@ export function MissionPage({
   // of repeating the game name on a flat bullet per (game, expansion) pair.
   // Both are derived from materialGroups rather than restructuring the loop
   // above.
-  const materialsGrouping = useAppSettingsStore((s) => s.materialsGrouping);
+  const materialsGrouping = useCampaignSetting('materialsGrouping');
   const gameOnlyGroups: { game: string; tiles: string[] }[] = Array.from(
     materialGroups
       .reduce((acc, g) => {
@@ -330,7 +333,11 @@ export function MissionPage({
     <section className="column">
       <h1>{mission.name}</h1>
       <div className={`features difficulty-${mission.difficulty}`}>{featuresLine}</div>
-      {mission.description && <div className="mission-description">{mission.description}</div>}
+      {mission.description && (
+        <div className="mission-description">
+          <RichText text={mission.description} />
+        </div>
+      )}
       {materialsNode}
 
       {mission.objectives.length > 0 && (
@@ -340,7 +347,9 @@ export function MissionPage({
             {objectivesIntro}
             <ObjectivesListTag>
               {mission.objectives.map((objective) => (
-                <li key={objective.id}>{objective.text}</li>
+                <li key={objective.id}>
+                  <RichText text={objective.text} />
+                </li>
               ))}
             </ObjectivesListTag>
           </div>
@@ -358,10 +367,12 @@ export function MissionPage({
               <div className="rule" key={rule.id}>
                 {rule.title.trim() && (
                   <>
-                    <span className="title">{withTerminalPeriod(rule.title)}</span>{' '}
+                    <span className="title"><RichText text={withTerminalPeriod(rule.title)} /></span>{' '}
                   </>
                 )}
-                <span className="description">{rule.description}</span>
+                <span className="description">
+                  <RichText text={rule.description} />
+                </span>
               </div>
             ))}
           </div>
@@ -387,7 +398,7 @@ export function MissionPage({
       text: mission.description,
       render: (text) => (
         <div className="mission-description" data-flow-text>
-          {text ?? mission.description}
+          <RichText text={text ?? mission.description} />
         </div>
       ),
     });
@@ -412,11 +423,11 @@ export function MissionPage({
           <div className="objectives">
             {objectivesOrdered ? (
               <ol start={i + 1}>
-                <li data-flow-text>{text ?? objective.text}</li>
+                <li data-flow-text><RichText text={text ?? objective.text} /></li>
               </ol>
             ) : (
               <ul>
-                <li data-flow-text>{text ?? objective.text}</li>
+                <li data-flow-text><RichText text={text ?? objective.text} /></li>
               </ul>
             )}
           </div>
@@ -435,11 +446,11 @@ export function MissionPage({
             <div className="rule">
               {!continued && rule.title.trim() && (
                 <>
-                  <span className="title">{withTerminalPeriod(rule.title)}</span>{' '}
+                  <span className="title"><RichText text={withTerminalPeriod(rule.title)} /></span>{' '}
                 </>
               )}
               <span className="description" data-flow-text>
-                {text ?? rule.description}
+                <RichText text={text ?? rule.description} />
               </span>
             </div>
           </div>
@@ -504,7 +515,10 @@ export function MissionPage({
     ],
   );
   const mapOwnPageMode = layoutOverrides.mapOwnPage;
-  const hasMapCaption = extraMaps.length > 0;
+  const hasMapCaption = mapCaptionVisible(mission);
+  const mainMapLabel = mission.mapLabel?.trim() || t('maps.mapN', { n: 1 });
+  // Inline caption (map shares the page with text) is in flow: budgeted off the height under the text.
+  const inlineCaptionH = hasMapCaption ? INLINE_CAPTION_HEIGHT : 0;
   const hasTiles = mission.map.tiles.length > 0;
   const manualMapLayout = hasManualMapLayout(layoutOverrides);
   // The legend may drop below the map on the map page only when its side is automatic and 'bottom' is legal.
@@ -522,11 +536,11 @@ export function MissionPage({
       hasMap: hasTiles,
       hasManualLayout: manualMapLayout,
       mapWantsOwnPage: (availableHeight) =>
-        decideMapOwnPage({ ...decisionInput, availableHeight }, 'auto', true, false, legendMayGoBottom, hasMapCaption)
+        decideMapOwnPage({ ...decisionInput, availableHeight: Math.max(0, availableHeight - inlineCaptionH) }, 'auto', true, false, legendMayGoBottom, hasMapCaption)
           .ownPage,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flowNeeded, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, manualMapLayout, decisionInput, legendMayGoBottom, hasMapCaption]);
+  }, [flowNeeded, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, manualMapLayout, decisionInput, legendMayGoBottom, hasMapCaption, inlineCaptionH]);
   const textPages = flow ? flow.plan.pages.length : 1;
   const lastTextIndex = textPages - 1;
 
@@ -546,7 +560,7 @@ export function MissionPage({
       ...decisionInput,
       // In flow mode the room under the text is known from the plan; otherwise
       // it is measured from the live columns.
-      availableHeight: flow ? flow.availableHeight : (measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT),
+      availableHeight: Math.max(0, (flow ? flow.availableHeight : (measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT)) - inlineCaptionH),
       pageMargins: hostMargins,
       columnGapLeft: columnGaps?.left ?? null,
       columnGapRight: columnGaps?.right ?? null,
@@ -555,7 +569,7 @@ export function MissionPage({
       measuredLegendAlong,
       overrides: layoutOverrides,
     }),
-    [decisionInput, flow, measuredHeight, hostMargins, columnGaps, measuredLegendAlong, layoutOverrides],
+    [decisionInput, flow, measuredHeight, hostMargins, columnGaps, measuredLegendAlong, layoutOverrides, inlineCaptionH],
   );
   // Map on its own page? (decideMapOwnPage: pure, override-free, so it can't
   // flip with where the map currently renders - see missionLayout.ts and
@@ -728,9 +742,7 @@ export function MissionPage({
   // text columns on the mission page or alone on the map page.
   const mapSection = (
     <div className="mission-map-section" ref={mapSectionRef}>
-      {extraMaps.length > 0 && !ownPage && (
-        <div className="map-caption-inline">{mission.mapLabel?.trim() || t('maps.mapN', { n: 1 })}</div>
-      )}
+      {hasMapCaption && !ownPage && <MapCaption label={mainMapLabel} variant="inline" />}
       {layout.diagramPlacement === 'above' && (
         <TileDiagramView
           tiles={mission.map.tiles}
@@ -935,9 +947,7 @@ export function MissionPage({
             onClick={handlePageClick}
           >
             <main>
-              {hasMapCaption && (
-                <div className="map-page-header">{mission.mapLabel?.trim() || t('maps.mapN', { n: 1 })}</div>
-              )}
+              {hasMapCaption && <MapCaption label={mainMapLabel} variant="page" />}
               {mapSection}
             </main>
             {mapPageExtras}

@@ -3,6 +3,7 @@ import { immer } from 'zustand/middleware/immer';
 import type {
   BloodStain,
   Campaign,
+  CampaignSettings,
   CoverPage,
   Difficulty,
   MapState,
@@ -23,7 +24,10 @@ import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from 
 import { nanoid } from 'nanoid';
 import { mapById, missionExtraMaps } from '../data/extraMaps';
 import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
+import { repairCampaignText } from '../data/textRepair';
 import { migrateRibbonSide } from '../components/booklet/ribbonSide';
+import { normalizeCampaignSettings, withCampaignSettings } from '../data/campaignSettings';
+import { lastUsedSettings, useAppSettingsStore } from './appSettingsStore';
 
 // Which single placed stain/artwork (identified by its own mission, since
 // any visible page's items can be clicked regardless of which mission is
@@ -69,6 +73,7 @@ interface CampaignStoreState {
   loadCampaign: (campaign: Campaign) => void;
   resetCampaign: () => void;
 
+  updateCampaignSettings: (patch: Partial<CampaignSettings>) => void;
   updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition' | 'ribbonSide'>>) => void;
   updateCoverPage: (patch: Partial<CoverPage>) => void;
 
@@ -134,6 +139,8 @@ interface CampaignStoreState {
   addMap: (missionId: string, label?: string, map?: MapState) => string;
   removeMap: (missionId: string, mapId: string) => void;
   renameMap: (missionId: string, mapId: string | null, label: string) => void;
+  /** Show/hide a map's name caption (null = main map). */
+  setMapLabelVisible: (missionId: string, mapId: string | null, visible: boolean) => void;
   // Moves an EXTRA map one place earlier (-1) / later (+1) among the extras
   // (the main map always stays first).
   reorderMap: (missionId: string, mapId: string, direction: -1 | 1) => void;
@@ -168,6 +175,11 @@ function findMission(campaign: Campaign, missionId: string): Mission | undefined
 function mapOf(campaign: Campaign, missionId: string, mapId?: string | null): MapState | undefined {
   const mission = findMission(campaign, missionId);
   return mission ? mapById(mission, mapId) : undefined;
+}
+
+// Copy the loaded campaign's settings into the last-used store (see appSettingsStore.ts).
+function mirrorSettings(campaign: Campaign): void {
+  if (campaign.settings) useAppSettingsStore.getState().applySettings(campaign.settings);
 }
 
 export const useCampaignStore = create<CampaignStoreState>()(
@@ -221,18 +233,21 @@ export const useCampaignStore = create<CampaignStoreState>()(
         state.selectedArtwork = null;
       }),
 
-    loadCampaign: (campaign) =>
+    loadCampaign: (campaign) => {
       set((state) => {
         // Fills ribbonSide from the legacy ribbonAlternate boolean (autosaves).
-        state.campaign = migrateRibbonSide(campaign);
+        // Missing/invalid settings are filled from the last-used values; present ones win.
+        state.campaign = withCampaignSettings(repairCampaignText(migrateRibbonSide(campaign)), lastUsedSettings());
         state.selectedMissionId = campaign.missions[0]?.id ?? null;
         state.activeMissionId = campaign.missions[0]?.id ?? null;
         state.addMode = null;
         state.selectedStain = null;
         state.selectedArtwork = null;
-      }),
+      });
+      mirrorSettings(get().campaign);
+    },
 
-    resetCampaign: () =>
+    resetCampaign: () => {
       set((state) => {
         state.campaign = createCampaign();
         state.selectedMissionId = null;
@@ -240,7 +255,21 @@ export const useCampaignStore = create<CampaignStoreState>()(
         state.addMode = null;
         state.selectedStain = null;
         state.selectedArtwork = null;
-      }),
+      });
+      mirrorSettings(get().campaign);
+    },
+
+    // Edits an App Setting on the campaign (normal mutation path => autosave) and
+    // mirrors it into the last-used store.
+    updateCampaignSettings: (patch) => {
+      set((state) => {
+        state.campaign.settings = normalizeCampaignSettings(
+          { ...state.campaign.settings, ...patch },
+          lastUsedSettings(),
+        );
+      });
+      mirrorSettings(get().campaign);
+    },
 
     updateCampaignMeta: (patch) =>
       set((state) => {
@@ -574,6 +603,18 @@ export const useCampaignStore = create<CampaignStoreState>()(
         }
         const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
         if (extra) extra.label = label;
+      }),
+
+    setMapLabelVisible: (missionId, mapId, visible) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        if (mapId === null) {
+          mission.mapLabelVisible = visible;
+          return;
+        }
+        const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+        if (extra) extra.labelVisible = visible;
       }),
 
     reorderMap: (missionId, mapId, direction) =>

@@ -1,6 +1,24 @@
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { useRef } from 'react';
+import { SymbolPicker } from './SymbolPicker';
 import { RepeatableListEditor } from './RepeatableListEditor';
+
+function RuleDescription({ value, placeholder, onChange }: { value: string; placeholder: string; onChange: (v: string) => void }) {
+  const ref = useRef<HTMLTextAreaElement>(null);
+  return (
+    <>
+      <textarea
+        ref={ref}
+        className="repeatable-textarea"
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <SymbolPicker targetRef={ref} value={value} onChange={onChange} />
+    </>
+  );
+}
 
 export function SpecialRulesEditor({ missionId }: { missionId: string }) {
   const { t } = useTranslation();
@@ -29,11 +47,10 @@ export function SpecialRulesEditor({ missionId }: { missionId: string }) {
             placeholder={t('specialRules.namePlaceholder')}
             onChange={(e) => updateSpecialRule(missionId, rule.id, { title: e.target.value })}
           />
-          <textarea
-            className="repeatable-textarea"
+          <RuleDescription
             value={rule.description}
             placeholder={t('specialRules.descriptionPlaceholder')}
-            onChange={(e) => updateSpecialRule(missionId, rule.id, { description: e.target.value })}
+            onChange={(description) => updateSpecialRule(missionId, rule.id, { description })}
           />
         </>
       )}

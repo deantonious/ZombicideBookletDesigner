@@ -10,6 +10,7 @@ import {
   type SpecialRule,
 } from './types';
 import { DEFAULT_EDITION_THEME_ID } from './editionThemes';
+import { DEFAULT_CAMPAIGN_SETTINGS } from './campaignSettings';
 
 export function createCoverPage(overrides: Partial<CoverPage> = {}): CoverPage {
   return {
@@ -29,6 +30,10 @@ export function createCampaign(overrides: Partial<Campaign> = {}): Campaign {
     title: 'New Campaign',
     edition: DEFAULT_EDITION_THEME_ID,
     docType: 'MISSIONS',
+    // New campaigns get fixed defaults (alternating ribbon, page numbers on,
+    // faded tiles, materials by game) - they do NOT inherit last-used values.
+    ribbonSide: 'alternate',
+    settings: { ...DEFAULT_CAMPAIGN_SETTINGS },
     coverPage: createCoverPage(),
     customArtworks: [],
     pageSize: 'A4',

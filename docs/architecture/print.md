@@ -124,3 +124,12 @@ blocks may still overlap text on the host page, as before.
 switching to flow (a layout effect: no visible flash). Fragments of a split block are cut at words, not hyphenated. The hidden
 copy doubles the text DOM per mission page. Browser-verified (preview and `page.pdf()` under print media): 2-, 3- and 4-sheet
 missions, a 700-word rule split over a column and a page, alternate ribbon across continuation pages.
+
+## Inline symbols and the text-flow probe
+
+`useTextFlow.tsx`'s `probe()` measures candidate text fragments in a cloned
+block. It must populate `[data-flow-text]` with `fillRichText(el, text)` (from
+`richText.tsx`), not `textContent`, otherwise heights are measured with raw
+`[d6]` text instead of the rendered symbol. Symbol tokens never contain
+whitespace and `splitText` splits on whitespace, so a token is never cut
+across fragments/pages. See `objectives-and-rules.md`.

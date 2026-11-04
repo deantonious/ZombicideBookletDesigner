@@ -697,6 +697,17 @@ for (const m of missions) {
     note(m.id, 'text-review', tr.why ?? 'text corrected');
   }
 }
+// Fail loudly if any U+FFFD survived (cleanText repairs it, but text-review.json is applied after that).
+for (const m of missions) {
+  const fields = [["title", m.title], ["intro", m.intro]];
+  (m.objectives ?? []).forEach((o, i) => fields.push([`objectives[${i}]`, o]));
+  (m.specialRules ?? []).forEach((r, i) => {
+    fields.push([`specialRules[${i}].title`, r.title], [`specialRules[${i}].description`, r.description]);
+  });
+  for (const [f, v] of fields) {
+    if (typeof v === "string" && v.includes("\uFFFD")) throw new Error(`U+FFFD replacement character in ${m.id} ${f}`);
+  }
+}
 // --- tokens (scripts/missions/tokens/<id>.json from detect-tokens.py) ---------------
 const TOKEN_DIR = path.join(HERE, 'tokens');
 // Vision transcriptions (tokens-vision/<id>.json): tokens read by eye from the printed map, see tokens-vision/README.md.

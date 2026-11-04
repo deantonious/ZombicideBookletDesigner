@@ -1,7 +1,26 @@
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { useRef } from 'react';
+import { SymbolPicker } from './SymbolPicker';
 import { RepeatableListEditor } from './RepeatableListEditor';
 import { ObjectivesOrderToggle } from './ObjectivesOrderToggle';
+
+function ObjectiveText({ value, placeholder, onChange }: { value: string; placeholder: string; onChange: (v: string) => void }) {
+  const ref = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <input
+        ref={ref}
+        type="text"
+        className="repeatable-input"
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <SymbolPicker targetRef={ref} value={value} onChange={onChange} />
+    </>
+  );
+}
 
 export function ObjectivesEditor({ missionId }: { missionId: string }) {
   const { t } = useTranslation();
@@ -25,12 +44,10 @@ export function ObjectivesEditor({ missionId }: { missionId: string }) {
       titleControls={<ObjectivesOrderToggle missionId={missionId} />}
       emptyHint={t('objectives.emptyHint')}
       renderItem={(objective) => (
-        <input
-          type="text"
-          className="repeatable-input"
+        <ObjectiveText
           value={objective.text}
           placeholder={t('objectives.placeholder')}
-          onChange={(e) => updateObjective(missionId, objective.id, e.target.value)}
+          onChange={(text) => updateObjective(missionId, objective.id, text)}
         />
       )}
     />

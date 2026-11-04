@@ -32,4 +32,25 @@ maps, crates/objectives inside rooms, no play-state tokens) are documented
 in a comment block in `exampleCampaign.ts` itself — read it before editing
 the missions; only the street-pairing rule is machine-checked.
 
+## Showcase content
+
+The example doubles as a feature showcase (`exampleCampaign.test.ts` enforces it):
+
+- **Inline symbols** (`objectives-and-rules.md`): every `TEXT_SYMBOLS` token appears at least once across the three
+  missions - dice `[d1]`..`[d6]` as a roll table in M2's "Rival Scavengers" (rule descriptions do NOT preserve
+  newlines, so the outcomes are inline sentences), `[noise]`, `[spawn]`, `[objective-blue|red|green]`, `[door]`, `[exit]`
+  in M1/M2/M3 objectives and rules, and the white `[objective]` in M3's radio objective.
+- **Extra maps**: M3 has `mapLabel: 'The Crossroads'` plus one `extraMaps` entry, "Radio Tower" (`radioTowerMap()`), a
+  2x1 board of 3R + 4R (both rotated 90, N-S boulevard between them, no corner arcs). Tile numbers are unique per
+  MISSION across all its maps, so the second map uses 3R/4R, not numbers already on the main map. It has its own Survivor
+  Starting Zone, two Spawns at the boulevard mouths and a white Objective, but no Exit (a mission has one Exit, on the
+  main map); M3's "Split Up" rule lets Map 2 Survivors count as in the Exit zone once that Objective is taken. The
+  street-pairing test and a per-mission tile-number uniqueness test walk every map via `missionMaps`.
+
+- **Map names**: every map is named and its caption forced on (`mapLabelVisible: true` / `labelVisible: true`): M1 "The Supermarket Block",
+  M2 "The Clinic District", M3 "The Crossroads" + "Radio Tower" (guarded by `mapCaption.test.ts`). The inline caption costs 18px of map
+  height (`INLINE_CAPTION_HEIGHT`). M3's free tile diagram sits at `diagramPosition (527, 970)`, under the right-hand legend
+  (it used to overlap the legend's last row) and inside the 40px bottom margin; M2's toolkit artwork was nudged up so it
+  clears the caption. Auto layout would push M3's map to its own page, which is why the diagram stays free-placed.
+
 The reusable placement helpers (`makeTile`, `createTokenFactory`, `roadPoint`, `streetMouth`, `roomPoint`, `spawnRotationForEdge`) and the map-design rules comment live in `src/data/mapPlacement.ts`.

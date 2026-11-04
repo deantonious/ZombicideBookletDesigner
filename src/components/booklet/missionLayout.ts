@@ -2005,8 +2005,12 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
 
 /** Height of the map-label caption row on a map-only page (`.map-page-header`
  * in print.css: fixed 28px). Map-only pages carry NO mission title; the caption
- * is only rendered when the mission has several maps. */
+ * is rendered when the map's name is visible (`mapCaptionVisible`). */
 export const OWN_PAGE_HEADER_HEIGHT = 28;
+
+/** Height of the in-flow `.map-caption-inline` line above a map that shares its page with the mission text
+ * (print.css: fixed 18px). Subtracted from the height under the text before the solver runs. */
+export const INLINE_CAPTION_HEIGHT = 18;
 
 /** Header height actually rendered on a map-only page: the caption row when the
  * mission has several maps, nothing for a single map on its own page. */

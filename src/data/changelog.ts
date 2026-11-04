@@ -10,6 +10,20 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.15.0',
+    date: '2026-11-04',
+    changes: [
+      "Inline symbols in mission text: dice faces ([d1] to [d6]) and game icons (noise, door, objectives, spawn, exit) show as small pictures in the booklet. A symbol bar pops up under the description, objective and special-rule fields while you type.",
+      "Fixed broken characters (�) in some library missions; campaigns saved earlier are repaired automatically when loaded.",
+      "App settings (material grouping, sector grid, tile colours, page numbers) are now saved with each campaign, so loading or importing a campaign brings its settings back. New campaigns start with an alternating ribbon, page numbers, faded tiles and materials grouped by game.",
+      "Map names use one caption style on every map, and each map has a show/hide name toggle (the eye on its tab in the map editor).",
+      "The example campaign now shows off symbols and a mission with two maps, with every map named and the artwork moved clear of the text.",
+      "New zombie-hand logo at the top of the sidebar; the version, License & Credits and autosave notice moved to the sidebar foot.",
+      "License & Credits now credits every mission source and designer in the Mission Library.",
+      "Phones get a screen asking to open the app on a desktop or laptop.",
+    ],
+  },
+  {
     version: '1.14.1',
     date: '2026-11-04',
     changes: [

@@ -12,6 +12,20 @@ export function missionExtraMaps(mission: Pick<Mission, 'extraMaps'>): ExtraMap[
   return Array.isArray(mission.extraMaps) ? mission.extraMaps : NO_EXTRA_MAPS;
 }
 
+/**
+ * Is the caption (map name) of a map shown? `undefined` = auto: the main map is captioned only when the mission has
+ * extra maps, an extra map always is; `true` = always (even on a single-map mission); `false` = hidden.
+ * `mapId` null/undefined = the main map; an unknown id -> false.
+ */
+export function mapCaptionVisible(
+  mission: Pick<Mission, 'extraMaps' | 'mapLabelVisible'>,
+  mapId?: string | null,
+): boolean {
+  if (mapId == null) return mission.mapLabelVisible ?? missionExtraMaps(mission).length > 0;
+  const extra = missionExtraMaps(mission).find((f) => f.id === mapId);
+  return extra ? (extra.labelVisible ?? true) : false;
+}
+
 /** The MapState a map id refers to; null/undefined = the main map. Unknown id -> undefined. */
 export function mapById(mission: Mission, mapId?: string | null): MapState | undefined {
   if (mapId == null) return mission.map;

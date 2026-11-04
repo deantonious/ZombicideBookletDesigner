@@ -16,7 +16,7 @@ import { clampPointToTiles, tileOverlaps } from './tileDiagram';
 import { brushCellAt, sectorContainsCell, sectorLabelPoint } from './sectorGeometry';
 import { SectorOverlay } from './SectorOverlay';
 import { SectorPanel } from './SectorPanel';
-import { useAppSettingsStore } from '../../store/appSettingsStore';
+import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { snapGridCoord } from '../../data/mapGeometry';
 import type { MapSector, PlacedTile, SectorRect } from '../../data/types';
@@ -71,7 +71,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
   // not re-render (or be stale inside the handlers).
   const paintRef = useRef<{ mode: 'add' | 'remove'; seen: Set<string> } | null>(null);
   const labelDragRef = useRef<{ id: string; dx: number; dy: number; x: number; y: number } | null>(null);
-  const sectorGridDivisions = useAppSettingsStore((s) => s.sectorGridDivisions);
+  const sectorGridDivisions = useCampaignSetting('sectorGridDivisions');
   const { activeGame, setActiveGame, activeExpansion, setActiveExpansion, selectGameAndExpansion } =
     useGameSelector();
   // Clicking a placed tile on the canvas jumps the browser column to that

@@ -13,9 +13,9 @@ or moving between devices.
 ## Layout
 
 The booklet preview is always visible as the main view. The top of the left
-sidebar shows the app version (click for the changelog), a License
+sidebar shows the app logo; its foot shows the autosave notice, the app version (click for the changelog), a License & Credits
 button (the tool's non-commercial/fan-made disclaimer — this project doesn't
-own the Zombicide artwork it uses), and an autosave notice; below that are collapsible sections (state remembered in the browser; App Settings starts collapsed, holding material grouping, sector grid, tile colours, ribbon side and optional booklet page numbers). Sections:
+own the Zombicide artwork it uses — plus credits for every mission source in the library) and the language selector. In between are collapsible sections (state remembered in the browser; App Settings starts collapsed, holding material grouping, sector grid, tile colours, ribbon side and optional booklet page numbers - all saved with the campaign, so loading a campaign restores them). On a phone the app shows a "use a desktop" screen instead. Sections:
 campaign-level settings (title, game
 edition, ribbon title, ribbon edition, page size; the ribbon side - right, left or alternating - is in the app settings), the optional cover page
 settings, the mission list, and the toolbar actions (Print, Load Example,

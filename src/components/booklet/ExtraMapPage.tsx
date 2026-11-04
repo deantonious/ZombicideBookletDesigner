@@ -10,15 +10,16 @@ import { getMapEdgeSpans, getMapPixelSize, legalLegendSides, resolveLegendPositi
 import { ribbonPageMargins } from './ribbonSide';
 import { getEditionTheme } from '../../data/editionThemes';
 import {
-  OWN_PAGE_HEADER_HEIGHT,
   PAGE_PX,
+  ownPageHeaderHeight,
   contentWidthFor,
   solveMissionLayout,
   type LayoutInput,
 } from './missionLayout';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
-import { missionExtraMaps } from '../../data/extraMaps';
+import { mapCaptionVisible, missionExtraMaps } from '../../data/extraMaps';
+import { MapCaption } from './MapCaption';
 import type { ExtraMap, Mission, MissionLayoutOverrides, PageSize } from '../../data/types';
 
 const NO_OVERRIDES: MissionLayoutOverrides = {};
@@ -57,6 +58,7 @@ export function ExtraMapPage({
   const addMode = useCampaignStore((s) => s.addMode);
   const clearSelection = useCampaignStore((s) => s.clearSelection);
   const map = extra.map;
+  const captionVisible = mapCaptionVisible(mission, extra.id);
   const pageMargins = useMemo(
     () => ribbonPageMargins(getEditionTheme(campaignGame).pageMargins, ribbonLeft),
     [campaignGame, ribbonLeft],
@@ -81,7 +83,7 @@ export function ExtraMapPage({
       contentWidth: contentWidthFor(pageSize, pageMargins),
       availableHeight: Math.max(
         0,
-        PAGE_PX[pageSize].height - pageMargins.top - pageMargins.bottom - OWN_PAGE_HEADER_HEIGHT,
+        PAGE_PX[pageSize].height - pageMargins.top - pageMargins.bottom - ownPageHeaderHeight(captionVisible),
       ),
       pageWidth: PAGE_PX[pageSize].width,
       pageHeight: PAGE_PX[pageSize].height,
@@ -111,6 +113,7 @@ export function ExtraMapPage({
       edgeSpans,
       measuredLegendAlong,
       overrides,
+      captionVisible,
     ],
   );
   const layout = useMemo(() => solveMissionLayout(layoutInput), [layoutInput]);
@@ -163,7 +166,7 @@ export function ExtraMapPage({
     <div className="mission-page-row" data-mission-id={mission.id} data-map-page="true" data-map-id={extra.id}>
       <Page ref={pageRef} size={pageSize} ribbonLeft={ribbonLeft} onClick={() => clearSelection()}>
         <main>
-          <div className="map-page-header">{label}</div>
+          {captionVisible && <MapCaption label={label} variant="page" />}
           <div className="mission-map-section" ref={mapSectionRef}>
             <MapLegendBlock {...blockProps} placement="flow" flowStyle={flowStyle} />
           </div>

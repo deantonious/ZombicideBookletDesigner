@@ -7,6 +7,7 @@ import { MissionEditModal } from '../mission/MissionEditModal';
 import { MapEditModal } from '../mission/MapEditModal';
 import { BookletPreview } from '../booklet/BookletPreview';
 import { Toolbar } from './Toolbar';
+import { Logo } from './Logo';
 import { LanguageSelect } from './LanguageSelect';
 import { ChangelogModal } from './ChangelogModal';
 import { AppSettingsPanel } from './AppSettingsPanel';
@@ -49,26 +50,7 @@ export function AppShell() {
     <>
       <div className="app-shell">
         <aside className="app-sidebar titled-container">
-          <div className="title">{t('sidebar.title')}</div>
-          <div className="sidebar-meta">
-            <button
-              type="button"
-              className="app-version"
-              onClick={() => setChangelogOpen(true)}
-              title={t('changelog.title')}
-            >
-              v{APP_VERSION}
-            </button>
-            <button
-              type="button"
-              className="app-version"
-              onClick={() => setLicenseOpen(true)}
-              title={t('license.title')}
-            >
-              {t('license.button')}
-            </button>
-            <span>{t('sidebar.autosaveNotice')}</span>
-          </div>
+          <div className="title"><h1 className="visually-hidden-title">{t('sidebar.title')}</h1><Logo title={t('sidebar.title')} /></div>
           <div className="sidebar-body">
             <AppSettingsPanel />
             <CoverPageForm />
@@ -77,8 +59,30 @@ export function AppShell() {
             <Toolbar onOpenGenerator={() => setGeneratorOpen(true)} onOpenLibrary={() => setLibraryOpen(true)} />
           </div>
           <div className="sidebar-footer">
+            <span className="sidebar-footer-note">{t('sidebar.autosaveNotice')}</span>
+            <div className="sidebar-footer-row">
+              <div className="sidebar-footer-links">
+                <button
+                  type="button"
+                  className="app-version"
+                  onClick={() => setChangelogOpen(true)}
+                  title={t('changelog.title')}
+                >
+                  v{APP_VERSION}
+                </button>
+                <span aria-hidden="true">&middot;</span>
+                <button
+                  type="button"
+                  className="app-version"
+                  onClick={() => setLicenseOpen(true)}
+                  title={t('license.title')}
+                >
+                  {t('license.button')}
+                </button>
+              </div>
+              <LanguageSelect />
+            </div>
             <span>{t('sidebar.footer')}</span>
-            <LanguageSelect />
           </div>
         </aside>
         <main className="app-main">

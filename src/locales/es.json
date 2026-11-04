@@ -12,6 +12,11 @@
     "reset": "Reiniciar",
     "reorder": "Arrastra para reordenar"
   },
+  "desktopOnly": {
+    "heading": "Usa un ordenador de escritorio o portátil",
+    "message": "El Constructor de Campañas necesita una pantalla más grande para diseñar mapas e imprimir cuadernillos. Ábrelo en el navegador de un ordenador de escritorio o portátil.",
+    "continue": "Continuar de todos modos"
+  },
   "sidebar": {
     "title": "Constructor de Campañas Zombicide",
     "autosaveNotice": "Los cambios se guardan automáticamente en este navegador",
@@ -140,13 +145,30 @@
     "title": "Historial de Cambios"
   },
   "license": {
-    "button": "Licencia",
-    "title": "Licencia y Aviso Legal",
+    "button": "Licencia y créditos",
+    "title": "Licencia y créditos",
     "intro": "Esta herramienta es gratuita, sin fines comerciales, y está hecha por aficionados para jugadores de Zombicide.",
     "purpose": "Existe únicamente para ayudar a los jugadores a diseñar, imprimir y compartir sus propias campañas y misiones de Zombicide con la comunidad. Nada de esto se vende, y no se obtiene ningún beneficio económico.",
     "rights": "Todas las ilustraciones, losetas, fichas y marcas registradas de Zombicide pertenecen a sus titulares originales (CMON / Guillotine Games y los respectivos ilustradores). El autor de esta herramienta no posee ni reclama ningún derecho sobre ese material — se utiliza aquí únicamente para que los propietarios de Zombicide puedan maquetar e imprimir materiales para su uso personal y no comercial.",
     "affiliation": "Este proyecto es no oficial y hecho por aficionados. No está afiliado, respaldado ni patrocinado por CMON, Guillotine Games, ni ningún titular de derechos de Zombicide.",
-    "removal": "Si algún titular de derechos desea que se retire algún material, por favor póngase en contacto y se eliminará con prontitud."
+    "removal": "Si algún titular de derechos desea que se retire algún material, por favor póngase en contacto y se eliminará con prontitud.",
+    "credits": {
+      "title": "Créditos",
+      "intro": "Cada misión de la Biblioteca de misiones y del Generador de campañas fue diseñada por otras personas. Gracias a todas ellas.",
+      "designers": "Diseñadores:",
+      "wm": "Misiones semanales oficiales",
+      "wmNote": "Publicadas por CMON / Guillotine Games (Zombicide 2.ª edición). Las misiones sin diseñador indicado abajo se atribuyen a la editorial.",
+      "kvm": "Misiones de fans de KristovM",
+      "kvmNote": "Misiones de fans de KristovM, compartidas con la comunidad.",
+      "kvmgn": "KristovM Gaming Nights",
+      "kvmgnNote": "Arcos de misiones para noches de juego de KristovM.",
+      "dd": "Misiones DD de KristovM",
+      "ddNote": "Misiones de fans de KristovM.",
+      "udo": "Hall of Fame de Udo (adaptadas)",
+      "udoNote": "Mapas e ideas del Hall of Fame del Zombicide Mission Generator de Udo's 3D World; el texto de las misiones fue reescrito para esta herramienta.",
+      "classic": "Misiones de fans clásicas (1.ª edición)",
+      "classicNote": "Misiones de Zombicide 1.ª edición reunidas en Board Game Compendium. Los derechos originales pertenecen a sus diseñadores (y a Guillotine Games / Edge Entertainment en sus misiones publicadas)."
+    }
   },
   "appSettings": {
     "title": "Configuración de la Aplicación",
@@ -170,6 +192,7 @@
     "add": "Añadir mapa",
     "mapN": "Mapa {n}",
     "rename": "Renombrar mapa (doble clic en la pestaña)",
+    "showName": "Mostrar el nombre del mapa en la página (alternar)",
     "renameInput": "Nombre del mapa",
     "delete": "Eliminar mapa",
     "reorderHint": "Arrastra una pestaña para reordenar, o pulsa Alt+Izquierda / Alt+Derecha",
@@ -676,9 +699,9 @@
     },
     "source": {
       "wm": "Misiones semanales oficiales",
-      "kvm": "Misiones de fans Kvm",
-      "kvmgn": "Noches de juego Kvm",
-      "dd": "DD",
+      "kvm": "Misiones de fans de KristovM",
+      "kvmgn": "Noches de juego de KristovM",
+      "dd": "Misiones DD de KristovM",
       "udo": "Salón de la Fama de Udo (adaptadas)",
       "classic": "Misiones fan de Classic (1.ª edición)"
     },
@@ -891,5 +914,22 @@
       "houseRules": "Noche de reglas de la casa",
       "houseRulesHelp": "Reglas de la casa opcionales en cada misión aleatoria y curva de dificultad aleatoria."
     }
+  },
+  "symbols": {
+    "insert": "Insertar símbolo",
+    "d1": "Dado 1",
+    "d2": "Dado 2",
+    "d3": "Dado 3",
+    "d4": "Dado 4",
+    "d5": "Dado 5",
+    "d6": "Dado 6",
+    "noise": "Ruido",
+    "door": "Puerta",
+    "objective": "Objetivo",
+    "objectiveRed": "Objetivo rojo",
+    "objectiveBlue": "Objetivo azul",
+    "objectiveGreen": "Objetivo verde",
+    "spawn": "Aparición",
+    "exit": "Salida"
   }
 }

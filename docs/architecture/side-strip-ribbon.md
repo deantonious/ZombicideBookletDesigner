@@ -129,9 +129,9 @@ Blood stains and artwork keep their stored coordinates and may sit under the rib
 prevented. Print: each page is independent (`break-after: page`), the class/CSS is the same under `@media print`.
 Verified in a browser for left / right / alternate (cover + 3 missions, and a 4-sheet flowed mission with `page.pdf()`).
 
-## Page numbers (`appSettingsStore.pageNumbers`)
+## Page numbers (`Campaign.settings.pageNumbers`)
 
-Optional, global app setting (default off, persisted with the other app settings, toggle switch (the shared `.toggle-switch` markup, `role="switch"`) in `AppSettingsPanel`,
+Optional campaign app setting (stored on the campaign, see `data-model.md`; default ON for new campaigns, OFF-equivalent never assumed: legacy campaigns adopt the last-used value; read via `useCampaignSetting('pageNumbers')`), toggle switch (the shared `.toggle-switch` markup, `role="switch"`) in `AppSettingsPanel`,
 `appSettings.pageNumbers` en/es/fr). Every `SideStrip` call site now also gets `pageIndex` (the same 0-based booklet index
 used for `ribbonOnLeft`: `firstPageIndex`, `+ k` for continuation pages, `+ textPages` for the own-page map,
 `+ textPages + (ownPage ? 1 : 0) + i` for extra maps - `ExtraMapPage` takes it as a prop). `SideStrip` reads the setting

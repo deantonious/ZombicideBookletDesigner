@@ -187,6 +187,9 @@ export interface SplitResult {
  * fragment (the first fragment keeps its title, later ones are continuations,
  * so heights differ by index). Greedy: each fragment takes as many words as
  * still fit (binary search, at least one word).
+ *
+ * Invariant: words are split on whitespace and inline symbol tokens such as
+ * `[d6]` (see richText.tsx) never contain whitespace, so a token is never cut.
  */
 export function splitText(
   text: string,

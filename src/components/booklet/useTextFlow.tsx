@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { fillRichText } from './richText';
 import { splitText } from './textFlow';
 
 /**
@@ -83,7 +84,9 @@ export function useTextFlow(
       const clone = el.cloneNode(true) as HTMLElement;
       clone.classList.toggle('flow-cont', fragment > 0);
       const textEl = clone.querySelector<HTMLElement>('[data-flow-text]');
-      if (textEl) textEl.textContent = text;
+      // Must render symbols exactly like <RichText> so measured heights match.
+      // Tokens like [d6] contain no whitespace, so splitText never cuts one.
+      if (textEl) fillRichText(textEl, text);
       stack.appendChild(clone);
       const h = clone.getBoundingClientRect().height;
       stack.removeChild(clone);

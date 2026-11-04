@@ -92,18 +92,7 @@ textarea::placeholder {
     box-sizing: border-box;
 }
 
-.sidebar-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1em;
-    padding: 0.5em 1em;
-    font-size: 8pt;
-    color: #666;
-    border-bottom: 1px solid #ccc;
-}
-
-.sidebar-meta .app-version {
+.sidebar-footer .app-version {
     font: inherit;
     font-weight: bold;
     color: #000;
@@ -114,7 +103,7 @@ textarea::placeholder {
     text-decoration: underline dotted;
 }
 
-.sidebar-meta .app-version:hover {
+.sidebar-footer .app-version:hover {
     color: #be1e2d;
 }
 
@@ -124,13 +113,30 @@ textarea::placeholder {
 
 .sidebar-footer {
     margin-top: auto;
-    padding: 0.75em 1em;
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding: 0.5em 1em;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 8pt;
+    color: #666;
+    background: #fff;
+    border-top: 1px solid #ccc;
+}
+
+.sidebar-footer-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1em;
-    font-size: 8pt;
-    color: #666;
+}
+
+.sidebar-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
 }
 
 .app-main {
@@ -1005,6 +1011,37 @@ textarea::placeholder {
     max-width: 560px;
 }
 
+.credits-heading {
+    margin: 1.2em 0 0.4em;
+    padding-top: 0.8em;
+    border-top: 1px solid #ccc;
+}
+
+.credits-list {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 0 0.8em;
+    font-size: 0.9em;
+}
+
+.credits-source + .credits-source {
+    border-top: 1px solid #e3e3e3;
+}
+
+.credits-source h4 {
+    margin: 0.7em 0 0.2em;
+}
+
+.credits-count {
+    font-weight: normal;
+    color: #666;
+}
+
+.credits-source p {
+    margin: 0.25em 0 0.6em;
+}
+
 /* The base .modal-panel's 1100px max-width suits the map/mission editors,
    not a one-line confirm/alert - clamp it down to something dialog-sized. */
 .confirm-panel {
@@ -1788,6 +1825,15 @@ textarea::placeholder {
     color: #000;
 }
 
+.map-tab-eye {
+    display: inline-flex;
+    align-items: center;
+}
+
+.map-tab-eye[aria-pressed='true'] {
+    color: #000;
+}
+
 .map-tab-close {
     font-size: 12pt;
     margin-left: -4px;
@@ -1884,4 +1930,46 @@ textarea::placeholder {
 
 .titled-container .collapsible-toggle .section-title {
     margin: 0;
+}
+
+/* Insert-symbol popover (SymbolPicker) - floats above the focused field */
+.symbol-popover {
+    position: fixed;
+    z-index: 100000;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 3px;
+    max-width: calc(100vw - 8px);
+    padding: 4px;
+    background: #fff;
+    border: 2px solid #111;
+    border-radius: 4px;
+    box-shadow: 3px 3px 0 #f5c400, 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.symbol-popover button {
+    min-width: 28px;
+    width: auto;
+    height: 28px;
+    padding: 2px 4px;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    flex: 0 0 auto;
+    background: #f2f2f2;
+    border: 1px solid #999;
+    border-radius: 3px;
+}
+
+.symbol-popover button:hover,
+.symbol-popover button:focus-visible {
+    background: #fff4b0;
+    border-color: #111;
+    outline: 2px solid #f5c400;
+}
+
+.symbol-popover .text-symbol {
+    font-size: 16px;
+    pointer-events: none;
+    vertical-align: middle;
 }

@@ -38,7 +38,7 @@ imports without it still load. See `sectors.md`.
 
 `Mission.layout.mapOwnPage?` (`'auto'|'on'|'off'`) was added later - read as `layout.mapOwnPage ?? 'auto'`, no schema bump. See `legend-sizing.md`.
 
-`Mission.extraMaps?: ExtraMap[]` (further maps, each `{ id, label, map: MapState }`) and `Mission.mapLabel?` (the main map's caption) were added later - read via `missionExtraMaps(mission)` (`src/data/extraMaps.ts`), no schema bump, absent in single-map missions and old imports. Old saves may carry a legacy `kind` on extra maps; it is ignored. See `extra-maps.md`.
+`Mission.extraMaps?: ExtraMap[]` (further maps, each `{ id, label, map: MapState }`) and `Mission.mapLabel?` (the main map's caption) plus the optional caption-visibility flags `Mission.mapLabelVisible?` / `ExtraMap.labelVisible?` (undefined = auto, true = show, false = hide; `mapCaptionVisible()`) were added later - read via `missionExtraMaps(mission)` (`src/data/extraMaps.ts`), no schema bump, absent in single-map missions and old imports. Old saves may carry a legacy `kind` on extra maps; it is ignored. See `extra-maps.md`.
 
 `Mission.source?: MissionSource` (`{ libraryId, code, author?, reference?: { url, version, note? } }`) records which curated library mission a mission was created from (`libraryMissionToMission`). Stored only - nothing renders it yet (the description is just the library intro); no schema bump, absent on hand-made missions and old imports, round-trips through export/import as a plain field.
 
@@ -48,3 +48,17 @@ imports without it still load. See `sectors.md`.
   bump, loose import. It REPLACES the older boolean `Campaign.ribbonAlternate?` (true = alternate): the old field is still read
   when `ribbonSide` is absent (`resolveRibbonSide`) and `parseCampaignJson`/`loadCampaign` fill `ribbonSide` from it
   (`migrateRibbonSide`, old field left in place, never written again). See `side-strip-ribbon.md`.
+
+- `Campaign.settings?: CampaignSettings` - the App Settings panel values `materialsGrouping` ('game'|'expansion'), `tileColourMode`
+  ('faded'|'vivid'), `pageNumbers` (bool), `sectorGridDivisions` (2..10). Optional, NO `schemaVersion` bump; exported JSON includes it.
+  The campaign is the source of truth (`useCampaignSetting(key)` in `campaignSettingsHooks.ts`, edits via `updateCampaignSettings`).
+  `normalizeCampaignSettings` (`data/campaignSettings.ts`) is the single validator (bad enum/non-boolean -> fallback, grid clamped),
+  used by `loadCampaign` and `parseCampaignJson`. Rules: a campaign WITH settings wins (and is copied into `appSettingsStore`, localStorage
+  `zc-app-settings`, which is now just the "last used" mirror); a legacy campaign WITHOUT settings is filled from those last-used values
+  (so existing users' look is unchanged). NEW campaigns (`createCampaign`, `resetCampaign`, first launch with no autosave, and the example
+  campaign, which just inherits the factory) get FIXED defaults: `ribbonSide: 'alternate'`, pageNumbers on, faded tiles, materials by game,
+  grid 5. `resolveRibbonSide` is unchanged: a legacy campaign lacking `ribbonSide` still resolves to 'right'.
+
+## Load-time text repair
+
+`loadCampaign` and `parseCampaignJson` run `repairCampaignText` (`src/data/textRepair.ts`) after `migrateRibbonSide`: it turns stray U+FFFD characters in mission name/description/objective/rule text into curly apostrophes or quotes, returning the same object when nothing needed fixing.

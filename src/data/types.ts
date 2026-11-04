@@ -87,6 +87,9 @@ export interface ExtraMap {
   // Mission.layout / Mission.legendPosition (read via layoutTarget()).
   layout?: MissionLayoutOverrides;
   legendPosition?: LegendPosition;
+  // Caption visibility: undefined = auto (shown), true = shown, false = hidden
+  // (the page then has no header and the map may use that height).
+  labelVisible?: boolean;
 }
 
 export interface BloodStain {
@@ -234,6 +237,9 @@ export interface Mission {
   // when extra maps exist (default: the translated "Map 1").
   extraMaps?: ExtraMap[];
   mapLabel?: string;
+  // Caption visibility of the main map: undefined = auto (shown only when the
+  // mission has extra maps), true = always, false = hidden. See extraMaps.ts.
+  mapLabelVisible?: boolean;
   // Provenance of a mission created from the curated library. Stored only -
   // nothing renders it yet (the printed description carries no source line).
   source?: MissionSource;
@@ -298,6 +304,22 @@ export const CAMPAIGN_SCHEMA_VERSION = 1 as const;
 
 export type RibbonSide = 'alternate' | 'right' | 'left';
 
+export type MaterialsGroupingMode = 'game' | 'expansion';
+// 'faded' = the printed-mission-map look of the original art; 'vivid' = restored contrast/colour
+// (see docs/architecture/multi-game-tile-catalog.md, "Tile colour variants").
+export type TileColourMode = 'faded' | 'vivid';
+
+// App Settings that travel with the campaign (Campaign.settings). See
+// data/campaignSettings.ts for defaults + normalization, data-model.md for the rules.
+export interface CampaignSettings {
+  materialsGrouping: MaterialsGroupingMode;
+  tileColourMode: TileColourMode;
+  // Print the booklet page number under the side ribbon.
+  pageNumbers: boolean;
+  // Sector brush resolution (N x N cells per tile), 2..10. Editor-only.
+  sectorGridDivisions: number;
+}
+
 export interface Campaign {
   schemaVersion: typeof CAMPAIGN_SCHEMA_VERSION;
   id: string;
@@ -343,6 +365,10 @@ export interface Campaign {
   // LEGACY (pre ribbonSide): true meant 'alternate', false/absent 'right'.
   // Still read when ribbonSide is absent; never written any more.
   ribbonAlternate?: boolean;
+  // App Settings stored with the campaign. Optional, no schemaVersion bump:
+  // load/import fills it from the last-used values when absent (see
+  // normalizeCampaignSettings in data/campaignSettings.ts).
+  settings?: CampaignSettings;
   // Added after the initial release - same undefined-at-runtime caveat as
   // docType above applies to campaigns predating this field.
   coverPage: CoverPage;

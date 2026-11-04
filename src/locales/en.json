@@ -12,6 +12,11 @@
     "reset": "Reset",
     "reorder": "Drag to reorder"
   },
+  "desktopOnly": {
+    "heading": "Please use a desktop or laptop",
+    "message": "The Campaign Builder needs a larger screen to design maps and print booklets. Open it in a browser on a desktop or laptop computer.",
+    "continue": "Continue anyway"
+  },
   "sidebar": {
     "title": "Zombicide Campaign Builder",
     "autosaveNotice": "Changes are autosaved in this browser",
@@ -140,13 +145,30 @@
     "title": "Changelog"
   },
   "license": {
-    "button": "License",
-    "title": "License & Disclaimer",
+    "button": "License & Credits",
+    "title": "License & Credits",
     "intro": "This tool is free, non-commercial, and made by fans for Zombicide players.",
     "purpose": "It exists purely to help players design, print, and share their own custom Zombicide campaigns and missions with the community. Nothing here is sold, and no profit is made from it.",
     "rights": "All Zombicide artwork, tiles, tokens, illustrations, and trademarks belong to their original rights holders (CMON / Guillotine Games and the respective illustrators). The author of this tool does not own or claim any rights to that material — it is used here only to let existing Zombicide owners lay out and print materials for their own personal, non-commercial use.",
     "affiliation": "This project is unofficial and fan-made. It is not affiliated with, endorsed by, or sponsored by CMON, Guillotine Games, or any Zombicide rights holder.",
-    "removal": "If a rights holder would like any material removed, please reach out and it will be taken down promptly."
+    "removal": "If a rights holder would like any material removed, please reach out and it will be taken down promptly.",
+    "credits": {
+      "title": "Credits",
+      "intro": "Every mission in the Mission Library and the Campaign Generator was designed by someone else. Thank you to all of them.",
+      "designers": "Designers:",
+      "wm": "Official weekly missions",
+      "wmNote": "Published by CMON / Guillotine Games (Zombicide 2nd edition). Missions without a named designer below are credited to the publisher.",
+      "kvm": "KristovM fan missions",
+      "kvmNote": "Fan missions by KristovM, shared with the community.",
+      "kvmgn": "KristovM Gaming Nights",
+      "kvmgnNote": "Gaming-night mission arcs by KristovM.",
+      "dd": "KristovM DD missions",
+      "ddNote": "Fan missions by KristovM.",
+      "udo": "Udo's Hall of Fame (adapted)",
+      "udoNote": "Maps and ideas from Udo's 3D World Zombicide Mission Generator Hall of Fame; the mission text was rewritten for this tool.",
+      "classic": "Classic fan missions (1st edition)",
+      "classicNote": "Zombicide 1st edition missions collected on Board Game Compendium. Original rights belong to their designers (and to Guillotine Games / Edge Entertainment for their published missions)."
+    }
   },
   "appSettings": {
     "title": "App Settings",
@@ -170,6 +192,7 @@
     "add": "Add map",
     "mapN": "Map {n}",
     "rename": "Rename map (double-click the tab)",
+    "showName": "Show map name on the page (toggle)",
     "renameInput": "Map name",
     "delete": "Delete map",
     "reorderHint": "Drag a tab to reorder, or press Alt+Left / Alt+Right",
@@ -676,9 +699,9 @@
     },
     "source": {
       "wm": "Official weekly missions",
-      "kvm": "Kvm fan missions",
-      "kvmgn": "Kvm Gaming Nights",
-      "dd": "DD",
+      "kvm": "KristovM fan missions",
+      "kvmgn": "KristovM Gaming Nights",
+      "dd": "KristovM DD missions",
       "udo": "Udo's Hall of Fame (adapted)",
       "classic": "Classic fan missions (1st edition)"
     },
@@ -891,5 +914,22 @@
       "houseRules": "House rules night",
       "houseRulesHelp": "Optional house rules on every random mission and a random difficulty curve."
     }
+  },
+  "symbols": {
+    "insert": "Insert symbol",
+    "d1": "Die 1",
+    "d2": "Die 2",
+    "d3": "Die 3",
+    "d4": "Die 4",
+    "d5": "Die 5",
+    "d6": "Die 6",
+    "noise": "Noise",
+    "door": "Door",
+    "objective": "Objective",
+    "objectiveRed": "Red objective",
+    "objectiveBlue": "Blue objective",
+    "objectiveGreen": "Green objective",
+    "spawn": "Spawn",
+    "exit": "Exit"
   }
 }

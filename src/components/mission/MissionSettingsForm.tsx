@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { SymbolPicker } from './SymbolPicker';
 import type { Difficulty } from '../../data/types';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -13,6 +15,7 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
   const { t } = useTranslation();
   const mission = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId));
   const updateMissionMeta = useCampaignStore((s) => s.updateMissionMeta);
+  const descriptionRef = useRef<HTMLTextAreaElement>(null);
 
   if (!mission) return null;
 
@@ -77,9 +80,11 @@ export function MissionSettingsForm({ missionId }: { missionId: string }) {
         <label htmlFor="mission-description">{t('mission.description')}</label>
         <textarea
           id="mission-description"
+          ref={descriptionRef}
           value={mission.description}
           onChange={(e) => updateMissionMeta(missionId, { description: e.target.value })}
         />
+        <SymbolPicker targetRef={descriptionRef} value={mission.description} onChange={(description) => updateMissionMeta(missionId, { description })} />
       </div>
     </div>
   );

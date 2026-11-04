@@ -39,6 +39,19 @@ Labels: a blank label shows the translated default `maps.mapN` ("Map {n}"): main
 position (so reordering renumbers blank ones). The editor adds maps with a blank label; the generator and the library
 store explicit labels ("Map 2", "Catacombs"...).
 
+## Map name captions (`MapCaption`, `mapCaptionVisible`)
+
+One shared look (`src/components/booklet/MapCaption.tsx`): `variant="inline"` = small bold `.map-caption-inline` line above a
+map that shares its page with the text (in flow, `INLINE_CAPTION_HEIGHT` 18px subtracted from the solver's
+`availableHeight`, no more zero-height trick); `variant="page"` = the 28px `.map-page-header` on map-only pages
+(`OWN_PAGE_HEADER_HEIGHT`). Visibility per map: `Mission.mapLabelVisible?` (main) / `ExtraMap.labelVisible?` (extras):
+`undefined` = auto (main shown only when the mission has extra maps; extras always shown), `true` = always (even a
+single-map mission, text `mapLabel || "Map 1"`), `false` = hidden (no header, the 28px/18px budget is reclaimed so the map
+can grow). `mapCaptionVisible(mission, mapId?)` in `extraMaps.ts` is the single reader. Store:
+`setMapLabelVisible(missionId, mapId | null, visible)`. Editor: an eye button (`data-testid="map-name-toggle"`,
+`aria-pressed`, slashed when hidden) on the active tab in `MapTabs`, next to the rename pencil. No schema bump; old saves
+read as auto.
+
 ## Store API (`campaignStore.ts`)
 
 `mapId` is `null`/omitted for the main map, else an `ExtraMap.id`.
@@ -93,8 +106,7 @@ tokens/sectors, honouring `mission.legendEnabled`). Its size comes from `solveMi
 (`useMissionLayoutEditor({ mapId: extra.id, ... })`: map resize/move, legend resize/move/unsnap, free legend) and renders
 through the shared `MapLegendBlock`/`FreeLegend`, with its own `useMeasuredLegendAlong` measurement; see
 `legend-layout-editor.md`. The map in flow is now centred like the main map (`marginLeft: layout.mapOffsetX`, auto right
-margin) instead of being left-aligned. The main map gets the caption `mapLabel || "Map 1"` only when extra maps exist (in the own-page header, or
-as a zero-height `.map-caption-inline` in the map section's padding so the solver budget is untouched). "Material needed"
+margin) instead of being left-aligned. The main map's caption follows "Map name captions" above. "Material needed"
 lists every map's tiles (main first); the required-tiles diagram stays main-map-only. Each sheet has the side strip;
 nothing numbers pages, so no counter changed. `contentWidthFor` lives in `missionLayout.ts`. A 2x1 map fills the content
 width and a 1x2 map the page height (the scale is not capped at native size).
@@ -115,7 +127,7 @@ WM30 prints a text page + "Map 1" page + "Map 2" page, each with its own legend.
 
 - Thumbnails (sidebar, generator `MapThumbnail`) and the generator's analysis show the main map only.
 - Blood stains/artwork stay on the mission's first page; extra map pages have none.
-- Example campaign has no extra maps (nothing to copy).
+- Example campaign: M3 has a second map, "Radio Tower" (see `example-campaign.md`).
 
 Update: the extra map page header is now just the map label (no mission name); the budget is still
 `OWN_PAGE_HEADER_HEIGHT` (28px) since an extra map always has a caption. The main map's own page shows `mapLabel || "Map 1"` as
