@@ -79,3 +79,7 @@ A free-placed map+legend (`.map-and-legend-free`, z-index 4) is
 bounding box (e.g. the empty area under a short side legend) used to swallow
 clicks on stains/artwork showing through. Stains truly under the visible
 map/legend stay unclickable by design.
+
+The same goes for the map itself, flow or free: `.map-diagram` takes no pointer events, only its `.placed-tile`,
+`.placed-token` and `.layout-handle` children do (a click on one still bubbles to the map's `onClick`). So the empty
+cells of an L-shaped map let stains and artwork underneath be selected and dragged.

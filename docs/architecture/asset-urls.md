@@ -18,7 +18,7 @@ asset is referenced:
 - **A literal path string in TS/TSX** (e.g. `'/images/foo.png'` used
   directly as a prop or object field) is **not** touched by Vite at all -
   it's just a string, indistinguishable at build time from any other
-  string. This is a real bug that shipped once: `exampleCampaign.ts` set
+  string. This is a real bug that shipped once: the old `exampleCampaign.ts` set
   the sample cover's `illustrationDataUrl` to the literal
   `'/images/default_cover.png'`, which resolves in the browser as
   `https://<domain>/images/default_cover.png` - correct only when the app

@@ -81,6 +81,15 @@ objectives.
 selectors whose ID specificity beat the plain `div[hidden]` rule, which made the
 Campaign Settings section impossible to collapse.
 
+## Rules placement (`Mission.rulesLayout`)
+
+`RulesLayoutToggle` (a two-label pill switch like `ObjectivesOrderToggle`, on the Special Rules heading row via `RepeatableListEditor`'s `titleControls`; writes through `updateMissionMeta`) picks where the rules go:
+
+- Next column (`nextColumn`, default, unchecked, stored as `undefined`): rules start the right column - the classic layout, untouched.
+- After objectives (`followObjectivesMapBeside`, checked): rules follow the objectives; text fills the left column and then continues right; the map sits at the end of the right column (the reference layout).
+
+Any other stored string, including a legacy `followObjectives` from the removed balanced mode, is read as `nextColumn`. The after-objectives mode always uses the measured text flow (`print.md` "Rules follow the objectives"); the setting is per mission and independent of `mapOwnPage`.
+
 ## Rule-title punctuation
 
 `print.css` used to blindly append a period after every special rule's

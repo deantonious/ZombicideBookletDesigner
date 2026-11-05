@@ -79,6 +79,11 @@ export interface MapState {
  * schemaVersion bump. Old saves may carry a `kind: 'floor' | 'map'` field from
  * a removed feature; it is ignored. See docs/architecture/extra-maps.md.
  */
+/** 'nextColumn' = rules start the right column (default); 'followObjectivesMapBeside' = rules follow the objectives,
+ * text fills the left column then continues right, the map sits in the right column. Any other stored string
+ * (e.g. a legacy 'followObjectives') behaves as 'nextColumn'. */
+export type RulesLayout = 'nextColumn' | 'followObjectivesMapBeside';
+
 export interface ExtraMap {
   id: string;
   label: string;
@@ -244,6 +249,11 @@ export interface Mission {
   description: string;
   objectives: Objective[];
   specialRules: SpecialRule[];
+  // Where the special rules sit relative to the objectives and the map (see
+  // objectives-and-rules.md). Possibly undefined at runtime; undefined =
+  // 'nextColumn' (the classic layout). Deliberately NOT in `layout`:
+  // hasManualMapLayout treats any key there as a hand-tuned layout.
+  rulesLayout?: RulesLayout;
   map: MapState;
   // Further maps, in print order, after `map` (the main/first map).
   // Optional and possibly undefined at runtime - read via

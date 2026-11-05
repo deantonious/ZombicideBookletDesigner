@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { current } from 'immer';
 import { immer } from 'zustand/middleware/immer';
 import type {
   BloodStain,
@@ -26,6 +27,7 @@ import { mapById, missionExtraMaps } from '../data/extraMaps';
 import { extraPageKey } from '../data/decorationPages';
 import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
 import { repairCampaignText } from '../data/textRepair';
+import { rotateMapClockwise } from '../data/mapRotation';
 import { migrateRibbonSide } from '../components/booklet/ribbonSide';
 import { normalizeCampaignSettings, withCampaignSettings } from '../data/campaignSettings';
 import { lastUsedSettings, useAppSettingsStore } from './appSettingsStore';
@@ -98,6 +100,7 @@ interface CampaignStoreState {
         | 'legendEnabled'
         | 'diagramEnabled'
         | 'objectivesOrdered'
+        | 'rulesLayout'
       >
     >,
   ) => void;
@@ -123,6 +126,7 @@ interface CampaignStoreState {
   bringTokenToFront: (missionId: string, tokenId: string, mapId?: string | null) => void;
   removeToken: (missionId: string, tokenId: string, mapId?: string | null) => void;
   clearMap: (missionId: string, mapId?: string | null) => void;
+  rotateMap: (missionId: string, mapId?: string | null) => void;
 
   // Map sectors (see docs/architecture/sectors.md). `namePrefix` is the
   // localized "Sector" word - the store has no i18n access.
@@ -517,6 +521,16 @@ export const useCampaignStore = create<CampaignStoreState>()(
         map.tiles = [];
         map.tokens = [];
         map.sectors = [];
+      }),
+
+    rotateMap: (missionId, mapId) =>
+      set((state) => {
+        const map = mapOf(state.campaign, missionId, mapId);
+        if (!map) return;
+        const rotated = rotateMapClockwise(current(map));
+        map.tiles = rotated.tiles;
+        map.tokens = rotated.tokens;
+        if (rotated.sectors) map.sectors = rotated.sectors;
       }),
 
     addSector: (missionId, namePrefix, mapId) => {

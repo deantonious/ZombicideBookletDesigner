@@ -80,7 +80,14 @@
     padding-right: var(--theme-page-margin-left, 60px);
 }
 
-.page main .map-diagram.clickable,
+/* Only what is actually drawn on the map takes the pointer, NOT the
+   .map-diagram box: an L-shaped map's empty cells must let clicks through to a
+   blood stain / placed artwork showing through them. A click on a tile or token
+   still bubbles to .map-diagram's own onClick. Rule also covers a free-placed
+   map (.map-and-legend-free is pointer-events: none too). */
+.map-diagram.clickable .placed-tile,
+.map-diagram.clickable .placed-token,
+.map-diagram.clickable .layout-handle,
 .page main .map-diagram-placeholder {
     pointer-events: auto;
 }
@@ -121,6 +128,18 @@
 .mission-map-section {
     padding: 10px;
 }
+
+/* Map sitting in the right text column ('followObjectivesMapBeside', print.md):
+   the column already has 10px side padding, so the section adds none
+   (missionLayout.ts's besideColumnInput budgets exactly that inner width), and
+   .column's overflow-wrap:anywhere must not leak into the legend labels. The
+   10px vertical padding stays, matching SECTION_VERTICAL_CHROME. */
+.mission-map-section.beside {
+    padding-left: 0;
+    padding-right: 0;
+    overflow-wrap: normal;
+}
+
 
 /* Text flow across columns and pages (textFlow.ts / useTextFlow.tsx). When the
    mission text does not fit one page it is cut into blocks; each block sits in a
@@ -426,7 +445,6 @@
     z-index: 2;
 }
 
-.map-and-legend-free .map-diagram.clickable,
 .map-and-legend-free .map-diagram-placeholder,
 .map-and-legend-free .layout-handle {
     pointer-events: auto;
@@ -1361,12 +1379,13 @@
 }
 
 /* Map-name caption (MapCaption.tsx): a child of .map-diagram, riding on the map's top-left corner - left edge on the
-   map's left edge, bottom MAP_CAPTION_GAP (4px) above its top edge. --map-caption-lift raises it over a 'top' legend.
-   The room above the map is reserved by .map-caption-spacer (in flow) + the solver's mapCaptionClearance. */
+   map's left edge, bottom MAP_CAPTION_GAP (4px) above its top edge; with an attached 'top' legend the caption goes BELOW
+   the map instead (.caption-below, MapCaption.tsx's mapCaptionBelow). The room is reserved by .map-caption-spacer (in
+   flow, on the caption's side) + the solver's mapCaptionClearance. */
 .map-caption-float {
     position: absolute;
     left: 0;
-    bottom: calc(100% + 4px + var(--map-caption-lift, 0px));
+    bottom: calc(100% + 4px);
     box-sizing: border-box;
     display: flex;
     align-items: center;
@@ -1374,6 +1393,11 @@
     line-height: 1;
     font-weight: bold;
     text-align: left;
+}
+
+.map-and-legend.caption-below .map-caption-float {
+    bottom: auto;
+    top: calc(100% + 4px);
 }
 
 .map-caption-float-inline {

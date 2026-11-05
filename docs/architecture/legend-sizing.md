@@ -724,6 +724,14 @@ theme top/bottom margins - header.
   diagram never overlap it. On a flipped (left-ribbon) page the map page
   uses mirrored `pageMargins` (`ribbonSide.ts`).
 
+**Map beside the text (`Mission.rulesLayout = 'followObjectivesMapBeside'`).** The solver gets a narrower budget, not a new mode:
+`besideColumnInput(input, columnRoom)` returns overrides with `contentWidth = floor((contentWidth + 20) / 2 - 20)` (the right column's inner width:
+half the `main` box minus `.column`'s 10px side padding; `.mission-map-section.beside` adds none), `availableHeight = columnRoom` (free height inside the column's
+content box, minus the inline caption), and the column-gap/text-edge fields null (no dragging up over text). The section keeps its 10px vertical padding, so
+`SECTION_VERTICAL_CHROME` (20 padding + 2x10 block margins) applies unchanged. `decideMapOwnPage(..., singleOverride)` applies it only to the `singleScale` solve
+(`overrides` stays `{}`, the own-page solve is full width). With an automatic legend side, `chooseBesideLegendPosition(input, legalSides, resolved)` prefers `top`
+(reference layout) and only switches to `bottom`/the resolved side for a map more than 5% larger; an explicit side is used as is. See `print.md`.
+
 **Text that needs several pages.** When the mission text itself overflows a page it is flowed over continuation pages and the map
 is placed under the last text page (or on its own page) by `chooseFlowPlan`, which uses this section's `decideMapOwnPage`
 threshold logic with the room left under that page's text; see "Text flow across columns and pages" in `print.md`.

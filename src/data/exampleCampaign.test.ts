@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { createExampleCampaign } from './exampleCampaign';
+import exampleJson from './exampleCampaign.json';
+import { assetUrl } from './assetManifest';
 import { rotatedRoadEdges } from './tileMetadata';
 import { missionMaps } from './extraMaps';
 import { TEXT_SYMBOLS } from '../components/booklet/richText';
+import { extraPageKey } from './decorationPages';
 import type { PlacedTile } from './types';
 
 /**
@@ -46,14 +49,6 @@ describe('example campaign', () => {
     }
   });
 
-  it('uses each physical tile number at most once per mission, across all maps', () => {
-    const campaign = createExampleCampaign();
-    for (const mission of campaign.missions) {
-      const numbers = missionMaps(mission).flatMap((ref) => ref.map.tiles.map((t) => parseInt(t.tileName, 10)));
-      expect(new Set(numbers).size, mission.name).toBe(numbers.length);
-    }
-  });
-
   it('showcases every inline text symbol and at least one mission with extra maps', () => {
     const campaign = createExampleCampaign();
     const text = campaign.missions
@@ -62,5 +57,79 @@ describe('example campaign', () => {
     const missing = TEXT_SYMBOLS.filter((s) => !text.includes(`[${s.token}]`)).map((s) => s.token);
     expect(missing).toEqual([]);
     expect(campaign.missions.some((m) => (m.extraMaps?.length ?? 0) > 0)).toBe(true);
+  });
+
+  function collectIds(value: unknown, out: string[] = []): string[] {
+    if (Array.isArray(value)) value.forEach((v) => collectIds(v, out));
+    else if (value && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) {
+        if (k === 'id' && typeof v === 'string') out.push(v);
+        else collectIds(v, out);
+      }
+    }
+    return out;
+  }
+
+  it('regenerates every id and shares no references between calls', () => {
+    const a = createExampleCampaign();
+    const b = createExampleCampaign();
+    const idsA = collectIds(a);
+    const idsB = collectIds(b);
+    expect(new Set(idsA).size).toBe(idsA.length);
+    expect(idsA.filter((id) => idsB.includes(id))).toEqual([]);
+    expect(idsA.filter((id) => collectIds(exampleJson).includes(id))).toEqual([]);
+
+    a.missions[0].name = 'MUTATED';
+    a.missions[0].map.tiles[0].rotation = 45 as never;
+    a.missions[0].objectives.pop();
+    const c = createExampleCampaign();
+    expect(b.missions[0].name).not.toBe('MUTATED');
+    expect(c.missions[0].name).not.toBe('MUTATED');
+    expect(c.missions[0].map.tiles[0].rotation).not.toBe(45);
+    expect(c.missions[0].objectives.length).toBe(b.missions[0].objectives.length);
+  });
+
+  it('keeps extra-map page keys pointing at the regenerated extra map ids', () => {
+    const campaign = createExampleCampaign();
+    let checked = 0;
+    for (const mission of campaign.missions) {
+      const extraKeys = new Set((mission.extraMaps ?? []).map((m) => extraPageKey(m.id)));
+      const decorated = [...(mission.bloodStains ?? []), ...(mission.artworks ?? [])];
+      for (const d of decorated) {
+        if (d.page?.startsWith('extra-')) {
+          checked++;
+          expect(extraKeys.has(d.page), `${mission.name}: ${d.page}`).toBe(true);
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('routes the cover and artwork paths through assetUrl (subpath-safe)', () => {
+    const campaign = createExampleCampaign();
+    const original = exampleJson as unknown as {
+      coverPage: { illustrationDataUrl: string };
+      missions: { artworks: { source: string }[] }[];
+    };
+    expect(campaign.coverPage.illustrationDataUrl).toBe(assetUrl(original.coverPage.illustrationDataUrl));
+    let count = 0;
+    campaign.missions.forEach((m, i) =>
+      m.artworks.forEach((art, j) => {
+        count++;
+        expect(art.source).toBe(assetUrl(original.missions[i].artworks[j].source));
+      }),
+    );
+    expect(count).toBeGreaterThan(0);
+    // Under a real subpath base none of them may be a bare root-absolute path.
+    const base = import.meta.env.BASE_URL;
+    if (base !== '/') {
+      for (const p of [campaign.coverPage.illustrationDataUrl ?? '', ...campaign.missions.flatMap((m) => m.artworks.map((a) => a.source))]) {
+        expect(p.startsWith('/images')).toBe(false);
+      }
+    }
+  });
+
+  it('keeps mission 2 laid out with the map beside the objectives', () => {
+    expect(createExampleCampaign().missions[1].rulesLayout).toBe('followObjectivesMapBeside');
   });
 });

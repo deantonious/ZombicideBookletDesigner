@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  besideColumnInput,
   blockYMinAt,
+  chooseBesideLegendPosition,
   decideMapOwnPage,
   hasManualMapLayout,
   OWN_PAGE_MIN_SCALE,
@@ -2178,6 +2180,112 @@ describe('diagramPosition clamps into the same printable margin box as mapPositi
     const diagH = 3 * TILE_DIAGRAM_CHIP_PX;
     expect(result.diagramPosition!.x).toBe(794 - margins.right - diagW);
     expect(result.diagramPosition!.y).toBe(1123 - margins.bottom - diagH);
+  });
+});
+
+describe('map caption clearance by side', () => {
+  const free = (legendPosition: 'top' | 'bottom', over: Partial<LayoutInput> = {}) =>
+    baseInput({
+      legendPosition,
+      legendEntryCount: 4,
+      mapCaptionClearance: 22,
+      overrides: { mapPosition: { x: 0, y: 99999 } },
+      ...over,
+    });
+  const marginBottom = 1123 - DEFAULT_PAGE_MARGINS.bottom;
+
+  it('top legend: the caption below the map shrinks the free y max by its clearance', () => {
+    const withCap = solveMissionLayout(free('top'));
+    const noCap = solveMissionLayout(free('top', { mapCaptionClearance: 0 }));
+    expect(withCap.mapPosition!.y).toBeCloseTo(noCap.mapPosition!.y - 22, 5);
+    expect(withCap.mapPosition!.y + withCap.legendHeight + MAP_LEGEND_GAP + withCap.mapHeight + 22).toBeLessThanOrEqual(
+      marginBottom + 1,
+    );
+  });
+
+  it('top legend: no clearance above (free y min = margin top)', () => {
+    const r = solveMissionLayout(free('top', { overrides: { mapPosition: { x: 0, y: -500 } } }));
+    expect(r.mapPosition!.y).toBe(DEFAULT_PAGE_MARGINS.top);
+  });
+
+  it('bottom legend and no legend: caption above, so y min = margin top + clearance and the max is unchanged', () => {
+    for (const over of [{}, { legendEntryCount: 0 }]) {
+      const min = solveMissionLayout(free('bottom', { ...over, overrides: { mapPosition: { x: 0, y: -500 } } }));
+      expect(min.mapPosition!.y).toBe(DEFAULT_PAGE_MARGINS.top + 22);
+      const withCap = solveMissionLayout(free('bottom', over));
+      const noCap = solveMissionLayout(free('bottom', { ...over, mapCaptionClearance: 0 }));
+      expect(withCap.mapPosition!.y).toBe(noCap.mapPosition!.y);
+    }
+  });
+
+  it('a detached (free) legend keeps the caption above even with legendPosition top', () => {
+    const r = solveMissionLayout(
+      free('top', { overrides: { mapPosition: { x: 0, y: -500 }, legendFreePosition: { x: 0, y: 0 } } }),
+    );
+    expect(r.legendPlacement).toBe('free');
+    expect(r.mapPosition!.y).toBe(DEFAULT_PAGE_MARGINS.top + 22);
+  });
+});
+
+describe('besideColumnInput', () => {
+  it('halves the section width to the column inner width and nulls the drag-room fields', () => {
+    const input = baseInput({ contentWidth: 622, columnGapLeft: 5, columnTextRightOfLeft: 9 });
+    const o = besideColumnInput(input, 300);
+    expect(o.contentWidth).toBe(Math.floor((622 + 20) / 2 - 20));
+    expect(o.availableHeight).toBe(300);
+    expect(o.columnGapLeft).toBeNull();
+    expect(o.columnGapRight).toBeNull();
+    expect(o.columnTextRightOfLeft).toBeNull();
+    expect(o.columnTextLeftOfRight).toBeNull();
+    expect(besideColumnInput(input, -5).availableHeight).toBe(0);
+  });
+});
+
+describe('decideMapOwnPage singleOverride', () => {
+  it('applies only to the beside solve, not to the own-page solve', () => {
+    const wide = baseInput({
+      mapNativeWidth: 640,
+      mapNativeHeight: 640,
+      edgeSpansNative: fullSpans(640, 640),
+      availableHeight: 900,
+    });
+    const plain = decideMapOwnPage(wide, 'auto', true, false);
+    const narrow = decideMapOwnPage(wide, 'auto', true, false, false, false, besideColumnInput(wide, 900));
+    expect(narrow.singleScale).toBeLessThan(plain.singleScale);
+    expect(narrow.ownScale).toBe(plain.ownScale);
+    expect(narrow.ownAvailableHeight).toBe(plain.ownAvailableHeight);
+  });
+});
+
+describe('chooseBesideLegendPosition', () => {
+  const column = (over: Partial<LayoutInput> = {}) =>
+    baseInput({
+      contentWidth: 290,
+      availableHeight: 500,
+      mapNativeWidth: 384,
+      mapNativeHeight: 384,
+      edgeSpansNative: fullSpans(384, 384),
+      legendEntryCount: 3,
+      legendPosition: 'right',
+      ...over,
+    });
+  const all = ['top', 'bottom', 'left', 'right'];
+
+  it('prefers top when it is legal and not clearly worse', () => {
+    expect(chooseBesideLegendPosition(column(), all, 'right')).toBe('top');
+  });
+
+  it('falls back to the first legal side of top/bottom/resolved', () => {
+    expect(chooseBesideLegendPosition(column(), ['bottom', 'right'], 'right')).toBe('bottom');
+    expect(chooseBesideLegendPosition(column(), ['left'], 'left')).toBe('left');
+  });
+
+  it('switches only for a map more than 5% larger', () => {
+    const short = column({ availableHeight: 200 });
+    const scale = (side: 'top' | 'right') =>
+      solveMissionLayout({ ...short, legendPosition: side, overrides: {}, measuredLegendAlong: null }).mapScale;
+    const expected = scale('right') > scale('top') * 1.05 ? 'right' : 'top';
+    expect(chooseBesideLegendPosition(short, ['top', 'right'], 'right')).toBe(expected);
   });
 });
 

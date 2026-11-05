@@ -26,7 +26,7 @@ import {
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { mapCaptionVisible, mapDiagramEnabled, mapLegendEnabled, missionExtraMaps } from '../../data/extraMaps';
-import { MapCaption, MapCaptionSpacer, mapCaptionClearance } from './MapCaption';
+import { MapCaption, MapCaptionSpacer, mapCaptionBelow, mapCaptionClearance } from './MapCaption';
 import type { ExtraMap, Mission, MissionLayoutOverrides, PageSize } from '../../data/types';
 
 const NO_OVERRIDES: MissionLayoutOverrides = {};
@@ -159,6 +159,7 @@ export function ExtraMapPage({
 
   const extraIdx = missionExtraMaps(mission).findIndex((f) => f.id === extra.id);
   const label = extra.label.trim() || t('maps.mapN', { n: extraIdx + 2 });
+  const captionBelow = mapCaptionBelow(hasLegend, legendPosition, layout.legendPlacement);
   const captionNode = captionVisible ? <MapCaption label={label} variant="page" /> : undefined;
   const mapNode =
     layout.diagramPlacement === 'beside' ? (
@@ -212,11 +213,12 @@ export function ExtraMapPage({
       >
         <main>
           <div className="mission-map-section" ref={mapSectionRef}>
-            {captionVisible && <MapCaptionSpacer variant="page" />}
             {layout.diagramPlacement === 'above' && (
               <TileDiagramView tiles={map.tiles} campaignGame={campaignGame} onMovePointerDown={onDiagramMovePointerDown} />
             )}
+            {captionVisible && !captionBelow && <MapCaptionSpacer variant="page" />}
             <MapLegendBlock {...blockProps} placement="flow" flowStyle={flowStyle} />
+            {captionVisible && captionBelow && <MapCaptionSpacer variant="page" />}
           </div>
         </main>
         {dropZoneOverlay}

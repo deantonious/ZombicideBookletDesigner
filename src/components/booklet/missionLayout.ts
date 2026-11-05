@@ -1847,7 +1847,13 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   // `blockWidth` - the two only differ when the legend renders wider than
   // the map (blockWidth = max of the two), which is exactly the case the
   // whole-block fallback got wrong.
-  const capC = Math.max(0, input.mapCaptionClearance ?? 0);
+  // The caption sits BELOW the map with an attached 'top' legend (MapCaption.tsx's mapCaptionBelow, mirrored here:
+  // this module cannot import it), otherwise above. Above-clearance feeds the upward-drag model and the free-y min
+  // clamp; below-clearance only shrinks the free-y max clamp (flow budget already excludes the caption's height).
+  const capTotal = Math.max(0, input.mapCaptionClearance ?? 0);
+  const captionBelow = attachedLegend && legendPosition === 'top';
+  const capC = captionBelow ? 0 : capTotal;
+  const capBelowC = captionBelow ? capTotal : 0;
   const elements: BlockElement[] = [];
   if (legendIsSide && attachedLegend) {
     const renderedLegendWidth = legendWidth;
@@ -1870,7 +1876,7 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
       });
     }
   } else if (legendPosition === 'top' && attachedLegend) {
-    // The caption is lifted above the legend here (see MapLegendBlock), so the legend carries the clearance.
+    // The caption is below the map here (capC is 0), so nothing carries top clearance.
     elements.push({ relLeft: legendAlongOffset, relRight: legendAlongOffset + renderedAlong, topOffset: 0, captionClearance: capC });
     elements.push({ relLeft: 0, relRight: mapW + besideExtra, topOffset: legendHeight + MAP_LEGEND_GAP });
   } else if (legendPosition === 'bottom' && attachedLegend) {
@@ -1954,7 +1960,7 @@ export function solveMissionLayout(input: LayoutInput): LayoutResult {
   let mapPosition: { x: number; y: number } | null = null;
   if (isFreeMap) {
     const maxX = Math.max(marginBox.left, marginBox.right - blockWidth);
-    const maxY = Math.max(marginBox.top, marginBox.bottom - blockHeight);
+    const maxY = Math.max(marginBox.top, marginBox.bottom - blockHeight - capBelowC);
     mapPosition = {
       x: clamp(overrides.mapPosition!.x, marginBox.left, maxX),
       y: clamp(overrides.mapPosition!.y, marginBox.top + capC, Math.max(marginBox.top + capC, maxY)),
@@ -2074,6 +2080,8 @@ export function decideMapOwnPage(
   legendMayGoBottom = false,
   /** The map page shows a map-label caption (the mission has several maps). */
   hasCaption = false,
+  /** Budget overrides applied ONLY to the beside-the-text (`singleScale`) solve, e.g. `besideColumnInput`. */
+  singleOverride?: Partial<LayoutInput>,
 ): MapOwnPageDecision {
   const ownAvailableHeight = Math.max(
     0,
@@ -2092,7 +2100,7 @@ export function decideMapOwnPage(
   if (!hasTiles || m === 'off' || (m === 'auto' && hasManualMapLayout)) {
     return { ownPage: false, singleScale: 0, ownScale: 0, ownAvailableHeight, ownLegendPosition: null };
   }
-  const singleScale = solveMissionLayout(neutral).mapScale;
+  const singleScale = solveMissionLayout({ ...neutral, ...singleOverride }).mapScale;
   const ownInput: LayoutInput = { ...neutral, availableHeight: ownAvailableHeight };
   let ownScale = solveMissionLayout(ownInput).mapScale;
   // A side legend (left/right) shares the page WIDTH with the map; a big board is then width-limited. Below the map it
@@ -2107,6 +2115,58 @@ export function decideMapOwnPage(
   }
   const ownPage = m === 'on' || (singleScale < OWN_PAGE_MIN_SCALE && ownScale >= singleScale * OWN_PAGE_MIN_GAIN);
   return { ownPage, singleScale, ownScale, ownAvailableHeight, ownLegendPosition: ownPage ? ownLegendPosition : null };
+}
+
+/**
+ * Budget for a map sitting in the right text column ('followObjectivesMapBeside'),
+ * as overrides on the full-width input. Width: the column's inner width -
+ * each of the two columns is half of the `main` content box, minus its own
+ * 10px side padding (`.mission-map-section.beside` has no side padding of its
+ * own). Height: `columnRoom` is the free height inside the column's content
+ * box; the section keeps its 10px vertical padding, so SECTION_VERTICAL_CHROME
+ * (padding 20 + map-block margins 20) applies unchanged. The column gap and
+ * text-edge fields are null so the map cannot be dragged up over text.
+ */
+export function besideColumnInput(input: LayoutInput, columnRoom: number): Partial<LayoutInput> {
+  return {
+    contentWidth: Math.floor((input.contentWidth + SECTION_SIDE_PADDING) / 2 - 20),
+    availableHeight: Math.max(0, columnRoom),
+    columnGapLeft: null,
+    columnGapRight: null,
+    columnTextRightOfLeft: null,
+    columnTextLeftOfRight: null,
+  };
+}
+
+/**
+ * Legend side for a map beside the text when the side is automatic: 'top'
+ * (the reference layout) if legal, else the first legal of top / bottom /
+ * `resolved`; another legal side replaces the pick only when it gives a map
+ * more than 5% larger. `input` is the beside-column budget; overrides and the
+ * measured legend extent are ignored so the choice cannot feed back.
+ */
+export function chooseBesideLegendPosition(
+  input: LayoutInput,
+  legalSides: readonly string[],
+  resolved: Exclude<LegendPosition, 'auto'>,
+): Exclude<LegendPosition, 'auto'> {
+  const order: Exclude<LegendPosition, 'auto'>[] = [];
+  for (const side of ['top', 'bottom', resolved] as const) {
+    if (legalSides.includes(side) && !order.includes(side)) order.push(side);
+  }
+  if (order.length === 0) return resolved;
+  const scaleOf = (side: Exclude<LegendPosition, 'auto'>) =>
+    solveMissionLayout({ ...input, legendPosition: side, overrides: {}, measuredLegendAlong: null }).mapScale;
+  let pick = order[0];
+  let pickScale = scaleOf(pick);
+  for (const side of order.slice(1)) {
+    const scale = scaleOf(side);
+    if (scale > pickScale * 1.05) {
+      pick = side;
+      pickScale = scale;
+    }
+  }
+  return pick;
 }
 
 /** True when the mission carries hand-tuned map/legend/diagram layout

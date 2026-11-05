@@ -23,6 +23,8 @@ import { GAME_TABS, expansionLabelKeyFor, gameAndExpansionForTile, type AnyGameI
 import {
   INLINE_CAPTION_HEIGHT,
   PAGE_PX,
+  besideColumnInput,
+  chooseBesideLegendPosition,
   contentWidthFor,
   decideMapOwnPage,
   hasManualMapLayout,
@@ -30,7 +32,7 @@ import {
   type LayoutInput,
 } from './missionLayout';
 import { ribbonOnLeft, ribbonPageMargins } from './ribbonSide';
-import { CONT_HEADER_HEIGHT, COLUMN_PADDING, chooseFlowPlan, type FlowPage } from './textFlow';
+import { CONT_HEADER_HEIGHT, COLUMN_PADDING, chooseFlowPlan, chooseFollowPlan, type FlowPage } from './textFlow';
 import { FlowBlockView, useTextFlow, type TextBlockSpec } from './useTextFlow';
 import { getEditionTheme } from '../../data/editionThemes';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
@@ -39,7 +41,7 @@ import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { ExtraMapPage } from './ExtraMapPage';
 import { mapCaptionVisible, mapLegendEnabled, missionExtraMaps } from '../../data/extraMaps';
-import { MapCaption, MapCaptionSpacer, mapCaptionClearance } from './MapCaption';
+import { MapCaption, MapCaptionSpacer, mapCaptionBelow, mapCaptionClearance } from './MapCaption';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -468,7 +470,10 @@ export function MissionPage({
   const measureValid = textMeasure !== null && textMeasure.specKeys === specKeys;
   // The text flows only when the classic two-column layout would not fit on a
   // page; everything that fits renders exactly as before.
-  const flowNeeded = measureValid && textMeasure.naturalHeight > pageContentHeight + 0.5;
+  // Rules placement (Mission.rulesLayout, objectives-and-rules.md): only 'followObjectivesMapBeside' differs; anything
+  // else (absent, a legacy 'followObjectives', an unknown string) is the classic 'nextColumn'.
+  const besideMode = mission.rulesLayout === 'followObjectivesMapBeside';
+  const flowNeeded = measureValid && (besideMode || textMeasure.naturalHeight > pageContentHeight + 0.5);
 
   // Everything the map-page decision needs, WITHOUT the hand-tuned parts
   // (overrides, measured gaps / legend extent) that decideMapOwnPage ignores
@@ -521,23 +526,55 @@ export function MissionPage({
   // The legend may drop below the map on the map page only when its side is automatic and 'bottom' is legal.
   const legendMayGoBottom = (mission.legendPosition ?? 'auto') === 'auto' && legalSides.includes('bottom');
 
+  // Beside the text the map sits in the right column: its legend side is automatic only when the mission's own
+  // setting is, and then `chooseBesideLegendPosition` picks it for the column budget.
+  const legendIsAuto = (mission.legendPosition ?? 'auto') === 'auto';
+  const besideBudget = (input: LayoutInput, room: number): LayoutInput => ({
+    ...input,
+    ...besideColumnInput(input, room),
+    legendPosition: legendIsAuto
+      ? chooseBesideLegendPosition({ ...input, ...besideColumnInput(input, room) }, legalSides, baseLegendPosition)
+      : baseLegendPosition,
+    measuredLegendAlong: null,
+  });
+
   // The flow plan (null = classic single-page layout): which blocks go in which
   // column of which page, plus where the map goes. See textFlow.ts.
   const flow = useMemo(() => {
     if (!flowNeeded || !textMeasure) return null;
-    return chooseFlowPlan({
+    const args = {
       blocks: textMeasure.blocks,
       capacityOf: columnCapacity,
       pageContentHeight,
       mode: mapOwnPageMode,
       hasMap: hasTiles,
       hasManualLayout: manualMapLayout,
-      mapWantsOwnPage: (availableHeight) =>
-        decideMapOwnPage({ ...decisionInput, availableHeight: Math.max(0, availableHeight - inlineCaptionH) }, 'auto', true, false, legendMayGoBottom, hasMapCaption)
-          .ownPage,
-    });
+      mapWantsOwnPage: (availableHeight: number) => {
+        const room = Math.max(0, availableHeight - inlineCaptionH);
+        if (!besideMode) {
+          return decideMapOwnPage({ ...decisionInput, availableHeight: room }, 'auto', true, false, legendMayGoBottom, hasMapCaption)
+            .ownPage;
+        }
+        // Only the beside (singleScale) solve sees the column budget; the own-page solve keeps the full width.
+        const budget = besideBudget(decisionInput, room);
+        return decideMapOwnPage(decisionInput, 'auto', true, false, legendMayGoBottom, hasMapCaption, {
+          contentWidth: budget.contentWidth,
+          availableHeight: budget.availableHeight,
+          legendPosition: budget.legendPosition,
+        }).ownPage;
+      },
+    };
+    return besideMode ? chooseFollowPlan(args) : chooseFlowPlan(args);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flowNeeded, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, manualMapLayout, decisionInput, legendMayGoBottom, hasMapCaption, inlineCaptionH]);
+  }, [flowNeeded, besideMode, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, manualMapLayout, decisionInput, legendMayGoBottom, hasMapCaption, inlineCaptionH, legendIsAuto, legalSides, baseLegendPosition]);
+  // True only while the map sits in the right column of the last text page; the flow already decided against an own page.
+  const flowMapBeside = !!flow?.mapBeside;
+  // Legend side of the beside map (budget of the column room under the text).
+  const besideLegendPosition = useMemo(
+    () => (flow?.mapBeside ? besideBudget(decisionInput, Math.max(0, flow.availableHeight - inlineCaptionH)).legendPosition : baseLegendPosition),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [flow, decisionInput, inlineCaptionH, legendIsAuto, legalSides, baseLegendPosition],
+  );
   const textPages = flow ? flow.plan.pages.length : 1;
   const lastTextIndex = textPages - 1;
 
@@ -550,7 +587,10 @@ export function MissionPage({
   const mapPageMargins = useMemo(() => ribbonPageMargins(themeMargins, mapPageLeft), [themeMargins, mapPageLeft]);
 
   const columnGaps = useColumnGaps(textPages > 1 ? lastColumnsRef : columnsRef, mapSectionRef);
-  const measuredLegendAlong = useMeasuredLegendAlong(mapSectionRef, legendIsSide);
+  const measuredLegendAlong = useMeasuredLegendAlong(
+    mapSectionRef,
+    flowMapBeside ? besideLegendPosition === 'left' || besideLegendPosition === 'right' : legendIsSide,
+  );
 
   const layoutInput = useMemo<LayoutInput>(
     () => ({
@@ -588,11 +628,17 @@ export function MissionPage({
     [layoutInput, flow, mapOwnPageMode, hasTiles, manualMapLayout, legendMayGoBottom, hasMapCaption],
   );
   const ownPage = ownPageDecision.ownPage;
+  const mapBeside = flowMapBeside && !ownPage;
   useEffect(() => {
     onPagination?.(missionId, { ownPage, textPages });
   }, [onPagination, missionId, ownPage, textPages]);
   // On the map page an automatic legend side may move to the bottom so the map can use the full page width.
-  const legendPosition = ownPage && ownPageDecision.ownLegendPosition ? ownPageDecision.ownLegendPosition : baseLegendPosition;
+  const legendPosition =
+    ownPage && ownPageDecision.ownLegendPosition
+      ? ownPageDecision.ownLegendPosition
+      : mapBeside
+        ? besideLegendPosition
+        : baseLegendPosition;
   // On the map page there are no text columns, so the whole printable box
   // below the title header is the budget and the column-gap drag room is gone.
   const activeLayoutInput = useMemo<LayoutInput>(
@@ -610,8 +656,17 @@ export function MissionPage({
             columnTextRightOfLeft: null,
             columnTextLeftOfRight: null,
           }
-        : layoutInput,
-    [ownPage, ownPageDecision.ownAvailableHeight, ownPageDecision.ownLegendPosition, legendPosition, layoutInput, mapPageMargins],
+        : mapBeside
+          ? {
+              // Right-column budget (besideColumnInput); layoutInput.availableHeight is already the room under the
+              // column text minus the inline caption. Free placement keeps the page-relative margin box.
+              ...layoutInput,
+              ...besideColumnInput(layoutInput, layoutInput.availableHeight),
+              legendPosition,
+              measuredLegendAlong: legendPosition !== baseLegendPosition ? null : layoutInput.measuredLegendAlong,
+            }
+          : layoutInput,
+    [ownPage, mapBeside, ownPageDecision.ownAvailableHeight, ownPageDecision.ownLegendPosition, legendPosition, baseLegendPosition, layoutInput, mapPageMargins, hasMapCaption],
   );
   const layout = useMemo(() => solveMissionLayout(activeLayoutInput), [activeLayoutInput]);
   const hasLegend = effectiveEntryCount > 0;
@@ -651,6 +706,7 @@ export function MissionPage({
     onEditMap(missionId);
   }
 
+  const captionBelow = mapCaptionBelow(hasLegend, legendPosition, layout.legendPlacement);
   const mapCaptionNode = hasMapCaption ? <MapCaption label={mainMapLabel} variant={ownPage ? 'page' : 'inline'} /> : undefined;
   // The map itself (plus the 'beside' diagram row); the attached legend is added by MapLegendBlock.
   const mapNode = (
@@ -693,8 +749,7 @@ export function MissionPage({
   // The map section (diagram above + map/legend), rendered either under the
   // text columns on the mission page or alone on the map page.
   const mapSection = (
-    <div className="mission-map-section" ref={mapSectionRef}>
-      {hasMapCaption && <MapCaptionSpacer variant={ownPage ? 'page' : 'inline'} />}
+    <div className={mapBeside ? 'mission-map-section beside' : 'mission-map-section'} ref={mapSectionRef}>
       {layout.diagramPlacement === 'above' && (
         <TileDiagramView
           tiles={mission.map.tiles}
@@ -702,12 +757,15 @@ export function MissionPage({
           onMovePointerDown={onDiagramMovePointerDown}
         />
       )}
+      {/* The caption's room sits on its side of the map: above (after the diagram) or, with an attached top legend, below. */}
+      {hasMapCaption && !captionBelow && <MapCaptionSpacer variant={ownPage ? 'page' : 'inline'} />}
       {/* In-flow whenever layout.mapPlacement is 'flow'; the 'free' counterpart is in mapPageExtras. */}
       <MapLegendBlock
         placement="flow"
         {...blockProps}
         flowStyle={{ marginLeft: layout.mapOffsetX, marginRight: 'auto', marginTop: 10 + layout.mapOffsetY }}
       />
+      {hasMapCaption && captionBelow && <MapCaptionSpacer variant={ownPage ? 'page' : 'inline'} />}
     </div>
   );
 
@@ -760,11 +818,14 @@ export function MissionPage({
       );
     });
   }
-  function renderFlowColumns(page: FlowPage) {
+  function renderFlowColumns(page: FlowPage, withMap = false) {
     return (
       <>
         <section className="column">{renderFlowColumn(page.left)}</section>
-        <section className="column">{renderFlowColumn(page.right)}</section>
+        <section className="column">
+          {renderFlowColumn(page.right)}
+          {withMap && mapSection}
+        </section>
       </>
     );
   }
@@ -806,7 +867,7 @@ export function MissionPage({
           <main>
             <div className="mission-columns" ref={columnsRef} data-text-flow={flow ? 'true' : undefined}>
               {firstFlowPage ? (
-                renderFlowColumns(firstFlowPage)
+                renderFlowColumns(firstFlowPage, mapBeside && textPages === 1)
               ) : (
                 <>
                   {naturalLeft}
@@ -815,7 +876,7 @@ export function MissionPage({
               )}
             </div>
 
-            {mapOnFirstPage && mapSection}
+            {mapOnFirstPage && !mapBeside && mapSection}
           </main>
 
           {mapOnFirstPage && mapPageExtras}
@@ -849,9 +910,9 @@ export function MissionPage({
                   {t('missionPage.continued', { name: mission.name })}
                 </div>
                 <div className="mission-columns" ref={isLast ? lastColumnsRef : undefined}>
-                  {renderFlowColumns(page)}
+                  {renderFlowColumns(page, isLast && mapBeside)}
                 </div>
-                {isLast && !ownPage && mapSection}
+                {isLast && !ownPage && !mapBeside && mapSection}
               </main>
               {isLast && !ownPage && mapPageExtras}
               <PageDecorations

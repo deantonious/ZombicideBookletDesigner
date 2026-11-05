@@ -125,6 +125,24 @@ switching to flow (a layout effect: no visible flash). Fragments of a split bloc
 copy doubles the text DOM per mission page. Browser-verified (preview and `page.pdf()` under print media): 2-, 3- and 4-sheet
 missions, a 700-word rule split over a column and a page, alternate ribbon across continuation pages.
 
+### Rules follow the objectives (`Mission.rulesLayout`)
+
+`followObjectivesMapBeside` forces the flow on even when the classic layout fits (`flowNeeded = besideMode || overflow`);
+`'nextColumn'` (and any other value, e.g. a legacy `followObjectives`) goes through `chooseFlowPlan` exactly as before. `chooseFollowPlan` (same file)
+is the beside-mode counterpart and does not change `chooseFlowPlan`; `ChosenFlow.mapBeside` says the map is in the last text page's right column.
+
+- **Plan**: always the literal `planFlow` fill, map in the right column, room `planBesideHeight` = `capacityOf(k) - last.rightHeight` (inside the
+  column's content box, so column padding is already out).
+- **Map decision** (first match wins): `'on'` = own page; no tiles or `'off'` = beside, no own page; hand-tuned layout = beside
+  if it is one page, else own page; auto = beside unless `mapWantsOwnPage(room)` (same 0.75 / 1.25 thresholds), then own page. `mapBeside` is never true with an own page. For beside, `mapWantsOwnPage` calls `decideMapOwnPage` with the column budget as its
+  `singleOverride` (own-page solve keeps the full width), so a 4+ tile wide map usually goes to its own page in auto; "Same page" keeps it beside.
+- **Rendering**: `MissionPage` renders `mapSection` (class `mission-map-section beside`) at the end of the right column via `renderFlowColumns(page, withMap)`
+  and skips the under-text sites; `mapPageExtras` (free blocks, drop zones) stay page-level on the same page. `activeLayoutInput` applies
+  `besideColumnInput` (see `legend-sizing.md`); `layoutInput` stays full width for the own-page path. `.mission-map-section.beside` has no side padding
+  (the column's 10px is the inset) and `overflow-wrap: normal` (the column's `anywhere` must not reach legend labels); it keeps its 10px vertical padding.
+- **Caption**: the floating `MapCaption` works beside the text too; it goes below the map with an attached `top` legend and above otherwise (`extra-maps.md` "Map name captions").
+- **Gotchas**: a mission with a hand-tuned layout keeps its page-relative offsets, which may land over text (same caveat as the classic flow).
+
 ## Inline symbols and the text-flow probe
 
 `useTextFlow.tsx`'s `probe()` measures candidate text fragments in a cloned

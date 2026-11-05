@@ -105,7 +105,10 @@
     "addLabel": "Add Special Rule",
     "emptyHint": "No special rules yet.",
     "namePlaceholder": "Rule name",
-    "descriptionPlaceholder": "Rule description"
+    "descriptionPlaceholder": "Rule description",
+    "rulesLayoutTooltip": "Where the special rules go: \"Next column\" starts them in the right column; \"After objectives\" puts them under the objectives, with the map beside the text.",
+    "rulesLayoutNextColumn": "Next column",
+    "rulesLayoutAfterObjectives": "After objectives"
   },
   "missionModal": {
     "title": "Edit Mission"
@@ -211,6 +214,7 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "fit": "Fit map",
+    "rotate": "Rotate map 90°",
     "hint": "Scroll to zoom · drag empty space to pan"
   },
   "sectors": {

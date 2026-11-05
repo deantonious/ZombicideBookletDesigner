@@ -38,6 +38,8 @@ imports without it still load. See `sectors.md`.
 
 `Mission.layout.mapOwnPage?` (`'auto'|'on'|'off'`) was added later - read as `layout.mapOwnPage ?? 'auto'`, no schema bump. See `legend-sizing.md`.
 
+`Mission.rulesLayout?` (`'nextColumn'|'followObjectivesMapBeside'`) was added later - read as `rulesLayout ?? 'nextColumn'` (an unknown string, or the removed legacy `followObjectives`, behaves the same), stored as an absent key for the default, no schema bump. Deliberately NOT in `Mission.layout` (`hasManualMapLayout` treats any key there as hand-tuned, and Reset clears it). See `objectives-and-rules.md` and `print.md`.
+
 `Mission.extraMaps?: ExtraMap[]` (further maps, each `{ id, label, map: MapState }`) and `Mission.mapLabel?` (the main map's caption) plus the optional caption-visibility flags `Mission.mapLabelVisible?` / `ExtraMap.labelVisible?` (undefined = auto, true = show, false = hide; `mapCaptionVisible()`) were added later - read via `missionExtraMaps(mission)` (`src/data/extraMaps.ts`), no schema bump, absent in single-map missions and old imports. Old saves may carry a legacy `kind` on extra maps; it is ignored. See `extra-maps.md`.
 
 `Mission.source?: MissionSource` (`{ libraryId, code, author?, reference?: { url, version, note? } }`) records which curated library mission a mission was created from (`libraryMissionToMission`). Stored only - nothing renders it yet (the description is just the library intro); no schema bump, absent on hand-made missions and old imports, round-trips through export/import as a plain field.

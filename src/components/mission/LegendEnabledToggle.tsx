@@ -21,13 +21,13 @@ export function LegendEnabledToggle({ missionId, mapId }: { missionId: string; m
 
   return (
     <label className="toggle-switch" title={t('mission.legendEnabled')}>
+      {t('mission.legendEnabled')}
       <input
         type="checkbox"
         checked={enabled}
         onChange={(e) => setLegendEnabled(missionId, mapId ?? null, e.target.checked)}
       />
       <span className="toggle-switch-track" />
-      {t('mission.legendEnabled')}
     </label>
   );
 }

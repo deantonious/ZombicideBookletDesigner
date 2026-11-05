@@ -458,6 +458,7 @@ export function useFabricCanvas(
         const existing = objects.get(token.id);
         if (existing) {
           existing.set({ left: token.x, top: token.y, angle: token.rotation });
+          existing.setCoords(); // hit region follows (e.g. after Rotate map)
           canvas!.moveObjectTo(existing, tiles!.length + token.order);
           continue;
         }

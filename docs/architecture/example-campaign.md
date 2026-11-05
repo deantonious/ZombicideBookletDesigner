@@ -1,56 +1,51 @@
-# Example campaign (`src/data/exampleCampaign.ts`)
+# Example campaign (`src/data/exampleCampaign.json` / `exampleCampaign.ts`)
 
 _Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
 
-"Load Example" (sidebar) calls `createExampleCampaign()`, which
-builds a full 3-mission campaign from the same factories the store uses
-(`createMission`/`createObjective`/`createSpecialRule`/`createBloodStain`),
-not a frozen JSON blob — every load gets fresh `nanoid()` ids.
+"Load Example" (sidebar) calls `createExampleCampaign()`. The content is
+`src/data/exampleCampaign.json`: a plain export of the app (the same JSON the
+Export button writes) that the maintainer tunes by hand in the editor and
+then replaces wholesale. It is not factory-built and `exampleCampaign.ts`
+contains no layout/placement code - only the loader.
 
 It is also loaded automatically on first launch (no autosave in IndexedDB at all, in `App.tsx`'s boot effect); an autosaved empty campaign (after Reset Campaign) stays empty.
 
-Tile layouts are hand-picked combinations of tile name + rotation verified
-against `tileMetadata.ts` to pair correctly (see `tile-road-connectivity.md`). Three placement
-helpers cover the three kinds of spots a token goes: `roadPoint(gridX,
-gridY, edge, along?)` for a point on a tile's own street strip,
-`streetMouth(cols, rows, edge, line)` for the spot where a boulevard runs
-off the board (Spawn/Exit tokens — `line` is the grid line the boulevard
-is centered on), and `roomPoint(gridX, gridY, fx, fy)` for a point inside
-a building room at fractional coordinates of the *rotated* art (fractions
-were read off the tile PNGs by eye; the rotation mapping is in its doc
-comment). `exampleCampaign.test.ts` is a permanent regression test that
-walks every mission's tiles and asserts no one-sided street pairs — if you
-edit a mission's tile layout, this will catch a mismatched edge.
+## What the loader does on every call
 
-Car and spawn-zone token art have different native orientations (car PNGs
-are portrait/nose-up at rotation 0, spawn-icon PNGs are landscape), so
-"rotate to match the street direction" is a different formula for each —
-see `spawnRotationForEdge` (cars: vertical streets = 0°/180°, horizontal =
-90°/270°, opposite for spawn icons). The full map-design rules the
-missions follow (unique physical tile numbers per mission — `R`/`V` are
-two faces of the same tile, one Survivor Starting Zone in a room, one Exit
-at a street mouth, spawns at street mouths, ≤2 cars and only on ≥3x3
-maps, crates/objectives inside rooms, no play-state tokens) are documented
-in a comment block in `exampleCampaign.ts` itself — read it before editing
-the missions; only the street-pairing rule is machine-checked.
+- **Fresh deep copy**: the JSON is round-tripped through a string, so no
+  object is shared between calls (mutating one load never affects the next).
+- **New ids everywhere**: every `id` found in the JSON (campaign, missions,
+  objectives, rules, tiles, tokens, sectors, stains, artworks, extra maps) is
+  replaced by a new `nanoid()`. The replacement is a plain string replace over
+  the serialised text, so every *reference* to an id follows automatically -
+  notably decoration `page` keys of the form `extra-<ExtraMap.id>`
+  (`decorationPages.ts`, `extraPageKey`). Without that, decorations on an
+  extra map's page would fall back to the first page.
+- **Subpath-safe assets**: exports store root-absolute public paths
+  (`/images/default_cover.png`, `/images/items/*.png`). `coverPage.illustrationDataUrl`
+  and every `artworks[].source` starting with `/` is passed through `assetUrl()`
+  (`asset-urls.md`), otherwise they 404 under a subpath deployment. If the new
+  JSON references any other public asset path from a field, convert it there too.
+- Typed in one place: `JSON.parse(...) as unknown as Campaign`. The JSON is not
+  type-checked, so `schemaVersion` migration/tolerance (`data-model.md`) is what
+  keeps an old export loadable.
 
-## Showcase content
+## Updating the example
 
-The example doubles as a feature showcase (`exampleCampaign.test.ts` enforces it):
+Build the campaign in the app, Export it, and replace
+`src/data/exampleCampaign.json` with the file (do not hand-edit it). Then run
+`npx vitest run`: `exampleCampaign.test.ts` and the tests below fail loudly if
+the new data breaks a rule. Mission positions, scales, legend sizes and
+captions are whatever was saved in the export.
 
-- **Inline symbols** (`objectives-and-rules.md`): every `TEXT_SYMBOLS` token appears at least once across the three
-  missions - dice `[d1]`..`[d6]` as a roll table in M2's "Rival Scavengers" (rule descriptions do NOT preserve
-  newlines, so the outcomes are inline sentences), `[noise]`, `[spawn]`, `[objective-blue|red|green]`, `[door]`, `[exit]`
-  in M1/M2/M3 objectives and rules, and the white `[objective]` in M3's radio objective.
-- **Extra maps**: M3 has `mapLabel: 'The Crossroads'` plus one `extraMaps` entry, "Radio Tower" (`radioTowerMap()`), a
-  2x1 board of 3R + 4R (both rotated 90, N-S boulevard between them, no corner arcs). Tile numbers are unique per
-  MISSION across all its maps, so the second map uses 3R/4R, not numbers already on the main map. It has its own Survivor
-  Starting Zone, two Spawns at the boulevard mouths and a white Objective, but no Exit (a mission has one Exit, on the
-  main map); M3's "Split Up" rule lets Map 2 Survivors count as in the Exit zone once that Objective is taken. The
-  street-pairing test and a per-mission tile-number uniqueness test walk every map via `missionMaps`.
+## Showcase content / enforced rules
 
-- **Map names**: every map is named and its caption forced on (`mapLabelVisible: true` / `labelVisible: true`): M1 "The Supermarket Block",
-  M2 "The Clinic District", M3 "The Crossroads" + "Radio Tower" (guarded by `mapCaption.test.ts`). The inline caption costs 18px of map
-  height (`INLINE_CAPTION_HEIGHT`). The layouts, stains and artwork are hand-tuned positions: each mission has a `diagramPosition`, and M2's map is free-placed at (72, 598) with `mapScale` 1.062 and `legendWidth` 307. M3's Radio Tower page has its own stains plus a night-vision-goggles artwork (`page: extraPageKey(...)`, see `blood-stains.md`).
+`exampleCampaign.test.ts` (plus `campaignSettings.test.ts` and `mapCaption.test.ts`, which also load it) enforces:
 
-The reusable placement helpers (`makeTile`, `createTokenFactory`, `roadPoint`, `streetMouth`, `roomPoint`, `spawnRotationForEdge`) and the map-design rules comment live in `src/data/mapPlacement.ts`.
+- No one-sided street pairings between adjacent tiles on any map of any mission (see `tile-road-connectivity.md`). The old test for one use of each physical tile number per mission was removed with this hand-edited example, whose M3 uses tile 2 four times across its two maps, so the example can't be built from a single box of tiles.
+- **Inline symbols** (`objectives-and-rules.md`): every `TEXT_SYMBOLS` token appears at least once across the missions' names, descriptions, objectives and rules, and at least one mission has `extraMaps` (`extra-maps.md`).
+- Every map is named with its caption visible (`mapCaption.test.ts`).
+- Settings defaults are valid (`campaignSettings.test.ts`).
+- Ids are unique and regenerated, copies share no references, every `extra-` decoration page key resolves to an extra map, cover/artwork paths equal `assetUrl(original)`, and mission 2 keeps `rulesLayout: 'followObjectivesMapBeside'`.
+
+The map-placement helpers (`makeTile`, `createTokenFactory`, `roadPoint`, `streetMouth`, `roomPoint`, `spawnRotationForEdge`) and the map-design rules comment live in `src/data/mapPlacement.ts`; the example no longer uses them, but the mission generator does.

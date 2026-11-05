@@ -143,6 +143,22 @@ describe('campaignStore', () => {
     expect(mission.objectivesOrdered).toBe(false);
   });
 
+  it('round-trips rulesLayout through updateMissionMeta and keeps it out of layout', () => {
+    const { addMission, updateMissionMeta, resetMissionLayout } = useCampaignStore.getState();
+    const missionId = addMission();
+    const get = () => useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    expect(get().rulesLayout).toBeUndefined();
+
+    updateMissionMeta(missionId, { rulesLayout: 'followObjectivesMapBeside' });
+    expect(get().rulesLayout).toBe('followObjectivesMapBeside');
+    expect(get().layout ?? {}).toEqual({});
+    resetMissionLayout(missionId);
+    expect(get().rulesLayout).toBe('followObjectivesMapBeside');
+
+    updateMissionMeta(missionId, { rulesLayout: undefined });
+    expect(get().rulesLayout).toBeUndefined();
+  });
+
   it('places and moves tiles on the grid, and clears the map', () => {
     const { addMission, addTile, updateTilePosition, addToken, clearMap } = useCampaignStore.getState();
     const missionId = addMission();
@@ -312,6 +328,25 @@ describe('campaignStore', () => {
     mission = useCampaignStore.getState().campaign.missions[0];
     expect(mission.layout).toEqual({ legendWidth: 200 });
     expect('mapScale' in mission.layout).toBe(false);
+  });
+
+  it('rotateMap rotates only the targeted extra map', () => {
+    const { addMission, addMap, addTile } = useCampaignStore.getState();
+    const missionId = addMission();
+    const extraId = addMap(missionId);
+    addTile(missionId, 'base-1R', 0, 0);
+    addTile(missionId, 'base-1R', 1, 0, extraId);
+    addTile(missionId, 'base-1R', 0, 1, extraId);
+    const before = JSON.stringify(useCampaignStore.getState().campaign.missions[0].map);
+    useCampaignStore.getState().rotateMap(missionId, extraId);
+    const mission = useCampaignStore.getState().campaign.missions[0];
+    expect(JSON.stringify(mission.map)).toBe(before);
+    expect(mission.extraMaps![0].map.tiles.map((t) => [t.gridX, t.gridY, t.rotation])).toEqual([
+      [1, 1, 90],
+      [0, 0, 90],
+    ]);
+    useCampaignStore.getState().rotateMap(missionId);
+    expect(useCampaignStore.getState().campaign.missions[0].map.tiles[0].rotation).toBe(90);
   });
 
   it('routes layout / legend position writes to an extra map when mapId is given', () => {

@@ -118,6 +118,16 @@ export function planAvailableHeight(
   return Math.max(0, pageContentHeight - (k > 0 ? contHeaderHeight : 0) - last.columnsHeight);
 }
 
+/**
+ * Free height inside the LAST page's right column (its content box, which
+ * already excludes the column padding) under its text: where a map placed
+ * beside the text ('followObjectivesMapBeside') has to fit.
+ */
+export function planBesideHeight(plan: FlowPlan, capacityOf: (pageIndex: number) => number): number {
+  const k = plan.pages.length - 1;
+  return Math.max(0, capacityOf(k) - plan.pages[k].rightHeight);
+}
+
 export interface ChooseFlowArgs {
   blocks: FlowBlock[];
   /** Usable column height on page `i` (0 = first page, >= 1 continuation pages). */
@@ -144,6 +154,8 @@ export interface ChosenFlow {
   /** Free height under the last text page's columns (0 when the map is not there). */
   availableHeight: number;
   balanced: boolean;
+  /** The map sits in the last text page's right column ('followObjectivesMapBeside'). */
+  mapBeside: boolean;
 }
 
 /**
@@ -167,6 +179,7 @@ export function chooseFlowPlan(args: ChooseFlowArgs): ChosenFlow {
     ownPage,
     availableHeight: ownPage ? 0 : planAvailableHeight(plan, pageContentHeight),
     balanced: isBalanced,
+    mapBeside: false,
   });
   if (mode === 'on' && hasMap) return result(literal, true, false);
   if (mode === 'off' || !hasMap) return result(balanced, false, true);
@@ -174,6 +187,32 @@ export function chooseFlowPlan(args: ChooseFlowArgs): ChosenFlow {
   if (!mapWantsOwnPage(planAvailableHeight(literal, pageContentHeight))) return result(literal, false, false);
   if (!mapWantsOwnPage(planAvailableHeight(balanced, pageContentHeight))) return result(balanced, false, true);
   return result(literal, true, false);
+}
+
+/**
+ * Text plan and map placement for 'followObjectivesMapBeside' (Mission.rulesLayout).
+ * Same decisions as `chooseFlowPlan`, but the flow runs even when the classic
+ * layout would fit, the plan is always the literal fill, and the map goes in the
+ * last page's right column. `mapWantsOwnPage` receives the room beside the text.
+ * First match wins:
+ * 1. 'on' with a map: own page.  2. No map / 'off': beside, no own page.
+ * 3. Manual layout: beside if it is one page, else own page.
+ * 4. 'auto': beside unless the map wants its own page there, then own page.
+ */
+export function chooseFollowPlan(args: ChooseFlowArgs): ChosenFlow {
+  const { blocks, capacityOf, mode, hasMap, hasManualLayout, mapWantsOwnPage } = args;
+  const plan = planFlow(blocks, capacityOf);
+  const result = (ownPage: boolean): ChosenFlow => ({
+    plan,
+    ownPage,
+    availableHeight: ownPage ? 0 : planBesideHeight(plan, capacityOf),
+    balanced: false,
+    mapBeside: !ownPage,
+  });
+  if (mode === 'on' && hasMap) return result(true);
+  if (!hasMap || mode === 'off') return result(false);
+  if (hasManualLayout) return result(plan.pages.length !== 1);
+  return result(mapWantsOwnPage(planBesideHeight(plan, capacityOf)));
 }
 
 export interface SplitResult {

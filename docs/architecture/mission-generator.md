@@ -17,7 +17,7 @@ Moving parts:
 | Library data | `src/data/missionLibrary.generated.ts` (generated, never edit), `src/data/missionLibrary/{types.ts,loadLibrary.ts}`, `scripts/missions/review.md` (generated) |
 | Generator core (pure, no DOM) | `src/generator/{rng,mapGenerator,mapAnalysis,tokenPlacer,templates,titles,missionComposer,librarySelector,campaignGenerator,settingsStorage}.ts` (+ `.test.ts`) |
 | UI | `src/components/generator/CampaignGeneratorWizard.tsx`, `src/styles/generator.css`, `generator.*` keys in `src/locales/{en,es,fr}.json` |
-| Shared placement helpers | `src/data/mapPlacement.ts` (also used by `exampleCampaign.ts`, see `example-campaign.md`) |
+| Shared placement helpers | `src/data/mapPlacement.ts` |
 
 ## Mission library data model
 

@@ -21,13 +21,13 @@ export function DiagramEnabledToggle({ missionId, mapId }: { missionId: string; 
 
   return (
     <label className="toggle-switch" title={t('mission.diagramEnabled')}>
+      {t('mission.diagramEnabled')}
       <input
         type="checkbox"
         checked={enabled}
         onChange={(e) => setDiagramEnabled(missionId, mapId ?? null, e.target.checked)}
       />
       <span className="toggle-switch-track" />
-      {t('mission.diagramEnabled')}
     </label>
   );
 }

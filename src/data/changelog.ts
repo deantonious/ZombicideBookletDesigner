@@ -10,6 +10,18 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.19.0',
+    date: '2026-11-05',
+    changes: [
+      'Special rules have a new per-mission toggle: Next column, or After objectives, which puts the rules under the objectives and the map beside the text.',
+      'The map name now sits on the opposite side of the map from an attached legend: below the map when the legend is on top, above it otherwise.',
+      'The map editor has a new button that rotates the whole map 90 degrees clockwise, including its tiles, tokens and sectors.',
+      'The Legend and Tile diagram labels in the map editor now come before their switches.',
+      'Stains and artwork showing through the empty parts of a map can be selected and dragged again. Clicking an empty part of a map no longer opens the map editor.',
+      'The example campaign has been updated with new layouts and a larger Radio Tower map.',
+    ],
+  },
+  {
     version: '1.18.1',
     date: '2026-11-05',
     changes: [

@@ -5,6 +5,19 @@ export const MAP_CAPTION_GAP = 4;
 
 type Variant = 'inline' | 'page';
 
+/**
+ * The caption sits on the side of the map OPPOSITE an attached legend: BELOW the map only when an attached legend is on
+ * 'top'; in every other case (legend bottom/left/right, no or disabled legend, a free/detached legend) ABOVE it.
+ * Mirrored by the solver's drag clamps (missionLayout.ts) and by `.map-and-legend.caption-below` in print.css.
+ */
+export function mapCaptionBelow(
+  hasLegend: boolean,
+  legendPosition: string,
+  legendPlacement: 'attached' | 'free' | undefined,
+): boolean {
+  return hasLegend && legendPosition === 'top' && legendPlacement !== 'free';
+}
+
 /** Px the caption needs above the map's top edge (caption height + gap); fed to the solver as `mapCaptionClearance`. */
 export function mapCaptionClearance(visible: boolean, variant: Variant): number {
   if (!visible) return 0;

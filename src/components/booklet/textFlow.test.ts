@@ -3,7 +3,9 @@ import {
   COLUMN_PADDING,
   CONT_HEADER_HEIGHT,
   chooseFlowPlan,
+  chooseFollowPlan,
   planAvailableHeight,
+  planBesideHeight,
   planFlow,
   splitText,
   type FlowBlock,
@@ -156,6 +158,83 @@ describe('chooseFlowPlan', () => {
   it('never gives an empty map its own page', () => {
     const r = chooseFlowPlan({ ...base, hasMap: false, mode: 'on', mapWantsOwnPage: () => true });
     expect(r.ownPage).toBe(false);
+  });
+});
+
+describe('planBesideHeight', () => {
+  it('is the free height of the last right column, floored at 0', () => {
+    const plan = planFlow(blocks(100, 40), cap(100));
+    expect(planBesideHeight(plan, cap(100))).toBe(60);
+    expect(planBesideHeight(planFlow(blocks(30), cap(100)), cap(100))).toBe(100);
+    expect(planBesideHeight(plan, cap(20))).toBe(0);
+  });
+});
+
+describe('chooseFollowPlan', () => {
+  const base = {
+    blocks: blocks(40, 40, 40, 40),
+    capacityOf: cap(200),
+    pageContentHeight: 400,
+    mode: 'auto' as const,
+    hasMap: true,
+    hasManualLayout: false,
+    mapWantsOwnPage: () => false,
+  };
+
+  it('literal fill, map in the right column with its room', () => {
+    const r = chooseFollowPlan({ ...base, capacityOf: cap(100) });
+    expect(r.plan).toEqual(planFlow(base.blocks, cap(100)));
+    expect(r.mapBeside).toBe(true);
+    expect(r.availableHeight).toBe(planBesideHeight(r.plan, cap(100)));
+  });
+
+  it('auto sends the map to its own page, with the literal fill and no beside', () => {
+    const r = chooseFollowPlan({ ...base, mapWantsOwnPage: () => true });
+    expect(r.ownPage).toBe(true);
+    expect(r.mapBeside).toBe(false);
+    expect(r.availableHeight).toBe(0);
+    expect(r.plan).toEqual(planFlow(base.blocks, base.capacityOf));
+  });
+
+  it('passes the room of the candidate placement to mapWantsOwnPage', () => {
+    const seen: number[] = [];
+    chooseFollowPlan({
+      ...base,
+      capacityOf: cap(100),
+      mapWantsOwnPage: (h) => {
+        seen.push(h);
+        return false;
+      },
+    });
+    expect(seen).toEqual([planBesideHeight(planFlow(base.blocks, cap(100)), cap(100))]);
+  });
+
+  it("'on' forces the own page; 'off' and no-map never do", () => {
+    expect(chooseFollowPlan({ ...base, mode: 'on' }).ownPage).toBe(true);
+    const off = chooseFollowPlan({ ...base, mode: 'off', mapWantsOwnPage: () => true });
+    expect(off.ownPage).toBe(false);
+    expect(off.mapBeside).toBe(true);
+    const none = chooseFollowPlan({ ...base, hasMap: false, mode: 'on', mapWantsOwnPage: () => true });
+    expect(none.ownPage).toBe(false);
+    expect(none.mapBeside).toBe(true);
+  });
+
+  it('manual layout: one page keeps the map, several pages use the own page', () => {
+    const one = chooseFollowPlan({ ...base, hasManualLayout: true, mapWantsOwnPage: () => true });
+    expect(one.ownPage).toBe(false);
+    expect(one.mapBeside).toBe(true);
+    const many = chooseFollowPlan({
+      ...base,
+      hasManualLayout: true,
+      blocks: blocks(100, 100, 30, 30, 30, 30),
+      capacityOf: cap(100),
+    });
+    expect(many.ownPage).toBe(true);
+    expect(many.mapBeside).toBe(false);
+  });
+
+  it('chooseFlowPlan never reports a beside map', () => {
+    expect(chooseFlowPlan({ ...base }).mapBeside).toBe(false);
   });
 });
 

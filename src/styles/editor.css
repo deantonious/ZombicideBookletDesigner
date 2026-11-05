@@ -906,6 +906,15 @@ textarea::placeholder {
     font-variant-numeric: tabular-nums;
 }
 
+.map-zoom-controls button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.map-zoom-controls .map-zoom-rotate {
+    margin-left: 4px;
+}
+
 .map-zoom-controls .map-zoom-fit {
     font-weight: normal;
     margin-left: 4px;

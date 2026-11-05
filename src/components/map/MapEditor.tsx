@@ -75,6 +75,7 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
   const viewportSize = useContainerSize(viewportRef);
   const mission = useCampaignStore((s) => s.campaign.missions.find((m) => m.id === missionId));
   const clearMap = useCampaignStore((s) => s.clearMap);
+  const rotateMap = useCampaignStore((s) => s.rotateMap);
   const removeTile = useCampaignStore((s) => s.removeTile);
   const removeToken = useCampaignStore((s) => s.removeToken);
   const addTile = useCampaignStore((s) => s.addTile);
@@ -99,6 +100,21 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
       }
     );
   })();
+  // Rotate map: the refit must read the ROTATED map, and `fit` reads it
+  // through a ref updated during render - so the click only raises a flag
+  // and this effect refits once the new map has rendered.
+  const fitAfterRotateRef = useRef(false);
+  useEffect(() => {
+    if (!fitAfterRotateRef.current) return;
+    fitAfterRotateRef.current = false;
+    fit();
+  }, [map, fit]);
+  const canRotate = !!map && (map.tiles.length > 0 || map.tokens.length > 0 || (map.sectors ?? []).length > 0);
+  function handleRotate() {
+    canvasRef.current?.discardActiveObject();
+    fitAfterRotateRef.current = true;
+    rotateMap(missionId, mapId);
+  }
   // Deleted/never-set active id falls back to the first sector.
   const effectiveActiveId = sectors.some((sec) => sec.id === activeSectorId) ? activeSectorId : (sectors[0]?.id ?? null);
   const [isDragOver, setIsDragOver] = useState(false);
@@ -359,6 +375,16 @@ export const MapEditor = forwardRef<MapEditorHandle, { missionId: string; sector
             </span>
             <button type="button" onClick={zoomIn} aria-label={t('mapView.zoomIn')} title={t('mapView.zoomIn')}>
               +
+            </button>
+            <button
+              type="button"
+              className="map-zoom-rotate"
+              onClick={handleRotate}
+              disabled={!canRotate}
+              aria-label={t('mapView.rotate')}
+              title={t('mapView.rotate')}
+            >
+              ↻
             </button>
             <button type="button" className="map-zoom-fit" onClick={fit} title={t('mapView.fit')}>
               {t('mapView.fit')}

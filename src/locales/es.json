@@ -105,7 +105,10 @@
     "addLabel": "Añadir Regla Especial",
     "emptyHint": "Aún no hay reglas especiales.",
     "namePlaceholder": "Nombre de la regla",
-    "descriptionPlaceholder": "Descripción de la regla"
+    "descriptionPlaceholder": "Descripción de la regla",
+    "rulesLayoutTooltip": "Dónde van las reglas especiales: «Columna siguiente» las inicia en la columna derecha; «Tras los objetivos» las coloca bajo los objetivos, con el mapa junto al texto.",
+    "rulesLayoutNextColumn": "Columna siguiente",
+    "rulesLayoutAfterObjectives": "Tras los objetivos"
   },
   "missionModal": {
     "title": "Editar Misión"
@@ -211,6 +214,7 @@
     "zoomIn": "Acercar",
     "zoomOut": "Alejar",
     "fit": "Ajustar mapa",
+    "rotate": "Girar mapa 90°",
     "hint": "Rueda para zoom · arrastra el espacio vacío para mover"
   },
   "sectors": {

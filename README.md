@@ -43,7 +43,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 
 ### Map editor
 - **Multi-game tile catalog**: Classic, Modern, Fantasy, Western and SciFi Zombicide, Army of The Dead, plus the Squid Game expansion tiles and tokens.
-- Drag tiles and tokens from the picker, rotate with a corner handle, place tiles in half-tile steps (tiles cannot overlap).
+- Drag tiles and tokens from the picker, rotate with a corner handle, place tiles in half-tile steps (tiles cannot overlap). The ↻ button turns the whole map 90° clockwise.
 - Zoom with the mouse wheel or the corner buttons, pan by dragging empty space, and build outward in any direction: the map opens centered and has no fixed edge.
 - **Tokens** such as doors, spawn zones, objectives, survivors, zombies, noise, start and exit. The legend lists the token types you actually placed, with counts.
 - **Sectors**: paint named sector areas (Sector A, B, C...) with the official yellow-and-black dashed border, with their own legend chips.
@@ -53,7 +53,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 
 ### Mission text
 - Name, difficulty, survivors, duration and description.
-- **Objectives** (Ordered or Unordered, drag to reorder) and **special rules**.
+- **Objectives** (Ordered or Unordered, drag to reorder) and **special rules** (start them in the next column, or after the objectives with the map beside the text).
 - **Inline symbols**: dice faces and game icons typed as `[d3]` or `[noise]` and shown as small pictures. A symbol bar pops up while you type ([reference](#-inline-symbols-reference)).
 
 ### Decoration
