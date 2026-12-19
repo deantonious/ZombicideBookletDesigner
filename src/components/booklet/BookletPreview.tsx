@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { usePreviewScale } from './usePreviewScale';
 import { usePaginationStore } from '../../store/paginationStore';
 import { missionFirstPageIndexes, resolveRibbonSide } from './ribbonSide';
 import { useCampaignStore } from '../../store/campaignStore';
@@ -87,8 +88,10 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   }, [missionIds, setActiveMissionId]);
 
   const coverEnabled = campaign.coverPage?.enabled ?? false;
+  const hasPages = campaign.missions.length > 0 || coverEnabled;
+  const previewScale = usePreviewScale(containerRef, campaign.pageSize, hasPages);
 
-  if (campaign.missions.length === 0 && !coverEnabled) {
+  if (!hasPages) {
     return (
       <div className="booklet-empty-hint">
         <p>{t('bookletPreview.emptyHint')}</p>
@@ -97,7 +100,11 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   }
 
   return (
-    <div className="booklet-pages" ref={containerRef} style={editionThemeCssVars(editionTheme)}>
+    <div
+      className="booklet-pages"
+      ref={containerRef}
+      style={{ ...editionThemeCssVars(editionTheme), '--preview-scale': previewScale } as CSSProperties}
+    >
       {coverEnabled && <CoverPage campaign={campaign} />}
       {campaign.missions.map((mission) => (
         <MissionPage

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
+import { useDialogStore } from '../../store/dialogStore';
+import { useIsNarrow } from '../../hooks/useIsNarrow';
 import { CampaignSettingsForm } from '../campaign/CampaignSettingsForm';
 import { CoverPageForm } from '../campaign/CoverPageForm';
 import { MissionList } from '../campaign/MissionList';
@@ -9,6 +11,7 @@ import { BookletPreview } from '../booklet/BookletPreview';
 import { Toolbar } from './Toolbar';
 import { ArtworkSection, StainsSection, useDecorationKeys } from './DecorationSections';
 import { Logo } from './Logo';
+import { MobileTopBar } from './MobileTopBar';
 import { SidebarResizer } from './SidebarResizer';
 import { LanguageSelect } from './LanguageSelect';
 import { ChangelogModal } from './ChangelogModal';
@@ -19,11 +22,18 @@ import { ConfirmModal } from './ConfirmModal';
 import { APP_VERSION } from '../../version';
 import { useTranslation } from '../../i18n/LocaleContext';
 
+const SIDEBAR_ID = 'app-sidebar';
+
 export function AppShell() {
   const { t } = useTranslation();
+  const isNarrow = useIsNarrow();
   const selectedMissionId = useCampaignStore((s) => s.selectedMissionId);
   const selectMission = useCampaignStore((s) => s.selectMission);
+  const dialogPending = useDialogStore((s) => s.pending !== null);
   useDecorationKeys();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const sidebarRef = useRef<HTMLElement>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [mapModalOpen, setMapModalOpen] = useState(false);
   // Extra map the map editor opens on (null = main map) - set when an extra
@@ -34,7 +44,48 @@ export function AppShell() {
   const [generatorOpen, setGeneratorOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
 
+  const closeDrawer = useCallback((restoreFocus = false) => {
+    setDrawerOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => menuButtonRef.current?.focus());
+    }
+  }, []);
+
+  // Close drawer when leaving narrow viewport mode.
+  useEffect(() => {
+    if (!isNarrow) setDrawerOpen(false);
+  }, [isNarrow]);
+
+  // Close drawer when any confirm/alert dialog opens (triggered from inside the drawer).
+  useEffect(() => {
+    if (dialogPending) setDrawerOpen(false);
+  }, [dialogPending]);
+
+  // Focus moves into the drawer when opened on narrow screens.
+  useEffect(() => {
+    if (!isNarrow || !drawerOpen) return;
+    const sidebar = sidebarRef.current;
+    if (!sidebar) return;
+    const first = sidebar.querySelector<HTMLElement>(
+      'button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])',
+    );
+    (first ?? sidebar).focus();
+  }, [isNarrow, drawerOpen]);
+
+  // Escape closes the open drawer and restores focus to the menu button.
+  useEffect(() => {
+    if (!isNarrow || !drawerOpen || dialogPending) return;
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      closeDrawer(true);
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isNarrow, drawerOpen, dialogPending, closeDrawer]);
+
   function handleEditMission(missionId: string) {
+    closeDrawer(false);
     selectMission(missionId);
     setModalOpen(true);
     document
@@ -43,6 +94,7 @@ export function AppShell() {
   }
 
   function handleEditMap(missionId: string, mapId: string | null = null) {
+    closeDrawer(false);
     selectMission(missionId);
     setMapModalMapId(mapId);
     setMapModalOpen(true);
@@ -51,15 +103,53 @@ export function AppShell() {
   return (
     <>
       <div className="app-shell">
-        <aside className="app-sidebar titled-container">
-          <div className="title"><h1 className="visually-hidden-title">{t('sidebar.title')}</h1><Logo title={t('sidebar.title')} /></div>
+        {isNarrow && (
+          <MobileTopBar
+            drawerOpen={drawerOpen}
+            onToggleDrawer={() => (drawerOpen ? closeDrawer(true) : setDrawerOpen(true))}
+            menuButtonRef={menuButtonRef}
+            sidebarId={SIDEBAR_ID}
+          />
+        )}
+        {isNarrow && drawerOpen && (
+          <div className="drawer-backdrop no-print" onClick={() => closeDrawer(true)} aria-hidden="true" />
+        )}
+        <aside
+          id={SIDEBAR_ID}
+          ref={sidebarRef}
+          tabIndex={-1}
+          className={`app-sidebar titled-container${drawerOpen ? ' is-open' : ''}`}
+        >
+          <div className="title">
+            <h1 className="visually-hidden-title">{t('sidebar.title')}</h1>
+            <Logo title={t('sidebar.title')} />
+            {isNarrow && (
+              <button
+                type="button"
+                className="drawer-close-btn no-print"
+                aria-label={t('mobile.closeMenu')}
+                onClick={() => closeDrawer(true)}
+              >
+                <span aria-hidden="true">&#10005;</span>
+              </button>
+            )}
+          </div>
           <div className="sidebar-body">
             <CampaignSettingsForm />
             <CoverPageForm />
             <MissionList onEditMission={handleEditMission} />
             <ArtworkSection />
             <StainsSection />
-            <Toolbar onOpenGenerator={() => setGeneratorOpen(true)} onOpenLibrary={() => setLibraryOpen(true)} />
+            <Toolbar
+              onOpenGenerator={() => {
+                closeDrawer(false);
+                setGeneratorOpen(true);
+              }}
+              onOpenLibrary={() => {
+                closeDrawer(false);
+                setLibraryOpen(true);
+              }}
+            />
           </div>
           <div className="sidebar-footer">
             <span className="sidebar-footer-note">{t('sidebar.autosaveNotice')}</span>
@@ -68,7 +158,10 @@ export function AppShell() {
                 <button
                   type="button"
                   className="app-version"
-                  onClick={() => setChangelogOpen(true)}
+                  onClick={() => {
+                    closeDrawer(false);
+                    setChangelogOpen(true);
+                  }}
                   title={t('changelog.title')}
                 >
                   v{APP_VERSION}
@@ -77,7 +170,10 @@ export function AppShell() {
                 <button
                   type="button"
                   className="app-version"
-                  onClick={() => setLicenseOpen(true)}
+                  onClick={() => {
+                    closeDrawer(false);
+                    setLicenseOpen(true);
+                  }}
                   title={t('license.title')}
                 >
                   {t('license.button')}

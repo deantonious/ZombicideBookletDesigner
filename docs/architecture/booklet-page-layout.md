@@ -27,3 +27,5 @@ The ribbon side comes from `Campaign.ribbonSide` (`'right'` default, `'left'`, o
 in print order including continuation pages); see "Ribbon side" in `side-strip-ribbon.md`. Map-only sheets (`.map-page-header`)
 carry no mission title: only a map-label caption when the mission has several maps. Continuation TEXT pages do carry a caption
 row (`.map-page-header.text-cont-header`: "MISSION NAME (continued)", 28px, `CONT_HEADER_HEIGHT`).
+
+On narrow viewports, `.booklet-pages` scales down with CSS `zoom: var(--preview-scale, 1)` (`usePreviewScale.ts`) so pages fit inside `.app-main` without horizontal scrolling, and resets to `zoom: 1 !important` in `@media print`; see `mobile-layout.md`.

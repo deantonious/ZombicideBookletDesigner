@@ -7,8 +7,9 @@ truth for both the on-screen preview and `window.print()` — no separate
 "print-only" component tree to keep in sync. There is no PDF export path
 (the `html2canvas`+`jsPDF`-based `src/pdf/exportPdf.ts` was removed — the
 user prints/saves-as-PDF via the browser's native print dialog instead);
-`src/pdf/waitForRender.ts` (`waitForImages`) survives as a `Toolbar.tsx`-only
-helper for the print flow below.
+`src/pdf/waitForRender.ts` (`waitForImages`) is called through the shared
+`src/pdf/printBooklet.ts` helper (used by both `Toolbar.tsx` and
+`MobileTopBar.tsx` — see `mobile-layout.md`) for the print flow below.
 
 - **Print CSS** (`@media print` in `print.css`) hides `.app-sidebar` (which
   now contains the campaign settings, mission list, *and* the toolbar
@@ -24,13 +25,17 @@ helper for the print flow below.
   prevents "delete the mission currently open in its own modal" from being
   reachable through the UI at all, rather than needing to handle that case
   gracefully).
-- **`Toolbar.tsx`'s Print button** explicitly awaits every `<img>`'s
+- **`printBooklet()`** (called by `Toolbar.tsx`'s and `MobileTopBar.tsx`'s Print buttons) explicitly awaits every `<img>`'s
   `load`/`error` event (`waitForImages`) plus `document.fonts.ready` before
   calling `window.print()` — don't remove this even though it looks
   redundant with the preview always being mounted; it's the difference
   between working and a race condition if a just-uploaded (or still
   decoding) image hasn't finished loading yet when Print is clicked
   immediately.
+- **Screen preview zoom is reset in print**: `.booklet-pages` scales down via
+  `zoom: var(--preview-scale, 1)` on screen when the viewport is narrower than
+  a page (`mobile-layout.md`); `@media print` sets `.booklet-pages { zoom: 1 !important; }`
+  so printed sheets are always full size.
 - **Every element rendered before the first `.page` in `.booklet-pages`
   must carry `.no-print`, not just its visible children.** `.floating-
   toolbars-anchor` (see `floating-toolbars.md`) is the first

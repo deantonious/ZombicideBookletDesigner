@@ -12,10 +12,9 @@
     "reset": "Reiniciar",
     "reorder": "Arrastra para reordenar"
   },
-  "desktopOnly": {
-    "heading": "Usa un ordenador de escritorio o portátil",
-    "message": "El Constructor de Campañas necesita una pantalla más grande para diseñar mapas e imprimir cuadernillos. Ábrelo en el navegador de un ordenador de escritorio o portátil.",
-    "continue": "Continuar de todos modos"
+  "mobile": {
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "sidebar": {
     "title": "Constructor de Campañas Zombicide",

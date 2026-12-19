@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
+import { scaleOf } from './previewScale';
 import type { BloodStain } from '../../data/types';
 
 const MIN_SIZE = 16;
@@ -30,9 +31,11 @@ export function StainSelectionHandles({
   const updateBloodStain = useCampaignStore((s) => s.updateBloodStain);
 
   function getCenter() {
-    const rect = pageRef.current?.getBoundingClientRect();
-    if (!rect) return { x: 0, y: 0 };
-    return { x: rect.left + stain.offsetX, y: rect.top + stain.offsetY };
+    const page = pageRef.current;
+    if (!page) return { x: 0, y: 0 };
+    const rect = page.getBoundingClientRect();
+    const s = scaleOf(page);
+    return { x: rect.left + stain.offsetX * s, y: rect.top + stain.offsetY * s };
   }
 
   function handleRotatePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {

@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { unscaledRect } from './previewScale';
 
 /**
  * Measures the legend's REAL rendered extent along the map edge it's
@@ -34,7 +35,8 @@ export function useMeasuredLegendAlong(
   function measure() {
     const section = mapSectionRef.current;
     const legend = section?.querySelector<HTMLElement>('.map-and-legend > .token-legend') ?? null;
-    const next = legend ? Math.round(isSide ? legend.getBoundingClientRect().height : legend.getBoundingClientRect().width) : null;
+    const r = legend ? unscaledRect(legend) : null;
+    const next = r ? Math.round(isSide ? r.height : r.width) : null;
     if (next === lastMeasured.current) return; // skip a redundant setState
     lastMeasured.current = next;
     setAlong(next);

@@ -4,6 +4,7 @@ import type { LegendPosition } from '../../data/types';
 import { MAP_LEGEND_GAP } from './missionLayout';
 import { TILE_DIAGRAM_CHIP_PX, type EdgeSpan, type MapSide } from '../map/tileDiagram';
 import type { LayoutInput, LayoutResult } from './missionLayout';
+import { scaleOf, unscaledRect } from './previewScale';
 
 // Drag-to-slot thickness/gap for the legend's drop zones around the map -
 // matches nothing in print.css (this chrome never prints), so these are
@@ -131,8 +132,9 @@ function getMapRect(pageEl: HTMLElement | null): Rect | null {
   if (!pageEl) return null;
   const mapEl = pageEl.querySelector('.map-diagram-scale');
   if (!mapEl) return null;
-  const pageBox = pageEl.getBoundingClientRect();
-  const mapBox = mapEl.getBoundingClientRect();
+  const s = scaleOf(pageEl);
+  const pageBox = unscaledRect(pageEl, s);
+  const mapBox = unscaledRect(mapEl, s);
   return {
     left: mapBox.left - pageBox.left,
     top: mapBox.top - pageBox.top,
@@ -337,7 +339,8 @@ export function useMissionLayoutEditor({
     const mapRect = getMapRect(pageEl);
     if (!pageEl || !mapRect) return;
     target.setPointerCapture(e.pointerId);
-    const pageBox = pageEl.getBoundingClientRect();
+    const s = scaleOf(pageEl);
+    const pageBox = unscaledRect(pageEl, s);
     const anchor = cornerPoint(
       {
         left: pageBox.left + mapRect.left,
@@ -347,7 +350,7 @@ export function useMissionLayoutEditor({
       },
       OPPOSITE_CORNER[corner],
     );
-    const startDist = Math.hypot(e.clientX - anchor.x, e.clientY - anchor.y) || 1;
+    const startDist = Math.hypot(e.clientX / s - anchor.x, e.clientY / s - anchor.y) || 1;
     const startScale = layout.mapScale;
     const startOffsetX = layout.mapOffsetX;
     const startOffsetY = layout.mapOffsetY;
@@ -445,7 +448,7 @@ export function useMissionLayoutEditor({
       // `pinnedFloor` itself stays a pointerdown constant, same as every
       // other `start*`-style anchor in this file.
       const floor = pinnedFloor <= bounds.maxMapScale ? Math.max(bounds.minMapScale, pinnedFloor) : bounds.minMapScale;
-      const dist = Math.hypot(moveEvent.clientX - anchor.x, moveEvent.clientY - anchor.y);
+      const dist = Math.hypot(moveEvent.clientX / s - anchor.x, moveEvent.clientY / s - anchor.y);
       const scale = round3(clamp(startScale * (dist / startDist), floor, bounds.maxMapScale));
       const deltaW = layoutInput.mapNativeWidth * (scale - startScale);
       const deltaH = layoutInput.mapNativeHeight * (scale - startScale);
@@ -538,7 +541,8 @@ export function useMissionLayoutEditor({
     const target = e.currentTarget;
     const pageEl = pageRef.current;
     if (!pageEl) return;
-    const pageBox = pageEl.getBoundingClientRect();
+    const s = scaleOf(pageEl);
+    const pageBox = unscaledRect(pageEl, s);
 
     // Already free: its stored position is the authoritative start point.
     // Still in flow: read the block's current page-relative rect straight
@@ -552,7 +556,8 @@ export function useMissionLayoutEditor({
       startX = layout.mapPosition.x;
       startY = layout.mapPosition.y;
     } else {
-      const blockBox = target.closest('.map-and-legend')?.getBoundingClientRect();
+      const blockEl = target.closest('.map-and-legend');
+      const blockBox = blockEl ? unscaledRect(blockEl, s) : null;
       startX = blockBox ? blockBox.left - pageBox.left : 0;
       startY = blockBox ? blockBox.top - pageBox.top : 0;
     }
@@ -574,8 +579,8 @@ export function useMissionLayoutEditor({
     // "overrides are desired values, clamped on read" philosophy this whole
     // file already follows for mapOffsetX/mapOffsetY.
     function positionFor(moveEvent: PointerEvent): [number, number] {
-      const x = Math.round(startX + (moveEvent.clientX - startClientX));
-      const y = Math.round(startY + (moveEvent.clientY - startClientY));
+      const x = Math.round(startX + (moveEvent.clientX - startClientX) / s);
+      const y = Math.round(startY + (moveEvent.clientY - startClientY) / s);
       return [x, y];
     }
     function handleMove(moveEvent: PointerEvent) {
@@ -617,7 +622,9 @@ export function useMissionLayoutEditor({
     const target = e.currentTarget;
     target.setPointerCapture(e.pointerId);
     const startLayout = layoutRef.current;
-    const legendRect = target.closest('.token-legend')?.getBoundingClientRect();
+    const s = scaleOf(pageRef.current ?? target);
+    const legendEl = target.closest('.token-legend');
+    const legendRect = legendEl ? unscaledRect(legendEl, s) : null;
     const startW = legendRect?.width ?? startLayout.legendWidth;
     const startH = legendRect?.height ?? startLayout.legendHeight;
     const startX = e.clientX;
@@ -637,14 +644,14 @@ export function useMissionLayoutEditor({
       const b = layoutRef.current;
       const w = Math.round(
         clamp(
-          startW + (moveEvent.clientX - startX) * sx,
+          startW + ((moveEvent.clientX - startX) / s) * sx,
           Math.min(b.legendMinWidth, startW),
           Math.max(b.legendMaxWidthBound, startW),
         ),
       );
       const h = Math.round(
         clamp(
-          startH + (moveEvent.clientY - startY) * sy,
+          startH + ((moveEvent.clientY - startY) / s) * sy,
           Math.min(b.legendMinHeight, startH),
           Math.max(b.legendMaxHeightBound, startH),
         ),
@@ -696,11 +703,12 @@ export function useMissionLayoutEditor({
     const startLayout = layoutRef.current;
     const startSide: LegendSide | null = startLayout.legendPlacement === 'free' ? null : legendPosition;
     const startTarget: LegendTarget = startSide ?? 'free';
-    const lb = legendEl.getBoundingClientRect();
+    const s = scaleOf(pageEl);
+    const lb = unscaledRect(legendEl, s);
     const startW = lb.width;
     const startH = lb.height;
-    const grabFx = startW > 0 ? (e.clientX - lb.left) / startW : 0.5;
-    const grabFy = startH > 0 ? (e.clientY - lb.top) / startH : 0.5;
+    const grabFx = startW > 0 ? (e.clientX / s - lb.left) / startW : 0.5;
+    const grabFy = startH > 0 ? (e.clientY / s - lb.top) / startH : 0.5;
     const startHorizontal = startSide ? isHorizontalSide(startSide) : startW > startH;
     const startClientX = e.clientX;
     const startClientY = e.clientY;
@@ -724,9 +732,10 @@ export function useMissionLayoutEditor({
       const el = pageRef.current;
       const mr = el ? getMapRect(el) : null;
       if (!el || !mr) return null;
-      const pb = el.getBoundingClientRect();
-      const px = ev.clientX - pb.left;
-      const py = ev.clientY - pb.top;
+      const curScale = scaleOf(el);
+      const pb = unscaledRect(el, curScale);
+      const px = ev.clientX / curScale - pb.left;
+      const py = ev.clientY / curScale - pb.top;
       const right = mr.left + mr.width;
       const bottom = mr.top + mr.height;
       const dist: Record<LegendSide, number> = {
@@ -794,7 +803,7 @@ export function useMissionLayoutEditor({
     function liveValuesFor(ev: PointerEvent, info: { px: number; py: number; gx: number; gy: number }) {
       if (startSide) {
         const b = layoutRef.current;
-        const delta = isHorizontalSide(startSide) ? ev.clientX - startClientX : ev.clientY - startClientY;
+        const delta = (isHorizontalSide(startSide) ? ev.clientX - startClientX : ev.clientY - startClientY) / s;
         return {
           legendAlongOffset: Math.round(
             clamp(startAlongOffset + delta, b.legendAlongOffsetMin, b.legendAlongOffsetMax),
@@ -920,7 +929,8 @@ export function useMissionLayoutEditor({
     const target = e.currentTarget;
     const pageEl = pageRef.current;
     if (!pageEl) return;
-    const pageBox = pageEl.getBoundingClientRect();
+    const s = scaleOf(pageEl);
+    const pageBox = unscaledRect(pageEl, s);
 
     // Already free: its stored position is the authoritative start point.
     // Still in flow (above/beside/inline): read the diagram's current
@@ -932,7 +942,7 @@ export function useMissionLayoutEditor({
       startX = layout.diagramPosition.x;
       startY = layout.diagramPosition.y;
     } else {
-      const diagramBox = target.getBoundingClientRect();
+      const diagramBox = unscaledRect(target, s);
       startX = diagramBox.left - pageBox.left;
       startY = diagramBox.top - pageBox.top;
     }
@@ -957,8 +967,8 @@ export function useMissionLayoutEditor({
     );
 
     function positionFor(moveEvent: PointerEvent): [number, number] {
-      const x = Math.round(clamp(startX + (moveEvent.clientX - startClientX), minX, maxX));
-      const y = Math.round(clamp(startY + (moveEvent.clientY - startClientY), minY, maxY));
+      const x = Math.round(clamp(startX + (moveEvent.clientX - startClientX) / s, minX, maxX));
+      const y = Math.round(clamp(startY + (moveEvent.clientY - startClientY) / s, minY, maxY));
       return [x, y];
     }
     function handleMove(moveEvent: PointerEvent) {

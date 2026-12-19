@@ -12,10 +12,9 @@
     "reset": "Réinitialiser",
     "reorder": "Glisser pour réordonner"
   },
-  "desktopOnly": {
-    "heading": "Veuillez utiliser un ordinateur",
-    "message": "Le Créateur de campagne nécessite un écran plus grand pour concevoir des cartes et imprimer des livrets. Ouvrez-le dans le navigateur d'un ordinateur de bureau ou portable.",
-    "continue": "Continuer quand même"
+  "mobile": {
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "sidebar": {
     "title": "Créateur de Campagnes Zombicide",

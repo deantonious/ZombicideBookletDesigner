@@ -77,7 +77,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 ### Everything else
 - Available in **English, Spanish and French**.
 - Resizable sidebar: drag its right edge (double-click to reset); the width is remembered.
-- Desktop only: phones get a screen asking you to open the app on a desktop or laptop.
+- Works on smartphones and tablets (sidebar drawer, scaled page preview, full-screen modals); the map editor's drag-and-drop tile picker still requires a mouse or trackpad.
 - In-app changelog (click the version number in the sidebar) and a License & Credits dialog.
 
 ## 📸 Screenshots

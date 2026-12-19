@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { fillRichText } from './richText';
 import { splitText } from './textFlow';
+import { scaleOf } from './previewScale';
 
 /**
  * One piece of mission text that can be placed in a column (title+features,
@@ -87,6 +88,7 @@ export function useTextFlow(
     const els = new Map<string, HTMLElement>();
     stack.querySelectorAll<HTMLElement>('[data-flow-block]').forEach((el) => els.set(el.dataset.flowBlock ?? '', el));
     if (els.size !== currentSpecs.length) return; // DOM not caught up with the specs yet
+    const s = scaleOf(root);
 
     const probe = (key: string, fragment: number, text: string): number => {
       const el = els.get(key);
@@ -98,7 +100,7 @@ export function useTextFlow(
       // Tokens like [d6] contain no whitespace, so splitText never cuts one.
       if (textEl) fillRichText(textEl, text);
       stack.appendChild(clone);
-      const h = clone.getBoundingClientRect().height;
+      const h = clone.getBoundingClientRect().height / s;
       stack.removeChild(clone);
       return h;
     };
@@ -106,7 +108,7 @@ export function useTextFlow(
     const blocks: FlowBlockInstance[] = [];
     currentSpecs.forEach((spec, specIndex) => {
       const el = els.get(spec.key);
-      const height = round(el ? el.getBoundingClientRect().height : 0);
+      const height = round(el ? el.getBoundingClientRect().height / s : 0);
       if (spec.text && height > cap) {
         const { texts, heights } = splitText(spec.text, cap, (frag, text) => probe(spec.key, frag, text));
         if (texts.length > 1) {
@@ -137,8 +139,8 @@ export function useTextFlow(
 
     const bandEl = root.querySelector<HTMLElement>('[data-flow-band]');
     const next: TextMeasure = {
-      naturalHeight: round(naturalEl.getBoundingClientRect().height),
-      bandHeight: round(bandEl ? bandEl.getBoundingClientRect().height : 0),
+      naturalHeight: round(naturalEl.getBoundingClientRect().height / s),
+      bandHeight: round(bandEl ? bandEl.getBoundingClientRect().height / s : 0),
       blocks,
       specKeys: specKeysOf(currentSpecs),
     };

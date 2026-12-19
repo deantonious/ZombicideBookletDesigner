@@ -1,0 +1,453 @@
+/* Responsive layout for smartphones (<=768px) and touch devices.
+   Loaded last in main.tsx so overrides win without !important battles.
+   Everything is guarded by @media screen so print output and desktop (>768px)
+   are completely untouched. */
+
+@media screen and (max-width: 768px) {
+    .app-shell {
+        height: 100dvh;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* ---------- Mobile top bar ---------- */
+    .mobile-top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: env(safe-area-inset-top, 0px) calc(8px + env(safe-area-inset-right, 0px)) 0 calc(8px + env(safe-area-inset-left, 0px));
+        background: #000;
+        color: #fecc00;
+        border-bottom: 3px solid #000;
+        box-sizing: border-box;
+    }
+
+    .mobile-top-bar .app-logo {
+        gap: 6px;
+        margin-right: auto;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .mobile-top-bar .app-logo-emblem {
+        width: 30px;
+        height: 30px;
+    }
+
+    .mobile-top-bar .app-logo-top {
+        font-size: 18px;
+    }
+
+    .mobile-top-bar .app-logo-bottom {
+        font-size: 9px;
+        margin-top: 2px;
+        padding-top: 2px;
+        letter-spacing: 0.14em;
+    }
+
+    .mobile-menu-btn {
+        min-width: 42px;
+        min-height: 40px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: 2px solid #fecc00;
+        color: #fecc00;
+        font-size: 20px;
+        line-height: 1;
+        cursor: pointer;
+        flex: none;
+    }
+
+    .mobile-print-btn {
+        min-height: 40px;
+        margin: 0;
+        padding: 0 12px;
+        background: #fecc00;
+        color: #000;
+        border: 2px solid #fecc00;
+        box-shadow: none;
+        transform: none;
+        flex: none;
+        font-size: 9.5pt;
+        white-space: nowrap;
+    }
+
+    /* ---------- Slide-in sidebar drawer ---------- */
+    .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 89;
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+    .app-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(88vw, 420px);
+        max-width: none;
+        border: none;
+        border-right: 3px solid #000;
+        background: #fff;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        z-index: 90;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-sidebar.is-open {
+        transform: translateX(0);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-sidebar > .title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding-top: max(8px, env(safe-area-inset-top, 8px));
+    }
+
+    .app-sidebar > .title .app-logo {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .app-sidebar > .title .app-logo-emblem {
+        width: 40px;
+        height: 40px;
+    }
+
+    .app-sidebar > .title .app-logo-top {
+        font-size: 26px;
+    }
+
+    .app-sidebar > .title .app-logo-bottom {
+        font-size: 13px;
+        letter-spacing: 0.18em;
+    }
+
+    .drawer-close-btn {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: 2px solid #fecc00;
+        color: #fecc00;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        flex: none;
+    }
+
+    .sidebar-resizer {
+        display: none;
+    }
+
+    .app-main {
+        padding: 8px;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ---------- Touch targets (>=40px) ---------- */
+    .btn,
+    .app-sidebar .btn,
+    .app-sidebar .btn.btn-compact {
+        height: auto;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .icon-btn,
+    .app-sidebar .icon-btn {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .mission-list li,
+    .app-sidebar .mission-list li {
+        min-height: 44px;
+    }
+
+    .collapsible-toggle,
+    .app-sidebar .section-title-row {
+        min-height: 44px;
+    }
+
+    .app-sidebar .mission-list .drag-handle {
+        min-width: 32px;
+        min-height: 40px;
+    }
+
+    /* ---------- Form controls (16px avoids iOS focus zoom) ---------- */
+    :where(input:not([type='checkbox'], [type='radio'], [type='file'], [type='range'], [type='color'], [type='hidden'])),
+    select,
+    textarea {
+        font-size: 16px;
+        min-height: 40px;
+    }
+
+    textarea {
+        height: auto;
+    }
+
+    .language-select {
+        height: auto;
+        min-height: 40px;
+        font-size: 16px;
+    }
+
+    /* Stack Campaign Settings two-column form so 16px inputs have room */
+    .app-sidebar .collapsible-section > div:has(#campaign-doc-type) {
+        grid-template-columns: 1fr;
+    }
+
+    /* ---------- Full-screen modals ---------- */
+    .modal-overlay,
+    .modal-overlay:has(.gen-panel),
+    .gen-howto-overlay {
+        padding: 0;
+    }
+
+    .modal-overlay:has(.confirm-panel) {
+        padding: 16px;
+    }
+
+    .modal-panel:not(.confirm-panel) {
+        width: 100vw;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        border: none;
+        box-shadow: none;
+    }
+
+    .modal-panel.map-edit-modal-panel {
+        height: 100dvh;
+    }
+
+    .confirm-panel {
+        width: 100%;
+        max-width: 92vw;
+        height: auto;
+        max-height: 90dvh;
+    }
+
+    .modal-header {
+        padding: max(0.75em, env(safe-area-inset-top, 0px)) 1em 0.75em;
+    }
+
+    .modal-footer {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5em;
+        padding: 0.75em 1em max(0.75em, env(safe-area-inset-bottom, 0px));
+    }
+
+    .modal-footer-start {
+        flex-wrap: wrap;
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .map-footer-legend-controls {
+        flex-wrap: wrap;
+    }
+
+    .modal-footer .btn,
+    .library-close,
+    .gen-howto-btn {
+        min-height: 40px;
+    }
+
+    /* MissionEditModal: stack metadata fields */
+    .mission-form .input-row {
+        flex-direction: column;
+    }
+
+    .mission-form .input-row > .input-group {
+        width: auto;
+    }
+
+    /* MapEditModal: keep the flex chain intact so .map-canvas-viewport fills
+       remaining height below the capped picker/sector panel */
+    .modal-body.map-edit-modal-body {
+        padding: 0.5em;
+    }
+
+    .map-editor-columns {
+        flex-direction: column;
+        gap: 0.4em;
+    }
+
+    .map-editor-game-row .tile-picker-tabs,
+    .tile-picker-tabs {
+        gap: 3px;
+    }
+
+    .map-editor-game-row .tile-picker-tab,
+    .tile-picker-tab {
+        padding: 4px 6px;
+        font-size: 7.5pt;
+    }
+
+    .tile-picker {
+        width: 100%;
+        max-height: 38dvh;
+        flex: 0 1 auto;
+        overflow-y: auto;
+        gap: 4px;
+    }
+
+    .tile-selector-panel {
+        flex: none;
+        overflow-y: visible;
+    }
+
+    .sector-panel {
+        width: 100%;
+        max-height: 32dvh;
+        flex: 0 1 auto;
+    }
+
+    .map-canvas-viewport {
+        min-height: 220px;
+        flex: 1 1 0;
+    }
+
+    .tile-selector img {
+        width: 76px;
+        height: 76px;
+    }
+
+    .tile-selector img.token-thumb {
+        width: 48px;
+        height: 48px;
+    }
+
+    .map-edit-modal-panel .modal-footer {
+        padding: 0.5em 0.75em max(0.5em, env(safe-area-inset-bottom, 0px));
+        gap: 0.4em;
+    }
+
+    .map-edit-modal-panel .modal-footer .btn {
+        padding: 4px 10px;
+        font-size: 8.5pt;
+    }
+
+    /* CampaignGeneratorWizard: extend existing 600px/640px queries up to 768px */
+    .gen-tile-preview {
+        display: none;
+    }
+
+    .gen-map-cols {
+        grid-template-columns: 1fr;
+    }
+
+    .gen-size-dash {
+        display: none;
+    }
+
+    .gen-options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gen-header .title {
+        font-size: 10.5pt;
+    }
+
+    .gen-slot {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .gen-slot-index {
+        grid-row: auto;
+    }
+
+    .gen-thumb-btn {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+    }
+
+    .gen-slot-title,
+    .gen-slot-badges,
+    .gen-slot-meta,
+    .gen-slot-note {
+        grid-column: 2;
+    }
+
+    .gen-slot-actions {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        max-width: none;
+        justify-content: flex-start;
+    }
+
+    .gen-lightbox:has(.gen-pick) {
+        padding: 0;
+    }
+
+    .gen-pick {
+        width: 100vw;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+    }
+
+    /* MissionLibraryModal: single-column grid and full-width controls */
+    .library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .library-controls {
+        padding: 0.6em;
+        gap: 0.5em;
+    }
+
+    .library-search {
+        flex: 1 1 100%;
+    }
+
+    .library-controls select {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+/* Always reveal hover-only affordances on touch / no-hover devices */
+@media screen and (hover: none) {
+    .map-diagram.clickable .map-diagram-scale {
+        outline: 2px dashed rgba(69, 144, 176, 0.7);
+        outline-offset: 2px;
+    }
+
+    .map-diagram .layout-handle,
+    .token-legend .layout-handle {
+        opacity: 0.85;
+    }
+
+    .tile-diagram-draggable .tile-diagram-drag-icon {
+        opacity: 0.85;
+    }
+
+    .map-diagram-placeholder {
+        background: #ffd83d;
+    }
+
+    .cover-illustration-overlay button {
+        background: rgba(0, 0, 0, 0.75);
+    }
+}

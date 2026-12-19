@@ -1436,6 +1436,11 @@
         margin: 0;
     }
 
+    /* Reset screen preview scaling (see mobile-layout.md / usePreviewScale.ts). */
+    .booklet-pages {
+        zoom: 1 !important;
+    }
+
     /* Screen-only spacing between stacked page previews (see .mission-page-
        row's margin-bottom in editor.css) - left in for print, this adds
        height after every page on top of its own exact page-sized box,

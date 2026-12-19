@@ -12,10 +12,9 @@
     "reset": "Reset",
     "reorder": "Drag to reorder"
   },
-  "desktopOnly": {
-    "heading": "Please use a desktop or laptop",
-    "message": "The Campaign Builder needs a larger screen to design maps and print booklets. Open it in a browser on a desktop or laptop computer.",
-    "continue": "Continue anyway"
+  "mobile": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "sidebar": {
     "title": "Zombicide Campaign Builder",

@@ -5,6 +5,7 @@ import { ArtworkOverlay } from './ArtworkOverlay';
 import { ArtworkSelectionHandles } from './ArtworkSelectionHandles';
 import { useCampaignStore } from '../../store/campaignStore';
 import { FIRST_PAGE, resolveDecorationPage } from '../../data/decorationPages';
+import { scaleOf } from './previewScale';
 import type { Mission } from '../../data/types';
 
 /**
@@ -32,9 +33,10 @@ export function usePageDecorationClickFor(missionId: string) {
       clearSelection();
       return;
     }
+    const s = scaleOf(e.currentTarget);
     const rect = e.currentTarget.getBoundingClientRect();
-    const offsetX = Math.round(e.clientX - rect.left);
-    const offsetY = Math.round(e.clientY - rect.top);
+    const offsetX = Math.round((e.clientX - rect.left) / s);
+    const offsetY = Math.round((e.clientY - rect.top) / s);
     if (addMode === 'stain') {
       addBloodStain(missionId, { type: stainType, offsetX, offsetY, ...(page ? { page } : {}) });
     } else {

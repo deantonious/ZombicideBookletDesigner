@@ -1,4 +1,5 @@
 import { useLayoutEffect, useState, type RefObject } from 'react';
+import { scaleOf, unscaledRect } from './previewScale';
 
 export interface ColumnGaps {
   left: number;
@@ -61,12 +62,13 @@ export function useColumnGaps(
     if (!columns || !mapSection) return;
     const [left, right] = Array.from(columns.children) as HTMLElement[];
     if (!left || !right) return;
-    const origin = originOf(mapSection);
+    const s = scaleOf(columns);
+    const origin = originOf(mapSection, s);
     const next: ColumnGaps = {
-      left: gapBelow(left),
-      right: gapBelow(right),
-      columnTextRightOfLeft: textRightOf(left, origin),
-      columnTextLeftOfRight: textLeftOf(right, origin),
+      left: gapBelow(left, s),
+      right: gapBelow(right, s),
+      columnTextRightOfLeft: textRightOf(left, origin, s),
+      columnTextLeftOfRight: textLeftOf(right, origin, s),
     };
     setGaps((prev) =>
       prev &&
@@ -105,12 +107,12 @@ export function useColumnGaps(
 // an infinite place/measure/un-place oscillation from that docking mode.
 // Don't reintroduce an in-column legend render without re-adding an
 // equivalent guard, or that oscillation comes back.
-function gapBelow(column: HTMLElement): number {
+function gapBelow(column: HTMLElement, scale: number): number {
   const columnBox = column.getBoundingClientRect();
   const children = Array.from(column.children) as HTMLElement[];
   const lastContent = children.length > 0 ? children[children.length - 1] : null;
   const contentBottom = lastContent ? lastContent.getBoundingClientRect().bottom : columnBox.top;
-  return Math.max(0, Math.round(columnBox.bottom - contentBottom));
+  return Math.max(0, Math.round((columnBox.bottom - contentBottom) / scale));
 }
 
 // mapOffsetX is a marginLeft on `.map-and-legend`, inside
@@ -118,9 +120,10 @@ function gapBelow(column: HTMLElement): number {
 // expressed relative to that same origin (the section's content-box left
 // edge, i.e. past its own left padding) for them to be directly comparable
 // to mapOffsetX/blockWidth, not viewport coordinates.
-function originOf(mapSection: HTMLElement): number {
+// getComputedStyle padding is in unscaled CSS px, so unscale rects first.
+function originOf(mapSection: HTMLElement, scale: number): number {
   const paddingLeft = parseFloat(getComputedStyle(mapSection).paddingLeft) || 0;
-  return mapSection.getBoundingClientRect().left + paddingLeft;
+  return unscaledRect(mapSection, scale).left + paddingLeft;
 }
 
 // A column's real TEXT right edge - its own box's right edge minus its own
@@ -128,13 +131,13 @@ function originOf(mapSection: HTMLElement): number {
 // edge: the padding itself holds no text, so a block that only overlaps the
 // padding overlaps no content (see missionLayout.ts's BlockObstacle for the
 // bug this distinction fixes).
-function textRightOf(column: HTMLElement, origin: number): number {
+function textRightOf(column: HTMLElement, origin: number, scale: number): number {
   const paddingRight = parseFloat(getComputedStyle(column).paddingRight) || 0;
-  return Math.round(column.getBoundingClientRect().right - paddingRight - origin);
+  return Math.round(unscaledRect(column, scale).right - paddingRight - origin);
 }
 
 // Mirror of textRightOf for the right column's LEFT text edge.
-function textLeftOf(column: HTMLElement, origin: number): number {
+function textLeftOf(column: HTMLElement, origin: number, scale: number): number {
   const paddingLeft = parseFloat(getComputedStyle(column).paddingLeft) || 0;
-  return Math.round(column.getBoundingClientRect().left + paddingLeft - origin);
+  return Math.round(unscaledRect(column, scale).left + paddingLeft - origin);
 }

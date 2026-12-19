@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
+import { scaleOf } from './previewScale';
 import type { PlacedArtwork } from '../../data/types';
 
 const MIN_SIZE = 16;
@@ -36,9 +37,11 @@ export function ArtworkSelectionHandles({
   const height = artwork.size / (aspectRatio || 1);
 
   function getCenter() {
-    const rect = pageRef.current?.getBoundingClientRect();
-    if (!rect) return { x: 0, y: 0 };
-    return { x: rect.left + artwork.offsetX, y: rect.top + artwork.offsetY };
+    const page = pageRef.current;
+    if (!page) return { x: 0, y: 0 };
+    const rect = page.getBoundingClientRect();
+    const s = scaleOf(page);
+    return { x: rect.left + artwork.offsetX * s, y: rect.top + artwork.offsetY * s };
   }
 
   function handleRotatePointerDown(e: ReactPointerEvent<HTMLSpanElement>) {

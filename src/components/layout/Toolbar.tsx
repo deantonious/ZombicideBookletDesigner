@@ -3,7 +3,7 @@ import { CollapsibleSection } from './CollapsibleSection';
 import { useCampaignStore } from '../../store/campaignStore';
 import { downloadCampaignJson, readCampaignFromFile, CampaignImportError } from '../../store/importExport';
 import { createExampleCampaign } from '../../data/exampleCampaign';
-import { waitForImages } from '../../pdf/waitForRender';
+import { printBooklet } from '../../pdf/printBooklet';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
@@ -63,11 +63,7 @@ export function Toolbar({ onOpenGenerator, onOpenLibrary }: { onOpenGenerator: (
   async function handlePrint() {
     setPreparingPrint(true);
     try {
-      const bookletEl = document.querySelector('.booklet-pages');
-      if (bookletEl) {
-        await Promise.all([document.fonts.ready, waitForImages(bookletEl)]);
-      }
-      window.print();
+      await printBooklet();
     } finally {
       setPreparingPrint(false);
     }

@@ -10,6 +10,15 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.22.0',
+    date: '2026-12-19',
+    changes: [
+      'The app now works on smartphones and narrow screens instead of showing a desktop-only message: a compact top bar with a Print button opens the sidebar as a slide-in drawer, with larger touch targets and 16px form inputs.',
+      'Booklet pages automatically scale down to fit narrow screens and narrow desktop windows without changing pagination, legend sizing, drag positions, or printed output.',
+      'All editors and dialogs expand full-screen with stacked layouts on phones (confirmation dialogs stay centered cards). The map editor tile picker still requires a mouse or trackpad to drag.',
+    ],
+  },
+  {
     version: '1.21.0',
     date: '2026-12-19',
     changes: [

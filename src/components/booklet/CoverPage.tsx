@@ -3,6 +3,7 @@ import { Page } from './Page';
 import { CoverFlags } from './CoverFlags';
 import { createCoverPage } from '../../data/factories';
 import { useCampaignStore } from '../../store/campaignStore';
+import { scaleOf } from './previewScale';
 import { useTranslation } from '../../i18n/LocaleContext';
 import type { Campaign } from '../../data/types';
 
@@ -43,11 +44,12 @@ export function CoverPage({ campaign }: { campaign: Campaign }) {
     const startY = e.clientY;
     const baseX = titleOffsetX;
     const baseY = titleOffsetY;
+    const s = scaleOf(target);
 
     function handleMove(moveEvent: PointerEvent) {
       updateCoverPage({
-        titleOffsetX: baseX + (moveEvent.clientX - startX),
-        titleOffsetY: baseY + (moveEvent.clientY - startY),
+        titleOffsetX: baseX + (moveEvent.clientX - startX) / s,
+        titleOffsetY: baseY + (moveEvent.clientY - startY) / s,
       });
     }
     function handleUp() {

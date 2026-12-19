@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
+import { scaleOf } from './previewScale';
 import type { BloodStain } from '../../data/types';
 
 /**
@@ -33,11 +34,12 @@ export function BloodStainOverlay({
     const startClientY = e.clientY;
     const startOffsetX = stain.offsetX;
     const startOffsetY = stain.offsetY;
+    const s = scaleOf(target);
 
     function handleMove(moveEvent: PointerEvent) {
       updateBloodStain(missionId, stain.id, {
-        offsetX: startOffsetX + (moveEvent.clientX - startClientX),
-        offsetY: startOffsetY + (moveEvent.clientY - startClientY),
+        offsetX: startOffsetX + (moveEvent.clientX - startClientX) / s,
+        offsetY: startOffsetY + (moveEvent.clientY - startClientY) / s,
       });
     }
 

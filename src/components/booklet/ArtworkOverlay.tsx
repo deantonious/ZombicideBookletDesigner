@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
+import { scaleOf } from './previewScale';
 import type { PlacedArtwork } from '../../data/types';
 
 /**
@@ -36,11 +37,12 @@ export function ArtworkOverlay({
     const startClientY = e.clientY;
     const startOffsetX = artwork.offsetX;
     const startOffsetY = artwork.offsetY;
+    const s = scaleOf(target);
 
     function handleMove(moveEvent: PointerEvent) {
       updateArtwork(missionId, artwork.id, {
-        offsetX: startOffsetX + (moveEvent.clientX - startClientX),
-        offsetY: startOffsetY + (moveEvent.clientY - startClientY),
+        offsetX: startOffsetX + (moveEvent.clientX - startClientX) / s,
+        offsetY: startOffsetY + (moveEvent.clientY - startClientY) / s,
       });
     }
 

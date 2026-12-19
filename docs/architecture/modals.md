@@ -62,10 +62,10 @@ stacks the confirm on top of the open map editor.
 
 Note: App Settings is no longer a modal. Its controls (`AppSettingsFields` in `AppSettingsPanel.tsx`) render under "Layout & display" inside the Campaign Settings sidebar section; all sidebar sections use `CollapsibleSection.tsx` (state in localStorage `zc-sidebar-collapsed`; collapsed bodies stay mounted with `hidden`).
 
-## Sidebar logo and desktop-only screen
+## Sidebar logo and mobile modals
 
 - The sidebar header is `Logo` (`components/layout/Logo.tsx`): inline-SVG emblem (`LogoEmblem.tsx`, also copied statically to `public/favicon.svg`) plus live-text wordmark in Interstate; the `h1` is visually hidden. `.sidebar-body` has no top padding so the black header and the first section header form one block.
-- `App.tsx` renders `DesktopOnlyScreen` instead of the editor when `useIsPhone()` matches `screen and ((pointer: coarse) and (max-width: 1024px)), screen and (max-width: 600px)`; "Continue anyway" sets a sessionStorage flag. Strings under `desktopOnly.*` in the locale files.
+- On narrow viewports (`<=768px`, `useIsNarrow`), every modal except `ConfirmModal` expands full-screen (`100vw` × `100dvh`) with no border or overlay padding; `ConfirmModal` stays a centered card (`max-width: 92vw`). See `mobile-layout.md`.
 
 ## Shared field and toggle look
 

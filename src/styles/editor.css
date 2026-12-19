@@ -1016,6 +1016,12 @@ textarea::placeholder {
     padding: 4px 6px;
 }
 
+@media screen {
+    .booklet-pages {
+        zoom: var(--preview-scale, 1);
+    }
+}
+
 .booklet-pages .mission-page-row {
     margin-bottom: 1em;
 }
@@ -2052,12 +2058,6 @@ body.sidebar-resizing {
 
     ::-webkit-scrollbar-corner {
         background: #e4e4e4;
-    }
-
-    /* Black surfaces (full-screen overlays on black) */
-    .desktop-only-screen::-webkit-scrollbar-track {
-        background: #000;
-        border-left-color: #333;
     }
 }
 

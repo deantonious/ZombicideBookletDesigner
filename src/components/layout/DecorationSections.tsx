@@ -5,6 +5,7 @@ import { StainTypePicker } from '../mission/StainTypePicker';
 import { ArtworkPicker } from '../mission/ArtworkPicker';
 import { BLOOD_STAIN_GLYPHS } from '../../data/assetManifest';
 import { readFileAsDataUrl } from '../../utils/readFileAsDataUrl';
+import { scaleOf, unscaledRect } from '../booklet/previewScale';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 const STAIN_EDGE_MARGIN = 40;
@@ -175,8 +176,10 @@ export function StainsSection() {
     if (!activeMissionId) return;
     const pageEl = document.querySelector<HTMLElement>(`[data-mission-id="${activeMissionId}"] .page`);
     if (!pageEl) return;
-    const contentRect = pageEl.querySelector('main')?.getBoundingClientRect() ?? null;
-    const rect = pageEl.getBoundingClientRect();
+    const s = scaleOf(pageEl);
+    const mainEl = pageEl.querySelector('main');
+    const contentRect = mainEl ? unscaledRect(mainEl, s) : null;
+    const rect = unscaledRect(pageEl, s);
     const spanX = Math.max(0, rect.width - STAIN_EDGE_MARGIN * 2);
     const spanY = Math.max(0, rect.height - STAIN_EDGE_MARGIN * 2);
 
