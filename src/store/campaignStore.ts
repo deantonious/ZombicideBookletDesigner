@@ -9,8 +9,11 @@ import type {
   Difficulty,
   MapState,
   Mission,
+  MissionArrangement,
   LegendPosition,
   MissionLayoutOverrides,
+  NumberedCard,
+  NumberedCardList,
   Objective,
   PageSize,
   PlacedArtwork,
@@ -20,10 +23,11 @@ import type {
   SpecialRule,
   TileRotation,
 } from '../data/types';
-import { createArtwork, createBloodStain, createCampaign, createCoverPage, createMission, createObjective, createSpecialRule } from '../data/factories';
+import { createArtwork, createBloodStain, createCampaign, createCoverPage, createMission, createNumberedCard, createObjective, createSpecialRule } from '../data/factories';
 import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from '../data/assetManifest';
 import { nanoid } from 'nanoid';
 import { mapById, missionExtraMaps } from '../data/extraMaps';
+import { normalizeArrangement } from '../data/missionArrangement';
 import { extraPageKey } from '../data/decorationPages';
 import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
 import { repairCampaignText } from '../data/textRepair';
@@ -100,10 +104,11 @@ interface CampaignStoreState {
         | 'legendEnabled'
         | 'diagramEnabled'
         | 'objectivesOrdered'
-        | 'rulesLayout'
       >
     >,
   ) => void;
+  /** Writes the Mission layout and deletes the legacy rulesLayout / cardsLayout / layout.mapOwnPage (single source of truth). */
+  setMissionArrangement: (missionId: string, arrangement: MissionArrangement) => void;
   updateMissionLayout: (missionId: string, patch: Partial<MissionLayoutOverrides>, mapId?: string | null) => void;
   resetMissionLayout: (missionId: string, mapId?: string | null) => void;
   setLegendPosition: (missionId: string, pos: LegendPosition, mapId?: string | null) => void;
@@ -116,6 +121,10 @@ interface CampaignStoreState {
   addSpecialRule: (missionId: string) => void;
   updateSpecialRule: (missionId: string, ruleId: string, patch: Partial<Pick<SpecialRule, 'title' | 'description'>>) => void;
   removeSpecialRule: (missionId: string, ruleId: string) => void;
+  addNumberedCard: (missionId: string, list: NumberedCardList) => void;
+  updateNumberedCard: (missionId: string, list: NumberedCardList, id: string, patch: Partial<Pick<NumberedCard, 'story' | 'text'>>) => void;
+  removeNumberedCard: (missionId: string, list: NumberedCardList, id: string) => void;
+  reorderNumberedCard: (missionId: string, list: NumberedCardList, fromIndex: number, toIndex: number) => void;
 
   addTile: (missionId: string, tileName: string, gridX?: number, gridY?: number, mapId?: string | null) => string;
   updateTilePosition: (missionId: string, tileId: string, gridX: number, gridY: number, rotation: TileRotation, subLane?: -1 | 0 | 1, mapId?: string | null) => void;
@@ -353,6 +362,16 @@ export const useCampaignStore = create<CampaignStoreState>()(
         if (mission) Object.assign(mission, patch);
       }),
 
+    setMissionArrangement: (missionId, arrangement) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        mission.arrangement = normalizeArrangement(arrangement);
+        delete mission.rulesLayout;
+        delete mission.cardsLayout;
+        if (mission.layout && 'mapOwnPage' in mission.layout) delete mission.layout.mapOwnPage;
+      }),
+
     // layout was added after the initial release (see Mission's comment in
     // types.ts) - fall back to {} before merging, same as updateCoverPage.
     // A patch key explicitly set to undefined deletes that key (rather than
@@ -450,6 +469,40 @@ export const useCampaignStore = create<CampaignStoreState>()(
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
         mission.specialRules = mission.specialRules.filter((r: SpecialRule) => r.id !== ruleId);
+      }),
+
+    addNumberedCard: (missionId, list) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        (mission[list] ??= []).push(createNumberedCard());
+      }),
+
+    updateNumberedCard: (missionId, list, id, patch) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        const card = mission?.[list]?.find((c: NumberedCard) => c.id === id);
+        if (card) Object.assign(card, patch);
+      }),
+
+    // Removing the last item deletes the key so an emptied list leaves no trace.
+    removeNumberedCard: (missionId, list, id) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission?.[list]) return;
+        const next = mission[list]!.filter((c: NumberedCard) => c.id !== id);
+        if (next.length === 0) delete mission[list];
+        else mission[list] = next;
+      }),
+
+    reorderNumberedCard: (missionId, list, fromIndex, toIndex) =>
+      set((state) => {
+        const arr = findMission(state.campaign, missionId)?.[list];
+        if (!arr) return;
+        if (fromIndex < 0 || fromIndex >= arr.length) return;
+        if (toIndex < 0 || toIndex >= arr.length || toIndex === fromIndex) return;
+        const [moved] = arr.splice(fromIndex, 1);
+        arr.splice(toIndex, 0, moved);
       }),
 
     addTile: (missionId, tileName, gridX = 0, gridY = 0, mapId) => {

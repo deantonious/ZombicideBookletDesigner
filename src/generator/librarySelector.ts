@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
 import { defaultTokenScale } from '../data/assetManifest';
-import { createMission, createObjective, createSpecialRule } from '../data/factories';
+import { createMission, createNumberedCard, createObjective, createSpecialRule } from '../data/factories';
 import type { LibraryExtraMap, LibraryMission, LibrarySource, LibraryTile, LibraryToken } from '../data/missionLibrary/types';
 import type { ExtraMap, MapState, Mission } from '../data/types';
 
@@ -83,6 +83,8 @@ export function libraryMissionToMission(lm: LibraryMission, wizardSurvivors?: nu
     objectives: lm.objectives.map((text) => createObjective({ text })),
     specialRules: lm.specialRules.map((r) => createSpecialRule({ title: r.title, description: r.description })),
     objectivesOrdered: lm.objectivesOrdered,
+    ...(lm.objectiveCards?.length ? { objectiveCards: lm.objectiveCards.map((c) => createNumberedCard({ story: c.story, text: c.text })) } : {}),
+    ...(lm.notes?.length ? { notes: lm.notes.map((c) => createNumberedCard({ story: c.story, text: c.text })) } : {}),
     map: libraryMapState(lm.tiles, lm.tokens, !!options.includeTokens),
     // Second printed map(s): separate boards, see docs/architecture/extra-maps.md.
     ...(lm.extraMaps?.length

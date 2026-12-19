@@ -15,6 +15,11 @@ export function extraPageKey(mapId: string): string {
   return `extra-${mapId}`;
 }
 
+/** Extra page k (0-based) of a mission (`Mission.arrangement.extra`; the key keeps its old "cards" name so saved decorations stay put). */
+export function cardsPageKey(k: number): string {
+  return `cards-${k}`;
+}
+
 /** The first page is the `undefined` key; this is its display name for lookups. */
 export const FIRST_PAGE = '__first__';
 
@@ -28,11 +33,14 @@ export function existingDecorationPages(opts: {
   textPages: number;
   ownPage: boolean;
   extraMapIds: string[];
+  /** Number of extra pages of the Mission layout (0 when none). */
+  cardsPages?: number;
 }): Set<string> {
   const keys = new Set<string>([FIRST_PAGE]);
   for (let k = 1; k < opts.textPages; k++) keys.add(textPageKey(k));
   if (opts.ownPage) keys.add(MAP_PAGE_KEY);
   for (const id of opts.extraMapIds) keys.add(extraPageKey(id));
+  for (let k = 0; k < (opts.cardsPages ?? 0); k++) keys.add(cardsPageKey(k));
   return keys;
 }
 

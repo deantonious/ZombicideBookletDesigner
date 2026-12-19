@@ -258,6 +258,15 @@ export function tokenImageUrl(tokenName: string): string {
 // rather than 21 near-identical locale keys, callers displaying a token's
 // name interpolate this number into a single `tokens.objectiveCard` string.
 // Returns null for every other token, which has its own `tokens.names.*` key.
+// Image URL of the numbered Objective Card token (portrait yellow card with the
+// number printed on it), or null past the shipped range (1-21) - callers then
+// fall back to a CSS badge.
+export const OBJECTIVE_CARD_TOKEN_MAX = 21;
+export function objectiveCardTokenUrl(n: number): string | null {
+  if (!Number.isInteger(n) || n < 1 || n > OBJECTIVE_CARD_TOKEN_MAX) return null;
+  return tokenImageUrl(`ObjectiveCard${n}`);
+}
+
 export function objectiveCardIndex(tokenName: string): number | null {
   const match = /^ObjectiveCard(\d+)$/.exec(tokenName);
   return match ? Number(match[1]) : null;

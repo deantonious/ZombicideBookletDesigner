@@ -34,7 +34,7 @@ Sources (`LibrarySource`):
 - `wm` - official weekly missions (50)
 - `kvm` - Kvm fan missions (19)
 - `kvmgn` - Kvm Gaming Nights (9; arcs `kvmgn-on-the-road`, `kvmgn-switch-city`)
-- `dd` - DD missions (4)
+- `dd` - DD missions (4), by Doug Dinneen (@dumbdiety)
 - `udo` - adapted missions: our own rewrites of sheets from Udo's 3D World Zombicide Mission Generator Hall of Fame (8; see "Adapted missions (`udo`)" at the end; wizard default ON)
 - `fanmade` - (kept in the type for compatibility, but not offered by the wizard and dropped from stored settings by `migrateSettings`) a compilation that is **all duplicates** of the above. It is never
   emitted into the library (the wizard still lists the source, count 0); it is
@@ -993,3 +993,7 @@ and extend the deny/allow lists instead of hand-editing generated text. Joining 
 ## Mission Library modal
 
 `src/components/library/MissionLibraryModal.tsx`, opened from the sidebar's **Mission Library** button (`AppShell` -> `Toolbar.onOpenLibrary`, second button after Campaign Generator). It loads the lazy chunk via `loadMissionLibrary()` (never import `missionLibrary.generated` statically) and lists only `OFFERED_SOURCES` (exported from `generator/librarySelector.ts`, shared with the wizard's source checkboxes; `fanmade` is never shown). Filters: text (title/code/tags), source, difficulty, and an "Include map tokens" checkbox (default on) that is passed to `libraryMissionToMission(lm, undefined, { includeTokens })`. Cards mount `MapThumbnail` only after an `IntersectionObserver` (rootMargin 200px; renders immediately if IO is missing) reports them near the viewport, because there are ~240 missions; the thumbnail click opens the wizard's `.gen-lightbox` (560px; Escape closes the lightbox first, then the modal). **Add to campaign** appends a fresh `libraryMissionToMission` result named `M<count+1> - <title>` (same convention as `slotsToMissions`), keeps the modal open, flashes "Added" for 1.5s, and cards whose `lm.id` equals any campaign mission's `source.libraryId` show an "In campaign" badge. Adding the same mission twice is allowed. CSS is the `.library-*` block at the end of `styles/generator.css`.
+
+## Credits (License dialog)
+
+`scripts/missions/build-credits.mjs` derives `src/data/missionCredits.generated.ts` from the library `author` fields. Corrections made: the DD missions (dd-01..04) are by Doug Dinneen (`authorDefault` in build-library.mjs and the `author` of raw fanmade-29..32), not KristovM; classic authors come from the sheet text (`cleanClassicAuthor(raw.credits)`) and are fixed per mission via `overrides.json` `"author"` (classic-e11 was truncated to "Jean Le", now "Jean-Philippe Guillemain & Jean Le Bail"); `split()` now also splits non-wm authors on " & " (but never " and ", which is a couple in classic-c50). Spellings printed on the sheets win over meta.json designers (c14 Le Jeune, c22/c23 Alley, c59 Fisher, a08 Raoult). dd-04 raw text had stray mid-sentence newlines, removed in raw/dd-04.json.

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "obWchn6_9Hrln5YBEVN73",
+  "id": "ZC21CmDos4oKtNGAw--c9",
   "title": "Clanker-Z Outbreak",
   "edition": "zombicide2e",
   "docType": "MISSIONS",
@@ -22,7 +22,7 @@
   "pageSize": "A4",
   "missions": [
     {
-      "id": "cmVL3aCptUDs-4vo1pIib",
+      "id": "rgsg1JLVNQg4w2JLtNI2S",
       "name": "M1 - First Light",
       "difficulty": "easy",
       "survivors": 4,
@@ -30,31 +30,31 @@
       "description": "Dawn breaks over a dead city. The survivors slept through the collapse in a boarded-up apartment, and the crossroads outside are already crawling. Grab what you can from the supermarket and slip away south before the horde notices anyone was ever here.",
       "objectives": [
         {
-          "id": "Xg4MysMrYjNxzH2Br0voN",
+          "id": "WLDw1HjAejuT4HoQnC6zz",
           "text": "Take the [objective-blue] Objective: the Ration Kit left on the supermarket shelves."
         },
         {
-          "id": "enxaWAPOghy8ljSkfXEK9",
+          "id": "xaZggvVpDkdy5sKuoSGUv",
           "text": "Take the [objective-red] Objective: the car keys somewhere in the garden shop."
         },
         {
-          "id": "GPicP8jt5xWs9_0dxRvd_",
+          "id": "tVNEjaGiPHZD9GN71xQ-Z",
           "text": "Reach the [exit] Exit zone with every Survivor. A Survivor standing there may escape at the end of their Turn."
         }
       ],
       "specialRules": [
         {
-          "id": "XPbdrdFTNmJVmVxkPOzjT",
+          "id": "tgHfMwUUD8Lz7lddYl0hi",
           "title": "Rude Awakening",
           "description": "Survivors start with no equipment. The first Search Action each Survivor takes this mission is free."
         },
         {
-          "id": "QqyekK6xFzgLaTFU4yoRS",
+          "id": "DXVgKSdWS-CB91tXEFhiY",
           "title": "Don't Wake the Street",
           "description": "At the end of any Round in which a Survivor made [noise] Noise in a street zone, add one Walker to the nearest [spawn] Spawn zone."
         },
         {
-          "id": "FJ7H-MITxbIHTkxsgxlcu",
+          "id": "83zwS1d1xl9gBsX4fZey7",
           "title": "The Ration Kit",
           "description": "The [objective-blue] Objective gives no Adrenaline. Instead, while carried, all Food Equipment cards count as full heals."
         }
@@ -62,28 +62,28 @@
       "map": {
         "tiles": [
           {
-            "id": "ut9oAng5L3krw9jWt_Aij",
+            "id": "8cyEWYQ7qAHJkAWhhVj8N",
             "tileName": "1R",
             "gridX": 0,
             "gridY": 0,
             "rotation": 90
           },
           {
-            "id": "CV4_-wgxArdjMUeDhL6gS",
+            "id": "E9WLsSX8gXuNfPDSF2UDD",
             "tileName": "2R",
             "gridX": 1,
             "gridY": 0,
             "rotation": 180
           },
           {
-            "id": "U_OgUbByE90Iped32hspi",
+            "id": "1uxpx02u1gUWHZIrGDiKL",
             "tileName": "17V",
             "gridX": 0,
             "gridY": 1,
             "rotation": 90
           },
           {
-            "id": "VyvBt_RMRNM5ECmza13-5",
+            "id": "f44S030HbNY2aMGdpUi3M",
             "tileName": "18V",
             "gridX": 1,
             "gridY": 1,
@@ -92,7 +92,7 @@
         ],
         "tokens": [
           {
-            "id": "0NLRvFrXJZl2YlbRJlCG_",
+            "id": "zNlR4wO7LGypFdl1TqopA",
             "tokenName": "Spawn-Red",
             "x": 128,
             "y": 20,
@@ -101,7 +101,7 @@
             "order": 0
           },
           {
-            "id": "TkBmEPJvmInqGURE4hntt",
+            "id": "XbAeysB3A8EDObye7aTSh",
             "tokenName": "Spawn-Red",
             "x": 236,
             "y": 128,
@@ -110,7 +110,7 @@
             "order": 1
           },
           {
-            "id": "zjGruzK8YYzYymLw4N0qT",
+            "id": "dWfFHO5aseioN-wBoDaNG",
             "tokenName": "Objective-Blue",
             "x": 64,
             "y": 64,
@@ -119,7 +119,7 @@
             "order": 2
           },
           {
-            "id": "FKCQECJz5j7Lh1zIOGl5P",
+            "id": "MfSQ-AkJgK_VXq8cu1-01",
             "tokenName": "Objective-Red",
             "x": 192,
             "y": 64,
@@ -128,7 +128,7 @@
             "order": 3
           },
           {
-            "id": "6y7Jl-aOIvMzXpuqIYs96",
+            "id": "ElR0zSIB0dyr8IWs3i6V7",
             "tokenName": "Survivor Starting Zone",
             "x": 172.8,
             "y": 230.4,
@@ -137,7 +137,7 @@
             "order": 7
           },
           {
-            "id": "c8gwkfQu_dpamcXEMzjQq",
+            "id": "rnh7nSKTLVOYv8kPVSk-P",
             "tokenName": "Exit",
             "x": 128,
             "y": 236,
@@ -149,7 +149,7 @@
       },
       "bloodStains": [
         {
-          "id": "c-qtCj9OQjURA5GvnFd5_",
+          "id": "71ZTXSDcXYwoL7J2g2lqN",
           "type": "=",
           "offsetX": 533,
           "offsetY": 448,
@@ -157,7 +157,7 @@
           "size": 104
         },
         {
-          "id": "j13RymoAXmX0tPFE9d1pc",
+          "id": "cBrZ3CeMErlK9vww6VQPM",
           "type": "y",
           "offsetX": 79,
           "offsetY": 1008,
@@ -165,7 +165,7 @@
           "size": 71
         },
         {
-          "id": "mdo7A8Ee5FnKJNiIzckhH",
+          "id": "RCB_UWPKPuR6J_UiQ9Wix",
           "type": "D",
           "offsetX": 721,
           "offsetY": 1065,
@@ -173,7 +173,7 @@
           "size": 67
         },
         {
-          "id": "GhDPNbDrZWRMrWcZL31wp",
+          "id": "MnXmxtSAYJb7hgVeYOXqX",
           "type": "J",
           "offsetX": 690,
           "offsetY": 508,
@@ -181,20 +181,20 @@
           "size": 68
         },
         {
-          "id": "3AQGrKB1Mv6P9_6x7eX6C",
+          "id": "5URWT3Sj1PZCgaUG2ktdW",
           "type": "ò",
-          "offsetX": 294,
-          "offsetY": 78,
+          "offsetX": 285,
+          "offsetY": 74,
           "rotation": 60,
           "size": 63
         }
       ],
       "artworks": [
         {
-          "id": "JNtTDjSiL4RFJSCpku3bN",
+          "id": "2rTsMh_GfClNY8byQ0ifp",
           "source": "/images/items/food.png",
-          "offsetX": 573,
-          "offsetY": 448,
+          "offsetX": 581,
+          "offsetY": 391,
           "rotation": 0,
           "size": 175
         }
@@ -216,7 +216,7 @@
       "mapLabelVisible": true
     },
     {
-      "id": "0R_Poxt2ZtSjhZNuTkumg",
+      "id": "Cqm5xNrcgYYJM5CyibY8V",
       "name": "M2 - The Clinic Job",
       "difficulty": "medium",
       "survivors": 4,
@@ -224,40 +224,40 @@
       "description": "The safehouse medicine box is down to gauze and aspirin, and one of the survivors will not last the week without antibiotics. The good news: the walk-in clinic on the north side still has stock behind a coded storeroom door. The bad news: everyone else left alive in this city has had the same idea.",
       "objectives": [
         {
-          "id": "hxhc07F4RfeukT89IhNpS",
+          "id": "32B_MmTLtz8YEtvKl3am5",
           "text": "Take both [objective-green] Objectives: the staff keycards that open the clinic storeroom."
         },
         {
-          "id": "v1qnKjurfE6tee9rTfYQE",
+          "id": "dtzIQJ3B7zmv-uvLswx8J",
           "text": "Open the Supply Crate in the clinic storeroom and take the antibiotics."
         },
         {
-          "id": "Mak0AyR_SqSqr4rgauT1F",
+          "id": "kmICwXvWLjl0y_5R78Nmp",
           "text": "Take the [objective-red] Objective: the supplier’s delivery manifest in the apartment office."
         },
         {
-          "id": "drH_ra2qHpL6QSGV9RiZM",
+          "id": "D2h3fzrjfTjuKejKpk4q0",
           "text": "Escape at least 3 Survivors through the [exit] Exit zone, antibiotics in hand."
         }
       ],
       "specialRules": [
         {
-          "id": "Fx3UrcoaQQtCAdyvjqqVd",
+          "id": "x3VmpsDvQt8Nv-iA0l7zb",
           "title": "Coded Door",
           "description": "The storeroom [door] door and its Supply Crate stay shut until both [objective-green] Objectives have been taken."
         },
         {
-          "id": "rGeT6sWp5MUJl9L962a_4",
+          "id": "0NbLT2WYyROkwFSoue5N8",
           "title": "Rival Scavengers",
           "description": "The first time each building zone is searched, roll a die. [d1]: resolve a Zombie card there instead of drawing Equipment. [d2]-[d3]: search as normal. [d4]-[d5]: search as normal, and the Search makes no Noise. [d6]: the rival crew left a stash, so draw one extra Equipment card."
         },
         {
-          "id": "89JUj6qQ_rfh-yaXfnuAn",
+          "id": "mGJlZGp3BP6UGywy4yiRD",
           "title": "Heavy Haul",
           "description": "The Survivor carrying the antibiotics cannot Run and makes [noise] Noise in every zone they enter."
         },
         {
-          "id": "vkHZzfw9zVPrdynjGI_qJ",
+          "id": "GZuR79wQCyu0HkPXrkBZ9",
           "title": "The Manifest",
           "description": "The [objective-red] Objective gives 5 Adrenaline and reveals the location of the next stash: keep it for the campaign."
         }
@@ -265,42 +265,42 @@
       "map": {
         "tiles": [
           {
-            "id": "BSpVf3UQc631MC7AziE9P",
+            "id": "n-fGEWY4tAvKdNR4yygVo",
             "tileName": "16V",
             "gridX": 1,
             "gridY": 0,
             "rotation": 270
           },
           {
-            "id": "lI61GRMNeoDjwQuFyTGeO",
+            "id": "6z7XeWEzcHKwdBAEakLl-",
             "tileName": "18V",
             "gridX": 1,
             "gridY": 1,
             "rotation": 270
           },
           {
-            "id": "-zrqS_n4cQxoxbj559iOb",
+            "id": "tbhM0pru6J2LdZ84MLR2C",
             "tileName": "9V",
             "gridX": 1,
             "gridY": 2,
             "rotation": 270
           },
           {
-            "id": "1uXuZ1_VQ-hHgO9yFKfTh",
+            "id": "_fvcqJyDWE2gwhrk65KU9",
             "tileName": "17V",
             "gridX": 0,
             "gridY": 0,
             "rotation": 90
           },
           {
-            "id": "4uNA0QH9guk8ovFvHjtnK",
+            "id": "B6OFcasFBXbNElloOEbwG",
             "tileName": "8V",
             "gridX": 0,
             "gridY": 1,
             "rotation": 0
           },
           {
-            "id": "27JZU_ZCg4PYqCtqZMT95",
+            "id": "CHpiRm3k8NeD5mafxwS8M",
             "tileName": "7V",
             "gridX": 0,
             "gridY": 2,
@@ -309,7 +309,7 @@
         ],
         "tokens": [
           {
-            "id": "27nc1iUvj2yWfFwCP2xx7",
+            "id": "WE3T2P_RM7uvEfW8LitOy",
             "tokenName": "Spawn-Red",
             "x": 236,
             "y": 128,
@@ -318,7 +318,7 @@
             "order": 0
           },
           {
-            "id": "VHFSIy4fKdAaMEb5w2jWT",
+            "id": "vOCygkNf6RL0sUHPrY5G3",
             "tokenName": "Spawn-Green",
             "x": 128,
             "y": 364,
@@ -327,7 +327,7 @@
             "order": 1
           },
           {
-            "id": "o5n1IZByqg8iOmTgMfESI",
+            "id": "a6IxMxdioDkxsOkT6M8hq",
             "tokenName": "Spawn-Blue",
             "x": 20,
             "y": 20,
@@ -336,7 +336,7 @@
             "order": 2
           },
           {
-            "id": "SSF0OOmEuFNfDuHo_8f_i",
+            "id": "mnUG4CGHKYAA2IPLaUDrd",
             "tokenName": "Survivor Starting Zone",
             "x": 192,
             "y": 57.60000000000002,
@@ -345,7 +345,7 @@
             "order": 3
           },
           {
-            "id": "jK6ZJ9dhA3dPLsL9hVKYJ",
+            "id": "TWqzpvyo4Fs1pyLSNMew8",
             "tokenName": "Pimweapon Crate",
             "x": 181.76,
             "y": 275.2,
@@ -354,7 +354,7 @@
             "order": 4
           },
           {
-            "id": "HJ5HkRSH9BdG_6y0riLav",
+            "id": "tA6Pdfi84bWmZMnFWUCox",
             "tokenName": "Objective-Green",
             "x": 83.19999999999999,
             "y": 38.39999999999998,
@@ -363,7 +363,7 @@
             "order": 5
           },
           {
-            "id": "UD0zR2r8a3pGOUgjAeFf4",
+            "id": "toJ2k3C6b3-9eq0DHZiQp",
             "tokenName": "Objective-Green",
             "x": 83.19999999999999,
             "y": 364.8,
@@ -372,7 +372,7 @@
             "order": 6
           },
           {
-            "id": "AJ6sCYfpdRhKmUgcGSNZA",
+            "id": "PcVq6HbLAQNM9v0UvUp5c",
             "tokenName": "Objective-Red",
             "x": 179.2,
             "y": 179.2,
@@ -381,7 +381,7 @@
             "order": 7
           },
           {
-            "id": "MdOKeMDo9tMryHdIYsMxU",
+            "id": "spk6DCMXpxVIKglBLJSo_",
             "tokenName": "Exit",
             "x": 128,
             "y": 20,
@@ -393,7 +393,7 @@
       },
       "bloodStains": [
         {
-          "id": "aNKtR4cs9cmIT2FHNo3ik",
+          "id": "aWNO1y3fjsjjqwlGRi_EE",
           "type": "F",
           "offsetX": 697,
           "offsetY": 55,
@@ -401,15 +401,15 @@
           "size": 72
         },
         {
-          "id": "71GZT8gWz3kUFC0S6ptat",
+          "id": "5gXT_mUqmRyjSB_kumQar",
           "type": "l",
-          "offsetX": 227,
-          "offsetY": 610,
+          "offsetX": 232,
+          "offsetY": 561,
           "rotation": 320,
           "size": 56
         },
         {
-          "id": "0jSW3K7QThJgjMTsgJbE5",
+          "id": "aCL6HtllAo5zBFYPAla-E",
           "type": "9",
           "offsetX": 699,
           "offsetY": 1083,
@@ -417,7 +417,7 @@
           "size": 64
         },
         {
-          "id": "UmkQ2HdzB5j-WXdb3YSKC",
+          "id": "NN-LvKISoVJKy78Cl2Qtf",
           "type": "g",
           "offsetX": 212,
           "offsetY": 995,
@@ -427,10 +427,10 @@
       ],
       "artworks": [
         {
-          "id": "4j60D8pce8G00bDKMfJb5",
+          "id": "1wqmBeu6HG0aTSxYorIS2",
           "source": "/images/items/toolkit.png",
-          "offsetX": 209,
-          "offsetY": 975,
+          "offsetX": 205,
+          "offsetY": 953,
           "rotation": 0,
           "size": 170
         }
@@ -457,7 +457,7 @@
       "rulesLayout": "followObjectivesMapBeside"
     },
     {
-      "id": "M88EqrfEh7pwcSUZwgZEo",
+      "id": "yD16DfL-_7BKWkinBm4LM",
       "name": "M3 - Last Stand at the Crossroads",
       "difficulty": "hard",
       "survivors": 6,
@@ -465,45 +465,45 @@
       "description": "The radio finally caught a live voice: an evac convoy sweeps the southern avenue at nightfall - anyone at the pickup point gets a seat, anyone late gets left behind. The safehouse sits one block from the pickup, the horde has smelled the engines, and the boulevard outside is already walled off with wrecks.",
       "objectives": [
         {
-          "id": "WUb_-VHtjTjNHkU0GiIc5",
+          "id": "qgrOAaWGZ2XZbKbDtOPwX",
           "text": "Take all three [objective-red] Objectives: fuel canisters the convoy needs."
         },
         {
-          "id": "I2F-FZUcU5PFBA9j-nnlq",
+          "id": "TLdPh0Ml0LOQ0S02ik4c8",
           "text": "Open the armory: the Supply Crate stashed under the pool table."
         },
         {
-          "id": "Is_57Y3U-Hv2vXmEYYPO4",
+          "id": "tN7zuhUOw8ciy8nLhPdYv",
           "text": "Radio Tower (Map 2): take the [objective] Objective to patch the convoy radio through."
         },
         {
-          "id": "0kqBDs4UdB8LJYl4istSh",
+          "id": "0TtgOVknnMlum2-Rb2Eo3",
           "text": "Hold out, then run: at least 4 Survivors must be in the [exit] Exit zone at the end of Round 12."
         }
       ],
       "specialRules": [
         {
-          "id": "XXD0M82FuJFKoYuCfq7V-",
+          "id": "LqJJGueLWB6K4FIc5v1BU",
           "title": "They Just Keep Coming",
           "description": "At the end of every Zombie Phase, add one Walker to each red [spawn] Spawn zone."
         },
         {
-          "id": "ccjaEbTcc6aE30EydCz1O",
+          "id": "YTjmVR3y2MJ95eLudLWSD",
           "title": "Fuel Run",
           "description": "Each [objective-red] Objective taken lets the Survivors immediately remove one red [spawn] Spawn zone of their choice from the board."
         },
         {
-          "id": "8DXbUT4hqD9GYtkpNupU6",
+          "id": "ICasXRoG6gbxWT3PHwzqE",
           "title": "Roadblock",
           "description": "The two abandoned cars block the boulevard: Zombies treat them as walls. A Survivor may climb over one for 1 extra Movement point, and may Search the police car once."
         },
         {
-          "id": "nYwiDZi5ntZf-BHDzCXkP",
+          "id": "dlZVfjAXMkr2bIIuE841b",
           "title": "Split Up",
           "description": "Three Survivors start on each map. The maps are separate: no movement, line of sight or trading between them. Once the [objective] Objective on Map 2 is taken, every Survivor still on Map 2 counts as standing in the [exit] Exit zone."
         },
         {
-          "id": "QQwuJQaXzKcD14V6xNTgg",
+          "id": "XXYAmlDdPWtOd6OlKwA3F",
           "title": "No Stragglers",
           "description": "The convoy does not wait. Any Survivor not in the [exit] Exit zone at the end of Round 12 is lost."
         }
@@ -511,63 +511,63 @@
       "map": {
         "tiles": [
           {
-            "id": "ROia-MQxfYw4gj96hxV95",
+            "id": "wb57IX8YcfP8pH50arJDT",
             "tileName": "2V",
             "gridX": 0,
             "gridY": 0,
             "rotation": 90
           },
           {
-            "id": "etd-Nh9YLSgk8R5RKf5mo",
+            "id": "L3hgZVuo3k3NIjW8byyx5",
             "tileName": "16V",
             "gridX": 1,
             "gridY": 0,
             "rotation": 270
           },
           {
-            "id": "J-BloTrMNoDrE8ujavuCn",
+            "id": "e0_x3U-MCA6v1e6DWtt6Y",
             "tileName": "9V",
             "gridX": 2,
             "gridY": 0,
             "rotation": 180
           },
           {
-            "id": "kC8xYTJqjYF8DfQZmBBNM",
+            "id": "XPgCawjWA-klc_VNmfrfN",
             "tileName": "17V",
             "gridX": 0,
             "gridY": 1,
             "rotation": 90
           },
           {
-            "id": "FQ0sTCRRNHftoQ_u1BJjJ",
+            "id": "XBKm28OjgeinUxrsrizUU",
             "tileName": "18V",
             "gridX": 1,
             "gridY": 1,
             "rotation": 270
           },
           {
-            "id": "PFkHLdXCX9RW4hAWBpkdo",
+            "id": "MRPxB4SKZn4qsUfjl7n2C",
             "tileName": "6V",
             "gridX": 2,
             "gridY": 1,
             "rotation": 90
           },
           {
-            "id": "QURiiZkaaVbKatI7v06Kh",
+            "id": "m7dcehGG1kD19qRC9S0jA",
             "tileName": "8V",
             "gridX": 0,
             "gridY": 2,
             "rotation": 0
           },
           {
-            "id": "ZAOdO1cl9agFKfJAqhhYU",
+            "id": "vkyJIxfO55bTB89Nl5jye",
             "tileName": "5V",
             "gridX": 1,
             "gridY": 2,
             "rotation": 0
           },
           {
-            "id": "QEAkIi2IXn-T3q_beveNM",
+            "id": "w83fzPuOHaCsBhRcmcdjx",
             "tileName": "19V",
             "gridX": 2,
             "gridY": 2,
@@ -576,7 +576,7 @@
         ],
         "tokens": [
           {
-            "id": "utRiCAxHKBIYoNiHtm2lB",
+            "id": "CFmAvvDH3XBTUE-lvKLZ8",
             "tokenName": "Spawn-Red",
             "x": 128,
             "y": 20,
@@ -585,7 +585,7 @@
             "order": 0
           },
           {
-            "id": "8Czopbxh0JNmH5vwgfT0I",
+            "id": "SMByuLq-UpGOBEQseP1xE",
             "tokenName": "Spawn-Red",
             "x": 20,
             "y": 128,
@@ -594,7 +594,7 @@
             "order": 1
           },
           {
-            "id": "jWRpnECY9QOoTE6UGnPpV",
+            "id": "tt7PaDPLLab7v2W7lU-Dn",
             "tokenName": "Spawn-Red",
             "x": 364,
             "y": 128,
@@ -603,7 +603,7 @@
             "order": 2
           },
           {
-            "id": "eRoLPL_nw0ztff1Xg-SNS",
+            "id": "ieQ3oSqO2MRaIWQIU-MQQ",
             "tokenName": "Car-PoliceCar",
             "x": 205,
             "y": 128,
@@ -612,7 +612,7 @@
             "order": 3
           },
           {
-            "id": "BtnCtyn4hvWUmLb_KldJ2",
+            "id": "ChwhGrEk6U7V0y6k9uCwh",
             "tokenName": "Car-Humvee",
             "x": 300,
             "y": 128,
@@ -621,7 +621,7 @@
             "order": 4
           },
           {
-            "id": "PzagHrxbDZ2W31Yjerky6",
+            "id": "VhAhslwwg6G5reD8uaD_y",
             "tokenName": "Objective-Red",
             "x": 364.8,
             "y": 57.6,
@@ -630,7 +630,7 @@
             "order": 5
           },
           {
-            "id": "ube_0C7Jro-b-X3sh0Pkc",
+            "id": "DqWMbfe3-QUddieYy1HUm",
             "tokenName": "Objective-Red",
             "x": 192,
             "y": 57.6,
@@ -639,7 +639,7 @@
             "order": 6
           },
           {
-            "id": "xvz42h-HFaFoChO4C1WYy",
+            "id": "afPiUQIScP-WTQcQgWlCn",
             "tokenName": "Objective-Red",
             "x": 339.2,
             "y": 364.8,
@@ -648,7 +648,7 @@
             "order": 7
           },
           {
-            "id": "mJ476M-VWX-z-U9-mq8KB",
+            "id": "G0sFMvbsmI5bKr76MXRma",
             "tokenName": "Pimweapon Crate",
             "x": 57.6,
             "y": 172.8,
@@ -657,7 +657,7 @@
             "order": 8
           },
           {
-            "id": "VS_R8NjLWr4lr-X9eE6zM",
+            "id": "9X6zw_f3t6v7zap8LIkzp",
             "tokenName": "Survivor Starting Zone",
             "x": 181.8519337016575,
             "y": 180.96795580110498,
@@ -666,7 +666,7 @@
             "order": 11
           },
           {
-            "id": "o7Bel4tSElKx_OAyYbNvJ",
+            "id": "lnZwzF-nLnaXzuewOWQDi",
             "tokenName": "Exit",
             "x": 128,
             "y": 364,
@@ -678,7 +678,7 @@
       },
       "bloodStains": [
         {
-          "id": "XCz4jBF4mUDwm_yeksu04",
+          "id": "VqTzAIZDweWbaAoCp8XKX",
           "type": "g",
           "offsetX": 683,
           "offsetY": 1039,
@@ -686,7 +686,7 @@
           "size": 67
         },
         {
-          "id": "kJdBbhkXSYy6cDlHwLh04",
+          "id": "WD_lE5BzmMraGkQiasatm",
           "type": "-",
           "offsetX": 77,
           "offsetY": 633,
@@ -694,7 +694,7 @@
           "size": 60
         },
         {
-          "id": "f3mTYuJuFOSnMLJdgyfpY",
+          "id": "vT901RsYkC17B15Xyb5LL",
           "type": "R",
           "offsetX": 298,
           "offsetY": 761,
@@ -702,15 +702,15 @@
           "size": 56
         },
         {
-          "id": "XusBVXwUtJhtHuO_Y1bLJ",
+          "id": "SBVxIpBeQ5NAoOjV_nR3i",
           "type": "=",
           "offsetX": 72,
-          "offsetY": 126,
+          "offsetY": 52,
           "rotation": 105,
           "size": 67
         },
         {
-          "id": "tnFMdqrpfUeA7Xo1uxD8H",
+          "id": "eRz9DNp3GUgZvo6IYaizY",
           "type": "X",
           "offsetX": 266,
           "offsetY": 885,
@@ -718,47 +718,47 @@
           "size": 70
         },
         {
-          "id": "ogA9LC3RqoEf2mVzP5YNM",
+          "id": "BGlh727Yp_fzSwO57ra50",
           "type": "9",
-          "offsetX": 514,
-          "offsetY": 510,
+          "offsetX": 510,
+          "offsetY": 463,
           "rotation": 0,
           "size": 64
         },
         {
-          "id": "pLybWdFSlu_PpSqaDek9-",
+          "id": "dDbf7WQD7qWSszhtgYsd8",
           "type": "h",
           "offsetX": 477,
           "offsetY": 608,
           "rotation": 0,
           "size": 127,
-          "page": "extra-CdDqF7gqropXv0X-Y46sC"
+          "page": "extra-z15AuqlS9YG0eUQg4kjF1"
         },
         {
-          "id": "wj55nXrZI6gD2GEsGf4Sl",
+          "id": "q2tlPl06n8v1IPPJ4ilo-",
           "type": "i",
           "offsetX": 68,
           "offsetY": 181,
           "rotation": 0,
           "size": 64,
-          "page": "extra-CdDqF7gqropXv0X-Y46sC"
+          "page": "extra-z15AuqlS9YG0eUQg4kjF1"
         },
         {
-          "id": "M4Q7yG2vPOKiMCda7obKi",
+          "id": "-i7zvqgv6r6R-iO2AmFO5",
           "type": "ò",
           "offsetX": 703,
           "offsetY": 1019,
           "rotation": 0,
           "size": 64,
-          "page": "extra-CdDqF7gqropXv0X-Y46sC"
+          "page": "extra-z15AuqlS9YG0eUQg4kjF1"
         }
       ],
       "artworks": [
         {
-          "id": "SoENzCEBZVCnA8_5Z_DAE",
+          "id": "nA54A8ui6SynrdF4LMNDt",
           "source": "/images/items/axe.png",
-          "offsetX": 637,
-          "offsetY": 1018,
+          "offsetX": 638,
+          "offsetY": 1001,
           "rotation": 14,
           "size": 140
         }
@@ -767,8 +767,8 @@
       "legendEnabled": true,
       "layout": {
         "diagramPosition": {
-          "x": 517,
-          "y": 506
+          "x": 528,
+          "y": 465
         },
         "mapScale": 1.031,
         "mapOffsetX": 15,
@@ -779,13 +779,13 @@
       "mapLabelVisible": true,
       "extraMaps": [
         {
-          "id": "CdDqF7gqropXv0X-Y46sC",
+          "id": "z15AuqlS9YG0eUQg4kjF1",
           "label": "Radio Tower",
           "labelVisible": true,
           "layout": {
             "diagramPosition": {
-              "x": 537,
-              "y": 447
+              "x": 544,
+              "y": 392
             },
             "legendAlongOffset": 0,
             "mapScale": 1.6223958333333333,
@@ -795,35 +795,35 @@
           "map": {
             "tiles": [
               {
-                "id": "pCNHIErirzLfwGCrIxooG",
+                "id": "6sYDuHYATX1N-IjGOjyar",
                 "tileName": "2V",
                 "gridX": 0,
                 "gridY": -1,
                 "rotation": 0
               },
               {
-                "id": "vKdgfAf-L7EBkESLgu1Vc",
+                "id": "GgX4TGR-mHM2sq68ATdJE",
                 "tileName": "2V",
                 "gridX": -1,
                 "gridY": 0,
                 "rotation": 180
               },
               {
-                "id": "ajDAgDbmFkGWDjTX6ybjj",
+                "id": "lazovxXKzxOyV2a6SrJKn",
                 "tileName": "3V",
                 "gridX": -1,
                 "gridY": -1,
                 "rotation": 180
               },
               {
-                "id": "zO6fls9zHPUeqhuagzSIV",
+                "id": "i3xUQyWWctDesWiA_8325",
                 "tileName": "4V",
                 "gridX": 1,
                 "gridY": -1,
                 "rotation": 0
               },
               {
-                "id": "B27HEfbUS9lFWE9uJ0vky",
+                "id": "rj-B8XKU23-tQaDiTGTux",
                 "tileName": "2V",
                 "gridX": 0,
                 "gridY": 0,
@@ -832,7 +832,7 @@
             ],
             "tokens": [
               {
-                "id": "02NhBIRNzywhL7Cx1DuDn",
+                "id": "w6id1986XABjAfREr3aRR",
                 "tokenName": "Spawn-Red",
                 "x": -64.30936138765216,
                 "y": -114.83759821433081,
@@ -841,7 +841,7 @@
                 "order": 9
               },
               {
-                "id": "nd-MATjdHCMGkvaTj8sAP",
+                "id": "a76qya02ox9fuRgPdlBXJ",
                 "tokenName": "Spawn-Red",
                 "x": 128,
                 "y": -11.364431206128927,
@@ -850,7 +850,7 @@
                 "order": 10
               },
               {
-                "id": "u2zGsLVHrsHRamdPbr_w9",
+                "id": "4r-K1qXmAtrb5DH6H4xMZ",
                 "tokenName": "Objective-White",
                 "x": -22.207644759982003,
                 "y": -31.743526346642696,
@@ -859,7 +859,7 @@
                 "order": 12
               },
               {
-                "id": "bwXrJmeScLoDD7wmC14bx",
+                "id": "zNEOG2g5BylV5SWo7Xhxx",
                 "tokenName": "Survivor Starting Zone",
                 "x": 233.99859616511947,
                 "y": -103.95163905158479,
@@ -872,6 +872,294 @@
           "legendPosition": "bottom"
         }
       ]
+    },
+    {
+      "id": "ByYGKA7_QbGdq_vMQWkho",
+      "name": "M4 - Paper Trail",
+      "difficulty": "medium",
+      "survivors": 5,
+      "duration": 60,
+      "description": "The old records office still holds the one thing the survivors need: a dossier naming every checkpoint on the road out of town. Five numbered caches are scattered through the building, and each of them has something to say before it gives itself up.",
+      "objectives": [
+        {
+          "id": "dGQrn3gI9E01IMvU3yAB8",
+          "text": "Take all five numbered [objective] Objectives. Each one has a matching Objective Card: read it as soon as the Objective is taken."
+        },
+        {
+          "id": "5BimqfO33FZoE22Qi95AC",
+          "text": "Secure the dossier: it is the reward of Objective Card 5, and it must leave the building."
+        },
+        {
+          "id": "JmMrTbdVhp33Af1nEhVLa",
+          "text": "Reach the [exit] Exit zone with at least 3 Survivors, one of them carrying the dossier."
+        }
+      ],
+      "specialRules": [
+        {
+          "id": "0GUvvsz_JR10l-7BCATAc",
+          "title": "Read the Cards",
+          "description": "When a Survivor takes a numbered Objective, they draw the Objective Card with the same number, read its story aloud and apply its effect. Keep the card face up next to the board."
+        },
+        {
+          "id": "bpazsZS8oytNXfFtq3zEF",
+          "title": "Notes",
+          "description": "Some cards send you to a Note. Read a Note only when a card tells you to; its effect lasts until the end of the game."
+        },
+        {
+          "id": "ZZ2VsmHRThT1bCFRrdXi3",
+          "title": "Creaky Floors",
+          "description": "Each time a Survivor makes [noise] in a zone with a [door], roll [d6]. On a 1, add a Walker in the nearest [spawn] Spawn zone."
+        }
+      ],
+      "map": {
+        "tiles": [
+          {
+            "id": "xYo-OTmas-Wr0t_S_sZV6",
+            "tileName": "2V",
+            "gridX": 0,
+            "gridY": 0,
+            "rotation": 90
+          },
+          {
+            "id": "5ABRygAdn9UYWnSfY2JE5",
+            "tileName": "16V",
+            "gridX": 1,
+            "gridY": 0,
+            "rotation": 270
+          },
+          {
+            "id": "DdsmnsTH_BAb23BqqMhou",
+            "tileName": "9V",
+            "gridX": 2,
+            "gridY": 0,
+            "rotation": 180
+          },
+          {
+            "id": "5CBF01QZ3osvgXmZaqx43",
+            "tileName": "17V",
+            "gridX": 0,
+            "gridY": 1,
+            "rotation": 90
+          },
+          {
+            "id": "XiCw1jqPfLhvv8QldGTRi",
+            "tileName": "18V",
+            "gridX": 1,
+            "gridY": 1,
+            "rotation": 270
+          },
+          {
+            "id": "UQ-NS-WRa431TERmh0sD-",
+            "tileName": "6V",
+            "gridX": 2,
+            "gridY": 1,
+            "rotation": 90
+          }
+        ],
+        "tokens": [
+          {
+            "id": "Yj3-v6YqRCNeDfwx0f8Kz",
+            "tokenName": "Spawn-Red",
+            "x": 128,
+            "y": 20,
+            "rotation": 0,
+            "scale": 0.7,
+            "order": 0
+          },
+          {
+            "id": "bzvftDiJXPgFwxXs3kYUi",
+            "tokenName": "Spawn-Red",
+            "x": 20,
+            "y": 128,
+            "rotation": 90,
+            "scale": 0.7,
+            "order": 1
+          },
+          {
+            "id": "rgXOBpBoNjnDFCus0v7IG",
+            "tokenName": "Spawn-Red",
+            "x": 364,
+            "y": 128,
+            "rotation": 90,
+            "scale": 0.7,
+            "order": 2
+          },
+          {
+            "id": "PWyI4jufco231ak84kw0a",
+            "tokenName": "Survivor Starting Zone",
+            "x": 192,
+            "y": 192,
+            "rotation": 0,
+            "scale": 0.7,
+            "order": 3
+          },
+          {
+            "id": "0N_GpWkz3MDuDbZbGpLIj",
+            "tokenName": "Exit",
+            "x": 128,
+            "y": 236,
+            "rotation": 0,
+            "scale": 0.7,
+            "order": 4
+          },
+          {
+            "id": "fCD8zGjOq3XPdehi4IhzP",
+            "tokenName": "ObjectiveCard1",
+            "x": 64,
+            "y": 64,
+            "rotation": 0,
+            "scale": 0.4,
+            "order": 5
+          },
+          {
+            "id": "BzWVMuX6_kQiCJllITPir",
+            "tokenName": "ObjectiveCard2",
+            "x": 320,
+            "y": 64,
+            "rotation": 0,
+            "scale": 0.4,
+            "order": 6
+          },
+          {
+            "id": "mc1FRrmekVxoKdiRqRRFv",
+            "tokenName": "ObjectiveCard3",
+            "x": 192,
+            "y": 100,
+            "rotation": 0,
+            "scale": 0.4,
+            "order": 7
+          },
+          {
+            "id": "TeJkHYqTf0l5bzETSW5L7",
+            "tokenName": "ObjectiveCard4",
+            "x": 64,
+            "y": 190,
+            "rotation": 0,
+            "scale": 0.4,
+            "order": 8
+          },
+          {
+            "id": "n_luZMLPI9DtsOsJoTegh",
+            "tokenName": "ObjectiveCard5",
+            "x": 330,
+            "y": 200,
+            "rotation": 0,
+            "scale": 0.4,
+            "order": 9
+          }
+        ]
+      },
+      "bloodStains": [
+        {
+          "id": "IHZ3g9Sjf9-DzSpLny7Ht",
+          "type": "X",
+          "offsetX": 683,
+          "offsetY": 415,
+          "rotation": 20,
+          "size": 70
+        },
+        {
+          "id": "w0iYDEDienuyqnRKpaZfK",
+          "type": "g",
+          "offsetX": 120,
+          "offsetY": 980,
+          "rotation": 300,
+          "size": 64
+        },
+        {
+          "id": "Sl0WuP45rRoAADAd5h1rA",
+          "type": "R",
+          "offsetX": 533,
+          "offsetY": 501,
+          "rotation": 340,
+          "size": 70,
+          "page": "cards-0"
+        }
+      ],
+      "artworks": [],
+      "legendPosition": "auto",
+      "legendEnabled": true,
+      "layout": {
+        "mapPosition": {
+          "x": 182,
+          "y": 526
+        },
+        "mapScale": 1.248,
+        "mapOffsetX": 0,
+        "mapOffsetY": 0,
+        "legendWidth": 382,
+        "legendAlongOffset": 0,
+        "diagramPosition": {
+          "x": 525,
+          "y": 365
+        }
+      },
+      "mapLabel": "The Records Office",
+      "mapLabelVisible": true,
+      "objectiveCards": [
+        {
+          "id": "ESosJR_DqyGVA9AgiBMBq",
+          "story": "The ledger sat under a stack of water-stained boxes. Someone had circled one name, over and over.",
+          "text": "Take one free Search action. Read Note #1."
+        },
+        {
+          "id": "bpmIDvQKzkb77F04_DUqs",
+          "story": "A radio crackles behind the counter. It is not a voice you recognise.",
+          "text": "Place a [noise] token in this zone. If another Survivor is in the same zone, read Note #2."
+        },
+        {
+          "id": "Kn0dEKZYmMqH1lVlFxuaj",
+          "story": "The vault door hangs open. Whatever was inside left in a hurry, and left the lights on.",
+          "text": "Roll [d6]. On a 1-2, add two Walkers in this zone. Otherwise the Survivor who took this Objective draws one Equipment card."
+        },
+        {
+          "id": "XTrrWi3q7IKjlWMKvroJt",
+          "story": "Pinned to the wall, a map of our route with half of it crossed out in red.",
+          "text": "Swap the places of any two Survivors on the board. Read Note #3."
+        },
+        {
+          "id": "uEgQNYcE7Qdlj9gKjnliD",
+          "story": "At last: the dossier, still dry and still sealed. Below, the stairwell is already full of footsteps.",
+          "text": "The Survivor holding the dossier makes [noise] every time they are Activated. Add a Walker in each [spawn] Spawn zone."
+        }
+      ],
+      "notes": [
+        {
+          "id": "dtMHXiGFMFFg6QGNqqsiL",
+          "story": "",
+          "text": "The circled name belongs to an old friend waiting at the [exit] Exit zone. The first Survivor to reach it gains 1 Experience point."
+        },
+        {
+          "id": "GN4R6FCrSXzcciMX5a0gp",
+          "story": "",
+          "text": "The broadcast repeats one word: \"Basement\". Until the end of the game, every [door] in the starting building counts as open."
+        },
+        {
+          "id": "kgF1j86b2Bs-cQzrt8RTj",
+          "story": "",
+          "text": "The red crosses mark ambush points. Add one Walker in every zone adjacent to a [spawn] Spawn zone, then roll [d6]: on a 6, add a second one."
+        }
+      ],
+      "arrangement": {
+        "mission": {
+          "left": [
+            "objectives"
+          ],
+          "right": [
+            "rules"
+          ]
+        },
+        "extra": {
+          "left": [
+            "cards"
+          ],
+          "right": [
+            "notes"
+          ]
+        },
+        "map": "auto"
+      },
+      "diagramEnabled": true
     }
   ]
 }

@@ -14,6 +14,18 @@ export interface SpecialRule {
   description: string;
 }
 
+// A numbered card or note (Mission.objectiveCards / Mission.notes). The number
+// is NOT stored: it is the 1-based position in the list. `story` is printed in
+// the handwritten description font, `text` (the effect) in the normal font;
+// either may be empty. See docs/architecture/objectives-and-rules.md.
+export interface NumberedCard {
+  id: string;
+  story: string;
+  text: string;
+}
+
+export type NumberedCardList = 'objectiveCards' | 'notes';
+
 export interface PlacedTile {
   id: string;
   tileName: string;
@@ -79,10 +91,34 @@ export interface MapState {
  * schemaVersion bump. Old saves may carry a `kind: 'floor' | 'map'` field from
  * a removed feature; it is ignored. See docs/architecture/extra-maps.md.
  */
-/** 'nextColumn' = rules start the right column (default); 'followObjectivesMapBeside' = rules follow the objectives,
- * text fills the left column then continues right, the map sits in the right column. Any other stored string
- * (e.g. a legacy 'followObjectives') behaves as 'nextColumn'. */
+/** LEGACY (read only by `resolveArrangement`): 'nextColumn' = rules start the right column (default);
+ * 'followObjectivesMapBeside' = rules follow the objectives, the map sits in the right column. Superseded by
+ * `Mission.arrangement`; `setMissionArrangement` deletes it. */
 export type RulesLayout = 'nextColumn' | 'followObjectivesMapBeside';
+
+/** LEGACY (read only by `resolveArrangement`): 'afterMap' put Objective Cards + Notes on their own page(s).
+ * Superseded by `Mission.arrangement`. */
+export type CardsLayout = 'withRules' | 'afterMap';
+
+/** The four text sections of a mission that the Mission layout arranger moves around. */
+export type MissionSectionId = 'objectives' | 'rules' | 'cards' | 'notes';
+
+/** Where the main map goes (see docs/architecture/objectives-and-rules.md "Mission layout"). */
+export type MapSlot =
+  | 'auto' // under the mission text if it fits at an acceptable scale, else its own page
+  | 'missionBelow' // mission page, under both columns
+  | 'missionColumn' // mission page, at the END of the right column
+  | 'ownPage' // a page of its own
+  | 'extraBelow' // the extra page, under its columns
+  | 'extraColumn'; // the extra page, at the end of its right column
+
+/** Per-mission arrangement of the text sections over the mission page and the optional extra page (two columns each),
+ * plus the map slot. Order inside a list = print order. Optional, no schemaVersion bump: read via `resolveArrangement`. */
+export interface MissionArrangement {
+  mission: { left: MissionSectionId[]; right: MissionSectionId[] };
+  extra: { left: MissionSectionId[]; right: MissionSectionId[] };
+  map: MapSlot;
+}
 
 export interface ExtraMap {
   id: string;
@@ -229,7 +265,8 @@ export interface MissionLayoutOverrides {
   // page, as large as that page allows. Absent = 'auto': the solver decides
   // (missionLayout.ts decideMapOwnPage) from how small the map would
   // otherwise render beside the text. Added after the initial release - read
-  // as `layout.mapOwnPage ?? 'auto'`, no schema bump (see data-model.md).
+  // as `layout.mapOwnPage ?? 'auto'`, no schema bump (see data-model.md). LEGACY on a mission's own layout:
+  // `Mission.arrangement.map` supersedes it (resolveArrangement reads it only when `arrangement` is absent).
   mapOwnPage?: 'auto' | 'on' | 'off';
 }
 
@@ -249,11 +286,19 @@ export interface Mission {
   description: string;
   objectives: Objective[];
   specialRules: SpecialRule[];
-  // Where the special rules sit relative to the objectives and the map (see
-  // objectives-and-rules.md). Possibly undefined at runtime; undefined =
-  // 'nextColumn' (the classic layout). Deliberately NOT in `layout`:
-  // hasManualMapLayout treats any key there as a hand-tuned layout.
+  // Arrangement of the text sections + map slot ("Mission layout", objectives-and-rules.md). Possibly undefined at
+  // runtime: always read through `resolveArrangement(mission)`, which derives it from the LEGACY fields below
+  // (rulesLayout, cardsLayout, layout.mapOwnPage) when absent. `setMissionArrangement` writes it and deletes them.
+  arrangement?: MissionArrangement;
+  // LEGACY placement fields (superseded by `arrangement`, only read by resolveArrangement).
   rulesLayout?: RulesLayout;
+  cardsLayout?: CardsLayout;
+  // Optional numbered "Objective Cards" and "Notes" printed after the rules.
+  // Added after the initial release - possibly undefined at runtime, always
+  // read as `mission.objectiveCards ?? []` / `mission.notes ?? []`; the key is
+  // absent when empty; no schemaVersion bump.
+  objectiveCards?: NumberedCard[];
+  notes?: NumberedCard[];
   map: MapState;
   // Further maps, in print order, after `map` (the main/first map).
   // Optional and possibly undefined at runtime - read via

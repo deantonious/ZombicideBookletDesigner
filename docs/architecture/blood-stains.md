@@ -57,7 +57,7 @@ page of the mission the item is on. `undefined` = the mission's first page, so
 every older save is unchanged (no `schemaVersion` bump). Other keys, built by
 `src/data/decorationPages.ts`: `'text-<k>'` (continuation text page k,
 1-based, as `data-text-page`), `'map'` (the main map's own page),
-`'extra-<ExtraMap.id>'`. **Resolver fallback:** `resolveDecorationPage(page,
+`'extra-<ExtraMap.id>'`, `'cards-<k>'` (0-based page k of the mission's extra page(s), `Mission.arrangement.extra`, printed between the own map page and the extra maps). **Resolver fallback:** `resolveDecorationPage(page,
 existingKeys)` maps a key whose page does not currently exist (the map is no
 longer on its own page, the text no longer flows to page k, ...) to the first
 page, so items are never lost or invisible; the stored `page` is left as is, so

@@ -6,6 +6,7 @@ import {
   chooseFollowPlan,
   planAvailableHeight,
   planBesideHeight,
+  planAvailableHeightWithHeader,
   planFlow,
   splitText,
   type FlowBlock,
@@ -13,6 +14,46 @@ import {
 
 const blocks = (...heights: number[]): FlowBlock[] => heights.map((height) => ({ height }));
 const cap = (n: number) => () => n;
+
+describe('planFlow minColumn', () => {
+  const withMin = (list: Array<[number, number?]>): FlowBlock[] =>
+    list.map(([height, minColumn]) => ({ height, ...(minColumn !== undefined ? { minColumn } : {}) }));
+
+  it('jumps to the right column and leaves the rest of the left one empty', () => {
+    const plan = planFlow(withMin([[30], [30], [30, 1], [30]]), cap(100));
+    expect(plan.pages[0].left).toEqual([0, 1]);
+    expect(plan.pages[0].right).toEqual([2, 3]);
+  });
+
+  it('a section already past its column keeps flowing (never starts earlier, nothing is cut)', () => {
+    // 3 blocks of 60 overflow the left column into the right one; the section marked 1 just continues there.
+    const plan = planFlow(withMin([[60], [60], [30, 1], [30]]), cap(100));
+    expect(plan.pages[0].left).toEqual([0]);
+    expect(plan.pages[0].right).toEqual([1, 2]);
+    expect(plan.pages[1].left).toEqual([3]);
+  });
+
+  it('a section that overflows its column continues on the next page', () => {
+    const plan = planFlow(withMin([[40], [60, 1], [60], [60]]), cap(100));
+    expect(plan.pages[0].left).toEqual([0]);
+    expect(plan.pages[0].right).toEqual([1]);
+    expect(plan.pages[1].left).toEqual([2]);
+  });
+
+  it('balanceLast never pulls a right-column section into the left column', () => {
+    const plan = planFlow(withMin([[40], [40, 1]]), cap(100), true);
+    expect(plan.pages[0].left).toEqual([0]);
+    expect(plan.pages[0].right).toEqual([1]);
+    // without the constraint the balance may split differently; with no minColumn it still balances
+    const free = planFlow(blocks(40, 40), cap(100), true);
+    expect(free.pages[0].left.length + free.pages[0].right.length).toBe(2);
+  });
+
+  it('planAvailableHeightWithHeader counts the header on every page', () => {
+    const plan = planFlow(blocks(40), cap(100));
+    expect(planAvailableHeightWithHeader(plan, 500, 38)).toBe(500 - 38 - (40 + COLUMN_PADDING));
+  });
+});
 
 describe('planFlow', () => {
   it('fills the left column first, then the right, then a new page', () => {

@@ -105,7 +105,7 @@ step 4 is greyed out and skipped.
 - The next three blocks only appear when library missions are in play
   (Curated library or Mixed):
   - **Library sources** - checkboxes with counts: *Official weekly missions*
-    (50), *Kvm fan missions* (19), *Kvm Gaming Nights* (9), *DD* (4). All on by
+    (50), *Kvm fan missions* (19), *Kvm Gaming Nights* (9), *DD* (4, by Doug Dinneen). All on by
     default.
   - **Tags** - click a tag to cycle: normal, **must have one of** (green) or
     **never** (red). With several green tags, a mission needs at least one of
@@ -330,7 +330,7 @@ fan-made mission books:
 | Official weekly missions (WM) | 50 | |
 | Kvm fan missions (Kvm) | 19 | |
 | Kvm Gaming Nights (KvmGN) | 9 | two story arcs |
-| DD | 4 | |
+| DD | 4 | Doug Dinneen (@dumbdiety) |
 
 (A "fan-made compilation" source exists internally but only duplicated the
 above; it is not offered in the wizard.)

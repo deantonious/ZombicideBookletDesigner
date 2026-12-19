@@ -49,7 +49,7 @@
        `pageMargins` numbers (not a second hand-copied constant) to size
        CONTENT_WIDTH and to clamp a freely-dragged map(+legend) block or
        required-tiles diagram - see side-strip-ribbon.md. */
-    padding: var(--theme-page-margin-top, 120px) var(--theme-page-margin-right, 90px) var(--theme-page-margin-bottom, 40px) var(--theme-page-margin-left, 60px);
+    padding: var(--theme-page-margin-top, 70px) var(--theme-page-margin-right, 90px) var(--theme-page-margin-bottom, 40px) var(--theme-page-margin-left, 60px);
     font-family: var(--theme-font-primary, Interstate, Arial, Helvetica, sans-serif);
     font-weight: 300;
     outline: none;
@@ -169,6 +169,15 @@
 }
 
 .flow-block.flow-cont .rules .rule {
+    margin-top: 0;
+}
+
+/* Objective cards / notes: same single 10px-ish gap as rules (top margin only inside a flow-root block). */
+.flow-block .numbered-card {
+    margin: 8px 0 0;
+}
+
+.flow-block.flow-cont .numbered-card {
     margin-top: 0;
 }
 
@@ -1095,6 +1104,83 @@
     font-weight: bold;
 }
 
+/* Objective Cards and Notes (Mission.objectiveCards / Mission.notes). The number is the list position. */
+.numbered-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.numbered-card .card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    min-width: 1.5em;
+    height: 1.5em;
+    padding: 0 0.25em;
+    background: #ffcb05;
+    border: 1.5px solid #222;
+    color: #222;
+    font-weight: bold;
+    line-height: 1;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+/* Objective Card token image (public/images/objectives/ObjectiveCardN.png, 66x90): fixed
+   box so text-flow measurement is right before the image loads. */
+.numbered-card img.card-number-img {
+    display: block;
+    flex-shrink: 0;
+    width: 1.613em;
+    height: 2.2em;
+    object-fit: contain;
+}
+
+.numbered-card .card-number.card-number-ghost,
+.numbered-card img.card-number-ghost {
+    visibility: hidden;
+}
+
+.numbered-card .card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Handwritten "story" line: the mission description's font and size, without its red left border. */
+.numbered-card .card-story {
+    font-size: 8.5pt;
+    font-family: var(--theme-font-description, GorriSans);
+    white-space: pre-wrap;
+}
+
+.numbered-card .card-text {
+    white-space: pre-wrap;
+}
+
+/* Notes: bold "Note #N" label then the text (default font), all inline. */
+.numbered-card.note {
+    display: block;
+}
+
+.numbered-card.note .card-story,
+.numbered-card.note .card-text {
+    display: inline;
+}
+
+/* Legacy note with a story: plain default-font text, nothing lost. */
+.numbered-card.note .card-story {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.numbered-card.note .note-number {
+    font-weight: bold;
+}
+
 /* Cover page - a generic, user-customizable layout (title/banner/flags/
    caption text over a user-supplied illustration), not a redrawing of any
    specific box-art illustration or logo treatment. See CoverPage.tsx. */
@@ -1408,4 +1494,26 @@
 .map-caption-float-page {
     height: 28px;
     font-size: 13pt;
+}
+
+/* Objective Cards / Notes page(s) after the map (CardsPages.tsx): the title row uses the mission title font (.page h1)
+   and starts where the first page's title does (main padding + 10px); its box height is CARDS_HEADER_HEIGHT (38px),
+   one line, ellipsis instead of wrapping so the flow budget stays exact. */
+.cards-page-header {
+    box-sizing: border-box;
+    height: 38px;
+    padding: 10px 10px 0;
+}
+
+.cards-page-header h1 {
+    line-height: 28px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* A column that starts with a heading gets no extra gap above it (the h2 top margin). Applied to the hidden measure
+   copy too, so the measured height of the first heading matches. */
+.cards-page .column > .flow-block:first-child h2 {
+    margin-top: 0;
 }

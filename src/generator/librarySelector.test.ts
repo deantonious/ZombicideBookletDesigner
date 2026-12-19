@@ -50,6 +50,20 @@ describe('libraryMissionToMission', () => {
     expect(m.map.tiles).toHaveLength(2);
     expect(m.map.tiles[0].id).toBeTruthy();
     expect(m.objectives).toHaveLength(2);
+    expect('objectiveCards' in m).toBe(false);
+    expect('notes' in m).toBe(false);
+  });
+
+  it('passes objective cards and notes through only when non-empty', () => {
+    const lm = FIXTURE_LIBRARY.find((m) => m.id === 'fan-e')!;
+    const m = libraryMissionToMission(
+      { ...lm, objectiveCards: [{ story: 'Oops.', text: 'You lose.' }], notes: [] },
+      4,
+    );
+    expect(m.objectiveCards).toHaveLength(1);
+    expect(m.objectiveCards![0]).toMatchObject({ story: 'Oops.', text: 'You lose.' });
+    expect(m.objectiveCards![0].id).toBeTruthy();
+    expect('notes' in m).toBe(false);
   });
 });
 

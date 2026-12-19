@@ -665,7 +665,7 @@ the items on both axes, so there is no single blank band. The size is also the u
 side effect of a column-count drag, and nothing computed from the fit (columns, scale) feeds back into the solver,
 which only sees `legendSize`.
 
-## Map on its own page (`Mission.layout.mapOwnPage`)
+## Map on its own page (`Mission.arrangement.map`; legacy `Mission.layout.mapOwnPage`)
 
 Big maps used to render tiny because intro/objectives/rules eat the page.
 `decideMapOwnPage` (`missionLayout.ts`) decides per mission, and `MissionPage`
@@ -675,10 +675,10 @@ objectives, rules; page 2 = a title header (`.map-page-header`, reserved as
 map, legend), sized by the same solver with `availableHeight` = page height -
 theme top/bottom margins - header.
 
-- **Modes**: `mapOwnPage?: 'auto' | 'on' | 'off'`, absent = auto; read via
-  `layout.mapOwnPage ?? 'auto'`, no schema bump. UI: `MapOwnPageSelect` in the
-  map modal footer (stores `undefined` for auto). `resetMissionLayout`
-  clears it with the rest of `layout`.
+- **Modes**: `decideMapOwnPage`'s `mode` ('auto' | 'on' | 'off') is now derived from the map slot of the Mission layout (`resolveArrangement(mission).map`):
+  `ownPage` -> 'on', `missionBelow` / `missionColumn` / the extra-page slots -> 'off', `auto` -> auto (the old `layout.mapOwnPage` is read only as a
+  legacy fallback by `resolveArrangement`). The function's inputs are unchanged. UI: the map chip of the Mission layout row and `MapOwnPageSelect` in the
+  map modal footer, both writing `arrangement.map` via `setMissionArrangement`; `resetMissionLayout` leaves it alone.
 - **Select shows the auto result**: when the stored mode is auto and the map
   actually landed on its own page, `MapOwnPageSelect` displays "Own page"
   (read from the non-persisted `paginationStore`, fed by `BookletPreview`'s
@@ -724,7 +724,7 @@ theme top/bottom margins - header.
   diagram never overlap it. On a flipped (left-ribbon) page the map page
   uses mirrored `pageMargins` (`ribbonSide.ts`).
 
-**Map beside the text (`Mission.rulesLayout = 'followObjectivesMapBeside'`).** The solver gets a narrower budget, not a new mode:
+**Map beside the text (map slot `missionColumn`; also `extraColumn` on the extra page, whose room is the last extra page's right column).** The solver gets a narrower budget, not a new mode:
 `besideColumnInput(input, columnRoom)` returns overrides with `contentWidth = floor((contentWidth + 20) / 2 - 20)` (the right column's inner width:
 half the `main` box minus `.column`'s 10px side padding; `.mission-map-section.beside` adds none), `availableHeight = columnRoom` (free height inside the column's
 content box, minus the inline caption), and the column-gap/text-edge fields null (no dragging up over text). The section keeps its 10px vertical padding, so

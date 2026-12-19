@@ -1,5 +1,5 @@
 import { nonEmptySectors } from '../map/sectorGeometry';
-import { createRef, useEffect, useMemo, useRef, type MouseEvent, type RefObject } from 'react';
+import { Fragment, createRef, useEffect, useMemo, useRef, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Page } from './Page';
 import { RichText } from './richText';
 import { SideStrip } from './SideStrip';
@@ -32,21 +32,32 @@ import {
   type LayoutInput,
 } from './missionLayout';
 import { ribbonOnLeft, ribbonPageMargins } from './ribbonSide';
-import { CONT_HEADER_HEIGHT, COLUMN_PADDING, chooseFlowPlan, chooseFollowPlan, type FlowPage } from './textFlow';
-import { FlowBlockView, useTextFlow, type TextBlockSpec } from './useTextFlow';
+import {
+  CONT_HEADER_HEIGHT,
+  COLUMN_PADDING,
+  chooseFlowPlan,
+  chooseFollowPlan,
+  planAvailableHeightWithHeader,
+  planFlow,
+  type FlowPage,
+} from './textFlow';
+import { FlowBlockView, specKeysOf, useTextFlow, type TextBlockSpec } from './useTextFlow';
 import { getEditionTheme } from '../../data/editionThemes';
 import { useAvailableMapSectionHeight } from './useAvailableMapSectionHeight';
 import { useColumnGaps } from './useColumnGaps';
 import { useMeasuredLegendAlong } from './useMeasuredLegendAlong';
 import { useMissionLayoutEditor } from './MissionLayoutEditor';
 import { ExtraMapPage } from './ExtraMapPage';
+import { ExtraPages, EXTRA_HEADER_HEIGHT } from './ExtraPages';
 import { mapCaptionVisible, mapLegendEnabled, missionExtraMaps } from '../../data/extraMaps';
 import { MapCaption, MapCaptionSpacer, mapCaptionBelow, mapCaptionClearance } from './MapCaption';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { withTerminalPeriod } from '../../utils/text';
-import type { Difficulty, Mission, PageSize, RibbonSide } from '../../data/types';
+import { objectiveCardTokenUrl } from '../../data/assetManifest';
+import { resolveArrangement, sectionHasContent } from '../../data/missionArrangement';
+import type { Difficulty, MapSlot, Mission, MissionSectionId, NumberedCard, PageSize, RibbonSide } from '../../data/types';
 
 const DIFFICULTY_KEY: Record<Difficulty, string> = {
   easy: 'mission.difficultyEasy',
@@ -60,6 +71,10 @@ const DIFFICULTY_KEY: Record<Difficulty, string> = {
 // first paint never looks artificially cramped before the real measurement
 // lands.
 const FALLBACK_AVAILABLE_HEIGHT = 520;
+
+// A map assigned to the extra page that would render below this fraction of its native size there (no room left under /
+// beside the extra text) gets a page of its own after the extra page(s) instead of overflowing.
+const EXTRA_MAP_MIN_SCALE = 0.35;
 
 export function MissionPage({
   mission,
@@ -99,7 +114,7 @@ export function MissionPage({
   // page (BookletPreview needs both to number the following missions' pages).
   firstPageIndex?: number;
   ribbonSide?: RibbonSide;
-  onPagination?: (missionId: string, pagination: { ownPage: boolean; textPages: number }) => void;
+  onPagination?: (missionId: string, pagination: { ownPage: boolean; textPages: number; appendixPages: number }) => void;
   onEditMap: (missionId: string, mapId?: string | null) => void;
 }) {
   const { t } = useTranslation();
@@ -328,6 +343,106 @@ export function MissionPage({
     );
   const objectivesIntro = t(objectivesOrdered ? 'objectives.introOrdered' : 'objectives.introUnordered');
 
+  // The Mission layout (Mission.arrangement, or derived from the legacy fields): which section sits in which column of
+  // the mission page / the extra page, and the map slot. See objectives-and-rules.md "Mission layout (arrangement)".
+  const arrangement = resolveArrangement(mission);
+  // Objective Cards / Notes (numbered by list position). One markup shared by the classic layout and the flow specs so
+  // the hidden measure copy has identical heights. `continued` fragments of a split block drop the badge/story (the
+  // badge keeps its width invisibly so the effect text stays aligned).
+  const objectiveCards = mission.objectiveCards ?? [];
+  const notes = mission.notes ?? [];
+  const renderNumbered = (card: NumberedCard, n: number, isNote: boolean, text?: string, continued?: boolean) => {
+    const effect = text ?? card.text;
+    const story = !continued && card.story.trim() ? (
+      <div className="card-story"><RichText text={card.story} /></div>
+    ) : null;
+    const effectNode = effect.trim() ? (
+      <div className="card-text" data-flow-text><RichText text={effect} /></div>
+    ) : null;
+    const tokenUrl = isNote ? null : objectiveCardTokenUrl(n);
+    return isNote ? (
+      <div className="numbered-cards">
+        <div className="numbered-card note">
+          <div className="card-body">
+            {!continued && <span className="note-number">{t('notes.label', { n })} – </span>}
+            {story}
+            {story && effectNode ? ' ' : null}
+            {effectNode}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div className="numbered-cards">
+        <div className="numbered-card">
+          {tokenUrl ? (
+            <img
+              className={continued ? 'card-number-img card-number-ghost' : 'card-number-img'}
+              src={tokenUrl}
+              alt={continued ? '' : `Objective Card ${n}`}
+              aria-hidden={continued || undefined}
+            />
+          ) : (
+            <span className={continued ? 'card-number card-number-ghost' : 'card-number'} aria-hidden={continued || undefined}>{n}</span>
+          )}
+          <div className="card-body">
+            {story}
+            {effectNode}
+          </div>
+        </div>
+      </div>
+    );
+  };
+  const numberedSection = (list: NumberedCard[], isNote: boolean) =>
+    list.length > 0 && (
+      <>
+        <h2>{t(isNote ? 'notes.title' : 'objectiveCards.title')}</h2>
+        {list.map((card, i) => (
+          <div key={card.id}>{renderNumbered(card, i + 1, isNote)}</div>
+        ))}
+      </>
+    );
+
+  // Classic markup of each section (one source shared by the classic two-column layout and nothing else: the flow
+  // blocks below render the same elements, so the hidden measure copy has identical heights).
+  const sectionNatural: Record<MissionSectionId, ReactNode> = {
+    objectives: mission.objectives.length > 0 && (
+      <>
+        <h2>{t('objectives.title')}</h2>
+        <div className="objectives">
+          {objectivesIntro}
+          <ObjectivesListTag>
+            {mission.objectives.map((objective) => (
+              <li key={objective.id}>
+                <RichText text={objective.text} />
+              </li>
+            ))}
+          </ObjectivesListTag>
+        </div>
+      </>
+    ),
+    rules: mission.specialRules.length > 0 && (
+      <>
+        <h2>{t('specialRules.title')}</h2>
+        <div className="rules">
+          {mission.specialRules.map((rule) => (
+            <div className="rule" key={rule.id}>
+              {rule.title.trim() && (
+                <>
+                  <span className="title"><RichText text={withTerminalPeriod(rule.title)} /></span>{' '}
+                </>
+              )}
+              <span className="description">
+                <RichText text={rule.description} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </>
+    ),
+    cards: numberedSection(objectiveCards, false),
+    notes: numberedSection(notes, true),
+  };
+  const naturalOf = (ids: MissionSectionId[]) => ids.map((id) => <Fragment key={id}>{sectionNatural[id]}</Fragment>);
   const naturalLeft = (
     <section className="column">
       <h1>{mission.name}</h1>
@@ -338,47 +453,96 @@ export function MissionPage({
         </div>
       )}
       {materialsNode}
-
-      {mission.objectives.length > 0 && (
-        <>
-          <h2>{t('objectives.title')}</h2>
-          <div className="objectives">
-            {objectivesIntro}
-            <ObjectivesListTag>
-              {mission.objectives.map((objective) => (
-                <li key={objective.id}>
-                  <RichText text={objective.text} />
-                </li>
-              ))}
-            </ObjectivesListTag>
-          </div>
-        </>
-      )}
+      {naturalOf(arrangement.mission.left)}
     </section>
   );
-  const naturalRight = (
-    <section className="column">
-      {mission.specialRules.length > 0 && (
-        <>
-          <h2>{t('specialRules.title')}</h2>
-          <div className="rules">
-            {mission.specialRules.map((rule) => (
-              <div className="rule" key={rule.id}>
-                {rule.title.trim() && (
+  const naturalRight = <section className="column">{naturalOf(arrangement.mission.right)}</section>;
+
+  // Flow blocks of one section (empty when the section has no content).
+  const sectionSpecs = (id: MissionSectionId): TextBlockSpec[] => {
+    const out: TextBlockSpec[] = [];
+    if (id === 'objectives' && mission.objectives.length > 0) {
+      out.push({
+        key: 'objectives-head',
+        keepWithNext: true,
+        render: () => (
+          <>
+            <h2>{t('objectives.title')}</h2>
+            <div className="objectives">{objectivesIntro}</div>
+          </>
+        ),
+      });
+      mission.objectives.forEach((objective, i) =>
+        out.push({
+          key: `objective-${objective.id}`,
+          text: objective.text,
+          render: (text) => (
+            <div className="objectives">
+              {objectivesOrdered ? (
+                <ol start={i + 1}>
+                  <li data-flow-text><RichText text={text ?? objective.text} /></li>
+                </ol>
+              ) : (
+                <ul>
+                  <li data-flow-text><RichText text={text ?? objective.text} /></li>
+                </ul>
+              )}
+            </div>
+          ),
+        }),
+      );
+    }
+    if (id === 'rules' && mission.specialRules.length > 0) {
+      out.push({ key: 'rules-head', keepWithNext: true, render: () => <h2>{t('specialRules.title')}</h2> });
+      mission.specialRules.forEach((rule) =>
+        out.push({
+          key: `rule-${rule.id}`,
+          text: rule.description,
+          render: (text, continued) => (
+            <div className="rules">
+              <div className="rule">
+                {!continued && rule.title.trim() && (
                   <>
                     <span className="title"><RichText text={withTerminalPeriod(rule.title)} /></span>{' '}
                   </>
                 )}
-                <span className="description">
-                  <RichText text={rule.description} />
+                <span className="description" data-flow-text>
+                  <RichText text={text ?? rule.description} />
                 </span>
               </div>
-            ))}
-          </div>
-        </>
-      )}
-    </section>
-  );
+            </div>
+          ),
+        }),
+      );
+    }
+    if (id === 'cards' || id === 'notes') {
+      const isNote = id === 'notes';
+      const list = isNote ? notes : objectiveCards;
+      if (list.length > 0) {
+        const prefix = isNote ? 'note' : 'card';
+        out.push({
+          key: `${prefix}s-head`,
+          keepWithNext: true,
+          render: () => <h2>{t(isNote ? 'notes.title' : 'objectiveCards.title')}</h2>,
+        });
+        list.forEach((card, i) =>
+          out.push({
+            key: `${prefix}-${card.id}`,
+            // Only a non-empty effect text is splittable; a story-only card is one unsplittable block.
+            ...(card.text.trim() ? { text: card.text } : {}),
+            render: (text, continued) => renderNumbered(card, i + 1, isNote, text, continued),
+          }),
+        );
+      }
+    }
+    return out;
+  };
+  // Blocks of a list of sections; `minColumn` marks where the FIRST of them must start (1 = the right column).
+  const specsFor = (ids: MissionSectionId[], minColumn: number): TextBlockSpec[] => {
+    const flat = ids.flatMap(sectionSpecs);
+    if (minColumn > 0 && flat.length > 0) flat[0] = { ...flat[0], minColumn };
+    return flat;
+  };
 
   const specs: TextBlockSpec[] = [
     {
@@ -403,61 +567,10 @@ export function MissionPage({
     });
   }
   specs.push({ key: 'materials', render: () => materialsNode });
-  if (mission.objectives.length > 0) {
-    specs.push({
-      key: 'objectives-head',
-      keepWithNext: true,
-      render: () => (
-        <>
-          <h2>{t('objectives.title')}</h2>
-          <div className="objectives">{objectivesIntro}</div>
-        </>
-      ),
-    });
-    mission.objectives.forEach((objective, i) =>
-      specs.push({
-        key: `objective-${objective.id}`,
-        text: objective.text,
-        render: (text) => (
-          <div className="objectives">
-            {objectivesOrdered ? (
-              <ol start={i + 1}>
-                <li data-flow-text><RichText text={text ?? objective.text} /></li>
-              </ol>
-            ) : (
-              <ul>
-                <li data-flow-text><RichText text={text ?? objective.text} /></li>
-              </ul>
-            )}
-          </div>
-        ),
-      }),
-    );
-  }
-  if (mission.specialRules.length > 0) {
-    specs.push({ key: 'rules-head', keepWithNext: true, render: () => <h2>{t('specialRules.title')}</h2> });
-    mission.specialRules.forEach((rule) =>
-      specs.push({
-        key: `rule-${rule.id}`,
-        text: rule.description,
-        render: (text, continued) => (
-          <div className="rules">
-            <div className="rule">
-              {!continued && rule.title.trim() && (
-                <>
-                  <span className="title"><RichText text={withTerminalPeriod(rule.title)} /></span>{' '}
-                </>
-              )}
-              <span className="description" data-flow-text>
-                <RichText text={text ?? rule.description} />
-              </span>
-            </div>
-          </div>
-        ),
-      }),
-    );
-  }
-  const specKeys = specs.map((spec) => spec.key).join('|');
+  specs.push(...specsFor(arrangement.mission.left, 0), ...specsFor(arrangement.mission.right, 1));
+  const specKeys = specKeysOf(specs);
+  // The extra page: the sections arranged there (and possibly the map).
+  const extraSpecs: TextBlockSpec[] = [...specsFor(arrangement.extra.left, 0), ...specsFor(arrangement.extra.right, 1)];
 
   // Printable height of a page (below the ribbon band, above the bottom
   // margin) and the usable height of one text column on page `k`: continuation
@@ -468,12 +581,36 @@ export function MissionPage({
     pageContentHeight - (pageIndex > 0 ? CONT_HEADER_HEIGHT : 0) - COLUMN_PADDING - 1;
   const textMeasure = useTextFlow(flowMeasureRef, specs, columnCapacity(1));
   const measureValid = textMeasure !== null && textMeasure.specKeys === specKeys;
+  const hasTiles = mission.map.tiles.length > 0;
+
+  // ---- Map slot (Mission layout) ---------------------------------------------------------------------------------
+  // A slot on the extra page needs a map to place: without tiles it behaves as 'auto' (the empty-map placeholder
+  // stays on the mission page).
+  const mapSlot: MapSlot =
+    !hasTiles && (arrangement.map === 'extraBelow' || arrangement.map === 'extraColumn') ? 'auto' : arrangement.map;
+  const extraMapKind: 'below' | 'column' | null = mapSlot === 'extraBelow' ? 'below' : mapSlot === 'extraColumn' ? 'column' : null;
+  const besideMode = mapSlot === 'missionColumn';
+  // One stream: two or more sections in the left list and nothing in the right one (rules follow the objectives, ...)
+  // always use the measured flow, so the text continues in the right column instead of leaving it empty.
+  const hasContent = (ids: MissionSectionId[]) => ids.filter((id) => sectionHasContent(mission, id)).length;
+  const streamMode = hasContent(arrangement.mission.right) === 0 && hasContent(arrangement.mission.left) >= 2;
   // The text flows only when the classic two-column layout would not fit on a
-  // page; everything that fits renders exactly as before.
-  // Rules placement (Mission.rulesLayout, objectives-and-rules.md): only 'followObjectivesMapBeside' differs; anything
-  // else (absent, a legacy 'followObjectives', an unknown string) is the classic 'nextColumn'.
-  const besideMode = mission.rulesLayout === 'followObjectivesMapBeside';
-  const flowNeeded = measureValid && (besideMode || textMeasure.naturalHeight > pageContentHeight + 0.5);
+  // page (or the arrangement is one stream); everything that fits renders exactly as before.
+  const flowNeeded = measureValid && (besideMode || streamMode || textMeasure.naturalHeight > pageContentHeight + 0.5);
+
+  // ---- The extra page(s): own measure + literal plan (no balancing) -------------------------------------------------
+  const extraMeasureRef = useRef<HTMLDivElement>(null);
+  const extraCapacity = pageContentHeight - EXTRA_HEADER_HEIGHT - COLUMN_PADDING - 1;
+  const extraMeasure = useTextFlow(extraMeasureRef, extraSpecs, extraCapacity);
+  const extraSpecKeys = specKeysOf(extraSpecs);
+  const extraPlan = useMemo(
+    () => (extraMeasure && extraMeasure.specKeys === extraSpecKeys ? planFlow(extraMeasure.blocks, () => extraCapacity) : null),
+    [extraMeasure, extraSpecKeys, extraCapacity],
+  );
+  const extraLastPage = extraPlan?.pages[extraPlan.pages.length - 1];
+  // Room for the map on the LAST extra page: under its columns, or inside its right column.
+  const extraRoomBelow = extraPlan ? planAvailableHeightWithHeader(extraPlan, pageContentHeight, EXTRA_HEADER_HEIGHT) : FALLBACK_AVAILABLE_HEIGHT;
+  const extraRoomColumn = extraPlan && extraLastPage ? Math.max(0, extraCapacity - extraLastPage.rightHeight) : FALLBACK_AVAILABLE_HEIGHT;
 
   // Everything the map-page decision needs, WITHOUT the hand-tuned parts
   // (overrides, measured gaps / legend extent) that decideMapOwnPage ignores
@@ -516,12 +653,10 @@ export function MissionPage({
       edgeSpansNative,
     ],
   );
-  const mapOwnPageMode = layoutOverrides.mapOwnPage;
   const hasMapCaption = mapCaptionVisible(mission);
   const mainMapLabel = mission.mapLabel?.trim() || t('maps.mapN', { n: 1 });
   // Inline caption (map shares the page with text) is in flow: budgeted off the height under the text.
   const inlineCaptionH = hasMapCaption ? INLINE_CAPTION_HEIGHT : 0;
-  const hasTiles = mission.map.tiles.length > 0;
   const manualMapLayout = hasManualMapLayout(layoutOverrides);
   // The legend may drop below the map on the map page only when its side is automatic and 'bottom' is legal.
   const legendMayGoBottom = (mission.legendPosition ?? 'auto') === 'auto' && legalSides.includes('bottom');
@@ -540,6 +675,26 @@ export function MissionPage({
 
   // The flow plan (null = classic single-page layout): which blocks go in which
   // column of which page, plus where the map goes. See textFlow.ts.
+  // Map on the extra page, unless it would not fit there at a usable scale: then it gets a page of its own after it.
+  const extraRoom = Math.max(0, (extraMapKind === 'column' ? extraRoomColumn : extraRoomBelow) - inlineCaptionH);
+  const extraMapScale = useMemo(
+    () =>
+      extraMapKind && extraPlan
+        ? solveMissionLayout(
+            extraMapKind === 'column' ? besideBudget(decisionInput, extraRoom) : { ...decisionInput, availableHeight: extraRoom },
+          ).mapScale
+        : 1,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [extraMapKind, extraPlan, decisionInput, extraRoom, legendIsAuto, legalSides, baseLegendPosition],
+  );
+  const extraFallback = extraMapKind !== null && extraMapScale < EXTRA_MAP_MIN_SCALE;
+  const mapOnExtra = extraFallback ? null : extraMapKind;
+  // The extra page(s) print only when something is on them: a section with content, or the map.
+  const extraPages = extraSpecs.length > 0 || mapOnExtra !== null ? Math.max(1, extraPlan?.pages.length ?? 1) : 0;
+  // 'off' for every explicit placement (the user chose where the map goes); 'on' for 'ownPage' and the extra-page fallback.
+  const mapOwnPageMode: 'auto' | 'on' | 'off' | undefined =
+    mapSlot === 'ownPage' || extraFallback ? 'on' : mapSlot === 'missionBelow' || besideMode || extraMapKind ? 'off' : undefined;
+
   const flow = useMemo(() => {
     if (!flowNeeded || !textMeasure) return null;
     const args = {
@@ -547,49 +702,53 @@ export function MissionPage({
       capacityOf: columnCapacity,
       pageContentHeight,
       mode: mapOwnPageMode,
-      hasMap: hasTiles,
+      hasMap: hasTiles && !mapOnExtra,
       hasManualLayout: manualMapLayout,
       mapWantsOwnPage: (availableHeight: number) => {
         const room = Math.max(0, availableHeight - inlineCaptionH);
-        if (!besideMode) {
-          return decideMapOwnPage({ ...decisionInput, availableHeight: room }, 'auto', true, false, legendMayGoBottom, hasMapCaption)
-            .ownPage;
-        }
-        // Only the beside (singleScale) solve sees the column budget; the own-page solve keeps the full width.
-        const budget = besideBudget(decisionInput, room);
-        return decideMapOwnPage(decisionInput, 'auto', true, false, legendMayGoBottom, hasMapCaption, {
-          contentWidth: budget.contentWidth,
-          availableHeight: budget.availableHeight,
-          legendPosition: budget.legendPosition,
-        }).ownPage;
+        return decideMapOwnPage({ ...decisionInput, availableHeight: room }, 'auto', true, false, legendMayGoBottom, hasMapCaption)
+          .ownPage;
       },
     };
     return besideMode ? chooseFollowPlan(args) : chooseFlowPlan(args);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flowNeeded, besideMode, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, manualMapLayout, decisionInput, legendMayGoBottom, hasMapCaption, inlineCaptionH, legendIsAuto, legalSides, baseLegendPosition]);
+  }, [flowNeeded, besideMode, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, mapOnExtra, manualMapLayout, decisionInput, legendMayGoBottom, hasMapCaption, inlineCaptionH]);
   // True only while the map sits in the right column of the last text page; the flow already decided against an own page.
   const flowMapBeside = !!flow?.mapBeside;
+  // The map sits in the right column of the last EXTRA page.
+  const extraMapColumn = mapOnExtra === 'column';
   // Legend side of the beside map (budget of the column room under the text).
   const besideLegendPosition = useMemo(
-    () => (flow?.mapBeside ? besideBudget(decisionInput, Math.max(0, flow.availableHeight - inlineCaptionH)).legendPosition : baseLegendPosition),
+    () =>
+      flow?.mapBeside || extraMapColumn
+        ? besideBudget(decisionInput, Math.max(0, (extraMapColumn ? extraRoomColumn : (flow?.availableHeight ?? 0)) - inlineCaptionH)).legendPosition
+        : baseLegendPosition,
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [flow, decisionInput, inlineCaptionH, legendIsAuto, legalSides, baseLegendPosition],
+    [flow, extraMapColumn, extraRoomColumn, decisionInput, inlineCaptionH, legendIsAuto, legalSides, baseLegendPosition],
   );
   const textPages = flow ? flow.plan.pages.length : 1;
   const lastTextIndex = textPages - 1;
 
-  // Sheets of this mission in booklet order: text page(s), the own-page map,
-  // then one per extra map. The map host page is the last text page unless the
-  // map has its own page.
+  // Sheets of this mission in booklet order: text page(s), the own-page map, the extra page(s) (Mission layout), then
+  // one per extra map. (The own-page map follows the extra pages instead when it did not fit on them: extraFallback.)
+  // The map host page is the last text page unless the map has its own page or sits on the extra page.
+  // Booklet index of the first extra page when the map is hosted there (no own-page map precedes it in that case).
+  const extraFirstIndex = firstPageIndex + textPages;
   const lastTextPageLeft = ribbonOnLeft(firstPageIndex + lastTextIndex, ribbonSide);
-  const hostMargins = useMemo(() => ribbonPageMargins(themeMargins, lastTextPageLeft), [themeMargins, lastTextPageLeft]);
-  const mapPageLeft = ribbonOnLeft(firstPageIndex + textPages, ribbonSide);
+  // A map hosted on the extra page implies no own-page map before it, so that page index is exact.
+  const extraLastPageLeft = ribbonOnLeft(extraFirstIndex + Math.max(0, extraPages - 1), ribbonSide);
+  const hostPageLeft = mapOnExtra ? extraLastPageLeft : lastTextPageLeft;
+  const hostMargins = useMemo(() => ribbonPageMargins(themeMargins, hostPageLeft), [themeMargins, hostPageLeft]);
+  const ownPageIndex = firstPageIndex + textPages + (extraFallback ? extraPages : 0);
+  const mapPageLeft = ribbonOnLeft(ownPageIndex, ribbonSide);
   const mapPageMargins = useMemo(() => ribbonPageMargins(themeMargins, mapPageLeft), [themeMargins, mapPageLeft]);
 
-  const columnGaps = useColumnGaps(textPages > 1 ? lastColumnsRef : columnsRef, mapSectionRef);
+  const extraLastColumnsRef = useRef<HTMLDivElement>(null);
+  const extraLastPageRef = useRef<HTMLDivElement>(null);
+  const columnGaps = useColumnGaps(mapOnExtra ? extraLastColumnsRef : textPages > 1 ? lastColumnsRef : columnsRef, mapSectionRef);
   const measuredLegendAlong = useMeasuredLegendAlong(
     mapSectionRef,
-    flowMapBeside ? besideLegendPosition === 'left' || besideLegendPosition === 'right' : legendIsSide,
+    flowMapBeside || extraMapColumn ? besideLegendPosition === 'left' || besideLegendPosition === 'right' : legendIsSide,
   );
 
   const layoutInput = useMemo<LayoutInput>(
@@ -597,7 +756,16 @@ export function MissionPage({
       ...decisionInput,
       // In flow mode the room under the text is known from the plan; otherwise
       // it is measured from the live columns.
-      availableHeight: Math.max(0, (flow ? flow.availableHeight : (measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT)) - inlineCaptionH),
+      availableHeight: Math.max(
+        0,
+        (mapOnExtra
+          ? mapOnExtra === 'column'
+            ? extraRoomColumn
+            : extraRoomBelow
+          : flow
+            ? flow.availableHeight
+            : (measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT)) - inlineCaptionH,
+      ),
       pageMargins: hostMargins,
       mapCaptionClearance: mapCaptionClearance(hasMapCaption, 'inline'),
       columnGapLeft: columnGaps?.left ?? null,
@@ -607,7 +775,7 @@ export function MissionPage({
       measuredLegendAlong,
       overrides: layoutOverrides,
     }),
-    [decisionInput, flow, measuredHeight, hostMargins, columnGaps, measuredLegendAlong, layoutOverrides, inlineCaptionH, hasMapCaption],
+    [decisionInput, flow, mapOnExtra, extraRoomBelow, extraRoomColumn, measuredHeight, hostMargins, columnGaps, measuredLegendAlong, layoutOverrides, inlineCaptionH, hasMapCaption],
   );
   // Map on its own page? (decideMapOwnPage: pure, override-free, so it can't
   // flip with where the map currently renders - see missionLayout.ts and
@@ -628,10 +796,12 @@ export function MissionPage({
     [layoutInput, flow, mapOwnPageMode, hasTiles, manualMapLayout, legendMayGoBottom, hasMapCaption],
   );
   const ownPage = ownPageDecision.ownPage;
-  const mapBeside = flowMapBeside && !ownPage;
+  // Map at the end of the right column: of the last mission text page, or of the last extra page.
+  const mapBesideMission = flowMapBeside && !ownPage && !mapOnExtra;
+  const mapBeside = mapBesideMission || extraMapColumn;
   useEffect(() => {
-    onPagination?.(missionId, { ownPage, textPages });
-  }, [onPagination, missionId, ownPage, textPages]);
+    onPagination?.(missionId, { ownPage, textPages, appendixPages: extraPages });
+  }, [onPagination, missionId, ownPage, textPages, extraPages]);
   // On the map page an automatic legend side may move to the bottom so the map can use the full page width.
   const legendPosition =
     ownPage && ownPageDecision.ownLegendPosition
@@ -676,7 +846,7 @@ export function MissionPage({
     useMissionLayoutEditor({
       missionId,
       // The page the map actually sits on: its own page, else the last text page.
-      pageRef: ownPage ? mapPageRef : textPages > 1 ? lastTextPageRef : pageRef,
+      pageRef: ownPage ? mapPageRef : mapOnExtra ? extraLastPageRef : textPages > 1 ? lastTextPageRef : pageRef,
       layout,
       layoutInput: activeLayoutInput,
       legendPosition,
@@ -692,8 +862,8 @@ export function MissionPage({
   const addMode = useCampaignStore((s) => s.addMode);
   const extraMapIdsKey = extraMaps.map((f) => f.id).join('|');
   const existingPages = useMemo(
-    () => existingDecorationPages({ textPages, ownPage, extraMapIds: extraMapIdsKey ? extraMapIdsKey.split('|') : [] }),
-    [textPages, ownPage, extraMapIdsKey],
+    () => existingDecorationPages({ textPages, ownPage, extraMapIds: extraMapIdsKey ? extraMapIdsKey.split('|') : [], cardsPages: extraPages }),
+    [textPages, ownPage, extraMapIdsKey, extraPages],
   );
   const pageClickFor = usePageDecorationClickFor(missionId);
   // One ref per page so each page's selection handles measure against it.
@@ -832,7 +1002,29 @@ export function MissionPage({
   const firstFlowPage = flow?.plan.pages[0] ?? null;
   // Map section + free blocks sit on the first page unless the text continues
   // on later pages (then on the last one) or the map has a page of its own.
-  const mapOnFirstPage = !ownPage && textPages === 1;
+  const mapOnFirstPage = !ownPage && !mapOnExtra && textPages === 1;
+
+  // Booklet indexes of the sheets after the text pages: [own-page map] [extra pages] [own-page map after them] [extra maps].
+  const extraStartIndex = firstPageIndex + textPages + (ownPage && !extraFallback ? 1 : 0);
+  const extraMapsIndex = firstPageIndex + textPages + (ownPage ? 1 : 0) + extraPages;
+  const mapSheet = (
+    <div className="mission-page-row" data-mission-id={missionId} data-map-page="true">
+      <Page
+        ref={mapPageRef}
+        size={pageSize}
+        className={addMode ? 'stain-add-mode' : undefined}
+        ribbonLeft={mapPageLeft}
+        onClick={pageClickFor(MAP_PAGE_KEY)}
+      >
+        <main>
+          {mapSection}
+        </main>
+        {mapPageExtras}
+        <PageDecorations mission={mission} pageKey={MAP_PAGE_KEY} existingPages={existingPages} pageRef={mapPageRef} />
+        <SideStrip docType={docType} edition={ribbonEdition} left={mapPageLeft} pageIndex={ownPageIndex} />
+      </Page>
+    </div>
+  );
 
   return (
     <>
@@ -867,7 +1059,7 @@ export function MissionPage({
           <main>
             <div className="mission-columns" ref={columnsRef} data-text-flow={flow ? 'true' : undefined}>
               {firstFlowPage ? (
-                renderFlowColumns(firstFlowPage, mapBeside && textPages === 1)
+                renderFlowColumns(firstFlowPage, mapBesideMission && textPages === 1)
               ) : (
                 <>
                   {naturalLeft}
@@ -876,7 +1068,7 @@ export function MissionPage({
               )}
             </div>
 
-            {mapOnFirstPage && !mapBeside && mapSection}
+            {mapOnFirstPage && !mapBesideMission && mapSection}
           </main>
 
           {mapOnFirstPage && mapPageExtras}
@@ -910,11 +1102,11 @@ export function MissionPage({
                   {t('missionPage.continued', { name: mission.name })}
                 </div>
                 <div className="mission-columns" ref={isLast ? lastColumnsRef : undefined}>
-                  {renderFlowColumns(page, isLast && mapBeside)}
+                  {renderFlowColumns(page, isLast && mapBesideMission)}
                 </div>
-                {isLast && !ownPage && !mapBeside && mapSection}
+                {isLast && !ownPage && !mapOnExtra && !mapBesideMission && mapSection}
               </main>
-              {isLast && !ownPage && mapPageExtras}
+              {isLast && !ownPage && !mapOnExtra && mapPageExtras}
               <PageDecorations
                 mission={mission}
                 pageKey={textPageKey(k)}
@@ -926,24 +1118,29 @@ export function MissionPage({
           </div>
         );
       })}
-      {ownPage && (
-        <div className="mission-page-row" data-mission-id={missionId} data-map-page="true">
-          <Page
-            ref={mapPageRef}
-            size={pageSize}
-            className={addMode ? 'stain-add-mode' : undefined}
-            ribbonLeft={mapPageLeft}
-            onClick={pageClickFor(MAP_PAGE_KEY)}
-          >
-            <main>
-              {mapSection}
-            </main>
-            {mapPageExtras}
-            <PageDecorations mission={mission} pageKey={MAP_PAGE_KEY} existingPages={existingPages} pageRef={mapPageRef} />
-            <SideStrip docType={docType} edition={ribbonEdition} left={mapPageLeft} pageIndex={firstPageIndex + textPages} />
-          </Page>
-        </div>
+      {ownPage && !extraFallback && mapSheet}
+      {extraPages > 0 && (
+        <ExtraPages
+          mission={mission}
+          specs={extraSpecs}
+          measure={extraMeasure}
+          plan={extraPlan}
+          measureRef={extraMeasureRef}
+          count={extraPages}
+          pageSize={pageSize}
+          docType={docType}
+          ribbonEdition={ribbonEdition}
+          firstPageIndex={extraStartIndex}
+          ribbonSide={ribbonSide}
+          existingPages={existingPages}
+          lastPageRef={extraLastPageRef}
+          lastColumnsRef={extraLastColumnsRef}
+          mapBelow={mapOnExtra === 'below' ? mapSection : null}
+          mapColumn={mapOnExtra === 'column' ? mapSection : null}
+          mapExtras={mapOnExtra ? mapPageExtras : null}
+        />
       )}
+      {ownPage && extraFallback && mapSheet}
       {extraMaps.map((extra, i) => (
         <ExtraMapPage
           key={extra.id}
@@ -953,8 +1150,8 @@ export function MissionPage({
           docType={docType}
           ribbonEdition={ribbonEdition}
           campaignGame={campaignGame}
-          ribbonLeft={ribbonOnLeft(firstPageIndex + textPages + (ownPage ? 1 : 0) + i, ribbonSide)}
-          pageIndex={firstPageIndex + textPages + (ownPage ? 1 : 0) + i}
+          ribbonLeft={ribbonOnLeft(extraMapsIndex + i, ribbonSide)}
+          pageIndex={extraMapsIndex + i}
           onEditMap={onEditMap}
         />
       ))}

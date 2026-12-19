@@ -13,6 +13,8 @@ import { splitText } from './textFlow';
 export interface TextBlockSpec {
   key: string;
   keepWithNext?: boolean;
+  /** Global column where this block's section must start (see FlowBlock.minColumn in textFlow.ts). */
+  minColumn?: number;
   text?: string;
   render: (text?: string, continued?: boolean) => ReactNode;
 }
@@ -25,6 +27,7 @@ export interface FlowBlockInstance {
   key: string;
   height: number;
   keepWithNext?: boolean;
+  minColumn?: number;
 }
 
 export interface TextMeasure {
@@ -42,6 +45,11 @@ export function FlowBlockView({ spec, text, continued }: { spec: TextBlockSpec; 
       {spec.render(text, continued)}
     </div>
   );
+}
+
+/** Identity of a spec list (keys + column constraints): a measurement is stale when this differs. */
+export function specKeysOf(specs: TextBlockSpec[]): string {
+  return specs.map((s) => `${s.key}${s.minColumn ? `@${s.minColumn}` : ''}`).join('|');
 }
 
 const round = (n: number) => Math.round(n * 100) / 100;
@@ -109,18 +117,26 @@ export function useTextFlow(
               height: round(heights[fragment]),
               // Only the last fragment keeps the spec's own keep-with-next.
               keepWithNext: fragment === texts.length - 1 ? spec.keepWithNext : false,
+              ...(fragment === 0 && spec.minColumn ? { minColumn: spec.minColumn } : {}),
             }),
           );
           return;
         }
       }
-      blocks.push({ specIndex, fragment: 0, key: spec.key, height, keepWithNext: spec.keepWithNext });
+      blocks.push({
+        specIndex,
+        fragment: 0,
+        key: spec.key,
+        height,
+        keepWithNext: spec.keepWithNext,
+        ...(spec.minColumn ? { minColumn: spec.minColumn } : {}),
+      });
     });
 
     const next: TextMeasure = {
       naturalHeight: round(naturalEl.getBoundingClientRect().height),
       blocks,
-      specKeys: currentSpecs.map((s) => s.key).join('|'),
+      specKeys: specKeysOf(currentSpecs),
     };
     const signature = JSON.stringify(next);
     if (signature === lastSignature.current) return;

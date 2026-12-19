@@ -51,6 +51,7 @@ _none_
 - **kvm-17** (Gozer’s Return): override: three-floor mission (Ghostbusters stairs link the floors): floor 1 = the detected 2x2 map, floors 2 (1V 7V) and 3 (9R) are separate printed maps, now cropped by extract-kvm17-floors.py and built as extra boards instead of the fan-made layout with gap rows (skipFanmade). Rotations of floors 2-3 verified by tile-correlate.py (see tokens-vision/kvm-17.json)
 - **dd-04** (A Shopping Experience): override: hand-placed from the printed map (no map picture was extracted for dd-04): start zone, exit, the 5 visible spawn zones and the 2 objectives + 2 crates printed on the mall (the legend says 8 + 8, the rest is not drawn); library coordinates, 128 per tile
 - **classic-a35** (When Santa Came To Town): override: the PDF title block is split around the code (WHEN / CAME TO TOWN)
+- **classic-e11** (Another Christmas In The Trenches): override: sheet credit line is truncated in the raw extraction ("Jean Le"); full name from the mission meta
 - **udo-01** (Too Late for One): adapted from https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/ZombicideMapRequest_20251031094244673350.jpg (v1); 3 tiles, 12 tokens
 - **udo-02** (Seal the Neighbourhood): adapted from https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/ZombicideMapRequest_20260507015513766721.jpg (v1); 9 tiles, 18 tokens
 - **udo-03** (Holding the Block): adapted from https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/ZombicideMapRequest_20250613061712293596.jpg (v1); 8 tiles, 15 tokens

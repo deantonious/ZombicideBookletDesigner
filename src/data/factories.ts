@@ -5,6 +5,7 @@ import {
   type Campaign,
   type CoverPage,
   type Mission,
+  type NumberedCard,
   type Objective,
   type PlacedArtwork,
   type SpecialRule,
@@ -68,6 +69,10 @@ export function createObjective(overrides: Partial<Objective> = {}): Objective {
 
 export function createSpecialRule(overrides: Partial<SpecialRule> = {}): SpecialRule {
   return { id: nanoid(), title: '', description: '', ...overrides };
+}
+
+export function createNumberedCard(overrides: Partial<NumberedCard> = {}): NumberedCard {
+  return { id: nanoid(), story: '', text: '', ...overrides };
 }
 
 export function createBloodStain(overrides: Partial<BloodStain> = {}): BloodStain {

@@ -31,7 +31,7 @@ Helpers in `src/data/extraMaps.ts`: `missionExtraMaps`, `mapById(mission, mapId?
 `kind`; for a future "duplicate mission"), `missionPageCount`, and `layoutTarget(mission, mapId?)` -> `{ layout,
 legendPosition }` (the mission's for the main map, the extra map's for an extra; unknown id -> empty defaults, read-only
 view). Layout is per map: `Mission.layout`/`legendPosition` belong to the main map, each `ExtraMap` has its own
-`layout`/`legendPosition` (legend side/size/free position, map scale/offset/position). `mapOwnPage` is main-map-only (extra maps always get their own page). Diagram overrides
+`layout`/`legendPosition` (legend side/size/free position, map scale/offset/position). The map slot (`arrangement.map`, formerly `mapOwnPage`) is main-map-only (extra maps always get their own page). Diagram overrides
 (`diagramPlacement`/`diagramPosition`) live in the extra's own `layout`. Both fields are optional, no
 `schemaVersion` bump (`data-model.md`).
 
@@ -152,4 +152,4 @@ Update: the extra map page header is now just the map label (no mission name); t
 `OWN_PAGE_HEADER_HEIGHT` (28px) since an extra map always has a caption. The main map's own page shows `mapLabel || "Map 1"` as
 caption when extra maps exist, otherwise no header. Ribbon side per sheet: `ExtraMapPage` takes `ribbonLeft`.
 
-Ribbon index of an extra map page: `firstPageIndex + textPages + (ownPage ? 1 : 0) + i` (continuation text pages count, see `print.md`); ribbon side from `Campaign.ribbonSide`.
+Ribbon index of an extra map page: `firstPageIndex + textPages + (ownPage ? 1 : 0) + extraPageCount + i` (continuation text pages and the mission's extra page(s) come BEFORE the extra maps, see `print.md` "Sheet order"); ribbon side from `Campaign.ribbonSide`.

@@ -14,7 +14,7 @@ export const MISSION_DESIGNERS: Record<string, string[]> = {
     "KristovM"
   ],
   "dd": [
-    "KristovM"
+    "Doug Dinneen"
   ],
   "udo": [],
   "classic": [
@@ -45,7 +45,8 @@ export const MISSION_DESIGNERS: Record<string, string[]> = {
     "James Cachia-Garrett",
     "Jason Mac Dougall",
     "Jason Wilkins",
-    "Jean-Philippe Guillemain & Jean Le",
+    "Jean Le Bail",
+    "Jean-Philippe Guillemain",
     "Jeffrey Alley",
     "Jerry Biolchini",
     "John Holt",

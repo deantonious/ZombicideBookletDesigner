@@ -1,4 +1,4 @@
-import type { Campaign, Mission } from './types';
+import type { Campaign, Mission, NumberedCard } from './types';
 
 const FFFD = '\uFFFD';
 const isLetter = (c: string | undefined): boolean => !!c && /\p{L}/u.test(c);
@@ -56,8 +56,21 @@ function repairMission(m: Mission): Mission {
     const d = fix(r.description);
     return title === r.title && d === r.description ? r : { ...r, title, description: d };
   });
+  const fixCards = (list: NumberedCard[] | undefined): NumberedCard[] | undefined =>
+    Array.isArray(list)
+      ? list.map((c) => {
+          const story = fix(c.story);
+          const text = fix(c.text);
+          return story === c.story && text === c.text ? c : { ...c, story, text };
+        })
+      : list;
+  const objectiveCards = fixCards(m.objectiveCards);
+  const notes = fixCards(m.notes);
   if (!changed) return m;
-  return { ...m, name, description, objectives, specialRules };
+  const out: Mission = { ...m, name, description, objectives, specialRules };
+  if (objectiveCards) out.objectiveCards = objectiveCards;
+  if (notes) out.notes = notes;
+  return out;
 }
 
 /** Applies repairReplacementChars to all mission text. Returns the same object if nothing changed. */

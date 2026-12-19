@@ -25,6 +25,12 @@ export interface FlowBlock {
   height: number;
   /** A heading that must not be the last thing in a column (it moves with the block after it). */
   keepWithNext?: boolean;
+  /**
+   * Global column index (0 = left column of page 0, 1 = its right column, 2 = left of page 1...) where this block's
+   * SECTION must start: a block reached while the plan is still in an earlier column jumps to that column, leaving the
+   * rest of the earlier one empty. Never moves a block earlier; overflow keeps flowing on. Set on a section's first block.
+   */
+  minColumn?: number;
 }
 
 export interface FlowPage {
@@ -65,6 +71,11 @@ export function planFlow(
   let used = 0;
   for (let i = 0; i < blocks.length; i++) {
     const h = blocks[i].height;
+    // A section that must start in a later column (Mission layout) jumps there, leaving the rest of this one empty.
+    while (cols.length - 1 < (blocks[i].minColumn ?? 0)) {
+      cols.push([]);
+      used = 0;
+    }
     const colIndex = cols.length - 1;
     const cap = capacityOf(Math.floor(colIndex / 2));
     let cur = cols[colIndex];
@@ -92,6 +103,8 @@ export function planFlow(
     let bestMax = Math.max(last.leftHeight, last.rightHeight);
     for (let s = items.length; s >= 0; s--) {
       if (s > 0 && s < items.length && blocks[items[s - 1]].keepWithNext) continue;
+      // The first page's left column cannot take a block whose section must start in the right column.
+      if (k === 0 && items.slice(0, s).some((i) => (blocks[i].minColumn ?? 0) > 0)) continue;
       const l = sumOf(blocks, items.slice(0, s));
       const r = sumOf(blocks, items.slice(s));
       if (l > cap + EPS || r > cap + EPS) continue;
@@ -116,6 +129,15 @@ export function planAvailableHeight(
   const k = plan.pages.length - 1;
   const last = plan.pages[k];
   return Math.max(0, pageContentHeight - (k > 0 ? contHeaderHeight : 0) - last.columnsHeight);
+}
+
+/**
+ * Free height under the last page's columns when EVERY page has a `headerHeight` caption row (the extra page,
+ * `.cards-page-header`). `planAvailableHeight` is the mission page's variant (header on continuation pages only).
+ */
+export function planAvailableHeightWithHeader(plan: FlowPlan, pageContentHeight: number, headerHeight: number): number {
+  const last = plan.pages[plan.pages.length - 1];
+  return Math.max(0, pageContentHeight - headerHeight - (last ? last.columnsHeight : COLUMN_PADDING));
 }
 
 /**

@@ -28,11 +28,12 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   // text takes (more than one when the text flows onto continuation pages) -
   // needed to number every printed sheet in order for the alternating ribbon
   // (ribbonSide.ts).
-  const [paginationByMission, setPaginationByMission] = useState<Record<string, { ownPage: boolean; textPages: number }>>({});
-  const handlePagination = useCallback((missionId: string, pagination: { ownPage: boolean; textPages: number }) => {
+  const [paginationByMission, setPaginationByMission] = useState<Record<string, { ownPage: boolean; textPages: number; appendixPages: number }>>({});
+  const handlePagination = useCallback((missionId: string, pagination: { ownPage: boolean; textPages: number; appendixPages: number }) => {
     usePaginationStore.getState().setOwnPage(missionId, pagination.ownPage);
     setPaginationByMission((prev) =>
-      prev[missionId]?.ownPage === pagination.ownPage && prev[missionId]?.textPages === pagination.textPages
+      prev[missionId]?.ownPage === pagination.ownPage && prev[missionId]?.textPages === pagination.textPages &&
+      prev[missionId]?.appendixPages === pagination.appendixPages
         ? prev
         : { ...prev, [missionId]: pagination },
     );
@@ -40,11 +41,13 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   const firstPageIndexes = useMemo(() => {
     const ownPage: Record<string, boolean> = {};
     const textPages: Record<string, number> = {};
+    const appendixPages: Record<string, number> = {};
     for (const [id, p] of Object.entries(paginationByMission)) {
       ownPage[id] = p.ownPage;
       textPages[id] = p.textPages;
+      appendixPages[id] = p.appendixPages;
     }
-    return missionFirstPageIndexes({ missions: campaign.missions, coverPage: campaign.coverPage }, ownPage, textPages);
+    return missionFirstPageIndexes({ missions: campaign.missions, coverPage: campaign.coverPage }, ownPage, textPages, appendixPages);
   }, [campaign.missions, campaign.coverPage, paginationByMission]);
 
   useEffect(() => {

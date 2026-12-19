@@ -35,6 +35,7 @@ export function ObjectivesEditor({ missionId }: { missionId: string }) {
   return (
     <RepeatableListEditor
       title={t('objectives.title')}
+      collapseId="objectives"
       addLabel={t('objectives.addLabel')}
       items={mission.objectives}
       getId={(o) => o.id}

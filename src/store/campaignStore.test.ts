@@ -98,6 +98,35 @@ describe('campaignStore', () => {
     expect(updated.specialRules[0]).toMatchObject({ title: 'Firebomb', description: 'Burn it down.' });
   });
 
+  it('adds, updates, reorders and removes numbered cards and notes', () => {
+    const s = () => useCampaignStore.getState();
+    const missionId = s().addMission();
+    const get = () => s().campaign.missions.find((m) => m.id === missionId)!;
+    expect('objectiveCards' in get()).toBe(false);
+    expect('notes' in get()).toBe(false);
+    s().addNumberedCard(missionId, 'objectiveCards');
+    s().addNumberedCard(missionId, 'objectiveCards');
+    s().addNumberedCard(missionId, 'objectiveCards');
+    s().addNumberedCard(missionId, 'notes');
+    const [a, b, c] = get().objectiveCards!;
+    s().updateNumberedCard(missionId, 'objectiveCards', a.id, { story: 'A', text: 'a' });
+    s().updateNumberedCard(missionId, 'objectiveCards', b.id, { story: 'B' });
+    s().updateNumberedCard(missionId, 'objectiveCards', c.id, { story: 'C' });
+    expect(get().objectiveCards![0]).toMatchObject({ story: 'A', text: 'a' });
+    expect(get().notes).toHaveLength(1);
+    s().reorderNumberedCard(missionId, 'objectiveCards', 2, 0);
+    expect(get().objectiveCards!.map((x) => x.story)).toEqual(['C', 'A', 'B']);
+    s().reorderNumberedCard(missionId, 'objectiveCards', 0, 99);
+    s().reorderNumberedCard(missionId, 'objectiveCards', 1, 1);
+    expect(get().objectiveCards!.map((x) => x.story)).toEqual(['C', 'A', 'B']);
+    s().removeNumberedCard(missionId, 'objectiveCards', a.id);
+    expect(get().objectiveCards!.map((x) => x.story)).toEqual(['C', 'B']);
+    s().removeNumberedCard(missionId, 'notes', get().notes![0].id);
+    expect('notes' in get()).toBe(false);
+    s().removeNumberedCard(missionId, 'notes', 'nope');
+    expect('notes' in get()).toBe(false);
+  });
+
   it('reorders objectives, and is a silent no-op out of range', () => {
     const { addMission, addObjective, updateObjective, reorderObjective } = useCampaignStore.getState();
     const missionId = addMission();
@@ -143,20 +172,30 @@ describe('campaignStore', () => {
     expect(mission.objectivesOrdered).toBe(false);
   });
 
-  it('round-trips rulesLayout through updateMissionMeta and keeps it out of layout', () => {
-    const { addMission, updateMissionMeta, resetMissionLayout } = useCampaignStore.getState();
+  it('setMissionArrangement writes the arrangement and deletes the legacy placement fields', () => {
+    const { addMission, updateMissionLayout, setMissionArrangement, resetMissionLayout } = useCampaignStore.getState();
     const missionId = addMission();
     const get = () => useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+    useCampaignStore.setState((s) => {
+      const m = s.campaign.missions.find((x) => x.id === missionId)!;
+      m.rulesLayout = 'followObjectivesMapBeside';
+      m.cardsLayout = 'afterMap';
+    });
+    updateMissionLayout(missionId, { mapOwnPage: 'on', mapScale: 0.5 } as never);
+    setMissionArrangement(missionId, {
+      mission: { left: ['objectives'], right: ['rules'] },
+      extra: { left: ['cards'], right: ['notes'] },
+      map: 'extraBelow',
+    });
+    expect(get().arrangement?.map).toBe('extraBelow');
+    expect(get().arrangement?.extra.right).toEqual(['notes']);
     expect(get().rulesLayout).toBeUndefined();
-
-    updateMissionMeta(missionId, { rulesLayout: 'followObjectivesMapBeside' });
-    expect(get().rulesLayout).toBe('followObjectivesMapBeside');
-    expect(get().layout ?? {}).toEqual({});
+    expect(get().cardsLayout).toBeUndefined();
+    expect(get().layout?.mapOwnPage).toBeUndefined();
+    // Other hand-tuned layout keys are kept; the arrangement survives a layout reset.
+    expect(get().layout?.mapScale).toBe(0.5);
     resetMissionLayout(missionId);
-    expect(get().rulesLayout).toBe('followObjectivesMapBeside');
-
-    updateMissionMeta(missionId, { rulesLayout: undefined });
-    expect(get().rulesLayout).toBeUndefined();
+    expect(get().arrangement?.map).toBe('extraBelow');
   });
 
   it('places and moves tiles on the grid, and clears the map', () => {

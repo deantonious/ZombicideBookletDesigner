@@ -70,6 +70,8 @@ helper for the print flow below.
 
 - **Extra maps print as one more `.mission-page-row` each** (`ExtraMapPage`, after the mission's text page and optional own-page map), with the same side strip; all are ordinary `.page`s, so `break-after: page` needs no change (verified with `page.pdf()`: text page + 1 extra map = 2 sheets). See `extra-maps.md`.
 
+- **The extra page** (`ExtraPages.tsx`, `Mission.arrangement.extra`, see "Mission layout" in `objectives-and-rules.md`) prints only when it has a section with content or the map: one `.mission-page-row` per page (`data-cards-page`, ordinary `.page`s, no special print CSS). `MissionPage` owns its measurement (`useTextFlow` on a hidden `.flow-measure` copy inside the first extra page, capacity = page content height - `EXTRA_HEADER_HEIGHT` (38: the `.cards-page-header` row with the "NAME (continued)" title in the mission `h1` font, 80px from the page edge like the first page; one line, ellipsis) - `COLUMN_PADDING` - 1 on EVERY page) and a literal `planFlow` (no balancing): `extra.left` sections start in the left column, `extra.right` sections at the top of the right column (`minColumn`, below), overflow continues in the next column / page. A heading that starts a column has no top margin (`.cards-page .column > .flow-block:first-child h2`). **Map on the extra page** (`extraBelow` / `extraColumn`): the mission pages have no map (the flow plan is built with `hasMap: false`); the map section, free blocks, drop zones and the layout editor's `pageRef` live on the LAST extra page, under its columns (room = `planAvailableHeightWithHeader`) or at the end of its right column (room = column capacity - last page's `rightHeight`, `besideColumnInput` budget). If the solver scale there is below `EXTRA_MAP_MIN_SCALE` (0.35) the map falls back to an own page AFTER the extra pages. **Sheet order** of a mission: mission text page(s) -> own map page ('ownPage' or auto decided) -> extra page(s) -> [own map page when it fell back] -> `Mission.extraMaps` pages. `MissionPage` reports `{ ownPage, textPages, appendixPages }` (appendixPages = extra page count); the counts are order-independent so `ribbonSide.ts` (`missionSheetCount`, `missionFirstPageIndexes`, `bookletPageNumbers`) only sums them, but the per-sheet ribbon side / page index math in `MissionPage` follows the order above. Decorations use page keys `cards-<k>` (`blood-stains.md`; the key kept its name from the old "cards after the map" pages so existing decorations stay put).
+
 - **Ribbon on the left / alternating** (`.page.ribbon-left`, `.side-strip-left` in `print.css`) is plain per-page CSS, so each printed sheet
   stays independent; checked with `emulateMedia({ media: 'print' })`. See `side-strip-ribbon.md`.
 
@@ -109,15 +111,15 @@ text at an acceptable scale; else the balanced last page if it fits then; else t
 The room under the text comes from the plan (`planAvailableHeight`), not from the live-DOM hook (that one still serves the
 classic layout). The map section, free blocks and layout-editor overlay go on the LAST text page (`lastTextPageRef` is the
 editor's `pageRef`; `lastColumnsRef` feeds `useColumnGaps`); blood stains/artwork stay on page 1.
-`mapOwnPage: 'on'` = own page; `'off'` = map under the text with the balanced last page (may not fit; the user asked for it);
-no tiles = balanced, never an own page.
+Map slot `ownPage` (formerly `mapOwnPage: 'on'`) = own page; `missionBelow` (`'off'`) = map under the text with the balanced last page (may not fit; the user asked for it);
+no tiles = balanced, never an own page. (The slot comes from `resolveArrangement(mission).map`, see `objectives-and-rules.md` "Mission layout".)
 
 **Manual overrides (fallback).** In 'auto' a mission with hand-tuned map/legend/diagram layout (`hasManualMapLayout`)
 that needs the flow gets its map on its OWN page (those page-relative offsets cannot be validated against reflowed text; the
 own-page sheet applies them as authored, like 'on'). The layout editor binds to whichever page holds the map. Free-placed
 blocks may still overlap text on the host page, as before.
 
-**Pagination.** `MissionPage` reports `{ ownPage, textPages }` (`onPagination`) so `BookletPreview`/`ribbonSide.ts`
+**Pagination.** `MissionPage` reports `{ ownPage, textPages, appendixPages }` (`onPagination`) so `BookletPreview`/`ribbonSide.ts`
 (`missionSheetCount`, `missionFirstPageIndexes`) count continuation pages for the ribbon parity.
 
 **Limits.** Measurement happens after the first commit, so a mission renders in classic layout for one pre-paint pass before
@@ -125,17 +127,26 @@ switching to flow (a layout effect: no visible flash). Fragments of a split bloc
 copy doubles the text DOM per mission page. Browser-verified (preview and `page.pdf()` under print media): 2-, 3- and 4-sheet
 missions, a 700-word rule split over a column and a page, alternate ribbon across continuation pages.
 
-### Rules follow the objectives (`Mission.rulesLayout`)
+### Sections per column (`minColumn`) and the map at the end of the right column (`missionColumn`)
 
-`followObjectivesMapBeside` forces the flow on even when the classic layout fits (`flowNeeded = besideMode || overflow`);
-`'nextColumn'` (and any other value, e.g. a legacy `followObjectives`) goes through `chooseFlowPlan` exactly as before. `chooseFollowPlan` (same file)
-is the beside-mode counterpart and does not change `chooseFlowPlan`; `ChosenFlow.mapBeside` says the map is in the last text page's right column.
+**`minColumn`.** The flow blocks are built from the arrangement: title/description/materials, then the sections of `mission.left` (start anywhere), then those of
+`mission.right`, whose FIRST block carries `minColumn: 1` (`TextBlockSpec.minColumn` -> `FlowBlock.minColumn`, global column index: 0 = left of page 0, 1 = its right
+column). `planFlow` jumps to that column when it reaches such a block while still in an earlier one (leaving the rest of the earlier column empty); overflow keeps
+flowing into the next column / page, pushing later sections down - a section never starts EARLIER than its column and nothing is cut. A column already past it
+(text overflowed from the left) just continues. `balanceLast` never moves a `minColumn` block into page 0's left column. The extra page uses the same rule
+(`extra.right` -> `minColumn 1`). `specKeysOf(specs)` includes `@minColumn`, so a stale measurement is detected.
+
+**Forced flow.** The measured flow also runs when the classic layout fits if the map slot is `missionColumn` or the arrangement is ONE STREAM (two or more
+sections with content in `mission.left`, none in `mission.right`): the text then continues in the right column instead of leaving it empty. Otherwise
+(`flowNeeded`) it runs only when the classic height overflows the page. NOTE: with the section-per-column rule, a classic mission that overflows now starts its rules
+in the right column instead of under the objectives (the pre-arranger flow filled left-first).
+
+`missionColumn` (the old "rules follow the objectives, map beside") goes through `chooseFollowPlan` (same file), the beside-mode counterpart and does not change `chooseFlowPlan`; `ChosenFlow.mapBeside` says the map is in the last text page's right column. `MissionPage` always passes mode 'off' for it (the user placed the map explicitly: never an own page).
 
 - **Plan**: always the literal `planFlow` fill, map in the right column, room `planBesideHeight` = `capacityOf(k) - last.rightHeight` (inside the
   column's content box, so column padding is already out).
 - **Map decision** (first match wins): `'on'` = own page; no tiles or `'off'` = beside, no own page; hand-tuned layout = beside
-  if it is one page, else own page; auto = beside unless `mapWantsOwnPage(room)` (same 0.75 / 1.25 thresholds), then own page. `mapBeside` is never true with an own page. For beside, `mapWantsOwnPage` calls `decideMapOwnPage` with the column budget as its
-  `singleOverride` (own-page solve keeps the full width), so a 4+ tile wide map usually goes to its own page in auto; "Same page" keeps it beside.
+  if it is one page, else own page; auto = beside unless `mapWantsOwnPage(room)`, then own page. `MissionPage` passes `'off'` for the `missionColumn` slot (explicit placement), so only the first two branches run there today; the others stay for other callers/tests. `mapBeside` is never true with an own page.
 - **Rendering**: `MissionPage` renders `mapSection` (class `mission-map-section beside`) at the end of the right column via `renderFlowColumns(page, withMap)`
   and skips the under-text sites; `mapPageExtras` (free blocks, drop zones) stay page-level on the same page. `activeLayoutInput` applies
   `besideColumnInput` (see `legend-sizing.md`); `layoutInput` stays full width for the own-page path. `.mission-map-section.beside` has no side padding

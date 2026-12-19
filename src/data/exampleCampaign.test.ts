@@ -6,6 +6,7 @@ import { rotatedRoadEdges } from './tileMetadata';
 import { missionMaps } from './extraMaps';
 import { TEXT_SYMBOLS } from '../components/booklet/richText';
 import { extraPageKey } from './decorationPages';
+import { resolveArrangement } from './missionArrangement';
 import type { PlacedTile } from './types';
 
 /**
@@ -129,7 +130,29 @@ describe('example campaign', () => {
     }
   });
 
+  it('ends with a showcase of objective cards and notes printed on an extra page', () => {
+    const missions = createExampleCampaign().missions;
+    const last = missions[missions.length - 1];
+    expect(last.cardsLayout).toBeUndefined();
+    expect(last.arrangement?.extra).toEqual({ left: ['cards'], right: ['notes'] });
+    expect((last.objectiveCards ?? []).length).toBeGreaterThanOrEqual(4);
+    expect((last.notes ?? []).length).toBeGreaterThanOrEqual(2);
+    // Each card has a map token of the same number, and ids were regenerated.
+    const tokenNames = new Set(last.map.tokens.map((t) => t.tokenName));
+    (last.objectiveCards ?? []).forEach((c, i) => {
+      expect(c.id.length).toBeGreaterThan(0);
+      expect(tokenNames.has(`ObjectiveCard${i + 1}`)).toBe(true);
+    });
+    const original = (exampleJson as unknown as { missions: { objectiveCards?: { id: string }[] }[] }).missions.at(-1)!;
+    expect(original.objectiveCards!.map((c) => c.id)).not.toContain(last.objectiveCards![0].id);
+  });
+
   it('keeps mission 2 laid out with the map beside the objectives', () => {
-    expect(createExampleCampaign().missions[1].rulesLayout).toBe('followObjectivesMapBeside');
+    const m2 = createExampleCampaign().missions[1];
+    // The example is a plain app export: M2 may still carry the legacy rulesLayout, so check the RESOLVED arrangement.
+    const arrangement = resolveArrangement(m2);
+    expect(arrangement.map).toBe('missionColumn');
+    expect(arrangement.mission.right).toEqual([]);
+    expect(arrangement.mission.left.slice(0, 2)).toEqual(['objectives', 'rules']);
   });
 });

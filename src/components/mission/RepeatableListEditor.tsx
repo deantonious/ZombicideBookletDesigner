@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
+import { MODAL_STORAGE_KEY, usePersistedCollapse } from '../layout/usePersistedCollapse';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 interface RepeatableListEditorProps<T> {
@@ -21,6 +22,11 @@ interface RepeatableListEditorProps<T> {
   // ObjectivesEditor does today (see docs/architecture/objectives-and-rules.md
   // for why SpecialRulesEditor doesn't).
   onReorder?: (fromIndex: number, toIndex: number) => void;
+  // Edit Mission window: the section is a hide/show row whose open state
+  // persists in localStorage under this id (default open unless
+  // defaultCollapsed). The header shows the item count.
+  collapseId?: string;
+  defaultCollapsed?: boolean;
 }
 
 export function RepeatableListEditor<T>({
@@ -35,6 +41,8 @@ export function RepeatableListEditor<T>({
   emptyHint,
   titleControls,
   onReorder,
+  collapseId,
+  defaultCollapsed = false,
 }: RepeatableListEditorProps<T>) {
   const { t } = useTranslation();
   // Which row is being dragged / currently hovered as a drop target - local
@@ -43,12 +51,27 @@ export function RepeatableListEditor<T>({
   const [dragIndex, setDragIndex] = useState<number | null>(null);
   const [overIndex, setOverIndex] = useState<number | null>(null);
 
+  const [collapsed, toggle] = usePersistedCollapse(collapseId ?? title, defaultCollapsed, MODAL_STORAGE_KEY);
+  const bodyId = useId();
+
   return (
-    <div>
+    <div className={collapsed ? 'mission-section is-collapsed' : 'mission-section'}>
       <div className="section-title-row">
-        <span className="section-title">{title}</span>
+        <button
+          type="button"
+          className="collapsible-toggle"
+          aria-expanded={!collapsed}
+          aria-controls={bodyId}
+          onClick={toggle}
+        >
+          <span className="collapsible-chevron" aria-hidden="true">
+            ▾
+          </span>
+          <span className="section-title">{`${title} (${items.length})`}</span>
+        </button>
         {titleControls}
       </div>
+      <div id={bodyId} hidden={collapsed}>
 
       {items.length === 0 && emptyHint && <p className="empty-hint">{emptyHint}</p>}
 
@@ -125,6 +148,7 @@ export function RepeatableListEditor<T>({
         <button type="button" className="btn" onClick={onAdd}>
           {addLabel}
         </button>
+      </div>
       </div>
     </div>
   );

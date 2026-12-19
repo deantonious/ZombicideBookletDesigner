@@ -76,6 +76,13 @@ describe('missionFirstPageIndexes', () => {
     expect(idx[c.id]).toBe(8); // b: 2 text pages + 2 extra maps
     expect(missionSheetCount(b, false, 3)).toBe(5);
   });
+  it('counts trailing cards/notes pages', () => {
+    const idx = missionFirstPageIndexes({ missions: [a, b, c] }, { [a.id]: true }, { [a.id]: 2 }, { [a.id]: 2, [b.id]: 1 });
+    expect(idx[b.id]).toBe(5); // a: 2 text + map page + 2 cards pages
+    expect(idx[c.id]).toBe(9); // b: 1 text + 2 extras + 1 cards page
+    expect(missionSheetCount(b, false, 1, 2)).toBe(5);
+    expect(missionSheetCount(b, false, 1, -1)).toBe(3);
+  });
   it('shifts everything by one when the cover is enabled', () => {
     const idx = missionFirstPageIndexes({ missions: [a, c], coverPage: { enabled: true } }, {});
     expect(idx[a.id]).toBe(1);
@@ -94,6 +101,13 @@ describe('bookletPageNumbers', () => {
     expect(n[b.id]).toEqual([5, 6, 7]); // 2 text + extra map
     expect(n[c.id]).toEqual([8]);
     expect(Object.values(n).flat()).toEqual([2, 3, 4, 5, 6, 7, 8]);
+  });
+  it('numbers trailing cards pages after the map pages', () => {
+    const a = createMission();
+    const b = createMission();
+    const n = bookletPageNumbers({ missions: [a, b] }, { [a.id]: true }, {}, { [a.id]: 2 });
+    expect(n[a.id]).toEqual([1, 2, 3, 4]); // text, map, 2 cards pages
+    expect(n[b.id]).toEqual([5]);
   });
   it('starts at 1 without a cover', () => {
     const a = createMission();

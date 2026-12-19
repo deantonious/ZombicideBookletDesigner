@@ -36,9 +36,11 @@ in `exampleCampaign.test.ts` do, but only over whole-cell example data).
 and is optional - always read as `map.sectors ?? []`, no schema bump, old
 imports without it still load. See `sectors.md`.
 
-`Mission.layout.mapOwnPage?` (`'auto'|'on'|'off'`) was added later - read as `layout.mapOwnPage ?? 'auto'`, no schema bump. See `legend-sizing.md`.
+`Mission.layout.mapOwnPage?` (`'auto'|'on'|'off'`) is LEGACY (superseded by `arrangement.map`, see below); `hasManualMapLayout` ignores it. See `legend-sizing.md`.
 
-`Mission.rulesLayout?` (`'nextColumn'|'followObjectivesMapBeside'`) was added later - read as `rulesLayout ?? 'nextColumn'` (an unknown string, or the removed legacy `followObjectives`, behaves the same), stored as an absent key for the default, no schema bump. Deliberately NOT in `Mission.layout` (`hasManualMapLayout` treats any key there as hand-tuned, and Reset clears it). See `objectives-and-rules.md` and `print.md`.
+`Mission.objectiveCards?: NumberedCard[]` and `Mission.notes?: NumberedCard[]` (`{ id, story, text }`; the number is the list position, never stored) were added later - read as `?? []`, the key is absent when the list is empty (`removeNumberedCard` deletes it), no schema bump, `repairCampaignText` covers story/text. See `objectives-and-rules.md` "Objective cards and notes".
+
+`Mission.arrangement?: MissionArrangement` (`{ mission: {left,right}, extra: {left,right}, map }`, section ids `'objectives'|'rules'|'cards'|'notes'`, map slot `'auto'|'missionBelow'|'missionColumn'|'ownPage'|'extraBelow'|'extraColumn'`) was added later - always read via `resolveArrangement(mission)` (`src/data/missionArrangement.ts`), no schema bump. It supersedes `Mission.rulesLayout?`, `Mission.cardsLayout?` and `layout.mapOwnPage`: those are only READ by `resolveArrangement` when `arrangement` is absent (so older saves render the same), and `setMissionArrangement` deletes them when writing. See `objectives-and-rules.md` "Mission layout (arrangement)".
 
 `Mission.extraMaps?: ExtraMap[]` (further maps, each `{ id, label, map: MapState }`) and `Mission.mapLabel?` (the main map's caption) plus the optional caption-visibility flags `Mission.mapLabelVisible?` / `ExtraMap.labelVisible?` (undefined = auto, true = show, false = hide; `mapCaptionVisible()`) were added later - read via `missionExtraMaps(mission)` (`src/data/extraMaps.ts`), no schema bump, absent in single-map missions and old imports. Old saves may carry a legacy `kind` on extra maps; it is ignored. See `extra-maps.md`.
 

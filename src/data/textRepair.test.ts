@@ -43,4 +43,18 @@ describe('repairCampaignText', () => {
     expect(r.missions[0].description).toBe('it’s');
     expect(c.missions[0].description).toBe(`it${F}s`);
   });
+  it('repairs objective card and note text, keeping identity when clean', () => {
+    const withCards = (story: string, text: string) =>
+      ({
+        ...mission('ok'),
+        objectiveCards: [{ id: 'c', story, text }],
+        notes: [{ id: 'n', story, text }],
+      }) as unknown as Campaign['missions'][number];
+    const clean = { missions: [withCards('s', 't')] } as unknown as Campaign;
+    expect(repairCampaignText(clean)).toBe(clean);
+    const dirty = { missions: [withCards(`it${F}s`, `don${F}t`)] } as unknown as Campaign;
+    const r = repairCampaignText(dirty).missions[0];
+    expect(r.objectiveCards![0]).toMatchObject({ id: 'c', story: 'it’s', text: 'don’t' });
+    expect(r.notes![0]).toMatchObject({ id: 'n', story: 'it’s', text: 'don’t' });
+  });
 });

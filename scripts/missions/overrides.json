@@ -355,5 +355,6 @@
   "classic-a35": { "title": "When Santa Came To Town", "why": "the PDF title block is split around the code (WHEN / CAME TO TOWN)" },
   "classic-a49": { "title": "The Taxi Driver (A Taxi Saga - Part 1)" },
   "classic-a50": { "title": "A Little Help From My Friends (A Taxi Saga - Part 2)" },
-  "classic-a51": { "title": "Not Just A Scratch (A Taxi Saga - Part 3)" }
+  "classic-a51": { "title": "Not Just A Scratch (A Taxi Saga - Part 3)" },
+  "classic-e11": { "author": "Jean-Philippe Guillemain & Jean Le Bail", "why": "sheet credit line is truncated in the raw extraction (\"Jean Le\"); full name from the mission meta" }
 }

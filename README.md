@@ -53,7 +53,9 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 
 ### Mission text
 - Name, difficulty, survivors, duration and description.
-- **Objectives** (Ordered or Unordered, drag to reorder) and **special rules** (start them in the next column, or after the objectives with the map beside the text).
+- **Objectives** (Ordered or Unordered, drag to reorder) and **special rules**.
+- Optional numbered **Objective Cards** (a handwritten story line plus an effect, printed with the matching Objective Card token) and **Notes** ("Note #1 - ..."), both drag-to-reorder.
+- **Mission layout**: drag Objectives, Special Rules, Objective Cards, Notes and the map onto small page thumbnails (mission page, map page, extra page, two columns each) or pick a preset; the booklet follows it, and text that does not fit continues in the next column.
 - **Inline symbols**: dice faces and game icons typed as `[d3]` or `[noise]` and shown as small pictures. A symbol bar pops up while you type ([reference](#-inline-symbols-reference)).
 
 ### Decoration
@@ -110,7 +112,7 @@ Open the address Vite prints (usually http://localhost:5173). To host your own c
 1. **Start a campaign.** Click **Load Example** to see a finished booklet, or set the title, game edition and page size in the sidebar. Optionally enable the cover page.
 2. **Add a mission.** Click **Add Mission**, then fill in the name, difficulty, survivors and duration. Alternatively use the **Mission Library** to add an existing mission, or the **Campaign Generator** to build a whole campaign (it replaces the current one, so export first).
 3. **Build the map.** Click the mission's map in the preview (or its map button) to open the map editor. Pick a game line, drag tiles onto the canvas, then add tokens and sectors. Use the tabs for extra maps.
-4. **Write the text.** Add objectives and special rules. Type symbols such as `[d6]` or `[spawn]`, or use the symbol bar.
+4. **Write the text.** Add objectives and special rules (and optionally objective cards and notes). Type symbols such as `[d6]` or `[spawn]`, or use the symbol bar.
 5. **Decorate.** Use the Artwork and Blood Stains sections in the sidebar, then drag the map, legend and diagram into place on the page.
 6. **Print.** Click **Print** and pick "Save as PDF" in your browser's print dialog. Use **Export** to back up your campaign as a JSON file.
 
@@ -137,7 +139,7 @@ Every mission in the Mission Library and the Campaign Generator was designed by 
 | Official weekly missions | 50 | Published by CMON / Guillotine Games (Zombicide 2nd edition). Missions without a named designer are credited to the publisher. |
 | KristovM fan missions | 19 | Fan missions by KristovM, shared with the community. |
 | KristovM Gaming Nights | 9 | Gaming-night mission arcs by KristovM. |
-| KristovM DD missions | 4 | Fan missions by KristovM. |
+| Doug Dinneen DD missions | 4 | Fan missions by Doug Dinneen (@dumbdiety). |
 | [Udo's Hall of Fame (adapted)](https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/) | 8 | Maps and ideas from Udo's 3D World Zombicide Mission Generator Hall of Fame; the text was rewritten for this tool. |
 | Classic fan missions (1st edition) | 152 | Collected on [Board Game Compendium](https://boardgamecompendium.com/). Rights belong to their designers (and to Guillotine Games / Edge Entertainment for their published missions). |
 

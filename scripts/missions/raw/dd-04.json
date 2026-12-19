@@ -12,7 +12,7 @@
     "Zombicide 2nd Edi’on",
     "Toxic City Mall"
   ],
-  "intro": "Time to leave! This place is overrun with Zombies, so the group has decided to move on.\nFirst though, we need to find some food and supplies for our trip. Guess we’re going to the Mall…",
+  "intro": "Time to leave! This place is overrun with Zombies, so the group has decided to move on. First though, we need to find some food and supplies for our trip. Guess we’re going to the Mall…",
   "objectives": [
     "Find supplies. Collect all Objec’ve tokens.",
     "Stock Up! Each Survivor must have a food (Rice, Canned Goods, Water) or supply (Flashlight, Ammo) in their backpack.",
@@ -30,11 +30,11 @@
     },
     {
       "title": "Sweet loot",
-      "description": "Each Pimpweapon Crate gives a random\nPimpweapon, among those s’ll available, to the Survivor who takes it. They can then reorganize their inventory for free."
+      "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those s’ll available, to the Survivor who takes it. They can then reorganize their inventory for free."
     },
     {
       "title": "Luxury Apartments",
-      "description": "The doors separa’ng the interior rooms isolate them from each other. Each area is considered a\nseparate building for Zombie spawning purposes only."
+      "description": "The doors separa’ng the interior rooms isolate them from each other. Each area is considered a separate building for Zombie spawning purposes only."
     }
   ],
   "tiles": [],

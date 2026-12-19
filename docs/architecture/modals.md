@@ -91,3 +91,7 @@ titles. In the sidebar's two-column `.stacked-toggle` cells the switch is a `min
 grid (left option right-aligned, track centred, right option left-aligned), so every track in a column lines up
 whatever the label lengths. Campaign Settings order: sector grid | ribbon side, grouping | tile colours,
 page size | page numbers.
+
+## Edit Mission: collapsible sections
+
+`MissionEditor.tsx` stacks five full-width rows (`.mission-editor-sections`): **Mission layout** (first; `MissionArrangementEditor.tsx`, see `objectives-and-rules.md` "Mission layout (arrangement)": page thumbnails with draggable section/map chips; header = "Mission layout (preset or Custom)" + a Presets select; default closed), Objectives, Special Rules, Objective Cards, Notes. The list rows are each a `RepeatableListEditor` whose `.section-title-row` is a toggle button (`.collapsible-toggle`, chevron, `aria-expanded`/`aria-controls`) titled "Name (count)"; `titleControls` (the Ordered toggle) stay in the header while collapsed, and the body (hint, list, add button) is `hidden` but stays mounted. Open/closed persists per section in localStorage key `zc-mission-sections-collapsed` via `usePersistedCollapse` (`components/layout/usePersistedCollapse.ts`, shared with the sidebar's `CollapsibleSection`); `collapseId`/`defaultCollapsed` props: Objectives and Special Rules default open, Mission layout, Objective Cards and Notes default closed.

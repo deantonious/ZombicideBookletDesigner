@@ -10,6 +10,19 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.20.0',
+    date: '2026-12-19',
+    changes: [
+      'Missions can have numbered Objective Cards (a handwritten story line and an effect, printed with the matching Objective Card token) and Notes, printed as "Note #1".',
+      'New Mission layout panel in Edit Mission: drag Objectives, Special Rules, Objective Cards, Notes and the map onto small page thumbnails, or pick a preset. Sections can go on an extra page after the map, each in its own column, and the map can sit under the text, beside it, on its own page or on the extra page. It replaces the old rules placement switch.',
+      'Text that does not fit in its column now continues in the next column, then on the next page.',
+      'The Edit Mission window is tidier: Mission layout, Objectives, Special Rules, Objective Cards and Notes are rows you can show or hide, with an item count.',
+      'Page content starts closer to the top edge of the page, leaving more room for the map.',
+      'Credits fixed: the DD missions are by Doug Dinneen (@dumbdiety), a truncated classic designer name is complete, and Switch City is credited as an adaptation of the Edge / Guillotine Games campaign.',
+      'The example campaign has a new fourth mission, Paper Trail, showing objective cards and notes on their own page.',
+    ],
+  },
+  {
     version: '1.19.0',
     date: '2026-11-05',
     changes: [

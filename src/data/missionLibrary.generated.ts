@@ -13992,7 +13992,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "source": "dd",
     "code": "DD1",
     "title": "All Your Base",
-    "author": "KristovM",
+    "author": "Doug Dinneen",
     "difficulty": "hard",
     "difficultyLabel": "Hard",
     "survivors": null,
@@ -14180,7 +14180,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "source": "dd",
     "code": "DD2",
     "title": "Survive the Night",
-    "author": "KristovM",
+    "author": "Doug Dinneen",
     "difficulty": "medium",
     "difficultyLabel": "Medium",
     "survivors": null,
@@ -14359,7 +14359,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "source": "dd",
     "code": "DD3",
     "title": "Military Research",
-    "author": "KristovM",
+    "author": "Doug Dinneen",
     "difficulty": "hard",
     "difficultyLabel": "Hard",
     "survivors": null,
@@ -14536,7 +14536,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "source": "dd",
     "code": "DD4",
     "title": "A Shopping Experience",
-    "author": "KristovM",
+    "author": "Doug Dinneen",
     "difficulty": "hard",
     "difficultyLabel": "Hard",
     "survivors": null,
@@ -14546,7 +14546,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       "base",
       "classic-toxic-city-mall"
     ],
-    "intro": "Time to leave! This place is overrun with Zombies, so the group has decided to move on.\nFirst though, we need to find some food and supplies for our trip. Guess we’re going to the Mall…",
+    "intro": "Time to leave! This place is overrun with Zombies, so the group has decided to move on. First though, we need to find some food and supplies for our trip. Guess we’re going to the Mall…",
     "objectives": [
       "Find supplies. Collect all Objective tokens.",
       "Stock Up! Each Survivor must have a food (Rice, Canned Goods, Water) or supply (Flashlight, Ammo) in their backpack.",
@@ -14564,11 +14564,11 @@ export const MISSION_LIBRARY: LibraryMission[] = [
       },
       {
         "title": "Sweet loot",
-        "description": "Each Pimpweapon Crate gives a random\nPimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
+        "description": "Each Pimpweapon Crate gives a random Pimpweapon, among those still available, to the Survivor who takes it. They can then reorganize their inventory for free."
       },
       {
         "title": "Luxury Apartments",
-        "description": "The doors separating the interior rooms isolate them from each other. Each area is considered a\nseparate building for Zombie spawning purposes only."
+        "description": "The doors separating the interior rooms isolate them from each other. Each area is considered a separate building for Zombie spawning purposes only."
       }
     ],
     "tiles": [
@@ -58197,7 +58197,7 @@ export const MISSION_LIBRARY: LibraryMission[] = [
     "source": "classic",
     "code": "E11",
     "title": "Another Christmas In The Trenches",
-    "author": "Jean-Philippe Guillemain & Jean Le",
+    "author": "Jean-Philippe Guillemain & Jean Le Bail",
     "difficulty": "medium",
     "difficultyLabel": "Medium",
     "survivors": {

@@ -19,7 +19,7 @@ function split(source, author) {
   a = a.replace(/^An Edge Mission by /i, '');
   if (a === 'MarsEye') out.push('Edge Entertainment');
   // wm lists co-designers with commas / "and"; Classic names may legitimately contain "and" (a couple).
-  const re = source === 'wm' ? /\s*(?:,\s*and\s+|,\s*|\s+and\s+|\s*&\s*)/ : /\s*,\s*/;
+  const re = source === 'wm' ? /\s*(?:,\s*and\s+|,\s*|\s+and\s+|\s*&\s*)/ : /\s*(?:,\s*|\s&\s)/; // other sources: commas and " & " (never " and ")
   out.push(...a.split(re));
   return out.map((s) => s.trim()).filter(Boolean);
 }

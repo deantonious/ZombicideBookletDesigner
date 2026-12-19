@@ -81,14 +81,61 @@ objectives.
 selectors whose ID specificity beat the plain `div[hidden]` rule, which made the
 Campaign Settings section impossible to collapse.
 
-## Rules placement (`Mission.rulesLayout`)
+## Objective cards and notes
 
-`RulesLayoutToggle` (a two-label pill switch like `ObjectivesOrderToggle`, on the Special Rules heading row via `RepeatableListEditor`'s `titleControls`; writes through `updateMissionMeta`) picks where the rules go:
+Optional per-mission sections for fan-made missions that print numbered "Objective Cards" and "Notes" (e.g. "Read Objective Card 2" / "Read Note #1"). Data: `Mission.objectiveCards?` and `Mission.notes?`, both `NumberedCard[]` = `{ id, story, text }` (`types.ts`, `createNumberedCard`), type `NumberedCardList = 'objectiveCards' | 'notes'`. The number is **automatic by list position** (1, 2, 3...), never stored; reordering renumbers. Absent/empty prints nothing; `createMission` never adds the keys.
 
-- Next column (`nextColumn`, default, unchecked, stored as `undefined`): rules start the right column - the classic layout, untouched.
-- After objectives (`followObjectivesMapBeside`, checked): rules follow the objectives; text fills the left column and then continues right; the map sits at the end of the right column (the reference layout).
+- **Fields:** for an Objective Card `story` is HANDWRITTEN (the mission-description font `var(--theme-font-description, GorriSans)` at 8.5pt, no red left border/padding) and only in the rendered booklet - the editor textarea uses the normal editor font. `text` is the effect in the normal font. Either may be empty and is simply not rendered. Both support inline symbols (`RichText`, `SymbolPicker`). A **note** uses only `text` (one plain default-font field; `story` stays `''`); a legacy note that does carry a `story` renders it as plain default-font text before the text so nothing is lost.
+- **Store** (`campaignStore.ts`): `addNumberedCard(missionId, list)` (creates the array if absent), `updateNumberedCard(missionId, list, id, patch)`, `removeNumberedCard` (deleting the last item deletes the key), `reorderNumberedCard(missionId, list, from, to)` (same silent-no-op guards as `reorderObjective`).
+- **Editor:** `NumberedCardsEditor.tsx` ({ missionId, list }) wraps `RepeatableListEditor` with drag-reorder; mounted twice in `MissionEditor.tsx` (each a collapsible section, see `modals.md`; both default CLOSED; no placement toggle any more - see Mission layout). i18n keys: top-level `objectiveCards.*` (`title/addLabel/emptyHint/storyPlaceholder/textPlaceholder/numberLabel`) and `notes.*` (`title/addLabel/emptyHint/textPlaceholder/label` where `label` = "Note #{n}" / "Note n°{n}" / "Nota n.º {n}").
+- **Library:** `LibraryMission.objectiveCards?/notes?` (`{story, text}[]`) pass through `libraryMissionToMission` only when non-empty.
+- **Booklet** (`MissionPage.tsx`, `renderNumbered`): by default rendered after the special rules, under an `<h2>` per section, in the classic right column (`naturalRight`) and as flow specs (placement: Mission layout below) (`cards-head`/`notes-head` keep-with-next + one `card-<id>`/`note-<id>` block each). Classic and flow share the same markup so the hidden measure copy matches. A card shows the real Objective Card token image (`objectiveCardTokenUrl(n)` in `assetManifest.ts`, `public/images/objectives/ObjectiveCardN.png`, 66x90 portrait, `img.card-number-img` fixed at 1.613em x 2.2em in CSS so flow measurement is right before the image loads; alt `Objective Card N`) beside `.card-story` + `.card-text`; past card 21 (no token image) it falls back to the CSS yellow square `.card-number` badge. A note is inline bold `Note #N – ` (`notes.label`) + text.
+- **Flow:** only `text` (the effect) is the splittable part (`data-flow-text`); a card with an empty effect omits `text` from its spec, so it is one unsplittable block. On a continued fragment the token/badge label and story are hidden (the image/badge stays as an invisible `.card-number-ghost` so the continued text stays aligned), like a rule title.
 
-Any other stored string, including a legacy `followObjectives` from the removed balanced mode, is read as `nextColumn`. The after-objectives mode always uses the measured text flow (`print.md` "Rules follow the objectives"); the setting is per mission and independent of `mapOwnPage`.
+## Mission layout (arrangement)
+
+One per-mission setting decides where the four text sections and the map print: `Mission.arrangement` (`types.ts`, optional, no
+`schemaVersion` bump), always read through `resolveArrangement(mission)` (`src/data/missionArrangement.ts`, pure, unit tested):
+
+```ts
+MissionArrangement = {
+  mission: { left: MissionSectionId[]; right: MissionSectionId[] },   // 'objectives' | 'rules' | 'cards' | 'notes'
+  extra:   { left: MissionSectionId[]; right: MissionSectionId[] },   // the optional extra page
+  map: 'auto' | 'missionBelow' | 'missionColumn' | 'ownPage' | 'extraBelow' | 'extraColumn',
+}
+```
+
+Order inside a list = print order; every section appears exactly once (`normalizeArrangement` repairs a stored value: unknown ids dropped,
+duplicates dropped, missing sections appended to their classic column, a bad map slot becomes `'auto'`). Empty sections (no objectives, no cards...)
+never print, wherever they are. Map slots: `auto` = under the mission text if it fits at an acceptable scale else its own page
+(`decideMapOwnPage` 'auto'); `missionBelow` = mission page under both columns (old `mapOwnPage: 'off'`); `missionColumn` = mission page, end of the right
+column (the old "map beside"); `ownPage` = a page of its own (old `'on'`); `extraBelow` / `extraColumn` = on the extra page under its columns / at the end
+of its right column (a map without tiles treats these as `auto`; a map that would render below 0.35 of its size there gets its own page AFTER the extra pages instead).
+
+**Presets** (`ARRANGEMENT_PRESETS`, i18n `missionLayout.preset*`, `matchPreset` names the current one or "Custom"): Classic (objectives | rules+cards+notes,
+map auto); Rules after objectives, map beside (all four in the left list, right empty, map `missionColumn`); Cards & notes on an extra page (objectives | rules;
+extra: cards | notes); Map with the cards (same + `extraBelow`); Map on its own page (classic + `ownPage`).
+
+**Legacy fields.** Missions saved before the arranger have no `arrangement`; `resolveArrangement` derives it from `rulesLayout` (`followObjectivesMapBeside` ->
+everything in `mission.left`, map `missionColumn`), `cardsLayout` (`afterMap` -> cards and notes in `extra.left`) and `layout.mapOwnPage` (`'on'` -> `ownPage`,
+`'off'` -> `missionBelow`), so they render as before (verified pixel-identical on the example's M1-M3). Those three fields are read ONLY there. The store's
+`setMissionArrangement(missionId, arrangement)` writes `arrangement` and DELETES them (single source of truth afterwards). `hasManualMapLayout` already ignores
+`mapOwnPage`, and `resetMissionLayout` no longer touches the placement (it lives in `arrangement`).
+
+**Editor** (`MissionArrangementEditor.tsx`, first collapsible row of the Edit Mission window, key `missionLayout` in `zc-mission-sections-collapsed`, default closed; header
+= "Mission layout (preset or Custom)" + a Presets select). Three A4 thumbnails (Mission page with a fixed greyed "Title & intro" block, Map page, Extra page "printed only
+if something is on it"), each with column drop zones and an "Under the text" map-only zone, plus an "Automatic" tray under them. Chips (Objectives, Special Rules,
+Objective Cards, Notes, Map; distinct colours; an empty section is faded with "(empty)" but movable) are native HTML5 drag sources (`<button draggable>`, Firefox
+`setData`, same pattern as `RepeatableListEditor`); dropping between chips inserts at that position (insertion bar), valid zones are highlighted while dragging (the map
+only takes the right columns - meaning end of that column - the under-text zones, the map page and the tray). Clicking a chip opens a "Move to" panel (every page/column
+plus Move up/down; for the map every slot): the keyboard/touch alternative. Chip renderers are plain functions called in the component body, NOT inner components: an inner
+component gets a new identity each render and unmounts the dragged element mid-drag. Each change calls `setMissionArrangement`. `MapOwnPageSelect` (map editor footer)
+reads/writes `arrangement.map` (automatic / mission page / own page / extra page).
+
+## Objective cards and notes: where they print
+
+Cards and notes are ordinary sections of the arrangement: in the right column of the mission page by default (after the rules), movable anywhere. Moved to the extra page
+they print there (see `print.md` "Extra page"); the booklet markup is the same `renderNumbered` everywhere.
 
 ## Rule-title punctuation
 

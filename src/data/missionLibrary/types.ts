@@ -43,6 +43,9 @@ export interface LibraryMission {
   objectives: string[];
   objectivesOrdered: boolean;
   specialRules: { title: string; description: string }[];
+  /** Optional numbered Objective Cards / Notes (story = handwritten, text = effect). Numbered by position. */
+  objectiveCards?: { story: string; text: string }[];
+  notes?: { story: string; text: string }[];
   tiles: LibraryTile[];
   mapReady: boolean;
   tags: string[];

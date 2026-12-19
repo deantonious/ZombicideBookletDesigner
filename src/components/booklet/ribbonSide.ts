@@ -8,7 +8,7 @@ import { missionExtraMaps } from '../../data/extraMaps';
  * - 'left': every sheet has it on the left (margins mirrored).
  * - 'alternate': pages are counted in print order across the whole booklet
  *   (cover first when enabled, then per mission: text page(s), own-page main
- *   map, one per extra map). Page index 0 keeps the right side, the next page
+ *   map, the extra page(s) of the Mission layout, one per extra map). Page index 0 keeps the right side, the next page
  *   has it on the left, and so on - like a printed book's recto/verso.
  */
 
@@ -53,14 +53,18 @@ export function ribbonPageMargins(margins: Margins, onLeft: boolean): Margins {
 /**
  * Number of booklet sheets one mission prints as: its text page(s) (more than
  * one when the text flows onto continuation pages, see textFlow.ts), the
- * own-page main map if any, and one per extra map.
+ * own-page main map if any, the extra page(s) of the Mission layout
+ * (`appendixPages`, printed before the extra maps) and one per extra map. Only the COUNT matters here.
  */
 export function missionSheetCount(
   mission: Pick<Mission, 'extraMaps'>,
   mainMapOnOwnPage: boolean,
   textPages = 1,
+  appendixPages = 0,
 ): number {
-  return Math.max(1, textPages) + (mainMapOnOwnPage ? 1 : 0) + missionExtraMaps(mission).length;
+  return (
+    Math.max(1, textPages) + (mainMapOnOwnPage ? 1 : 0) + missionExtraMaps(mission).length + Math.max(0, appendixPages)
+  );
 }
 
 /**
@@ -72,12 +76,13 @@ export function missionFirstPageIndexes(
   campaign: Pick<Campaign, 'missions'> & { coverPage?: { enabled?: boolean } },
   ownPageByMission: Record<string, boolean>,
   textPagesByMission: Record<string, number> = {},
+  appendixPagesByMission: Record<string, number> = {},
 ): Record<string, number> {
   const result: Record<string, number> = {};
   let index = campaign.coverPage?.enabled ? 1 : 0;
   for (const mission of campaign.missions) {
     result[mission.id] = index;
-    index += missionSheetCount(mission, !!ownPageByMission[mission.id], textPagesByMission[mission.id] ?? 1);
+    index += missionSheetCount(mission, !!ownPageByMission[mission.id], textPagesByMission[mission.id] ?? 1, appendixPagesByMission[mission.id] ?? 0);
   }
   return result;
 }
@@ -91,11 +96,12 @@ export function bookletPageNumbers(
   campaign: Pick<Campaign, 'missions'> & { coverPage?: { enabled?: boolean } },
   ownPageByMission: Record<string, boolean>,
   textPagesByMission: Record<string, number> = {},
+  appendixPagesByMission: Record<string, number> = {},
 ): Record<string, number[]> {
-  const first = missionFirstPageIndexes(campaign, ownPageByMission, textPagesByMission);
+  const first = missionFirstPageIndexes(campaign, ownPageByMission, textPagesByMission, appendixPagesByMission);
   const result: Record<string, number[]> = {};
   for (const mission of campaign.missions) {
-    const count = missionSheetCount(mission, !!ownPageByMission[mission.id], textPagesByMission[mission.id] ?? 1);
+    const count = missionSheetCount(mission, !!ownPageByMission[mission.id], textPagesByMission[mission.id] ?? 1, appendixPagesByMission[mission.id] ?? 0);
     result[mission.id] = Array.from({ length: count }, (_, i) => first[mission.id] + i + 1);
   }
   return result;

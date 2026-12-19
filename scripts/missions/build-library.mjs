@@ -596,13 +596,13 @@ for (const [id, fan, code] of [
   ['dd-02', 30, 'DD2'],
   ['dd-03', 31, 'DD3'],
 ]) {
-  push(build(applyRawOverride(id, readRaw(`fanmade-${fan}`)), { id, source: 'dd', code, authorDefault: 'KristovM' }));
+  push(build(applyRawOverride(id, readRaw(`fanmade-${fan}`)), { id, source: 'dd', code, authorDefault: 'Doug Dinneen' }));
 }
 {
   const raw = readRaw('dd-04');
   const fan = readRaw('fanmade-32');
   const merged = { ...raw, tiles: fan.tiles, extraBoards: [] };
-  push(build(applyRawOverride('dd-04', merged), { id: 'dd-04', source: 'dd', code: 'DD4', authorDefault: 'KristovM' }));
+  push(build(applyRawOverride('dd-04', merged), { id: 'dd-04', source: 'dd', code: 'DD4', authorDefault: 'Doug Dinneen' }));
 }
 
 /** Overrides may replace any *raw* field first (used for wm-09, which is image-only). */

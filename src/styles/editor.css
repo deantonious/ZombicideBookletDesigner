@@ -761,14 +761,32 @@ textarea::placeholder {
     margin-bottom: 1em;
 }
 
-.mission-editor-columns {
+/* Edit Mission: one full-width collapsible row per section (RepeatableListEditor). */
+.mission-editor-sections {
     display: flex;
-    gap: 1.5em;
+    flex-direction: column;
 }
 
-.mission-editor-column {
-    flex: 1;
-    min-width: 0;
+.mission-section {
+    border-top: 2px solid #000;
+    padding-bottom: 6px;
+}
+
+.mission-section.is-collapsed {
+    padding-bottom: 0;
+}
+
+.mission-section > .section-title-row {
+    margin: 0 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+.mission-section.is-collapsed > .section-title-row {
+    border-bottom: none;
+}
+
+.mission-section > [hidden] {
+    display: none;
 }
 
 /* .modal-body is shared chrome across every modal (plain `display: block`,
@@ -2043,3 +2061,282 @@ body.sidebar-resizing {
     }
 }
 
+
+/* Objective Cards / Notes editor rows. */
+.numbered-card-label {
+    align-self: flex-start;
+    font-size: 9pt;
+    font-weight: bold;
+    padding: 0 6px;
+    background: #f6c90e;
+    border: 1.5px solid #222;
+    color: #222;
+}
+
+
+/* ---- Mission layout row (MissionArrangementEditor): page thumbnails the sections and the map are dragged onto ---- */
+.arr-presets {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9pt;
+}
+
+.arr-presets select {
+    font-size: 9pt;
+    max-width: 230px;
+}
+
+.arr-thumbs {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 8px 10px;
+}
+
+.arr-thumb {
+    margin: 0;
+    width: 212px;
+}
+
+.arr-thumb figcaption {
+    display: flex;
+    flex-direction: column;
+    font-size: 9pt;
+    margin-bottom: 4px;
+    min-height: 2.4em;
+}
+
+.arr-thumb figcaption span {
+    font-size: 8pt;
+    color: #666;
+}
+
+.arr-page {
+    position: relative;
+    box-sizing: border-box;
+    width: 212px;
+    height: 300px; /* A4 proportion */
+    background: #f4f4f2;
+    border: 1.5px solid #222;
+    padding: 6px 16px 6px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.arr-ribbon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 10px;
+    background: repeating-linear-gradient(135deg, #f6c90e 0 5px, #222 5px 7px);
+    border-left: 1.5px solid #222;
+}
+
+.arr-columns {
+    display: flex;
+    gap: 5px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.arr-col {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.arr-intro {
+    background: #ddd;
+    color: #777;
+    font-size: 8px;
+    line-height: 1.2;
+    padding: 6px 3px;
+    text-align: center;
+    border: 1px dashed #aaa;
+}
+
+.arr-zone {
+    border: 1.5px dashed transparent;
+    border-radius: 2px;
+    min-height: 26px;
+    padding: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.arr-column {
+    flex: 1 1 auto;
+}
+
+.arr-zone.valid {
+    border-color: #4a90d9;
+    background: rgba(74, 144, 217, 0.1);
+}
+
+.arr-zone.valid.over {
+    background: rgba(74, 144, 217, 0.28);
+    border-style: solid;
+}
+
+.arr-map-zone {
+    align-items: stretch;
+    justify-content: center;
+    border-color: #bbb;
+    text-align: center;
+}
+
+.arr-map-zone.valid {
+    border-color: #4a90d9;
+}
+
+.arr-zone-label {
+    font-size: 8px;
+    color: #888;
+    line-height: 1.2;
+}
+
+.arr-page > .arr-map-zone:only-of-type {
+    flex: 1 1 auto;
+}
+
+.arr-thumbs + .arr-map-zone {
+    margin: 0 10px 8px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 34px;
+    border-color: #bbb;
+}
+
+.arr-thumbs + .arr-map-zone .arr-chip {
+    width: 120px;
+}
+
+.arr-thumbs + .arr-map-zone .arr-zone-label {
+    font-size: 9pt;
+}
+
+.arr-slot {
+    position: relative;
+}
+
+.arr-insert {
+    height: 3px;
+    background: #4a90d9;
+    margin: -2px 0 1px;
+    border-radius: 2px;
+}
+
+.arr-chip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: Overpass, Arial, sans-serif;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.15;
+    padding: 4px 3px;
+    border: 1.5px solid #222;
+    border-radius: 2px;
+    color: #222;
+    cursor: grab;
+    text-align: left;
+    background: #ddd;
+}
+
+.arr-chip:active {
+    cursor: grabbing;
+}
+
+.arr-chip.dragging {
+    opacity: 0.45;
+}
+
+.arr-chip.selected {
+    outline: 2px solid #4a90d9;
+    outline-offset: 1px;
+}
+
+.arr-chip.is-empty {
+    opacity: 0.5;
+    font-style: italic;
+}
+
+.arr-chip-grip {
+    color: rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+}
+
+.arr-chip-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.arr-chip-empty {
+    font-weight: normal;
+    font-size: 8px;
+    flex-shrink: 0;
+}
+
+.arr-chip-objectives {
+    background: #f6c90e;
+}
+
+.arr-chip-rules {
+    background: #ef9a9a;
+}
+
+.arr-chip-cards {
+    background: #90caf9;
+}
+
+.arr-chip-notes {
+    background: #a5d6a7;
+}
+
+.arr-chip-map {
+    background: #ce93d8;
+}
+
+.arr-move-panel {
+    margin: 0 10px 8px;
+    padding: 8px;
+    border: 1.5px solid #222;
+    background: #fafafa;
+}
+
+.arr-move-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 9pt;
+    margin-bottom: 6px;
+}
+
+.arr-move-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.arr-move-btn {
+    font-size: 9pt;
+}
+
+.arr-move-btn.current {
+    background: #f6c90e;
+}

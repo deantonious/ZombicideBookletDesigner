@@ -3,7 +3,6 @@ import { useTranslation } from '../../i18n/LocaleContext';
 import { useRef } from 'react';
 import { SymbolPicker } from './SymbolPicker';
 import { RepeatableListEditor } from './RepeatableListEditor';
-import { RulesLayoutToggle } from './RulesLayoutToggle';
 
 function RuleDescription({ value, placeholder, onChange }: { value: string; placeholder: string; onChange: (v: string) => void }) {
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -33,7 +32,7 @@ export function SpecialRulesEditor({ missionId }: { missionId: string }) {
   return (
     <RepeatableListEditor
       title={t('specialRules.title')}
-      titleControls={<RulesLayoutToggle missionId={missionId} />}
+      collapseId="specialRules"
       addLabel={t('specialRules.addLabel')}
       items={mission.specialRules}
       getId={(r) => r.id}

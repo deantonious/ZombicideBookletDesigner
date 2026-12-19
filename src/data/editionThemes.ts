@@ -74,7 +74,7 @@ export interface EditionTheme {
   // `LayoutResult.mapPosition`/`diagramPosition`): a free block may overlap
   // the mission text/columns freely, but must never overlap the ribbon or
   // the page's own physical margins. Every existing theme is seeded with
-  // exactly today's hardcoded 120/90/40/60 so introducing this field
+  // the original 120/90/40/60 (top later reduced to 70) so introducing this field
   // changes nothing visually on its own.
   pageMargins: { top: number; right: number; bottom: number; left: number };
 }
@@ -99,9 +99,11 @@ export const EDITION_THEMES: Record<string, EditionTheme> = {
       sideStrip: 'images/side_strip.svg',
       coverWarningStripe: 'images/cover_warning_strip.svg',
     },
-    // Exactly today's `.page main { padding: 120px 90px 40px 60px; }`
+    // `.page main { padding: 70px 90px 40px 60px; }` (top was 120 until v1.20:
+    // reduced so the mission title starts 80px from the page edge, 70 + the
+    // 10px column padding)
     // (print.css) - see pageMargins' own doc comment above.
-    pageMargins: { top: 120, right: 90, bottom: 40, left: 60 },
+    pageMargins: { top: 70, right: 90, bottom: 40, left: 60 },
   },
 };
 
