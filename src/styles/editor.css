@@ -2340,3 +2340,163 @@ body.sidebar-resizing {
 .arr-move-btn.current {
     background: #f6c90e;
 }
+
+/* ---- Mission info boxes editor (InfoBoxesEditor.tsx) ---- */
+.info-box-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-box-editor-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-box-editor-title {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.info-box-editor-width {
+    flex: none;
+    margin: 0;
+}
+
+.info-box-editor-style {
+    gap: 16px;
+}
+
+.info-box-editor-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.info-box-editor-label {
+    font-size: 8.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #444;
+}
+
+.info-box-swatches {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.info-box-swatch {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 2px solid #222;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.info-box-swatch.active {
+    outline: 2px solid #000;
+    outline-offset: 1px;
+}
+
+.info-box-color-input {
+    width: 28px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid #222;
+    background: none;
+    cursor: pointer;
+}
+
+.info-box-icon-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.info-box-icon-btn {
+    width: 28px;
+    height: 28px;
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0c0a09;
+    color: #fff;
+    border: 2px solid #444;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.info-box-icon-btn .info-box-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.info-box-icon-btn.active {
+    border-color: #ffcb05;
+    box-shadow: 0 0 0 1px #000, 0 0 0 3px #ffcb05;
+}
+
+.info-box-icon-none {
+    font-size: 13px;
+    line-height: 1;
+    color: #ccc;
+}
+
+.info-box-editor-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.info-box-editor-content textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.info-box-format-bar {
+    display: flex;
+    gap: 4px;
+}
+
+.info-box-format-bar button {
+    min-width: 28px;
+    height: 24px;
+    padding: 0 6px;
+    background: #f2f2f2;
+    border: 1.5px solid #222;
+    font-size: 9pt;
+    cursor: pointer;
+}
+
+.info-box-format-bar button:hover {
+    background: #ffcb05;
+}
+
+.info-box-editor-image {
+    font-size: 9pt;
+}
+
+.info-box-image-field {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.info-box-image-field select {
+    height: 26px;
+    font-size: 9pt;
+}
+
+.info-box-image-field input[type='range'] {
+    width: 90px;
+}
+
+.info-box-width-val {
+    min-width: 32px;
+    font-variant-numeric: tabular-nums;
+}

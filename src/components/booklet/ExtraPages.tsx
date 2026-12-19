@@ -40,6 +40,7 @@ export function ExtraPages({
   mapBelow,
   mapColumn,
   mapExtras,
+  belowBand,
 }: {
   mission: Mission;
   /** One block per heading / card / note / objective / rule, in reading order. */
@@ -62,6 +63,7 @@ export function ExtraPages({
   mapBelow: ReactNode;
   mapColumn: ReactNode;
   mapExtras: ReactNode;
+  belowBand?: ReactNode;
 }) {
   const { t } = useTranslation();
   const addMode = useCampaignStore((s) => s.addMode);
@@ -107,6 +109,11 @@ export function ExtraPages({
                       </section>
                       <section className="column" />
                     </div>
+                    {belowBand && (
+                      <div className="flow-band-wrap" data-flow-band>
+                        {belowBand}
+                      </div>
+                    )}
                   </main>
                 </div>
               )}
@@ -121,6 +128,7 @@ export function ExtraPages({
                     {isLast && mapColumn}
                   </section>
                 </div>
+                {isLast && belowBand}
                 {isLast && mapBelow}
               </main>
               {isLast && mapExtras}

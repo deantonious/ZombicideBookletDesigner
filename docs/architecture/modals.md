@@ -87,10 +87,12 @@ Two-option switches (`.toggle-switch.page-size-toggle` with a `.toggle-option` s
 Campaign Settings' material grouping Game/Expansion, tile colours Faded/Vivid, page size A4/Zombicide, page
 numbers Off/On, and the mission modal's Unordered/Ordered objectives) show the option names in regular case
 (`.toggle-option`: 9pt, grey; `.active`: bold black) so they read differently from the bold uppercase field
-titles. In the sidebar's two-column `.stacked-toggle` cells the switch is a `minmax(0,1fr) auto minmax(0,1fr)`
-grid (left option right-aligned, track centred, right option left-aligned), so every track in a column lines up
-whatever the label lengths. Campaign Settings order: sector grid | ribbon side, grouping | tile colours,
-page size | page numbers.
+titles. In the sidebar's two-column `.stacked-toggle` cells the switch is a flex row
+(`justify-content: flex-start; gap: 6px`) so short labels (`A4`, `Off`) don't steal half the cell from longer
+ones (`Zombicide`, `Expansion`, `Extension`). Campaign Settings order (grouped by `.sidebar-divider` rules):
+title (full width), author | edition, —, ribbon title | ribbon edition (+ `↺`), ribbon side | sector grid,
+—, page size | page numbers, tile colours | grouping. Cover Page pairs its `Language flags` and `Show author`
+switches side by side in `.cover-toggles-row`.
 
 ## Edit Mission: collapsible sections
 

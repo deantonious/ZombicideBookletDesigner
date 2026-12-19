@@ -303,3 +303,54 @@ describe('splitText', () => {
     expect(r.texts.join(' ')).toBe(`${long} tail`);
   });
 });
+
+describe('info-box bandHeight', () => {
+  it('bandHeight 0 is identical to omitting it', () => {
+    const a = planFlow(blocks(40, 40, 40), cap(100), false);
+    const b = planFlow(blocks(40, 40, 40), cap(100), false, 0);
+    expect(b).toEqual(a);
+    expect(planAvailableHeight(a, 400, CONT_HEADER_HEIGHT, 0)).toBe(planAvailableHeight(a, 400));
+    expect(planAvailableHeightWithHeader(a, 400, 38, 0)).toBe(planAvailableHeightWithHeader(a, 400, 38));
+  });
+
+  it('keeps the band on the last page when it fits below the taller column', () => {
+    const plan = planFlow(blocks(40, 20), cap(100), false, 30);
+    expect(plan.pages).toHaveLength(1);
+    expect(planAvailableHeight(plan, 200, CONT_HEADER_HEIGHT, 30)).toBe(200 - (60 + COLUMN_PADDING) - 30);
+  });
+
+  it('pushes the band onto a new empty continuation page when the last page is nearly full', () => {
+    const plan = planFlow(blocks(80, 40), cap(100), false, 30);
+    expect(plan.pages).toHaveLength(2);
+    expect(plan.pages[0].left).toEqual([0]);
+    expect(plan.pages[0].right).toEqual([1]);
+    expect(plan.pages[1]).toEqual({ left: [], right: [], leftHeight: 0, rightHeight: 0, columnsHeight: COLUMN_PADDING });
+    // Room on the continuation page subtracts its caption and the band height.
+    expect(planAvailableHeight(plan, 300, CONT_HEADER_HEIGHT, 30)).toBe(300 - CONT_HEADER_HEIGHT - COLUMN_PADDING - 30);
+  });
+
+  it('chooseFlowPlan subtracts bandHeight from availableHeight and forwards it to mapWantsOwnPage', () => {
+    const seen: number[] = [];
+    const r = chooseFlowPlan({
+      blocks: blocks(40, 20),
+      capacityOf: cap(100),
+      pageContentHeight: 200,
+      mode: 'auto',
+      hasMap: true,
+      hasManualLayout: false,
+      bandHeight: 30,
+      mapWantsOwnPage: (avail) => {
+        seen.push(avail);
+        return false;
+      },
+    });
+    expect(r.ownPage).toBe(false);
+    expect(r.availableHeight).toBe(200 - (60 + COLUMN_PADDING) - 30);
+    expect(seen).toEqual([r.availableHeight]);
+  });
+
+  it('planAvailableHeightWithHeader subtracts bandHeight', () => {
+    const plan = planFlow(blocks(40), cap(100), false, 20);
+    expect(planAvailableHeightWithHeader(plan, 500, 38, 20)).toBe(500 - 38 - (40 + COLUMN_PADDING) - 20);
+  });
+});

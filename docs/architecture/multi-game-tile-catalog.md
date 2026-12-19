@@ -123,6 +123,18 @@ each — an earlier version reused identical styling for both rows and they
 were genuinely hard to tell apart at a glance.
 
 
+**Locale merging**: `scripts/import-tiles.mjs` exports the pure helper
+`mergeLocaleGames(existingGames, generatedGames, locale)` (unit-tested in
+`scripts/import-tiles.test.mjs`; CLI work is guarded by an `import.meta.url`
+check so importing the helper has no side effects). For `en`, generated
+English labels win. For non-`en` locales (`es`/`fr`), any existing non-empty
+string at the same key (including `games.zombicide2e.label`) is preserved;
+only missing/empty keys fall back to the English label. Official product
+titles stay in English while generic family/base labels are translated.
+Side effect: because the side ribbon's default edition text comes from the
+theme's `labelKey`, the default ribbon edition is now localized too (e.g.
+`"ZOMBICIDE MODERNO"` / `"ZOMBICIDE MODERNE"`).
+
 ## Squid Game expansion (2E, `sg`, tiles 36-39) - hand-added, not generated
 
 Zombicide 2E's Squid Game box (4 double-sided tiles 36-39, white/red tokens) is a normal 2E expansion, so it follows

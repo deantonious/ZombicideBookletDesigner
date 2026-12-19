@@ -30,14 +30,19 @@ manually, independently of the visual theme** — `Campaign.ribbonEdition?:
 string` (`data/types.ts`), post-release/optional per this file's usual
 convention (`schemaVersion` never bumped, `importExport.ts` does a loose
 cast, so absent-means-inherit needs no migration for old exports/autosaves).
-Edited via `CampaignSettingsForm.tsx`'s "Ribbon Edition" text input, which
-shows the inherited theme label as its value while no override is stored
+`CampaignSettingsForm.tsx` shows the inherited theme label as its value while no override is stored
 (`campaign.ribbonEdition ?? t(getEditionTheme(campaign.edition).labelKey)`)
 so the field visibly tracks the Game Edition selector above it until the
 user actually types something. `BookletPreview.tsx` resolves the prop it
-hands `MissionPage` as `campaign.ribbonEdition?.trim() || editionLabel` —
-a whitespace-only override falls back to the theme label rather than
-rendering a blank ribbon.
+hands `MissionPage` as `campaign.ribbonEdition ?? editionLabel`:
+`undefined` inherits the theme label, while `''` or whitespace intentionally
+leaves the edition half empty. A small `↺` button next to the input (shown
+when `campaign.ribbonEdition !== undefined`) calls
+`updateCampaignMeta({ ribbonEdition: undefined })`, which deletes the key so
+inheritance resumes. `SideStrip.tsx` renders `.doc-type` only when
+`docType.trim()` is non-empty, `.doc-edition` only when `edition.trim()` is
+non-empty, and the blood-stain bullet separator (`.stain.bullet`) only when
+both halves are present.
 
 **Scope is deliberately ribbon-only — don't unify this with the separate
 `edition` prop.** `MissionPage` takes both `edition` (the resolved theme

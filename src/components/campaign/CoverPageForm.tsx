@@ -45,6 +45,47 @@ export function CoverPageForm() {
         />
       </div>
 
+      <div className="cover-toggles-row">
+        <div className="input-group stacked-toggle">
+          <label htmlFor="cover-show-flags">{t('cover.showFlags')}</label>
+          <label className="toggle-switch page-size-toggle">
+            <span className={(cover.showFlags ?? true) ? 'toggle-option' : 'toggle-option active'}>
+              {t('appSettings.pageNumbersOff')}
+            </span>
+            <input
+              id="cover-show-flags"
+              type="checkbox"
+              role="switch"
+              checked={cover.showFlags ?? true}
+              onChange={(e) => updateCoverPage({ showFlags: e.target.checked })}
+            />
+            <span className="toggle-switch-track" />
+            <span className={(cover.showFlags ?? true) ? 'toggle-option active' : 'toggle-option'}>
+              {t('appSettings.pageNumbersOn')}
+            </span>
+          </label>
+        </div>
+        <div className="input-group stacked-toggle">
+          <label htmlFor="cover-show-author">{t('cover.showAuthor')}</label>
+          <label className="toggle-switch page-size-toggle">
+            <span className={(cover.showAuthor ?? true) ? 'toggle-option' : 'toggle-option active'}>
+              {t('appSettings.pageNumbersOff')}
+            </span>
+            <input
+              id="cover-show-author"
+              type="checkbox"
+              role="switch"
+              checked={cover.showAuthor ?? true}
+              onChange={(e) => updateCoverPage({ showAuthor: e.target.checked })}
+            />
+            <span className="toggle-switch-track" />
+            <span className={(cover.showAuthor ?? true) ? 'toggle-option active' : 'toggle-option'}>
+              {t('appSettings.pageNumbersOn')}
+            </span>
+          </label>
+        </div>
+      </div>
+
       <div className="input-group">
         <label>{t('cover.illustration')}</label>
         <div className="cover-illustration-controls">

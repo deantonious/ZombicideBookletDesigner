@@ -278,10 +278,47 @@ function displayLabel(localId) {
   return localId.replace(/-/g, ' ');
 }
 
+/**
+ * Merges generated English `games` labels into a locale file's existing `games` object.
+ * For `en`, the generated labels win; for other locales, any existing non-empty string
+ * at the same key is preserved and missing keys fall back to the English label.
+ */
+export function mergeLocaleGames(existingGames, generatedGames, locale) {
+  if (locale === 'en') {
+    return Object.fromEntries(
+      Object.entries(generatedGames).map(([id, entry]) => [
+        id,
+        entry.expansions
+          ? { label: entry.label, expansions: { ...entry.expansions } }
+          : { label: entry.label },
+      ]),
+    );
+  }
+  const existing = existingGames && typeof existingGames === 'object' ? existingGames : {};
+  const result = {};
+  for (const [id, genEntry] of Object.entries(generatedGames)) {
+    const prev = existing[id] && typeof existing[id] === 'object' ? existing[id] : {};
+    const label = typeof prev.label === 'string' && prev.label.length > 0 ? prev.label : genEntry.label;
+    if (genEntry.expansions) {
+      const prevExp = prev.expansions && typeof prev.expansions === 'object' ? prev.expansions : {};
+      const expansions = {};
+      for (const [expId, genExpLabel] of Object.entries(genEntry.expansions)) {
+        expansions[expId] =
+          typeof prevExp[expId] === 'string' && prevExp[expId].length > 0 ? prevExp[expId] : genExpLabel;
+      }
+      result[id] = { label, expansions };
+    } else {
+      result[id] = { label };
+    }
+  }
+  return result;
+}
+
 // ---------------------------------------------------------------------------
 // Main pass: walk every game, classify, dedupe, build the generated arrays.
 // ---------------------------------------------------------------------------
 
+function main() {
 const report = {
   perGame: {},
   junkSkipped: [],
@@ -510,19 +547,21 @@ export const GENERATED_TOKENS: GeneratedToken[] = ${JSON.stringify(
 `;
   writeFileSync(GENERATED_DATA_PATH, ts);
 
-  for (const localePath of Object.values(LOCALE_PATHS)) {
+  const generatedGames = Object.fromEntries(
+    games.map((g) => [
+      g.id,
+      g.expansions.length > 0
+        ? { label: g.label, expansions: Object.fromEntries(g.expansions.map((e) => [e.id, e.label])) }
+        : { label: g.label },
+    ]),
+  );
+  // zombicide2e's tab reuses the existing (unaffected) UI/data - it just
+  // needs a label for the new game-tab row.
+  generatedGames.zombicide2e = { label: 'Modern Zombicide' };
+
+  for (const [locale, localePath] of Object.entries(LOCALE_PATHS)) {
     const data = JSON.parse(readFileSync(localePath, 'utf8'));
-    data.games = Object.fromEntries(
-      games.map((g) => [
-        g.id,
-        g.expansions.length > 0
-          ? { label: g.label, expansions: Object.fromEntries(g.expansions.map((e) => [e.id, e.label])) }
-          : { label: g.label },
-      ]),
-    );
-    // zombicide2e's tab reuses the existing (unaffected) UI/data - it just
-    // needs a label for the new game-tab row.
-    data.games.zombicide2e = { label: 'Modern Zombicide' };
+    data.games = mergeLocaleGames(data.games, generatedGames, locale);
     for (const { fullId, label } of tokenLocaleEntries) {
       data.tokens.names[fullId] = label;
     }
@@ -561,3 +600,8 @@ for (const l of report.lowConfidenceCategory.slice(0, 30)) console.log(`  [${l.g
 if (report.lowConfidenceCategory.length > 30) console.log(`  ... and ${report.lowConfidenceCategory.length - 30} more`);
 
 console.log(`\n${DRY_RUN ? 'Dry run complete - no files were written.' : 'Import complete.'}\n`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

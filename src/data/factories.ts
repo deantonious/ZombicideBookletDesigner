@@ -4,6 +4,7 @@ import {
   type BloodStain,
   type Campaign,
   type CoverPage,
+  type InfoBox,
   type Mission,
   type NumberedCard,
   type Objective,
@@ -20,6 +21,8 @@ export function createCoverPage(overrides: Partial<CoverPage> = {}): CoverPage {
     caption: 'CUSTOM CAMPAIGN',
     titleOffsetX: 0,
     titleOffsetY: 0,
+    showFlags: true,
+    showAuthor: true,
     ...overrides,
   };
 }
@@ -73,6 +76,10 @@ export function createSpecialRule(overrides: Partial<SpecialRule> = {}): Special
 
 export function createNumberedCard(overrides: Partial<NumberedCard> = {}): NumberedCard {
   return { id: nanoid(), story: '', text: '', ...overrides };
+}
+
+export function createInfoBox(overrides: Partial<InfoBox> = {}): InfoBox {
+  return { id: nanoid(), title: '', color: '#ffcb05', icon: 'alert', content: '', width: 1, ...overrides };
 }
 
 export function createBloodStain(overrides: Partial<BloodStain> = {}): BloodStain {

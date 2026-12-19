@@ -1140,6 +1140,16 @@
           "text": "The red crosses mark ambush points. Add one Walker in every zone adjacent to a [spawn] Spawn zone, then roll [d6]: on a 6, add a second one."
         }
       ],
+      "infoBoxes": [
+        {
+          "id": "ExInfoBoxPaperTrail01",
+          "title": "THE DOSSIER",
+          "color": "#ffcb05",
+          "icon": "alert",
+          "content": "Once found on Objective Card 5, the **dossier** stays with the Survivor who took it (it takes no Equipment slot and may be traded like an item).\n\n- While carrying it, the Survivor generates [noise] at the end of every *Activation*.\n- If the carrier is eliminated, leave the dossier in their Zone; another Survivor may pick it up for 1 Action.",
+          "width": 1
+        }
+      ],
       "arrangement": {
         "mission": {
           "left": [
@@ -1154,6 +1164,7 @@
             "cards"
           ],
           "right": [
+            "info:ExInfoBoxPaperTrail01",
             "notes"
           ]
         },

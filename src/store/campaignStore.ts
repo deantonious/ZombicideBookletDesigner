@@ -7,6 +7,7 @@ import type {
   CampaignSettings,
   CoverPage,
   Difficulty,
+  InfoBox,
   MapState,
   Mission,
   MissionArrangement,
@@ -23,11 +24,11 @@ import type {
   SpecialRule,
   TileRotation,
 } from '../data/types';
-import { createArtwork, createBloodStain, createCampaign, createCoverPage, createMission, createNumberedCard, createObjective, createSpecialRule } from '../data/factories';
+import { createArtwork, createBloodStain, createCampaign, createCoverPage, createInfoBox, createMission, createNumberedCard, createObjective, createSpecialRule } from '../data/factories';
 import { BLOOD_STAIN_GLYPHS, defaultTokenScale, ITEM_NAMES, itemImageUrl } from '../data/assetManifest';
 import { nanoid } from 'nanoid';
 import { mapById, missionExtraMaps } from '../data/extraMaps';
-import { normalizeArrangement } from '../data/missionArrangement';
+import { normalizeArrangement, resolveArrangement } from '../data/missionArrangement';
 import { extraPageKey } from '../data/decorationPages';
 import { applyCell, nextSectorName } from '../components/map/sectorGeometry';
 import { repairCampaignText } from '../data/textRepair';
@@ -81,7 +82,7 @@ interface CampaignStoreState {
   resetCampaign: () => void;
 
   updateCampaignSettings: (patch: Partial<CampaignSettings>) => void;
-  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition' | 'ribbonSide'>>) => void;
+  updateCampaignMeta: (patch: Partial<Pick<Campaign, 'title' | 'author' | 'edition' | 'pageSize' | 'docType' | 'ribbonEdition' | 'ribbonSide'>>) => void;
   updateCoverPage: (patch: Partial<CoverPage>) => void;
 
   addMission: () => string;
@@ -125,6 +126,11 @@ interface CampaignStoreState {
   updateNumberedCard: (missionId: string, list: NumberedCardList, id: string, patch: Partial<Pick<NumberedCard, 'story' | 'text'>>) => void;
   removeNumberedCard: (missionId: string, list: NumberedCardList, id: string) => void;
   reorderNumberedCard: (missionId: string, list: NumberedCardList, fromIndex: number, toIndex: number) => void;
+
+  addInfoBox: (missionId: string) => void;
+  updateInfoBox: (missionId: string, id: string, patch: Partial<Omit<InfoBox, 'id'>>) => void;
+  removeInfoBox: (missionId: string, id: string) => void;
+  reorderInfoBox: (missionId: string, fromIndex: number, toIndex: number) => void;
 
   addTile: (missionId: string, tileName: string, gridX?: number, gridY?: number, mapId?: string | null) => string;
   updateTilePosition: (missionId: string, tileId: string, gridX: number, gridY: number, rotation: TileRotation, subLane?: -1 | 0 | 1, mapId?: string | null) => void;
@@ -289,7 +295,11 @@ export const useCampaignStore = create<CampaignStoreState>()(
 
     updateCampaignMeta: (patch) =>
       set((state) => {
-        Object.assign(state.campaign, patch);
+        for (const key of Object.keys(patch) as Array<keyof typeof patch>) {
+          const value = patch[key];
+          if (value === undefined) delete state.campaign[key];
+          else (state.campaign as Record<string, unknown>)[key] = value;
+        }
       }),
 
     // A campaign autosaved/imported before coverPage existed won't have it
@@ -366,7 +376,7 @@ export const useCampaignStore = create<CampaignStoreState>()(
       set((state) => {
         const mission = findMission(state.campaign, missionId);
         if (!mission) return;
-        mission.arrangement = normalizeArrangement(arrangement);
+        mission.arrangement = normalizeArrangement(arrangement, mission.infoBoxes);
         delete mission.rulesLayout;
         delete mission.cardsLayout;
         if (mission.layout && 'mapOwnPage' in mission.layout) delete mission.layout.mapOwnPage;
@@ -498,6 +508,59 @@ export const useCampaignStore = create<CampaignStoreState>()(
     reorderNumberedCard: (missionId, list, fromIndex, toIndex) =>
       set((state) => {
         const arr = findMission(state.campaign, missionId)?.[list];
+        if (!arr) return;
+        if (fromIndex < 0 || fromIndex >= arr.length) return;
+        if (toIndex < 0 || toIndex >= arr.length || toIndex === fromIndex) return;
+        const [moved] = arr.splice(fromIndex, 1);
+        arr.splice(toIndex, 0, moved);
+      }),
+
+    addInfoBox: (missionId) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission) return;
+        const boxes = (mission.infoBoxes ??= []);
+        boxes.push(createInfoBox());
+        mission.arrangement = normalizeArrangement(resolveArrangement(mission), boxes);
+        delete mission.rulesLayout;
+        delete mission.cardsLayout;
+        if (mission.layout && 'mapOwnPage' in mission.layout) delete mission.layout.mapOwnPage;
+      }),
+
+    updateInfoBox: (missionId, id, patch) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        const box = mission?.infoBoxes?.find((b) => b.id === id);
+        if (!mission || !box) return;
+        const prevWidth = box.width;
+        for (const key of Object.keys(patch) as Array<keyof typeof patch>) {
+          const value = patch[key];
+          if (value === undefined) delete box[key];
+          else (box as unknown as Record<string, unknown>)[key] = value;
+        }
+        if ('width' in patch && box.width !== prevWidth) {
+          mission.arrangement = normalizeArrangement(resolveArrangement(mission), mission.infoBoxes);
+          delete mission.rulesLayout;
+          delete mission.cardsLayout;
+          if (mission.layout && 'mapOwnPage' in mission.layout) delete mission.layout.mapOwnPage;
+        }
+      }),
+
+    removeInfoBox: (missionId, id) =>
+      set((state) => {
+        const mission = findMission(state.campaign, missionId);
+        if (!mission?.infoBoxes) return;
+        const next = mission.infoBoxes.filter((b) => b.id !== id);
+        if (next.length === 0) delete mission.infoBoxes;
+        else mission.infoBoxes = next;
+        if (mission.arrangement) {
+          mission.arrangement = normalizeArrangement(mission.arrangement, mission.infoBoxes ?? []);
+        }
+      }),
+
+    reorderInfoBox: (missionId, fromIndex, toIndex) =>
+      set((state) => {
+        const arr = findMission(state.campaign, missionId)?.infoBoxes;
         if (!arr) return;
         if (fromIndex < 0 || fromIndex >= arr.length) return;
         if (toIndex < 0 || toIndex >= arr.length || toIndex === fromIndex) return;

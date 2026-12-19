@@ -134,7 +134,11 @@ describe('example campaign', () => {
     const missions = createExampleCampaign().missions;
     const last = missions[missions.length - 1];
     expect(last.cardsLayout).toBeUndefined();
-    expect(last.arrangement?.extra).toEqual({ left: ['cards'], right: ['notes'] });
+    expect((last.infoBoxes ?? []).length).toBeGreaterThanOrEqual(1);
+    const infoId = last.infoBoxes![0].id;
+    expect(infoId).not.toBe('ExInfoBoxPaperTrail01');
+    expect(last.infoBoxes![0].width).toBe(1);
+    expect(last.arrangement?.extra).toEqual({ left: ['cards'], right: [`info:${infoId}`, 'notes'] });
     expect((last.objectiveCards ?? []).length).toBeGreaterThanOrEqual(4);
     expect((last.notes ?? []).length).toBeGreaterThanOrEqual(2);
     // Each card has a map token of the same number, and ids were regenerated.

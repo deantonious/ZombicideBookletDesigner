@@ -61,11 +61,15 @@ function toPage(blocks: FlowBlock[], left: number[], right: number[]): FlowPage 
  * `balanceLast` the final page's blocks are redistributed over its two columns
  * to make the taller one as short as possible (the same order, a different
  * left/right cut) - used to leave room for the map under the text.
+ * When `bandHeight > 0` (a full-width info-box band under the last page's
+ * columns) and the band would not fit beneath the last page's taller column,
+ * an empty continuation page is appended so the band prints there cleanly.
  */
 export function planFlow(
   blocks: FlowBlock[],
   capacityOf: (pageIndex: number) => number,
   balanceLast = false,
+  bandHeight = 0,
 ): FlowPlan {
   const cols: number[][] = [[]];
   let used = 0;
@@ -117,6 +121,15 @@ export function planFlow(
     }
     if (best !== last.left.length) pages[k] = toPage(blocks, items.slice(0, best), items.slice(best));
   }
+
+  if (bandHeight > 0 && pages.length > 0) {
+    const k = pages.length - 1;
+    const last = pages[k];
+    const hasContent = last.left.length > 0 || last.right.length > 0;
+    if (hasContent && Math.max(last.leftHeight, last.rightHeight) + bandHeight > capacityOf(k) + EPS) {
+      pages.push(toPage(blocks, [], []));
+    }
+  }
   return { pages };
 }
 
@@ -125,19 +138,25 @@ export function planAvailableHeight(
   plan: FlowPlan,
   pageContentHeight: number,
   contHeaderHeight = CONT_HEADER_HEIGHT,
+  bandHeight = 0,
 ): number {
   const k = plan.pages.length - 1;
   const last = plan.pages[k];
-  return Math.max(0, pageContentHeight - (k > 0 ? contHeaderHeight : 0) - last.columnsHeight);
+  return Math.max(0, pageContentHeight - (k > 0 ? contHeaderHeight : 0) - last.columnsHeight - bandHeight);
 }
 
 /**
  * Free height under the last page's columns when EVERY page has a `headerHeight` caption row (the extra page,
  * `.cards-page-header`). `planAvailableHeight` is the mission page's variant (header on continuation pages only).
  */
-export function planAvailableHeightWithHeader(plan: FlowPlan, pageContentHeight: number, headerHeight: number): number {
+export function planAvailableHeightWithHeader(
+  plan: FlowPlan,
+  pageContentHeight: number,
+  headerHeight: number,
+  bandHeight = 0,
+): number {
   const last = plan.pages[plan.pages.length - 1];
-  return Math.max(0, pageContentHeight - headerHeight - (last ? last.columnsHeight : COLUMN_PADDING));
+  return Math.max(0, pageContentHeight - headerHeight - (last ? last.columnsHeight : COLUMN_PADDING) - bandHeight);
 }
 
 /**
@@ -145,9 +164,9 @@ export function planAvailableHeightWithHeader(plan: FlowPlan, pageContentHeight:
  * already excludes the column padding) under its text: where a map placed
  * beside the text ('followObjectivesMapBeside') has to fit.
  */
-export function planBesideHeight(plan: FlowPlan, capacityOf: (pageIndex: number) => number): number {
+export function planBesideHeight(plan: FlowPlan, capacityOf: (pageIndex: number) => number, bandHeight = 0): number {
   const k = plan.pages.length - 1;
-  return Math.max(0, capacityOf(k) - plan.pages[k].rightHeight);
+  return Math.max(0, capacityOf(k) - plan.pages[k].rightHeight - bandHeight);
 }
 
 export interface ChooseFlowArgs {
@@ -162,6 +181,8 @@ export interface ChooseFlowArgs {
   hasMap: boolean;
   /** The user hand-tuned map/legend/diagram positions (they were authored against another flow). */
   hasManualLayout: boolean;
+  /** Height of the full-width 2-column info-box band printed under the last page's columns (0 when none). */
+  bandHeight?: number;
   /**
    * AUTO map decision for a candidate: with `availableHeight` left under the
    * text, does the map want its own page (decideMapOwnPage's threshold)?
@@ -193,21 +214,21 @@ export interface ChosenFlow {
  *   with the literal fill.
  */
 export function chooseFlowPlan(args: ChooseFlowArgs): ChosenFlow {
-  const { blocks, capacityOf, pageContentHeight, mode, hasMap, hasManualLayout, mapWantsOwnPage } = args;
-  const literal = planFlow(blocks, capacityOf, false);
-  const balanced = planFlow(blocks, capacityOf, true);
+  const { blocks, capacityOf, pageContentHeight, mode, hasMap, hasManualLayout, mapWantsOwnPage, bandHeight = 0 } = args;
+  const literal = planFlow(blocks, capacityOf, false, bandHeight);
+  const balanced = planFlow(blocks, capacityOf, true, bandHeight);
   const result = (plan: FlowPlan, ownPage: boolean, isBalanced: boolean): ChosenFlow => ({
     plan,
     ownPage,
-    availableHeight: ownPage ? 0 : planAvailableHeight(plan, pageContentHeight),
+    availableHeight: ownPage ? 0 : planAvailableHeight(plan, pageContentHeight, CONT_HEADER_HEIGHT, bandHeight),
     balanced: isBalanced,
     mapBeside: false,
   });
   if (mode === 'on' && hasMap) return result(literal, true, false);
   if (mode === 'off' || !hasMap) return result(balanced, false, true);
   if (hasManualLayout) return result(literal, true, false);
-  if (!mapWantsOwnPage(planAvailableHeight(literal, pageContentHeight))) return result(literal, false, false);
-  if (!mapWantsOwnPage(planAvailableHeight(balanced, pageContentHeight))) return result(balanced, false, true);
+  if (!mapWantsOwnPage(planAvailableHeight(literal, pageContentHeight, CONT_HEADER_HEIGHT, bandHeight))) return result(literal, false, false);
+  if (!mapWantsOwnPage(planAvailableHeight(balanced, pageContentHeight, CONT_HEADER_HEIGHT, bandHeight))) return result(balanced, false, true);
   return result(literal, true, false);
 }
 
@@ -222,19 +243,19 @@ export function chooseFlowPlan(args: ChooseFlowArgs): ChosenFlow {
  * 4. 'auto': beside unless the map wants its own page there, then own page.
  */
 export function chooseFollowPlan(args: ChooseFlowArgs): ChosenFlow {
-  const { blocks, capacityOf, mode, hasMap, hasManualLayout, mapWantsOwnPage } = args;
-  const plan = planFlow(blocks, capacityOf);
+  const { blocks, capacityOf, mode, hasMap, hasManualLayout, mapWantsOwnPage, bandHeight = 0 } = args;
+  const plan = planFlow(blocks, capacityOf, false, bandHeight);
   const result = (ownPage: boolean): ChosenFlow => ({
     plan,
     ownPage,
-    availableHeight: ownPage ? 0 : planBesideHeight(plan, capacityOf),
+    availableHeight: ownPage ? 0 : planBesideHeight(plan, capacityOf, bandHeight),
     balanced: false,
     mapBeside: !ownPage,
   });
   if (mode === 'on' && hasMap) return result(true);
   if (!hasMap || mode === 'off') return result(false);
   if (hasManualLayout) return result(plan.pages.length !== 1);
-  return result(mapWantsOwnPage(planBesideHeight(plan, capacityOf)));
+  return result(mapWantsOwnPage(planBesideHeight(plan, capacityOf, bandHeight)));
 }
 
 export interface SplitResult {

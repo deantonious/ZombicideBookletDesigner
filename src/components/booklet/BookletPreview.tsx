@@ -106,9 +106,8 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
           pageSize={campaign.pageSize}
           docType={campaign.docType ?? 'MISSIONS'}
           edition={editionLabel}
-          // Whitespace-only override falls back to the theme label rather
-          // than rendering a blank ribbon.
-          ribbonEdition={campaign.ribbonEdition?.trim() || editionLabel}
+          // Undefined inherits the theme label; '' or whitespace hides the edition half.
+          ribbonEdition={campaign.ribbonEdition ?? editionLabel}
           campaignGame={editionTheme.id}
           firstPageIndex={firstPageIndexes[mission.id] ?? 0}
           ribbonSide={resolveRibbonSide(campaign)}

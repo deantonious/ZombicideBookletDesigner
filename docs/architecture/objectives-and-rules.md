@@ -137,6 +137,16 @@ reads/writes `arrangement.map` (automatic / mission page / own page / extra page
 Cards and notes are ordinary sections of the arrangement: in the right column of the mission page by default (after the rules), movable anywhere. Moved to the extra page
 they print there (see `print.md` "Extra page"); the booklet markup is the same `renderNumbered` everywhere.
 
+## Info boxes
+
+Optional rulebook-style callout boxes (`Mission.infoBoxes?: InfoBox[]`, `{ id, title, color, icon, content, width: 1 | 2, image? }`). Absent when empty (`removeInfoBox` deletes the key); read as `mission.infoBoxes ?? []`, no `schemaVersion` bump; `createInfoBox()` defaults to yellow `#ffcb05`, `alert` icon, width `1`.
+
+- **Rich content** (`src/components/booklet/blockText.tsx`): pure `parseBlockText(src)` splits paragraphs on blank lines, groups `- ` lines into `<ul>`, parses inline `**bold**` and `*italic*`, and leaves `[symbol]` tokens untouched for `<RichText>` (no duplication of `richText.tsx`).
+- **Rendering** (`src/components/booklet/InfoBoxView.tsx`): black header with optional inline-SVG round icon (`.info-box-icon`, filled with `box.color`, black glyph: `alert`, `info`, `question`, `skull`, `objective`; `none` hides it and centers the title), heavy italic uppercase title in `box.color`, white body with `2px solid #000` border. Optional image floats `left`/`right` at `widthPct`% (15–70) or sits centered `below`.
+- **Arrangement refs** (`missionArrangement.ts`): `info:<id>` entries (`InfoBoxRef`). Narrow boxes (`width: 1`) live in `mission`/`extra` columns (`left`/`right`) as unsplittable flow blocks (`info-<id>`). Wide boxes (`width: 2`) live in `mission.below`/`extra.below` (omitted when empty so legacy missions stay byte-identical). `normalizeArrangement(raw, infoBoxes)` drops deleted refs, dedupes, moves wrong-width refs between columns and `below`, and appends missing boxes (narrow -> `mission.right`, wide -> `mission.below`). `ARRANGEMENT_PRESETS`, `arrangementsEqual`, and `matchPreset` ignore info refs; `applyArrangementPreset` preserves every info ref in its current zone.
+- **Store** (`campaignStore.ts`): `addInfoBox`, `updateInfoBox` (deletes `image` when set to `undefined`; re-normalizes `arrangement` when `width` changes), `removeInfoBox` (deletes `mission.infoBoxes` when empty and drops stale refs from `arrangement`), `reorderInfoBox`.
+- **Editor** (`InfoBoxesEditor.tsx`): collapsible `RepeatableListEditor` (`collapseId="infoBoxes"`, default closed) with drag-reorder, title, 1/2-column `.toggle-switch`, color swatches + `<input type="color">`, icon picker previewing each SVG in the chosen color, markdown-lite toolbar (`B`/`I`/`•`) + `SymbolPicker`, and image upload/remove/placement/width slider. `MissionArrangementEditor.tsx` renders color-tinted chips (plain functions, never inner components), restricts narrow chips to columns and wide chips to the "Under the text" zones (before the map chip), and filters the "Move to" panel accordingly.
+
 ## Rule-title punctuation
 
 `print.css` used to blindly append a period after every special rule's

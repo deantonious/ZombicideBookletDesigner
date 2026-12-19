@@ -2,6 +2,7 @@ import { nonEmptySectors } from '../map/sectorGeometry';
 import { Fragment, createRef, useEffect, useMemo, useRef, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { Page } from './Page';
 import { RichText } from './richText';
+import { InfoBoxView } from './InfoBoxView';
 import { SideStrip } from './SideStrip';
 import { TileDiagramView } from './TileDiagramView';
 import { MapDiagramView } from './MapDiagramView';
@@ -56,8 +57,8 @@ import { useCampaignSetting } from '../../store/campaignSettingsHooks';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { withTerminalPeriod } from '../../utils/text';
 import { objectiveCardTokenUrl } from '../../data/assetManifest';
-import { resolveArrangement, sectionHasContent } from '../../data/missionArrangement';
-import type { Difficulty, MapSlot, Mission, MissionSectionId, NumberedCard, PageSize, RibbonSide } from '../../data/types';
+import { infoBoxIdOf, isInfoBoxRef, resolveArrangement, sectionHasContent } from '../../data/missionArrangement';
+import type { ArrangementEntry, Difficulty, InfoBox, MapSlot, Mission, MissionSectionId, NumberedCard, PageSize, RibbonSide } from '../../data/types';
 
 const DIFFICULTY_KEY: Record<Difficulty, string> = {
   easy: 'mission.difficultyEasy',
@@ -346,6 +347,28 @@ export function MissionPage({
   // The Mission layout (Mission.arrangement, or derived from the legacy fields): which section sits in which column of
   // the mission page / the extra page, and the map slot. See objectives-and-rules.md "Mission layout (arrangement)".
   const arrangement = resolveArrangement(mission);
+  const infoBoxes = mission.infoBoxes ?? [];
+  const infoBoxById = new Map<string, InfoBox>(infoBoxes.map((b) => [b.id, b]));
+  const resolveBoxes = (refs: readonly `info:${string}`[] | undefined): InfoBox[] =>
+    (refs ?? []).map((ref) => infoBoxById.get(infoBoxIdOf(ref))).filter((b): b is InfoBox => b !== undefined);
+  const missionBelowBoxes = resolveBoxes(arrangement.mission.below);
+  const extraBelowBoxes = resolveBoxes(arrangement.extra.below);
+  const missionBelowBand =
+    missionBelowBoxes.length > 0 ? (
+      <div className="info-band">
+        {missionBelowBoxes.map((box) => (
+          <InfoBoxView key={box.id} box={box} />
+        ))}
+      </div>
+    ) : null;
+  const extraBelowBand =
+    extraBelowBoxes.length > 0 ? (
+      <div className="info-band">
+        {extraBelowBoxes.map((box) => (
+          <InfoBoxView key={box.id} box={box} />
+        ))}
+      </div>
+    ) : null;
   // Objective Cards / Notes (numbered by list position). One markup shared by the classic layout and the flow specs so
   // the hidden measure copy has identical heights. `continued` fragments of a split block drop the badge/story (the
   // badge keeps its width invisibly so the effect text stays aligned).
@@ -442,7 +465,14 @@ export function MissionPage({
     cards: numberedSection(objectiveCards, false),
     notes: numberedSection(notes, true),
   };
-  const naturalOf = (ids: MissionSectionId[]) => ids.map((id) => <Fragment key={id}>{sectionNatural[id]}</Fragment>);
+  const naturalOf = (ids: ArrangementEntry[]) =>
+    ids.map((id) => {
+      if (isInfoBoxRef(id)) {
+        const box = infoBoxById.get(infoBoxIdOf(id));
+        return box ? <InfoBoxView key={id} box={box} /> : null;
+      }
+      return <Fragment key={id}>{sectionNatural[id]}</Fragment>;
+    });
   const naturalLeft = (
     <section className="column">
       <h1>{mission.name}</h1>
@@ -458,8 +488,18 @@ export function MissionPage({
   );
   const naturalRight = <section className="column">{naturalOf(arrangement.mission.right)}</section>;
 
-  // Flow blocks of one section (empty when the section has no content).
-  const sectionSpecs = (id: MissionSectionId): TextBlockSpec[] => {
+  // Flow blocks of one section or info box (empty when it has no content).
+  const sectionSpecs = (id: ArrangementEntry): TextBlockSpec[] => {
+    if (isInfoBoxRef(id)) {
+      const box = infoBoxById.get(infoBoxIdOf(id));
+      if (!box) return [];
+      return [
+        {
+          key: `info-${box.id}`,
+          render: () => <InfoBoxView box={box} />,
+        },
+      ];
+    }
     const out: TextBlockSpec[] = [];
     if (id === 'objectives' && mission.objectives.length > 0) {
       out.push({
@@ -538,7 +578,7 @@ export function MissionPage({
     return out;
   };
   // Blocks of a list of sections; `minColumn` marks where the FIRST of them must start (1 = the right column).
-  const specsFor = (ids: MissionSectionId[], minColumn: number): TextBlockSpec[] => {
+  const specsFor = (ids: ArrangementEntry[], minColumn: number): TextBlockSpec[] => {
     const flat = ids.flatMap(sectionSpecs);
     if (minColumn > 0 && flat.length > 0) flat[0] = { ...flat[0], minColumn };
     return flat;
@@ -581,6 +621,7 @@ export function MissionPage({
     pageContentHeight - (pageIndex > 0 ? CONT_HEADER_HEIGHT : 0) - COLUMN_PADDING - 1;
   const textMeasure = useTextFlow(flowMeasureRef, specs, columnCapacity(1));
   const measureValid = textMeasure !== null && textMeasure.specKeys === specKeys;
+  const missionBandHeight = measureValid ? textMeasure.bandHeight : 0;
   const hasTiles = mission.map.tiles.length > 0;
 
   // ---- Map slot (Mission layout) ---------------------------------------------------------------------------------
@@ -592,25 +633,29 @@ export function MissionPage({
   const besideMode = mapSlot === 'missionColumn';
   // One stream: two or more sections in the left list and nothing in the right one (rules follow the objectives, ...)
   // always use the measured flow, so the text continues in the right column instead of leaving it empty.
-  const hasContent = (ids: MissionSectionId[]) => ids.filter((id) => sectionHasContent(mission, id)).length;
+  const hasContent = (ids: ArrangementEntry[]) => ids.filter((id) => sectionHasContent(mission, id)).length;
   const streamMode = hasContent(arrangement.mission.right) === 0 && hasContent(arrangement.mission.left) >= 2;
   // The text flows only when the classic two-column layout would not fit on a
   // page (or the arrangement is one stream); everything that fits renders exactly as before.
-  const flowNeeded = measureValid && (besideMode || streamMode || textMeasure.naturalHeight > pageContentHeight + 0.5);
+  const flowNeeded = measureValid && (besideMode || streamMode || textMeasure.naturalHeight + missionBandHeight > pageContentHeight + 0.5);
 
   // ---- The extra page(s): own measure + literal plan (no balancing) -------------------------------------------------
   const extraMeasureRef = useRef<HTMLDivElement>(null);
   const extraCapacity = pageContentHeight - EXTRA_HEADER_HEIGHT - COLUMN_PADDING - 1;
   const extraMeasure = useTextFlow(extraMeasureRef, extraSpecs, extraCapacity);
   const extraSpecKeys = specKeysOf(extraSpecs);
+  const extraMeasureValid = extraMeasure !== null && extraMeasure.specKeys === extraSpecKeys;
+  const extraBandHeight = extraMeasureValid ? extraMeasure.bandHeight : 0;
   const extraPlan = useMemo(
-    () => (extraMeasure && extraMeasure.specKeys === extraSpecKeys ? planFlow(extraMeasure.blocks, () => extraCapacity) : null),
-    [extraMeasure, extraSpecKeys, extraCapacity],
+    () => (extraMeasureValid ? planFlow(extraMeasure.blocks, () => extraCapacity, false, extraBandHeight) : null),
+    [extraMeasure, extraMeasureValid, extraCapacity, extraBandHeight],
   );
   const extraLastPage = extraPlan?.pages[extraPlan.pages.length - 1];
   // Room for the map on the LAST extra page: under its columns, or inside its right column.
-  const extraRoomBelow = extraPlan ? planAvailableHeightWithHeader(extraPlan, pageContentHeight, EXTRA_HEADER_HEIGHT) : FALLBACK_AVAILABLE_HEIGHT;
-  const extraRoomColumn = extraPlan && extraLastPage ? Math.max(0, extraCapacity - extraLastPage.rightHeight) : FALLBACK_AVAILABLE_HEIGHT;
+  const extraRoomBelow = extraPlan
+    ? planAvailableHeightWithHeader(extraPlan, pageContentHeight, EXTRA_HEADER_HEIGHT, extraBandHeight)
+    : FALLBACK_AVAILABLE_HEIGHT;
+  const extraRoomColumn = extraPlan && extraLastPage ? Math.max(0, extraCapacity - extraLastPage.rightHeight - extraBandHeight) : FALLBACK_AVAILABLE_HEIGHT;
 
   // Everything the map-page decision needs, WITHOUT the hand-tuned parts
   // (overrides, measured gaps / legend extent) that decideMapOwnPage ignores
@@ -689,8 +734,8 @@ export function MissionPage({
   );
   const extraFallback = extraMapKind !== null && extraMapScale < EXTRA_MAP_MIN_SCALE;
   const mapOnExtra = extraFallback ? null : extraMapKind;
-  // The extra page(s) print only when something is on them: a section with content, or the map.
-  const extraPages = extraSpecs.length > 0 || mapOnExtra !== null ? Math.max(1, extraPlan?.pages.length ?? 1) : 0;
+  // The extra page(s) print only when something is on them: a section with content, a wide info box, or the map.
+  const extraPages = extraSpecs.length > 0 || extraBelowBoxes.length > 0 || mapOnExtra !== null ? Math.max(1, extraPlan?.pages.length ?? 1) : 0;
   // 'off' for every explicit placement (the user chose where the map goes); 'on' for 'ownPage' and the extra-page fallback.
   const mapOwnPageMode: 'auto' | 'on' | 'off' | undefined =
     mapSlot === 'ownPage' || extraFallback ? 'on' : mapSlot === 'missionBelow' || besideMode || extraMapKind ? 'off' : undefined;
@@ -704,6 +749,7 @@ export function MissionPage({
       mode: mapOwnPageMode,
       hasMap: hasTiles && !mapOnExtra,
       hasManualLayout: manualMapLayout,
+      bandHeight: missionBandHeight,
       mapWantsOwnPage: (availableHeight: number) => {
         const room = Math.max(0, availableHeight - inlineCaptionH);
         return decideMapOwnPage({ ...decisionInput, availableHeight: room }, 'auto', true, false, legendMayGoBottom, hasMapCaption)
@@ -712,7 +758,7 @@ export function MissionPage({
     };
     return besideMode ? chooseFollowPlan(args) : chooseFlowPlan(args);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flowNeeded, besideMode, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, mapOnExtra, manualMapLayout, decisionInput, legendMayGoBottom, hasMapCaption, inlineCaptionH]);
+  }, [flowNeeded, besideMode, textMeasure, pageContentHeight, mapOwnPageMode, hasTiles, mapOnExtra, manualMapLayout, missionBandHeight, decisionInput, legendMayGoBottom, hasMapCaption, inlineCaptionH]);
   // True only while the map sits in the right column of the last text page; the flow already decided against an own page.
   const flowMapBeside = !!flow?.mapBeside;
   // The map sits in the right column of the last EXTRA page.
@@ -751,11 +797,12 @@ export function MissionPage({
     flowMapBeside || extraMapColumn ? besideLegendPosition === 'left' || besideLegendPosition === 'right' : legendIsSide,
   );
 
+  const hostHasBand = (mapOnExtra ? extraBelowBoxes.length : missionBelowBoxes.length) > 0;
   const layoutInput = useMemo<LayoutInput>(
     () => ({
       ...decisionInput,
       // In flow mode the room under the text is known from the plan; otherwise
-      // it is measured from the live columns.
+      // it is measured from the live columns (minus any wide info-box band).
       availableHeight: Math.max(
         0,
         (mapOnExtra
@@ -764,18 +811,19 @@ export function MissionPage({
             : extraRoomBelow
           : flow
             ? flow.availableHeight
-            : (measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT)) - inlineCaptionH,
+            : (measuredHeight ?? FALLBACK_AVAILABLE_HEIGHT) - missionBandHeight) - inlineCaptionH,
       ),
       pageMargins: hostMargins,
       mapCaptionClearance: mapCaptionClearance(hasMapCaption, 'inline'),
-      columnGapLeft: columnGaps?.left ?? null,
-      columnGapRight: columnGaps?.right ?? null,
-      columnTextRightOfLeft: columnGaps?.columnTextRightOfLeft ?? null,
-      columnTextLeftOfRight: columnGaps?.columnTextLeftOfRight ?? null,
+      // Prevent dragging the map upward into text columns over a full-width info-box band.
+      columnGapLeft: hostHasBand ? null : (columnGaps?.left ?? null),
+      columnGapRight: hostHasBand ? null : (columnGaps?.right ?? null),
+      columnTextRightOfLeft: hostHasBand ? null : (columnGaps?.columnTextRightOfLeft ?? null),
+      columnTextLeftOfRight: hostHasBand ? null : (columnGaps?.columnTextLeftOfRight ?? null),
       measuredLegendAlong,
       overrides: layoutOverrides,
     }),
-    [decisionInput, flow, mapOnExtra, extraRoomBelow, extraRoomColumn, measuredHeight, hostMargins, columnGaps, measuredLegendAlong, layoutOverrides, inlineCaptionH, hasMapCaption],
+    [decisionInput, flow, mapOnExtra, extraRoomBelow, extraRoomColumn, measuredHeight, missionBandHeight, hostMargins, hostHasBand, columnGaps, measuredLegendAlong, layoutOverrides, inlineCaptionH, hasMapCaption],
   );
   // Map on its own page? (decideMapOwnPage: pure, override-free, so it can't
   // flip with where the map currently renders - see missionLayout.ts and
@@ -1053,6 +1101,11 @@ export function MissionPage({
                 </section>
                 <section className="column" />
               </div>
+              {missionBelowBand && (
+                <div className="flow-band-wrap" data-flow-band>
+                  {missionBelowBand}
+                </div>
+              )}
             </main>
           </div>
 
@@ -1068,6 +1121,7 @@ export function MissionPage({
               )}
             </div>
 
+            {textPages === 1 && missionBelowBand}
             {mapOnFirstPage && !mapBesideMission && mapSection}
           </main>
 
@@ -1104,6 +1158,7 @@ export function MissionPage({
                 <div className="mission-columns" ref={isLast ? lastColumnsRef : undefined}>
                   {renderFlowColumns(page, isLast && mapBesideMission)}
                 </div>
+                {isLast && missionBelowBand}
                 {isLast && !ownPage && !mapOnExtra && !mapBesideMission && mapSection}
               </main>
               {isLast && !ownPage && !mapOnExtra && mapPageExtras}
@@ -1138,6 +1193,7 @@ export function MissionPage({
           mapBelow={mapOnExtra === 'below' ? mapSection : null}
           mapColumn={mapOnExtra === 'column' ? mapSection : null}
           mapExtras={mapOnExtra ? mapPageExtras : null}
+          belowBand={extraBelowBand}
         />
       )}
       {ownPage && extraFallback && mapSheet}

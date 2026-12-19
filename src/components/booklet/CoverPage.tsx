@@ -1,5 +1,6 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Page } from './Page';
+import { CoverFlags } from './CoverFlags';
 import { createCoverPage } from '../../data/factories';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -20,6 +21,9 @@ export function CoverPage({ campaign }: { campaign: Campaign }) {
   const cover = campaign.coverPage ?? createCoverPage();
   const titleOffsetX = cover.titleOffsetX ?? 0;
   const titleOffsetY = cover.titleOffsetY ?? 0;
+  const author = (campaign.author ?? '').trim();
+  const showFlags = cover.showFlags ?? true;
+  const showAuthor = cover.showAuthor ?? true;
 
   // Drag-to-reposition the title: writes continuously on every pointermove
   // (like StainSelectionHandles/ArtworkSelectionHandles do for their own
@@ -78,6 +82,13 @@ export function CoverPage({ campaign }: { campaign: Campaign }) {
           <div className="cover-hazard-stripe">
             {cover.caption && <div className="cover-caption">{cover.caption}</div>}
           </div>
+          {showFlags && <CoverFlags />}
+          {showAuthor && author && (
+            <div className="cover-author-tag">
+              <span className="by">{t('coverPage.authorBy')}</span>
+              <span className="name">{author}</span>
+            </div>
+          )}
         </div>
       </Page>
     </div>

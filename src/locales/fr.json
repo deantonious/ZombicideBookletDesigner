@@ -46,15 +46,20 @@
   "campaign": {
     "settingsTitle": "Paramètres de la Campagne",
     "title": "Titre de la Campagne",
+    "author": "Auteur de la campagne",
+    "authorPlaceholder": "Imprimé sur la couverture",
     "edition": "Édition du Jeu",
     "ribbonTitle": "Titre du Ruban",
     "ribbonEdition": "Édition du Ruban",
+    "ribbonEditionReset": "Réinitialiser à l'édition du jeu",
     "pageSize": "Format de Page"
   },
   "cover": {
     "title": "Page de Couverture",
     "includeTooltip": "Inclure une page de couverture",
     "caption": "Légende",
+    "showFlags": "Drapeaux de langue",
+    "showAuthor": "Afficher l'auteur",
     "illustration": "Illustration",
     "illustrationAlt": "Aperçu de l'illustration de couverture",
     "replaceImage": "Remplacer l'Image",
@@ -123,6 +128,40 @@
     "textPlaceholder": "Texte de la note",
     "label": "Note n°{n}"
   },
+  "infoBoxes": {
+    "title": "Encadrés d'information",
+    "addLabel": "Ajouter un encadré",
+    "emptyHint": "Facultatif. Encadrés de style livret de règles (1 ou 2 colonnes).",
+    "titlePlaceholder": "Titre de l'encadré",
+    "contentPlaceholder": "Texte de l'encadré (**gras**, *italique*, - liste, symboles [d6])",
+    "widthLabel": "Largeur",
+    "width1": "1 colonne",
+    "width2": "2 colonnes",
+    "color": "Couleur",
+    "customColor": "Couleur personnalisée",
+    "icon": "Icône",
+    "iconNone": "Aucune",
+    "iconAlert": "Alerte",
+    "iconInfo": "Info",
+    "iconQuestion": "Question",
+    "iconSkull": "Crâne",
+    "iconObjective": "Objectif",
+    "formatBold": "Gras",
+    "formatItalic": "Italique",
+    "formatList": "Liste à puces",
+    "image": "Image",
+    "uploadImage": "Importer une image",
+    "replaceImage": "Remplacer l'image",
+    "removeImage": "Supprimer l'image",
+    "placement": "Position",
+    "placementLeft": "Gauche",
+    "placementRight": "Droite",
+    "placementBelow": "Sous le texte",
+    "imageWidth": "Largeur d'image",
+    "defaultLabel": "Encadré {n}",
+    "moveMissionBelow": "Page de la mission, sous le texte",
+    "moveExtraBelow": "Page supplémentaire, sous le texte"
+  },
   "missionLayout": {
     "title": "Disposition de la mission",
     "custom": "Personnalisée",
@@ -180,7 +219,8 @@
   },
   "coverPage": {
     "illustrationAlt": "Illustration de couverture",
-    "placeholderHint": "Ajoutez une illustration de couverture dans les Paramètres de la Campagne"
+    "placeholderHint": "Ajoutez une illustration de couverture dans les Paramètres de la Campagne",
+    "authorBy": "UNE CAMPAGNE DE"
   },
   "artwork": {
     "customTitle": "Illustration personnalisée",
@@ -286,7 +326,7 @@
     "categoryObjectives": "Cartes Objectif",
     "categorySurvivors": "Survivants",
     "categoryZombies": "Zombies",
-    "expansionBase": "Jeu de Base",
+    "expansionBase": "Jeu de base",
     "expansionZC": "Washington Z.C.",
     "expansionFH": "Fort Hendrix",
     "expansionRio": "Rio Z Janeiro",
@@ -630,9 +670,9 @@
   },
   "games": {
     "classic": {
-      "label": "Classic Zombicide",
+      "label": "Zombicide Classique",
       "expansions": {
-        "base": "Base Game",
+        "base": "Jeu de base",
         "prison-outbreak": "Prison Outbreak",
         "toxic-city-mall": "Toxic City Mall",
         "rue-morgue": "Rue Morgue",
@@ -641,7 +681,7 @@
       }
     },
     "fantasy": {
-      "label": "Fantasy Zombicide",
+      "label": "Zombicide Fantasy",
       "expansions": {
         "black-plague": "Black Plague",
         "wulfsburg": "Wulfsburg",
@@ -652,26 +692,26 @@
       }
     },
     "scifi": {
-      "label": "SciFi Zombicide",
+      "label": "Zombicide Science-Fiction",
       "expansions": {
-        "base": "Base Game",
+        "base": "Jeu de base",
         "extras": "Extras"
       }
     },
     "aotd": {
-      "label": "Army of The Dead",
+      "label": "Army of the Dead",
       "expansions": {
-        "base": "Base Game"
+        "base": "Jeu de base"
       }
     },
     "western": {
-      "label": "Western Zombicide",
+      "label": "Zombicide Western",
       "expansions": {
-        "base": "Base Game"
+        "base": "Jeu de base"
       }
     },
     "zombicide2e": {
-      "label": "Modern Zombicide"
+      "label": "Zombicide Moderne"
     }
   },
   "library": {

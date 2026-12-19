@@ -11,6 +11,8 @@ export interface Objective {
 export interface SpecialRule {
   id: string;
   title: string;
+  // Optional author name shown on the cover as a taped black tag. No schemaVersion bump.
+  author?: string;
   description: string;
 }
 
@@ -103,6 +105,27 @@ export type CardsLayout = 'withRules' | 'afterMap';
 /** The four text sections of a mission that the Mission layout arranger moves around. */
 export type MissionSectionId = 'objectives' | 'rules' | 'cards' | 'notes';
 
+export type InfoBoxIcon = 'none' | 'alert' | 'info' | 'question' | 'skull' | 'objective';
+
+export interface InfoBoxImage {
+  dataUrl: string;
+  placement: 'left' | 'right' | 'below';
+  widthPct: number; // 15..70
+}
+
+export interface InfoBox {
+  id: string;
+  title: string;
+  color: string; // hex, default '#ffcb05'
+  icon: InfoBoxIcon;
+  content: string; // markdown-lite, see blockText.tsx
+  width: 1 | 2;
+  image?: InfoBoxImage;
+}
+
+export type InfoBoxRef = `info:${string}`;
+export type ArrangementEntry = MissionSectionId | InfoBoxRef;
+
 /** Where the main map goes (see docs/architecture/objectives-and-rules.md "Mission layout"). */
 export type MapSlot =
   | 'auto' // under the mission text if it fits at an acceptable scale, else its own page
@@ -115,8 +138,8 @@ export type MapSlot =
 /** Per-mission arrangement of the text sections over the mission page and the optional extra page (two columns each),
  * plus the map slot. Order inside a list = print order. Optional, no schemaVersion bump: read via `resolveArrangement`. */
 export interface MissionArrangement {
-  mission: { left: MissionSectionId[]; right: MissionSectionId[] };
-  extra: { left: MissionSectionId[]; right: MissionSectionId[] };
+  mission: { left: ArrangementEntry[]; right: ArrangementEntry[]; below?: InfoBoxRef[] };
+  extra: { left: ArrangementEntry[]; right: ArrangementEntry[]; below?: InfoBoxRef[] };
   map: MapSlot;
 }
 
@@ -299,6 +322,9 @@ export interface Mission {
   // absent when empty; no schemaVersion bump.
   objectiveCards?: NumberedCard[];
   notes?: NumberedCard[];
+  // Optional rulebook-style info boxes (1 or 2 columns wide). Absent when
+  // empty; no schemaVersion bump. Always read as `mission.infoBoxes ?? []`.
+  infoBoxes?: InfoBox[];
   map: MapState;
   // Further maps, in print order, after `map` (the main/first map).
   // Optional and possibly undefined at runtime - read via
@@ -360,6 +386,10 @@ export interface CoverPage {
   // CSS default, no separate print-only handling needed.
   titleOffsetX: number;
   titleOffsetY: number;
+  // Optional language-flag badges above the cover caption. Absent means true.
+  showFlags?: boolean;
+  // Optional toggle to show/hide the taped author tag on the cover. Absent means true.
+  showAuthor?: boolean;
 }
 
 // A user-uploaded artwork image, kept campaign-wide (not per-mission) so it
@@ -393,6 +423,8 @@ export interface Campaign {
   schemaVersion: typeof CAMPAIGN_SCHEMA_VERSION;
   id: string;
   title: string;
+  // Optional author name shown on the cover as a taped black tag. No schemaVersion bump.
+  author?: string;
   // An EditionTheme id (see data/editionThemes.ts), selected via Campaign
   // Settings' "Game Edition" <select> - drives the printed booklet's visual
   // theme (page background, side ribbon, cover art, fonts, a few accent

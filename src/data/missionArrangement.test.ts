@@ -2,13 +2,16 @@ import { describe, expect, it } from 'vitest';
 import {
   ARRANGEMENT_PRESETS,
   SECTION_IDS,
+  applyArrangementPreset,
+  arrangementsEqual,
   deriveLegacyArrangement,
+  findSection,
   matchPreset,
   moveSection,
   normalizeArrangement,
   resolveArrangement,
 } from './missionArrangement';
-import type { MissionArrangement } from './types';
+import type { InfoBox, MissionArrangement } from './types';
 
 const empty = { extra: { left: [] as never[], right: [] as never[] } };
 
@@ -103,5 +106,74 @@ describe('presets and moves', () => {
     expect(toExtra.mission.right).toEqual(['cards', 'notes']);
     expect(toExtra.extra.left).toEqual(['rules']);
     expect(base.mission.right).toEqual(['rules', 'cards', 'notes']); // input untouched
+  });
+});
+
+describe('info boxes in arrangement', () => {
+  const narrow: InfoBox = { id: 'b1', title: 'Tip', color: '#ffcb05', icon: 'alert', content: '', width: 1 };
+  const wide: InfoBox = { id: 'b2', title: 'Credits', color: '#ffcb05', icon: 'none', content: '', width: 2 };
+
+  it('keeps legacy missions without infoBoxes byte-identical (no below keys)', () => {
+    const resolved = resolveArrangement({});
+    expect('below' in resolved.mission).toBe(false);
+    expect('below' in resolved.extra).toBe(false);
+    expect(JSON.stringify(resolved)).toBe(JSON.stringify(ARRANGEMENT_PRESETS[0].arrangement));
+  });
+
+  it('appends missing boxes, drops deleted refs, dedupes, and fixes wrong-width zones', () => {
+    const normalized = normalizeArrangement(
+      {
+        mission: {
+          left: ['objectives', 'info:b2', 'info:deleted'],
+          right: ['rules', 'cards', 'notes', 'info:b1'],
+          below: ['info:b1', 'info:b2'],
+        },
+        extra: { left: [], right: [], below: ['info:deleted'] },
+        map: 'auto',
+      },
+      [narrow, wide],
+    );
+    // b2 was wide in mission.left -> moved to mission.below; b1 was already seen in mission.right -> kept there
+    expect(normalized.mission.left).toEqual(['objectives']);
+    expect(normalized.mission.right).toEqual(['rules', 'cards', 'notes', 'info:b1']);
+    expect(normalized.mission.below).toEqual(['info:b2']);
+    expect('below' in normalized.extra).toBe(false);
+
+    // Narrow box in extra.below moves to extra.right; wide missing box appends to mission.below
+    const fixed = normalizeArrangement(
+      {
+        mission: { left: ['objectives'], right: ['rules', 'cards', 'notes'] },
+        extra: { left: [], right: [], below: ['info:b1'] },
+        map: 'auto',
+      },
+      [narrow, wide],
+    );
+    expect(fixed.extra.right).toEqual(['info:b1']);
+    expect('below' in fixed.extra).toBe(false);
+    expect(fixed.mission.below).toEqual(['info:b2']);
+  });
+
+  it('moves info refs into and out of below and finds them', () => {
+    const start = normalizeArrangement(ARRANGEMENT_PRESETS[0].arrangement, [narrow, wide]);
+    expect(findSection(start, 'info:b2')).toEqual({ zone: 'missionBelow', index: 0 });
+    const moved = moveSection(start, 'info:b2', 'extraBelow');
+    expect('below' in moved.mission).toBe(false);
+    expect(moved.extra.below).toEqual(['info:b2']);
+    expect(findSection(moved, 'info:b2')).toEqual({ zone: 'extraBelow', index: 0 });
+  });
+
+  it('presets ignore info refs for matching and preserve them when applied', () => {
+    const start = normalizeArrangement(ARRANGEMENT_PRESETS[0].arrangement, [narrow, wide]);
+    expect(arrangementsEqual(start, ARRANGEMENT_PRESETS[0].arrangement)).toBe(true);
+    expect(matchPreset(start)?.id).toBe('classic');
+
+    const withExtra = moveSection(moveSection(start, 'info:b1', 'missionLeft'), 'info:b2', 'extraBelow');
+    const applied = applyArrangementPreset(withExtra, ARRANGEMENT_PRESETS[2].arrangement); // extraCards
+    expect(applied.mission.left).toEqual(['objectives', 'info:b1']);
+    expect(applied.mission.right).toEqual(['rules']);
+    expect(applied.extra.left).toEqual(['cards']);
+    expect(applied.extra.right).toEqual(['notes']);
+    expect(applied.extra.below).toEqual(['info:b2']);
+    expect(matchPreset(applied)?.id).toBe('extraCards');
   });
 });

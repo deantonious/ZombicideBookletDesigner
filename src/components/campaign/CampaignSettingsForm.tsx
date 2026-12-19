@@ -23,6 +23,17 @@ export function CampaignSettingsForm() {
       </div>
 
       <div className="input-group">
+        <label htmlFor="campaign-author">{t('campaign.author')}</label>
+        <input
+          id="campaign-author"
+          type="text"
+          placeholder={t('campaign.authorPlaceholder')}
+          value={campaign.author ?? ''}
+          onChange={(e) => updateCampaignMeta({ author: e.target.value })}
+        />
+      </div>
+
+      <div className="input-group">
         <label htmlFor="campaign-edition">{t('campaign.edition')}</label>
         <select
           id="campaign-edition"
@@ -37,6 +48,8 @@ export function CampaignSettingsForm() {
         </select>
       </div>
 
+      <hr className="sidebar-divider" />
+
       <div className="input-group">
         <label htmlFor="campaign-doc-type">{t('campaign.ribbonTitle')}</label>
         <input
@@ -49,15 +62,28 @@ export function CampaignSettingsForm() {
 
       <div className="input-group">
         <label htmlFor="campaign-ribbon-edition">{t('campaign.ribbonEdition')}</label>
-        <input
-          id="campaign-ribbon-edition"
-          type="text"
-          // Shows the inherited theme label until the user types something -
-          // while no override is stored (ribbonEdition undefined), the ribbon
-          // keeps following the Game Edition selector above.
-          value={campaign.ribbonEdition ?? t(getEditionTheme(campaign.edition).labelKey)}
-          onChange={(e) => updateCampaignMeta({ ribbonEdition: e.target.value })}
-        />
+        <div className="ribbon-edition-row">
+          <input
+            id="campaign-ribbon-edition"
+            type="text"
+            // Shows the inherited theme label until the user types something -
+            // while no override is stored (ribbonEdition undefined), the ribbon
+            // keeps following the Game Edition selector above.
+            value={campaign.ribbonEdition ?? t(getEditionTheme(campaign.edition).labelKey)}
+            onChange={(e) => updateCampaignMeta({ ribbonEdition: e.target.value })}
+          />
+          {campaign.ribbonEdition !== undefined && (
+            <button
+              type="button"
+              className="icon-btn"
+              title={t('campaign.ribbonEditionReset')}
+              aria-label={t('campaign.ribbonEditionReset')}
+              onClick={() => updateCampaignMeta({ ribbonEdition: undefined })}
+            >
+              ↺
+            </button>
+          )}
+        </div>
       </div>
 
       <AppSettingsFields />

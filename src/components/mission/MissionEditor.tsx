@@ -3,6 +3,7 @@ import { MissionSettingsForm } from './MissionSettingsForm';
 import { ObjectivesEditor } from './ObjectivesEditor';
 import { SpecialRulesEditor } from './SpecialRulesEditor';
 import { NumberedCardsEditor } from './NumberedCardsEditor';
+import { InfoBoxesEditor } from './InfoBoxesEditor';
 import { MissionArrangementEditor } from './MissionArrangementEditor';
 
 export function MissionEditor({ missionId }: { missionId: string }) {
@@ -20,6 +21,7 @@ export function MissionEditor({ missionId }: { missionId: string }) {
         <SpecialRulesEditor missionId={missionId} />
         <NumberedCardsEditor missionId={missionId} list="objectiveCards" />
         <NumberedCardsEditor missionId={missionId} list="notes" />
+        <InfoBoxesEditor missionId={missionId} />
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import type { Campaign, Mission, NumberedCard } from './types';
+import type { Campaign, InfoBox, Mission, NumberedCard } from './types';
 
 const FFFD = '\uFFFD';
 const isLetter = (c: string | undefined): boolean => !!c && /\p{L}/u.test(c);
@@ -66,10 +66,18 @@ function repairMission(m: Mission): Mission {
       : list;
   const objectiveCards = fixCards(m.objectiveCards);
   const notes = fixCards(m.notes);
+  const infoBoxes: InfoBox[] | undefined = Array.isArray(m.infoBoxes)
+    ? m.infoBoxes.map((b) => {
+        const title = fix(b.title);
+        const content = fix(b.content);
+        return title === b.title && content === b.content ? b : { ...b, title, content };
+      })
+    : m.infoBoxes;
   if (!changed) return m;
   const out: Mission = { ...m, name, description, objectives, specialRules };
   if (objectiveCards) out.objectiveCards = objectiveCards;
   if (notes) out.notes = notes;
+  if (infoBoxes) out.infoBoxes = infoBoxes;
   return out;
 }
 

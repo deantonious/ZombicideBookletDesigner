@@ -198,6 +198,50 @@ describe('campaignStore', () => {
     expect(get().arrangement?.map).toBe('extraBelow');
   });
 
+  it('updateCampaignMeta deletes a key when set to undefined and supports author', () => {
+    const { updateCampaignMeta } = useCampaignStore.getState();
+    updateCampaignMeta({ ribbonEdition: 'CUSTOM', author: 'Jane' });
+    expect(useCampaignStore.getState().campaign.ribbonEdition).toBe('CUSTOM');
+    expect(useCampaignStore.getState().campaign.author).toBe('Jane');
+
+    updateCampaignMeta({ ribbonEdition: undefined });
+    expect('ribbonEdition' in useCampaignStore.getState().campaign).toBe(false);
+  });
+
+  it('manages infoBoxes and keeps arrangement in sync across add, width change, reorder, and remove', () => {
+    const { addMission, addInfoBox, updateInfoBox, reorderInfoBox, removeInfoBox } = useCampaignStore.getState();
+    const missionId = addMission();
+    const get = () => useCampaignStore.getState().campaign.missions.find((m) => m.id === missionId)!;
+
+    addInfoBox(missionId);
+    addInfoBox(missionId);
+    expect(get().infoBoxes).toHaveLength(2);
+    const [b1, b2] = get().infoBoxes!;
+    expect(get().arrangement?.mission.right).toEqual(['rules', 'cards', 'notes', `info:${b1.id}`, `info:${b2.id}`]);
+
+    // Switching width to 2 moves the ref to mission.below
+    updateInfoBox(missionId, b1.id, { width: 2, title: 'Wide Box' });
+    expect(get().arrangement?.mission.right).toEqual(['rules', 'cards', 'notes', `info:${b2.id}`]);
+    expect(get().arrangement?.mission.below).toEqual([`info:${b1.id}`]);
+
+    // Reorder swaps the list entries
+    reorderInfoBox(missionId, 0, 1);
+    expect(get().infoBoxes!.map((b) => b.id)).toEqual([b2.id, b1.id]);
+
+    // Setting image: undefined deletes the image key
+    updateInfoBox(missionId, b1.id, { image: { dataUrl: 'data:image/png;base64,abc', placement: 'left', widthPct: 40 } });
+    expect(get().infoBoxes!.find((b) => b.id === b1.id)?.image?.widthPct).toBe(40);
+    updateInfoBox(missionId, b1.id, { image: undefined });
+    expect('image' in get().infoBoxes!.find((b) => b.id === b1.id)!).toBe(false);
+
+    // Removing boxes cleans arrangement refs and deletes mission.infoBoxes when empty
+    removeInfoBox(missionId, b1.id);
+    expect('below' in get().arrangement!.mission).toBe(false);
+    removeInfoBox(missionId, b2.id);
+    expect('infoBoxes' in get()).toBe(false);
+    expect(get().arrangement?.mission.right).toEqual(['rules', 'cards', 'notes']);
+  });
+
   it('places and moves tiles on the grid, and clears the map', () => {
     const { addMission, addTile, updateTilePosition, addToken, clearMap } = useCampaignStore.getState();
     const missionId = addMission();

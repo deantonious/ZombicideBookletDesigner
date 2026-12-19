@@ -10,6 +10,18 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.21.0',
+    date: '2026-12-19',
+    changes: [
+      'Missions can now include rulebook-style Info boxes (1 or 2 columns wide) with a custom title, colour, icon, bold/italic/bullet formatting, inline symbols, and an optional image (left, right, or below), placed via the Mission layout panel.',
+      'Covers can now show a taped black author tag and language flags (UK+US for English, Spain for Spanish, France for French), each with its own toggle in the Cover Page section.',
+      'The side ribbon hides empty title or edition halves and the blood-stain separator between them, and Ribbon Edition has a reset button (↺) to go back to the game edition label.',
+      'Game and expansion family names are now translated into Spanish and French (official English product titles are kept), and the tile importer preserves existing non-English translations.',
+      'Campaign Settings and Cover Page toggles are reorganized into cleaner grouped rows with unclipped labels.',
+      'The example campaign’s fourth mission (Paper Trail) now includes a 1-column info box ("THE DOSSIER") above the Notes block.',
+    ],
+  },
+  {
     version: '1.20.0',
     date: '2026-12-19',
     changes: [

@@ -35,7 +35,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 ### Booklet and printing
 - The always-visible preview **is** the print layout. Press **Print** and choose "Save as PDF" in your browser's dialog (crisp vector text, no separate PDF export).
 - Per-campaign visual theme (fonts, colours, background art) driven by the Game Edition, with the yellow side **ribbon** (always right, always left, or alternating like a printed book) and optional **page numbers**.
-- Optional illustrated **cover page** with a draggable title, edition, illustration and caption.
+- Optional illustrated **cover page** with a draggable title, edition, illustration, caption, optional taped author tag and language flags.
 - Page sizes: A4 and the original Zombicide booklet size.
 - Long mission text flows from the left column into the right column, then onto extra pages marked "(continued)". A map that would print too small moves to its own page (Auto / Own page / Same page).
 - A **required-tiles diagram** and a "Material needed" list, grouped by game (or by game and expansion), with a fixed colour per game line.
@@ -55,6 +55,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - Name, difficulty, survivors, duration and description.
 - **Objectives** (Ordered or Unordered, drag to reorder) and **special rules**.
 - Optional numbered **Objective Cards** (a handwritten story line plus an effect, printed with the matching Objective Card token) and **Notes** ("Note #1 - ..."), both drag-to-reorder.
+- Optional rulebook-style **Info boxes** (1 or 2 columns wide) with custom title, colour, vector icon, formatting, inline symbols and an optional image.
 - **Mission layout**: drag Objectives, Special Rules, Objective Cards, Notes and the map onto small page thumbnails (mission page, map page, extra page, two columns each) or pick a preset; the booklet follows it, and text that does not fit continues in the next column.
 - **Inline symbols**: dice faces and game icons typed as `[d3]` or `[noise]` and shown as small pictures. A symbol bar pops up while you type ([reference](#-inline-symbols-reference)).
 
@@ -67,7 +68,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - Any number of missions; drag to reorder in the sidebar.
 - Settings (grouping, sector grid, tile colours, ribbon side, page numbers) are **saved with the campaign**.
 - **Autosave** to the browser plus **JSON export / import**.
-- **Load Example** loads a finished 3-mission sample campaign (it also opens automatically the first time you launch the app).
+- **Load Example** loads a finished 4-mission sample campaign (it also opens automatically the first time you launch the app).
 
 ### Mission Library and Campaign Generator
 - **Mission Library**: browse and search 240+ missions with map previews and add any of them to your campaign.

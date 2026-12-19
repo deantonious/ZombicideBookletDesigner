@@ -46,15 +46,20 @@
   "campaign": {
     "settingsTitle": "Campaign Settings",
     "title": "Campaign Title",
+    "author": "Campaign Author",
+    "authorPlaceholder": "Printed on the cover",
     "edition": "Game Edition",
     "ribbonTitle": "Ribbon Title",
     "ribbonEdition": "Ribbon Edition",
+    "ribbonEditionReset": "Reset to game edition",
     "pageSize": "Page Size"
   },
   "cover": {
     "title": "Cover Page",
     "includeTooltip": "Include a cover page",
     "caption": "Caption",
+    "showFlags": "Language flags",
+    "showAuthor": "Show author",
     "illustration": "Illustration",
     "illustrationAlt": "Cover illustration preview",
     "replaceImage": "Replace Image",
@@ -123,6 +128,40 @@
     "textPlaceholder": "Note text",
     "label": "Note #{n}"
   },
+  "infoBoxes": {
+    "title": "Info boxes",
+    "addLabel": "Add Info Box",
+    "emptyHint": "Optional. Rulebook-style callout boxes (1 or 2 columns wide).",
+    "titlePlaceholder": "Box title",
+    "contentPlaceholder": "Box text (**bold**, *italic*, - list, [d6] symbols)",
+    "widthLabel": "Width",
+    "width1": "1 column",
+    "width2": "2 columns",
+    "color": "Color",
+    "customColor": "Custom color",
+    "icon": "Icon",
+    "iconNone": "None",
+    "iconAlert": "Alert",
+    "iconInfo": "Info",
+    "iconQuestion": "Question",
+    "iconSkull": "Skull",
+    "iconObjective": "Objective",
+    "formatBold": "Bold",
+    "formatItalic": "Italic",
+    "formatList": "Bullet list",
+    "image": "Image",
+    "uploadImage": "Upload image",
+    "replaceImage": "Replace image",
+    "removeImage": "Remove image",
+    "placement": "Placement",
+    "placementLeft": "Left",
+    "placementRight": "Right",
+    "placementBelow": "Below text",
+    "imageWidth": "Image width",
+    "defaultLabel": "Info box {n}",
+    "moveMissionBelow": "Mission page, under the text",
+    "moveExtraBelow": "Extra page, under the text"
+  },
   "missionLayout": {
     "title": "Mission layout",
     "custom": "Custom",
@@ -180,7 +219,8 @@
   },
   "coverPage": {
     "illustrationAlt": "Cover illustration",
-    "placeholderHint": "Add a cover illustration in Campaign Settings"
+    "placeholderHint": "Add a cover illustration in Campaign Settings",
+    "authorBy": "A CAMPAIGN BY"
   },
   "artwork": {
     "customTitle": "Custom artwork",

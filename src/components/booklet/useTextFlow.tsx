@@ -33,6 +33,8 @@ export interface FlowBlockInstance {
 export interface TextMeasure {
   /** Height of the classic two-column layout (left: intro+objectives, right: rules), padding included. */
   naturalHeight: number;
+  /** Height of the full-width 2-column info-box band (`[data-flow-band]`), margins included (0 when absent). */
+  bandHeight: number;
   blocks: FlowBlockInstance[];
   /** Keys of the specs this was measured for (stale when the spec list changed). */
   specKeys: string;
@@ -133,8 +135,10 @@ export function useTextFlow(
       });
     });
 
+    const bandEl = root.querySelector<HTMLElement>('[data-flow-band]');
     const next: TextMeasure = {
       naturalHeight: round(naturalEl.getBoundingClientRect().height),
+      bandHeight: round(bandEl ? bandEl.getBoundingClientRect().height : 0),
       blocks,
       specKeys: specKeysOf(currentSpecs),
     };

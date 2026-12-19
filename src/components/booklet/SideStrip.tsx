@@ -17,12 +17,14 @@ export function SideStrip({
   pageIndex?: number;
 }) {
   const pageNumbers = useCampaignSetting('pageNumbers');
+  const hasDocType = docType.trim().length > 0;
+  const hasEdition = edition.trim().length > 0;
   return (
     <div className={left ? 'side-strip side-strip-left' : 'side-strip'}>
       <div className="strip-title">
-        <span className="doc-type">{docType.toUpperCase()}</span>
-        <span className="stain bullet">X</span>
-        <span className="doc-edition">{edition.toUpperCase()}</span>
+        {hasDocType && <span className="doc-type">{docType.toUpperCase()}</span>}
+        {hasDocType && hasEdition && <span className="stain bullet">X</span>}
+        {hasEdition && <span className="doc-edition">{edition.toUpperCase()}</span>}
       </div>
       {pageNumbers && pageIndex !== undefined && <div className="page-number">{pageIndex + 1}</div>}
     </div>
