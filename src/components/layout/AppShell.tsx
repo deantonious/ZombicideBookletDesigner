@@ -18,6 +18,10 @@ import { ChangelogModal } from './ChangelogModal';
 import { LicenseModal } from './LicenseModal';
 import { CampaignGeneratorWizard } from '../generator/CampaignGeneratorWizard';
 import { MissionLibraryModal } from '../library/MissionLibraryModal';
+import { CardLibraryModal } from '../cards/CardLibraryModal';
+import { CardDesignerModal } from '../cards/CardDesignerModal';
+import { CardPrintDialog } from '../cards/CardPrintDialog';
+import { useCardModalStore } from '../../store/cardModalStore';
 import { ConfirmModal } from './ConfirmModal';
 import { APP_VERSION } from '../../version';
 import { useTranslation } from '../../i18n/LocaleContext';
@@ -43,6 +47,13 @@ export function AppShell() {
   const [licenseOpen, setLicenseOpen] = useState(false);
   const [generatorOpen, setGeneratorOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
+  const cardLibraryOpen = useCardModalStore((s) => s.libraryOpen);
+  const cardDesigner = useCardModalStore((s) => s.designer);
+  const cardPrintCards = useCardModalStore((s) => s.printCards);
+  const openCardLibrary = useCardModalStore((s) => s.openLibrary);
+  const closeCardLibrary = useCardModalStore((s) => s.closeLibrary);
+  const closeCardDesigner = useCardModalStore((s) => s.closeDesigner);
+  const closeCardPrint = useCardModalStore((s) => s.closePrintDialog);
 
   const closeDrawer = useCallback((restoreFocus = false) => {
     setDrawerOpen(false);
@@ -149,6 +160,10 @@ export function AppShell() {
                 closeDrawer(false);
                 setLibraryOpen(true);
               }}
+              onOpenCards={() => {
+                closeDrawer(false);
+                openCardLibrary();
+              }}
             />
           </div>
           <div className="sidebar-footer">
@@ -205,6 +220,16 @@ export function AppShell() {
       {licenseOpen && <LicenseModal onClose={() => setLicenseOpen(false)} />}
       {generatorOpen && <CampaignGeneratorWizard onClose={() => setGeneratorOpen(false)} />}
       {libraryOpen && <MissionLibraryModal onClose={() => setLibraryOpen(false)} />}
+      {cardLibraryOpen && <CardLibraryModal onClose={closeCardLibrary} />}
+      {cardDesigner && (
+        <CardDesignerModal
+          key={cardDesigner.card.id}
+          initialCard={cardDesigner.card}
+          mode={cardDesigner.mode}
+          onClose={closeCardDesigner}
+        />
+      )}
+      {cardPrintCards && <CardPrintDialog cards={cardPrintCards} onClose={closeCardPrint} />}
       <ConfirmModal />
     </>
   );

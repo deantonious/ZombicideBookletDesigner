@@ -1,0 +1,1117 @@
+/* Card Studio styles (CardLibraryModal, CardDesignerModal, CardPrintDialog, forms).
+   Scoped under .card-* and shares the global --sb-* / .modal-* tokens from editor.css. */
+
+.card-library-panel {
+    max-width: 1120px;
+}
+
+.card-designer-panel {
+    max-width: 1320px;
+    width: 96vw;
+    height: min(92vh, 920px);
+}
+
+.card-print-panel {
+    max-width: 680px;
+}
+
+.card-header-meta {
+    margin-left: auto;
+    padding-left: 16px;
+    font-size: 9pt;
+    color: #fff;
+    opacity: 0.78;
+    white-space: nowrap;
+}
+
+/* Keep RibbonColorField compact inside Card Studio forms (independent of sidebar.css) */
+.card-field .ribbon-color-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-field .ribbon-color-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.card-field .ribbon-color-swatch {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 2px solid #000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10pt;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.card-field .ribbon-color-picker {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #000;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: none;
+    overflow: hidden;
+}
+
+.card-field .ribbon-color-picker input[type='color'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+}
+
+.card-field .ribbon-color-picker-icon {
+    width: 14px;
+    height: 14px;
+    display: block;
+    pointer-events: none;
+}
+
+.card-field .ribbon-color-hex {
+    width: 82px;
+    height: 26px;
+    font-family: monospace;
+    font-size: 9pt;
+    text-transform: uppercase;
+}
+
+.card-library-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.75em 1em;
+    border-bottom: 2px solid #000;
+    background: #f6f6f4;
+}
+
+.card-library-controls .btn {
+    margin: 0;
+}
+
+.card-library-search {
+    flex: 1 1 180px;
+    min-width: 140px;
+}
+
+.card-new-wrap,
+.card-export-wrap {
+    position: relative;
+}
+
+.card-new-menu,
+.card-export-menu {
+    position: absolute;
+    left: 0;
+    min-width: 190px;
+    background: #fff;
+    border: 2px solid #000;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+}
+
+.card-new-menu {
+    top: calc(100% + 4px);
+}
+
+.card-export-menu {
+    bottom: calc(100% + 4px);
+}
+
+.card-new-menu button {
+    text-align: left;
+    background: #fff;
+    border: 1px solid transparent;
+    padding: 6px 8px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+}
+
+.card-new-menu button:hover {
+    background: #fecc00;
+    border-color: #000;
+}
+
+.card-export-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 8.5pt;
+    font-weight: bold;
+    padding: 2px 4px;
+}
+
+.card-export-opt select {
+    height: 24px;
+    width: auto;
+}
+
+.card-print-cta {
+    background: #fecc00;
+    color: #000;
+}
+
+.card-select-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-bottom: 0.75em;
+}
+
+.card-count-label {
+    margin-left: auto;
+    font-size: 9pt;
+    color: #555;
+}
+
+.card-library-empty {
+    text-align: center;
+    padding: 3em 1em;
+}
+
+.card-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6em;
+    margin-top: 1em;
+}
+
+.card-library-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+}
+
+.card-lib-item {
+    border: 2px solid #000;
+    background: #fff;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-lib-item.is-selected {
+    background: #fff8d6;
+    box-shadow: 0 0 0 2px #fecc00 inset;
+}
+
+.card-lib-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.card-lib-thumb-btn {
+    border: 1px solid #ccc;
+    background: #ececec;
+    padding: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}
+
+.card-lib-thumb-btn:hover {
+    border-color: #000;
+}
+
+.card-lib-thumb-wrap {
+    width: 100%;
+    max-height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-lib-thumb-img {
+    max-width: 100%;
+    max-height: 165px;
+    object-fit: contain;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.card-lib-thumb-loading {
+    color: #888;
+    font-size: 16pt;
+}
+
+.card-lib-name {
+    font-weight: bold;
+    font-size: 9.5pt;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-lib-qty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8.5pt;
+}
+
+.card-lib-qty input {
+    width: 56px;
+    height: 24px;
+    text-align: center;
+}
+
+.card-lib-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.card-lib-actions .btn {
+    margin: 0;
+    flex: 1;
+}
+
+.card-lib-actions .btn-danger {
+    flex: 0 0 auto;
+    padding-inline: 8px;
+}
+
+.btn-sm {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 8.5pt;
+    margin: 0;
+}
+
+.btn-sm.is-active {
+    background: #fecc00;
+    color: #000;
+}
+
+/* ---------- Designer split layout ---------- */
+.card-designer-body {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-designer-layout {
+    display: grid;
+    grid-template-columns: minmax(340px, 1.05fr) minmax(360px, 1fr);
+    flex: 1;
+    min-height: 0;
+}
+
+.card-designer-layout.is-both {
+    grid-template-columns: minmax(340px, 0.9fr) minmax(480px, 1.35fr);
+}
+
+.card-designer-form-pane {
+    overflow-y: auto;
+    padding: 1em;
+    border-right: 2px solid #000;
+}
+
+.card-designer-preview-pane {
+    display: flex;
+    flex-direction: column;
+    background: #e5e5e3;
+    min-height: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.card-preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.6em 0.8em;
+    background: #fff;
+    border-bottom: 2px solid #000;
+}
+
+.card-preview-toolbar select {
+    width: auto;
+    height: 26px;
+}
+
+.card-segmented {
+    display: inline-flex;
+    border: 2px solid #000;
+}
+
+.card-segmented button {
+    border: none;
+    background: #fff;
+    color: #000;
+    font-weight: bold;
+    font-size: 8.5pt;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.card-segmented button.is-active {
+    background: #000;
+    color: #fecc00;
+}
+
+.card-segmented button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    background: #eee;
+    color: #666;
+}
+
+.card-preview-stage {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25em;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.card-preview-stage:active {
+    cursor: grabbing;
+}
+
+.card-preview-frame {
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    background: #fff;
+    flex: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.card-preview-frame svg {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.card-preview-frame image,
+.card-preview-frame img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+}
+
+/* ---------- Card rich text toolbar ---------- */
+.card-richtext-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.card-richtext-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.card-richtext-btn {
+    min-width: 26px;
+    height: 22px;
+    padding: 0 6px;
+    border: 1.5px solid #000;
+    background: #fff;
+    color: #111;
+    font-size: 8.5pt;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-richtext-btn:hover {
+    background: #fecc00;
+}
+
+.card-preview-both {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1.25em;
+    min-width: min-content;
+}
+
+.card-preview-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45em;
+    flex: none;
+}
+
+.card-preview-slot-label {
+    font-size: 7.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555;
+}
+
+.card-preview-hint {
+    margin: 0;
+    padding: 4px 10px 6px;
+    font-size: 8pt;
+    color: #555;
+    text-align: center;
+}
+
+.card-designer-footer {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+.card-footer-left,
+.card-footer-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.card-designer-footer .btn {
+    margin: 0;
+}
+
+/* ---------- Forms ---------- */
+.card-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+}
+
+.card-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    align-items: flex-end;
+}
+
+.card-field {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.card-field label,
+.card-field > span,
+.card-field-label {
+    font-weight: bold;
+    font-size: 8pt;
+    text-transform: uppercase;
+}
+
+.card-field-grow {
+    flex: 1 1 150px;
+}
+
+.card-inline-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8.5pt;
+    font-weight: bold;
+    cursor: pointer;
+    padding-bottom: 4px;
+}
+
+.card-fieldset {
+    border: 2px solid #000;
+    padding: 0.6em 0.7em 0.7em;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.card-fieldset legend {
+    font-weight: bold;
+    font-size: 8.5pt;
+    text-transform: uppercase;
+    padding: 0 4px;
+}
+
+.card-checkbox-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8em;
+    font-size: 8.5pt;
+    font-weight: bold;
+}
+
+.card-checkbox-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.card-checkbox-row label.is-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.card-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    gap: 0.5em;
+}
+
+.card-danger-field-red span { color: #b91c1c; }
+.card-danger-field-orange span { color: #c2410c; }
+.card-danger-field-yellow span { color: #9a6700; }
+.card-danger-field-blue span { color: #0369a1; }
+
+.card-hint {
+    font-size: 8.5pt;
+    color: #666;
+    margin: 0;
+}
+
+/* ---------- Skill picker ---------- */
+.card-skill-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed #d4d4d0;
+}
+
+.card-skill-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.card-skill-group-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-skill-group-label {
+    font-weight: bold;
+    font-size: 8pt;
+    text-transform: uppercase;
+    margin-right: auto;
+}
+
+.card-skill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-skill-row .btn-danger {
+    height: var(--sb-field-h);
+    padding-inline: 8px;
+}
+
+.card-danger-dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #000;
+    flex: none;
+}
+
+.card-skill-blue .card-danger-dot { background: #2ebcee; }
+.card-skill-yellow .card-danger-dot { background: #fecc00; }
+.card-skill-orange .card-danger-dot { background: #f37021; }
+.card-skill-red .card-danger-dot { background: #ec1c24; }
+
+.card-skill-picker {
+    position: relative;
+    flex: 1;
+}
+
+.card-skill-picker input {
+    width: 100%;
+}
+
+.card-skill-menu {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+    border: 2px solid #000;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    z-index: 30;
+}
+
+.card-skill-option {
+    width: 100%;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+}
+
+.card-skill-option:hover {
+    background: #fff3b0;
+}
+
+.card-skill-option-name {
+    font-weight: bold;
+    font-size: 9pt;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-skill-option-desc {
+    font-size: 7.5pt;
+    color: #555;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-skill-badge {
+    font-size: 6.5pt;
+    text-transform: uppercase;
+    padding: 1px 4px;
+    background: #000;
+    color: #fecc00;
+}
+
+/* ---------- Skill notes editor ---------- */
+.card-notes-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-notes-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 8.5pt;
+}
+
+.card-notes-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.card-note-item {
+    border: 1px solid #bbb;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #fafafa;
+}
+
+.card-note-item-top {
+    display: flex;
+    gap: 4px;
+}
+
+.card-note-item-top input {
+    flex: 1;
+    height: 26px;
+}
+
+/* ---------- Image field & built-in picker ---------- */
+.card-image-field {
+    border: 1px solid #ccc;
+    padding: 8px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-image-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.card-image-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.card-image-transform {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.card-image-thumb {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    background: #e9e9e9;
+    border: 1px solid #999;
+    flex: none;
+}
+
+.card-transform-controls {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+    font-size: 8pt;
+}
+
+.card-transform-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-weight: bold;
+}
+
+.card-transform-controls input[type='number'] {
+    height: 24px;
+}
+
+.card-transform-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.card-builtin-picker {
+    border: 2px solid #000;
+    background: #fff;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-builtin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+.card-builtin-tabs input {
+    flex: 1 1 120px;
+    height: 26px;
+}
+
+.card-tab-btn {
+    border: 1px solid #000;
+    background: #fff;
+    padding: 3px 8px;
+    font-size: 8pt;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.card-tab-btn.is-active {
+    background: #000;
+    color: #fecc00;
+}
+
+.card-builtin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.card-builtin-tile {
+    border: 1px solid #ccc;
+    background: #f5f5f5;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    font-size: 7pt;
+    text-align: center;
+}
+
+.card-builtin-tile:hover,
+.card-builtin-tile.is-selected {
+    border-color: #000;
+    background: #fff3b0;
+}
+
+.card-builtin-tile img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.card-builtin-tile span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Official Equipment deck colour tabs ---------- */
+.card-color-tabs {
+    align-self: flex-start;
+}
+
+/* ---------- Print dialog ---------- */
+.card-print-single-name {
+    font-weight: bold;
+    font-size: 11pt;
+    padding-bottom: 6px;
+}
+
+.card-print-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7em 1em;
+    margin-bottom: 0.9em;
+}
+
+.card-cal-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 9pt;
+    margin-bottom: 0.9em;
+    cursor: pointer;
+}
+
+.card-print-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-print-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 8.5pt;
+}
+
+.card-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 8.5pt;
+    margin-top: 0.6em;
+}
+
+.card-progress-bar {
+    width: 100%;
+    height: 10px;
+    border: 2px solid #000;
+    background: #fff;
+}
+
+.card-progress-fill {
+    height: 100%;
+    background: #fecc00;
+    transition: width 0.15s ease;
+}
+
+/* ---------- Mission editor "Design card" link ---------- */
+.numbered-card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.card-scale-field {
+    min-width: 140px;
+}
+
+.card-scale-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-scale-row input[type="range"] {
+    flex: 1;
+    min-width: 60px;
+}
+
+.card-scale-num {
+    width: 54px;
+    flex: none;
+    text-align: center;
+}
+
+/* ---------- Objective card blood stains ---------- */
+.card-stain-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.card-stain-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.card-stain-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border: 2px solid #000;
+    background: #fff;
+    cursor: pointer;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+.card-stain-chip.is-selected {
+    background: #fecc00;
+}
+
+.card-stain-chip .stain {
+    color: #b5201a;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.card-stain-chip-num {
+    opacity: 0.7;
+}
+
+.card-stain-chip-del {
+    border: none;
+    background: transparent;
+    color: #444;
+    font-weight: bold;
+    font-size: 10pt;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+}
+
+.card-stain-chip-del:hover {
+    color: #b91c1c;
+}
+
+.card-stain-editor {
+    border: 1px solid #c9c9c3;
+    background: #fafaf7;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-stain-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.card-stain-slider-row {
+    display: grid;
+    grid-template-columns: 76px 1fr 44px;
+    align-items: center;
+    gap: 6px;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+.card-stain-val {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #333;
+}
+
+.card-stain-xy-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.card-stain-xy-row label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8pt;
+    font-weight: bold;
+}
+
+.card-stain-xy-row input {
+    width: 100%;
+    box-sizing: border-box;
+    height: 24px;
+    font-size: 8.5pt;
+    padding: 0 4px;
+}
+
+.card-stain-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-stain-behind {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 8.5pt;
+    margin-right: auto;
+    cursor: pointer;
+}

@@ -7,7 +7,15 @@ import { printBooklet } from '../../pdf/printBooklet';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
-export function Toolbar({ onOpenGenerator, onOpenLibrary }: { onOpenGenerator: () => void; onOpenLibrary: () => void }) {
+export function Toolbar({
+  onOpenGenerator,
+  onOpenLibrary,
+  onOpenCards,
+}: {
+  onOpenGenerator: () => void;
+  onOpenLibrary: () => void;
+  onOpenCards: () => void;
+}) {
   const { t } = useTranslation();
   const campaign = useCampaignStore((s) => s.campaign);
   const loadCampaign = useCampaignStore((s) => s.loadCampaign);
@@ -77,6 +85,9 @@ export function Toolbar({ onOpenGenerator, onOpenLibrary }: { onOpenGenerator: (
       </button>
       <button type="button" className="btn" onClick={onOpenLibrary}>
         {t('library.button')}
+      </button>
+      <button type="button" className="btn" onClick={onOpenCards}>
+        {t('cards.button')}
       </button>
       <button type="button" className="btn" onClick={handlePrint} disabled={preparingPrint}>
         {preparingPrint ? t('toolbar.preparingPrint') : t('toolbar.print')}

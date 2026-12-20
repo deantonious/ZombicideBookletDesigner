@@ -18,6 +18,23 @@
     src: url(/fonts/Crackhouse.ttf);
 }
 
+/* Card Studio condensed display face (OFL Oswald lookalike for Titling Gothic FB Condensed).
+   Swap the single file URL below to change the card typography globally. */
+@font-face {
+    font-family: CardCondensed;
+    src: url(/fonts/CardCondensed/Oswald-Variable.ttf) format('truetype');
+    font-weight: 200 700;
+    font-style: normal;
+}
+
+/* Custom distressed display face for Note card backs (NOTE / NOTA / #N). */
+@font-face {
+    font-family: CardNoteDisplay;
+    src: url(/fonts/CardNote/ZombicideNote.ttf) format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
 /* Interstate - one family, every weight/width/style the Interstate/ folder
    ships resolved through standard font-weight/font-style/font-stretch
    matching, rather than one hand-picked file per made-up family name. A

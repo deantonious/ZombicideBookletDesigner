@@ -74,6 +74,12 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - **Mission Library**: browse and search 240+ missions with map previews and add any of them to your campaign.
 - **Campaign Generator**: a five-step wizard that builds a whole campaign from the expansions you own, survivors, length, difficulty curve and style (library missions, random maps, or a mix), with presets, house rules, seeds and per-mission rerolls. See the [generator user guide](docs/random-campaign-generator.md).
 
+### Card Studio
+- Four Zombicide 2nd Edition card designers: **Survivor ID** (normal & kid templates, Skills/Plain/Bio backs), **Equipment** (grey/red/blue decks, weapon stats, door/ammo/dual icons), **Zombie Spawn** (standard, Rush, Extra Activation, Abomination, row styles A/B), and **Objective** (story, effect, tape title sizes, Objective/Note backs).
+- **Global Card Library** stored in IndexedDB (separate from campaigns) with search, type filter, print quantities, duplicate/delete, and JSON import/export with inlined images.
+- Export individual faces as 300/600 DPI **PNG** (with or without 3 mm bleed) or build multi-card print-ready **PDFs** (A4, Letter, A3, Legal, Custom; bleed, gap, hairline crop marks, duplex long/short-edge flip with X/Y alignment offset, side-by-side fold, and an optional 50 mm calibration sheet).
+- Open any mission Objective Card directly into the Objective card designer via **Design card**.
+
 ### Everything else
 - Available in **English, Spanish and French**.
 - Resizable sidebar: drag its right edge (double-click to reset); the width is remembered.
@@ -191,6 +197,8 @@ npm run missions:credits   # regenerate the mission designer credits
 npm run tiles:seed         # seed tile annotation proposals
 npm run tiles:build        # build reviewed tile annotations
 npm run annotator          # tile annotator tool
+python scripts/cards/extract-card-templates.py   # dev-only: requires pymupdf, pillow, numpy, psd-tools
+python scripts/cards/extract-skills.py           # dev-only: dumps 2E skill text from rulebooks
 ```
 
 ## 🌐 Deploying to classic Apache shared hosting
@@ -211,6 +219,8 @@ The build uses a relative base path (`base: './'` in `vite.config.ts`), so the s
 - `src/components/map/` - Fabric.js tile and token map editor
 - `src/components/mission/` - mission and map edit modals, forms, pickers
 - `src/components/booklet/` - printable page layout shared by the preview and print
+- `src/cards/` - Card Studio SVG renderers, text fitter, rasterizer, and PDF sheet builder
+- `src/components/cards/` - Card Library, Card Designer, per-type forms, and Print PDF dialog
 - `src/generator/` - random campaign generator
 - `src/locales/` - English, Spanish and French strings
 - `scripts/`, `tools/` - offline pipelines for tiles, the mission library and tile annotation

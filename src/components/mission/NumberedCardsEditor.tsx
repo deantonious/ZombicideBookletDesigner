@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import type { NumberedCardList } from '../../data/types';
+import { createObjectiveCard } from '../../data/cards/types';
+import { useCardModalStore } from '../../store/cardModalStore';
 import { SymbolPicker } from './SymbolPicker';
 import { RepeatableListEditor } from './RepeatableListEditor';
 
@@ -60,7 +62,27 @@ export function NumberedCardsEditor({ missionId, list }: { missionId: string; li
         <>
           {!isNote && (
             <>
-              <span className="numbered-card-label">{`${t(`${list}.numberLabel`)} ${index + 1}`}</span>
+              <div className="numbered-card-header-row">
+                <span className="numbered-card-label">{`${t(`${list}.numberLabel`)} ${index + 1}`}</span>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() =>
+                    useCardModalStore.getState().openDesigner(
+                      createObjectiveCard({
+                        number: index + 1,
+                        name: `${t(`${list}.numberLabel`)} ${index + 1}`,
+                        title: t(`${list}.numberLabel`),
+                        story: card.story,
+                        effect: card.text,
+                      }),
+                      'create',
+                    )
+                  }
+                >
+                  {t('cards.objective.designFromMission')}
+                </button>
+              </div>
               <CardField
                 className="repeatable-textarea"
                 value={card.story}

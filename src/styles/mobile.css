@@ -476,6 +476,31 @@
         flex: 1 1 100%;
         width: 100%;
     }
+
+    /* Card Studio mobile stacking */
+    .card-designer-panel {
+        width: 100vw;
+        height: 100dvh;
+    }
+
+    .card-designer-layout {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+
+    .card-designer-form-pane {
+        border-right: none;
+        border-bottom: 2px solid #000;
+        overflow-y: visible;
+    }
+
+    .card-library-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-print-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Always reveal hover-only affordances on touch / no-hover devices */

@@ -70,6 +70,23 @@ export function LicenseModal({ onClose }: { onClose: () => void }) {
               );
             })}
           </div>
+
+          <h3 className="credits-heading">{t('license.cardCredits.title')}</h3>
+          <p>{t('license.cardCredits.intro')}</p>
+          <div className="credits-list">
+            <section className="credits-source">
+              <h4>{t('license.cardCredits.officialTitle')}</h4>
+              <p>{t('license.cardCredits.officialNote')}</p>
+            </section>
+            <section className="credits-source">
+              <h4>{t('license.cardCredits.subblastTitle')}</h4>
+              <p>{t('license.cardCredits.subblastNote')}</p>
+            </section>
+            <section className="credits-source">
+              <h4>{t('license.cardCredits.bogeybeepTitle')}</h4>
+              <p>{t('license.cardCredits.bogeybeepNote')}</p>
+            </section>
+          </div>
         </div>
         <div className="modal-footer">
           <button type="button" className="btn" onClick={onClose}>

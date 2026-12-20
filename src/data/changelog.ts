@@ -10,6 +10,17 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.24.0',
+    date: '2026-12-20',
+    changes: [
+      'New Card Studio: design 1:1 Zombicide 2nd Edition Survivor ID (Normal and Kid, with Skills/Plain/Bio backs), Equipment (Grey, Red and Blue decks with weapon stats and door/noise/ammo/dual icons), Zombie Spawn (Standard, Rush, Extra Activation and Abomination, row styles A and B), and Objective cards (with Objective and Note backs).',
+      'New global Card Library stored in IndexedDB (separate from campaigns) with live thumbnail previews, search, type filter, per-card print quantities, duplicate, delete, and single-card or full-library JSON import/export (images inlined and deduplicated).',
+      'Export any card face as 300/600 DPI PNG (trim or with 3 mm bleed) or generate multi-card print-ready PDFs with selectable paper size (A4, Letter, A3, Legal, Custom), orientation, bleed, gap, hairline corner crop marks or full cut lines, duplex long/short-edge flip with X/Y offset nudge, side-by-side fold pairing, and an optional 50 mm calibration sheet.',
+      'Added a "Design card" button on each mission Objective Card row in Edit Mission to open the Objective designer pre-filled with its number, story and effect.',
+      'Added Card Studio template credits to License & Credits (CMON / Guillotine Games, SubBlast, and BogeyBeep).',
+    ],
+  },
+  {
     version: '1.23.0',
     date: '2026-12-20',
     changes: [

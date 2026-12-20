@@ -60,6 +60,7 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/extra-maps.md`](docs/architecture/extra-maps.md) | `Mission.extraMaps`/`mapLabel`, `data/extraMaps.ts`, map store actions, `MapTabs` (editor tab strip), `ExtraMapPage` (extra maps as own booklet pages with their own layout/legend + `mapId`-routed layout editing) |
 | [`docs/architecture/mission-generator.md`](docs/architecture/mission-generator.md) | `src/generator/*`, `scripts/missions/*`, `missionLibrary*`, `CampaignGeneratorWizard` - the random-campaign wizard, the imported mission library and its offline pipeline |
 | [`docs/architecture/tile-annotations.md`](docs/architecture/tile-annotations.md) | `src/data/tileAnnotations/*`, `tools/tile-annotator/`, `scripts/tiles/*` (proposals, reviews, build), `src/generator/annotations.ts` - the AI-proposed / human-reviewed per-face zone, doorway and anchor data |
+| [`docs/architecture/card-studio.md`](docs/architecture/card-studio.md) | Card Studio designers (`src/cards/*`, `src/components/cards/*`, `src/data/cards/*`, `src/store/card*`), template extraction (`scripts/cards/*`), PDF sheet layout/export |
 | [`references/README.md`](references/README.md) | any source mission PDF/image, the `references/` layout (`references/missions/<source>/<id>/`, git-ignored), `scripts/references/build-references.py` |
 
 If a task spans multiple areas (e.g. anything touching both the map editor
