@@ -7,6 +7,8 @@ import { MissionPage } from './MissionPage';
 import { CoverPage } from './CoverPage';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { editionThemeCssVars, getEditionTheme } from '../../data/editionThemes';
+import { resolveRibbonColor } from '../../data/ribbonColor';
+import { useRibbonColorVars } from './useRibbonColorVars';
 
 export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, mapId?: string | null) => void }) {
   const { t } = useTranslation();
@@ -23,6 +25,8 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
   // overrides it, see the ribbonEdition prop passed to MissionPage below.
   const editionTheme = getEditionTheme(campaign.edition);
   const editionLabel = t(editionTheme.labelKey);
+  const ribbonHex = resolveRibbonColor(campaign);
+  const ribbonColorVars = useRibbonColorVars(editionTheme, ribbonHex);
 
   // How each mission paginates (reported by its MissionPage, which owns those
   // decisions): whether its main map is on its own page and how many sheets its
@@ -103,7 +107,7 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
     <div
       className="booklet-pages"
       ref={containerRef}
-      style={{ ...editionThemeCssVars(editionTheme), '--preview-scale': previewScale } as CSSProperties}
+      style={{ ...editionThemeCssVars(editionTheme), ...ribbonColorVars, '--preview-scale': previewScale } as CSSProperties}
     >
       {coverEnabled && <CoverPage campaign={campaign} />}
       {campaign.missions.map((mission) => (

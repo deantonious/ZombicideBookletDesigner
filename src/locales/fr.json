@@ -12,6 +12,11 @@
     "reset": "Réinitialiser",
     "reorder": "Glisser pour réordonner"
   },
+  "desktopOnly": {
+    "heading": "Idéal sur un navigateur d'ordinateur",
+    "message": "Le Créateur de campagne fonctionne sur téléphone, mais concevoir des cartes et mettre en page des livrets est beaucoup plus facile sur un écran plus grand avec une souris. Pour une expérience optimale, ouvrez-le dans le navigateur d'un ordinateur de bureau ou portable.",
+    "continue": "Continuer sur cet appareil"
+  },
   "mobile": {
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu"
@@ -51,6 +56,12 @@
     "ribbonTitle": "Titre du Ruban",
     "ribbonEdition": "Édition du Ruban",
     "ribbonEditionReset": "Réinitialiser à l'édition du jeu",
+    "ribbonColor": "Couleur du ruban et de la couverture",
+    "ribbonColorDefault": "Jaune Zombicide (par défaut)",
+    "ribbonColorHex": "Couleur hexadécimale du ruban",
+    "ribbonColorPicker": "Choisir une couleur personnalisée",
+    "ribbonColorReset": "Réinitialiser au jaune par défaut",
+    "ribbonColorInvalid": "Saisissez une couleur hexadécimale valide (ex. #FFCC01 ou #21F).",
     "pageSize": "Format de Page"
   },
   "cover": {

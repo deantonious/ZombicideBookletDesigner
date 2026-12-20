@@ -12,6 +12,11 @@
     "reset": "Reset",
     "reorder": "Drag to reorder"
   },
+  "desktopOnly": {
+    "heading": "Best on a desktop browser",
+    "message": "The Campaign Builder works on phones, but designing maps and laying out booklets is much easier on a larger screen with a mouse. For the best experience, open it in a browser on a desktop or laptop computer.",
+    "continue": "Continue on this device"
+  },
   "mobile": {
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -51,6 +56,12 @@
     "ribbonTitle": "Ribbon Title",
     "ribbonEdition": "Ribbon Edition",
     "ribbonEditionReset": "Reset to game edition",
+    "ribbonColor": "Ribbon & cover colour",
+    "ribbonColorDefault": "Zombicide yellow (default)",
+    "ribbonColorHex": "Ribbon hex colour",
+    "ribbonColorPicker": "Pick a custom colour",
+    "ribbonColorReset": "Reset to default yellow",
+    "ribbonColorInvalid": "Enter a valid hex colour (e.g. #FFCC01 or #21F).",
     "pageSize": "Page Size"
   },
   "cover": {

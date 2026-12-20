@@ -57,6 +57,13 @@ export interface EditionTheme {
     sideStrip: string;
     coverWarningStripe: string;
   };
+  // Exact `fill:<value>` colour strings inside `images.sideStrip` and
+  // `images.coverWarningStripe` replaced when `Campaign.ribbonColor` is set.
+  // Each value must appear exactly once in its SVG (guarded by recolorSvg.test.ts).
+  ribbonSourceFills: {
+    sideStrip: string;
+    coverWarningStripe: string;
+  };
   // The page's own printable margin box, in CSS px - matches `.page main`'s
   // padding (top/right/bottom/left, in that order) exactly, and is the ONE
   // source of truth for it: `editionThemeCssVars` below emits these as
@@ -99,6 +106,10 @@ export const EDITION_THEMES: Record<string, EditionTheme> = {
       sideStrip: 'images/side_strip.svg',
       coverWarningStripe: 'images/cover_warning_strip.svg',
     },
+    ribbonSourceFills: {
+      sideStrip: 'rgb(255,194,13)',
+      coverWarningStripe: 'rgb(255,205,1)',
+    },
     // `.page main { padding: 70px 90px 40px 60px; }` (top was 120 until v1.20:
     // reduced so the mission title starts 80px from the page edge, 70 + the
     // 10px column padding)
@@ -133,7 +144,7 @@ export function getEditionTheme(id: string | undefined): EditionTheme {
 // absolutizing the `assetUrl()` result against `document.baseURI`, so the
 // value is a full URL independent of whichever stylesheet ends up resolving
 // it.
-function cssAssetUrl(path: string): string {
+export function cssAssetUrl(path: string): string {
   return new URL(assetUrl(path), document.baseURI).href;
 }
 

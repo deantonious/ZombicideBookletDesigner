@@ -559,7 +559,7 @@
 }
 
 .side-strip .bullet {
-    color: var(--theme-color-accent, #CD3E20);
+    color: var(--theme-ribbon-stain-color, var(--theme-color-accent, #CD3E20));
     font-size: 16pt;
     line-height: 1em;
     margin: 10px;
@@ -1333,7 +1333,7 @@
     font-weight: 900;
     font-size: 7.5pt;
     line-height: 1.1;
-    color: #ffcb05;
+    color: var(--theme-cover-accent, #ffcb05);
     text-transform: uppercase;
     letter-spacing: 0.08em;
 }

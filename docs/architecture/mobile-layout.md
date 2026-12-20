@@ -2,7 +2,12 @@
 
 _Part of the architecture docs indexed in [`AGENTS.md`](../../AGENTS.md)._
 
-Smartphones and narrow viewports use a responsive shell instead of the old desktop-only gate. The desktop layout (`>768px`) and `@media print` output stay unchanged.
+Smartphones and narrow viewports use a responsive shell (after optionally passing the desktop recommendation screen on phones). The desktop layout (`>768px`) and `@media print` output stay unchanged.
+
+## Desktop recommendation screen (`useIsPhone`, `DesktopOnlyScreen`)
+
+- `PHONE_QUERY = 'screen and ((pointer: coarse) and (max-width: 1024px)), screen and (max-width: 600px)'` in `src/hooks/useIsPhone.ts` (`useIsPhone()`). Distinct from `useIsNarrow.ts` (`<=768px` layout breakpoint): a merely narrowed desktop window with a fine pointer above 600px gets no warning, and the `screen` guard prevents print media from ever matching.
+- `App.tsx` gates before `MainApp` loads the campaign store/autosave: when `isPhone && !override`, it renders `DesktopOnlyScreen` (`src/components/layout/DesktopOnlyScreen.tsx`), whose continue button (`min-height: 40px`) sets `sessionStorage` key `zcb-allow-small-screen` to `'1'` (`readOverride` / `writeOverride`) so reloads in the same tab skip the notice while a new tab shows it again.
 
 ## Breakpoint and drawer (`<=768px`)
 
@@ -10,7 +15,7 @@ Smartphones and narrow viewports use a responsive shell instead of the old deskt
 - On narrow screens, `AppShell.tsx` renders `MobileTopBar` (sticky header with menu button, compact `Logo`, and `Print` button) and turns `aside#app-sidebar` into a fixed slide-in drawer (`transform: translateX(-100%)` / `.is-open`), with a backdrop (`.drawer-backdrop`) and a close button inside the drawer header. `SidebarResizer` is hidden.
 - Both `Toolbar.tsx` and `MobileTopBar.tsx` print through the shared `src/pdf/printBooklet.ts` helper (`document.fonts.ready` + `waitForImages`, then `window.print()`).
 - **Focus & close behavior**: opening the drawer moves focus to the first interactive element inside `#app-sidebar` (the close button). Closing via backdrop tap, Escape, or the close button restores focus to the menu button. Opening any modal (mission edit, map edit, generator, library, changelog, license), selecting a mission, or triggering a `ConfirmModal` closes the drawer without restoring focus to the menu button.
-- Safe areas: `index.html` sets `viewport-fit=cover`, and `src/styles/mobile.css` applies `env(safe-area-inset-*)` to the top bar, drawer, and modal headers/footers.
+- Safe areas: `index.html` sets `viewport-fit=cover`, and `src/styles/mobile.css` applies `env(safe-area-inset-*)` to the top bar, drawer, and modal headers/footers. On mobile, `.app-sidebar` uses `bottom: auto; height: 100dvh` (matching `.app-shell`, so the booklet behind never peeks through below the drawer and the footer is never pushed off-screen under a visible URL bar), safe-area bottom padding sits on `.app-sidebar .sidebar-footer` so its `#fff` background fills the inset, `.drawer-backdrop` uses `height: 100lvh`, and `html, body` use `background: #fff`.
 - Form controls (`input`, `select`, `textarea`) use `font-size: 16px` on `<=768px` to prevent iOS focus zoom, and interactive controls target `>=40px` height/width.
 
 ## Booklet preview scaling (`--preview-scale`)

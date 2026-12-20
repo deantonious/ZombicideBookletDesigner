@@ -42,3 +42,6 @@ scripts/hof/__pycache__/
 # source mission pdfs/images (third-party, local only; see references/README.md)
 references/missions/
 scripts/references/__pycache__/
+
+# local handover / implementation plans
+docs/plans/

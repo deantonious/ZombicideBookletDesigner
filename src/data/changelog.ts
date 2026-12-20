@@ -10,6 +10,15 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.23.0',
+    date: '2026-12-20',
+    changes: [
+      'Campaign Settings now includes a compact, full-width Ribbon & cover colour row with expansion presets, a custom eyedropper colour picker, a validated hex input, and a reset button. It recolours the vector side ribbon, cover hazard stripe, and cover author "BY" label, and automatically turns the ribbon blood-stain separator white on low-contrast colours.',
+      'Phones now show the full-screen "Best on a desktop browser" recommendation notice again before entering the responsive mobile layout (dismissing it is remembered for the current tab).',
+      'Fixed a transparent gap below the slide-in sidebar drawer on phones.',
+    ],
+  },
+  {
     version: '1.22.0',
     date: '2026-12-19',
     changes: [

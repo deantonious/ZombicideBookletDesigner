@@ -463,6 +463,10 @@ export interface Campaign {
   // book). Optional, no schemaVersion bump (see data-model.md). Read through
   // resolveRibbonSide (ribbonSide.ts), which also honours the legacy boolean.
   ribbonSide?: RibbonSide;
+  // Optional colour override for the side ribbon and cover yellow warning
+  // elements (uppercase #RRGGBB). Absent means the theme default (no SVG
+  // recolouring). No schemaVersion bump. See side-strip-ribbon.md.
+  ribbonColor?: string;
   // LEGACY (pre ribbonSide): true meant 'alternate', false/absent 'right'.
   // Still read when ribbonSide is absent; never written any more.
   ribbonAlternate?: boolean;

@@ -48,8 +48,8 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/multi-game-tile-catalog.md`](docs/architecture/multi-game-tile-catalog.md) | `scripts/import-tiles.mjs`, `gameManifest.generated.ts`, adding/re-running the multi-game import |
 | [`docs/architecture/example-campaign.md`](docs/architecture/example-campaign.md) | `exampleCampaign.ts` / "Load Example" |
 | [`docs/architecture/print.md`](docs/architecture/print.md) | the `window.print()` flow, print CSS, `BookletPreview`/`MissionPage` as shared render path |
-| [`docs/architecture/mobile-layout.md`](docs/architecture/mobile-layout.md) | `src/styles/mobile.css`, `useIsNarrow`, `MobileTopBar`, `previewScale.ts`/`usePreviewScale.ts`, drawer, full-screen modals, touch limitations |
-| [`docs/architecture/side-strip-ribbon.md`](docs/architecture/side-strip-ribbon.md) | `SideStrip.tsx`, `Campaign.ribbonEdition` |
+| [`docs/architecture/mobile-layout.md`](docs/architecture/mobile-layout.md) | `src/styles/mobile.css`, `useIsNarrow`, `useIsPhone`, `DesktopOnlyScreen`, `MobileTopBar`, `previewScale.ts`/`usePreviewScale.ts`, drawer, full-screen modals, touch limitations |
+| [`docs/architecture/side-strip-ribbon.md`](docs/architecture/side-strip-ribbon.md) | `SideStrip.tsx`, `Campaign.ribbonEdition`, `RibbonColorField`, `ribbonColor.ts` |
 | [`docs/architecture/booklet-page-layout.md`](docs/architecture/booklet-page-layout.md) | `.mission-page-row` page centering |
 | [`docs/architecture/floating-toolbars.md`](docs/architecture/floating-toolbars.md) | `DecorationSections.tsx` (sidebar Artwork / Blood Stains sections), implicit add-mode arming, Escape/Delete keys |
 | [`docs/architecture/blood-stains.md`](docs/architecture/blood-stains.md) | `BloodStainOverlay`, `StainSelectionHandles`, the `<main>` `pointer-events` gotcha |

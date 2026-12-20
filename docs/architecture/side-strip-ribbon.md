@@ -154,3 +154,26 @@ Size rule (matches the user's reference): the ribbon is 46pt (~61px) wide; digit
 gap below the ribbon's ragged end ~= 0.4x. Interstate 900 condensed has ~0.72 cap-height, so `font-size: 29pt` (~27.6pt
 caps) with `margin-top: 6pt` (line-height 1 adds the rest of the gap). Measured in the browser: cap/ribbon = 0.60, gap
 0.36; two digits ("11") span ~half the ribbon width, so they fit comfortably. Rescale font-size if the ribbon width changes. Not browser-verified on a flowed continuation page (same code path).
+
+## Ribbon colour (`Campaign.ribbonColor`)
+
+Optional uppercase `#RRGGBB` string on `Campaign` (`data/types.ts`, no `schemaVersion` bump, loose import). Edited via
+`RibbonColorField` (`src/components/campaign/RibbonColorField.tsx`) in `CampaignSettingsForm`: expansion palette swatches
+(`RIBBON_PALETTE` in `src/data/ribbonColor.ts`), native `<input type="color">`, validated hex text input (`normalizeHex`),
+and a `↺` reset button when set. `undefined` (or an invalid stored value, via `resolveRibbonColor`) means the theme
+default with **no SVG recolouring and no extra custom properties**, so default/legacy campaigns stay byte-identical.
+
+- **Data-URL SVG recolouring** (`src/data/recolorSvg.ts`, `src/components/booklet/useRibbonColorVars.ts`): keeps the
+  vector CSS-background pipeline by fetching `side_strip.svg` and `cover_warning_strip.svg` via `cssAssetUrl()`, replacing
+  their single declared `fill:<value>` (`EditionTheme.ribbonSourceFills`), and injecting `data:image/svg+xml;charset=utf-8,…`
+  URLs into `--theme-side-strip-image` and `--theme-cover-warning-image` (spread after `editionThemeCssVars` in
+  `BookletPreview.tsx`). `recolorSvgText` returns `null` unless the source fill matches **exactly once**, falling back to
+  the original URL with a warning; `recolorSvg.test.ts` guards every theme's SVGs against re-export drift.
+- **Stain contrast rule** (`ribbonStainColor` in `ribbonColor.ts`): keeps the theme accent (`#CD3E20`) when unset or when
+  WCAG contrast against the ribbon colour is `>= 2.5` (default yellow `#FFCC01` is ~3.2); otherwise switches
+  `--theme-ribbon-stain-color` (consumed by `.side-strip .bullet`) to `#FFFFFF`. `--theme-cover-accent` drives
+  `.cover-author-tag .by`.
+- **Print wait**: `src/pdf/printBooklet.ts` awaits `whenRecolorsSettled()` plus two `requestAnimationFrame`s before
+  `document.fonts.ready`/`waitForImages`, because `waitForImages` only covers `<img>` elements, not CSS backgrounds.
+- **Out of scope**: ribbon text and page numbers stay black; legend triangles (`legend_triangle.svg`), the map placeholder
+  button, and app chrome (`--sb-yellow`) stay yellow.

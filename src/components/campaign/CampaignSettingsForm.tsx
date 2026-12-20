@@ -3,6 +3,7 @@ import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { EDITION_THEMES, getEditionTheme } from '../../data/editionThemes';
 import { AppSettingsFields } from '../layout/AppSettingsPanel';
+import { RibbonColorField } from './RibbonColorField';
 
 export function CampaignSettingsForm() {
   const { t } = useTranslation();
@@ -85,6 +86,8 @@ export function CampaignSettingsForm() {
           )}
         </div>
       </div>
+
+      <RibbonColorField />
 
       <AppSettingsFields />
     </CollapsibleSection>

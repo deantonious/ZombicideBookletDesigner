@@ -2059,6 +2059,12 @@ body.sidebar-resizing {
     ::-webkit-scrollbar-corner {
         background: #e4e4e4;
     }
+
+    /* Black surfaces (full-screen overlays on black) */
+    .desktop-only-screen::-webkit-scrollbar-track {
+        background: #000;
+        border-left-color: #333;
+    }
 }
 
 

@@ -53,6 +53,8 @@ imports without it still load. See `sectors.md`.
   when `ribbonSide` is absent (`resolveRibbonSide`) and `parseCampaignJson`/`loadCampaign` fill `ribbonSide` from it
   (`migrateRibbonSide`, old field left in place, never written again). See `side-strip-ribbon.md`.
 
+- `Campaign.ribbonColor?: string` - optional uppercase `#RRGGBB` colour override for the side ribbon, cover hazard stripe, and cover author tag "BY". Absent = theme default (no SVG recolouring); invalid values fall back to `undefined` via `resolveRibbonColor`. No `schemaVersion` bump, loose import. See `side-strip-ribbon.md`.
+
 - `Campaign.settings?: CampaignSettings` - the "Layout & display" fields of Campaign Settings (formerly the App Settings panel) - `materialsGrouping` ('game'|'expansion'), `tileColourMode`
   ('faded'|'vivid'), `pageNumbers` (bool), `sectorGridDivisions` (2..10). Optional, NO `schemaVersion` bump; exported JSON includes it.
   The campaign is the source of truth (`useCampaignSetting(key)` in `campaignSettingsHooks.ts`, edits via `updateCampaignSettings`).

@@ -12,6 +12,11 @@
     "reset": "Reiniciar",
     "reorder": "Arrastra para reordenar"
   },
+  "desktopOnly": {
+    "heading": "Mejor en un navegador de escritorio",
+    "message": "El Constructor de Campañas funciona en móviles, pero diseñar mapas y maquetar cuadernillos es mucho más fácil en una pantalla más grande con ratón. Para la mejor experiencia, ábrelo en el navegador de un ordenador de escritorio o portátil.",
+    "continue": "Continuar en este dispositivo"
+  },
   "mobile": {
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú"
@@ -51,6 +56,12 @@
     "ribbonTitle": "Título de la Cinta",
     "ribbonEdition": "Edición de la Cinta",
     "ribbonEditionReset": "Restablecer a la edición del juego",
+    "ribbonColor": "Color de la cinta y portada",
+    "ribbonColorDefault": "Amarillo Zombicide (predeterminado)",
+    "ribbonColorHex": "Color hexadecimal de la cinta",
+    "ribbonColorPicker": "Elegir un color personalizado",
+    "ribbonColorReset": "Restablecer al amarillo predeterminado",
+    "ribbonColorInvalid": "Introduce un color hexadecimal válido (p. ej., #FFCC01 o #21F).",
     "pageSize": "Tamaño de Página"
   },
   "cover": {

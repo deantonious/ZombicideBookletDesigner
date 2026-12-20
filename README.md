@@ -34,7 +34,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 
 ### Booklet and printing
 - The always-visible preview **is** the print layout. Press **Print** and choose "Save as PDF" in your browser's dialog (crisp vector text, no separate PDF export).
-- Per-campaign visual theme (fonts, colours, background art) driven by the Game Edition, with the yellow side **ribbon** (always right, always left, or alternating like a printed book) and optional **page numbers**.
+- Per-campaign visual theme (fonts, colours, background art) driven by the Game Edition, with a customizable **ribbon & cover colour** (expansion presets or any hex colour, with automatic separator contrast), side **ribbon** placement (always right, always left, or alternating like a printed book), and optional **page numbers**.
 - Optional illustrated **cover page** with a draggable title, edition, illustration, caption, optional taped author tag and language flags.
 - Page sizes: A4 and the original Zombicide booklet size.
 - Long mission text flows from the left column into the right column, then onto extra pages marked "(continued)". A map that would print too small moves to its own page (Auto / Own page / Same page).
@@ -66,7 +66,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 
 ### Campaigns
 - Any number of missions; drag to reorder in the sidebar.
-- Settings (grouping, sector grid, tile colours, ribbon side, page numbers) are **saved with the campaign**.
+- Settings (grouping, sector grid, tile colours, ribbon side, ribbon colour, page numbers) are **saved with the campaign**.
 - **Autosave** to the browser plus **JSON export / import**.
 - **Load Example** loads a finished 4-mission sample campaign (it also opens automatically the first time you launch the app).
 
@@ -85,11 +85,13 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 | | |
 |---|---|
 | ![App overview](docs/screenshots/01-app-overview.png) | ![A finished mission page](docs/screenshots/03-mission-page-closeup.png) |
-| The app: sidebar and booklet preview | A finished mission page |
+| The app: sidebar and cover page | A finished mission page |
 | ![Map editor](docs/screenshots/04-map-editor.png) | ![Mission editor](docs/screenshots/05-mission-modal.png) |
-| The tile and token map editor | The mission editor |
-| ![Floating panels](docs/screenshots/02-mission-page.png) | ![Generator](docs/screenshots/10-generator-step1.png) |
-| Artwork and Stains panels | Campaign Generator, step 1 |
+| The tile and token map editor | Mission editor & Mission layout arranger |
+| ![Objective Cards, Notes and Info box](docs/screenshots/18-cards-notes-infobox.png) | ![Artwork and Blood Stains](docs/screenshots/02-mission-page.png) |
+| Objective Cards, Notes & Info box | Artwork and Blood Stains sidebar |
+| ![Mission Library](docs/screenshots/19-mission-library.png) | ![Generator](docs/screenshots/10-generator-step1.png) |
+| Mission Library (240+ missions) | Campaign Generator, step 1 |
 | ![Generator preview](docs/screenshots/13-generator-preview.png) | ![Generated mission](docs/screenshots/14-generated-mission.png) |
 | Generator preview | A generated mission |
 | ![Extra map page](docs/screenshots/17-extra-map-page.png) | ![License and credits](docs/screenshots/16-license-credits.png) |
