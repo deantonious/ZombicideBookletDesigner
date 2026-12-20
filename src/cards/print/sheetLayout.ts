@@ -142,15 +142,73 @@ export function computeSheetLayout(input: SheetLayoutInput): SheetLayout {
   return landscape.perPage > portrait.perPage ? landscape : portrait;
 }
 
-/** Mirrors a slot's grid coordinate for duplex printing back pages. */
+/** Returns the single outer trim rect to draw cut marks around for a slot.
+ * In side-by-side fold mode, returns the combined front+back rect so no cut
+ * mark or crop tick is placed on the center fold seam. */
+export function cutRectForSlot(slot: SheetSlot, foldPair: boolean): RectMm {
+  if (foldPair && slot.backTrimRect) {
+    return {
+      xMm: slot.trimRect.xMm,
+      yMm: slot.trimRect.yMm,
+      widthMm: slot.trimRect.widthMm + slot.backTrimRect.widthMm,
+      heightMm: slot.trimRect.heightMm,
+    };
+  }
+  return slot.trimRect;
+}
+
+/** Resolves a single shared orientation for mixed-size duplex jobs when set to 'auto'.
+ * Picks whichever orientation minimizes total single-side pages (ties favour portrait). */
+export function resolveDuplexOrientation(
+  groups: CardSizeGroup[],
+  opts: {
+    paper: PaperSizeMm;
+    orientation: SheetOrientation;
+    marginMm: number;
+    bleedMm: number;
+    gapMm: number;
+    foldPair: boolean;
+  },
+): SheetOrientation {
+  if (opts.orientation !== 'auto' || groups.length <= 1) return opts.orientation;
+
+  const totalPages = (orientation: 'portrait' | 'landscape'): number => {
+    let sum = 0;
+    for (const g of groups) {
+      const layout = computeSheetLayout({
+        paper: opts.paper,
+        orientation,
+        marginMm: opts.marginMm,
+        cardTrim: { widthMm: g.trimWidthMm, heightMm: g.trimHeightMm },
+        bleedMm: opts.bleedMm,
+        gapMm: opts.gapMm,
+        foldPair: opts.foldPair,
+      });
+      if (layout.perPage <= 0) return Infinity;
+      sum += Math.ceil(g.cards.length / layout.perPage);
+    }
+    return sum;
+  };
+
+  const portraitPages = totalPages('portrait');
+  const landscapePages = totalPages('landscape');
+  return landscapePages < portraitPages ? 'landscape' : 'portrait';
+}
+
+/** Mirrors a slot's grid coordinate for duplex printing back pages.
+ * On landscape sheets, flipping on the long edge flips rows (horizontal axis)
+ * and flipping on the short edge flips columns (vertical axis). */
 export function mirrorDuplexSlot(
   col: number,
   row: number,
   cols: number,
   rows: number,
   mode: 'duplex-long' | 'duplex-short',
+  orientationUsed: 'portrait' | 'landscape' = 'portrait',
 ): { col: number; row: number } {
-  if (mode === 'duplex-long') {
+  const mirrorCols =
+    orientationUsed === 'landscape' ? mode === 'duplex-short' : mode === 'duplex-long';
+  if (mirrorCols) {
     return { col: cols - 1 - col, row };
   }
   return { col, row: rows - 1 - row };

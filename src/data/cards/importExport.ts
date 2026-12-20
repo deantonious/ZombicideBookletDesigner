@@ -21,7 +21,11 @@ import {
   type SpawnCard,
   type StudioCard,
 } from './types';
-import { getCardImageDataUrl, isIdbImageId, saveDataUrlCardImage } from '../../store/cardImageStore';
+import { downloadText } from './downloadBlob';
+import { collectCardImageIds } from './imageRefs';
+import { getCardImageDataUrl, saveDataUrlCardImage } from '../../store/cardImageStore';
+
+export { collectCardImageIds };
 
 export class CardImportError extends Error {}
 
@@ -41,6 +45,11 @@ export interface CardLibraryExportEnvelope {
 
 const VALID_TYPES = new Set<CardType>(['character', 'item', 'spawn', 'objective']);
 const VALID_LANGS = new Set<CardLang>(['en', 'es', 'fr']);
+
+function clampInt(val: unknown, min: number, max: number, fallback: number): number {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(val)));
+}
 
 function normalizeImageRef(raw: unknown, fallback = ''): ImageRef {
   if (!raw || typeof raw !== 'object') return emptyImageRef(fallback);
@@ -84,10 +93,7 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
   usedIds.add(id);
 
   const lang: CardLang = VALID_LANGS.has(c.lang as CardLang) ? (c.lang as CardLang) : 'en';
-  const printQty =
-    typeof c.printQty === 'number' && Number.isFinite(c.printQty) && c.printQty >= 1
-      ? Math.round(c.printQty)
-      : 1;
+  const printQty = clampInt(c.printQty, 1, 99, 1);
   const createdAt = typeof c.createdAt === 'number' && Number.isFinite(c.createdAt) ? c.createdAt : now;
   const updatedAt = typeof c.updatedAt === 'number' && Number.isFinite(c.updatedAt) ? c.updatedAt : now;
   const tags = Array.isArray(c.tags) ? c.tags.filter((t): t is string => typeof t === 'string') : undefined;
@@ -172,11 +178,11 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
     const rawWeapon2 = c.weapon2 && typeof c.weapon2 === 'object' ? (c.weapon2 as Record<string, unknown>) : null;
     const weapon2 = rawWeapon2
       ? {
-          rangeMin: typeof rawWeapon2.rangeMin === 'number' ? rawWeapon2.rangeMin : 0,
-          rangeMax: typeof rawWeapon2.rangeMax === 'number' ? rawWeapon2.rangeMax : 1,
-          dice: typeof rawWeapon2.dice === 'number' ? rawWeapon2.dice : 1,
-          accuracy: typeof rawWeapon2.accuracy === 'number' ? rawWeapon2.accuracy : 4,
-          damage: typeof rawWeapon2.damage === 'number' ? rawWeapon2.damage : 1,
+          rangeMin: clampInt(rawWeapon2.rangeMin, 0, 9, 0),
+          rangeMax: clampInt(rawWeapon2.rangeMax, 0, 9, 1),
+          dice: clampInt(rawWeapon2.dice, 1, 12, 1),
+          accuracy: clampInt(rawWeapon2.accuracy, 1, 6, 4),
+          damage: clampInt(rawWeapon2.damage, 1, 9, 1),
         }
       : undefined;
 
@@ -194,11 +200,11 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
           ? {
               melee: Boolean(rawWeapon.melee),
               ranged: rawWeapon.ranged !== undefined ? Boolean(rawWeapon.ranged) : true,
-              rangeMin: typeof rawWeapon.rangeMin === 'number' ? rawWeapon.rangeMin : 0,
-              rangeMax: typeof rawWeapon.rangeMax === 'number' ? rawWeapon.rangeMax : 1,
-              dice: typeof rawWeapon.dice === 'number' ? rawWeapon.dice : 1,
-              accuracy: typeof rawWeapon.accuracy === 'number' ? rawWeapon.accuracy : 4,
-              damage: typeof rawWeapon.damage === 'number' ? rawWeapon.damage : 1,
+              rangeMin: clampInt(rawWeapon.rangeMin, 0, 9, 0),
+              rangeMax: clampInt(rawWeapon.rangeMax, 0, 9, 1),
+              dice: clampInt(rawWeapon.dice, 1, 12, 1),
+              accuracy: clampInt(rawWeapon.accuracy, 1, 6, 4),
+              damage: clampInt(rawWeapon.damage, 1, 9, 1),
               noisyAttack: rawWeapon.noisyAttack !== undefined ? Boolean(rawWeapon.noisyAttack) : true,
               ...(rawWeapon.ammo === 'bullets' || rawWeapon.ammo === 'shells'
                 ? { ammo: rawWeapon.ammo }
@@ -286,17 +292,13 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
           behindBoxes: Boolean(s.behindBoxes),
         }))
     : undefined;
+  const legacyTitle = typeof c.title === 'string' && c.title.trim() ? c.title.trim() : '';
   const card: ObjectiveCard = {
     ...d,
     ...base,
     type: 'objective',
     number: num,
-    title: typeof c.title === 'string' ? c.title : base.name || d.title,
-    name: base.name || (typeof c.title === 'string' ? c.title : `Objective #${num}`),
-    titleSize:
-      c.titleSize === 'small' || c.titleSize === 'large' || c.titleSize === 'mid'
-        ? c.titleSize
-        : 'mid',
+    name: base.name || legacyTitle || `Objective #${num}`,
     story: typeof c.story === 'string' ? c.story : '',
     effect: typeof c.effect === 'string' ? c.effect : '',
     tag: typeof c.tag === 'string' ? c.tag : '',
@@ -308,6 +310,24 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
     },
   };
   return card;
+}
+
+/**
+ * Normalises persisted IndexedDB cards, preserving valid IDs and skipping corrupt
+ * entries instead of failing the whole library load.
+ */
+export function normalizeStoredCards(raw: unknown): StudioCard[] {
+  if (!Array.isArray(raw)) return [];
+  const usedIds = new Set<string>();
+  const out: StudioCard[] = [];
+  for (const entry of raw) {
+    try {
+      out.push(normalizeSingleCard(entry, usedIds));
+    } catch (err) {
+      console.warn('Skipping corrupt persisted card entry:', err);
+    }
+  }
+  return out;
 }
 
 /**
@@ -353,26 +373,6 @@ export function parseCardJson(
   return { cards, images };
 }
 
-export function collectCardImageIds(cards: StudioCard[]): string[] {
-  const ids = new Set<string>();
-  const add = (ref?: ImageRef) => {
-    if (ref?.imageId && isIdbImageId(ref.imageId)) ids.add(ref.imageId);
-  };
-  for (const card of cards) {
-    if (card.type === 'character') {
-      add(card.portrait);
-      add(card.back.portrait);
-      add(card.back.customImage);
-    } else if (card.type === 'item' || card.type === 'spawn') {
-      add(card.art);
-      if (typeof card.back === 'object') add(card.back.customImage);
-    } else if (card.type === 'objective') {
-      add(card.frontBg);
-    }
-  }
-  return Array.from(ids);
-}
-
 async function buildImagesMap(cards: StudioCard[]): Promise<Record<string, string>> {
   const ids = collectCardImageIds(cards);
   const images: Record<string, string> = {};
@@ -406,15 +406,7 @@ export async function serializeLibraryExport(cards: StudioCard[]): Promise<strin
 }
 
 function triggerDownload(content: string, filename: string, mime = 'application/json') {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadText(content, filename, mime);
 }
 
 function safeSlug(s: string): string {

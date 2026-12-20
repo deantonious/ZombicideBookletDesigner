@@ -12,11 +12,53 @@ import { useTranslation } from '../../i18n/LocaleContext';
 
 const SETTINGS_KEY = 'zc-card-print-settings';
 
+const VALID_PAPER_PRESETS = new Set<PaperPresetId>(['a4', 'letter', 'a3', 'legal', 'custom']);
+const VALID_ORIENTATIONS = new Set<SheetOrientation>(['auto', 'portrait', 'landscape']);
+const VALID_CUT_MARKS = new Set<CutMarkMode>(['none', 'corners', 'full']);
+const VALID_BACK_LAYOUTS = new Set<BackLayoutMode>(['none', 'duplex-long', 'duplex-short', 'fold']);
+
+function clampFinite(val: unknown, min: number, max: number, fallback: number): number {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return fallback;
+  return Math.max(min, Math.min(max, val));
+}
+
+function sanitizePrintSettings(raw: unknown): CardPrintSettings {
+  if (!raw || typeof raw !== 'object') return DEFAULT_PRINT_SETTINGS;
+  const r = raw as Record<string, unknown>;
+  return {
+    paperPreset: VALID_PAPER_PRESETS.has(r.paperPreset as PaperPresetId)
+      ? (r.paperPreset as PaperPresetId)
+      : DEFAULT_PRINT_SETTINGS.paperPreset,
+    customWidthMm: clampFinite(r.customWidthMm, 50, 1000, DEFAULT_PRINT_SETTINGS.customWidthMm),
+    customHeightMm: clampFinite(r.customHeightMm, 50, 1000, DEFAULT_PRINT_SETTINGS.customHeightMm),
+    orientation: VALID_ORIENTATIONS.has(r.orientation as SheetOrientation)
+      ? (r.orientation as SheetOrientation)
+      : DEFAULT_PRINT_SETTINGS.orientation,
+    marginMm: clampFinite(r.marginMm, 0, 30, DEFAULT_PRINT_SETTINGS.marginMm),
+    bleedMm: clampFinite(r.bleedMm, 0, 3, DEFAULT_PRINT_SETTINGS.bleedMm),
+    gapMm: clampFinite(r.gapMm, 0, 10, DEFAULT_PRINT_SETTINGS.gapMm),
+    cutMarks: VALID_CUT_MARKS.has(r.cutMarks as CutMarkMode)
+      ? (r.cutMarks as CutMarkMode)
+      : DEFAULT_PRINT_SETTINGS.cutMarks,
+    markLengthMm: clampFinite(r.markLengthMm, 1, 12, DEFAULT_PRINT_SETTINGS.markLengthMm),
+    dpi: r.dpi === 600 ? 600 : r.dpi === 300 ? 300 : DEFAULT_PRINT_SETTINGS.dpi,
+    backLayout: VALID_BACK_LAYOUTS.has(r.backLayout as BackLayoutMode)
+      ? (r.backLayout as BackLayoutMode)
+      : DEFAULT_PRINT_SETTINGS.backLayout,
+    backOffsetXMm: clampFinite(r.backOffsetXMm, -15, 15, DEFAULT_PRINT_SETTINGS.backOffsetXMm),
+    backOffsetYMm: clampFinite(r.backOffsetYMm, -15, 15, DEFAULT_PRINT_SETTINGS.backOffsetYMm),
+    includeCalibrationPage:
+      typeof r.includeCalibrationPage === 'boolean'
+        ? r.includeCalibrationPage
+        : DEFAULT_PRINT_SETTINGS.includeCalibrationPage,
+  };
+}
+
 function loadSavedSettings(): CardPrintSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return DEFAULT_PRINT_SETTINGS;
-    return { ...DEFAULT_PRINT_SETTINGS, ...(JSON.parse(raw) as Partial<CardPrintSettings>) };
+    return sanitizePrintSettings(JSON.parse(raw));
   } catch {
     return DEFAULT_PRINT_SETTINGS;
   }
@@ -304,7 +346,16 @@ export function CardPrintDialog({
             <div className="card-print-groups">
               {summary.groups.map((g) => (
                 <span key={g.key}>
-                  {g.key} mm: {g.cardCount} ({g.perPage}/sheet, {g.orientationUsed})
+                  {t('cards.print.groupSummary', {
+                    size: g.key,
+                    count: g.cardCount,
+                    perPage: g.perPage,
+                    orientation: t(
+                      g.orientationUsed === 'landscape'
+                        ? 'cards.print.orientLandscape'
+                        : 'cards.print.orientPortrait',
+                    ),
+                  })}
                 </span>
               ))}
             </div>

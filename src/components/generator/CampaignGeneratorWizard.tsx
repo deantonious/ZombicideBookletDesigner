@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
-import { useDialogStore } from '../../store/dialogStore';
+import { createAndSwitchCampaign } from '../../store/campaignSwitch';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { TILE_NAMES, tileExpansion, tileImageUrl, useTileColourMode } from '../../data/assetManifest';
 import { EXPANSION_TABS } from '../map/useGameSelector';
@@ -98,9 +98,8 @@ function cycle(include: string[], exclude: string[], item: string): [string[], s
 export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const tileColourMode = useTileColourMode();
-  const loadCampaign = useCampaignStore((s) => s.loadCampaign);
-  const appendMissions = useCampaignStore((s) => s.appendMissions);
   const existingCount = useCampaignStore((s) => s.campaign.missions.length);
+  const [creating, setCreating] = useState(false);
   const [settings, setSettings] = useState<GeneratorSettings>(loadSettings);
   const [step, setStep] = useState(1);
   const [library, setLibrary] = useState<LibraryMission[] | null>(null);
@@ -250,19 +249,26 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
   }
 
   function append() {
-    appendMissions(slotsToMissions(slots, existingCount + 1, settings.campaignArc ? { seed: settings.seed } : undefined));
+    const state = useCampaignStore.getState();
+    state.appendMissions(
+      slotsToMissions(
+        slots,
+        state.campaign.missions.length + 1,
+        settings.campaignArc ? { seed: settings.seed } : undefined,
+      ),
+    );
     onClose();
   }
 
   async function create() {
-    const confirmed = await useDialogStore.getState().confirm({
-      title: t('generator.confirmTitle'),
-      message: t('generator.confirmMessage'),
-      confirmLabel: t('common.confirm'),
-    });
-    if (!confirmed) return;
-    loadCampaign(slotsToCampaign(slots, settings));
-    onClose();
+    if (creating) return;
+    setCreating(true);
+    try {
+      await createAndSwitchCampaign(slotsToCampaign(slots, settings));
+      onClose();
+    } finally {
+      setCreating(false);
+    }
   }
 
   const libraryById = useMemo(() => new Map(lib.map((m) => [m.id, m])), [lib]);
@@ -983,8 +989,8 @@ export function CampaignGeneratorWizard({ onClose }: { onClose: () => void }) {
               >
                 {t('generator.preview.append')}
               </button>
-              <button type="button" className="btn" onClick={create} disabled={slots.length === 0}>
-                {t(existingCount > 0 ? 'generator.preview.replace' : 'generator.preview.create')}
+              <button type="button" className="btn" onClick={() => void create()} disabled={slots.length === 0 || creating}>
+                {t('generator.preview.create')}
               </button>
             </>
           )}

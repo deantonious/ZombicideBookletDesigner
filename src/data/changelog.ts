@@ -10,10 +10,42 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.26.0',
+    date: '2026-12-21',
+    changes: [
+      'New Campaign Library sidebar panel: save, search, sort, switch between, rename inline, duplicate, export, and delete multiple campaigns directly in the browser (first panel icon on the left rail). Each card includes a Preview button that loads the full campaign (cover, mission list, and zoomable map thumbnails) in a modal.',
+      'Non-destructive campaign actions: New Campaign (replacing Reset), Load Example, Import JSON (now accepts multiple files and full library backup envelopes), and the Campaign Generator ("Create as new campaign") all add new library entries instead of overwriting the current campaign. Existing single-campaign saves migrate automatically (keeping the legacy key as a read-only backup).',
+      'Added cover thumbnails (240 px JPEG cached by sampled hash), browser storage usage readout, per-session quota-full alert, and guaranteed autosave flushing before every campaign switch or delete.',
+      'The Campaign Settings header now shows the active campaign title as a subtitle, the redundant Campaign file buttons were removed from Campaign Settings (they live in Campaign Library), the cover illustration preview is taller, the Artwork rail icon is now an image icon, and the Missions panel features prominent Add Mission and Mission Library icon tiles inside the panel body.',
+    ],
+  },
+  {
+    version: '1.25.0',
+    date: '2026-12-21',
+    changes: [
+      'New vertical icon rail sidebar: switch between Campaign (settings, cover page, and Load Example/Reset/Export/Import), Missions (with the Mission Library button), Artwork (Blood Stains on top, Artwork filling the rest of the panel height), and Card Studio (Card Library embedded right in the panel; each card designer and print dialog stays a modal), with one-click action icons for Campaign Generator, Print, and the GitHub repository.',
+      'Clicking the active panel icon on desktop collapses the panel so only the rail stays visible; the selected panel and collapsed state persist across reloads, and switching away from Artwork disarms add-mode safely.',
+      'Sidebar sections now stay always open under static headers (no collapse toggles or chevrons), and the sidebar resizer tracks cleanly alongside the rail. On phones, the rail sits inside the slide-in drawer.',
+      'New zombie skull app icon, sidebar logo emblem, and matching favicons/touch icon.',
+    ],
+  },
+  {
+    version: '1.24.1',
+    date: '2026-12-21',
+    changes: [
+      'Fixed Card Studio PDF fold-mode cut marks so crop marks and cut lines wrap the outer pair instead of cutting on the center fold seam.',
+      'Fixed duplex back mirroring on landscape pages and kept auto-oriented mixed-size duplex jobs on a single shared orientation.',
+      'Pre-warmed IndexedDB images before offscreen PNG/PDF rasterization, normalized persisted card libraries on load, validated print settings in localStorage, and delayed object URL revocation for reliable downloads in Firefox/Safari.',
+      'Added individual uploaded-image deletion (with in-use confirmation), a "Clean up unused images" action, and bulk "Delete selected" in the Card Library.',
+      'Fixed wheel zoom on card previews to prevent page scrolling, ensured Done always saves a newly created card, guarded Delete/Backspace when dialogs are open or editing text, and finished localizing Card Studio controls.',
+      'Removed unused Objective card fields (tape title sizes and unused Objective back), dead template PNGs, and unused embedded fonts; added the Oswald OFL license file and credit; clamped imported print quantities and weapon stats.',
+    ],
+  },
+  {
     version: '1.24.0',
     date: '2026-12-20',
     changes: [
-      'New Card Studio: design 1:1 Zombicide 2nd Edition Survivor ID (Normal and Kid, with Skills/Plain/Bio backs), Equipment (Grey, Red and Blue decks with weapon stats and door/noise/ammo/dual icons), Zombie Spawn (Standard, Rush, Extra Activation and Abomination, row styles A and B), and Objective cards (with Objective and Note backs).',
+      'New Card Studio: design 1:1 Zombicide 2nd Edition Survivor ID (toggleable Kid badge, 1–6 lives, Skills/Plain/Bio backs), Equipment (23 official Grey, Red and Blue templates with feature-constrained editor and Military back), Zombie Spawn (Standard, Rush, Extra Activation, Abomination, Special Zombie, automatic row styles A and B), and Objective/Note cards (auto-expanding rich text boxes, custom background, interactive blood stains, Note back with custom display font).',
       'New global Card Library stored in IndexedDB (separate from campaigns) with live thumbnail previews, search, type filter, per-card print quantities, duplicate, delete, and single-card or full-library JSON import/export (images inlined and deduplicated).',
       'Export any card face as 300/600 DPI PNG (trim or with 3 mm bleed) or generate multi-card print-ready PDFs with selectable paper size (A4, Letter, A3, Legal, Custom), orientation, bleed, gap, hairline corner crop marks or full cut lines, duplex long/short-edge flip with X/Y offset nudge, side-by-side fold pairing, and an optional 50 mm calibration sheet.',
       'Added a "Design card" button on each mission Objective Card row in Edit Mission to open the Objective designer pre-filled with its number, story and effect.',

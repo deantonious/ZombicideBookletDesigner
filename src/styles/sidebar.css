@@ -3,13 +3,288 @@
    (--sb-*) and the field / .toggle-switch looks are global, in editor.css.
    Loaded after editor.css so equal-or-higher specificity wins. */
 
-.app-sidebar > .title {
+/* ---------- Vertical icon rail ---------- */
+.sidebar-rail {
+    width: var(--rail-width, 56px);
+    flex: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    box-sizing: border-box;
+    background: #000;
+    border-right: 3px solid #000;
+    overflow-y: auto;
+}
+
+.rail-btn {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: color 0.1s, background 0.1s, border-color 0.1s;
+}
+
+.rail-btn:hover {
+    color: var(--sb-yellow);
+    border-color: var(--sb-yellow);
+}
+
+.rail-btn:focus-visible {
+    outline: 2px solid var(--sb-yellow);
+    outline-offset: 2px;
+    color: var(--sb-yellow);
+}
+
+.rail-btn[aria-pressed='true'] {
+    background: var(--sb-yellow);
+    color: #000;
+    border-color: var(--sb-yellow);
+}
+
+.rail-btn[aria-pressed='true']:hover {
+    background: #ffe047;
+    color: #000;
+}
+
+.rail-btn:disabled {
+    opacity: 0.45;
+    cursor: wait;
+}
+
+.rail-divider {
+    width: 32px;
+    height: 1px;
+    background: #444;
+    margin: 4px 0;
+    flex: none;
+}
+
+.rail-repo-link {
+    margin-top: auto;
+}
+
+/* Custom hover / focus tooltip rendered into document.body via portal */
+@keyframes rail-tooltip-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.rail-tooltip {
+    position: fixed;
+    z-index: 1000;
+    transform: translateY(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 9px;
+    background: #000;
+    color: #fff;
+    border-left: 3px solid var(--sb-yellow);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    font-family: var(--sb-display);
+    font-size: 9.5pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.15;
+    animation: rail-tooltip-in 100ms ease-out;
+}
+
+.rail-tooltip::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-right-color: var(--sb-yellow);
+}
+
+.rail-tooltip-hint {
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: var(--sb-yellow);
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rail-tooltip {
+        animation: none;
+    }
+}
+
+.sidebar-drawer-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.app-sidebar .sidebar-header {
+    flex: none;
     padding: 8px 10px;
 }
 
 .app-sidebar .sidebar-body {
     /* No top padding: the black title block and the first (black) section header read as one block */
     padding: 0 0 6px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-sidebar .sidebar-panel[hidden] {
+    display: none;
+}
+
+/* Artwork panel: Blood Stains sits compactly on top, Artwork fills remaining height */
+.app-sidebar #sidebar-panel-artwork:not([hidden]) {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-sidebar #sidebar-panel-artwork .panel-section[data-section-id='stains'] {
+    flex: none;
+}
+
+.app-sidebar #sidebar-panel-artwork .panel-section[data-section-id='artwork'] {
+    flex: 1 1 0;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-sidebar #sidebar-panel-artwork .panel-section[data-section-id='artwork'] > .panel-section-body,
+.app-sidebar #sidebar-panel-artwork .panel-section[data-section-id='artwork'] .decoration-section,
+.app-sidebar #sidebar-panel-artwork .panel-section[data-section-id='artwork'] .artwork-picker {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-sidebar #sidebar-panel-artwork .artwork-picker-grid {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    align-content: start;
+}
+
+.app-sidebar #sidebar-panel-artwork .toolbar-actions-row {
+    flex: none;
+}
+
+/* Missions panel prominent icon tile buttons inside the menu body */
+.app-sidebar .mission-action-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.app-sidebar .mission-icon-tile {
+    min-height: 54px;
+    padding: 8px 6px;
+    border: var(--sb-border);
+    border-radius: 0;
+    background: var(--sb-black);
+    color: var(--sb-yellow);
+    box-shadow: -2px 2px 0 0 #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-family: var(--sb-display);
+    font-size: 8.5pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    text-align: center;
+    transition: background 0.1s ease, color 0.1s ease, transform 0.1s ease;
+}
+
+.app-sidebar .mission-icon-tile.is-primary {
+    background: var(--sb-yellow);
+    color: var(--sb-black);
+}
+
+.app-sidebar .mission-icon-tile:hover {
+    background: #222;
+    color: #fff;
+    transform: translate(1px, -1px);
+}
+
+.app-sidebar .mission-icon-tile.is-primary:hover {
+    background: #ffe047;
+    color: var(--sb-black);
+}
+
+.app-sidebar .mission-icon-tile:focus-visible {
+    outline: 2px solid var(--sb-black);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--sb-yellow);
+}
+
+.app-sidebar .mission-icon-tile:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+}
+
+.app-sidebar .section-title-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    padding: 3px 2px;
+}
+
+.app-sidebar .section-title-group > .section-title {
+    padding: 0;
+    line-height: 1.1;
+}
+
+.app-sidebar .section-subtitle {
+    font-family: var(--sb-display);
+    font-size: 8pt;
+    font-weight: 700;
+    font-stretch: condensed;
+    color: var(--sb-yellow);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .app-sidebar .sidebar-footer {
@@ -17,12 +292,12 @@
 }
 
 /* ---------- Section headers ---------- */
-.app-sidebar .collapsible-section {
+.app-sidebar .panel-section {
     border-top: none;
     padding-bottom: 0;
 }
 
-.app-sidebar .collapsible-section + .collapsible-section {
+.app-sidebar .panel-section + .panel-section {
     margin-top: 4px;
 }
 
@@ -30,13 +305,13 @@
     position: relative;
     margin: 0;
     min-height: 30px;
-    padding: 0 8px 0 4px;
+    padding: 0 8px 0 6px;
     gap: 8px;
     background: var(--sb-black);
 }
 
-/* Hazard-stripe accent under an expanded header */
-.app-sidebar .collapsible-section:not(.is-collapsed) > .section-title-row::after {
+/* Hazard-stripe accent under every static section header */
+.app-sidebar .panel-section > .section-title-row::after {
     content: '';
     position: absolute;
     left: 0;
@@ -46,14 +321,11 @@
     background: repeating-linear-gradient(-45deg, var(--sb-yellow) 0 6px, var(--sb-black) 6px 12px);
 }
 
-.app-sidebar .collapsible-toggle {
-    padding: 4px 4px;
-    gap: 6px;
-    color: #fff;
-}
-
-.app-sidebar .collapsible-toggle .section-title {
+.app-sidebar .panel-section .section-title {
     margin: 0;
+    padding: 4px 2px;
+    flex: 1;
+    min-width: 0;
     font-family: var(--sb-display);
     font-size: 11pt;
     font-weight: 900;
@@ -63,29 +335,7 @@
     color: #fff;
 }
 
-.app-sidebar .collapsible-toggle:hover .section-title {
-    color: var(--sb-yellow);
-}
-
-.app-sidebar .collapsible-toggle:focus-visible {
-    outline: 2px solid var(--sb-yellow);
-    outline-offset: -2px;
-}
-
-.app-sidebar .collapsible-chevron {
-    font-size: 10pt;
-    width: 1em;
-    text-align: center;
-    color: var(--sb-yellow);
-}
-
-/* A collapsed body must never be re-shown by a layout rule (the two-column
-   `display: grid` packing below has ID selectors, which outrank this one). */
-.app-sidebar .collapsible-section > [hidden] {
-    display: none !important;
-}
-
-.app-sidebar .collapsible-section > div:not(.section-title-row) {
+.app-sidebar .panel-section > .panel-section-body {
     padding: var(--sb-section-pad);
 }
 
@@ -197,30 +447,6 @@
     background: #fff;
 }
 
-.app-sidebar .sidebar-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 10px;
-    /* room for the buttons' offset shadow */
-    padding-left: 13px;
-    padding-bottom: 12px;
-}
-
-.app-sidebar .sidebar-actions .btn,
-.app-sidebar .sidebar-actions .btn-row .btn {
-    width: 100%;
-    flex: none;
-    min-width: 0;
-}
-
-.app-sidebar .sidebar-actions .btn-row {
-    display: contents;
-}
-
-.app-sidebar .sidebar-actions > .btn:nth-child(3) {
-    grid-column: 1 / -1;
-}
-
 /* ---------- Cover illustration ---------- */
 .app-sidebar .cover-illustration-controls {
     gap: 6px;
@@ -228,7 +454,7 @@
 }
 
 .app-sidebar .cover-illustration-thumb {
-    max-height: 84px;
+    max-height: 200px;
     border: var(--sb-border);
 }
 
@@ -343,26 +569,26 @@
 }
 
 /* ---------- Two-column packing for short fields ---------- */
-.app-sidebar .collapsible-section > div:has(#campaign-doc-type),
-.app-sidebar .collapsible-section > div:has(#app-settings-tile-colours) {
+.app-sidebar .panel-section > .panel-section-body:has(#campaign-doc-type),
+.app-sidebar .panel-section > .panel-section-body:has(#app-settings-tile-colours) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 10px;
 }
 
-.app-sidebar .collapsible-section > div:has(#campaign-doc-type) > .input-group,
-.app-sidebar .collapsible-section > div:has(#app-settings-tile-colours) > .input-group {
+.app-sidebar .panel-section > .panel-section-body:has(#campaign-doc-type) > .input-group,
+.app-sidebar .panel-section > .panel-section-body:has(#app-settings-tile-colours) > .input-group {
     min-width: 0;
 }
 
 /* Half-width cells: one-line ellipsized labels keep controls aligned across a row */
-.app-sidebar .collapsible-section > div:has(#campaign-doc-type) > .input-group > label:not(.toggle-switch) {
+.app-sidebar .panel-section > .panel-section-body:has(#campaign-doc-type) > .input-group > label:not(.toggle-switch) {
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
 }
 
-.app-sidebar .collapsible-section > div:has(#campaign-doc-type) > .input-group select {
+.app-sidebar .panel-section > .panel-section-body:has(#campaign-doc-type) > .input-group select {
     min-width: 0;
     width: 100%;
     text-overflow: ellipsis;
@@ -450,14 +676,6 @@
     min-width: 0;
 }
 
-.app-sidebar .cover-illustration-thumb {
-    max-height: 64px;
-}
-
-.app-sidebar .sidebar-actions {
-    padding-bottom: 8px;
-}
-
 /* ---------- Logo (sidebar header + desktop-only screen) ---------- */
 .visually-hidden-title {
     position: absolute;
@@ -483,6 +701,8 @@
     width: 52px;
     height: 52px;
     flex: none;
+    display: block;
+    object-fit: contain;
 }
 
 .app-logo-text {

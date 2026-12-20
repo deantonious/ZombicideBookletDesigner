@@ -65,22 +65,24 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - **Artwork** and **Blood Stains** sections in the sidebar: pick an item or stain, then click any page of a mission (including extra map pages) to place it. Randomize applies to the first page of the mission you are looking at.
 
 ### Campaigns
+- **Campaign Library**: browse all saved campaigns right inside the sidebar panel (search, sort, switch instantly, rename inline, duplicate, export individually or back up all of them in a single JSON file, and delete with confirmation). Every card shows its cover thumbnail (or edition emblem fallback), author, edition, mission count, last-edited time, and a **Preview** button that opens the full campaign (cover, missions, and zoomable map thumbnails) in a modal.
 - Any number of missions; drag to reorder in the sidebar.
 - Settings (grouping, sector grid, tile colours, ribbon side, ribbon colour, page numbers) are **saved with the campaign**.
-- **Autosave** to the browser plus **JSON export / import**.
-- **Load Example** loads a finished 4-mission sample campaign (it also opens automatically the first time you launch the app).
+- **Autosave** to the browser plus **JSON export / import** (single campaigns, multiple files at once, or full library backups).
+- **New Campaign** and **Load Example** create new entries in the library without overwriting your current campaign.
 
 ### Mission Library and Campaign Generator
 - **Mission Library**: browse and search 240+ missions with map previews and add any of them to your campaign.
 - **Campaign Generator**: a five-step wizard that builds a whole campaign from the expansions you own, survivors, length, difficulty curve and style (library missions, random maps, or a mix), with presets, house rules, seeds and per-mission rerolls. See the [generator user guide](docs/random-campaign-generator.md).
 
 ### Card Studio
-- Four Zombicide 2nd Edition card designers: **Survivor ID** (normal & kid templates, Skills/Plain/Bio backs), **Equipment** (grey/red/blue decks, weapon stats, door/ammo/dual icons), **Zombie Spawn** (standard, Rush, Extra Activation, Abomination, row styles A/B), and **Objective** (story, effect, tape title sizes, Objective/Note backs).
-- **Global Card Library** stored in IndexedDB (separate from campaigns) with search, type filter, print quantities, duplicate/delete, and JSON import/export with inlined images.
+- Four Zombicide 2nd Edition card designers: **Survivor ID** (toggleable Kid badge, 1–6 lives, Skills/Plain/Bio backs), **Equipment** (23 official grey/red/blue front templates, feature-constrained editor, weapon stats, Military back), **Zombie Spawn** (Standard, Rush, Extra Activation, Abomination, Special Zombie, automatic row styles A/B), and **Objective / Note** (auto-expanding story & effect boxes, rich text with inline symbols, custom background, interactive blood stains, Note back with custom display font).
+- **Global Card Library** stored in IndexedDB (separate from campaigns) with search, type filter, print quantities, duplicate, single/bulk delete, unused-image cleanup, and JSON import/export with inlined images.
 - Export individual faces as 300/600 DPI **PNG** (with or without 3 mm bleed) or build multi-card print-ready **PDFs** (A4, Letter, A3, Legal, Custom; bleed, gap, hairline crop marks, duplex long/short-edge flip with X/Y alignment offset, side-by-side fold, and an optional 50 mm calibration sheet).
 - Open any mission Objective Card directly into the Objective card designer via **Design card**.
 
 ### Everything else
+- **Icon rail sidebar**: switch between Campaign Library (saved campaigns, New Campaign / Load Example / Import / Export All, and a Preview modal for each campaign), Campaign (settings and cover page), Missions (prominent Add Mission and Mission Library icon tiles above the mission list), Artwork (Blood Stains on top, Artwork filling the rest of the panel height), and Card Studio (card library panel; individual builders and print dialog open as modals) from the left rail, collapse the panel to give the booklet more room, and launch the Campaign Generator, Print, and GitHub repo straight from the rail. Panel choice and collapse state persist in the browser.
 - Available in **English, Spanish and French**.
 - Resizable sidebar: drag its right edge (double-click to reset); the width is remembered.
 - Works on smartphones and tablets (sidebar drawer, scaled page preview, full-screen modals); the map editor's drag-and-drop tile picker still requires a mouse or trackpad.
@@ -119,7 +121,7 @@ Open the address Vite prints (usually http://localhost:5173). To host your own c
 ## 🧭 How to use it
 
 1. **Start a campaign.** Click **Load Example** to see a finished booklet, or set the title, game edition and page size in the sidebar. Optionally enable the cover page.
-2. **Add a mission.** Click **Add Mission**, then fill in the name, difficulty, survivors and duration. Alternatively use the **Mission Library** to add an existing mission, or the **Campaign Generator** to build a whole campaign (it replaces the current one, so export first).
+2. **Add a mission.** Click the **Add Mission** icon tile in the Missions panel, then fill in the name, difficulty, survivors and duration. Alternatively use the **Mission Library** icon tile to add an existing mission, or the **Campaign Generator** to create a whole new campaign in your library.
 3. **Build the map.** Click the mission's map in the preview (or its map button) to open the map editor. Pick a game line, drag tiles onto the canvas, then add tokens and sectors. Use the tabs for extra maps.
 4. **Write the text.** Add objectives and special rules (and optionally objective cards and notes). Type symbols such as `[d6]` or `[spawn]`, or use the symbol bar.
 5. **Decorate.** Use the Artwork and Blood Stains sections in the sidebar, then drag the map, legend and diagram into place on the page.
@@ -168,10 +170,10 @@ Aaron Lococo, Adam Decker, Alvaro Royo Andreu, Andrea Marcone, Arnd Felten, Artu
 
 ## 💾 Data and persistence
 
-- Campaigns **auto-save to the browser's IndexedDB** as you work. This is per site and per browser, so it is tied to the domain or subdirectory you deployed to, and clearing site data removes it.
-- **Export / Import** backs up a campaign to a file or moves it to another browser or device.
+- Campaigns **auto-save to the browser's IndexedDB** in a multi-campaign library (`zc-campaign:<id>` + `zc-campaign-index` + `zc-active-campaign`). This is per site and per browser, so it is tied to the domain or subdirectory you deployed to, and clearing site data removes it.
+- **Export / Import** backs up one campaign or the whole library (`Export All`) to JSON, or moves campaigns to another browser or device. Importing accepts multiple files at once and preserves existing campaigns.
 - **Print** uses the browser's native print dialog on the same layout as the preview. There is no separate PDF export.
-- **Load Example** and **Reset Campaign** replace the loaded campaign after an in-app confirmation.
+- **New Campaign**, **Load Example**, **Import**, and the **Campaign Generator** all add new entries to the Campaign Library instead of overwriting your current campaign. Delete campaigns from inside the **Campaign Library** modal (with confirmation).
 - Nothing is uploaded anywhere; there is no backend or database.
 
 ## 🛠 Development
@@ -199,6 +201,8 @@ npm run tiles:build        # build reviewed tile annotations
 npm run annotator          # tile annotator tool
 python scripts/cards/extract-card-templates.py   # dev-only: requires pymupdf, pillow, numpy, psd-tools
 python scripts/cards/extract-skills.py           # dev-only: dumps 2E skill text from rulebooks
+python scripts/cards/build-note-font.py          # dev-only: builds ZombicideNote.ttf from Interstate
+python scripts/cards/extract-blood-stains.py     # dev-only: extracts blood stain SVG paths
 ```
 
 ## 🌐 Deploying to classic Apache shared hosting

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { CollapsibleSection } from '../layout/CollapsibleSection';
+import { PanelSection } from '../layout/PanelSection';
 import { useCampaignStore } from '../../store/campaignStore';
 import { createCoverPage } from '../../data/factories';
 import { readFileAsDataUrl } from '../../utils/readFileAsDataUrl';
@@ -20,7 +20,7 @@ export function CoverPageForm() {
   }
 
   return (
-    <CollapsibleSection
+    <PanelSection
       id="cover"
       title={t('cover.title')}
       actions={
@@ -123,6 +123,6 @@ export function CoverPageForm() {
           />
         </div>
       </div>
-    </CollapsibleSection>
+    </PanelSection>
   );
 }

@@ -1,0 +1,442 @@
+/* Campaign Library sidebar panel (CampaignLibraryPanel.tsx) and full preview
+   modal (CampaignPreviewModal.tsx). */
+
+/* ---------- Sidebar Campaign Library panel ---------- */
+.app-sidebar .campaign-library-panel-view {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.app-sidebar .campaign-library-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid #d4d4d4;
+}
+
+.app-sidebar .campaign-library-search {
+    width: 100%;
+    min-width: 0;
+}
+
+.app-sidebar .campaign-library-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.app-sidebar .campaign-library-panel-view .btn {
+    margin: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+.app-sidebar .campaign-library-panel-view .btn.btn-sm {
+    height: var(--sb-small-h);
+    padding: 0 6px;
+    font-size: 8pt;
+}
+
+.app-sidebar .campaign-library-notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 2px solid #000;
+    background: #fff3b0;
+    font-size: 8.5pt;
+    font-weight: 700;
+}
+
+.app-sidebar .campaign-library-empty {
+    margin: 12px 0;
+    text-align: center;
+    font-size: 9pt;
+    color: #555;
+}
+
+.app-sidebar .campaign-library-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.app-sidebar .campaign-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+    border: 2px solid #000;
+    background: #fff;
+    cursor: pointer;
+    min-width: 0;
+    box-sizing: border-box;
+    transition: background 0.1s ease, box-shadow 0.1s ease;
+}
+
+.app-sidebar .campaign-card:hover {
+    background: #fff8dc;
+}
+
+.app-sidebar .campaign-card.is-active {
+    background: #fffdf0;
+    box-shadow: -3px 3px 0 0 #000, inset 0 0 0 2px var(--sb-yellow);
+}
+
+.app-sidebar .campaign-card-head {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    align-items: flex-start;
+}
+
+.app-sidebar .campaign-card-thumb {
+    width: 56px;
+    height: 72px;
+    flex: none;
+    background: #141414;
+    border: 2px solid #000;
+    border-bottom-width: 3px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.app-sidebar .campaign-card-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.app-sidebar .campaign-card-thumb-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(-45deg, #191919 0 8px, #111 8px 16px);
+}
+
+.app-sidebar .campaign-card-emblem {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    opacity: 0.92;
+}
+
+.app-sidebar .campaign-card-info {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.app-sidebar .campaign-card-title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+.app-sidebar .campaign-card-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-family: var(--sb-display);
+    font-size: 10.5pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    line-height: 1.15;
+    color: #000;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.campaign-active-badge {
+    flex: none;
+    padding: 1px 5px;
+    background: var(--sb-yellow);
+    color: #000;
+    border: 1.5px solid #000;
+    font-family: var(--sb-display);
+    font-size: 7pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+}
+
+.app-sidebar .campaign-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    font-size: 8pt;
+    color: #444;
+    line-height: 1.25;
+}
+
+.app-sidebar .campaign-card-author {
+    font-weight: 700;
+    color: #222;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-sidebar .campaign-card-time {
+    color: #666;
+    font-size: 7.5pt;
+}
+
+.app-sidebar .campaign-rename-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.app-sidebar .campaign-rename-form input {
+    width: 100%;
+    height: 26px;
+}
+
+.app-sidebar .campaign-rename-btns {
+    display: flex;
+    gap: 4px;
+}
+
+.app-sidebar .campaign-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.app-sidebar .campaign-card-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.app-sidebar .campaign-card-actions .btn.btn-danger {
+    flex: 0 0 auto;
+    padding: 0 7px;
+}
+
+.app-sidebar .campaign-library-storage {
+    padding-top: 6px;
+    border-top: 1px solid #d4d4d4;
+    font-size: 8pt;
+    color: #555;
+    text-align: right;
+}
+
+/* ---------- Campaign Preview modal ---------- */
+.campaign-preview-panel {
+    max-width: 920px;
+}
+
+.campaign-preview-panel .modal-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+
+.campaign-preview-header-badge {
+    border-color: #000;
+    margin-left: auto;
+}
+
+.campaign-preview-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 1em;
+    padding: 0.55em 1em;
+    background: #f2f2f2;
+    border-bottom: 2px solid #000;
+    font-size: 9pt;
+    color: #333;
+}
+
+.campaign-preview-meta-author {
+    font-weight: 700;
+    color: #000;
+}
+
+.campaign-preview-body {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.campaign-preview-cover {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    padding: 0.75em;
+    border: 2px solid #000;
+    border-left-width: 5px;
+    background: #fafafa;
+}
+
+.campaign-preview-cover-img {
+    width: 110px;
+    height: 145px;
+    object-fit: cover;
+    border: 2px solid #000;
+    flex: none;
+    display: block;
+}
+
+.campaign-preview-cover-fallback {
+    width: 110px;
+    height: 145px;
+    flex: none;
+    border: 2px solid #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-linear-gradient(-45deg, #191919 0 10px, #111 10px 20px);
+}
+
+.campaign-preview-cover-emblem {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+.campaign-preview-cover-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+    min-width: 0;
+}
+
+.campaign-preview-cover-title {
+    font-family: var(--sb-display);
+    font-size: 16pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    line-height: 1.15;
+    color: #000;
+    overflow-wrap: anywhere;
+}
+
+.campaign-preview-cover-caption {
+    font-size: 10pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    color: #555;
+}
+
+.campaign-preview-cover-author {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #222;
+}
+
+.campaign-preview-missions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65em;
+}
+
+.campaign-preview-mission {
+    display: flex;
+    gap: 0.85em;
+    align-items: flex-start;
+    padding: 0.6em;
+    border: 2px solid #000;
+    background: #fff;
+}
+
+.campaign-preview-thumb-btn {
+    flex: none;
+}
+
+.campaign-preview-mission-main {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+.campaign-preview-mission-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.campaign-preview-mission-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5em;
+    height: 1.5em;
+    background: #000;
+    color: var(--sb-yellow);
+    font-weight: 900;
+    font-size: 8.5pt;
+}
+
+.campaign-preview-mission-title {
+    font-family: var(--sb-display);
+    font-size: 11.5pt;
+    font-weight: 900;
+    font-stretch: condensed;
+    color: #000;
+    margin-right: 0.2em;
+}
+
+.campaign-preview-mission-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 0.85em;
+    font-size: 8.5pt;
+    color: #444;
+}
+
+.campaign-preview-mission-desc {
+    margin: 0.15em 0 0;
+    font-size: 9pt;
+    line-height: 1.35;
+    color: #333;
+}
+
+.campaign-preview-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6em;
+}
+
+.campaign-preview-active-note {
+    margin-right: auto;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #555;
+}
+
+.campaign-preview-open-btn {
+    background: var(--sb-yellow);
+    color: #000;
+}

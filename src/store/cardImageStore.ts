@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { get as idbGet, keys as idbKeys, set as idbSet } from 'idb-keyval';
+import { del as idbDel, get as idbGet, keys as idbKeys, set as idbSet } from 'idb-keyval';
 import { assetUrl } from '../data/assetManifest';
 
 const KEY_PREFIX = 'zc-card-img:';
@@ -168,6 +168,54 @@ export async function listUploadedCardImages(): Promise<UploadedCardImageEntry[]
     console.error('Failed to list uploaded card images', err);
     return [];
   }
+}
+
+function evictImageCaches(imageId: string): void {
+  const cachedBlobUrl = blobUrlCache.get(imageId);
+  if (cachedBlobUrl) {
+    URL.revokeObjectURL(cachedBlobUrl);
+    blobUrlCache.delete(imageId);
+  }
+  dataUrlCache.delete(imageId);
+}
+
+/** Deletes a single uploaded card image and its metadata from IndexedDB and caches. */
+export async function deleteCardImage(imageId: string): Promise<void> {
+  if (!isIdbImageId(imageId)) return;
+  evictImageCaches(imageId);
+  await idbDel(idbKeyForImageId(imageId));
+  await idbDel(metaKeyForImageId(imageId));
+  notifyUploadListeners();
+}
+
+/** Deletes all uploaded card images (and orphaned metadata) not in `referencedIds`. */
+export async function cleanupUnusedCardImages(referencedIds: ReadonlySet<string>): Promise<number> {
+  const allKeys = await idbKeys();
+  let deleted = 0;
+  let changed = false;
+  for (const k of allKeys) {
+    if (typeof k !== 'string') continue;
+    if (k.startsWith(KEY_PREFIX)) {
+      const hash = k.slice(KEY_PREFIX.length);
+      const imageId = `${IDB_PREFIX}${hash}`;
+      if (!referencedIds.has(imageId)) {
+        evictImageCaches(imageId);
+        await idbDel(k);
+        await idbDel(`${META_PREFIX}${hash}`);
+        deleted += 1;
+        changed = true;
+      }
+    } else if (k.startsWith(META_PREFIX)) {
+      const hash = k.slice(META_PREFIX.length);
+      const imageId = `${IDB_PREFIX}${hash}`;
+      if (!referencedIds.has(imageId)) {
+        await idbDel(k);
+        changed = true;
+      }
+    }
+  }
+  if (changed) notifyUploadListeners();
+  return deleted;
 }
 
 export async function getCardImageBlob(imageId: string): Promise<Blob | null> {

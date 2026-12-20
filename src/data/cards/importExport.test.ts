@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CardImportError, collectCardImageIds, parseCardJson } from './importExport';
+import { CardImportError, collectCardImageIds, normalizeStoredCards, parseCardJson } from './importExport';
 import { createCharacterCard, createItemCard, createObjectiveCard, createSpawnCard } from './types';
 
 describe('parseCardJson', () => {
@@ -35,27 +35,89 @@ describe('parseCardJson', () => {
     expect(parsed.cards[0].id).not.toBe(parsed.cards[1].id);
   });
 
-  it('tolerates missing optional fields and normalizes defaults', () => {
+  it('tolerates missing optional fields, migrates legacy title/back.kind, and normalizes defaults', () => {
     const parsed = parseCardJson({
       kind: 'zc-card',
       schemaVersion: 1,
-      card: { type: 'objective', title: 'Secret File' },
+      card: { type: 'objective', title: 'Secret File', back: { kind: 'default', text: 'Read aloud' } },
     });
     const card = parsed.cards[0];
     expect(card.type).toBe('objective');
     if (card.type === 'objective') {
       expect(card.number).toBe(1);
-      expect(card.title).toBe('Secret File');
+      expect(card.name).toBe('Secret File');
       expect(card.printQty).toBe(1);
       expect(card.lang).toBe('en');
-      expect(card.back.kind).toBe('note');
+      expect(card.back).toEqual({ kind: 'note', text: 'Read aloud' });
+      expect('title' in card).toBe(false);
+      expect('titleSize' in card).toBe(false);
     }
   });
 
-  it('preserves valid objective card fields', () => {
-    const obj = createObjectiveCard({ number: 4, title: 'Exit Key', story: 'Found it.', effect: '+1 VP.' });
+  it('preserves valid objective card fields and back.kind round-trip', () => {
+    const obj = createObjectiveCard({
+      number: 4,
+      name: 'Exit Key',
+      story: 'Found it.',
+      effect: '+1 VP.',
+      back: { kind: 'note', text: 'Flip after Mission 3' },
+    });
     const parsed = parseCardJson({ kind: 'zc-card', schemaVersion: 1, card: obj, images: {} });
-    expect(parsed.cards[0]).toMatchObject({ number: 4, title: 'Exit Key', story: 'Found it.', effect: '+1 VP.' });
+    expect(parsed.cards[0]).toMatchObject({
+      number: 4,
+      name: 'Exit Key',
+      story: 'Found it.',
+      effect: '+1 VP.',
+      back: { kind: 'note', text: 'Flip after Mission 3' },
+    });
+  });
+
+  it('clamps printQty to 1..99 and weapon/weapon2 numeric stats to valid finite ranges', () => {
+    const parsed = parseCardJson({
+      kind: 'zc-card',
+      schemaVersion: 1,
+      card: {
+        type: 'item',
+        title: 'Glitched Blaster',
+        color: 'red',
+        kind: 'weapon',
+        printQty: 250,
+        weapon: {
+          melee: false,
+          ranged: true,
+          rangeMin: -3,
+          rangeMax: 99,
+          dice: Number.NaN,
+          accuracy: 10,
+          damage: Number.POSITIVE_INFINITY,
+          noisyAttack: true,
+        },
+        weapon2: {
+          rangeMin: -1,
+          rangeMax: 20,
+          dice: 0,
+          accuracy: 0,
+          damage: 50,
+        },
+      },
+    });
+    const card = parsed.cards[0];
+    expect(card.printQty).toBe(99);
+    expect(card.type).toBe('item');
+    if (card.type === 'item') {
+      expect(card.weapon?.rangeMin).toBe(0);
+      expect(card.weapon?.rangeMax).toBe(9);
+      expect(card.weapon?.dice).toBe(1);
+      expect(card.weapon?.accuracy).toBe(6);
+      expect(card.weapon?.damage).toBe(1);
+      expect(card.weapon2).toEqual({
+        rangeMin: 0,
+        rangeMax: 9,
+        dice: 1,
+        accuracy: 1,
+        damage: 9,
+      });
+    }
   });
 
   it('throws CardImportError on invalid payloads', () => {
@@ -155,7 +217,7 @@ describe('parseCardJson', () => {
   it('round-trips objective frontBg and bloodStains and collects frontBg image id', () => {
     const obj = createObjectiveCard({
       number: 7,
-      title: 'Bloody Note',
+      name: 'Bloody Note',
       frontBg: { imageId: 'idb:deadbeef1234', x: 2.5, y: -1, scale: 1.2, rotate: 5, flipX: true },
       bloodStains: [
         { id: 's1', glyph: 'X', x: 10, y: 12, size: 30, rotation: -15, behindBoxes: true },
@@ -175,5 +237,22 @@ describe('parseCardJson', () => {
       expect(card.bloodStains).toEqual(obj.bloodStains);
       expect(collectCardImageIds([card])).toEqual(['idb:deadbeef1234']);
     }
+  });
+});
+
+describe('normalizeStoredCards', () => {
+  it('keeps valid IDs and drops corrupt persisted entries', () => {
+    const valid = createCharacterCard({ id: 'keep-me', name: 'Vera' });
+    const normalized = normalizeStoredCards([
+      valid,
+      null,
+      { type: 'not-a-card' },
+      { id: 'item-1', type: 'item', name: 'Axe', printQty: 500 },
+    ]);
+    expect(normalized).toHaveLength(2);
+    expect(normalized[0].id).toBe('keep-me');
+    expect(normalized[1].id).toBe('item-1');
+    expect(normalized[1].printQty).toBe(99);
+    expect(normalizeStoredCards('not-an-array')).toEqual([]);
   });
 });

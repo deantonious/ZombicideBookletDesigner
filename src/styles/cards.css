@@ -136,6 +136,11 @@
     top: calc(100% + 4px);
 }
 
+.card-new-menu-right {
+    left: auto;
+    right: 0;
+}
+
 .card-export-menu {
     bottom: calc(100% + 4px);
 }
@@ -301,6 +306,121 @@
 .card-lib-actions .btn-danger {
     flex: 0 0 auto;
     padding-inline: 8px;
+}
+
+/* ---------- Sidebar Card Studio Library panel ---------- */
+.app-sidebar .card-library-panel-view {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.app-sidebar .card-library-panel-view .card-library-controls {
+    padding: 0 0 8px;
+    border-bottom: 1px solid #d4d4d4;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.app-sidebar .card-library-panel-view .card-library-search {
+    flex: none;
+    min-width: 0;
+    width: 100%;
+}
+
+.app-sidebar .card-library-panel-view .card-library-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.app-sidebar .card-library-panel-view .card-print-full {
+    width: 100%;
+}
+
+.app-sidebar .card-library-panel-view .btn {
+    box-shadow: none;
+    transform: none;
+}
+
+.app-sidebar .card-library-panel-view .btn.btn-sm {
+    height: var(--sb-small-h);
+    padding: 0 6px;
+    font-size: 8pt;
+}
+
+.app-sidebar .card-library-panel-view .card-select-bar {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 0;
+}
+
+.app-sidebar .card-library-panel-view .card-count-label {
+    font-size: 8pt;
+}
+
+.app-sidebar .card-library-panel-view .card-library-empty {
+    padding: 1.25em 0.5em;
+}
+
+.app-sidebar .card-library-panel-view .card-library-empty p {
+    margin: 0 0 8px;
+    font-size: 9pt;
+    color: #555;
+}
+
+.app-sidebar .card-library-panel-view .card-empty-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 0;
+}
+
+.app-sidebar .card-library-panel-view .card-library-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-item {
+    padding: 6px;
+    gap: 5px;
+    min-width: 0;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-thumb-btn {
+    min-height: 110px;
+    padding: 4px;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-thumb-wrap,
+.app-sidebar .card-library-panel-view .card-lib-thumb-img {
+    max-height: 128px;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-name {
+    font-size: 8.5pt;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-qty input {
+    width: 48px;
+    height: 24px;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-actions {
+    gap: 3px;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-actions .btn {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.app-sidebar .card-library-panel-view .card-lib-actions .btn.btn-danger {
+    flex: 0 0 auto;
+    padding: 0 7px;
 }
 
 .btn-sm {
@@ -869,6 +989,38 @@
     gap: 6px;
     max-height: 200px;
     overflow-y: auto;
+}
+
+.card-builtin-tile-wrap {
+    position: relative;
+    display: flex;
+}
+
+.card-builtin-tile-wrap .card-builtin-tile {
+    width: 100%;
+}
+
+.card-builtin-tile-del {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid #000;
+    background: #c62828;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-builtin-tile-del:hover {
+    background: #e53935;
 }
 
 .card-builtin-tile {

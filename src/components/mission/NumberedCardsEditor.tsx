@@ -72,7 +72,6 @@ export function NumberedCardsEditor({ missionId, list }: { missionId: string; li
                       createObjectiveCard({
                         number: index + 1,
                         name: `${t(`${list}.numberLabel`)} ${index + 1}`,
-                        title: t(`${list}.numberLabel`),
                         story: card.story,
                         effect: card.text,
                       }),

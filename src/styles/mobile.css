@@ -107,6 +107,8 @@
         height: 100dvh;
         width: min(88vw, 420px);
         max-width: none;
+        flex-direction: row;
+        overflow: hidden;
         border: none;
         border-right: 3px solid #000;
         background: #fff;
@@ -120,11 +122,25 @@
         box-shadow: 4px 0 24px rgba(0, 0, 0, 0.45);
     }
 
+    .app-sidebar .sidebar-rail {
+        height: 100%;
+        padding-top: max(8px, env(safe-area-inset-top, 8px));
+        padding-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+        border-right: 2px solid #222;
+    }
+
+    .sidebar-drawer-main {
+        flex: 1 1 0;
+        min-width: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
     .app-sidebar .sidebar-footer {
         padding-bottom: calc(7px + env(safe-area-inset-bottom, 0px));
     }
 
-    .app-sidebar > .title {
+    .app-sidebar .sidebar-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -132,21 +148,21 @@
         padding-top: max(8px, env(safe-area-inset-top, 8px));
     }
 
-    .app-sidebar > .title .app-logo {
+    .app-sidebar .sidebar-header .app-logo {
         min-width: 0;
         overflow: hidden;
     }
 
-    .app-sidebar > .title .app-logo-emblem {
+    .app-sidebar .sidebar-header .app-logo-emblem {
         width: 40px;
         height: 40px;
     }
 
-    .app-sidebar > .title .app-logo-top {
+    .app-sidebar .sidebar-header .app-logo-top {
         font-size: 26px;
     }
 
-    .app-sidebar > .title .app-logo-bottom {
+    .app-sidebar .sidebar-header .app-logo-bottom {
         font-size: 13px;
         letter-spacing: 0.18em;
     }
@@ -262,7 +278,7 @@
     }
 
     /* Stack Campaign Settings two-column form so 16px inputs have room */
-    .app-sidebar .collapsible-section > div:has(#campaign-doc-type) {
+    .app-sidebar .panel-section > .panel-section-body:has(#campaign-doc-type) {
         grid-template-columns: 1fr;
     }
 
@@ -475,6 +491,28 @@
     .library-controls select {
         flex: 1 1 100%;
         width: 100%;
+    }
+
+    /* CampaignLibraryPanel & CampaignPreviewModal */
+    .app-sidebar .campaign-library-panel-view .btn.btn-sm {
+        height: auto;
+        min-height: 40px;
+        padding: 4px 8px;
+        font-size: 8.5pt;
+    }
+
+    .campaign-preview-cover {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .campaign-preview-mission {
+        flex-direction: column;
+    }
+
+    .campaign-preview-footer {
+        flex-wrap: wrap;
+        gap: 0.5em;
     }
 
     /* Card Studio mobile stacking */

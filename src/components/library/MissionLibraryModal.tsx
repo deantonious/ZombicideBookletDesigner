@@ -106,7 +106,6 @@ const MissionCard = memo(function MissionCard({ lm, includeTokens, inCampaign, a
 export function MissionLibraryModal({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const missions = useCampaignStore((s) => s.campaign.missions);
-  const appendMissions = useCampaignStore((s) => s.appendMissions);
 
   const [lib, setLib] = useState<LibraryMission[] | null>(null);
   const [query, setQuery] = useState('');
@@ -166,14 +165,13 @@ export function MissionLibraryModal({ onClose }: { onClose: () => void }) {
     return s;
   }, [missions]);
 
-  // Stable callback (cards are memoized): reads the latest counts/options via refs.
-  const missionCountRef = useRef(missions.length);
-  missionCountRef.current = missions.length;
+  // Stable callback (cards are memoized): reads the latest store state at click time.
   const includeTokensRef = useRef(includeTokens);
   includeTokensRef.current = includeTokens;
   const onAdd = useRef((lm: LibraryMission) => {
+    const state = useCampaignStore.getState();
     const mission = libraryMissionToMission(lm, undefined, { includeTokens: includeTokensRef.current });
-    appendMissions([{ ...mission, name: `M${missionCountRef.current + 1} - ${lm.title}` }]);
+    state.appendMissions([{ ...mission, name: `M${state.campaign.missions.length + 1} - ${lm.title}` }]);
     setAddedIds((prev) => ({ ...prev, [lm.id]: true }));
     window.clearTimeout(timers.current[lm.id]);
     timers.current[lm.id] = window.setTimeout(() => {

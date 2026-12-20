@@ -189,8 +189,6 @@ export interface SpawnCard extends CardBase {
   back: 'default' | { customImage: ImageRef };
 }
 
-export type ObjectiveTitleSize = 'small' | 'mid' | 'large';
-
 export interface CardBloodStain {
   id: string;
   glyph: string;
@@ -228,8 +226,6 @@ export function createCardBloodStain(index = 0): CardBloodStain {
 export interface ObjectiveCard extends CardBase {
   type: 'objective';
   number: number;
-  title: string;
-  titleSize: ObjectiveTitleSize;
   story: string;
   effect: string;
   tag?: string;
@@ -238,7 +234,7 @@ export interface ObjectiveCard extends CardBase {
   /** Optional decorative blood-stain splatters (WC_Rhesus_B_Bta glyphs) on the front face. */
   bloodStains?: CardBloodStain[];
   back: {
-    kind: 'default' | 'note';
+    kind: 'note';
     text?: string;
   };
 }
@@ -356,8 +352,6 @@ export function createObjectiveCard(overrides: Partial<ObjectiveCard> = {}): Obj
   return {
     ...base,
     number: num,
-    title: 'Objective',
-    titleSize: 'mid',
     story: '',
     effect: '',
     tag: 'M01',

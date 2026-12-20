@@ -1,13 +1,16 @@
 import { useState } from 'react';
-import { CollapsibleSection } from '../layout/CollapsibleSection';
+import { PanelSection } from '../layout/PanelSection';
+import { AddMissionIcon, MissionLibraryIcon } from '../layout/RailIcons';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 export function MissionList({
   onEditMission,
+  onOpenLibrary,
 }: {
   onEditMission: (missionId: string) => void;
+  onOpenLibrary: () => void;
 }) {
   const { t } = useTranslation();
   const missions = useCampaignStore((s) => s.campaign.missions);
@@ -25,22 +28,30 @@ export function MissionList({
   };
 
   return (
-    <CollapsibleSection
-      id="missions"
-      title={t('missionList.title')}
-      actions={
+    <PanelSection id="missions" title={t('missionList.title')}>
+      <div className="mission-action-tiles">
         <button
           type="button"
-          className="btn btn-compact"
+          className="mission-icon-tile is-primary"
+          aria-label={t('missionList.addMission')}
           onClick={() => {
             const id = addMission();
             onEditMission(id);
           }}
         >
-          {t('missionList.addMission')}
+          <AddMissionIcon size={22} />
+          <span>{t('missionList.addMission')}</span>
         </button>
-      }
-    >
+        <button
+          type="button"
+          className="mission-icon-tile"
+          aria-label={t('library.button')}
+          onClick={onOpenLibrary}
+        >
+          <MissionLibraryIcon size={22} />
+          <span>{t('library.button')}</span>
+        </button>
+      </div>
 
       <ul className="mission-list">
         {missions.map((mission, index) => {
@@ -126,6 +137,6 @@ export function MissionList({
           );
         })}
       </ul>
-    </CollapsibleSection>
+    </PanelSection>
   );
 }

@@ -77,7 +77,8 @@ export function SidebarResizer({ label }: { label: string }) {
 
   function onPointerMove(e: PointerEvent<HTMLDivElement>) {
     if (!dragging) return;
-    pendingRef.current = clampWidth(e.clientX);
+    const railWidth = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rail-width')) || 56;
+    pendingRef.current = clampWidth(e.clientX - railWidth);
     if (rafRef.current) return;
     rafRef.current = requestAnimationFrame(() => {
       rafRef.current = 0;

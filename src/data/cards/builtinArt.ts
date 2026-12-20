@@ -6,8 +6,6 @@ export interface BuiltinArtEntry {
   path: string;
 }
 
-export type BuiltinArtCategory = 'survivors' | 'items' | 'zombies';
-
 /**
  * Default custom sample placeholders bundled for Card Studio art pickers.
  * Board tiles and game tokens are intentionally excluded.
@@ -41,9 +39,3 @@ export const DEFAULT_SAMPLE_ART: BuiltinArtEntry[] = [
   ...BUILTIN_ZOMBIE_ART,
   ...BUILTIN_ITEM_ART,
 ];
-
-export function getBuiltinArtList(category: BuiltinArtCategory): BuiltinArtEntry[] {
-  if (category === 'survivors') return BUILTIN_SURVIVOR_ART;
-  if (category === 'zombies') return BUILTIN_ZOMBIE_ART;
-  return BUILTIN_ITEM_ART;
-}

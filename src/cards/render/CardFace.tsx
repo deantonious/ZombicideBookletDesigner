@@ -17,6 +17,26 @@ export interface CardFaceProps {
   stainEditor?: ObjectiveStainEditorProps;
 }
 
+// Module-level font-load listener so mounting many thumbnails does not clear
+// the global fitText measurement cache on every mount.
+let fontRevision = 0;
+let fontListenerAttached = false;
+const fontListeners = new Set<(rev: number) => void>();
+
+function ensureFontListener(): void {
+  if (fontListenerAttached) return;
+  const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+  if (!fonts) return;
+  fontListenerAttached = true;
+  const bump = () => {
+    clearFitTextCache();
+    fontRevision += 1;
+    for (const fn of fontListeners) fn(fontRevision);
+  };
+  fonts.ready.then(bump).catch(() => {});
+  fonts.addEventListener?.('loadingdone', bump);
+}
+
 /**
  * Single SVG source of truth per card face (viewBox in mm including 3 mm bleed).
  * Used identically for the live designer preview, PNG export, and PDF rasterization.
@@ -28,24 +48,18 @@ export const CardFace = forwardRef<SVGSVGElement, CardFaceProps>(function CardFa
   const dim = CARD_DIMENSIONS[card.type];
   const fullW = dim.trimWidthMm + 2 * dim.bleedMm;
   const fullH = dim.trimHeightMm + 2 * dim.bleedMm;
-  const [fontRev, setFontRev] = useState(0);
+  const [fontRev, setFontRev] = useState(fontRevision);
 
   useEffect(() => {
-    const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
-    if (!fonts) return;
-    let alive = true;
-    const refresh = () => {
-      if (!alive) return;
-      clearFitTextCache();
-      setFontRev((n) => n + 1);
-    };
-    fonts.ready.then(refresh).catch(() => {});
-    fonts.addEventListener?.('loadingdone', refresh);
+    ensureFontListener();
+    if (fontRev !== fontRevision) {
+      setFontRev(fontRevision);
+    }
+    fontListeners.add(setFontRev);
     return () => {
-      alive = false;
-      fonts.removeEventListener?.('loadingdone', refresh);
+      fontListeners.delete(setFontRev);
     };
-  }, []);
+  }, [fontRev]);
 
   return (
     <svg

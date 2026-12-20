@@ -135,7 +135,7 @@ export function SpawnCardFace({ card, side }: { card: SpawnCard; side: 'front' |
 
   const rawTitle = (
     card.zombieType ||
-    (card.layout === 'extra' ? strings.extraActivationTitle : 'WALKERS')
+    (card.layout === 'extra' ? strings.extraActivationTitle : strings.defaultZombieType)
   ).toUpperCase();
   const numText = card.number ? (card.number.startsWith('#') ? card.number : `#${card.number}`) : '';
 

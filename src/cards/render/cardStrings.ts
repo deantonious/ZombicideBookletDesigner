@@ -6,9 +6,9 @@ export interface CardPrintedStrings {
   allPrefix: (zombieType: string) => string;
   noOne: string;
   spawnTitle: string;
+  defaultZombieType: string;
   extraActivationTitle: string;
   rushSuffix: string;
-  objectiveTag: string;
   noteTag: string;
 }
 
@@ -19,9 +19,9 @@ const STRINGS: Record<CardLang, CardPrintedStrings> = {
     allPrefix: (zt) => `All ${zt}`,
     noOne: 'No one',
     spawnTitle: 'SPAWN',
+    defaultZombieType: 'WALKERS',
     extraActivationTitle: 'EXTRA ACTIVATION',
     rushSuffix: 'RUSH!',
-    objectiveTag: 'OBJECTIVE',
     noteTag: 'NOTE',
   },
   es: {
@@ -30,9 +30,9 @@ const STRINGS: Record<CardLang, CardPrintedStrings> = {
     allPrefix: (zt) => `Todos: ${zt}`,
     noOne: 'Nadie',
     spawnTitle: 'APARICIÓN',
+    defaultZombieType: 'CAMINANTES',
     extraActivationTitle: 'ACTIVACIÓN EXTRA',
     rushSuffix: '¡AVALANCHA!',
-    objectiveTag: 'OBJETIVO',
     noteTag: 'NOTA',
   },
   fr: {
@@ -41,9 +41,9 @@ const STRINGS: Record<CardLang, CardPrintedStrings> = {
     allPrefix: (zt) => `Tous : ${zt}`,
     noOne: 'Personne',
     spawnTitle: 'INVASION',
+    defaultZombieType: 'WALKERS',
     extraActivationTitle: 'ACTIVATION SUPPL.',
     rushSuffix: 'RUSH !',
-    objectiveTag: 'OBJECTIF',
     noteTag: 'NOTE',
   },
 };

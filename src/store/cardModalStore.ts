@@ -7,11 +7,8 @@ export interface DesignerSession {
 }
 
 interface CardModalState {
-  libraryOpen: boolean;
   designer: DesignerSession | null;
   printCards: StudioCard[] | null;
-  openLibrary: () => void;
-  closeLibrary: () => void;
   openDesigner: (card: StudioCard, mode: 'create' | 'edit') => void;
   closeDesigner: () => void;
   openPrintDialog: (cards: StudioCard[]) => void;
@@ -19,11 +16,8 @@ interface CardModalState {
 }
 
 export const useCardModalStore = create<CardModalState>()((set) => ({
-  libraryOpen: false,
   designer: null,
   printCards: null,
-  openLibrary: () => set({ libraryOpen: true }),
-  closeLibrary: () => set({ libraryOpen: false }),
   openDesigner: (card, mode) =>
     set({
       designer: {

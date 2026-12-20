@@ -290,7 +290,6 @@ export function ItemCardForm({
         label={t('cards.common.artwork')}
         value={card.art}
         onChange={(art) => onChange({ ...card, art })}
-        defaultCategory="items"
       />
 
       {features.kind === 'weapon' && (
@@ -451,7 +450,6 @@ export function ItemCardForm({
               back: customImage.imageId ? { customImage } : 'default',
             })
           }
-          defaultCategory="items"
         />
       </fieldset>
     </div>

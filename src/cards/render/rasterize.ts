@@ -1,7 +1,10 @@
 import { createRoot } from 'react-dom/client';
 import { createElement } from 'react';
 import { assetUrl } from '../../data/assetManifest';
+import { downloadBlob } from '../../data/cards/downloadBlob';
+import { collectCardImageIds } from '../../data/cards/imageRefs';
 import { CARD_DIMENSIONS, type StudioCard } from '../../data/cards/types';
+import { resolveCardImageSrc } from '../../store/cardImageStore';
 import { CardFace, type CardSide } from './CardFace';
 
 const MM_PER_INCH = 25.4;
@@ -35,20 +38,6 @@ const CARD_FONT_SPECS: FontFaceSpec[] = [
   {
     family: 'GorriSans',
     path: 'fonts/GorriSans.ttf',
-    format: 'truetype',
-    weight: '400',
-    style: 'normal',
-  },
-  {
-    family: 'WC_Rhesus_B_Bta',
-    path: 'fonts/WC_Rhesus_B_Bta.ttf',
-    format: 'truetype',
-    weight: '400',
-    style: 'normal',
-  },
-  {
-    family: 'Crackhouse',
-    path: 'fonts/Crackhouse.ttf',
     format: 'truetype',
     weight: '400',
     style: 'normal',
@@ -257,6 +246,10 @@ export async function rasterizeCardFaceOffscreen(
   dpi: number,
   bleedMm = 0,
 ): Promise<Blob> {
+  // Pre-warm IndexedDB image blob URLs so useCardImageSrc hits the synchronous
+  // cache on first render instead of racing a fixed timeout.
+  await Promise.all(collectCardImageIds([card]).map((id) => resolveCardImageSrc(id)));
+
   const dim = CARD_DIMENSIONS[card.type];
   const host = document.createElement('div');
   host.style.position = 'fixed';
@@ -301,12 +294,5 @@ export async function rasterizeCardFaceOffscreen(
 }
 
 export async function downloadPngBlob(blob: Blob, filename: string): Promise<void> {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadBlob(blob, filename);
 }

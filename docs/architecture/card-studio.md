@@ -6,44 +6,48 @@ Card Studio adds four 1:1 Zombicide 2nd Edition card designers — **Survivor ID
 
 ## Entry points & modal stacking
 
-- Toolbar button (`Toolbar.tsx`) opens `CardLibraryModal` via `useCardModalStore` (`src/store/cardModalStore.ts`).
+- Rail **Card Studio** panel button (`SidebarRail.tsx`) shows `CardLibraryPanel` inside `#sidebar-panel-cards` (`AppShell.tsx`). Thumbnail rasterization is gated on panel visibility.
 - `NumberedCardsEditor.tsx` adds a **Design card** button on each mission Objective Card row, opening `CardDesignerModal` pre-filled with the card number, story, and effect.
-- All three overlays (`CardLibraryModal`, `CardDesignerModal`, `CardPrintDialog`) render as siblings of `.app-shell` in `AppShell.tsx`, tagged `.no-print`, **before** `<ConfirmModal />` so delete/dirty-state confirms always stack on top (see `modals.md`, `print.md`).
+- The two card overlays (`CardDesignerModal`, `CardPrintDialog`) render as siblings of `.app-shell` in `AppShell.tsx`, tagged `.no-print`, **before** `<ConfirmModal />` so delete/dirty-state confirms always stack on top (see `modals.md`, `print.md`, `sidebar-rail.md`).
 - Narrow viewports (`<=768px`) stack designer form & preview vertically and expand panels full-screen (`mobile.css`).
 
 ## Single SVG source of truth & rasterization
 
 Each card type renders one pure React `<svg>` whose `viewBox` is in **mm including a 3 mm bleed**:
-- `CharacterCardFace`: `88 × 76 mm` trim (`94 × 82 mm` with bleed). Uses a double-layer `<clipPath>` trick so the survivor portrait sits **behind** the 7 baked skill bars, health track, and (for Kids) emoji badge while overlapping the header diagonal. Back supports `skills` (AOTD style), `plain`, and `bio`, plus optional custom back image.
-- `ItemCardFace`: `41.3 × 63.5 mm` trim (`47.3 × 69.5 mm` with bleed). Composes extracted colour backgrounds (`grey`/`red`/`blue`), diagonal bottom hazard stripes, 4-card stats strip, door-open, attack-noise, dual-wield, and ammo icons.
-- `SpawnCardFace`: `41.3 × 63.5 mm` trim (`47.3 × 69.5 mm` with bleed). Uses SubBlast PSD layers (`standard`/`rush`/`extra`/`abomination`, row styles `A`/`B`) with live text for titles, counts, and localized footers; SVG recreation for the default back.
-- `ObjectiveCardFace`: `63 × 88 mm` trim (`69 × 94 mm` with bleed). Uses BogeyBeep PSD layers with live handwritten story (`GorriSans`), effect text, and `OBJECTIVE`/`NOTE` backs.
+- `CharacterCardFace`: `88 × 76 mm` trim (`94 × 82 mm` with bleed). Uses `blank-clean.png` with variable skill bars, dynamic HP track (`characterHpTrack.ts`, 1–6 lives), optional Kid badge, and portrait overlapping the header diagonal. Back supports `skills` (AOTD style), `plain`, and `bio`, plus optional custom back image.
+- `ItemCardFace`: `41.3 × 63.5 mm` trim (`47.3 × 69.5 mm` with bleed). Uses the 23 official full front templates from `ZCD -blank item cards - front.pdf` selected via a constrained feature solver (`itemTemplates.ts`), with deck-default or digitized **Military** back (plus optional custom back image).
+- `SpawnCardFace`: `41.3 × 63.5 mm` trim (`47.3 × 69.5 mm` with bleed). Uses SubBlast PSD layers (`standard`/`rush`/`extra`/`abomination`, plus `special` named-zombie layout) with automatic Row Style A (1-digit) vs B (2-digit), cleaned top stripes/badges, and digitized zombie/abomination back PNGs (plus optional custom back image).
+- `ObjectiveCardFace`: `63 × 88 mm` trim (`69 × 94 mm` with bleed). Uses BogeyBeep front paper layers with auto-expanding white story (`GorriSans`) and gray effect (`CardCondensed`) boxes, rich text formatting & inline game symbols (`cardRichText.ts`), optional custom background image, vector blood stains (`bloodStainPaths.generated.ts`) with interactive drag/resize/rotate handles, and a **Note-only** back (`back-note-clean.png` + custom `ZombicideNote.ttf` font + dynamic-width mission tag plate). Decision (D1): no separate `OBJECTIVE` back or tape titles are rendered; cards stay identifiable in the library via `card.name`.
 
 The exact same `<CardFace>` drives:
-1. Live preview in `CardDesignerModal` (with removable `data-card-guide` trim/safe-area overlay).
+1. Live preview in `CardDesignerModal` (with removable `data-card-guide` trim/safe-area/handle overlay and native non-passive wheel zoom).
 2. PNG export (`rasterizeCardSvg` / `rasterizeCardFaceOffscreen` in `src/cards/render/rasterize.ts`).
 3. Print PDF embedding (`src/cards/print/buildCardPdf.ts`).
 
-**Rasterization gotcha:** an `<svg>` drawn into `<canvas>` via `<img>` cannot load external images or external `@font-face` rules. `rasterizeCardSvg` clones the SVG, strips `[data-card-guide]`, inlines every `<image href>` as a cached `data:` URL, and injects base64 `@font-face` rules for `CardCondensed`, `GorriSans`, and `Interstate` into `<defs><style>`. All asset URLs go through `assetUrl()` (`asset-urls.md`).
+**Rasterization gotchas:**
+- An `<svg>` drawn into `<canvas>` via `<img>` cannot load external images or external `@font-face` rules. `rasterizeCardSvg` clones the SVG, strips `[data-card-guide]`, inlines every `<image href>` as a cached `data:` URL, and injects base64 `@font-face` rules for the 4 active families (`CardCondensed`, `CardNoteDisplay`, `GorriSans`, and `Interstate` 400/700/900) into `<defs><style>`. All asset URLs go through `assetUrl()` (`asset-urls.md`).
+- Offscreen rasterization pre-warms `resolveCardImageSrc` for all `idb:` references (via cycle-free `src/data/cards/imageRefs.ts`) **before** `root.render` so `useCardImageSrc` hits the synchronous cache on the first render instead of racing a fixed timeout (B1).
+- `CardFace` uses a singleton module-level `document.fonts` `loadingdone` listener so mounting many library thumbnails does not thrash the global `fitText` cache.
 
 **Text fitting:** `fitText` (`src/cards/render/fitText.ts`) shrinks `fontSizeMm` to its minimum and then tightens `letterSpacingEm` using a cached hidden SVG `getComputedTextLength()` probe (with a non-DOM estimator fallback for Vitest).
 
-**Font:** `CardCondensed` in `src/styles/fonts.css` maps to OFL `public/fonts/CardCondensed/Oswald-Variable.ttf` (lookalike for Titling Gothic FB Condensed). Swapping the single `@font-face` file updates all card headings.
+**Fonts:** `CardCondensed` in `src/styles/fonts.css` maps to OFL `public/fonts/CardCondensed/Oswald-Variable.ttf` (with `OFL.txt` shipped alongside it). `CardNoteDisplay` maps to `public/fonts/CardNote/ZombicideNote.ttf` generated by `scripts/cards/build-note-font.py`.
 
 ## Template extraction pipeline (offline, dev-only)
 
-`scripts/cards/extract-card-templates.py` (PyMuPDF + Pillow + NumPy + `psd-tools`) extracts PNG layers from `../blank_cards/` into `public/images/cards/{character,item,spawn,objective}/` and generates `src/data/cards/cardTemplates.generated.ts` with exact mm coordinates.
-- PDFs with bleed beyond their TrimBox (`ZCD - blank ID cards - front.pdf`, item PDFs) expand `MediaBox` and `CropBox` directly on the page xref before rendering (PyMuPDF clips `get_pixmap(clip=...)` to `CropBox`).
-- The SubBlast Spawn PSD is 16-bit CMYK; `psd-tools` + Pillow convert layers cleanly to RGBA sRGB while keeping raster title layers, bleed cover, and cut marks hidden.
+Source files live in `../blank_cards/` (override with the `ZC_BLANK_CARDS_DIR` environment variable).
+- `scripts/cards/extract-card-templates.py` (PyMuPDF + Pillow + NumPy + `psd-tools`) extracts PNG layers into `public/images/cards/{character,item,spawn,objective}/` and generates `src/data/cards/cardTemplates.generated.ts` with exact mm coordinates. PDFs with bleed beyond their TrimBox expand `MediaBox`/`CropBox` directly on the page xref before rendering; the 16-bit CMYK SubBlast Spawn PSD is converted cleanly to RGBA sRGB while keeping raster title layers, bleed cover, and cut marks hidden.
 - `scripts/cards/extract-skills.py` dumps text from Washington ZC, Pariz, and AOTD sheets to assist curating `src/data/cards/skills.ts`.
+- `scripts/cards/build-note-font.py` builds `public/fonts/CardNote/ZombicideNote.ttf` (from `InterstateUltraBlackCompr.otf` with custom `#` and multi-language uppercase glyphs).
+- `scripts/cards/extract-blood-stains.py` extracts the 22 `WC_Rhesus_B_Bta` blood stain glyphs as normalized unit-square SVG paths into `src/data/cards/bloodStainPaths.generated.ts`.
 
 ## Persistence & JSON import/export
 
-- Library state: `src/store/cardLibraryStore.ts` (Zustand + immer) persisted via `src/store/cardPersistence.ts` under IndexedDB key `zombicide-card-library` (500 ms debounce; `startCardAutosave()` runs only after `loadPersistedCards()` hydrates the store).
-- Uploaded images: `src/store/cardImageStore.ts` downscales to max `2200 px` longest side, hashes with SHA-256 for deduplication, and stores Blobs under `zc-card-img:<sha256>`.
-- `src/data/cards/importExport.ts` exports single-card (`kind: 'zc-card'`) and library (`kind: 'zc-card-library'`) JSON envelopes with `idb:` images inlined as data URLs. `parseCardJson()` tolerates missing optional fields and regenerates IDs on collision.
+- Library state: `src/store/cardLibraryStore.ts` (Zustand + immer) persisted via `src/store/cardPersistence.ts` under IndexedDB key `zombicide-card-library` (500 ms debounce; `startCardAutosave()` runs only after `loadPersistedCards()` hydrates and normalizes the store via `normalizeStoredCards()`).
+- Uploaded images: `src/store/cardImageStore.ts` downscales to max `2200 px` longest side, hashes with SHA-256 for deduplication, and stores Blobs under `zc-card-img:<sha256>` (plus label under `zc-card-img-meta:<sha256>`). Supports deleting individual uploads from `ImageField` and purging orphaned blobs via `cleanupUnusedCardImages()` from the Card Library.
+- `src/data/cards/importExport.ts` exports single-card (`kind: 'zc-card'`) and library (`kind: 'zc-card-library'`) JSON envelopes with `idb:` images inlined as data URLs. `parseCardJson()` tolerates missing optional fields, clamps `printQty` (1–99) and weapon stats, migrates legacy objective `title`/`back.kind`, and regenerates IDs on collision. Downloads use `src/data/cards/downloadBlob.ts` (delayed `URL.revokeObjectURL` so Firefox/Safari never cancel large saves).
 
 ## Print PDF (`src/cards/print/`)
 
-- `sheetLayout.ts` (pure, unit-tested) handles A4/Letter/A3/Legal/Custom, Auto/Portrait/Landscape, bleed (0–3 mm), gap (0–10 mm), duplex mirroring (`duplex-long` mirrors columns, `duplex-short` mirrors rows), side-by-side fold pairing (shared center seam), and mixed-size grouping ordered by card type.
-- `buildCardPdf.ts` lazy-loads `pdf-lib` via dynamic `import()` so the main bundle stays lean. Each unique `(card.id, side)` is rasterized once at 300/600 DPI and embedded once. Side-by-side fold clips each full-bleed face to its own half using PDF clipping operators (`pushGraphicsState`/`rectangle`/`clip`/`endPath`/`popGraphicsState`) so there is zero inner-seam overlap. Optional hairline (0.25 pt) corner crop marks or full cut lines, duplex X/Y offset nudge, and a 50 mm calibration sheet are included. Settings persist in `localStorage` (`zc-card-print-settings`).
+- `sheetLayout.ts` (pure, unit-tested) handles A4/Letter/A3/Legal/Custom, Auto/Portrait/Landscape, bleed (0–3 mm), gap (0–10 mm), orientation-aware duplex mirroring (`portrait`: `duplex-long` mirrors columns, `duplex-short` mirrors rows; `landscape`: swapped, A2), uniform auto orientation across mixed-size duplex groups (minimizing total sheets, ties favour portrait), side-by-side fold pairing (shared center seam), and `cutRectForSlot()` returning one combined outer rect in fold mode so no cut mark or crop tick lands on the fold seam (A1).
+- `buildCardPdf.ts` lazy-loads `pdf-lib` via dynamic `import()` so the main bundle stays lean. Each unique `(card.id, side)` is rasterized once at 300/600 DPI and embedded once. Side-by-side fold clips each full-bleed face to its own half using PDF clipping operators (`pushGraphicsState`/`rectangle`/`clip`/`endPath`/`popGraphicsState`) so there is zero inner-seam overlap. Optional hairline (0.25 pt) corner crop marks or full cut lines, duplex X/Y offset nudge, and a 50 mm calibration sheet are included. Settings persist in `localStorage` (`zc-card-print-settings`) and are validated/clamped on load.

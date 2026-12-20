@@ -1,10 +1,13 @@
+import { downloadBlob } from '../../data/cards/downloadBlob';
 import { CARD_DIMENSIONS, type StudioCard } from '../../data/cards/types';
 import { rasterizeCardFaceOffscreen } from '../render/rasterize';
 import {
   computeSheetLayout,
+  cutRectForSlot,
   groupCardsBySize,
   mirrorDuplexSlot,
   PAPER_PRESETS,
+  resolveDuplexOrientation,
   type BackLayoutMode,
   type CutMarkMode,
   type PaperPresetId,
@@ -81,13 +84,23 @@ export function estimatePrintSummary(cards: StudioCard[], settings: CardPrintSet
   const foldPair = settings.backLayout === 'fold';
   const isDuplex = settings.backLayout === 'duplex-long' || settings.backLayout === 'duplex-short';
   const groupsRaw = groupCardsBySize(cards);
+  const effectiveOrientation = isDuplex
+    ? resolveDuplexOrientation(groupsRaw, {
+        paper,
+        orientation: settings.orientation,
+        marginMm: settings.marginMm,
+        bleedMm: settings.bleedMm,
+        gapMm: settings.gapMm,
+        foldPair,
+      })
+    : settings.orientation;
 
   let totalCards = 0;
   let totalSheets = settings.includeCalibrationPage ? 1 : 0;
   const groups = groupsRaw.map((g) => {
     const layout = computeSheetLayout({
       paper,
-      orientation: settings.orientation,
+      orientation: effectiveOrientation,
       marginMm: settings.marginMm,
       cardTrim: { widthMm: g.trimWidthMm, heightMm: g.trimHeightMm },
       bleedMm: settings.bleedMm,
@@ -132,6 +145,16 @@ export async function buildAndDownloadCardPdf(
   const foldPair = settings.backLayout === 'fold';
   const isDuplex = settings.backLayout === 'duplex-long' || settings.backLayout === 'duplex-short';
   const groups = groupCardsBySize(cards);
+  const effectiveOrientation = isDuplex
+    ? resolveDuplexOrientation(groups, {
+        paper,
+        orientation: settings.orientation,
+        marginMm: settings.marginMm,
+        bleedMm: settings.bleedMm,
+        gapMm: settings.gapMm,
+        foldPair,
+      })
+    : settings.orientation;
 
   // Deduplicate rasterization work by (card.id, side)
   const uniqueFaces: Array<{ card: StudioCard; side: 'front' | 'back' }> = [];
@@ -257,7 +280,7 @@ export async function buildAndDownloadCardPdf(
   for (const group of groups) {
     const layout = computeSheetLayout({
       paper,
-      orientation: settings.orientation,
+      orientation: effectiveOrientation,
       marginMm: settings.marginMm,
       cardTrim: { widthMm: group.trimWidthMm, heightMm: group.trimHeightMm },
       bleedMm: settings.bleedMm,
@@ -334,7 +357,7 @@ export async function buildAndDownloadCardPdf(
             color: rgb(0.35, 0.35, 0.35),
             dashArray: [3, 2],
           });
-          frontTrimRects.push(slot.trimRect, slot.backTrimRect);
+          frontTrimRects.push(cutRectForSlot(slot, true));
         } else {
           if (fImg) {
             frontPage.drawImage(fImg, {
@@ -344,7 +367,7 @@ export async function buildAndDownloadCardPdf(
               height: mmToPt(slot.bleedRect.heightMm),
             });
           }
-          frontTrimRects.push(slot.trimRect);
+          frontTrimRects.push(cutRectForSlot(slot, false));
         }
       });
 
@@ -365,6 +388,7 @@ export async function buildAndDownloadCardPdf(
             layout.cols,
             layout.rows,
             settings.backLayout as 'duplex-long' | 'duplex-short',
+            layout.orientationUsed,
           );
           const backSlot = layout.slots[mirrored.row * layout.cols + mirrored.col];
           const bImg = embeddedImages.get(`${card.id}:back`);
@@ -481,13 +505,6 @@ export async function buildAndDownloadCardPdf(
     pdfBytes.byteOffset + pdfBytes.byteLength,
   ) as ArrayBuffer;
   const blob = new Blob([ab], { type: 'application/pdf' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `cards-${formatDateStamp()}.pdf`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  downloadBlob(blob, `cards-${formatDateStamp()}.pdf`);
   return pdfBytes;
 }

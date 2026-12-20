@@ -38,6 +38,7 @@ see `docs/architecture/print.md`.
 | Doc | Read before touching... |
 |---|---|
 | [`docs/architecture/asset-urls.md`](docs/architecture/asset-urls.md) | any hardcoded `public/`-asset reference, a CSS `url(...)`, or anything that only 404s under a subpath deployment |
+| [`docs/architecture/campaign-library.md`](docs/architecture/campaign-library.md) | `src/store/campaignLibrary.ts`, `persistence.ts`, `campaignSwitch.ts`, `coverThumb.ts`, `CampaignLibraryPanel`, `CampaignPreviewModal` — multi-campaign IndexedDB storage, migration, flush-before-switch, backups |
 | [`docs/architecture/data-model.md`](docs/architecture/data-model.md) | the `Campaign`/`Mission` shape, `schemaVersion`, import/export tolerance |
 | [`docs/architecture/map-editor.md`](docs/architecture/map-editor.md) | `src/components/map/useFabricCanvas.ts` — tile/token placement, rotation control, drag-ghost sizing |
 | [`docs/architecture/empty-map-placeholder.md`](docs/architecture/empty-map-placeholder.md) | `MapDiagramView.tsx`'s no-tiles-yet click-to-create button |
@@ -51,7 +52,8 @@ see `docs/architecture/print.md`.
 | [`docs/architecture/mobile-layout.md`](docs/architecture/mobile-layout.md) | `src/styles/mobile.css`, `useIsNarrow`, `useIsPhone`, `DesktopOnlyScreen`, `MobileTopBar`, `previewScale.ts`/`usePreviewScale.ts`, drawer, full-screen modals, touch limitations |
 | [`docs/architecture/side-strip-ribbon.md`](docs/architecture/side-strip-ribbon.md) | `SideStrip.tsx`, `Campaign.ribbonEdition`, `RibbonColorField`, `ribbonColor.ts` |
 | [`docs/architecture/booklet-page-layout.md`](docs/architecture/booklet-page-layout.md) | `.mission-page-row` page centering |
-| [`docs/architecture/floating-toolbars.md`](docs/architecture/floating-toolbars.md) | `DecorationSections.tsx` (sidebar Artwork / Blood Stains sections), implicit add-mode arming, Escape/Delete keys |
+| [`docs/architecture/floating-toolbars.md`](docs/architecture/floating-toolbars.md) | `DecorationSections.tsx` (Artwork panel Artwork / Blood Stains sections), implicit add-mode arming, Escape/Delete keys |
+| [`docs/architecture/sidebar-rail.md`](docs/architecture/sidebar-rail.md) | `SidebarRail.tsx`, `PanelSection.tsx`, `sidebarPanels.ts`, `usePrintBooklet.ts`, `--rail-width` resizer offset, `REPO_URL` |
 | [`docs/architecture/blood-stains.md`](docs/architecture/blood-stains.md) | `BloodStainOverlay`, `StainSelectionHandles`, the `<main>` `pointer-events` gotcha |
 | [`docs/architecture/artwork-items.md`](docs/architecture/artwork-items.md) | `ArtworkOverlay`, `ArtworkSelectionHandles`, `ArtworkPicker`, `Campaign.customArtworks` |
 | [`docs/architecture/testing-approach.md`](docs/architecture/testing-approach.md) | writing/running tests, the disposable-Playwright-script workflow |

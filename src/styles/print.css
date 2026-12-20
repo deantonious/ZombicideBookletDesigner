@@ -1482,6 +1482,8 @@
     }
 
     .app-sidebar,
+    .sidebar-rail,
+    .rail-tooltip,
     .modal-overlay,
     .no-print {
         display: none !important;

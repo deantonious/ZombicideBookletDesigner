@@ -1,6 +1,6 @@
-import { useState, type RefObject } from 'react';
+import type { RefObject } from 'react';
 import { Logo } from './Logo';
-import { printBooklet } from '../../pdf/printBooklet';
+import { usePrintBooklet } from '../../pdf/usePrintBooklet';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 export function MobileTopBar({
@@ -15,16 +15,7 @@ export function MobileTopBar({
   sidebarId: string;
 }) {
   const { t } = useTranslation();
-  const [preparingPrint, setPreparingPrint] = useState(false);
-
-  async function handlePrint() {
-    setPreparingPrint(true);
-    try {
-      await printBooklet();
-    } finally {
-      setPreparingPrint(false);
-    }
-  }
+  const { preparing: preparingPrint, print: handlePrint } = usePrintBooklet();
 
   return (
     <header className="mobile-top-bar no-print">

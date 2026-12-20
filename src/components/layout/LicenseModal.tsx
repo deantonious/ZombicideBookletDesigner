@@ -86,6 +86,10 @@ export function LicenseModal({ onClose }: { onClose: () => void }) {
               <h4>{t('license.cardCredits.bogeybeepTitle')}</h4>
               <p>{t('license.cardCredits.bogeybeepNote')}</p>
             </section>
+            <section className="credits-source">
+              <h4>{t('license.cardCredits.oswaldTitle')}</h4>
+              <p>{t('license.cardCredits.oswaldNote')}</p>
+            </section>
           </div>
         </div>
         <div className="modal-footer">

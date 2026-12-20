@@ -9,7 +9,7 @@ interface CardLibraryState {
   upsertCard: (card: StudioCard) => void;
   deleteCard: (id: string) => void;
   deleteCards: (ids: string[]) => void;
-  duplicateCard: (id: string) => StudioCard | null;
+  duplicateCard: (id: string, copySuffix?: string) => StudioCard | null;
   setCardPrintQty: (id: string, qty: number) => void;
   importCards: (cards: StudioCard[]) => void;
 }
@@ -45,14 +45,14 @@ export const useCardLibraryStore = create<CardLibraryState>()(
         state.cards = state.cards.filter((c) => !drop.has(c.id));
       }),
 
-    duplicateCard: (id) => {
+    duplicateCard: (id, copySuffix = '(copy)') => {
       const original = get().cards.find((c) => c.id === id);
       if (!original) return null;
       const now = Date.now();
       const copy: StudioCard = {
         ...(JSON.parse(JSON.stringify(original)) as StudioCard),
         id: nanoid(),
-        name: `${original.name} (copy)`,
+        name: `${original.name} ${copySuffix}`,
         createdAt: now,
         updatedAt: now,
       };

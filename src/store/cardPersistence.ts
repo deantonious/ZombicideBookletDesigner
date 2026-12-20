@@ -1,4 +1,5 @@
 import { get as idbGet, set as idbSet } from 'idb-keyval';
+import { normalizeStoredCards } from '../data/cards/importExport';
 import type { StudioCard } from '../data/cards/types';
 import { useCardLibraryStore } from './cardLibraryStore';
 
@@ -7,8 +8,8 @@ const AUTOSAVE_DEBOUNCE_MS = 500;
 
 export async function loadPersistedCards(): Promise<StudioCard[]> {
   try {
-    const stored = await idbGet<StudioCard[]>(STORAGE_KEY);
-    return Array.isArray(stored) ? stored : [];
+    const stored = await idbGet<unknown>(STORAGE_KEY);
+    return normalizeStoredCards(stored);
   } catch (err) {
     console.error('Failed to load card library from IndexedDB', err);
     return [];

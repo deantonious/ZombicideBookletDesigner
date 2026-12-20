@@ -8,13 +8,11 @@ truth for both the on-screen preview and `window.print()` — no separate
 (the `html2canvas`+`jsPDF`-based `src/pdf/exportPdf.ts` was removed — the
 user prints/saves-as-PDF via the browser's native print dialog instead);
 `src/pdf/waitForRender.ts` (`waitForImages`) is called through the shared
-`src/pdf/printBooklet.ts` helper (used by both `Toolbar.tsx` and
-`MobileTopBar.tsx` — see `mobile-layout.md`) for the print flow below.
+`src/pdf/printBooklet.ts` helper / `usePrintBooklet()` hook (used by both
+`SidebarRail.tsx` and `MobileTopBar.tsx` — see `mobile-layout.md`, `sidebar-rail.md`) for the print flow below.
 
-- **Print CSS** (`@media print` in `print.css`) hides `.app-sidebar` (which
-  now contains the campaign settings, mission list, *and* the toolbar
-  actions — `Toolbar.tsx` renders into the sidebar as `.sidebar-actions`,
-  there's no separate top toolbar bar anymore), `.modal-overlay` (and
+- **Print CSS** (`@media print` in `print.css`) hides `.app-sidebar`, `.sidebar-rail`
+  (the left icon rail — see `sidebar-rail.md`), `.modal-overlay` (and
   anything else tagged `.no-print`), and forces `.app-shell`/`.app-main` to
   `height:auto; overflow:visible` — necessary because the preview lives
   inside the normal (height-constrained, scrollable) app layout now, not a
@@ -25,7 +23,7 @@ user prints/saves-as-PDF via the browser's native print dialog instead);
   prevents "delete the mission currently open in its own modal" from being
   reachable through the UI at all, rather than needing to handle that case
   gracefully).
-- **`printBooklet()`** (called by `Toolbar.tsx`'s and `MobileTopBar.tsx`'s Print buttons) explicitly awaits every `<img>`'s
+- **`printBooklet()`** (called via `usePrintBooklet()` by `SidebarRail.tsx`'s and `MobileTopBar.tsx`'s Print buttons) explicitly awaits every `<img>`'s
   `load`/`error` event (`waitForImages`) plus `document.fonts.ready` before
   calling `window.print()` — don't remove this even though it looks
   redundant with the preview always being mounted; it's the difference

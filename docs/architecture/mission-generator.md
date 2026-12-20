@@ -390,9 +390,9 @@ sources, tag chips cycling none -> include -> exclude, keep arcs, map-ready
 only, **Place detected tokens on library missions** (`libraryTokens`, default on), live match count), Map options (size range, Map shape slider Rectangular <-> Irregular (`irregularShare`, tick at the centre, readout "70% rectangular · 30% irregular" / "Mix (50/50)"), cars, doors; only for procedural/mixed; skipped
 otherwise), Preview (rows with library code badge or "Random", difficulty, shape family + tile count,
 minutes, tiles; per-row thumbnail, Lock, Reroll, Swap, Pick; "Reroll all" = `rerollAll` op,
-the dice button picks a new seed; totals). The footer has **Replace current
-campaign** (confirm, then `loadCampaign`; labelled "Create campaign" when the
-current campaign is empty) and **Append to current campaign** (`appendMissions`
+the dice button picks a new seed; totals). The footer has **Create as new
+campaign** (saves to the Campaign Library via `createAndSwitchCampaign` with no
+confirmation — existing campaigns stay intact) and **Append to current campaign** (`appendMissions`
 store action: pushes the missions, selects the first one, leaves title/settings
 and existing missions alone; names via `slotsToMissions(slots, existing + 1)`;
 disabled with no existing missions; no confirmation and no undo - the store has

@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { assetUrl } from '../../data/assetManifest';
-import { DEFAULT_SAMPLE_ART, type BuiltinArtCategory } from '../../data/cards/builtinArt';
+import { DEFAULT_SAMPLE_ART } from '../../data/cards/builtinArt';
+import { collectCardImageIds } from '../../data/cards/imageRefs';
 import { emptyImageRef, type ImageRef } from '../../data/cards/types';
 import {
+  deleteCardImage,
   listUploadedCardImages,
   saveUploadedCardImage,
   subscribeUploadedCardImages,
   useCardImageSrc,
   type UploadedCardImageEntry,
 } from '../../store/cardImageStore';
+import { useCardLibraryStore } from '../../store/cardLibraryStore';
+import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 
 type ArtTab = 'uploaded' | 'samples';
@@ -22,7 +26,6 @@ export function ImageField({
   label: string;
   value: ImageRef;
   onChange: (next: ImageRef) => void;
-  defaultCategory?: BuiltinArtCategory;
   allowClear?: boolean;
 }) {
   const { t } = useTranslation();
@@ -61,9 +64,31 @@ export function ImageField({
       onChange({ ...emptyImageRef(imageId) });
     } catch (err) {
       console.error('Image upload failed', err);
+      await useDialogStore.getState().alert({
+        title: t('cards.image.uploadFailedTitle'),
+        message: err instanceof Error && err.message ? err.message : t('cards.image.uploadFailed'),
+      });
     } finally {
       setUploading(false);
     }
+  }
+
+  async function handleDeleteUpload(entry: UploadedCardImageEntry) {
+    const libraryRefs = new Set(collectCardImageIds(useCardLibraryStore.getState().cards));
+    const inUse = value.imageId === entry.imageId || libraryRefs.has(entry.imageId);
+    if (inUse) {
+      const ok = await useDialogStore.getState().confirm({
+        title: t('cards.image.deleteTitle'),
+        message: t('cards.image.deleteInUseConfirm', { name: entry.label }),
+        confirmLabel: t('common.delete'),
+        danger: true,
+      });
+      if (!ok) return;
+    }
+    if (value.imageId === entry.imageId) {
+      onChange(emptyImageRef(''));
+    }
+    await deleteCardImage(entry.imageId);
   }
 
   function togglePicker() {
@@ -134,19 +159,32 @@ export function ImageField({
             filteredUploads.length > 0 ? (
               <div className="card-builtin-grid">
                 {filteredUploads.map((entry) => (
-                  <button
-                    key={entry.imageId}
-                    type="button"
-                    className={`card-builtin-tile${value.imageId === entry.imageId ? ' is-selected' : ''}`}
-                    title={entry.label}
-                    onClick={() => {
-                      onChange({ ...emptyImageRef(entry.imageId) });
-                      setPickerOpen(false);
-                    }}
-                  >
-                    <img src={entry.src} alt={entry.label} loading="lazy" />
-                    <span>{entry.label}</span>
-                  </button>
+                  <div key={entry.imageId} className="card-builtin-tile-wrap">
+                    <button
+                      type="button"
+                      className={`card-builtin-tile${value.imageId === entry.imageId ? ' is-selected' : ''}`}
+                      title={entry.label}
+                      onClick={() => {
+                        onChange({ ...emptyImageRef(entry.imageId) });
+                        setPickerOpen(false);
+                      }}
+                    >
+                      <img src={entry.src} alt={entry.label} loading="lazy" />
+                      <span>{entry.label}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="card-builtin-tile-del"
+                      aria-label={t('cards.image.deleteAria', { name: entry.label })}
+                      title={t('common.delete')}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteUpload(entry);
+                      }}
+                    >
+                      ×
+                    </button>
+                  </div>
                 ))}
               </div>
             ) : (
@@ -179,7 +217,7 @@ export function ImageField({
           {previewSrc && <img className="card-image-thumb" src={previewSrc} alt="" />}
           <div className="card-transform-controls">
             <label>
-              <span>X (mm)</span>
+              <span>{t('cards.image.posX')}</span>
               <input
                 type="number"
                 step={0.5}
@@ -188,7 +226,7 @@ export function ImageField({
               />
             </label>
             <label>
-              <span>Y (mm)</span>
+              <span>{t('cards.image.posY')}</span>
               <input
                 type="number"
                 step={0.5}

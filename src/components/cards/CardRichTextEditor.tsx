@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useTranslation } from '../../i18n/LocaleContext';
 import { SymbolPicker } from '../mission/SymbolPicker';
 
 export function CardRichTextEditor({
@@ -12,6 +13,7 @@ export function CardRichTextEditor({
   rows?: number;
   onChange: (next: string) => void;
 }) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLTextAreaElement>(null);
 
   function wrapSelection(marker: string) {
@@ -73,11 +75,11 @@ export function CardRichTextEditor({
 
   return (
     <div className="card-richtext-field">
-      <div className="card-richtext-toolbar" role="toolbar" aria-label="Formatting">
+      <div className="card-richtext-toolbar" role="toolbar" aria-label={t('cards.richText.toolbar')}>
         <button
           type="button"
           className="card-richtext-btn"
-          title="Bold (Ctrl+B)"
+          title={t('cards.richText.bold')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => wrapSelection('**')}
         >
@@ -86,7 +88,7 @@ export function CardRichTextEditor({
         <button
           type="button"
           className="card-richtext-btn"
-          title="Italic (Ctrl+I)"
+          title={t('cards.richText.italic')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => wrapSelection('*')}
         >
@@ -95,7 +97,7 @@ export function CardRichTextEditor({
         <button
           type="button"
           className="card-richtext-btn"
-          title="Underline (Ctrl+U)"
+          title={t('cards.richText.underline')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => wrapSelection('__')}
         >
@@ -104,7 +106,7 @@ export function CardRichTextEditor({
         <button
           type="button"
           className="card-richtext-btn"
-          title="Bullet list"
+          title={t('cards.richText.bullet')}
           onMouseDown={(e) => e.preventDefault()}
           onClick={toggleBullet}
         >

@@ -76,16 +76,21 @@ export function ObjectiveCardForm({
             value={card.number}
             onChange={(e) => {
               const number = Math.max(1, Number(e.target.value) || 1);
-              onChange({ ...card, number, name: card.title || `Objective #${number}` });
+              const isAutoName = !card.name.trim() || /^Objective #\d+$/.test(card.name);
+              onChange({
+                ...card,
+                number,
+                name: isAutoName ? `Objective #${number}` : card.name,
+              });
             }}
           />
         </div>
         <div className="input-group card-field card-field-grow">
-          <label>{t('cards.objective.title')}</label>
+          <label>{t('cards.common.name')}</label>
           <input
             type="text"
-            value={card.title}
-            onChange={(e) => onChange({ ...card, title: e.target.value, name: e.target.value || `Objective #${card.number}` })}
+            value={card.name}
+            onChange={(e) => onChange({ ...card, name: e.target.value })}
           />
         </div>
       </div>
@@ -136,7 +141,6 @@ export function ObjectiveCardForm({
       <ImageField
         label={t('cards.objective.frontBg')}
         value={card.frontBg ?? emptyImageRef('')}
-        defaultCategory="zombies"
         onChange={(next) =>
           onChange({
             ...card,
@@ -247,7 +251,7 @@ export function ObjectiveCardForm({
 
                 <div className="card-stain-xy-row">
                   <label>
-                    <span>X (mm)</span>
+                    <span>{t('cards.image.posX')}</span>
                     <input
                       type="number"
                       step={1}
@@ -256,7 +260,7 @@ export function ObjectiveCardForm({
                     />
                   </label>
                   <label>
-                    <span>Y (mm)</span>
+                    <span>{t('cards.image.posY')}</span>
                     <input
                       type="number"
                       step={1}

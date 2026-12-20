@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
-import { CollapsibleSection } from './CollapsibleSection';
+import { PanelSection } from './PanelSection';
 import { StainTypePicker } from '../mission/StainTypePicker';
 import { ArtworkPicker } from '../mission/ArtworkPicker';
 import { BLOOD_STAIN_GLYPHS } from '../../data/assetManifest';
@@ -106,7 +106,7 @@ export function ArtworkSection() {
   const pickerValue = addMode === 'artwork' || selectedArtwork ? artworkSource : '';
 
   return (
-    <CollapsibleSection id="artwork" title={t('decorations.artwork')}>
+    <PanelSection id="artwork" title={t('decorations.artwork')}>
       <div className="decoration-section">
         <ArtworkPicker
           value={pickerValue}
@@ -134,7 +134,7 @@ export function ArtworkSection() {
           }}
         />
       </div>
-    </CollapsibleSection>
+    </PanelSection>
   );
 }
 
@@ -212,7 +212,7 @@ export function StainsSection() {
   }
 
   return (
-    <CollapsibleSection id="stains" title={t('decorations.stains')}>
+    <PanelSection id="stains" title={t('decorations.stains')}>
       <div className="decoration-section">
         <AppliesTo />
         <StainTypePicker value={pickerValue} onChange={handleStainTypeChange} />
@@ -235,6 +235,6 @@ export function StainsSection() {
           </button>
         </div>
       </div>
-    </CollapsibleSection>
+    </PanelSection>
   );
 }

@@ -114,6 +114,7 @@ textarea::placeholder {
 }
 
 .app-shell {
+    --rail-width: 56px;
     position: relative;
     display: flex;
     height: 100vh;
@@ -126,8 +127,12 @@ textarea::placeholder {
     width: clamp(320px, var(--sidebar-width, 440px), max(320px, min(720px, 50vw)));
     flex-shrink: 0;
     border-right: 3px solid #000;
-    overflow-y: auto;
+    overflow: hidden;
     box-sizing: border-box;
+}
+
+.app-sidebar[hidden] {
+    display: none;
 }
 
 .sidebar-footer .app-version {
@@ -150,10 +155,7 @@ textarea::placeholder {
 }
 
 .sidebar-footer {
-    margin-top: auto;
-    position: sticky;
-    bottom: 0;
-    z-index: 1;
+    flex: none;
     padding: 0.5em 1em;
     display: flex;
     flex-direction: column;
@@ -1893,20 +1895,17 @@ label.map-own-page-select {
     border-style: solid;
 }
 
-/* Collapsible sidebar sections (CollapsibleSection.tsx) */
-.collapsible-section {
+/* Static sidebar panel sections (PanelSection.tsx) */
+.panel-section {
     border-top: 2px solid #000;
     padding-bottom: 6px;
 }
 
-.collapsible-section:first-child {
+.panel-section:first-child {
     border-top: none;
 }
 
-.collapsible-section.is-collapsed {
-    padding-bottom: 0;
-}
-
+/* Collapsible toggle controls (used by Edit Mission window sections) */
 .collapsible-toggle {
     display: inline-flex;
     align-items: center;
@@ -1939,10 +1938,6 @@ label.map-own-page-select {
 
 .is-collapsed .collapsible-chevron {
     transform: rotate(-90deg);
-}
-
-.collapsible-section > [hidden] {
-    display: none;
 }
 
 .titled-container .collapsible-toggle .section-title {
@@ -1997,7 +1992,7 @@ label.map-own-page-select {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(clamp(320px, var(--sidebar-width, 440px), max(320px, min(720px, 50vw))) - 1px);
+    left: calc(var(--rail-width, 56px) + clamp(320px, var(--sidebar-width, 440px), max(320px, min(720px, 50vw))) - 1px);
     width: 6px;
     z-index: 5;
     cursor: col-resize;

@@ -11,8 +11,6 @@ export const CARD_TEMPLATES = {
     "images": {
       "clean": "images/cards/character/blank-clean.png",
       "header": "images/cards/character/header-overlay.png",
-      "normal": "images/cards/character/blank-normal.png",
-      "kid": "images/cards/character/blank-kid.png",
       "kidBadge": "images/cards/character/kid-badge.png",
       "logo": "images/cards/character/zombicide-logo.png",
       "barBlue": "images/cards/character/bar-blue.png",
@@ -942,7 +940,6 @@ export const CARD_TEMPLATES = {
       "stripe-top-abomination": "images/cards/spawn/stripe-top-abomination.png",
       "stripe-bottom-rush": "images/cards/spawn/stripe-bottom-rush.png",
       "stripe-bottom-extra": "images/cards/spawn/stripe-bottom-extra.png",
-      "stripe-bottom-abomination": "images/cards/spawn/stripe-bottom-abomination.png",
       "icon-zombie": "images/cards/spawn/icon-zombie.png",
       "icon-shooter": "images/cards/spawn/icon-shooter.png",
       "row-a-red": "images/cards/spawn/row-a-red.png",
@@ -1006,21 +1003,7 @@ export const CARD_TEMPLATES = {
     "images": {
       "front-bg": "images/cards/objective/front-bg.png",
       "front-effect-box": "images/cards/objective/front-effect-box.png",
-      "front-story-box": "images/cards/objective/front-story-box.png",
-      "back-note-stripes": "images/cards/objective/back-note-stripes.png",
-      "back-obj-border": "images/cards/objective/back-obj-border.png",
-      "back-obj-door": "images/cards/objective/back-obj-door.png",
-      "back-obj-tag-box": "images/cards/objective/back-obj-tag-box.png",
-      "back-obj-tag-underline": "images/cards/objective/back-obj-tag-underline.png",
-      "tape-small-1": "images/cards/objective/tape-small-1.png",
-      "tape-small-2": "images/cards/objective/tape-small-2.png",
-      "tape-mid-1": "images/cards/objective/tape-mid-1.png",
-      "tape-mid-2": "images/cards/objective/tape-mid-2.png",
-      "tape-large-1": "images/cards/objective/tape-large-1.png",
-      "tape-large-2": "images/cards/objective/tape-large-2.png",
-      "back-note-zombies": "images/cards/objective/back-note-zombies.png",
-      "back-note-tag-box": "images/cards/objective/back-note-tag-box.png",
-      "back-note-tag-underline": "images/cards/objective/back-note-tag-underline.png"
+      "front-story-box": "images/cards/objective/front-story-box.png"
     },
     "storyBox": {
       "x": 6.09,

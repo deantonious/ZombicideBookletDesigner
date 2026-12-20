@@ -9,13 +9,15 @@ CSS-computed gutter width reserved in `.app-main`'s padding, a
 `useDraggablePanel` hook, a `ResizeObserver` for stacking, and a `z-index: 10`
 fix for the sticky stacking context. That was a lot of machinery (and a
 Windows classic-scrollbar column-width gotcha) for what is just a picker, so
-in v1.16.0 they became two `CollapsibleSection`s in the sidebar, right after
-Missions: `ArtworkSection` (`id="artwork"`) and `StainsSection`
-(`id="stains"`), both in `src/components/layout/DecorationSections.tsx`. Don't
+in v1.16.0 they became two sections in the sidebar, and in v1.25.0 they moved
+into the **Artwork** rail panel using static `PanelSection`s (always open, no
+collapse persistence): `StainsSection` (`id="stains"`) first, then
+`ArtworkSection` (`id="artwork"`) expanding to fill the remaining sidebar height,
+both in `src/components/layout/DecorationSections.tsx`. Don't
 reintroduce floating/draggable panels; none of the drag state, panel
 positions or gutter padding exists anymore (`.app-main` is plain `padding: 2em`).
-Collapsed state persists like every other section (`zc-sidebar-collapsed`
-localStorage map, keyed by section id).
+Switching away from the Artwork panel (or collapsing it) disarms `addMode` and
+clears selection (see `sidebar-rail.md`).
 
 **Target page.** Randomize acts on `activeMissionId`, the mission scrolled into
 view (BookletPreview scrollspy). The Stains section shows an
@@ -55,14 +57,15 @@ stretch to the edge at any sidebar width - no hand-computed widths.
 
 **Resizable sidebar.** `SidebarResizer.tsx` renders a
 `role="separator"` handle as a sibling of `.app-sidebar` inside `.app-shell`
-(so it does not scroll with the sidebar). The width is the `--sidebar-width`
-CSS variable on `<html>`; `.app-sidebar` and the handle both use
-`clamp(320px, var(--sidebar-width, 440px), max(320px, min(720px, 50vw)))`.
-Drag (pointer capture, rAF-throttled, writes the variable directly and only
-commits React state/localStorage `zc-sidebar-width` on release), ArrowLeft/Right
-= 16px, Home/End = min/max, double-click = reset. The booklet pages have fixed
-size, so `useTextFlow`'s ResizeObserver (on the page root) does not fire while
-resizing. The handle is `no-print`/hidden in print.
+(so it does not scroll with the sidebar; unmounted when the panel is collapsed).
+The panel width is the `--sidebar-width` CSS variable on `<html>`; `.app-sidebar`
+uses `clamp(320px, var(--sidebar-width, 440px), max(320px, min(720px, 50vw)))`,
+and the handle's `left` adds `var(--rail-width, 56px)` (drag subtracts `railWidth`
+from `e.clientX`). Drag (pointer capture, rAF-throttled, writes the variable
+directly and only commits React state/localStorage `zc-sidebar-width` on release),
+ArrowLeft/Right = 16px, Home/End = min/max, double-click = reset. The booklet
+pages have fixed size, so `useTextFlow`'s ResizeObserver (on the page root) does
+not fire while resizing. The handle is `no-print`/hidden in print.
 
 **Scrollbars.** Global, in `editor.css` under `@media screen`: `::-webkit-scrollbar*`
 (10px, yellow thumb with black border) for Chromium/Safari, and

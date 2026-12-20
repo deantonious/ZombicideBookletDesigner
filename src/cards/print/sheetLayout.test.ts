@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeSheetLayout,
+  cutRectForSlot,
   groupCardsBySize,
   mirrorDuplexSlot,
   PAPER_PRESETS,
+  resolveDuplexOrientation,
 } from './sheetLayout';
 import {
   createCharacterCard,
@@ -80,15 +82,80 @@ describe('computeSheetLayout', () => {
   });
 });
 
+describe('cutRectForSlot', () => {
+  it('returns one combined outer rect in fold mode so no cut mark lands on the seam', () => {
+    const layout = computeSheetLayout({
+      paper: PAPER_PRESETS.letter,
+      orientation: 'portrait',
+      marginMm: 5,
+      cardTrim: { widthMm: 88, heightMm: 76 },
+      bleedMm: 3,
+      gapMm: 2,
+      foldPair: true,
+    });
+    const slot = layout.slots[0];
+    const cut = cutRectForSlot(slot, true);
+    expect(cut).toEqual({
+      xMm: slot.trimRect.xMm,
+      yMm: slot.trimRect.yMm,
+      widthMm: 176,
+      heightMm: 76,
+    });
+    expect(cutRectForSlot(slot, false)).toEqual(slot.trimRect);
+  });
+});
+
 describe('mirrorDuplexSlot', () => {
-  it('mirrors column order for long-edge flip', () => {
-    expect(mirrorDuplexSlot(0, 1, 4, 3, 'duplex-long')).toEqual({ col: 3, row: 1 });
+  it('mirrors column order for long-edge flip on portrait', () => {
+    expect(mirrorDuplexSlot(0, 1, 4, 3, 'duplex-long', 'portrait')).toEqual({ col: 3, row: 1 });
     expect(mirrorDuplexSlot(2, 0, 4, 3, 'duplex-long')).toEqual({ col: 1, row: 0 });
   });
 
-  it('mirrors row order for short-edge flip', () => {
-    expect(mirrorDuplexSlot(1, 0, 4, 3, 'duplex-short')).toEqual({ col: 1, row: 2 });
+  it('mirrors row order for short-edge flip on portrait', () => {
+    expect(mirrorDuplexSlot(1, 0, 4, 3, 'duplex-short', 'portrait')).toEqual({ col: 1, row: 2 });
     expect(mirrorDuplexSlot(2, 2, 4, 3, 'duplex-short')).toEqual({ col: 2, row: 0 });
+  });
+
+  it('swaps mirroring axis on landscape sheets', () => {
+    // Landscape long-edge flip turns the sheet around the horizontal axis -> mirror rows
+    expect(mirrorDuplexSlot(1, 0, 4, 2, 'duplex-long', 'landscape')).toEqual({ col: 1, row: 1 });
+    expect(mirrorDuplexSlot(0, 1, 4, 2, 'duplex-long', 'landscape')).toEqual({ col: 0, row: 0 });
+    // Landscape short-edge flip turns the sheet around the vertical axis -> mirror cols
+    expect(mirrorDuplexSlot(0, 1, 4, 2, 'duplex-short', 'landscape')).toEqual({ col: 3, row: 1 });
+    expect(mirrorDuplexSlot(2, 0, 4, 2, 'duplex-short', 'landscape')).toEqual({ col: 1, row: 0 });
+  });
+});
+
+describe('resolveDuplexOrientation', () => {
+  it('keeps explicit orientation unchanged', () => {
+    const groups = groupCardsBySize([createObjectiveCard(), createItemCard()]);
+    expect(
+      resolveDuplexOrientation(groups, {
+        paper: PAPER_PRESETS.a4,
+        orientation: 'portrait',
+        marginMm: 5,
+        bleedMm: 3,
+        gapMm: 2,
+        foldPair: false,
+      }),
+    ).toBe('portrait');
+  });
+
+  it('resolves mixed-size auto duplex jobs to the single orientation minimizing pages', () => {
+    // 8 objective cards on A4 with 3mm bleed/2mm gap: portrait fits 6/sheet (2 pages), landscape fits 8/sheet (1 page)
+    const objectives = Array.from({ length: 8 }, () => createObjectiveCard());
+    const item = createItemCard();
+    const groups = groupCardsBySize([...objectives, item]);
+    expect(
+      resolveDuplexOrientation(groups, {
+        paper: PAPER_PRESETS.a4,
+        orientation: 'auto',
+        marginMm: 5,
+        bleedMm: 3,
+        gapMm: 2,
+        foldPair: false,
+      }),
+    ).toBe('landscape');
   });
 });
 

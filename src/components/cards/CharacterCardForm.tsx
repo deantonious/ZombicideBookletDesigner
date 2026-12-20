@@ -130,7 +130,6 @@ export function CharacterCardForm({
         label={t('cards.character.portrait')}
         value={card.portrait}
         onChange={(portrait) => onChange({ ...card, portrait })}
-        defaultCategory="survivors"
       />
 
       <fieldset className="card-fieldset">
@@ -220,7 +219,6 @@ export function CharacterCardForm({
             label={t('cards.character.backPortrait')}
             value={card.back.portrait}
             onChange={(portrait) => onChange({ ...card, back: { ...card.back, portrait } })}
-            defaultCategory="survivors"
           />
         )}
 
@@ -259,10 +257,10 @@ export function CharacterCardForm({
                         setNotes(copy);
                       }}
                     />
-                    <button type="button" className="btn btn-sm" onClick={() => moveNote(idx, -1)} disabled={idx === 0} aria-label="Move up">
+                    <button type="button" className="btn btn-sm" onClick={() => moveNote(idx, -1)} disabled={idx === 0} aria-label={t('cards.character.moveUp')}>
                       ↑
                     </button>
-                    <button type="button" className="btn btn-sm" onClick={() => moveNote(idx, 1)} disabled={idx === activeNotes.length - 1} aria-label="Move down">
+                    <button type="button" className="btn btn-sm" onClick={() => moveNote(idx, 1)} disabled={idx === activeNotes.length - 1} aria-label={t('cards.character.moveDown')}>
                       ↓
                     </button>
                     <button
@@ -310,7 +308,6 @@ export function CharacterCardForm({
               back: { ...card.back, customImage: customImage.imageId ? customImage : undefined },
             })
           }
-          defaultCategory="survivors"
         />
       </fieldset>
     </div>

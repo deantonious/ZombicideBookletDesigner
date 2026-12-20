@@ -105,7 +105,6 @@ export function SpawnCardForm({
         label={t('cards.common.artwork')}
         value={card.art}
         onChange={(art) => onChange({ ...card, art })}
-        defaultCategory="zombies"
       />
 
       {isSpecial ? (
@@ -181,7 +180,6 @@ export function SpawnCardForm({
               back: customImage.imageId ? { customImage } : 'default',
             })
           }
-          defaultCategory="zombies"
         />
       </fieldset>
     </div>

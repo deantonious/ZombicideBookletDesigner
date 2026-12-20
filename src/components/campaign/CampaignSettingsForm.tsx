@@ -1,4 +1,4 @@
-import { CollapsibleSection } from '../layout/CollapsibleSection';
+import { PanelSection } from '../layout/PanelSection';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { EDITION_THEMES, getEditionTheme } from '../../data/editionThemes';
@@ -11,7 +11,11 @@ export function CampaignSettingsForm() {
   const updateCampaignMeta = useCampaignStore((s) => s.updateCampaignMeta);
 
   return (
-    <CollapsibleSection id="campaign" title={t('campaign.settingsTitle')}>
+    <PanelSection
+      id="campaign"
+      title={t('campaign.settingsTitle')}
+      subtitle={campaign.title || t('campaignLibrary.untitled')}
+    >
 
       <div className="input-group">
         <label htmlFor="campaign-title">{t('campaign.title')}</label>
@@ -90,6 +94,6 @@ export function CampaignSettingsForm() {
       <RibbonColorField />
 
       <AppSettingsFields />
-    </CollapsibleSection>
+    </PanelSection>
   );
 }

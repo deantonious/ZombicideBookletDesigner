@@ -9,6 +9,11 @@ Each `Mission` owns its own `objectives[]`, `specialRules[]`,
 the map canvas, the booklet preview, and both edit modals all read/write the
 same mission objects, so they never drift out of sync with each other.
 
+Multiple campaigns are stored in IndexedDB (`zc-campaign:<id>`, `zc-campaign-index`,
+and `zc-active-campaign`). The `Campaign` shape and `schemaVersion` are unchanged —
+library metadata (`createdAt`, `updatedAt`, `missionCount`, `coverThumb`) lives
+only in the index. See [`campaign-library.md`](campaign-library.md).
+
 `schemaVersion` has never been bumped even though fields were added/removed
 during development (e.g. `includeBoxInsertPage` was added then later
 removed entirely; `legendPosition` was added later still; `Mission.artworks`

@@ -16,18 +16,38 @@ function isLocale(value: string): value is Locale {
 }
 
 function detectLocale(): Locale {
+  if (typeof navigator === 'undefined') return 'en';
   const browserLang = navigator.language?.slice(0, 2);
   return browserLang && isLocale(browserLang) ? browserLang : 'en';
 }
 
 function readStoredLocale(): Locale {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored && isLocale(stored)) return stored;
+    if (typeof localStorage !== 'undefined') {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored && isLocale(stored)) return stored;
+    }
   } catch {
     // localStorage may be unavailable (e.g. private browsing) - fall through.
   }
   return detectLocale();
+}
+
+let currentLocale: Locale = readStoredLocale();
+
+function formatMessage(locale: Locale, key: string, params?: Record<string, string | number>): string {
+  let text = resolve(LOCALES[locale], key);
+  if (params) {
+    for (const [name, val] of Object.entries(params)) {
+      text = text.replace(new RegExp(`\\{${name}\\}`, 'g'), String(val));
+    }
+  }
+  return text;
+}
+
+/** Non-React translation helper using the currently active locale. */
+export function translate(key: string, params?: Record<string, string | number>): string {
+  return formatMessage(currentLocale, key, params);
 }
 
 function resolve(messages: object, key: string): string {
@@ -47,9 +67,14 @@ interface LocaleContextValue {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(readStoredLocale);
+  const [locale, setLocaleState] = useState<Locale>(() => {
+    const initial = readStoredLocale();
+    currentLocale = initial;
+    return initial;
+  });
 
   function setLocale(next: Locale) {
+    currentLocale = next;
     setLocaleState(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
@@ -59,15 +84,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }
 
   const value = useMemo<LocaleContextValue>(() => {
-    const messages = LOCALES[locale];
     function t(key: string, params?: Record<string, string | number>) {
-      let text = resolve(messages, key);
-      if (params) {
-        for (const [name, val] of Object.entries(params)) {
-          text = text.replace(new RegExp(`\\{${name}\\}`, 'g'), String(val));
-        }
-      }
-      return text;
+      return formatMessage(locale, key, params);
     }
     return { locale, setLocale, t };
   }, [locale]);

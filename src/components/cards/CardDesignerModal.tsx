@@ -47,6 +47,8 @@ export function CardDesignerModal({
 
   const frontSvgRef = useRef<SVGSVGElement>(null);
   const backSvgRef = useRef<SVGSVGElement>(null);
+  const frontSlotRef = useRef<HTMLDivElement>(null);
+  const backSlotRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     targetSide: CardSide;
     startX: number;
@@ -87,8 +89,11 @@ export function CardDesignerModal({
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Delete' || e.key === 'Backspace') {
-        const tag = (e.target as HTMLElement | null)?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (useDialogStore.getState().pending) return;
+        if (useCardModalStore.getState().printCards) return;
+        const target = e.target as HTMLElement | null;
+        const tag = target?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return;
         if (draft.type === 'objective' && selectedStainId && previewMode !== 'back') {
           e.preventDefault();
           setDraft((prev) => {
@@ -121,7 +126,7 @@ export function CardDesignerModal({
   }
 
   function handleDone() {
-    if (savedOnce || isDirty) {
+    if (mode === 'create' || savedOnce || isDirty) {
       upsertCard(draft);
     }
     onClose();
@@ -292,14 +297,29 @@ export function CardDesignerModal({
     dragRef.current = null;
   }
 
-  function handleWheel(e: React.WheelEvent<HTMLDivElement>, targetSide: CardSide) {
+  const handleWheelRef = useRef<(e: WheelEvent, targetSide: CardSide) => void>(() => {});
+  handleWheelRef.current = (e: WheelEvent, targetSide: CardSide) => {
     const ref = getActiveImageRef(targetSide);
     if (!ref?.imageId) return;
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.06 : 1 / 1.06;
     const nextScale = Math.max(0.2, Math.min(3, Math.round(ref.scale * factor * 100) / 100));
     patchActiveImageRef(targetSide, { scale: nextScale });
-  }
+  };
+
+  // Attach native non-passive wheel listeners so preventDefault blocks page/stage scroll
+  useEffect(() => {
+    const frontEl = frontSlotRef.current;
+    const backEl = backSlotRef.current;
+    const onFront = (e: WheelEvent) => handleWheelRef.current(e, 'front');
+    const onBack = (e: WheelEvent) => handleWheelRef.current(e, 'back');
+    if (frontEl) frontEl.addEventListener('wheel', onFront, { passive: false });
+    if (backEl) backEl.addEventListener('wheel', onBack, { passive: false });
+    return () => {
+      if (frontEl) frontEl.removeEventListener('wheel', onFront);
+      if (backEl) backEl.removeEventListener('wheel', onBack);
+    };
+  }, [previewMode]);
 
   async function handleExportPng(target: 'front' | 'back' | 'both') {
     setExporting(true);
@@ -433,12 +453,12 @@ export function CardDesignerModal({
                 {previewMode === 'both' ? (
                   <div className="card-preview-both">
                     <div
+                      ref={frontSlotRef}
                       className="card-preview-slot"
                       onPointerDown={(e) => handlePointerDown(e, 'front')}
                       onPointerMove={handlePointerMove}
                       onPointerUp={handlePointerUp}
                       onPointerCancel={handlePointerUp}
-                      onWheel={(e) => handleWheel(e, 'front')}
                     >
                       <span className="card-preview-slot-label">{t('cards.common.front')}</span>
                       <div className="card-preview-frame" style={bothPreviewStyle}>
@@ -452,12 +472,12 @@ export function CardDesignerModal({
                       </div>
                     </div>
                     <div
+                      ref={backSlotRef}
                       className="card-preview-slot"
                       onPointerDown={(e) => handlePointerDown(e, 'back')}
                       onPointerMove={handlePointerMove}
                       onPointerUp={handlePointerUp}
                       onPointerCancel={handlePointerUp}
-                      onWheel={(e) => handleWheel(e, 'back')}
                     >
                       <span className="card-preview-slot-label">{t('cards.common.back')}</span>
                       <div className="card-preview-frame" style={bothPreviewStyle}>
@@ -467,13 +487,13 @@ export function CardDesignerModal({
                   </div>
                 ) : (
                   <div
+                    ref={previewMode === 'front' ? frontSlotRef : backSlotRef}
                     className="card-preview-frame"
                     style={singlePreviewStyle}
                     onPointerDown={(e) => handlePointerDown(e, previewMode)}
                     onPointerMove={handlePointerMove}
                     onPointerUp={handlePointerUp}
                     onPointerCancel={handlePointerUp}
-                    onWheel={(e) => handleWheel(e, previewMode)}
                   >
                     <CardFace
                       ref={previewMode === 'front' ? frontSvgRef : backSvgRef}
