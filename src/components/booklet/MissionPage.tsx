@@ -84,6 +84,7 @@ export function MissionPage({
   edition,
   ribbonEdition,
   campaignGame,
+  authorCredit,
   firstPageIndex = 0,
   ribbonSide = 'right',
   onPagination,
@@ -109,6 +110,9 @@ export function MissionPage({
   // AnyGameId) so this file doesn't need to import a map-editor-specific
   // type just to compare it.
   campaignGame: string;
+  // Optional "Design and Development: <author>" line printed under the difficulty
+  // on the first mission when enabled in Campaign Settings.
+  authorCredit?: string;
   // Ribbon side (ribbonSide.ts): booklet page index of this mission's first
   // sheet, the campaign's ribbon setting, and a callback reporting how many
   // sheets the mission's text takes and whether the main map moved to its own
@@ -477,6 +481,11 @@ export function MissionPage({
     <section className="column">
       <h1>{mission.name}</h1>
       <div className={`features difficulty-${mission.difficulty}`}>{featuresLine}</div>
+      {authorCredit && (
+        <div className="mission-author">
+          <strong>{t('missionPage.designAndDevelopment')}</strong> {authorCredit}
+        </div>
+      )}
       {mission.description && (
         <div className="mission-description">
           <RichText text={mission.description} />
@@ -591,6 +600,11 @@ export function MissionPage({
         <>
           <h1>{mission.name}</h1>
           <div className={`features difficulty-${mission.difficulty}`}>{featuresLine}</div>
+          {authorCredit && (
+            <div className="mission-author">
+              <strong>{t('missionPage.designAndDevelopment')}</strong> {authorCredit}
+            </div>
+          )}
         </>
       ),
     },

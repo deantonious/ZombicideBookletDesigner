@@ -425,6 +425,9 @@ export interface Campaign {
   title: string;
   // Optional author name shown on the cover as a taped black tag. No schemaVersion bump.
   author?: string;
+  // Optional toggle to print "Design and Development: <author>" under the difficulty
+  // line of the first mission. Absent means false; no schemaVersion bump.
+  showAuthorOnFirstMission?: boolean;
   // An EditionTheme id (see data/editionThemes.ts), selected via Campaign
   // Settings' "Game Edition" <select> - drives the printed booklet's visual
   // theme (page background, side ribbon, cover art, fonts, a few accent

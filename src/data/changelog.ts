@@ -10,6 +10,14 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.27.0',
+    date: '2026-12-21',
+    changes: [
+      'Added an "Author on 1st mission" toggle in Campaign Settings to print "Design and Development: <author>" directly under the difficulty line of the first mission (localized in English, Spanish, and French).',
+      'Updated the Campaign Author input placeholder to reflect that the author name can appear on both the cover and the first mission.',
+    ],
+  },
+  {
     version: '1.26.0',
     date: '2026-12-21',
     changes: [

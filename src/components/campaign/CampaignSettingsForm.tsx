@@ -38,6 +38,28 @@ export function CampaignSettingsForm() {
         />
       </div>
 
+      <div className="input-group stacked-toggle">
+        <label htmlFor="campaign-author-first-mission" title={t('campaign.showAuthorOnFirstMissionTooltip')}>
+          {t('campaign.showAuthorOnFirstMission')}
+        </label>
+        <label className="toggle-switch page-size-toggle" title={t('campaign.showAuthorOnFirstMissionTooltip')}>
+          <span className={campaign.showAuthorOnFirstMission ? 'toggle-option' : 'toggle-option active'}>
+            {t('appSettings.pageNumbersOff')}
+          </span>
+          <input
+            id="campaign-author-first-mission"
+            type="checkbox"
+            role="switch"
+            checked={campaign.showAuthorOnFirstMission ?? false}
+            onChange={(e) => updateCampaignMeta({ showAuthorOnFirstMission: e.target.checked })}
+          />
+          <span className="toggle-switch-track" />
+          <span className={campaign.showAuthorOnFirstMission ? 'toggle-option active' : 'toggle-option'}>
+            {t('appSettings.pageNumbersOn')}
+          </span>
+        </label>
+      </div>
+
       <div className="input-group">
         <label htmlFor="campaign-edition">{t('campaign.edition')}</label>
         <select

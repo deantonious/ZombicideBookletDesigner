@@ -565,4 +565,16 @@ describe('per-page stains and artwork', () => {
     expect(stains.filter((s) => s.page === undefined)).toHaveLength(2);
     expect(stains.filter((s) => s.page === 'text-1')).toHaveLength(1);
   });
+
+  it('updates campaign author and showAuthorOnFirstMission flag', () => {
+    const { updateCampaignMeta } = useCampaignStore.getState();
+    updateCampaignMeta({ author: 'Rodrigo SONNESSO', showAuthorOnFirstMission: true });
+    let campaign = useCampaignStore.getState().campaign;
+    expect(campaign.author).toBe('Rodrigo SONNESSO');
+    expect(campaign.showAuthorOnFirstMission).toBe(true);
+
+    updateCampaignMeta({ showAuthorOnFirstMission: false });
+    campaign = useCampaignStore.getState().campaign;
+    expect(campaign.showAuthorOnFirstMission).toBe(false);
+  });
 });

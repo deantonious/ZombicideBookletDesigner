@@ -98,7 +98,9 @@
     "settingsTitle": "Paramètres de la Campagne",
     "title": "Titre de la Campagne",
     "author": "Auteur de la campagne",
-    "authorPlaceholder": "Imprimé sur la couverture",
+    "authorPlaceholder": "Nom de l'auteur",
+    "showAuthorOnFirstMission": "Auteur sur 1re mission",
+    "showAuthorOnFirstMissionTooltip": "Imprime « Conception et développement : <auteur> » sous la difficulté de la première mission",
     "edition": "Édition du Jeu",
     "ribbonTitle": "Titre du Ruban",
     "ribbonEdition": "Édition du Ruban",
@@ -272,7 +274,8 @@
     "minutes": "minutes",
     "materialNeeded": "Matériel nécessaire :",
     "addMapHint": "Cliquez pour ajouter une carte",
-    "editMapHint": "Cliquez pour modifier la carte"
+    "editMapHint": "Cliquez pour modifier la carte",
+    "designAndDevelopment": "Conception et développement :"
   },
   "coverPage": {
     "illustrationAlt": "Illustration de couverture",

@@ -636,7 +636,8 @@
     flex: none;
 }
 
-.app-sidebar .input-group:has(#campaign-title) {
+.app-sidebar .input-group:has(#campaign-title),
+.app-sidebar .input-group:has(#campaign-edition) {
     grid-column: 1 / -1;
 }
 

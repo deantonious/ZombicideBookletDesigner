@@ -98,7 +98,9 @@
     "settingsTitle": "Campaign Settings",
     "title": "Campaign Title",
     "author": "Campaign Author",
-    "authorPlaceholder": "Printed on the cover",
+    "authorPlaceholder": "Author name",
+    "showAuthorOnFirstMission": "Author on 1st mission",
+    "showAuthorOnFirstMissionTooltip": "Print \"Design and Development: <author>\" under the difficulty of the first mission",
     "edition": "Game Edition",
     "ribbonTitle": "Ribbon Title",
     "ribbonEdition": "Ribbon Edition",
@@ -272,7 +274,8 @@
     "minutes": "minutes",
     "materialNeeded": "Material needed:",
     "addMapHint": "Click to add a map",
-    "editMapHint": "Click to edit map"
+    "editMapHint": "Click to edit map",
+    "designAndDevelopment": "Design and Development:"
   },
   "coverPage": {
     "illustrationAlt": "Cover illustration",

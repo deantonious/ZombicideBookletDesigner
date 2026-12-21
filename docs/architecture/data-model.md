@@ -76,7 +76,8 @@ imports without it still load. See `sectors.md`.
 
 `BloodStain.page` / `PlacedArtwork.page` (optional): the booklet page the item is on; `undefined` = the mission's first page. Keys `'text-<k>'`, `'map'`, `'extra-<id>'`; see `blood-stains.md` (per-page decorations) and `src/data/decorationPages.ts`.
 
-- `Campaign.author?: string` — optional campaign author printed on the cover warning-stripe area as a taped black tag (`.cover-author-tag`). Read as `campaign.author ?? ''`; no `schemaVersion` bump.
+- `Campaign.author?: string` — optional campaign author printed on the cover warning-stripe area as a taped black tag (`.cover-author-tag`) and optionally under the first mission's difficulty line. Read as `campaign.author ?? ''`; no `schemaVersion` bump.
+- `Campaign.showAuthorOnFirstMission?: boolean` — optional toggle in Campaign Settings to print `"Design and Development: <author>"` (`.mission-author`) under the difficulty line of the first mission. Absent means `false`; no `schemaVersion` bump.
 - `CoverPage.showFlags?: boolean` — optional toggle for the cover language-flag badges (`CoverFlags.tsx`). Absent means `true` (`cover.showFlags ?? true`); seeded `true` in `createCoverPage`.
 - `CoverPage.showAuthor?: boolean` — optional toggle for the cover taped author tag (`.cover-author-tag`). Absent means `true` (`cover.showAuthor ?? true`); seeded `true` in `createCoverPage`.
 - `Mission.infoBoxes?: InfoBox[]` — optional rulebook-style callout boxes (`{ id, title, color, icon, content, width: 1 | 2, image? }`). Absent when empty (`removeInfoBox` deletes the key); read as `mission.infoBoxes ?? []`, no `schemaVersion` bump. Placed via `info:<id>` entries in `Mission.arrangement` (columns for `width: 1`, `mission.below`/`extra.below` for `width: 2`). `repairCampaignText` covers `title`/`content`. See `objectives-and-rules.md` "Info boxes".

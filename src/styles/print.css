@@ -225,6 +225,16 @@
     color: #ed1c24;
 }
 
+.page .mission-author {
+    margin: 10px 0;
+    text-align: left;
+    color: #111;
+}
+
+.page .mission-author strong {
+    font-weight: bold;
+}
+
 .text-symbol {
     display: inline-block;
     width: 1.25em;

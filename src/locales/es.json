@@ -98,7 +98,9 @@
     "settingsTitle": "Configuración de la Campaña",
     "title": "Título de la Campaña",
     "author": "Autor de la campaña",
-    "authorPlaceholder": "Se imprime en la portada",
+    "authorPlaceholder": "Nombre del autor",
+    "showAuthorOnFirstMission": "Autor en 1.ª misión",
+    "showAuthorOnFirstMissionTooltip": "Imprime «Diseño y desarrollo: <autor>» debajo de la dificultad de la primera misión",
     "edition": "Edición del Juego",
     "ribbonTitle": "Título de la Cinta",
     "ribbonEdition": "Edición de la Cinta",
@@ -272,7 +274,8 @@
     "minutes": "minutos",
     "materialNeeded": "Material necesario:",
     "addMapHint": "Haz clic para añadir un mapa",
-    "editMapHint": "Haz clic para editar el mapa"
+    "editMapHint": "Haz clic para editar el mapa",
+    "designAndDevelopment": "Diseño y desarrollo:"
   },
   "coverPage": {
     "illustrationAlt": "Ilustración de portada",

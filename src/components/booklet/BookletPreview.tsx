@@ -110,7 +110,7 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
       style={{ ...editionThemeCssVars(editionTheme), ...ribbonColorVars, '--preview-scale': previewScale } as CSSProperties}
     >
       {coverEnabled && <CoverPage campaign={campaign} />}
-      {campaign.missions.map((mission) => (
+      {campaign.missions.map((mission, index) => (
         <MissionPage
           key={mission.id}
           mission={mission}
@@ -120,6 +120,11 @@ export function BookletPreview({ onEditMap }: { onEditMap: (missionId: string, m
           // Undefined inherits the theme label; '' or whitespace hides the edition half.
           ribbonEdition={campaign.ribbonEdition ?? editionLabel}
           campaignGame={editionTheme.id}
+          authorCredit={
+            index === 0 && campaign.showAuthorOnFirstMission
+              ? (campaign.author ?? '').trim() || undefined
+              : undefined
+          }
           firstPageIndex={firstPageIndexes[mission.id] ?? 0}
           ribbonSide={resolveRibbonSide(campaign)}
           onPagination={handlePagination}
