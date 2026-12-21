@@ -38,40 +38,19 @@ for (let i = 1; i <= 4; i++) {
 }
 // Squid Game expansion: only the faces with shipped art (see assetManifest.ts).
 for (const n of ['36V', '37R', '37V', '38V', '39R']) TILE_NAMES.add(n);
-// Zombicide 1st edition ("Classic") tiles: the generated catalog (src/data/gameManifest.generated.ts, written by
-// scripts/import-tiles.mjs) lists them as `classic-<expansion>-<code>`; read it as text (this script cannot import TS).
+// Catalog ids of the 1st-edition boxes (`classic-<expansion>-<code>`, read as text from the generated manifest): DD4 is printed
+// with Toxic City Mall tiles, so those ids are valid tile names and name their own material.
 const CLASSIC_TILE_EXP = new Map(); // tile id -> 'classic-<expansion>' (the material id)
-const CLASSIC_CODE_TILE = new Map(); // printed code ('2B') -> tile id; codes are unique across the five boxes
 {
   const manifest = fs.readFileSync(path.join(HERE, '..', '..', 'src', 'data', 'gameManifest.generated.ts'), 'utf8');
-  for (const m of manifest.matchAll(/"id":\s*"(classic-([a-z-]+)-(\d+[A-Z]))",\s*"game":\s*"classic",\s*"expansionId":\s*"([^"]+)"/g)) {
-    const [, id, expFromId, code, exp] = m;
+  for (const m of manifest.matchAll(/"id":\s*"(classic-([a-z-]+)-\d+[A-Z])",\s*"game":\s*"classic",\s*"expansionId":\s*"([^"]+)"/g)) {
+    const [, id, expFromId, exp] = m;
     if (exp !== expFromId) throw new Error(`classic tile ${id}: expansionId ${exp} does not match the id`);
     TILE_NAMES.add(id);
     CLASSIC_TILE_EXP.set(id, `classic-${exp}`);
-    if (CLASSIC_CODE_TILE.has(code)) throw new Error(`classic tile code ${code} is ambiguous (${CLASSIC_CODE_TILE.get(code)} / ${id})`);
-    CLASSIC_CODE_TILE.set(code, id);
   }
 }
-const CLASSIC_MIN_CONFIDENCE = 0.6;
 const CLASSIC_EXPANSIONS = ['classic-base', 'classic-prison-outbreak', 'classic-toxic-city-mall', 'classic-rue-morgue', 'classic-angry-neighbors'];
-/** The printed "Material needed" box names (meta.json required_boxes) -> material ids, used only when a mission lists no tiles. */
-const CLASSIC_BOX_MATERIAL = {
-  'Zombicide': 'classic-base',
-  'Prison Outbreak': 'classic-prison-outbreak',
-  'Toxic City Mall': 'classic-toxic-city-mall',
-  'Rue Morgue': 'classic-rue-morgue',
-  'Angry Neighbors': 'classic-angry-neighbors',
-};
-/**
- * Classic physical tiles (derived from the 152 printed "Tiles needed" lists, see mission-generator.md): the Zombicide box has
- * nine double-sided boards - the faces that never share a mission are 1B/3B, 1C/3C, 2B/6B, 2C/6C, 4B/5B, 4C/5C, 4D/5D, 4E/5E and
- * 5F/7B (A1 prints 1B and 1C together, so letters are NOT faces of one board). Rue Morgue and Angry Neighbors are double-sided
- * by number (nR/nV like 2E). Prison Outbreak (1P-18P) and Toxic City Mall (1M-8M) are single-sided: every code is its own tile.
- */
-const CLASSIC_BASE_FACE_PAIRS = [['1B', '3B'], ['1C', '3C'], ['2B', '6B'], ['2C', '6C'], ['4B', '5B'], ['4C', '5C'], ['4D', '5D'], ['4E', '5E'], ['5F', '7B']];
-const CLASSIC_PHYSICAL = new Map();
-for (const [a, b] of CLASSIC_BASE_FACE_PAIRS) for (const code of [a, b]) CLASSIC_PHYSICAL.set(`classic-base-${code}`, `classic-base:${a}|${b}`);
 function tileExpansion(tileName) {
   if (CLASSIC_TILE_EXP.has(tileName)) return CLASSIC_TILE_EXP.get(tileName);
   const match = /^(\d+)(S?)[RV]$/.exec(tileName);
@@ -88,9 +67,6 @@ function tileExpansion(tileName) {
 const EXPANSION_ORDER = ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2', 'sg', ...CLASSIC_EXPANSIONS];
 /** The physical board a tile face belongs to (two faces of one board cannot both be on a map). */
 function physicalTile(name) {
-  if (CLASSIC_PHYSICAL.has(name)) return CLASSIC_PHYSICAL.get(name);
-  const rv = /^(classic-(?:rue-morgue|angry-neighbors)-\d+)[RV]$/.exec(name);
-  if (rv) return rv[1];
   if (CLASSIC_TILE_EXP.has(name)) return name;
   return name.replace(/[RV]$/, '');
 }
@@ -281,8 +257,6 @@ function autoTags(m, raw) {
       tags.add('seasonal');
     }
   }
-  if (m.source === 'kvmgn') tags.add('gaming-night');
-  if (m.source === 'classic') tags.add('classic');
   if ((raw.extraBoards ?? []).length > 0) tags.add('multi-board');
   if (m.durationMin >= 120) tags.add('long');
   if (m.durationMax <= 30) tags.add('short');
@@ -296,23 +270,6 @@ function autoArc(m) {
     const roman = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 };
     return { id: 'a-new-dawn', part: roman[x[1].toUpperCase()] };
   }
-  if (m.source === 'kvmgn') {
-    const mm = /^KvmGN(\d)-(\d)/.exec(m.code);
-    if (mm) return { id: mm[1] === '2' ? 'kvmgn-on-the-road' : 'kvmgn-switch-city', part: Number(mm[2]) };
-  }
-  // Classic missions whose pages print "Part N of M" (Bob's Campaign) / "A Taxi Saga - Part N". The other `is_campaign` Classic
-  // missions (Gaming Nights, Arson, Boomtown, ...) are stand-alone pages, so they stay single missions.
-  const CLASSIC_ARCS = {
-    'classic-a42': ['classic-bobs-campaign', 1],
-    'classic-a43': ['classic-bobs-campaign', 2],
-    'classic-a44': ['classic-bobs-campaign', 3],
-    'classic-a49': ['classic-taxi-saga', 1],
-    'classic-a50': ['classic-taxi-saga', 2],
-    'classic-a51': ['classic-taxi-saga', 3],
-  };
-  if (CLASSIC_ARCS[m.id]) return { id: CLASSIC_ARCS[m.id][0], part: CLASSIC_ARCS[m.id][1] };
-  if (m.id === 'kvm-11') return { id: 'kvm-haunted-house', part: 1 };
-  if (m.id === 'kvm-19') return { id: 'kvm-haunted-house', part: 2 };
   return undefined;
 }
 
@@ -396,13 +353,8 @@ function build(raw, { id, source, code, tilesOverride, authorDefault, title }) {
   const problems = [];
   if (lay.tiles.length === 0) problems.push('no tile layout in the source');
   if (dropped.length) problems.push(`tiles not in the catalog (dropped): ${dropped.map((t) => t.tileName).join(', ')}`);
-  // Classic confidences are raw tile-art correlation scores (classic-map.py): wrong faces score <= ~0.4, right ones >= ~0.8.
-  // A hand-verified Classic map (raw.verifiedMap, classic-manual.json) is exempt from the floor, the printed-list equality and the list-required checks:
-  // its tiles were read from the page picture + the printed tile diagram by a human (the physical-tile / shared-cell rules still apply).
-  const verified = source === 'classic' && !!raw.verifiedMap;
-  const minConf = verified ? 0 : source === 'classic' ? CLASSIC_MIN_CONFIDENCE : 0.5;
-  const low = known.filter((t) => r2(t.confidence ?? 0) < minConf);
-  if (low.length) problems.push(`low-confidence tiles (<${minConf}): ${low.map((t) => `${t.tileName}@${r2(t.confidence)}`).join(', ')}`);
+  const low = known.filter((t) => r2(t.confidence ?? 0) < 0.5);
+  if (low.length) problems.push(`low-confidence tiles (<0.5): ${low.map((t) => `${t.tileName}@${r2(t.confidence)}`).join(', ')}`);
   const faced = known.filter((t) => t.faceMismatch);
   if (faced.length) problems.push(`R/V face mismatch: ${faced.map((t) => t.tileName).join(', ')}`);
   for (const [bi, board] of lay.boards.entries()) {
@@ -410,12 +362,8 @@ function build(raw, { id, source, code, tilesOverride, authorDefault, title }) {
     for (const t of board) {
       const p = physicalTile(t.tileName);
       if (seen.has(p)) {
-        // a Classic tile printed "(x2)" in "Tiles needed" really is used twice (the second copy comes from another box)
-        const copies = raw.tilesCounts?.[t.tileName.replace(/^classic-.*?-(\d+[A-Z])$/, '$1')] ?? 1;
-        if (!(CLASSIC_TILE_EXP.has(t.tileName) && copies >= 2 && board.filter((u) => u.tileName === t.tileName).length <= copies && !board.some((u) => u.tileName !== t.tileName && physicalTile(u.tileName) === p))) {
-          problems.push(`board ${bi + 1} uses physical tile ${p} twice`);
-          break;
-        }
+        problems.push(`board ${bi + 1} uses physical tile ${p} twice`);
+        break;
       }
       seen.add(p);
     }
@@ -429,10 +377,9 @@ function build(raw, { id, source, code, tilesOverride, authorDefault, title }) {
     const reused = [...all].filter(([, n]) => n > 1).map(([p]) => p);
     if (reused.length) problems.push(`multi-board mission reuses tile number(s) ${reused.join(', ')} (boards must be played sequentially)`);
   }
-  if (source === 'classic' && !verified && !(raw.tilesNeeded ?? []).length) problems.push('no printed "Tiles needed" list to verify the map against');
-  if (!tilesOverride && !verified && Array.isArray(raw.tilesNeeded) && raw.tilesNeeded.length) {
+  if (!tilesOverride && Array.isArray(raw.tilesNeeded) && raw.tilesNeeded.length) {
     const have = new Set(lay.tiles.map((t) => t.tileName));
-    const need = new Set(source === 'classic' ? raw.tilesNeeded.map((c) => CLASSIC_CODE_TILE.get(c) ?? c) : raw.tilesNeeded.map(aliasTileName));
+    const need = new Set(raw.tilesNeeded.map(aliasTileName));
     if (have.size !== need.size || [...have].some((n) => !need.has(n)))
       problems.push(`tile list (${[...have].sort().join(',')}) differs from the PDF's "Tiles needed" (${[...need].sort().join(',')})`);
   }
@@ -450,90 +397,11 @@ function build(raw, { id, source, code, tilesOverride, authorDefault, title }) {
 
   // --- materials ------------------------------------------------------------
   const mats = new Set(known.map((t) => tileExpansion(t.tileName)));
-  if (source === 'classic') {
-    // Classic: the printed tile list decides the boxes (also for text-only missions whose tiles could not be placed);
-    // the "Material needed" box names are the fallback when no list is printed.
-    for (const c of raw.tilesNeeded ?? []) if (CLASSIC_CODE_TILE.has(c)) mats.add(tileExpansion(CLASSIC_CODE_TILE.get(c)));
-    if (mats.size === 0) for (const b of raw.requiredBoxes ?? []) if (CLASSIC_BOX_MATERIAL[b]) mats.add(CLASSIC_BOX_MATERIAL[b]);
-    if (mats.size === 0) mats.add('classic-base');
-  } else {
-    for (const e of expansionsFromMaterials(raw.materials)) mats.add(e);
-    if (mats.size === 0) mats.add('base');
-  }
+  for (const e of expansionsFromMaterials(raw.materials)) mats.add(e);
+  if (mats.size === 0) mats.add('base');
   m.materials = EXPANSION_ORDER.filter((e) => mats.has(e));
 
   return { m, raw, warnings };
-}
-
-// ---------------------------------------------------------------------------
-// Cross-check kvm-NN against fanmade-NN (same mission, independent tile read)
-// ---------------------------------------------------------------------------
-function crossCheck(id, rawKvm, rawFan) {
-  const a = layoutTiles(rawKvm);
-  const b = layoutTiles(rawFan);
-  const A = a.tiles.filter(isKnown);
-  const B = b.tiles.filter(isKnown);
-  const key = (t) => t.tileName;
-  const mapA = new Map(A.map((t) => [key(t), t]));
-  const mapB = new Map(B.map((t) => [key(t), t]));
-  if (A.length === 0) return a;
-  const sameNames = mapA.size === mapB.size && [...mapA.keys()].every((k) => mapB.has(k));
-  const mean = (l) => (l.length ? l.reduce((s, t) => s + (t.confidence ?? 0), 0) / l.length : 0);
-  const fmt = (t) => `${t.tileName}(${t.gridX},${t.gridY}) r${t.rotation} c${r2(t.confidence ?? 0)}`;
-
-  if (!sameNames) {
-    const needed = new Set(rawKvm.tilesNeeded ?? []);
-    const matchesNeeded = (map) => needed.size > 0 && map.size === needed.size && [...map.keys()].every((k) => needed.has(k));
-    let pick = a; // default: primary
-    let why = 'kept kvm (primary)';
-    if (!matchesNeeded(mapA) && matchesNeeded(mapB)) {
-      pick = b;
-      why = 'used fanmade (its tile set matches the PDF "Tiles needed" list)';
-    } else if (!matchesNeeded(mapA) && !matchesNeeded(mapB) && B.length > A.length) {
-      note(id, 'crosscheck', 'neither tile set matches "Tiles needed"; kept kvm');
-    }
-    note(
-      id,
-      'crosscheck',
-      `tile SETS differ: kvm [${A.map(fmt).join('; ')}] vs fanmade [${B.map(fmt).join('; ')}] - ${why}`,
-    );
-    return pick;
-  }
-
-  const samePos = [...mapA].every(([k, t]) => {
-    const u = mapB.get(k);
-    return u.gridX === t.gridX && u.gridY === t.gridY;
-  });
-
-  // Same names, different positions -> choose one whole layout (mixing would collide).
-  if (!samePos) {
-    const useB = mean(B) > mean(a.tiles.filter(isKnown));
-    note(
-      id,
-      'crosscheck',
-      `tile POSITIONS differ: kvm [${A.map(fmt).join('; ')}] vs fanmade [${B.map(fmt).join('; ')}] - kept ${useB ? 'fanmade' : 'kvm'} (higher mean confidence)`,
-    );
-    return useB ? b : a;
-  }
-
-  const outTiles = a.tiles.filter((t) => !isKnown(t));
-  for (const t of A) {
-    const u = mapB.get(key(t));
-    if (!(u.confidence > 0)) {
-      outTiles.push(t); // fan-made record carries no rotation data for this tile
-    } else if (u.rotation === t.rotation) {
-      outTiles.push({ ...t, confidence: Math.max(t.confidence ?? 0, 0.9) });
-    } else {
-      const pickU = (u.confidence ?? 0) > (t.confidence ?? 0);
-      note(
-        id,
-        'crosscheck',
-        `rotation disagrees for ${t.tileName}: kvm r${t.rotation} (c${r2(t.confidence ?? 0)}) vs fanmade r${u.rotation} (c${r2(u.confidence ?? 0)}) - kept ${pickU ? 'fanmade' : 'kvm'}`,
-      );
-      outTiles.push(pickU ? { ...t, rotation: u.rotation, confidence: u.confidence } : t);
-    }
-  }
-  return { tiles: outTiles, boards: a.boards.length > 1 ? a.boards : [outTiles] };
 }
 
 // ---------------------------------------------------------------------------
@@ -550,44 +418,6 @@ for (const id of ids.filter((i) => /^wm-\d+$/.test(i)).sort()) {
   if (raw.duplicateOf) continue;
   const n = Number(id.slice(3));
   push(build(applyRawOverride(id, raw), { id, source: 'wm', code: `WM${n}` }));
-}
-
-// Kvm (+ fanmade cross-check)
-for (const id of ids.filter((i) => /^kvm-\d+$/.test(i)).sort()) {
-  const n = Number(id.slice(4));
-  const raw = readRaw(id);
-  const fanId = `fanmade-${String(n).padStart(2, '0')}`;
-  let tilesOverride;
-  if (ids.includes(fanId) && !OVERRIDES[id]?.skipFanmade) {
-    const fan = readRaw(fanId);
-    tilesOverride = crossCheck(id, raw, fan);
-  }
-  push(
-    build(applyRawOverride(id, raw), {
-      id,
-      source: 'kvm',
-      code: `Kvm${String(n).padStart(2, '0')}`,
-      tilesOverride,
-      authorDefault: 'KristovM',
-    }),
-  );
-}
-
-// KvmGN (rebuilt from the fan-made transcriptions)
-const GN = [
-  ['kvmgn-2a', 20, 'KvmGN2-1'],
-  ['kvmgn-2b', 21, 'KvmGN2-2'],
-  ['kvmgn-2c', 22, 'KvmGN2-3'],
-  ['kvmgn-3a', 23, 'KvmGN3-1'],
-  ['kvmgn-3b', 24, 'KvmGN3-2'],
-  ['kvmgn-3c', 25, 'KvmGN3-3'],
-  ['kvmgn-3d', 26, 'KvmGN3-4'],
-  ['kvmgn-3e', 27, 'KvmGN3-5'],
-  ['kvmgn-3f', 28, 'KvmGN3-6'],
-];
-for (const [id, fan, code] of GN) {
-  const raw = readRaw(`fanmade-${fan}`);
-  push(build(applyRawOverride(id, raw), { id, source: 'kvmgn', code, authorDefault: 'KristovM' }));
 }
 
 // DD1-3 from fanmade-29..31; DD4 = dd-04 text + fanmade-32 tiles
@@ -624,20 +454,9 @@ function applyRawOverride(id, raw) {
   };
 }
 
-// Classic (1st edition) fan missions: raw/classic-<id>.json from extract-classic.py (text) + classic-map.py (tiles).
-for (const id of ids.filter((i) => /^classic-/.test(i)).sort()) {
-  const raw = readRaw(id);
-  push(build(applyRawOverride(id, raw), { id, source: 'classic', code: raw.code, authorDefault: cleanClassicAuthor(raw.credits) }));
-}
-function cleanClassicAuthor(credits) {
-  const a = (credits ?? []).join(' ').trim();
-  return a ? a.replace(/^an?\s+(.*?)\s+mission$/i, '$1').replace(/\.$/, '') : undefined;
-}
-
 // --- overrides, tags, arcs, ordering ----------------------------------------
-const SOURCE_ORDER = { wm: 0, kvm: 1, kvmgn: 2, dd: 3, fanmade: 4, udo: 5, classic: 6 };
+const SOURCE_ORDER = { wm: 0, dd: 1, fanmade: 2, original: 3 };
 const sortKey = (m) => {
-  if (m.source === 'classic') return [SOURCE_ORDER.classic, 0, m.id]; // natural id order (classic-a09 < classic-a10 < classic-c01)
   const mm = /^(\w+?)-(\d+)([a-z]?)$/.exec(m.id);
   return [SOURCE_ORDER[m.source], Number(mm[2]), mm[3] ?? ''];
 };
@@ -650,7 +469,7 @@ for (const r of list) {
   const o = OVERRIDES[m.id];
   if (o) {
     for (const [k, v] of Object.entries(o)) {
-      if (k === 'tokens' || k === 'tokensDrop' || k === 'tokensAdd' || k === 'tileConfidence' || k === 'tileFixes' || k === 'skipFanmade' || k === 'extraMapsMeta' || k === 'raw' || k === 'why' || k === 'textFixes' || k === 'addTags' || k === 'removeTags' || k === '_comment') continue;
+      if (k === 'tokens' || k === 'tokensDrop' || k === 'tokensAdd' || k === 'tileConfidence' || k === 'tileFixes' || k === 'extraMapsMeta' || k === 'raw' || k === 'why' || k === 'textFixes' || k === 'addTags' || k === 'removeTags' || k === '_comment') continue;
       if (v === null) delete m[k];
       else m[k] = v;
     }
@@ -772,24 +591,19 @@ function libraryTokens(m, rawRec, ignoreReady) {
         if (drop.has(idx)) return;
         const conf = confirm.get(idx);
         const name = conf?.tokenName ?? t.tokenName;
-        // Classic fan missions (detect-classic-tokens.py): the detector already applied its per-kind score floors and writes the final
-        // Classic token name, rotation (= PlacedToken.rotation, no offsets) and printed-size `scale`.
-        const classic = name.startsWith('classic-');
-        const keep = !!conf || classic || TOKEN_RELIABLE.has(name) || (TOKEN_WEAK.has(name) && t.score >= (TOKEN_WEAK_MIN[name] ?? TOKEN_WEAK_MIN_SCORE));
+        const keep = !!conf || TOKEN_RELIABLE.has(name) || (TOKEN_WEAK.has(name) && t.score >= (TOKEN_WEAK_MIN[name] ?? TOKEN_WEAK_MIN_SCORE));
         const f = frames[t.board];
         if (!keep || !f) return;
         const x = t.x - f.minX * GRID + f.offset * GRID;
         const y = t.y - f.minY * GRID;
         const gx = x / GRID;
         const gy = y / GRID;
-        // Classic spawn / exit tokens print centred on the board edge: allow a 0.12 tile margin around the tiles.
-        const slack = classic ? 0.12 : 0;
-        if (!m.tiles.some((u) => gx >= u.gridX - slack && gx < u.gridX + 1 + slack && gy >= u.gridY - slack && gy < u.gridY + 1 + slack)) {
+        if (!m.tiles.some((u) => gx >= u.gridX && gx < u.gridX + 1 && gy >= u.gridY && gy < u.gridY + 1)) {
           note(m.id, 'warning', `token ${t.tokenName} at (${r2(x)}, ${r2(y)}) lies outside every tile - dropped`);
           return;
         }
         const tok = { tokenName: name, x: r2(x), y: r2(y), rotation: (((Math.round(t.rotation) + (name.startsWith('Door-') ? DOOR_ROT_OFFSET : CAR_ROT_OFFSET[name] ?? 0)) % 360) + 360) % 360, confidence: r2(conf ? Math.max(t.score, 0.9) : t.score) };
-        const sc = classic ? t.scale : TOKEN_SCALE[name] ?? TOKEN_SCALE[name.replace(/[-_](Red|Green|Blue)$/, '')];
+        const sc = TOKEN_SCALE[name] ?? TOKEN_SCALE[name.replace(/[-_](Red|Green|Blue)$/, '')];
         if (sc) tok.scale = sc;
         toks.push(tok);
       });
@@ -804,86 +618,7 @@ function libraryTokens(m, rawRec, ignoreReady) {
     toks.push(tok);
   }
   if (vision) mergeVision(m, rawRec, vision, toks);
-  if (m.id.startsWith('classic-')) applyClassicFixes(m, toks);
   return toks;
-}
-// --- Classic hand fixes (token-fixes/<id>.json, see token-fixes/README.md) -----------------------------------------
-const FIX_DIR = path.join(HERE, 'token-fixes');
-const FIX_MATCH = 0.3 * GRID; // remove / replace match the nearest token of that name within 0.3 tile
-const CLASSIC_IMG = path.join(HERE, '..', '..', 'public', 'images');
-const CLASSIC_FOLDER = new Map(); // classic token id -> 'tokens' | 'objectives'
-for (const d of ['tokens', 'objectives']) {
-  const dir = path.join(CLASSIC_IMG, d);
-  if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (/^classic-.*\.png$/.test(f)) CLASSIC_FOLDER.set(f.slice(0, -4), d);
-}
-let classicScaleCache = null;
-/** Default PlacedToken.scale of a Classic token = median scale the detector gave tokens of that name, else printed-fraction * 128 / art width. */
-function classicDefaultScale(name) {
-  if (!classicScaleCache) {
-    const by = {};
-    for (const f of fs.readdirSync(TOKEN_DIR)) {
-      if (!/^classic-.*\.json$/.test(f)) continue;
-      for (const t of JSON.parse(fs.readFileSync(path.join(TOKEN_DIR, f), 'utf8'))) (by[t.tokenName] ??= []).push(t.scale);
-    }
-    classicScaleCache = {};
-    for (const [k, v] of Object.entries(by)) classicScaleCache[k] = v.sort((a, b) => a - b)[v.length >> 1];
-  }
-  if (classicScaleCache[name]) return classicScaleCache[name];
-  const frac = /Spawn-Point/.test(name) ? 0.2 : /Starting-Area/.test(name) ? 0.16 : /Exit/.test(name) ? 0.2 : /Door/.test(name) ? 0.13 : /Objective/.test(name) ? 0.1 : /Car-/.test(name) ? 0.4 : /Switch/.test(name) ? 0.125 : 0.125;
-  const buf = fs.readFileSync(path.join(CLASSIC_IMG, CLASSIC_FOLDER.get(name), name + '.png'));
-  return Math.round(((frac * GRID) / buf.readUInt32BE(16)) * 1000) / 1000;
-}
-const normRot = (r) => (((Math.round(r) % 360) + 360) % 360);
-/** Apply token-fixes/<id>.json to `toks` (library coordinates, mutated). Throws on an unmatched remove/replace, an unknown token name or an add outside the map. */
-function applyClassicFixes(m, toks) {
-  const file = path.join(FIX_DIR, `${m.id}.json`);
-  if (!fs.existsSync(file)) return;
-  const fx = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const fail = (msg) => {
-    throw new Error(`token-fixes/${m.id}.json: ${msg}`);
-  };
-  const known = (n, where) => {
-    if (!CLASSIC_FOLDER.has(n)) fail(`${where}: unknown token name "${n}" (see token-fixes/README.md)`);
-  };
-  const near = (ref, where) => {
-    known(ref.tokenName, where);
-    let best = null;
-    let bd = FIX_MATCH;
-    for (const t of toks) {
-      if (t.tokenName !== ref.tokenName) continue;
-      const d = Math.hypot(t.x - ref.x, t.y - ref.y);
-      if (d <= bd) {
-        best = t;
-        bd = d;
-      }
-    }
-    if (!best) fail(`${where}: no detected ${ref.tokenName} within 0.3 tile of (${ref.x}, ${ref.y}) - stale fix?`);
-    return best;
-  };
-  for (const [i, r] of (fx.remove ?? []).entries()) toks.splice(toks.indexOf(near(r, `remove[${i}]`)), 1);
-  for (const [i, r] of (fx.replace ?? []).entries()) {
-    const t = near(r.from, `replace[${i}]`);
-    const to = r.to ?? {};
-    if (to.tokenName) {
-      known(to.tokenName, `replace[${i}].to`);
-      if (to.tokenName !== t.tokenName) {
-        t.tokenName = to.tokenName;
-        t.scale = classicDefaultScale(to.tokenName);
-      }
-    }
-    if (to.x != null) t.x = r2(to.x);
-    if (to.y != null) t.y = r2(to.y);
-    if (to.rotation != null) t.rotation = normRot(to.rotation);
-    if (to.scale != null) t.scale = to.scale;
-    t.confidence = 1;
-  }
-  for (const [i, a] of (fx.add ?? []).entries()) {
-    known(a.tokenName, `add[${i}]`);
-    const gx = a.x / GRID;
-    const gy = a.y / GRID;
-    if (!m.tiles.some((u) => gx >= u.gridX - 0.2 && gx < u.gridX + 1.2 && gy >= u.gridY - 0.2 && gy < u.gridY + 1.2)) fail(`add[${i}]: ${a.tokenName} at (${a.x}, ${a.y}) is outside every tile`);
-    toks.push({ tokenName: a.tokenName, x: r2(a.x), y: r2(a.y), rotation: normRot(a.rotation ?? 0), confidence: 1, scale: a.scale ?? classicDefaultScale(a.tokenName) });
-  }
 }
 /**
  * Merge the tokens of tokens-vision/<id>.json into `toks` (library coordinates, mutated). A vision token is
@@ -930,7 +665,7 @@ function tokenRaw(id, r) {
   const f = path.join(RAW, `${id}.json`);
   if (fs.existsSync(f)) {
     const raw = readRaw(id);
-    if ((raw.tiles ?? []).length) return (raw.extraBoards ?? []).length || !(r.raw?.extraBoards ?? []).length ? raw : r.raw; // kvm-17: floors 2-3 come from the override
+    if ((raw.tiles ?? []).length) return (raw.extraBoards ?? []).length || !(r.raw?.extraBoards ?? []).length ? raw : r.raw; // extra boards that only the override provides win
   }
   return r.raw;
 }
@@ -1047,7 +782,7 @@ if (CLI.includes('--proposals')) {
     const noteCount = reviewNotes.length;
     const toks = hasTokenSource(m.id) ? libraryTokens(m, tokenRaw(m.id, r), true) : [];
     reviewNotes.length = noteCount; // libraryTokens re-notes dropped tokens already reported by the library pass
-    const mine = reviewNotes.filter((n) => n.id === m.id && ['unmapped', 'crosscheck', 'warning', 'info'].includes(n.kind)).map((n) => `${n.kind}: ${n.text}`);
+    const mine = reviewNotes.filter((n) => n.id === m.id && ['unmapped', 'warning', 'info'].includes(n.kind)).map((n) => `${n.kind}: ${n.text}`);
     const minConf = m.tiles.length ? Math.min(...m.tiles.map((t) => t.confidence)) : 0;
     const prop = {
       schemaVersion: 1,
@@ -1114,23 +849,18 @@ for (const r of list) {
   m.extraMaps = kept;
 }
 
-// --- adapted missions (scripts/missions/adapted/udo-NN.json -> source 'udo') -----------------------------------------
-// Our own rewrites of Udo's 3D World Hall-of-Fame sheets: the map (tile cell + rotation, verified against the sheet with
-// scripts/hof/map-from-sheet.py) and the printed tokens (scripts/hof/sheet-tokens.py, then reviewed by eye) are stored in
-// tile units of the whole map (1 = one tile, 0,0 = top-left corner); text and reference are ours. Everything is validated
-// here: catalog tiles, one box per physical tile number, no shared cell, tokens on a tile, known token names.
-const ADAPTED_DIR = path.join(HERE, 'adapted');
-if (fs.existsSync(ADAPTED_DIR)) {
-  const tokenNames = new Set();
-  for (const d of ['tokens', 'objectives', 'survivors', 'zombies']) {
-    const dir = path.join(HERE, '..', '..', 'public', 'images', d);
-    if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir)) if (f.endsWith('.png')) tokenNames.add(f.slice(0, -4));
-  }
-  for (const f of fs.readdirSync(ADAPTED_DIR).filter((x) => /^udo-[0-9]+\.json$/.test(x)).sort()) {
-    const a = JSON.parse(fs.readFileSync(path.join(ADAPTED_DIR, f), 'utf8'));
-    const problems = [];
-    const tiles = a.map.tiles.map((t) => ({ tileName: t.tileName, gridX: t.col, gridY: t.row, rotation: t.rotation, confidence: 1 }));
-    const nums = new Set();
+// --- original missions (scripts/missions/original/orig-NN.json -> source 'original') ---------------------------------
+// Written for this app. `map` / `tokens` come from the app's own procedural generator (original/generate.mjs, seeded by the
+// file's `generator` block), the text is hand-written. Positions are in tile units of each map (1 = one tile, 0,0 = top-left).
+// Validated here: catalog tiles, one box per physical tile number across all maps, no shared cell, known tokens on a tile.
+const ORIGINAL_DIR = path.join(HERE, 'original');
+for (const f of fs.readdirSync(ORIGINAL_DIR).filter((x) => /^orig-[0-9]+\.json$/.test(x)).sort()) {
+  const a = JSON.parse(fs.readFileSync(path.join(ORIGINAL_DIR, f), 'utf8'));
+  const problems = [];
+  const nums = new Set();
+  const allTiles = [];
+  const readMap = (map, toks) => {
+    const tiles = map.tiles.map((t) => ({ tileName: t.tileName, gridX: t.col, gridY: t.row, rotation: t.rotation, confidence: 1 }));
     const cells = new Set();
     for (const t of tiles) {
       if (!TILE_NAMES.has(t.tileName)) problems.push(`unknown tile ${t.tileName}`);
@@ -1140,52 +870,50 @@ if (fs.existsSync(ADAPTED_DIR)) {
       const c = `${t.gridX},${t.gridY}`;
       if (cells.has(c)) problems.push(`cell ${c} used twice`);
       cells.add(c);
-      if (![0, 90, 180, 270].includes(t.rotation)) problems.push(`bad rotation on ${t.tileName}`);
     }
-    const tokens = (a.tokens ?? []).map((t) => {
-      const tok = { tokenName: t.tokenName, x: r2(t.x * GRID), y: r2(t.y * GRID), rotation: t.rotation ?? 0, confidence: 1 };
-      if (t.scale) tok.scale = t.scale;
-      if (!tokenNames.has(t.tokenName)) problems.push(`unknown token ${t.tokenName}`);
+    allTiles.push(...tiles);
+    const tokens = toks.map((t) => {
+      if (!TOKEN_NAME_SET.has(t.tokenName)) problems.push(`unknown token ${t.tokenName}`);
       if (!tiles.some((u) => t.x >= u.gridX && t.x < u.gridX + 1 && t.y >= u.gridY && t.y < u.gridY + 1)) problems.push(`token ${t.tokenName} at (${t.x}, ${t.y}) lies outside every tile`);
-      return tok;
+      return { tokenName: t.tokenName, x: r2(t.x * GRID), y: r2(t.y * GRID), rotation: t.rotation, confidence: 1 };
     });
-    if (problems.length) {
-      note(a.id, 'warning', `adapted mission skipped: ${problems.join('; ')}`);
-      continue;
-    }
-    const mats = new Set(tiles.map((t) => tileExpansion(t.tileName)));
-    missions.push({
-      id: a.id,
-      source: 'udo',
-      code: a.code,
-      title: a.title,
-      author: a.author,
-      difficulty: a.difficulty,
-      difficultyLabel: a.difficultyLabel,
-      survivors: a.survivors,
-      durationMin: a.durationMin,
-      durationMax: a.durationMax,
-      materials: EXPANSION_ORDER.filter((e) => mats.has(e)),
-      intro: a.intro,
-      objectives: a.objectives,
-      objectivesOrdered: a.objectivesOrdered,
-      specialRules: a.specialRules,
-      tiles,
-      mapReady: true,
-      tags: [...new Set(['adapted', ...(a.tags ?? [])])].sort(),
-      tokens,
-      tokensPartial: true,
-      reference: a.reference,
-    });
-    note(a.id, 'info', `adapted from ${a.reference.url} (${a.reference.version}); ${tiles.length} tiles, ${tokens.length} tokens`);
-  }
+    return { tiles, tokens };
+  };
+  const main = readMap(a.map, a.tokens);
+  const extraMaps = (a.extraMaps ?? []).map((e) => ({ label: e.label, ...readMap(e.map, e.tokens), mapReady: true }));
+  if (problems.length) throw new Error(`original/${f}: ${problems.join('; ')}`);
+  const mats = new Set(['base', ...allTiles.map((t) => tileExpansion(t.tileName))]);
+  const m = {
+    id: a.id,
+    source: 'original',
+    code: a.code,
+    title: a.title,
+    difficulty: a.difficulty,
+    difficultyLabel: a.difficultyLabel,
+    survivors: a.survivors,
+    durationMin: a.durationMin,
+    durationMax: a.durationMax,
+    materials: EXPANSION_ORDER.filter((e) => mats.has(e)),
+    intro: a.intro,
+    objectives: a.objectives,
+    objectivesOrdered: a.objectivesOrdered,
+    specialRules: a.specialRules,
+    tiles: main.tiles,
+    mapReady: true,
+    tags: [],
+    ...(a.arc ? { arc: a.arc } : {}),
+    tokens: main.tokens,
+    tokensPartial: false,
+    ...(extraMaps.length ? { mapLabel: a.mapLabel, extraMaps } : {}),
+  };
+  m.tags = [...new Set([...autoTags(m, { extraBoards: a.extraMaps ?? [] }), ...a.tags])].sort();
+  missions.push(m);
 }
-
 
 // --- de-hyphenation (final pass, after text-review): PDF line-break hyphens ("Objec-tive") and ligature gaps ("fi rst") ---
 // A break is joined only when the joined word is a standalone word elsewhere in the corpus (or in DEHYPHEN_ALLOW) and the
 // hyphenated form is not a real compound (DEHYPHEN_DENY). Every change is logged in review.md ("De-hyphenation").
-const DEHYPHEN_ALLOW = new Set(['explode', 'explore', 'previous', 'represents', 'recommended', 'flown', 'serious', 'problems', 'electricians']);
+const DEHYPHEN_ALLOW = new Set(['explode', 'explore', 'previous', 'represents', 'recommended', 'flown', 'serious', 'problems', 'electricians', 'accident']);
 const DEHYPHEN_DENY = new Set(['re-roll', 're-rolled', 're-activates', 're-explored', 're-supply', 'ex-military', 'ex-drivers', 'ex-boss', 'ex-boyfriend', 'ex-customers', 'north-west', 'north-east', 'south-west', 'south-east', 'off-line', 'lock-up', 'lock-ups', 'door-opening', 'check-ups', 'ka-boom', 'break-out']);
 const SPLIT_PAIRS = new Set(['seri ous', 'prob lems', 'fl own', 'fi rst']); // ligature gaps whose joined word may not occur elsewhere
 {
@@ -1198,13 +926,14 @@ const SPLIT_PAIRS = new Set(['seri ous', 'prob lems', 'fl own', 'fi rst']); // l
     ]),
   ];
   const corpus = new Set();
-  for (const m of missions) for (const [, get] of fieldsOf(m)) {
+  const transcribed = missions.filter((m) => m.source !== 'original');
+  for (const m of transcribed) for (const [, get] of fieldsOf(m)) {
     for (const w of (get() ?? '').matchAll(/(?<![A-Za-z'’-])[A-Za-z]+(?![A-Za-z'’-])/g)) corpus.add(w[0].toLowerCase());
   }
   const known = (w) => corpus.has(w) || DEHYPHEN_ALLOW.has(w);
   const matchCase = (orig, w) => (orig[0] === orig[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w);
   let dehyphenCount = 0;
-  for (const m of missions) {
+  for (const m of transcribed) {
     for (const [field, get, set] of fieldsOf(m)) {
       const before = get();
       if (typeof before !== 'string' || !before) continue;
@@ -1367,7 +1096,6 @@ const section = (title, kind, intro) => {
   }
 };
 section('mapReady = false', 'unmapped', 'These missions are text-only in the generator (tiles with unknown names are dropped from `tiles`; no extra material ids are invented for them).');
-section('Cross-check disagreements (kvm vs fanmade transcription)', 'crosscheck');
 section('Warnings', 'warning');
 section('Other notes', 'info');
 section('Shortened texts (shortened.json)', 'shortened', 'Intro / objectives / rules condensed by hand so the mission fits one booklet page; raw/*.json keeps the original.');

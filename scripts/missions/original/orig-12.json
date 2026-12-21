@@ -1,0 +1,224 @@
+{
+ "id": "orig-12",
+ "code": "OM12",
+ "title": "Motor Pool",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 90,
+ "durationMax": 120,
+ "tags": [
+  "cars",
+  "exit"
+ ],
+ "intro": "Fort Hendrix abandoned its vehicles in a hurry. Two civilian cars made it inside the wire before the gate failed, and either one could carry you out if you feed it.",
+ "objectives": [
+  "Siphon fuel: take all 4 Red Objectives.",
+  "Sign out the gate pass: take the Blue Objective.",
+  "Roll out past the Exit Zone with the whole squad, at least one of them behind a wheel."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors muster on the Survivor Starting Zone. The Police Car and the Pimpmobile start empty of fuel and cannot move."
+  },
+  {
+   "title": "Jerrycans",
+   "description": "Each Red Objective gives 5 AP and counts as one jerrycan. A car needs 2 jerrycans, emptied into it for 1 Action each."
+  },
+  {
+   "title": "Gate alarm",
+   "description": "Signing out the pass trips a siren, and the Blue Spawn Zone wakes."
+  },
+  {
+   "title": "Armoury leftovers",
+   "description": "A Pimpweapon Crate yields one random Pimpweapon to the Survivor who opens it."
+  }
+ ],
+ "generator": {
+  "seed": "original-12",
+  "expansions": [
+   "base",
+   "fh"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Blue"
+     ],
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 2,
+     "cars": 2,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "21R",
+    "col": 0,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "1V",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "3V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "20R",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "9V",
+    "col": 1,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "7V",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "6R",
+    "col": 0,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "2R",
+    "col": 1,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "4R",
+    "col": 2,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 2.844,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.833,
+   "y": 0.167,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.153,
+   "y": 2.35,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 1.478,
+   "y": 0.555,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.5,
+   "y": 1.165,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.485,
+   "y": 2.55,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.502,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.505,
+   "y": 2.55,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.379,
+   "y": 1.649,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.503,
+   "y": 0.697,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 0.9,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PimpMobile",
+   "x": 1.822,
+   "y": 0.105,
+   "rotation": 270
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "id": "orig-34",
+ "code": "OM34",
+ "title": "Split Shift",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 6,
+  "max": 6
+ },
+ "durationMin": 90,
+ "durationMax": 120,
+ "tags": [
+  "multi-board",
+  "long"
+ ],
+ "intro": "The dam operators must flip the gates at both ends or the valley floods. Half of you take the upstream station, half the downstream one, and the radio only half works.",
+ "objectives": [
+  "On Map 1, take both Red Objectives and then the Blue Objective.",
+  "On Map 2, take both Red Objectives and then the Green Objective."
+ ],
+ "objectivesOrdered": false,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Split the Survivors into two groups of 3. Each group starts on the Survivor Starting Zone of its map. The maps never connect."
+  },
+  {
+   "title": "Valve order",
+   "description": "Score 5 AP per Objective. On each map, the coloured wheel stays locked until both of its Red Objectives are gone: that is the Blue Objective on one side and the Green Objective on the other."
+  },
+  {
+   "title": "Flood clock",
+   "description": "The players have 14 Game Rounds. The game is lost if both coloured Objectives are not held by then."
+  },
+  {
+   "title": "Crossed wires",
+   "description": "When a Blue or Green Objective is taken, spawn 2 Walkers in the Starting Spawn Zone of the other map."
+  }
+ ],
+ "mapLabel": "Map 1",
+ "generator": {
+  "seed": "original-34",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "2x2",
+    "plan": {
+     "spawns": 3,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 2
+      }
+     ],
+     "exit": false,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   },
+   {
+    "shape": "2x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 2
+      }
+     ],
+     "exit": false,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    },
+    "label": "Map 2"
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "3R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "6R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "4R",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "2R",
+    "col": 1,
+    "row": 1,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.153,
+   "y": 1.35,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 0.498,
+   "y": 0.158,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.845,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.835,
+   "y": 0.5,
+   "rotation": 0
+  }
+ ],
+ "extraMaps": [
+  {
+   "label": "Map 2",
+   "map": {
+    "tiles": [
+     {
+      "tileName": "5V",
+      "col": 0,
+      "row": 0,
+      "rotation": 90
+     },
+     {
+      "tileName": "9V",
+      "col": 1,
+      "row": 0,
+      "rotation": 90
+     },
+     {
+      "tileName": "8V",
+      "col": 0,
+      "row": 1,
+      "rotation": 90
+     },
+     {
+      "tileName": "1V",
+      "col": 1,
+      "row": 1,
+      "rotation": 90
+     }
+    ]
+   },
+   "tokens": [
+    {
+     "tokenName": "Spawn-Red",
+     "x": 0.156,
+     "y": 1.844,
+     "rotation": 90
+    },
+    {
+     "tokenName": "Spawn-Red",
+     "x": 1.844,
+     "y": 0.156,
+     "rotation": 0
+    },
+    {
+     "tokenName": "Spawn-StartingSpawn",
+     "x": 0.156,
+     "y": 0.156,
+     "rotation": 90
+    },
+    {
+     "tokenName": "Survivor Starting Zone",
+     "x": 0.833,
+     "y": 0.167,
+     "rotation": 0
+    },
+    {
+     "tokenName": "Objective-Green",
+     "x": 1.177,
+     "y": 1.568,
+     "rotation": 0
+    },
+    {
+     "tokenName": "Objective-Red",
+     "x": 0.215,
+     "y": 1.223,
+     "rotation": 0
+    },
+    {
+     "tokenName": "Objective-Red",
+     "x": 1.5,
+     "y": 0.835,
+     "rotation": 0
+    }
+   ]
+  }
+ ]
+}

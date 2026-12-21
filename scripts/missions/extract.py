@@ -23,7 +23,7 @@ WORK_DIR = os.path.join(HERE, "work")
 
 TILE_RE = re.compile(r"^(\d+(?:R|V|M|SR|SV)|F\d+)$")
 TILE_FIND = re.compile(r"\b(\d+(?:SR|SV|R|V|M)|F\d+)\b", re.I)
-TITLE_RE = re.compile(r"^\s*(WM|KVM|DD)\s*(\d+)\s*[-–—\uFFFD:.]*\s*(.*)$", re.I)
+TITLE_RE = re.compile(r"^\s*(WM|DD)\s*(\d+)\s*[-–—\uFFFD:.]*\s*(.*)$", re.I)
 DIFFICULTIES = ["very hard", "hard", "medium", "easy", "nightmare", "special", "normal", "extreme"]
 SMALL_WORDS = {"a", "an", "the", "of", "in", "on", "at", "to", "for", "and", "but", "or", "by",
                "with", "from", "as", "vs", "nor", "into", "over", "is"}
@@ -31,7 +31,7 @@ BULLET_RE = re.compile(r"^\s*(?:[•\uFFFD]\s*|\.\s*(?=[A-Z\"(:\-]))")
 HEADING_RE = re.compile(
     r"^[^A-Za-z]*(?:[a-z]\s+)?(OBJECTIVES|SPECIAL\s+RULES|SPECIALES\s+RULES|SETUP|RULES)\s*$", re.I)
 NOISE_RE = re.compile(
-    r"^(https?://\S+|MISSIONS\s+.*|R|(?:WM|DD|KVM)\s*\d+|ZCD\d.*|\d{2}/\d{2}/\d{4}.*|.)$", re.I)
+    r"^(https?://\S+|MISSIONS\s+.*|R|(?:WM|DD)\s*\d+|ZCD\d.*|\d{2}/\d{2}/\d{4}.*|.)$", re.I)
 LEGEND_RE = re.compile(r"^(\d+\s*x|x\s*\d+|\(.*(AP|xp).*\))$", re.I)
 
 
@@ -707,7 +707,7 @@ def extract_pdf(path, render=True, used_ids=None, hashes=None):
     hashes = hashes if hashes is not None else {}
     base = os.path.basename(path)
     if base.lower() == "mission.pdf":
-        # references/missions/<source>/<id>/mission.pdf: the parent folder (wm-04, kvm-01, dd-04...) carries the id
+        # references/missions/<source>/<id>/mission.pdf: the parent folder (wm-04, dd-04...) carries the id
         base = os.path.basename(os.path.dirname(os.path.abspath(path))) + ".pdf"
     warnings = []
     doc = fitz.open(path)
@@ -722,7 +722,7 @@ def extract_pdf(path, render=True, used_ids=None, hashes=None):
         words_by_page[pi] = page_words(p)
     nchars = sum(len(l["text"]) for l in all_lines)
 
-    fm = re.match(r"^(?:Mission[-_])?(WM|Kvm|DD)\s*[_-]?(\d+)", base, re.I)
+    fm = re.match(r"^(?:Mission[-_])?(WM|DD)\s*[_-]?(\d+)", base, re.I)
     fname_code = (fm.group(1).upper() if fm else "") + (str(int(fm.group(2))) if fm else "")
 
     # title / code
@@ -751,9 +751,9 @@ def extract_pdf(path, render=True, used_ids=None, hashes=None):
     if not code:
         code = fname_code
         warnings.append("no title line found in text layer; code and title taken from filename")
-        stem0 = re.sub(r"^(Mission[-_])?(WM|Kvm|DD)\d+[-_ ]*", "", os.path.splitext(base)[0], flags=re.I)
+        stem0 = re.sub(r"^(Mission[-_])?(WM|DD)\d+[-_ ]*", "", os.path.splitext(base)[0], flags=re.I)
         title = norm_title(re.sub(r"^[-_ ]+", "", stem0.replace("-", " ").replace("_", " ")))
-    src = {"WM": "wm", "KVM": "kvm", "DD": "dd"}.get(re.match(r"[A-Za-z]+", code).group(0).upper() if code else "", "wm")
+    src = {"WM": "wm", "DD": "dd"}.get(re.match(r"[A-Za-z]+", code).group(0).upper() if code else "", "wm")
     num = int(re.search(r"\d+", code).group(0)) if code and re.search(r"\d+", code) else 0
     if fname_code and fname_code.upper() != code.upper():
         warnings.append("filename code %s differs from code in text %s" % (fname_code, code))
@@ -773,7 +773,7 @@ def extract_pdf(path, render=True, used_ids=None, hashes=None):
 
     if nchars < 150:
         warnings.append("PDF has (almost) no text layer - image only; nothing extracted")
-        stem = re.sub(r"^(Mission[-_])?(WM|Kvm|DD)\d+[-_]*", "", os.path.splitext(base)[0], flags=re.I)
+        stem = re.sub(r"^(Mission[-_])?(WM|DD)\d+[-_]*", "", os.path.splitext(base)[0], flags=re.I)
         res["title"] = res["title"] or stem.replace("-", " ").replace("_", " ").title()
         res["imageOnly"] = True
         finish_render(doc, res, None, None)

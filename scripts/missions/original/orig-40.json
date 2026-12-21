@@ -1,0 +1,246 @@
+{
+ "id": "orig-40",
+ "code": "OM40",
+ "title": "Greenlight",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 75,
+ "durationMax": 90,
+ "tags": [
+  "key"
+ ],
+ "intro": "The city traffic office can turn every light on your escape route green, if you find the control room. Its password is split between two forgetful clerks.",
+ "objectives": [
+  "Take the Blue Objective, the first half of the password.",
+  "Take the Green Objective, the second half.",
+  "Gather both Red Objectives, the fuses, and reach the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Office lock",
+   "description": "The Green door only opens for a Survivor holding the Blue Objective. Each Objective gives 5 AP."
+  },
+  {
+   "title": "Red lights",
+   "description": "The Blue Spawn Zone activates with the Blue Objective, and the Green Spawn Zone with the Green Objective."
+  },
+  {
+   "title": "All green",
+   "description": "Once both halves are held, Survivors gain 1 free Move Action per turn."
+  }
+ ],
+ "generator": {
+  "seed": "original-40",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Blue",
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 2
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "doorColors": [
+      "Green"
+     ]
+    },
+    "lock": {
+     "door": "Green",
+     "objective": "Blue"
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "1V",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "2R",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "3V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "4R",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "6R",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "7R",
+    "col": 0,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "8R",
+    "col": 1,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 2,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Green",
+   "x": 2.5,
+   "y": 0.386,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.42,
+   "y": 1.244,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.49,
+   "y": 0.786,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.29,
+   "y": 1.259,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.259,
+   "y": 1.525,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.5,
+   "y": 1.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.43,
+   "y": 1.401,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 0.156,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.567,
+   "y": 0.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.505,
+   "y": 2.512,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 2.55,
+   "y": 1.515,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.845,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 0.167,
+   "y": 2.495,
+   "rotation": 0
+  }
+ ]
+}

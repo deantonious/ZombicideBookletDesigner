@@ -13,12 +13,14 @@ export const LAST_SEED_STORAGE_KEY = 'zcb.generatorLastSeed';
  * v4 (floors, `floorsShare` / `maxFloors`) was removed in v6: those keys are no longer known, so a stored blob that still has
  * them has them dropped by the known-keys filter below.
  * v5: `splitShare` (default 0 = off) and `splitMaps` (2 | 3, default 2) for missions on separate maps; older blobs get the defaults.
- * v7: the 'udo' library source was added; a stored `sources` list from an older version gets it appended (default ON, like the
- * other community sources) - a user who unticks it afterwards keeps it off because the blob is then saved at v7.
+ * v8: the 'original' library source was added; a stored `sources` list from an older version gets it appended (default ON) - a
+ * user who unticks it afterwards keeps it off because the blob is then saved at v8. The removed sources ('kvm', 'kvmgn', 'udo',
+ * 'classic') are stripped from a stored list whatever its version; a list that held nothing else falls back to the default.
  * `houseRules` (default off) and `focus` (theme tags, default empty) were added without a version bump: older blobs simply lack
  * the keys and get the defaults; `focus` is reduced to its string entries.
  */
-export const SETTINGS_VERSION = 7;
+export const SETTINGS_VERSION = 8;
+const REMOVED_SOURCES: unknown[] = ['kvm', 'kvmgn', 'udo', 'classic'];
 
 /**
  * Merge a stored (untrusted) settings blob over `base`. Only known keys with
@@ -52,8 +54,14 @@ export function migrateSettings(parsed: unknown, base: GeneratorSettings): Gener
     else if (src.mapShape === 'irregular') src.irregularShare = 1;
   }
   delete src.mapShape;
-  if (Array.isArray(src.sources)) src.sources = src.sources.filter((x) => x !== 'fanmade');
-  if (version < 7 && Array.isArray(src.sources) && !src.sources.includes('udo')) src.sources = [...src.sources, 'udo'];
+  if (Array.isArray(src.sources)) {
+    const sources = src.sources.filter((x) => x !== 'fanmade');
+    const offered = sources.filter((x) => !REMOVED_SOURCES.includes(x));
+    // Only removed sources were ticked: use the default ones instead of leaving the pool empty.
+    if (sources.length > 0 && offered.length === 0) delete src.sources;
+    else src.sources = offered;
+  }
+  if (version < 8 && Array.isArray(src.sources) && !src.sources.includes('original')) src.sources = [...src.sources, 'original'];
 
   const merged: Record<string, unknown> = { ...base };
   for (const [k, v] of Object.entries(src)) {

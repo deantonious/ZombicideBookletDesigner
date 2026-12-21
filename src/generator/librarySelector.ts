@@ -5,7 +5,7 @@ import type { LibraryExtraMap, LibraryMission, LibrarySource, LibraryTile, Libra
 import type { ExtraMap, MapState, Mission } from '../data/types';
 
 /** Library sources the wizard and the Mission Library modal offer (never 'fanmade'). */
-export const OFFERED_SOURCES: LibrarySource[] = ['wm', 'kvm', 'kvmgn', 'dd', 'udo', 'classic'];
+export const OFFERED_SOURCES: LibrarySource[] = ['wm', 'dd', 'original'];
 
 /** The subset of generator settings the library filter reads. */
 export interface LibraryFilter {

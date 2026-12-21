@@ -1,0 +1,143 @@
+{
+ "id": "orig-06",
+ "code": "OM06",
+ "title": "Yellow Umbrella",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "rescue"
+ ],
+ "intro": "For three days a yellow umbrella has been waving from a window across the junction. Today it stopped waving. Someone should go and ask why.",
+ "objectives": [
+  "Reach the umbrella: take the Green Objective.",
+  "Fetch the first aid bag: take the Blue Objective and end a turn back in the Green Objective Zone.",
+  "Escape together through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Put the group on the Survivor Starting Zone. The Green Objective marks the window, the Blue Objective marks the bag."
+  },
+  {
+   "title": "Patched up",
+   "description": "Once the bag reaches the window, the stranger joins you. Give them a free Survivor Dashboard and one player controls them. Both Objectives are worth 5 AP."
+  },
+  {
+   "title": "Parting gift",
+   "description": "Opening the Pimpweapon Crate wins its finder a random Pimpweapon and a free inventory shuffle."
+  }
+ ],
+ "generator": {
+  "seed": "original-6",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "T4",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Green",
+       "count": 1
+      }
+     ],
+     "exit": true,
+     "crates": 1,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "6V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "5V",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "9V",
+    "col": 1,
+    "row": 2,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1.156,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.833,
+   "y": 1.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 1.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 1.173,
+   "y": 0.427,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 1.35,
+   "y": 2.15,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.773,
+   "y": 1.78,
+   "rotation": 0
+  }
+ ]
+}

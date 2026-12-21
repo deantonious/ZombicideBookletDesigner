@@ -1,0 +1,142 @@
+{
+ "id": "orig-46",
+ "code": "OM46",
+ "title": "Heirloom",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "solo-friendly"
+ ],
+ "intro": "Your great-aunt kept a music box that plays the song the family always used to find each other. Some part of you needs it more than food.",
+ "objectives": [
+  "Explore the attic: resolve the Exploration token.",
+  "Retrieve the music box (Red Objective) and its key (Green Objective).",
+  "Leave through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Attic",
+   "description": "Resolving the Exploration token costs 1 Action and lets the Survivor draw 1 Equipment card. Neither Objective can be taken before this."
+  },
+  {
+   "title": "Tune",
+   "description": "Each Objective gives 5 AP. Winding the box after holding both removes all Walkers, Runners or Fatties in the Survivor's Zone, once per game."
+  }
+ ],
+ "generator": {
+  "seed": "original-46",
+  "expansions": [
+   "base",
+   "pariz"
+  ],
+  "maps": [
+   {
+    "shape": "2x2",
+    "include": [
+     "29V"
+    ],
+    "plan": {
+     "spawns": 1,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 1
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false,
+     "explorations": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "8R",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "29V",
+    "col": 0,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "1R",
+    "col": 1,
+    "row": 1,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1.833,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.845,
+   "y": 0.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1.844,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 1.833,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.172,
+   "y": 1.483,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exploration",
+   "x": 1.495,
+   "y": 1.455,
+   "rotation": 0
+  }
+ ]
+}

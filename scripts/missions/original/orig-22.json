@@ -1,0 +1,153 @@
+{
+ "id": "orig-22",
+ "code": "OM22",
+ "title": "Rooftop Orchard",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "collect"
+ ],
+ "intro": "An apple orchard grows in tubs on the roofs around the crossroads. The fruit is perfect. The ladders are not, and something is waiting underneath.",
+ "objectives": [
+  "Pick all 4 Red Objectives.",
+  "Carry the harvest to the Exit Zone and leave with all Survivors."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone, in the middle of things."
+  },
+  {
+   "title": "Basket",
+   "description": "A full basket is worth 5 AP. Anyone juggling two or more may make only a single Move Action each turn."
+  },
+  {
+   "title": "Windfall",
+   "description": "After any Objective is taken, roll a die: on 1 or 2 the fallen fruit draws a Walker to the Green Spawn Zone, which stays inactive otherwise."
+  }
+ ],
+ "generator": {
+  "seed": "original-22",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "plus5",
+    "plan": {
+     "spawns": 2,
+     "spawnColors": [
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "9R",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "3R",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "1R",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "5R",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "4R",
+    "col": 1,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.844,
+   "y": 1.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 1.844,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.505,
+   "y": 1.845,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.156,
+   "y": 1.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.503,
+   "y": 2.292,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.495,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.158,
+   "y": 1.502,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.545,
+   "y": 0.5,
+   "rotation": 0
+  }
+ ]
+}

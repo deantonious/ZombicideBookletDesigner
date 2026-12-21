@@ -38,7 +38,7 @@ Chosen under **Mission style** in step 3.
 
 | Style | What you get |
 |---|---|
-| **Curated library** | Real missions from a bundled library of 82 published and fan-made missions, with their original text, tiles and rotations. |
+| **Curated library** | Missions from a bundled library of 104: official weekly, fan-made and original ones, with their text, maps and tiles. |
 | **Random maps** | Brand-new missions: a freshly generated map, plus objectives, special rules, intro text and a title composed by the generator. |
 | **Mixed** (default) | Both. The slider **Random maps share: N%** (0-100, steps of 5, default 50%) says how many of the missions are random; which ones is decided at random. |
 
@@ -98,18 +98,18 @@ step 4 is greyed out and skipped.
   *Random*. Ramp up goes easy, then medium, then hard in three even stretches
   across the campaign; *Random* picks a difficulty for each mission. Random
   missions hit the requested difficulty; library picks are chosen *close to*
-  it (and to the target length), and the library is mostly Medium and Hard (2
-  easy, 33 medium, 47 hard), so on *Easy* you will see Medium library missions.
+  it (and to the target length), so with a narrow filter you may see a
+  neighbouring difficulty.
 - **Mission style** - *Curated library*, *Random maps*, *Mixed* (default), and
   the **Random maps share** slider for Mixed.
 - The next three blocks only appear when library missions are in play
   (Curated library or Mixed):
   - **Library sources** - checkboxes with counts: *Official weekly missions*
-    (50), *Kvm fan missions* (19), *Kvm Gaming Nights* (9), *DD* (4, by Doug Dinneen). All on by
+    (50), *DD* (4, by Doug Dinneen) and *Original missions* (50). All on by
     default.
   - **Tags** - click a tag to cycle: normal, **must have one of** (green) or
     **never** (red). With several green tags, a mission needs at least one of
-    them. Tags: `christmas`, `duo`, `easter`, `gaming-night`, `halloween`,
+    them. Tags: `christmas`, `duo`, `easter`, `halloween`,
     `long`, `multi-board`, `new-year`, `origin-story`, `seasonal`, `short`,
     `solo`, `thanksgiving`.
   - Three checkboxes, all on by default except the second:
@@ -177,7 +177,7 @@ The wizard generates a draft as soon as you arrive here.
   plus any tokens; click it to enlarge; a missing map shows "No map"), title,
   the buttons **Lock**, **Reroll**, **Make random / Make library** and
   **Pick...** (see [Editing the draft](#editing-the-draft)), a badge (the
-  library code such as `WM12` or `KVM09`, or `RANDOM`), difficulty, minutes,
+  library code such as `WM12` or `OM07`, or `RANDOM`), difficulty, minutes,
   and for random missions the board outline and tile count ("Diagonal - 3
   tiles"). Random missions also show a small **Difficulty score** meter
   (0-100; hover for the band and target). The tiles used are listed too. Library missions with detected
@@ -322,44 +322,31 @@ added. Appending missions adds the bridges but no campaign opening.
 
 ## The curated library
 
-The bundled library holds **82 missions**, imported from published and
-fan-made mission books:
+The bundled library holds **104 missions**:
 
 | Source | Missions | Notes |
 |---|---|---|
 | Official weekly missions (WM) | 50 | |
-| Kvm fan missions (Kvm) | 19 | |
-| Kvm Gaming Nights (KvmGN) | 9 | two story arcs |
 | DD | 4 | Doug Dinneen (@dumbdiety) |
+| Original missions (OM) | 50 | Written for this app, on maps from its generator, inspired by community missions |
 
-(A "fan-made compilation" source exists internally but only duplicated the
-above; it is not offered in the wizard.)
-
-Each entry carries its original intro, objectives (ordered or not), special
-rules, difficulty, play time, group size, required expansions, tile layout and
+Each entry carries its intro, objectives (ordered or not), special rules,
+difficulty, play time, group size, required expansions, tile layout and
 rotations. When imported, the survivor count is set from your wizard value
 (kept within the mission's own range), the play time is the middle of the
-mission's range. The source (code, author, reference) is stored on the mission but not printed.
+mission's range. The source (code, author) is stored on the mission but not printed.
 
-- **Tags** (see step 3) describe a mission: `origin-story` (6, one per hero),
-  `solo` (6) and `duo` (4) for tiny groups, `seasonal` (12) plus the specific
-  season (`christmas`, `easter`, `halloween`, `new-year`, `thanksgiving`),
-  `gaming-night` (the 9 KvmGN missions), `multi-board` (4 missions on several
-  boards), `long` (2 hours or more, 8 missions) and `short` (30 minutes or less,
-  9 missions). Seasonal missions are not treated specially - they are picked
-  like any other unless you exclude `seasonal` or the specific season.
-- **Story arcs** (17 missions): *A New Dawn* (6 parts), *Haunted House* (2),
-  and the two Kvm Gaming Nights arcs *On the Road* (3) and *Switch City* (6).
-  With **Keep story arcs together**, parts always come in the right order, one
-  right after the other.
-- **Group size**: 31 missions work for any group size; the others fix it
-  (30 official/Gaming Night missions say 6 survivors, 10 say 4, plus solo and
-  duo missions). Missions whose range does not include the Survivors value in step 2
-  are still offered but rank below the ones that fit.
-- **Map-ready vs not**: 70 missions are *map-ready* - the whole tile layout
-  was read reliably. The other 12 are not: of those, 11 come with a partial
-  or approximate tile layout and 1 (Kvm09) has no map at all. **Only missions
-  with complete maps** hides all 12.
+- **Tags** (see step 3) describe a mission, for example `origin-story`, `solo`,
+  `duo`, `seasonal` (plus the specific season), `multi-board`, `long` (2 hours
+  or more) and `short` (30 minutes or less). Seasonal missions are not treated
+  specially - they are picked like any other unless you exclude them.
+- **Story arcs**: *A New Dawn* (6 parts) and three short original arcs (the
+  lighthouse signal, the night market and the dry season). With **Keep story
+  arcs together**, parts always come in the right order, one right after the
+  other.
+- **Group size**: missions whose range does not include the Survivors value in
+  step 2 are still offered but rank below the ones that fit.
+- **Map-ready**: every mission currently has a complete map.
 - **No repeats**: a library mission is used at most once per campaign.
 
 ### What "partial tokens" means
@@ -367,8 +354,8 @@ mission's range. The source (code, author, reference) is stored on the mission b
 Tokens for library missions come from an automatic scan of the printed maps,
 not from hand entry. With **Place detected tokens on library missions** on,
 the campaign gets the **Spawn zones, Starting Spawn, Survivor Starting Zone,
-Exit and closed doors** that the scan found (57 of the 82 missions have
-tokens). The scan is good at those, but **objectives, crates and
+Exit and closed doors** that the scan found. The original missions carry their full set of
+tokens. For the scanned ones the scan is good at those, but **objectives, crates and
 abominations are often printed as art rather than tokens, so they are usually
 missing**. Missions marked "Partial tokens placed" in the preview need you to
 add the missing markers in the map editor. Turn the checkbox off if you would
@@ -438,11 +425,7 @@ map before you print.
   fewer doors or none (a map needs at least two usable doorways to get any, and
   then no door rules appear).
 - **Imported tokens are partial** (see above): objectives, crates and
-  abominations are often missing and must be added by hand; 13 map-ready
-  missions have no detected tokens at all.
-- **Some library missions have no complete map.** 12 of 82 have a partial or
-  approximate layout, and Kvm09 has no map. Use **Only missions with complete
-  maps** to avoid them.
+  abominations are often missing and must be added by hand.
 - **Long mission text means a small map.** Imported missions with a lot of
   text (for example WM24, WM34, WM40) leave little room, so their map is
   printed small. Use the layout editor or trim the text. Bulleted lists inside
@@ -484,10 +467,6 @@ mode the missing slots are generated as random missions, and the preview row
 shows "No matching library mission left; generated procedurally instead." (translated)
 Loosen the filters or pick *Random maps*.
 
-**A library mission has no tiles listed / an empty or partial map.**
-It is one of the 12 missions without a complete map (Kvm09 has none at all).
-Turn on **Only missions with complete maps** to avoid them.
-
 **A red error appears: not enough tiles / could not build a valid map.**
 Random maps need at least two usable tile numbers and enough of them to fill
 the board. Own more expansions, un-exclude tiles, use a smaller maximum map
@@ -495,9 +474,6 @@ size, or click **Reroll all** / the dice for another attempt. If random maps
 are impossible but library missions exist, the wizard falls back to library
 missions and notes it.
 
-**Why are my missions not "Easy"?**
-The library has only 2 easy missions. On *Easy* the closest available ones (usually
-Medium) are used. Choose *Random maps* for guaranteed Easy missions.
 
 **I want to keep a good result.**
 Click **Lock** on the missions you like and **Reroll all** the rest, or

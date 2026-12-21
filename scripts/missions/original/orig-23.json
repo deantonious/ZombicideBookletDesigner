@@ -1,0 +1,166 @@
+{
+ "id": "orig-23",
+ "code": "OM23",
+ "title": "Dry Season: The Well",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "collect"
+ ],
+ "arc": {
+  "id": "dry-season",
+  "part": 1
+ },
+ "intro": "The taps have coughed up their last brown drop. An army survey marked a deep well near the parade ground, along with a warning that somebody scribbled out.",
+ "objectives": [
+  "Gather 3 Red Objectives, the pump parts.",
+  "Take the Blue Objective, the valve wheel.",
+  "Return to the Exit Zone with every Survivor."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Rusted fittings",
+   "description": "Parts and wheel are worth 5 AP each. The Blue Objective is rusted in place until 2 pump parts are in hand."
+  },
+  {
+   "title": "Thirst",
+   "description": "Until the valve wheel is held, a Survivor may not spend an Action on a second Search in the same Game Round."
+  }
+ ],
+ "generator": {
+  "seed": "original-23",
+  "expansions": [
+   "base",
+   "fh"
+  ],
+  "maps": [
+   {
+    "shape": "2x3",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "5V",
+    "col": 0,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "18V",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "4V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "21R",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "20R",
+    "col": 0,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "19R",
+    "col": 1,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.9,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 1.4,
+   "y": 0.2,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.173,
+   "y": 1.175,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.167,
+   "y": 0.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.64,
+   "y": 2.84,
+   "rotation": 0
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "id": "orig-04",
+ "code": "OM04",
+ "title": "Hot Wheels, Cold Engine",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "cars",
+  "exit"
+ ],
+ "intro": "The only patrol car left in the precinct lot will not turn over. Its spare parts are scattered where the mechanic dropped them when he stopped being a mechanic.",
+ "objectives": [
+  "Gather the 3 Red Objectives (starter, belt and fuse).",
+  "Take the Green Objective, the ignition key.",
+  "Drive the Police Car into the Exit Zone with every Survivor aboard or beside it."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "The group gathers at the Survivor Starting Zone. Until repaired, the Police Car is just scenery: no driving, no Search."
+  },
+  {
+   "title": "Under the hood",
+   "description": "A Survivor in the car Zone who holds all 3 parts spends 2 Actions to repair it. The Green Objective is then needed to start the engine. Each Objective gives 5 AP."
+  },
+  {
+   "title": "Backfire",
+   "description": "When the engine starts, the Blue Spawn Zone wakes up. It was quiet until then."
+  }
+ ],
+ "generator": {
+  "seed": "original-4",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 2,
+     "spawnColors": [
+      "Blue"
+     ],
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 1,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "4V",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "7R",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "8R",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "9R",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "6R",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "5R",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "2V",
+    "col": 0,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "1R",
+    "col": 2,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.155,
+   "y": 2.475,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 2.488,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.512,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.495,
+   "y": 2.455,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.518,
+   "y": 2.827,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 0.167,
+   "y": 1.5,
+   "rotation": 0
+  }
+ ]
+}

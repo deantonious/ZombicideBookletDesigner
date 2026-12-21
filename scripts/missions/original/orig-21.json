@@ -1,0 +1,168 @@
+{
+ "id": "orig-21",
+ "code": "OM21",
+ "title": "Lost Property",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "collect"
+ ],
+ "intro": "Everybody in the group swears they left something on the last bus out. The depot is right there. Nobody wants to go alone, so everybody goes.",
+ "objectives": [
+  "Recover 6 Red Objectives, one keepsake per locker.",
+  "Regroup and depart through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone."
+  },
+  {
+   "title": "Sentimental value",
+   "description": "Taking a Red Objective earns 5 AP. A Survivor who has one in their inventory may re-roll a single die once per activation."
+  },
+  {
+   "title": "Fair shares",
+   "description": "No Survivor may hold more than 2 keepsakes. Trade them as normal if someone gets greedy."
+  }
+ ],
+ "generator": {
+  "seed": "original-21",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 6
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7R",
+    "col": 0,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "3R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "5R",
+    "col": 2,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "9R",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "1R",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "8R",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.505,
+   "y": 0.845,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.498,
+   "y": 0.158,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.167,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.505,
+   "y": 0.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.455,
+   "y": 1.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.545,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.505,
+   "y": 0.512,
+   "rotation": 0
+  }
+ ]
+}

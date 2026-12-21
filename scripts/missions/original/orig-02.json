@@ -1,0 +1,161 @@
+{
+ "id": "orig-02",
+ "code": "OM02",
+ "title": "The Cat in Apartment Nine",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "rescue",
+  "exit"
+ ],
+ "intro": "Your neighbour made you promise: if anything ever happened, you would fetch Biscuit. Something has definitely happened, and Biscuit has never once come when called.",
+ "objectives": [
+  "Find Biscuit under one of the 4 Red Objectives.",
+  "Carry Biscuit home: the whole group departs from the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Number the 4 Red Objectives from 1 to 4. Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Where is that cat",
+   "description": "Lifting a Red Objective means peeking underneath with a die roll. The cat is there on a 5 or 6, and is always under the last Objective taken. Each Objective gives 5 AP."
+  },
+  {
+   "title": "Claws",
+   "description": "The Survivor carrying Biscuit may not use Dual weapons. The cat cannot be traded or harmed."
+  },
+  {
+   "title": "Stuck doors",
+   "description": "Every closed door in the building needs door-opening equipment, as usual, and makes noise when forced."
+  }
+ ],
+ "generator": {
+  "seed": "original-2",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "L4",
+    "plan": {
+     "spawns": 1,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "6V",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "5V",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "9V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "3V",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.624,
+   "y": 0.474,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.5,
+   "y": 0.416,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.38,
+   "y": 0.342,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.844,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.833,
+   "y": 0.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.155,
+   "y": 1.522,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.5,
+   "y": 0.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.823,
+   "y": 0.28,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.85,
+   "y": 0.3,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.827,
+   "y": 1.173,
+   "rotation": 0
+  }
+ ]
+}

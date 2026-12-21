@@ -1,0 +1,210 @@
+{
+ "id": "orig-29",
+ "code": "OM29",
+ "title": "Garden Party",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "collect"
+ ],
+ "intro": "Grandmother insists that the birthday goes ahead. That means candles, a cake and a record player, and somebody has to fetch them through the neighbourhood.",
+ "objectives": [
+  "Fetch 4 Red Objectives, the party supplies.",
+  "Start the music: take the Green Objective.",
+  "Celebrate by leaving through the Exit Zone with all Survivors."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone. Other guests have left open doors all over the street."
+  },
+  {
+   "title": "Candles",
+   "description": "Each Objective gives 5 AP. The record player (Green Objective) may only be taken after at least 3 party supplies are in hand."
+  },
+  {
+   "title": "Toast",
+   "description": "When the music starts, every Survivor removes 1 Wound."
+  }
+ ],
+ "generator": {
+  "seed": "original-29",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "openDoors": 2
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "2V",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "1V",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "8R",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "9V",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.465,
+   "y": 1.386,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.614,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.5,
+   "y": 1.229,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.3,
+   "y": 0.731,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.264,
+   "y": 0.55,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 1.509,
+   "y": 1.603,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 2.609,
+   "y": 0.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.478,
+   "y": 0.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 0.175,
+   "y": 0.175,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.155,
+   "y": 1.502,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.568,
+   "y": 0.823,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.165,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.833,
+   "y": 1.505,
+   "rotation": 0
+  }
+ ]
+}

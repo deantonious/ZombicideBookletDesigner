@@ -14,10 +14,10 @@ export function contributingExpansions(expansionIds: string[], library: LibraryM
 }
 
 /**
- * The Zombicide 1st edition ("Classic") boxes whose tiles the Classic library missions use. They are separate collection
+ * The Zombicide 1st edition ("Classic") boxes whose tiles a library mission can need (DD4 is printed with Toxic City Mall tiles). They are separate collection
  * entries (never part of the 2E presets, not owned by default); `labelKey` reuses the editor's `games.classic.expansions.*`
- * names. The ids are what `build-library.mjs` writes into `LibraryMission.materials` of `classic` missions. The procedural
- * generator never uses them (`TILE_ZONES` has no Classic data), they only decide which Classic library missions are playable.
+ * names. The ids are what `build-library.mjs` writes into `LibraryMission.materials` for them. The procedural
+ * generator never uses them (`TILE_ZONES` has no Classic data), they only decide which of those missions are playable.
  */
 export const CLASSIC_EXPANSIONS: { id: string; labelKey: string }[] = [
   { id: 'classic-base', labelKey: 'games.classic.expansions.base' },

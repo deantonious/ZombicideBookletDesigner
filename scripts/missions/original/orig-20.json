@@ -1,0 +1,210 @@
+{
+ "id": "orig-20",
+ "code": "OM20",
+ "title": "Pop-Up Night Market: Opening Hours",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 60,
+ "durationMax": 90,
+ "tags": [
+  "hold"
+ ],
+ "arc": {
+  "id": "night-market",
+  "part": 2
+ },
+ "intro": "The stalls are up, the lanterns are lit and the customers are alive for once. All that music brings the other kind too. Keep the market trading until closing.",
+ "objectives": [
+  "Serve 4 customers: take all 4 Red Objectives.",
+  "Ring the closing bell: take the Green Objective, then end a turn with no Zombie in its Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Traders gather at the Survivor Starting Zone. Both Noise tokens are humming generators that never leave the board."
+  },
+  {
+   "title": "Opening",
+   "description": "Each customer served gives 5 AP. After the second one, the Blue Spawn Zone activates."
+  },
+  {
+   "title": "Delivery car",
+   "description": "The Police Car can be driven with the usual car rules. It cannot be used to leave the board."
+  }
+ ],
+ "generator": {
+  "seed": "original-20",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Blue"
+     ],
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": false,
+     "crates": 0,
+     "cars": 1,
+     "doors": false,
+     "noise": 2
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "1V",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "8R",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "5R",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "2R",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "3R",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "4V",
+    "col": 0,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "7R",
+    "col": 1,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "6R",
+    "col": 2,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 0.156,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.845,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 1.5,
+   "y": 1.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.125,
+   "y": 2.827,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.658,
+   "y": 1.503,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.833,
+   "y": 2.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.522,
+   "y": 0.445,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 2.833,
+   "y": 2.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 2.05,
+   "y": 2.95,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 1,
+   "y": 2.5,
+   "rotation": 0
+  }
+ ]
+}

@@ -30,7 +30,7 @@ export const FIXTURE_LIBRARY: LibraryMission[] = [
   fake('wm-a', { difficulty: 'easy', difficultyLabel: 'Easy', durationMin: 20, durationMax: 30 }),
   fake('wm-b', { difficulty: 'medium' }),
   fake('wm-c', { difficulty: 'hard', difficultyLabel: 'Hard', durationMin: 60, durationMax: 90, tags: ['boss'] }),
-  fake('kvm-d', { source: 'kvm', survivors: null, tags: ['solo-friendly'], mapReady: false }),
+  fake('orig-d', { source: 'original', survivors: null, tags: ['solo-friendly'], mapReady: false }),
   fake('fan-e', { source: 'fanmade', author: 'Jane Doe', materials: ['base', 'fh'], difficulty: 'easy', difficultyLabel: 'Easy' }),
   fake('arc-1', { arc: { id: 'dawn', part: 1 }, difficulty: 'easy', difficultyLabel: 'Easy', durationMin: 25, durationMax: 35 }),
   fake('arc-2', { arc: { id: 'dawn', part: 2 }, difficulty: 'medium', durationMin: 25, durationMax: 35 }),

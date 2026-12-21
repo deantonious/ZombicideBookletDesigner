@@ -8,7 +8,7 @@ import { DEFAULT_GENERATOR_SETTINGS, planCampaign, type GeneratorSettings } from
 
 const BASE: LibraryFilter = {
   ownedExpansions: ['base'],
-  sources: ['wm', 'kvm', 'kvmgn', 'dd', 'fanmade'],
+  sources: ['wm', 'dd', 'original', 'fanmade'],
   includeTags: [],
   excludeTags: [],
   survivors: 4,
@@ -26,14 +26,14 @@ describe('filterLibrary', () => {
   });
 
   it('filters by source, tags, survivors, duration and map readiness', () => {
-    expect(ids({ sources: ['kvm'] })).toEqual(['kvm-d']);
+    expect(ids({ sources: ['original'] })).toEqual(['orig-d']);
     expect(ids({ includeTags: ['boss'] })).toEqual(['wm-c']);
     expect(ids({ excludeTags: ['boss'] })).not.toContain('wm-c');
     // Group size is no longer a filter: other sizes stay eligible (they just rank lower when picking).
     expect(ids({ survivors: 1 })).toContain('wm-b');
-    expect(ids({ survivors: 1 })).toContain('kvm-d');
+    expect(ids({ survivors: 1 })).toContain('orig-d');
     expect(ids({ minMinutes: 70, maxMinutes: 120 })).toEqual(['wm-c']);
-    expect(ids({ mapReadyOnly: true })).not.toContain('kvm-d');
+    expect(ids({ mapReadyOnly: true })).not.toContain('orig-d');
   });
 });
 
@@ -70,8 +70,8 @@ describe('libraryMissionToMission', () => {
 const DETECTED = import.meta.glob<{ default: { tokenName: string; board: number; x: number; y: number }[] }>('../../scripts/missions/tokens/*.json', { eager: true });
 
 describe('library tokens', () => {
-  // Classic missions use Classic token art, may overhang the board edge and have their own checks (classicMissions.test.ts)
-  const withTokens = MISSION_LIBRARY.filter((m) => m.source !== 'classic' && m.tokens && m.tokens.length > 0);
+  // Detected tokens only: the original missions' tokens are authored (originalMissions.test.ts)
+  const withTokens = MISSION_LIBRARY.filter((m) => m.source !== 'original' && m.tokens && m.tokens.length > 0);
   it('exist for many missions and are flagged partial', () => {
     expect(withTokens.length).toBeGreaterThan(40);
     for (const m of withTokens) {
@@ -93,8 +93,8 @@ describe('library tokens', () => {
       }
     }
   });
-  it('round-trips detection coordinates into library space (wm-05, kvm-08)', () => {
-    for (const id of ['wm-05', 'kvm-08']) {
+  it('round-trips detection coordinates into library space (wm-05, wm-20)', () => {
+    for (const id of ['wm-05', 'wm-20']) {
       const lm = MISSION_LIBRARY.find((m) => m.id === id)!;
       const raw = DETECTED[`../../scripts/missions/tokens/${id}.json`].default;
       const det = raw.filter((t) => t.board === 0 && lm.tokens!.some((l) => l.tokenName === t.tokenName));
@@ -120,8 +120,8 @@ describe('library tokens', () => {
 
 describe('library missions with extra maps', () => {
   const lib = (id: string) => MISSION_LIBRARY.find((m) => m.id === id)!;
-  it('only wm-28 / wm-30 / wm-47 / kvm-17 carry extraMaps, with their printed labels', () => {
-    expect(MISSION_LIBRARY.filter((m) => m.extraMaps).map((m) => m.id)).toEqual(['wm-28', 'wm-30', 'wm-47', 'kvm-17']);
+  it('only wm-28 / wm-30 / wm-47 / orig-16 / orig-34 carry extraMaps, with their printed labels', () => {
+    expect(MISSION_LIBRARY.filter((m) => m.extraMaps).map((m) => m.id)).toEqual(['wm-28', 'wm-30', 'wm-47', 'orig-16', 'orig-34']);
     expect(lib('wm-28').extraMaps!.map((e) => e.label)).toEqual(['First Floor']);
     expect(lib('wm-30').extraMaps!.map((e) => e.label)).toEqual(['Map 2']);
     expect(lib('wm-30').mapLabel).toBe('Map 1');
@@ -155,10 +155,10 @@ describe('library missions with extra maps', () => {
 });
 
 describe('community library missions carry tokens', () => {
-  const COMMUNITY = ['kvm', 'kvmgn', 'dd'] as const;
+  const COMMUNITY = ['dd', 'original'] as const;
   const community = MISSION_LIBRARY.filter((m) => (COMMUNITY as readonly string[]).includes(m.source));
 
-  it('every map-ready kvm / kvmgn / dd mission has detected tokens (no source silently misses the detector)', () => {
+  it('every map-ready dd / original mission has tokens (no source silently misses the detector)', () => {
     const ready = community.filter((m) => m.mapReady);
     expect(ready.length).toBeGreaterThan(25);
     for (const src of COMMUNITY) {
@@ -185,7 +185,7 @@ describe('community library missions carry tokens', () => {
     const settings: GeneratorSettings = {
       ...DEFAULT_GENERATOR_SETTINGS,
       mode: 'curated',
-      sources: ['kvm', 'kvmgn', 'dd'],
+      sources: ['dd', 'original'],
       ownedExpansions: ['base', 'zc', 'fh', 'rio', 'pariz', 'cbe2'],
       missionCount: 6,
       minMinutes: 0,

@@ -1,7 +1,0 @@
-{
-  "add": [
-    { "tokenName": "classic-toxic-city-mall-Barricade-Complete", "x": 176.6, "y": 21, "rotation": 90, "scale": 0.17 },
-    { "tokenName": "classic-toxic-city-mall-Barricade-Complete", "x": 206.5, "y": 227.5, "rotation": 90, "scale": 0.17 }
-  ],
-  "note": "Two barricades next to the open doors (top of tile 10R/3R, and by the 6R door) were missed."
-}

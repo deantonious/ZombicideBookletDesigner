@@ -1,0 +1,218 @@
+{
+ "id": "orig-09",
+ "code": "OM09",
+ "title": "Frequency Three: Landfall",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 75,
+ "durationMax": 90,
+ "tags": [
+  "boss",
+  "exit"
+ ],
+ "arc": {
+  "id": "lighthouse-signal",
+  "part": 3
+ },
+ "intro": "The reply came at dawn: a boat crew will wait at the slipway until the tide turns. Between you and them stands something the whole neighbourhood has been avoiding.",
+ "objectives": [
+  "Light the way: take all 4 Red Objectives.",
+  "Bring down the Abomination.",
+  "Board: get every surviving Survivor out through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Place the group at the Survivor Starting Zone. The Abomination standing on the map is awake from turn one."
+  },
+  {
+   "title": "Signal flares",
+   "description": "Each Red Objective gives 5 AP. Taking the second one activates the Blue Spawn Zone."
+  },
+  {
+   "title": "Heavy arsenal",
+   "description": "Opening either of the 2 Pimpweapon Crates gives a Pimpweapon of your choice and a Molotov card, which can destroy the Abomination. The Police Car can be searched once per Survivor."
+  },
+  {
+   "title": "Tide",
+   "description": "No second Abomination enters play. Discard that result and draw another Zombie card."
+  }
+ ],
+ "generator": {
+  "seed": "original-9",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Blue"
+     ],
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 2,
+     "cars": 1,
+     "doors": false,
+     "abominations": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7R",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "4V",
+    "col": 2,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "2V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "3V",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "6V",
+    "col": 0,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "1V",
+    "col": 1,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 2,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1.167,
+   "y": 2.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.155,
+   "y": 1.522,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.828,
+   "y": 0.475,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.525,
+   "y": 1.825,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.785,
+   "y": 1.777,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.28,
+   "y": 2.177,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 1.512,
+   "y": 0.545,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.488,
+   "y": 0.455,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 2.833,
+   "y": 2.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Zombie-Abomination",
+   "x": 2.95,
+   "y": 2.95,
+   "rotation": 0
+  }
+ ]
+}

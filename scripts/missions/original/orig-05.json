@@ -1,0 +1,200 @@
+{
+ "id": "orig-05",
+ "code": "OM05",
+ "title": "Quiet Room",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "timed",
+  "collect"
+ ],
+ "intro": "The recording studio downstairs was soundproofed by a paranoid drummer. Its tapes hold the only copy of the shelter map, and the whole street can hear a sneeze.",
+ "objectives": [
+  "Recover the 3 Red Objectives, one reel each.",
+  "Creep to the Exit Zone and take the whole band with you."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Set the Survivors on their Survivor Starting Zone. Jammed car alarms: the 2 Noise tokens never leave the board. Closed doors hide quiet rooms."
+  },
+  {
+   "title": "Ears everywhere",
+   "description": "Every Action that produces noise adds 1 extra Noise token to the Zone for that Game Round."
+  },
+  {
+   "title": "Reels",
+   "description": "Taking a Red Objective grants 5 AP. A Survivor carrying a reel cannot run: they perform at most 1 Move Action per activation."
+  }
+ ],
+ "generator": {
+  "seed": "original-5",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 3,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "noise": 2
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "5V",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "1R",
+    "col": 2,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "6V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "9V",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "4R",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.401,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.401,
+   "y": 1.57,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.914,
+   "y": 1.53,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.36,
+   "y": 0.464,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.74,
+   "y": 0.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.833,
+   "y": 0.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.844,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.78,
+   "y": 1.227,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.658,
+   "y": 1.503,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.505,
+   "y": 0.15,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 2,
+   "y": 1.153,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 2,
+   "y": 1.85,
+   "rotation": 0
+  }
+ ]
+}

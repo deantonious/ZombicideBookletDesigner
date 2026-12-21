@@ -1,0 +1,150 @@
+{
+ "id": "orig-38",
+ "code": "OM38",
+ "title": "House Call",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "rescue"
+ ],
+ "intro": "A radio amateur has a fever and nobody to check on them. The clinic bag is within reach, the patient is behind their own furniture, and you said you were nearly a nurse.",
+ "objectives": [
+  "Pick up the medicine: take both Red Objectives.",
+  "Reach the patient: take the Blue Objective.",
+  "Exit through the Exit Zone together."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Begin at the Survivor Starting Zone. The closed doors are the patient's handiwork."
+  },
+  {
+   "title": "Triage",
+   "description": "The Blue Objective cannot be taken without both medicine boxes. Each Objective gives 5 AP."
+  },
+  {
+   "title": "Recovering",
+   "description": "After the Blue Objective, the patient walks at your pace and counts as an extra Survivor figure you control, with 1 Action per turn and no attacks."
+  }
+ ],
+ "generator": {
+  "seed": "original-38",
+  "expansions": [
+   "base",
+   "fh"
+  ],
+  "maps": [
+   {
+    "shape": "L4",
+    "plan": {
+     "spawns": 1,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 2
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "21R",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "19R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "18R",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "16R",
+    "col": 1,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.686,
+   "y": 0.595,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.686,
+   "y": 0.175,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.9,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1.833,
+   "y": 1.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 1.5,
+   "y": 2.68,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.303,
+   "y": 0.503,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.35,
+   "y": 1.85,
+   "rotation": 0
+  }
+ ]
+}

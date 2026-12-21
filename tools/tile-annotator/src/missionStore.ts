@@ -13,7 +13,7 @@ const nameOf = (p: string) => p.replace(/^.*\/(.+)\.json$/, '$1');
 const idOrder = (a: string, b: string) => {
   const key = (s: string) => {
     const m = /^([a-z]+)-?(\d*)([a-z]?)$/.exec(s);
-    return m ? [['wm', 'kvm', 'kvmgn', 'dd'].indexOf(m[1]), Number(m[2] || 0), m[3]] : [9, 0, s];
+    return m ? [['wm', 'dd', 'orig'].indexOf(m[1]), Number(m[2] || 0), m[3]] : [9, 0, s];
   };
   const x = key(a);
   const y = key(b);

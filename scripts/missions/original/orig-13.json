@@ -1,0 +1,153 @@
+{
+ "id": "orig-13",
+ "code": "OM13",
+ "title": "Lifeguard Off Duty",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "rescue"
+ ],
+ "intro": "The beach party never really ended. Three swimmers are still up on balconies, waiting for somebody responsible. You are the closest thing available.",
+ "objectives": [
+  "Fetch the megaphone: take the Green Objective.",
+  "Collect all 3 swimmers, shown by the Red Objectives.",
+  "Lead everyone through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone."
+  },
+  {
+   "title": "Come down",
+   "description": "A Survivor may only take a Red Objective once someone holds the Green Objective. Each gives 5 AP. A swimmer stays with the Survivor who fetched them and needs no miniature."
+  },
+  {
+   "title": "Tired legs",
+   "description": "A Survivor escorting a swimmer cannot drop them, and only one swimmer may follow each Survivor at a time, unless fewer than 3 Survivors remain."
+  }
+ ],
+ "generator": {
+  "seed": "original-13",
+  "expansions": [
+   "base",
+   "rio"
+  ],
+  "maps": [
+   {
+    "shape": "2x2",
+    "include": [
+     "23V"
+    ],
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "23V",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "4R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "7R",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "6R",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1.844,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.845,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 1.5,
+   "y": 1.515,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.497,
+   "y": 0.708,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.512,
+   "y": 1.545,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.5,
+   "y": 1.165,
+   "rotation": 0
+  }
+ ]
+}

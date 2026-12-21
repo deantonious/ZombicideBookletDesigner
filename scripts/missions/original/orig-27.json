@@ -1,0 +1,191 @@
+{
+ "id": "orig-27",
+ "code": "OM27",
+ "title": "Ghost Train",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 60,
+ "durationMax": 75,
+ "tags": [
+  "timed"
+ ],
+ "intro": "The fairground ride switched itself on last night and has not stopped screaming since. Half the district is shambling toward the noise, straight across your only way out. Somebody has to pull the plug.",
+ "objectives": [
+  "Silence the ride: take all 3 Red Objectives.",
+  "Get out through the Exit Zone with everyone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Board the ride at the Survivor Starting Zone. Behind the closed doors are the props; only the Red and Starting Spawn Zones are live at first."
+  },
+  {
+   "title": "Jump scares",
+   "description": "Each Red Objective is worth 5 AP. After the first one, the Blue Spawn Zone activates. After the second, the Green Spawn Zone joins in."
+  },
+  {
+   "title": "Lights out",
+   "description": "While the ride is running, Survivors cannot make Ranged attacks further than 1 Zone. Taking the third Red Objective shuts it off."
+  }
+ ],
+ "generator": {
+  "seed": "original-27",
+  "expansions": [
+   "base",
+   "zc"
+  ],
+  "maps": [
+   {
+    "shape": "brick6",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Blue",
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "9V",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "8V",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "6V",
+    "col": 2,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "12R",
+    "col": 0.5,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "5V",
+    "col": 1.5,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "2V",
+    "col": 2.5,
+    "row": 1,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.526,
+   "y": 0.624,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.252,
+   "y": 0.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.75,
+   "y": 0.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.747,
+   "y": 0.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.484,
+   "y": 0.63,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 3.344,
+   "y": 1.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.167,
+   "y": 0.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.667,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.667,
+   "y": 1.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.15,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.3,
+   "y": 0.422,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.667,
+   "y": 1.5,
+   "rotation": 0
+  }
+ ]
+}

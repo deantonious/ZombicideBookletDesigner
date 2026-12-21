@@ -1,0 +1,184 @@
+{
+ "id": "orig-39",
+ "code": "OM39",
+ "title": "Underground Economy",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 60,
+ "durationMax": 75,
+ "tags": [
+  "supplies",
+  "key"
+ ],
+ "intro": "The black market moved into the metro the week it all began, and the manager still wants payment. Find the goods upstairs and settle up before she loses her temper.",
+ "objectives": [
+  "Collect 4 Red Objectives as currency.",
+  "Stand on the Trapdoor to pay: a Survivor with all 4 spends 1 Action there.",
+  "Walk out through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Coin",
+   "description": "Each Red Objective gives 5 AP and can be traded like Equipment."
+  },
+  {
+   "title": "Deal done",
+   "description": "Once paid, the manager lets you open the Pimpweapon Crate. Then the Green Spawn Zone becomes active: the market is closed."
+  }
+ ],
+ "generator": {
+  "seed": "original-39",
+  "expansions": [
+   "base",
+   "pariz"
+  ],
+  "maps": [
+   {
+    "shape": "U7",
+    "include": [
+     "30V"
+    ],
+    "plan": {
+     "spawns": 2,
+     "spawnColors": [
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 1,
+     "cars": 0,
+     "doors": false,
+     "trapdoors": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "31R",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "34R",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "3V",
+    "col": 2,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "32R",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "9V",
+    "col": 2,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "29R",
+    "col": 0,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "30V",
+    "col": 2,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.15,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1.844,
+   "y": 0.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.477,
+   "y": 0.482,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.5,
+   "y": 1.165,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.85,
+   "y": 2.515,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.5,
+   "y": 2.8,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 2.827,
+   "y": 0.482,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Trapdoor",
+   "x": 0.03,
+   "y": 1.97,
+   "rotation": 0
+  }
+ ]
+}

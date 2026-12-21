@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_GENERATOR_SETTINGS } from './campaignGenerator';
-import { LAST_SEED_STORAGE_KEY, loadInitialSettings, loadLastSeed, migrateSettings, saveLastSeed, saveStoredSettings, SETTINGS_STORAGE_KEY } from './settingsStorage';
+import { LAST_SEED_STORAGE_KEY, loadInitialSettings, loadLastSeed, migrateSettings, saveLastSeed, saveStoredSettings, SETTINGS_STORAGE_KEY, SETTINGS_VERSION } from './settingsStorage';
 
 const base = { ...DEFAULT_GENERATOR_SETTINGS, seed: 'x' };
 
@@ -63,7 +63,25 @@ describe('migrateSettings', () => {
   });
 
   it("drops the 'fanmade' source", () => {
-    expect(migrateSettings({ sources: ['wm', 'fanmade', 'dd'] }, base).sources).toEqual(['wm', 'dd', 'udo']); // v1 blob: 'udo' is appended by the v7 migration
+    expect(migrateSettings({ sources: ['wm', 'fanmade', 'dd'] }, base).sources).toEqual(['wm', 'dd', 'original']); // v1 blob: 'original' is appended by the v8 migration
+  });
+
+  it('strips the removed sources, whatever the version of the blob', () => {
+    for (const settingsVersion of [1, 7]) {
+      expect(migrateSettings({ settingsVersion, sources: ['kvm', 'kvmgn', 'udo', 'classic', 'wm'] }, base).sources).toEqual(['wm', 'original']);
+    }
+    expect(migrateSettings({ settingsVersion: SETTINGS_VERSION, sources: ['wm', 'udo'] }, base).sources).toEqual(['wm']);
+  });
+
+  it('falls back to the default sources when only removed ones were ticked', () => {
+    for (const settingsVersion of [1, 7, SETTINGS_VERSION]) {
+      expect(migrateSettings({ settingsVersion, sources: ['kvm', 'udo', 'classic'] }, base).sources).toEqual(base.sources);
+    }
+  });
+
+  it("appends 'original' once: unticking it later is remembered", () => {
+    expect(migrateSettings({ settingsVersion: 7, sources: ['dd'] }, base).sources).toEqual(['dd', 'original']);
+    expect(migrateSettings({ settingsVersion: SETTINGS_VERSION, sources: ['dd'] }, base).sources).toEqual(['dd']);
   });
 
   it('defaults: 30-120 minutes, no fanmade, partial maps allowed', () => {

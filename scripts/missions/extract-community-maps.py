@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Map pictures + token-detector input for the community missions the library rebuilds from the fan-made
-transcriptions: dd-01..03 (DD1-3) and kvmgn-2a..3f (Kvm Gaming Nights 2 and 3).
+transcriptions: dd-01..03 (DD1-3).
 
-Why a separate script: `extract.py` cannot read these (DD1-3 are image-only; the KvmGN books hold several
-missions per PDF and extract.py takes one per file), so their tiles come from `raw/fanmade-NN.json` and, before
+Why a separate script: `extract.py` cannot read these (DD1-3 are image-only), so their tiles come from `raw/fanmade-NN.json` and, before
 this script, they had NO map picture, so `detect-tokens.py` never ran on them and the library had no tokens for
 them. Here each mission's map is cropped from its PDF page (same candidate search as extract.py) and written to
 `work/<id>/map.png`; `raw/<id>.json` gets the fan-made tiles (the very tiles the library uses) plus
@@ -11,7 +10,7 @@ them. Here each mission's map is cropped from its PDF page (same candidate searc
 for tiles (it reads fanmade-NN), only `boardFrames` for the token coordinates.
 
     python -I scripts/missions/extract-community-maps.py [id ...]     # PDFs: "D:/MEGAsync/Personal/Juegos/Zombicide Compilation"
-    python -I scripts/missions/detect-rotation.py kvmgn-2a ...        # optional: verify the transcribed rotations
+    python -I scripts/missions/detect-rotation.py dd-01 ...            # optional: verify the transcribed rotations
     python -I scripts/missions/detect-tokens.py --no-report dd-01 ... # then npm run missions:build
 
 Do NOT run `extract.py` on DD1-3: it would overwrite raw/dd-01..03.json with an empty-tile record.
@@ -35,15 +34,6 @@ MISSIONS = {
     "dd-01": ("DD1_-_All_Your_Base.pdf", 0, "fanmade-29"),
     "dd-02": ("DD2_-_Survive_the_Night.pdf", 0, "fanmade-30"),
     "dd-03": ("DD3_-_Military_Research.pdf", 0, "fanmade-31"),
-    "kvmgn-2a": ("KvmGN#2 - On the road.pdf", 1, "fanmade-20"),
-    "kvmgn-2b": ("KvmGN#2 - On the road.pdf", 2, "fanmade-21"),
-    "kvmgn-2c": ("KvmGN#2 - On the road.pdf", 3, "fanmade-22"),
-    "kvmgn-3a": ("KvmGN#3 - Switch City_EN.pdf", 1, "fanmade-23"),
-    "kvmgn-3b": ("KvmGN#3 - Switch City_EN.pdf", 2, "fanmade-24"),
-    "kvmgn-3c": ("KvmGN#3 - Switch City_EN.pdf", 3, "fanmade-25"),
-    "kvmgn-3d": ("KvmGN#3 - Switch City_EN.pdf", 4, "fanmade-26"),
-    "kvmgn-3e": ("KvmGN#3 - Switch City_EN.pdf", 5, "fanmade-27"),
-    "kvmgn-3f": ("KvmGN#3 - Switch City_EN.pdf", 6, "fanmade-28"),
 }
 
 

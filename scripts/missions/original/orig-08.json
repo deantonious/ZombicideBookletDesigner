@@ -1,0 +1,228 @@
+{
+ "id": "orig-08",
+ "code": "OM08",
+ "title": "Frequency Two: Tower",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 60,
+ "durationMax": 75,
+ "tags": [
+  "hold"
+ ],
+ "arc": {
+  "id": "lighthouse-signal",
+  "part": 2
+ },
+ "intro": "The fuses fit. All that is left is to power the tower and keep it powered long enough for the message to get out, which the locals will not appreciate.",
+ "objectives": [
+  "Throw the 3 breakers: take all 3 Red Objectives.",
+  "Send the message: take the Green Objective afterwards.",
+  "Withdraw through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Everyone starts at the Survivor Starting Zone. Leave the Green Objective alone until all three breakers are thrown. The stairwell doors are closed."
+  },
+  {
+   "title": "Hum",
+   "description": "Breakers are worth 5 AP apiece. Throwing the second wakes the Green Spawn Zone for good."
+  },
+  {
+   "title": "Transmission",
+   "description": "Sending takes 3 Actions, which may be split between Survivors over several turns, but only while no Zombie shares their Zone."
+  }
+ ],
+ "generator": {
+  "seed": "original-8",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7V",
+    "col": 0,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "4V",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "9V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "1V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "6R",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "2R",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "3V",
+    "col": 2,
+    "row": 2,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.71,
+   "y": 2.741,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.87,
+   "y": 0.401,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.5,
+   "y": 0.229,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.52,
+   "y": 2.314,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.614,
+   "y": 0.13,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.5,
+   "y": 0.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 1,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.85,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 0.85,
+   "y": 0.157,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.477,
+   "y": 2.482,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.568,
+   "y": 2.7,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.835,
+   "y": 1.5,
+   "rotation": 0
+  }
+ ]
+}

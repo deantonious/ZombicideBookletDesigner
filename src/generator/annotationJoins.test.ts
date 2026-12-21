@@ -41,7 +41,7 @@ describe('connector join rule on the proposals (--include-proposed data)', () =>
     const bad: string[] = [];
     let count = 0;
     // Squid Game faces (library only) are indoor-to-indoor joins the street/building connector rule does not model.
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'classic' && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName) || t.tileName.startsWith('classic-')))) {
+    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'original' && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName) || t.tileName.startsWith('classic-')))) {
       const t = m.tiles;
       for (const a of tileAdjacencies(t)) {
         count++;
@@ -50,15 +50,13 @@ describe('connector join rule on the proposals (--include-proposed data)', () =>
         if (!edgesCompatibleAnnotated(A, a.aEdge, B, a.bEdge, a.offset, faces)) {
           // wm-46 (Rio open-field park, map-ready via the vision pass): printed seams are continuous, the Rio faces carry no street/room spans there
           if (m.id === 'wm-46') continue;
-          // udo-*: adapted from randomly generated sheets that do not follow the street/building join rule (see connections.test.ts)
-          if (m.source === 'udo') continue;
           bad.push(`${m.id} ${A.tileName}@${A.rotation} ${a.aEdge} / ${B.tileName}@${B.rotation}`);
         }
       }
     }
     console.log(`connector join rule: ${count - bad.length}/${count} official joins accepted; rejected:\n${bad.join('\n')}`);
-    expect(count).toBeGreaterThan(400);
+    expect(count).toBeGreaterThan(300);
     // The seeds are unreviewed, so some joins may fail until the faces are reviewed; guard against regressions.
-    expect(bad).toEqual([]); // 458/458 since the arc rule (closed round corners) and the refined seeds
+    expect(bad).toEqual([]); // every transcribed join passes since the arc rule (closed round corners) and the refined seeds
   });
 });

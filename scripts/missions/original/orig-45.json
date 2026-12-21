@@ -1,0 +1,164 @@
+{
+ "id": "orig-45",
+ "code": "OM45",
+ "title": "Lure",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "hold"
+ ],
+ "intro": "A huge Zombie blocks the only bridge to the market. It loves loud things. You are about to be very loud, somewhere else.",
+ "objectives": [
+  "Wind up 3 Red Objectives, the alarm clocks.",
+  "Slip past to the Exit Zone while the clocks ring."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Gather at the Survivor Starting Zone. Those 3 Noise tokens are speakers already blaring."
+  },
+  {
+   "title": "Alarm clocks",
+   "description": "Setting a clock costs 1 Action on a Red Objective and gives 5 AP. A set clock counts as 3 Noise tokens until the game ends."
+  },
+  {
+   "title": "Drawn away",
+   "description": "The Abomination moves toward the noisiest Zone as usual. You may not leave while it stands within 1 Zone of the Exit Zone."
+  }
+ ],
+ "generator": {
+  "seed": "original-45",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "S4",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false,
+     "noise": 3,
+     "abominations": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "5V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "6V",
+    "col": 1,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1.833,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.5,
+   "y": 1.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1.156,
+   "y": 2.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.15,
+   "y": 2.498,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.285,
+   "y": 0.728,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.28,
+   "y": 1.227,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 0.5,
+   "y": 0,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 0.05,
+   "y": 0.05,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 0.845,
+   "y": 0.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Zombie-Abomination",
+   "x": 0.833,
+   "y": 1.833,
+   "rotation": 0
+  }
+ ]
+}

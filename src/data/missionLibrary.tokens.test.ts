@@ -10,12 +10,12 @@ import type { LibraryMission } from './missionLibrary/types';
 /** Map-ready missions whose picture prints no Survivor start panel. */
 const NO_START_PRINTED = new Set(['wm-04']);
 /** Map-ready missions whose picture prints no spawn panel (spawns are tile / rule driven). */
-const NO_SPAWN_PRINTED = new Set(['kvm-11', 'kvm-19']);
+const NO_SPAWN_PRINTED = new Set<string>();
 /** `${missionId}:${Colour}` objectives named in the objective text but not printed as a coloured token. */
 const OBJECTIVE_NOT_PRINTED = new Set([
   'wm-02:Red', 'wm-04:Green', 'wm-04:Blue', 'wm-05:Green', 'wm-06:Red', 'wm-10:Green', 'wm-17:Green', 'wm-18:Red', 'wm-19:Blue',
   'wm-20:Blue', 'wm-21:Green', 'wm-29:Red', 'wm-30:Red', 'wm-31:Red', 'wm-33:Green', 'wm-37:Blue', 'wm-38:Red', 'wm-38:Green',
-  'wm-40:Green', 'wm-40:Blue', 'wm-46:Blue', 'kvm-02:Green', 'kvm-02:Blue', 'kvm-11:Green', 'kvm-11:Blue', 'kvm-18:Green', 'kvmgn-3f:Blue',
+  'wm-40:Green', 'wm-40:Blue', 'wm-46:Blue',
 ]);
 
 function allTokens(m: LibraryMission) {
@@ -23,12 +23,11 @@ function allTokens(m: LibraryMission) {
 }
 
 describe('library tokens', () => {
-  // Classic tokens are covered by classicMissions.test.ts
-  const ready = MISSION_LIBRARY.filter((m) => m.mapReady && m.source !== 'classic');
+  const ready = MISSION_LIBRARY.filter((m) => m.mapReady);
 
   it('has the expected map-ready missions', () => {
-    // 2E base + community; only kvm-09 (Into the Shadows F tiles) is text-only (dd-04 became map-ready with the Toxic City Mall tiles) (wm-50 became map-ready with the Squid Game tiles)
-    expect(MISSION_LIBRARY.filter((m) => !m.mapReady && m.source !== 'classic').map((m) => m.id).sort()).toEqual(['kvm-09']);
+    // no mission is text-only (dd-04 became map-ready with the Toxic City Mall tiles, wm-50 with the Squid Game tiles)
+    expect(MISSION_LIBRARY.filter((m) => !m.mapReady).map((m) => m.id)).toEqual([]);
   });
 
   it('every map-ready mission has a Survivor start zone', () => {
@@ -84,8 +83,8 @@ describe('library tokens', () => {
     expect(count('SquidGame-YoungHee')).toBe(1);
   });
 
-  it('kvm-07 and wm-09 carry their printed tokens', () => {
-    for (const id of ['kvm-07', 'wm-09']) {
+  it('wm-09 carries its printed tokens', () => {
+    for (const id of ['wm-09']) {
       const m = MISSION_LIBRARY.find((x) => x.id === id)!;
       expect(m.mapReady).toBe(true);
       const names = allTokens(m).map((t) => t.tokenName);

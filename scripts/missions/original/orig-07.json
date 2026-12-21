@@ -1,0 +1,155 @@
+{
+ "id": "orig-07",
+ "code": "OM07",
+ "title": "Frequency One: Static",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "collect"
+ ],
+ "arc": {
+  "id": "lighthouse-signal",
+  "part": 1
+ },
+ "intro": "A looped voice on the emergency band repeats three words: lighthouse, bring, fuse. The nearest thing to a lighthouse around here is the old water tower, and you are fresh out of fuses.",
+ "objectives": [
+  "Salvage both Red Objectives, the fuses.",
+  "Take the Blue Objective, the transmitter log.",
+  "Move every Survivor out by the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone. Keep a note of how many Survivors escape: the next part of the story starts with them."
+  },
+  {
+   "title": "Old wiring",
+   "description": "Each Objective gives 5 AP. When a Red Objective is taken, roll a die: on a 1 it is blown and counts only if a Survivor spends 1 more Action to mend it."
+  }
+ ],
+ "generator": {
+  "seed": "original-7",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "2x3",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 2
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "6R",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "8R",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "3R",
+    "col": 0,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "2V",
+    "col": 0,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "7R",
+    "col": 1,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.5,
+   "y": 0.165,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 0.525,
+   "y": 2.825,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.167,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.495,
+   "y": 2.833,
+   "rotation": 0
+  }
+ ]
+}

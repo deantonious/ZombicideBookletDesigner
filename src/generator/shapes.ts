@@ -52,10 +52,11 @@ type P = [number, number]; // half-cell units
 /**
  * Non-rectangular boards found in the map-ready official library (each
  * separate board of a multi-board mission on its own). Verified against the
- * library by `shapes.test.ts`.
+ * library by `shapes.test.ts`. The `plus` entry is the exception: its mission
+ * is no longer in the library, the shape stays so seeded maps do not change.
  */
 export const OFFICIAL_SHAPES: { source: string; cells: P[] }[] = [
-  { source: 'kvm-12', cells: [[2, 0], [0, 2], [2, 2], [4, 2], [2, 4]] }, // plus / cross
+  { source: 'plus', cells: [[2, 0], [0, 2], [2, 2], [4, 2], [2, 4]] }, // plus / cross
   { source: 'wm-30', cells: [[2, 0], [0, 2], [2, 2]] }, // L-tromino
   { source: 'wm-30', cells: [[0, 0], [2, 0], [2, 2]] }, // L-tromino (other orientation)
   { source: 'wm-48', cells: [[0, 0], [1, 2], [2, 4]] }, // half-offset diagonal

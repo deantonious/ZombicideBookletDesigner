@@ -1,0 +1,176 @@
+{
+ "id": "orig-36",
+ "code": "OM36",
+ "title": "Night Watch",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "hold"
+ ],
+ "intro": "Somebody has to hold the watchtower room until the relief arrives. The doors were left open by the previous shift, which says a lot about the previous shift.",
+ "objectives": [
+  "Light the lamp: take the Green Objective.",
+  "Survive 6 Game Rounds after that.",
+  "Hand over: somebody must make it to the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Take up posts at the Survivor Starting Zone. Shutting one of the open doors costs 1 Action."
+  },
+  {
+   "title": "Lamp",
+   "description": "Taking the Green Objective gives 5 AP and starts the count. Track the Game Rounds with a die."
+  },
+  {
+   "title": "Shift change",
+   "description": "The Exit Zone only counts once the sixth Game Round after the lamp is lit has ended."
+  }
+ ],
+ "generator": {
+  "seed": "original-36",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "openDoors": 3
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "3R",
+    "col": 0,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "9V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "6V",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "2V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "1R",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.771,
+   "y": 0.433,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.5,
+   "y": 1.401,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.421,
+   "y": 0.574,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 2.386,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 1.5,
+   "y": 1.396,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 2.396,
+   "y": 1.16,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.175,
+   "y": 1.825,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 0.292,
+   "y": 0.497,
+   "rotation": 0
+  }
+ ]
+}

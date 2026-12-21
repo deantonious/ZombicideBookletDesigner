@@ -80,7 +80,7 @@ export const DEFAULT_GENERATOR_SETTINGS: GeneratorSettings = {
   difficultyCurve: 'ramp',
   mode: 'mixed',
   mixedProceduralRatio: 0.5,
-  sources: ['wm', 'kvm', 'kvmgn', 'dd', 'udo'],
+  sources: ['wm', 'dd', 'original'],
   includeTags: [],
   excludeTags: [],
   keepArcs: true,
@@ -214,7 +214,7 @@ export function shapeKindOf(share: number): 'rectangular' | 'irregular' | 'any' 
   return v <= 0 ? 'rectangular' : v >= 1 ? 'irregular' : 'any';
 }
 
-/** Families derived from official boards (kvm-12 plus, wm-30 L, wm-48 diagonal) are drawn a bit more often. */
+/** Families derived from official boards (a plus, wm-30 L, wm-48 diagonal) are drawn a bit more often. */
 const FAMILY_WEIGHT: Record<ShapeFamily, number> = {
   rectangle: 1,
   L: 1.5,

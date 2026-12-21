@@ -28,7 +28,7 @@ describe('MISSION_LIBRARY', () => {
   });
 
   it('only uses known tiles with valid rotations on map-ready missions', () => {
-    // 2E faces plus the generated Classic ids (source 'classic', see classicMissions.test.ts)
+    // 2E faces plus the generated Classic ids (dd-04 uses Toxic City Mall tiles)
     const names = new Set([...TILE_NAMES, ...GENERATED_TILES.map((t) => t.id)]);
     for (const m of MISSION_LIBRARY) {
       for (const t of m.tiles) {
@@ -43,7 +43,7 @@ describe('MISSION_LIBRARY', () => {
   });
 
   it('keeps materials consistent with the tiles (tileExpansion)', () => {
-    for (const m of MISSION_LIBRARY.filter((x) => x.source !== 'classic')) {
+    for (const m of MISSION_LIBRARY) {
       expect(m.materials.length, m.id).toBeGreaterThan(0);
       for (const t of m.tiles) expect(m.materials, `${m.id} ${t.tileName}`).toContain(tileExpansion(t.tileName));
     }

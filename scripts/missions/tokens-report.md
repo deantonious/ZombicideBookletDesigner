@@ -3,27 +3,11 @@
 Detected counts per mission vs approximate legend counts parsed from the page text (`Nx caption`).
 Legend counts are heuristic (some pages have no legend); `legend` lists only categories with a count.
 
-Totals: Car-PimpMobile 10, Car-PoliceCar 14, Door-Closed-Blue 17, Door-Closed-Green 20, Door-Closed-Red 116, Door-Open-Blue 1, Door-Open-Red 38, Door-Open_Green 1, Exit 44, Objective-Blue 6, Objective-Green 9, Objective-Red 76, Pimweapon Crate 47, Spawn-Blue 25, Spawn-Green 23, Spawn-Red 113, Spawn-StartingSpawn 64, Survivor Starting Zone 72, Trapdoor 1, unknown-Abomination 16
+Totals: Car-PimpMobile 8, Car-PoliceCar 6, Door-Closed-Blue 15, Door-Closed-Green 18, Door-Closed-Red 117, Door-Open-Blue 1, Door-Open-Red 9, Door-Open_Green 1, Exit 31, Objective-Blue 6, Objective-Green 9, Objective-Red 57, Pimweapon Crate 45, Spawn-Blue 22, Spawn-Green 23, Spawn-Red 81, Spawn-StartingSpawn 50, Survivor Starting Zone 56, Trapdoor 1, unknown-Abomination 16
 
-- **kvm-01**: Car-PoliceCar x1, Exit x1, Spawn-Blue x1, Spawn-Red x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-02**: Car-PimpMobile x1, Exit x1, Objective-Red x6, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-03**: Car-PimpMobile x1, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-04**: Door-Closed-Blue x1, Door-Closed-Green x1, Exit x1, Pimweapon Crate x1, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-05**: Car-PoliceCar x1, Exit x1, Spawn-Red x3, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-06**: Door-Open-Red x7, Spawn-Red x4, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-07**: Car-PoliceCar x1, Door-Closed-Red x2, Door-Open-Red x4, Exit x1, Spawn-Red x3, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-08**: Objective-Red x9, Spawn-Blue x1, Spawn-Green x1, Spawn-Red x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-09**: Door-Closed-Red x2, Exit x1, Objective-Red x4, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-10**: Door-Closed-Blue x1, Door-Closed-Green x1, Exit x1, Spawn-Red x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-11**: Survivor Starting Zone x1 | legend: -
-- **kvm-12**: Door-Open-Red x2, Exit x3, Spawn-Red x3, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-13**: Door-Open-Red x7, Exit x1, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-14**: Car-PoliceCar x1, Door-Closed-Blue x1, Door-Closed-Green x1, Door-Closed-Red x3, Exit x1, Spawn-Red x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-15**: Car-PoliceCar x1, Spawn-Blue x1, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-16**: Car-PoliceCar x2, Exit x2, Spawn-Red x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-17**: Spawn-Red x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-18**: Car-PoliceCar x1, Pimweapon Crate x1, Spawn-Red x3, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
-- **kvm-19**: Door-Open-Red x9, Survivor Starting Zone x1 | legend: -
+- **dd-01**: Door-Closed-Red x8, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
+- **dd-02**: Door-Closed-Blue x1, Door-Closed-Green x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
+- **dd-03**: Exit x1, Spawn-Green x1, Spawn-StartingSpawn x1, Survivor Starting Zone x1 | legend: -
 - **wm-01**: Exit x1, Spawn-Red x2, Spawn-StartingSpawn x1 | legend: Pimweapon Crate 4, Objective 4 MISSING(Pimweapon Crate: legend 4) MISSING(Objective: legend 4)
 - **wm-02**: Spawn-Green x1, Spawn-Red x2, Spawn-StartingSpawn x1, Survivor Starting Zone x1, unknown-Abomination x1 | legend: Pimweapon Crate 6, Objective 6 MISSING(Pimweapon Crate: legend 6) MISSING(Objective: legend 6)
 - **wm-03**: Door-Closed-Red x2, Door-Open-Red x2, Exit x1, Spawn-Red x2, Spawn-StartingSpawn x1 | legend: Pimweapon Crate 4, Objective 4 MISSING(Pimweapon Crate: legend 4) MISSING(Objective: legend 4)

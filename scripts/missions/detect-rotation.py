@@ -3,7 +3,7 @@
 
 Usage:  python -I scripts/missions/detect-rotation.py [--debug] [mission-id ...]
 
-For every scripts/missions/raw/{wm,kvm,dd}-*.json that has tiles and a rendered
+For every scripts/missions/raw/{wm,dd}-*.json that has tiles and a rendered
 work/<id>/map.png (written by extract.py) the board image is split into grid cells and each
 cell is compared (grayscale + edge-map normalised cross-correlation) with
 public/images/tiles/<tileName>.png rotated 0/90/180/270 degrees CLOCKWISE (the app's
@@ -366,7 +366,7 @@ def main():
     files = sorted(glob.glob(os.path.join(RAW, "*.json")))
     for f in files:
         base = os.path.basename(f)[:-5]
-        if not base.split("-")[0] in ("wm", "kvm", "kvmgn", "dd"):
+        if not base.split("-")[0] in ("wm", "dd"):
             continue  # hand-made / other sources are not ours
         if args and base not in args:
             continue

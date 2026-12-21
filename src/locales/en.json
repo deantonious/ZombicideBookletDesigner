@@ -312,20 +312,15 @@
     "support": "This tool is free. If it helped you, you can support its development on Ko-fi.",
     "credits": {
       "title": "Credits",
-      "intro": "Every mission in the Mission Library and the Campaign Generator was designed by someone else. Thank you to all of them.",
+      "intro": "Thank you to everyone whose work is behind the missions of the Mission Library and the Campaign Generator.",
+      "thanks": "Thanks also to KristovM, to Udo’s 3D World and to the Classic fan mission designers (boardgamecompendium.com), whose missions were part of earlier versions of this library.",
       "designers": "Designers:",
       "wm": "Official weekly missions",
       "wmNote": "Published by CMON / Guillotine Games (Zombicide 2nd edition). Missions without a named designer below are credited to the publisher.",
-      "kvm": "KristovM fan missions",
-      "kvmNote": "Fan missions by KristovM, shared with the community.",
-      "kvmgn": "KristovM Gaming Nights",
-      "kvmgnNote": "Gaming-night mission arcs by KristovM. Switch City is his adaptation of the free 2012 campaign by Edge Entertainment / Guillotine Games.",
       "dd": "Doug Dinneen's DD missions",
       "ddNote": "Fan missions by Doug Dinneen (@dumbdiety).",
-      "udo": "Udo's Hall of Fame (adapted)",
-      "udoNote": "Maps and ideas from Udo's 3D World Zombicide Mission Generator Hall of Fame; the mission text was rewritten for this tool.",
-      "classic": "Classic fan missions (1st edition)",
-      "classicNote": "Zombicide 1st edition missions collected on Board Game Compendium. Original rights belong to their designers (and to Guillotine Games / Edge Entertainment for their published missions)."
+      "original": "Original missions",
+      "originalNote": "Original missions - written for this app, on maps from its generator, inspired by community missions."
     },
     "cardCredits": {
       "title": "Card Studio Templates",
@@ -878,11 +873,8 @@
     },
     "source": {
       "wm": "Official weekly missions",
-      "kvm": "KristovM fan missions",
-      "kvmgn": "KristovM Gaming Nights",
       "dd": "Doug Dinneen's DD missions",
-      "udo": "Udo's Hall of Fame (adapted)",
-      "classic": "Classic fan missions (1st edition)"
+      "original": "Original missions"
     },
     "map": {
       "title": "Random map options",
@@ -1003,7 +995,7 @@
         "overview": {
           "title": "The big picture",
           "intro": "The generator builds a whole campaign from the collection you own, ready to edit and print.",
-          "b1": "Curated missions come from the bundled mission library: published and fan-made missions with their original text, maps and tiles.",
+          "b1": "Curated missions come from the bundled mission library: the official weekly missions, Doug Dinneen’s fan missions and original missions written for this app.",
           "b2": "Random missions are brand new: a map assembled from your tiles, plus objectives, special rules and a title that match it.",
           "b3": "Mission style sets the mix: Curated library, Random maps or Mixed. In Mixed, the Random maps share slider says how many missions are random; which ones is left to chance."
         },

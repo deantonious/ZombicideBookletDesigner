@@ -1,0 +1,209 @@
+{
+ "id": "orig-31",
+ "code": "OM31",
+ "title": "Catacomb Choir",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 60,
+ "durationMax": 90,
+ "tags": [
+  "collect"
+ ],
+ "intro": "Something below the church is singing in a flat, wet baritone. The choirmaster kept the reliquary key somewhere downstairs, and you lost the argument about who goes down.",
+ "objectives": [
+  "Search the 3 Exploration tokens for the reliquary key.",
+  "Bring up the 3 relics, shown as Red Objectives.",
+  "Leave by the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone. Keep a die handy for the Exploration tokens."
+  },
+  {
+   "title": "The key",
+   "description": "Turning an Exploration token costs 1 Action. Roll a die: the first one holds the key on a 5 or 6, the second on a 3 or more, and the third always does."
+  },
+  {
+   "title": "Sealed relics",
+   "description": "A Red Objective cannot be taken without the key being found. Each gives 5 AP."
+  },
+  {
+   "title": "Trapdoor",
+   "description": "When a Zombie card shows a Rush, also spawn 1 Walker on the Trapdoor."
+  }
+ ],
+ "generator": {
+  "seed": "original-31",
+  "expansions": [
+   "base",
+   "pariz"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "include": [
+     "33V"
+    ],
+    "plan": {
+     "spawns": 3,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false,
+     "trapdoors": 1,
+     "explorations": 3
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "30V",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "8V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "4R",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "6V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "33V",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "1R",
+    "col": 0,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "2V",
+    "col": 1,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "5V",
+    "col": 2,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.156,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.847,
+   "y": 2.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.285,
+   "y": 0.728,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.6,
+   "y": 2.52,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.833,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Trapdoor",
+   "x": 1.05,
+   "y": 1.95,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exploration",
+   "x": 1.422,
+   "y": 1.7,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exploration",
+   "x": 0.498,
+   "y": 1.158,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exploration",
+   "x": 0.54,
+   "y": 0.16,
+   "rotation": 0
+  }
+ ]
+}

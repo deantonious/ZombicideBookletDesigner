@@ -88,9 +88,6 @@
     },
     "addTags": []
   },
-  "kvm-06": {
-    "title": "When there are no more, there are still some..."
-  },
   "wm-39": {
     "author": "Henrique Garrigós, Rodrigo Sonnesso and Toi Von Glehn",
     "textFixes": [
@@ -163,38 +160,6 @@
       "2R": { "confidence": 0.7, "why": "tile-correlate.py: 2R r90 0.62 vs 2V 0.39" },
       "6R": { "confidence": 0.8, "why": "tile-correlate.py: 6R r90 0.62 vs 0.05; sits half a cell lower than its neighbours (y 0.5) as drawn" }
     }
-  },
-  "kvm-17": {
-    "skipFanmade": true,
-    "addTags": [
-      "multi-board"
-    ],
-    "raw": {
-      "extraBoards": [
-        {
-          "tiles": [
-            { "tileName": "1V", "gridX": 0, "gridY": 0, "rotation": 180, "confidence": 0.9 },
-            { "tileName": "7V", "gridX": 1, "gridY": 0, "rotation": 90, "confidence": 0.9 }
-          ],
-          "mapFile": "map2.png",
-          "mapGrid": { "cols": 2, "rows": 1 },
-          "rotationDetection": { "orientation": "none", "meanScore": 0, "inset": 0 }
-        },
-        {
-          "tiles": [
-            { "tileName": "9R", "gridX": 0, "gridY": 0, "rotation": 90, "confidence": 0.9 }
-          ],
-          "mapFile": "map3.png",
-          "mapGrid": { "cols": 1, "rows": 1 },
-          "rotationDetection": { "orientation": "none", "meanScore": 0, "inset": 0 }
-        }
-      ]
-    },
-    "extraMapsMeta": [{ "label": "Second floor" }, { "label": "Third floor" }],
-    "why": "three-floor mission (Ghostbusters stairs link the floors): floor 1 = the detected 2x2 map, floors 2 (1V 7V) and 3 (9R) are separate printed maps, now cropped by extract-kvm17-floors.py and built as extra boards instead of the fan-made layout with gap rows (skipFanmade). Rotations of floors 2-3 verified by tile-correlate.py (see tokens-vision/kvm-17.json)"
-  },
-  "kvm-07": {
-    "why": "was mapReady:false (irregular pyramid layout). Re-verified by overlay (token-grid.py): every one of the 9 tiles lies on whole-cell positions and its borders line up with the printed streets/rooms of the map picture, so the detected layout is right and the mission is map-ready (not a human review - an AI check, see tokens-vision/kvm-07.json)"
   },
   "wm-14": {
     "removeTags": [
@@ -351,10 +316,5 @@
       "2R": 0.9,
       "35V": 0.9
     }
-  },
-  "classic-a35": { "title": "When Santa Came To Town", "why": "the PDF title block is split around the code (WHEN / CAME TO TOWN)" },
-  "classic-a49": { "title": "The Taxi Driver (A Taxi Saga - Part 1)" },
-  "classic-a50": { "title": "A Little Help From My Friends (A Taxi Saga - Part 2)" },
-  "classic-a51": { "title": "Not Just A Scratch (A Taxi Saga - Part 3)" },
-  "classic-e11": { "author": "Jean-Philippe Guillemain & Jean Le Bail", "why": "sheet credit line is truncated in the raw extraction (\"Jean Le\"); full name from the mission meta" }
+  }
 }

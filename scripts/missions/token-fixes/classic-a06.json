@@ -1,6 +1,0 @@
-{
-  "add": [
-    { "tokenName": "classic-base-Car-Pimpmobile", "x": 247, "y": 119, "rotation": 192 }
-  ],
-  "note": "Second Pimpmobile (horizontal in the street above tile 4B) was missed by the detector."
-}

@@ -1,0 +1,157 @@
+{
+ "id": "orig-32",
+ "code": "OM32",
+ "title": "Meals on Two Wheels",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "supplies"
+ ],
+ "intro": "Your delivery bike has a basket, a bell and four regulars who cannot leave their flats. The soup is hot and nobody has tipped in weeks.",
+ "objectives": [
+  "Deliver to all 4 doorsteps: take every Red Objective.",
+  "Return to the Survivor Starting Zone with all Survivors."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "The round begins at the Survivor Starting Zone. A chained dog is the Noise token and it never moves."
+  },
+  {
+   "title": "Hot soup",
+   "description": "Delivering costs 1 Action in the Red Objective Zone and gives 5 AP. Turn the Objective over instead of removing it."
+  },
+  {
+   "title": "Bell",
+   "description": "Once per turn, a Survivor may ring: place a Noise token in any Zone within 2 Zones, without spending an Action."
+  }
+ ],
+ "generator": {
+  "seed": "original-32",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "2x3",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": false,
+     "crates": 0,
+     "cars": 0,
+     "doors": false,
+     "noise": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7V",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "9V",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "1R",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "6V",
+    "col": 0,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "4V",
+    "col": 1,
+    "row": 2,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.155,
+   "y": 2.475,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.5,
+   "y": 1.485,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.545,
+   "y": 0.488,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.505,
+   "y": 1.158,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.578,
+   "y": 2.3,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 1.85,
+   "y": 1,
+   "rotation": 0
+  }
+ ]
+}

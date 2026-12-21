@@ -1,0 +1,157 @@
+{
+ "id": "orig-42",
+ "code": "OM42",
+ "title": "Roadside Repairs",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "cars"
+ ],
+ "intro": "The patrol car is out of everything except sirens. Three repairs stand between your group and the highway, and the mechanic in your crew is mostly confidence.",
+ "objectives": [
+  "Source 3 Red Objectives, the replacement parts.",
+  "Take the Police Car and the whole crew past the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Your crew pulls up at the Survivor Starting Zone, where the dead Police Car stays put until fixed."
+  },
+  {
+   "title": "Spanners",
+   "description": "Each part gives 5 AP. A Survivor in the car Zone may fit a part for 1 Action. With all 3 fitted, it drives under the normal car rules."
+  },
+  {
+   "title": "Siren",
+   "description": "The first time the car moves, place a Noise token in the Zone it leaves."
+  }
+ ],
+ "generator": {
+  "seed": "original-42",
+  "expansions": [
+   "base",
+   "zc"
+  ],
+  "maps": [
+   {
+    "shape": "2x3",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 1,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "4R",
+    "col": 0,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "3R",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "6V",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "5V",
+    "col": 0,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "12R",
+    "col": 1,
+    "row": 2,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.156,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.785,
+   "y": 1.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.833,
+   "y": 2.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.842,
+   "y": 0.498,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.5,
+   "y": 2.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 0.008,
+   "y": 0.847,
+   "rotation": 0
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import { MISSION_COUNTS, MISSION_DESIGNERS } from '../../data/missionCredits.gen
 
 interface CreditSource {
   /** `license.credits.<id>` (name) and `license.credits.<id>Note` (who/what) i18n keys. */
-  id: 'wm' | 'kvm' | 'kvmgn' | 'dd' | 'udo' | 'classic';
+  id: 'wm' | 'dd' | 'original';
   url?: string;
   /** Show the designers derived from the library's `author` fields. */
   designers: boolean;
@@ -13,11 +13,8 @@ interface CreditSource {
 // missionCredits.generated.ts (scripts/missions/build-credits.mjs).
 const CREDIT_SOURCES: CreditSource[] = [
   { id: 'wm', designers: true },
-  { id: 'kvm', designers: true },
-  { id: 'kvmgn', designers: true },
   { id: 'dd', designers: true },
-  { id: 'udo', designers: false, url: 'https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/' },
-  { id: 'classic', designers: true, url: 'https://boardgamecompendium.com/' },
+  { id: 'original', designers: false },
 ];
 
 export function LicenseModal({ onClose }: { onClose: () => void }) {
@@ -44,6 +41,7 @@ export function LicenseModal({ onClose }: { onClose: () => void }) {
 
           <h3 className="credits-heading">{t('license.credits.title')}</h3>
           <p>{t('license.credits.intro')}</p>
+          <p>{t('license.credits.thanks')}</p>
           <div className="credits-list" tabIndex={0} aria-label={t('license.credits.title')}>
             {CREDIT_SOURCES.map((s) => {
               const designers = s.designers ? (MISSION_DESIGNERS[s.id] ?? []) : [];

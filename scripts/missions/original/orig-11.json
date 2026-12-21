@@ -1,0 +1,199 @@
+{
+ "id": "orig-11",
+ "code": "OM11",
+ "title": "Borrowed Uniforms",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "key"
+ ],
+ "intro": "The government annex still honours a badge, at least where the card readers have power. Three officials left theirs behind, along with whatever they were guarding.",
+ "objectives": [
+  "Find the badge: take the Green Objective.",
+  "Clear the archive: take all 3 Red Objectives.",
+  "Walk out through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone. Use the Washington Z.C. tiles as shown."
+  },
+  {
+   "title": "Restricted",
+   "description": "Only the Green Objective unlocks the Green door. A Survivor without it may not open that door by any means."
+  },
+  {
+   "title": "Paperwork",
+   "description": "Every Objective gives 5 AP. A Red Objective is a heavy binder: its holder loses 1 Action on the turn they pick it up."
+  }
+ ],
+ "generator": {
+  "seed": "original-11",
+  "expansions": [
+   "base",
+   "zc"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "doorColors": [
+      "Green"
+     ]
+    },
+    "lock": {
+     "door": "Green",
+     "objective": "Green"
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "10R",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "8V",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "6R",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "5V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "1R",
+    "col": 2,
+    "row": 1,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Green",
+   "x": 2.599,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.52,
+   "y": 1.786,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.359,
+   "y": 0.49,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.29,
+   "y": 1.259,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.259,
+   "y": 1.525,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.522,
+   "y": 1.845,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.842,
+   "y": 1.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.833,
+   "y": 1.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.5,
+   "y": 0.165,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 0.167,
+   "y": 0.833,
+   "rotation": 0
+  }
+ ]
+}

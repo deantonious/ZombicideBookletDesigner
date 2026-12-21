@@ -149,7 +149,7 @@ describe('generateMap on shapes', () => {
 
 describe('validateLayout', () => {
   it('accepts nearly all official maps (the 23R alley and one enclosed street are the exceptions)', () => {
-    const ready = MISSION_LIBRARY.filter((m) => m.mapReady && m.source !== 'classic' && !m.tiles.some((t) => t.tileName.startsWith('classic-')));
+    const ready = MISSION_LIBRARY.filter((m) => m.mapReady && !m.tiles.some((t) => t.tileName.startsWith('classic-')));
     const failing = ready.filter((m) => validateLayout(m.tiles, 0) !== null);
     expect(failing.length).toBeLessThanOrEqual(3);
   });

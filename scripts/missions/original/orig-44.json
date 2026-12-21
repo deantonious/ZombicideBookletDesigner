@@ -1,0 +1,207 @@
+{
+ "id": "orig-44",
+ "code": "OM44",
+ "title": "Heavy Lifting",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 60,
+ "durationMax": 90,
+ "tags": [
+  "collect"
+ ],
+ "intro": "The library needs its printing press moved before the roof gives way. It comes apart into four very heavy pieces and one very grumpy librarian.",
+ "objectives": [
+  "Take the Green Objective, the librarian's instructions.",
+  "Disassemble the press: take 4 Red Objectives.",
+  "Carry everything to the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Dead weight",
+   "description": "A press part costs 1 extra Action to move while carried, and gives 5 AP on pickup. Two Survivors in one Zone may carry one part together with no penalty."
+  },
+  {
+   "title": "Read first",
+   "description": "No part may be taken before the Green Objective is held."
+  },
+  {
+   "title": "Spares",
+   "description": "Each Pimpweapon Crate contains one Pimpweapon."
+  }
+ ],
+ "generator": {
+  "seed": "original-44",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 2,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "2R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "1V",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "5R",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "4V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "3V",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "8R",
+    "col": 0,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "6R",
+    "col": 1,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "9V",
+    "col": 2,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.167,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.15,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 1.843,
+   "y": 0.85,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.835,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.505,
+   "y": 2.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.475,
+   "y": 1.172,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.445,
+   "y": 0.478,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.545,
+   "y": 1.488,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.155,
+   "y": 0.5,
+   "rotation": 0
+  }
+ ]
+}

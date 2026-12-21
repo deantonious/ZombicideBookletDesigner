@@ -1,0 +1,169 @@
+{
+ "id": "orig-35",
+ "code": "OM35",
+ "title": "Ringmaster",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 60,
+ "durationMax": 75,
+ "tags": [
+  "collect"
+ ],
+ "intro": "The circus stalled in town and the ringmaster has gone missing with the keys to the animal wagons. Find the wagons before whatever is rattling inside finds a way out.",
+ "objectives": [
+  "Secure 4 Red Objectives, the wagons.",
+  "Retrieve the ringmaster's whip: take the Green Objective.",
+  "Leave through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Padlocks",
+   "description": "A Red Objective costs 2 Actions to secure instead of 1 and gives 5 AP."
+  },
+  {
+   "title": "Showtime",
+   "description": "The Green Objective can be taken at any time. Cracking it wakes the Blue Spawn Zone, whose Runners arrive with 1 extra Action."
+  },
+  {
+   "title": "Big top",
+   "description": "Survivors may trade with a companion 1 Zone away at no Action cost."
+  }
+ ],
+ "generator": {
+  "seed": "original-35",
+  "expansions": [
+   "base",
+   "zc"
+  ],
+  "maps": [
+   {
+    "shape": "T5",
+    "plan": {
+     "spawns": 2,
+     "spawnColors": [
+      "Blue"
+     ],
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "8R",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "1V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "2V",
+    "col": 1,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "5V",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "13R",
+    "col": 2,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.156,
+   "y": 1.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.155,
+   "y": 1.475,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 2.55,
+   "y": 2.17,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.167,
+   "y": 1.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.173,
+   "y": 1.823,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.833,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.825,
+   "y": 1.475,
+   "rotation": 0
+  }
+ ]
+}

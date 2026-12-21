@@ -154,14 +154,14 @@ describe('official joins vs the building rule (report)', () => {
   const faces = buildAnnotations(proposals, {}, { includeProposed: true }).faces;
   const isIn = (k: string) => k === 'room' || k === 'corridor';
 
-  it('measures how many of the 512 official joins clash building-vs-outside (annotated spans and 3x3 cells)', () => {
+  it('measures how many of the 310 official joins clash building-vs-outside (annotated spans and 3x3 cells)', () => {
     const N = 200;
     let joins = 0;
     let none = 0;
     let slop = 0;
     const big: string[] = [];
     const fb: string[] = [];
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'udo' && x.source !== 'classic' && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName) || t.tileName.startsWith('classic-')))) {
+    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'original' && !x.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName) || t.tileName.startsWith('classic-')))) {
      for (const tiles of [m.tiles, ...(m.extraMaps ?? []).map((e) => e.tiles)]) {
       for (const a of tileAdjacencies(tiles)) {
         joins++;
@@ -198,8 +198,8 @@ describe('official joins vs the building rule (report)', () => {
       `building rule on ${joins} official joins (annotated spans): ${none} clash-free, ${slop} with <= ${BUILDING_CLASH_TOL * 100}% slop, ${big.length} real: ${big.join('; ')}\n` +
         `3x3 cells: ${fb.length} joins have a room cell facing a non-room cell (all pass through the strip / thin-strip allowances): ${fb.join('; ')}`,
     );
-    expect(joins).toBe(512);
-    expect(none + slop + big.length).toBe(512);
+    expect(joins).toBe(310);
+    expect(none + slop + big.length).toBe(310);
     // The only real one is wm-38 26R/22R (checked against the printed map: the bed room of 26R touches the neighbour's street strip).
     // Plus three in wm-46 (Rio park board, map-ready since the vision pass): its tiles were checked by correlation at their printed cells, the
     // picture itself puts a building strip against open ground there.

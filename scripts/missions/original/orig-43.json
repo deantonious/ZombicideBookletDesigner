@@ -1,0 +1,259 @@
+{
+ "id": "orig-43",
+ "code": "OM43",
+ "title": "Paper Trail",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 90,
+ "durationMax": 120,
+ "tags": [
+  "key",
+  "boss"
+ ],
+ "intro": "The evidence that the outbreak was not an accident is sitting in a filing cabinet in a ministry wing. Something very large has taken to sleeping beside it.",
+ "objectives": [
+  "Take the Blue Objective, the security pass.",
+  "Recover 4 Red Objectives, the dossiers.",
+  "Leave through the Exit Zone with at least 3 Survivors."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Infiltrate from the Survivor Starting Zone. The Abomination on the board is snoring."
+  },
+  {
+   "title": "Sleeping giant",
+   "description": "It wakes if anything makes noise within 1 Zone of it, or once the second dossier is lifted."
+  },
+  {
+   "title": "Restricted wing",
+   "description": "The Blue door will not budge until the Blue Objective is held. Each Objective gives 5 AP."
+  },
+  {
+   "title": "Armfuls of paper",
+   "description": "A Survivor holding 2 or more dossiers cannot make Ranged attacks."
+  }
+ ],
+ "generator": {
+  "seed": "original-43",
+  "expansions": [
+   "base",
+   "zc"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 4,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "doorColors": [
+      "Blue"
+     ],
+     "abominations": 1
+    },
+    "lock": {
+     "door": "Blue",
+     "objective": "Blue"
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7V",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "9V",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "3V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "1V",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "6V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "5V",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "4V",
+    "col": 0,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "8V",
+    "col": 1,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "12R",
+    "col": 2,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Blue",
+   "x": 0.5,
+   "y": 1.609,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.259,
+   "y": 0.71,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.269,
+   "y": 1.3,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.674,
+   "y": 2.085,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.425,
+   "y": 2.562,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.641,
+   "y": 2.51,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.914,
+   "y": 2.254,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.833,
+   "y": 0.167,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.833,
+   "y": 1.167,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.833,
+   "y": 1.833,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.485,
+   "y": 0.15,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 2.173,
+   "y": 0.427,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.167,
+   "y": 2.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.432,
+   "y": 2.8,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.545,
+   "y": 0.498,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.522,
+   "y": 1.395,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Zombie-Abomination",
+   "x": 0.95,
+   "y": 1.05,
+   "rotation": 0
+  }
+ ]
+}

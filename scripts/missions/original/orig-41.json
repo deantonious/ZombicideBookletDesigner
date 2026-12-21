@@ -1,0 +1,192 @@
+{
+ "id": "orig-41",
+ "code": "OM41",
+ "title": "Knock Knock, Sweet Tooth",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "collect"
+ ],
+ "intro": "It is Halloween, and the kids in the shelter expect sweets. Knocking on doors has never been quite this risky, or the neighbours quite this persistent.",
+ "objectives": [
+  "Collect 5 Red Objectives, one candy haul each.",
+  "Bring the haul home through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone, costumes optional."
+  },
+  {
+   "title": "Treat or trick",
+   "description": "Each haul picked up calls for a die roll: a 1 means it was a trick, and a Walker appears right there. Each haul is worth 5 AP."
+  },
+  {
+   "title": "Sugar rush",
+   "description": "Once per game, each Survivor may consume a haul to take 1 extra Action. The haul still counts for the objective."
+  }
+ ],
+ "generator": {
+  "seed": "original-41",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 5
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "1V",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "4R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "6R",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "7V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "2R",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.269,
+   "y": 0.3,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.43,
+   "y": 0.401,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.51,
+   "y": 1.214,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.42,
+   "y": 0.244,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.214,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.545,
+   "y": 1.498,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.498,
+   "y": 0.158,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.505,
+   "y": 1.55,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.522,
+   "y": 0.395,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.495,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.55,
+   "y": 0.515,
+   "rotation": 0
+  }
+ ]
+}

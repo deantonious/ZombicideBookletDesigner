@@ -10,6 +10,16 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.29.0',
+    date: '2026-12-22',
+    changes: [
+      'The Mission Library now holds 104 missions: the 50 official weekly missions, the 4 missions by Doug Dinneen and 50 new **original missions** written for this app, on maps from its generator and inspired by community missions.',
+      'Removed the KristovM, Udo Hall of Fame (adapted) and Classic fan mission sources. Campaigns you already created keep their missions.',
+      'Random maps are unchanged, and Classic tiles, tokens and boxes remain available in the map editor and Card Studio.',
+      'Updated the License & Credits dialog.',
+    ],
+  },
+  {
     version: '1.28.0',
     date: '2026-12-21',
     changes: [

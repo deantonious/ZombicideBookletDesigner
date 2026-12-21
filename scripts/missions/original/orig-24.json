@@ -1,0 +1,237 @@
+{
+ "id": "orig-24",
+ "code": "OM24",
+ "title": "Dry Season: Convoy",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 60,
+ "durationMax": 90,
+ "tags": [
+  "cars",
+  "exit"
+ ],
+ "arc": {
+  "id": "dry-season",
+  "part": 2
+ },
+ "intro": "Water drawn from the well has to reach the shelter before the heat spoils it. Two cars, three tanks, and a road that was never designed for this.",
+ "objectives": [
+  "Load 3 Red Objectives, the water tanks, into cars.",
+  "Drive both cars into the Exit Zone with every Survivor on board or alongside."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone. Both the Police Car and the Pimpmobile are drivable from the start. Roadside doors are closed."
+  },
+  {
+   "title": "Tanks",
+   "description": "A tank gives 5 AP when picked up. Spend 1 Action in a car Zone to stow it. Each car takes at most 2."
+  },
+  {
+   "title": "Overheating",
+   "description": "When a car moves 2 Zones or more in one Action, roll a die: on a 1 the car stalls until a Survivor spends 1 Action cooling it. The first stall activates the Green Spawn Zone."
+  }
+ ],
+ "generator": {
+  "seed": "original-24",
+  "expansions": [
+   "base",
+   "fh"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 2,
+     "doors": true
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "3R",
+    "col": 0,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "5V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "17V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "18V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "19V",
+    "col": 0,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "20V",
+    "col": 1,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "21R",
+    "col": 2,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.87,
+   "y": 0.401,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.5,
+   "y": 0.229,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.914,
+   "y": 0.17,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.658,
+   "y": 0.38,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.49,
+   "y": 0.536,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.405,
+   "y": 2.686,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.405,
+   "y": 2.319,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.505,
+   "y": 1.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.505,
+   "y": 0.502,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.667,
+   "y": 1.8,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.833,
+   "y": 0.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 1.5,
+   "y": 1.1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Car-PimpMobile",
+   "x": 0.167,
+   "y": 1.833,
+   "rotation": 0
+  }
+ ]
+}

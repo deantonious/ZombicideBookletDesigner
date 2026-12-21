@@ -1,0 +1,167 @@
+{
+ "id": "orig-49",
+ "code": "OM49",
+ "title": "Sunday Roast",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "supplies"
+ ],
+ "intro": "One Sunday a month the group eats together, outbreak or not. This month the oven works and somebody has to go find the potatoes.",
+ "objectives": [
+  "Gather 4 Red Objectives, the ingredients.",
+  "Fetch the roasting tin: take the Blue Objective.",
+  "Head home through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Menu",
+   "description": "Every Objective gives 5 AP. The roasting tin counts as a Pan in hand while carried."
+  },
+  {
+   "title": "Hungry mouths",
+   "description": "At most 2 ingredients may be held by any one Survivor."
+  }
+ ],
+ "generator": {
+  "seed": "original-49",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "3V",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "1V",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "2V",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "5V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "6V",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.844,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.833,
+   "y": 0.167,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.85,
+   "y": 1.22,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 0.222,
+   "y": 1.285,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.478,
+   "y": 0.605,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.833,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.525,
+   "y": 0.825,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.518,
+   "y": 0.827,
+   "rotation": 0
+  }
+ ]
+}

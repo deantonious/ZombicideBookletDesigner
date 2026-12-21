@@ -13,7 +13,7 @@ Requires Python 3 with `PyMuPDF` (`fitz`), `numpy`, `Pillow`, `opencv-python`.
 R=references/missions   # source PDFs mirrored by scripts/references/build-references.py (see references/README.md)
 
 # 1. text + tile layout + map/page renders  (~2 min; add --no-render to skip PNGs)
-python -I scripts/missions/extract.py $R/wm/*/mission.pdf $R/kvm/*/mission.pdf $R/dd/dd-04/mission.pdf
+python -I scripts/missions/extract.py $R/wm/*/mission.pdf $R/dd/dd-04/mission.pdf
 
 # 2. rotation / face detection, written back into raw/*.json  (add --debug for work/<id>/rotation-debug.png)
 python -I scripts/missions/detect-rotation.py --debug [id ...]
@@ -23,9 +23,9 @@ python -I scripts/missions/report.py        # -> scripts/missions/report.md
 ```
 
 `extract.py` overwrites `raw/<id>.json` (so rotations must be re-detected afterwards - step 2).
-`detect-rotation.py` is idempotent. Both only touch ids starting `wm-`, `kvm-`, `dd-`; other
+`detect-rotation.py` is idempotent. Both only touch ids starting `wm-`, `dd-`; other
 files in `raw/` / `work/` (hand-transcribed missions etc.) are left alone.
-`KvmGN*` and `DD1-3` are image-only and are not handled here.
+`DD1-3` are image-only and are not handled here.
 
 ## Outputs
 
@@ -49,7 +49,7 @@ files in `raw/` / `work/` (hand-transcribed missions etc.) are left alone.
 
 ## How it works / known quirks
 
-* Text uses `get_text(flags=0)` (no media-box clip): several Kvm PDFs repeat each text run once
+* Text uses `get_text(flags=0)` (no media-box clip): some PDFs repeat each text run once
   per background strip and clip it, which truncates the default extraction. Duplicates are
   de-duplicated afterwards. Two-column pages are re-ordered by column; legends (inside the white
   legend box or next to small icons), tile labels, URLs and the rotated sidebar are dropped.
@@ -61,7 +61,7 @@ files in `raw/` / `work/` (hand-transcribed missions etc.) are left alone.
 * The map is chosen by aspect ratio against the diagram (also accepting a 90 degree rotated
   diagram, e.g. WM46), from images, merged image strips/tiles, and black map frames; detect-rotation
   re-checks the candidates by matching tile art and may switch to a better one.
-* Unknown tile names (Kvm09 `F1..`, DD4 `1M-4M`) are kept raw and have no rotation.
+* Unknown tile names (Into the Shadows `F1..`, DD4 `1M-4M`) are kept raw and have no rotation.
 
 ## Library build (`build-library.mjs`)
 
@@ -70,10 +70,8 @@ npm run missions:build     # raw/*.json + overrides.json -> src/data/missionLibr
 ```
 
 Pure Node. Sources: `wm-*` (minus the `duplicateOf` record; `wm-09` is image-only and transcribed in
-`overrides.json` under `raw`), `kvm-*` (tiles cross-checked against `fanmade-01..19`: agreement on
-name+cell+rotation lifts confidence to >= 0.9, a disagreement keeps the higher-confidence read and is
-listed in `review.md`), `kvmgn-2a..2c/3a..3f` and `dd-01..03` (rebuilt from `fanmade-20..31`), `dd-04`
-(text from `dd-04.json`, tiles from `fanmade-32`). `fanmade-*` records are never emitted themselves.
+`overrides.json` under `raw`), `dd-01..03` (rebuilt from `fanmade-29..31`), `dd-04`
+(text from `dd-04.json`, tiles from `fanmade-32`) and `original/orig-NN.json` (see `original/README.md`). `fanmade-*` records are never emitted themselves.
 
 * `mapReady` = tiles present, all in `TILE_NAMES`, all confidence >= 0.5, no R/V face mismatch, no
   repeated physical tile number per board (or across boards), no shared cell, tile list equal to the
@@ -98,10 +96,10 @@ listed in `review.md`), `kvmgn-2a..2c/3a..3f` and `dd-01..03` (rebuilt from `fan
 ## Tokens
 
 * `detect-tokens.py` -> `tokens/<id>.json`, `tokens-report.md` (run `--cellkind-only` after editing `tileZones.ts`).
-* Community missions rebuilt from the fan-made transcriptions (`dd-01..03`, `kvmgn-2a..3f`) have no `extract.py` record: run
-  `python -I scripts/missions/extract-community-maps.py` first (crops `work/<id>/map.png` from the DD / KvmGN PDFs, writes
+* Community missions rebuilt from the fan-made transcriptions (`dd-01..03`) have no `extract.py` record: run
+  `python -I scripts/missions/extract-community-maps.py` first (crops `work/<id>/map.png` from the DD PDFs, writes
   `raw/<id>.json` with the fan-made tiles + map geometry; PDF dir via `ZCB_PDF_DIR`), then
-  `ZCB_FAMILY_CAP=80 python -I scripts/missions/detect-tokens.py --no-report dd-01 ... kvmgn-3f` (a higher per-family candidate cap
+  `ZCB_FAMILY_CAP=80 python -I scripts/missions/detect-tokens.py --no-report dd-01 dd-02 dd-03` (a higher per-family candidate cap
   for the faded DD maps; default 20). Never run `extract.py` on DD1-3 (it overwrites `raw/dd-0N.json`).
 * `ZCB_ANALYSIS=1 npx vitest run src/generator/__analysis__` -> `analysis-tokens.md` (placement statistics).
 * `build-library.mjs` merges reliable tokens into `LibraryMission.tokens` (map-ready only; `tokensPartial: true`):
@@ -135,23 +133,4 @@ Detector v2 additions: car templates (`Car-PoliceCar`, `Car-PimpMobile`), `Noise
 ## Vision tokens, overlays and tile fixes
 
 See `tokens-vision/README.md`. Tools: `token-grid.py` (overlay), `token-brief.mjs`, `token-check.mjs`, `tile-correlate.py`,
-`extract-wm09-map.py`, `extract-kvm17-floors.py`; `build-library.mjs --geometry`. Overrides added: `tileFixes`, `skipFanmade`.
-
-## Classic (1st edition) missions
-
-`extract-classic.py` (text from `references/missions/classic/**/mission.pdf` + hand transcriptions in `classic-manual.json`) and `classic-map.py` (tile-art
-correlation, `--debug` overlays in `work/classic/`) write `raw/classic-<id>.json`; `npm run missions:build` turns them into source `classic`. Details, the
-physical-tile rule and results: `docs/architecture/mission-generator.md` ("Classic missions").
-
-All 152 Classic missions are map-ready. 29 of them use the hand-verified `verifiedMap` in `classic-manual.json` (map page/rect/grid/cells, optional `boards` for
-separate floors, rotation measured by `classic-map.py`, confidence 1, exempt from the 0.6 floor and the printed-list check; the map can be on any page): see the doc above.
-
-Tokens: `python -I scripts/missions/detect-classic-tokens.py [--debug] [--patch] [--only=car,door] [classic-a09 ...]` template-matches the printed spawns, start /
-exit areas, doors, objectives, cars and the expansion tokens (prison switches / doors, Rue Morgue spawn locators / event triggers, Toxic City Mall barricades / doors)
-with the app's own Classic token art, writes `tokens/classic-<id>.json` and `work/classic/<id>/tokens-debug.png`; `build-library.mjs` reads them like the other
-`tokens/*.json` (names already final, `scale` = printed size). A full run takes ~30 min (10 processes); `--patch` redoes only the cheap edge-sliver / small-start
-pass, `--only=` redoes some kinds. See the "Tokens" part of the Classic section in `docs/architecture/mission-generator.md`.
-
-Hand fixes: `token-fixes/classic-<id>.json` (`add` / `remove` / `replace`, library units 128/tile) are applied by `build-library.mjs` on top of the detected tokens and survive detector
-re-runs (a remove/replace that matches nothing fails the build). Review a mission with `python -I scripts/missions/token-review.py classic-a03` (page map vs app render with the current
-tokens and a labelled grid, `work/token-review/`), edit the fix file, `npm run missions:build`, re-render. Format, units and the Classic token-name list: `token-fixes/README.md`.
+`extract-wm09-map.py`; `build-library.mjs --geometry`. Overrides added: `tileFixes`.

@@ -1,0 +1,286 @@
+{
+ "id": "orig-50",
+ "code": "OM50",
+ "title": "Curtain Rail",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 120,
+ "durationMax": 150,
+ "tags": [
+  "long",
+  "boss"
+ ],
+ "intro": "The radio station in the old department store can broadcast to the whole region, once. Building the aerial takes parts from every floor, and the store detective is not what they were.",
+ "objectives": [
+  "Assemble the aerial: take all 5 Red Objectives.",
+  "Go on air: take the Green Objective.",
+  "Escape through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Sneak in at the Survivor Starting Zone. The store detective is the Abomination on the board; opening hours left some open doors behind, and staff shut the other doors."
+  },
+  {
+   "title": "Aerial",
+   "description": "Each Red Objective is worth 5 AP. Leave the Green Objective alone until the aerial has all 5 parts."
+  },
+  {
+   "title": "On air",
+   "description": "Taking the Green Objective takes a whole activation and switches on the Green Spawn Zone."
+  },
+  {
+   "title": "Fitting room",
+   "description": "A Pimpweapon Crate grants one random Pimpweapon."
+  }
+ ],
+ "generator": {
+  "seed": "original-50",
+  "expansions": [
+   "base",
+   "zc"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 4,
+     "spawnColors": [
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 5
+      }
+     ],
+     "exit": true,
+     "crates": 2,
+     "cars": 0,
+     "doors": true,
+     "openDoors": 2,
+     "abominations": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "4V",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "1R",
+    "col": 1,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "2R",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "6V",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "9V",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "13V",
+    "col": 0,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "12V",
+    "col": 1,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "5V",
+    "col": 2,
+    "row": 2,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.5,
+   "y": 0.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.485,
+   "y": 0.604,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.914,
+   "y": 0.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.914,
+   "y": 1.476,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.314,
+   "y": 1.48,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.526,
+   "y": 1.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.18,
+   "y": 1.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 0.604,
+   "y": 0.522,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 2.604,
+   "y": 2.11,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.5,
+   "y": 0.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.833,
+   "y": 1.167,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.845,
+   "y": 0.525,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 1.505,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.78,
+   "y": 2.82,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.15,
+   "y": 0.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.8,
+   "y": 2.17,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.22,
+   "y": 1.773,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.5,
+   "y": 1.485,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 2.167,
+   "y": 2.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.7,
+   "y": 1.432,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Zombie-Abomination",
+   "x": 2.05,
+   "y": 0.95,
+   "rotation": 0
+  }
+ ]
+}

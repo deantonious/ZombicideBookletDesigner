@@ -312,20 +312,15 @@
     "support": "Cet outil est gratuit. S'il vous a été utile, vous pouvez soutenir son développement sur Ko-fi.",
     "credits": {
       "title": "Crédits",
-      "intro": "Chaque mission de la Bibliothèque de missions et du Générateur de campagne a été conçue par d'autres personnes. Merci à toutes.",
+      "intro": "Merci à toutes les personnes dont le travail se trouve derrière les missions de la Bibliothèque de missions et du Générateur de campagne.",
+      "thanks": "Merci aussi à KristovM, à Udo’s 3D World et aux personnes qui ont conçu les missions de fans Classic (boardgamecompendium.com), dont les missions faisaient partie des versions précédentes de cette bibliothèque.",
       "designers": "Concepteurs :",
       "wm": "Missions hebdomadaires officielles",
       "wmNote": "Publiées par CMON / Guillotine Games (Zombicide 2e édition). Les missions sans concepteur nommé ci-dessous sont attribuées à l'éditeur.",
-      "kvm": "Missions de fans de KristovM",
-      "kvmNote": "Missions de fans de KristovM, partagées avec la communauté.",
-      "kvmgn": "KristovM Gaming Nights",
-      "kvmgnNote": "Arcs de missions pour soirées de jeu par KristovM. Switch City est son adaptation de la campagne gratuite de 2012 d'Edge Entertainment / Guillotine Games.",
       "dd": "Missions DD de Doug Dinneen",
       "ddNote": "Missions de fans de Doug Dinneen (@dumbdiety).",
-      "udo": "Hall of Fame d'Udo (adaptées)",
-      "udoNote": "Cartes et idées du Hall of Fame du Zombicide Mission Generator d'Udo's 3D World ; le texte des missions a été réécrit pour cet outil.",
-      "classic": "Missions de fans classiques (1re édition)",
-      "classicNote": "Missions de Zombicide 1re édition réunies sur Board Game Compendium. Les droits d'origine appartiennent à leurs concepteurs (et à Guillotine Games / Edge Entertainment pour leurs missions publiées)."
+      "original": "Missions originales",
+      "originalNote": "Missions originales, écrites pour cette application sur des cartes de son générateur et inspirées des missions de la communauté."
     },
     "cardCredits": {
       "title": "Gabarits Studio de Cartes",
@@ -878,11 +873,8 @@
     },
     "source": {
       "wm": "Missions hebdomadaires officielles",
-      "kvm": "Missions de fans de KristovM",
-      "kvmgn": "Soirées jeu de KristovM",
       "dd": "Missions DD de Doug Dinneen",
-      "udo": "Hall of Fame d'Udo (adaptées)",
-      "classic": "Missions fan Classic (1re édition)"
+      "original": "Missions originales"
     },
     "map": {
       "title": "Options de la carte aléatoire",
@@ -1003,7 +995,7 @@
         "overview": {
           "title": "Vue d'ensemble",
           "intro": "Le générateur construit une campagne complète à partir de votre collection, prête à modifier et à imprimer.",
-          "b1": "Les missions de la bibliothèque sont des missions publiées ou créées par des fans, avec leur texte, leurs cartes et leurs tuiles d'origine.",
+          "b1": "Les missions sélectionnées viennent de la bibliothèque fournie : les missions hebdomadaires officielles, les missions de fans de Doug Dinneen et des missions originales écrites pour cette application.",
           "b2": "Les missions aléatoires sont inédites : une carte assemblée avec vos tuiles, plus des objectifs, des règles spéciales et un titre assortis.",
           "b3": "Le style des missions définit le mélange : Bibliothèque sélectionnée, Cartes aléatoires ou Mixte. En Mixte, la part de cartes aléatoires indique combien de missions sont aléatoires ; lesquelles, c'est le hasard qui décide."
         },

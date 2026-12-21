@@ -1,0 +1,193 @@
+{
+ "id": "orig-03",
+ "code": "OM03",
+ "title": "Night Shift at the Pharmacy",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 2,
+  "max": 3
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "collect",
+  "key"
+ ],
+ "intro": "A nurse at the roadblock is out of insulin. The pharmacy on your street still has a locked cold room, and the pharmacist took the code with them, wherever they wandered.",
+ "objectives": [
+  "Find the code: take the Blue Objective.",
+  "Empty the shelves: take all 4 Red Objectives.",
+  "Hurry the medicine to the Exit Zone, nobody left behind."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors gather on the Survivor Starting Zone. Keep the Red and Blue Objectives face up."
+  },
+  {
+   "title": "Cold room",
+   "description": "The Blue door stays locked until a Survivor holds the Blue Objective. After that it opens for 1 Action, no equipment needed."
+  },
+  {
+   "title": "Melting stock",
+   "description": "Each Red Objective gives 5 AP. From the moment the Blue door opens, add 1 Walker to the Starting Spawn Zone during every End Phase."
+  }
+ ],
+ "generator": {
+  "seed": "original-3",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "doorColors": [
+      "Blue"
+     ]
+    },
+    "lock": {
+     "door": "Blue",
+     "objective": "Blue"
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "2R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "4V",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "1V",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "9R",
+    "col": 0,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "5V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "6V",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Blue",
+   "x": 0.396,
+   "y": 0.17,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.914,
+   "y": 1.26,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.464,
+   "y": 1.64,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.167,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.155,
+   "y": 1.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.505,
+   "y": 0.15,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.5,
+   "y": 1.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.483,
+   "y": 0.825,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.395,
+   "y": 0.478,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 2.177,
+   "y": 1.72,
+   "rotation": 0
+  }
+ ]
+}

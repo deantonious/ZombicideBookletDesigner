@@ -1,0 +1,214 @@
+{
+ "id": "orig-30",
+ "code": "OM30",
+ "title": "Last Coach to Nowhere",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 90,
+ "durationMax": 120,
+ "tags": [
+  "cars",
+  "exit"
+ ],
+ "intro": "The tour operator promised an all-inclusive holiday. The inclusive part turned out to be the locals. Your passports are locked in five hotel safes and the coast road is open for one hour.",
+ "objectives": [
+  "Empty the safes: take all 5 Red Objectives.",
+  "Drive or walk every Survivor to the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Check out of the Survivor Starting Zone. A stuck car horn is the Noise token, which stays where it is."
+  },
+  {
+   "title": "Passports",
+   "description": "Each Red Objective gives 5 AP. A Survivor without a passport may only leave at the same moment as a Survivor who holds one; each passport covers one such companion."
+  },
+  {
+   "title": "Coast road",
+   "description": "Once three Red Objectives are taken, the Green Spawn Zone activates."
+  },
+  {
+   "title": "Hire cars",
+   "description": "The Police Car and the Pimpmobile follow the usual car rules."
+  }
+ ],
+ "generator": {
+  "seed": "original-30",
+  "expansions": [
+   "base",
+   "rio"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 5
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 2,
+     "doors": false,
+     "noise": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "2R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "3R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "23V",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "5R",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "6V",
+    "col": 2,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "4R",
+    "col": 0,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "9V",
+    "col": 1,
+    "row": 2,
+    "rotation": 270
+   },
+   {
+    "tileName": "27R",
+    "col": 2,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 0.995,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 1,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.22,
+   "y": 1.15,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.833,
+   "y": 2.833,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.843,
+   "y": 1.85,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.85,
+   "y": 2.35,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.503,
+   "y": 2.292,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.505,
+   "y": 0.55,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Car-PoliceCar",
+   "x": 0.495,
+   "y": 1.155,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Car-PimpMobile",
+   "x": 2.167,
+   "y": 2.833,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 0.95,
+   "y": 0.95,
+   "rotation": 0
+  }
+ ]
+}

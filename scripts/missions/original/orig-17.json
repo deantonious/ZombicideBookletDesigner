@@ -1,0 +1,159 @@
+{
+ "id": "orig-17",
+ "code": "OM17",
+ "title": "Frost on the Glass",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "solo-friendly"
+ ],
+ "intro": "Winter arrived early and the greenhouse on the roof terrace is the last thing still growing. Rescue the seedlings before the cold or the teeth get to them.",
+ "objectives": [
+  "Pot up the 2 Red Objectives.",
+  "Take the Green Objective, the heater.",
+  "Carry your garden out through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors start on the Survivor Starting Zone."
+  },
+  {
+   "title": "Gentle hands",
+   "description": "A seedling tray (Red Objective) is worth 5 AP. A Survivor carrying one cannot make a Melee attack."
+  },
+  {
+   "title": "Warmth",
+   "description": "The heater (Green Objective) gives 5 AP. Until it is taken, each Survivor loses 1 Action on every other Game Round."
+  },
+  {
+   "title": "Shed find",
+   "description": "Inside the Pimpweapon Crate is one random Pimpweapon for its finder."
+  }
+ ],
+ "generator": {
+  "seed": "original-17",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "3x2",
+    "plan": {
+     "spawns": 1,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 2
+      }
+     ],
+     "exit": true,
+     "crates": 1,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "8R",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "7R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "2R",
+    "col": 2,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "9V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "6R",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.845,
+   "y": 0.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 2.495,
+   "y": 0.45,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.833,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.835,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 1.173,
+   "y": 1.427,
+   "rotation": 0
+  }
+ ]
+}

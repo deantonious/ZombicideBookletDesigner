@@ -4,7 +4,7 @@ _Part of the architecture docs indexed in [`CLAUDE.md`](../../CLAUDE.md)._
 
 "Random campaign..." (sidebar) opens `CampaignGeneratorWizard`, which builds a
 whole `Campaign` from two mission sources: **curated** missions from an
-offline-imported library of 90 published/fan missions plus 152 Classic fan missions (source `classic`, default off), and **procedural**
+bundled library of 104 missions (50 official weekly, 4 by Doug Dinneen, 50 original), and **procedural**
 (random) missions composed by `src/generator/*`. Curated, procedural and mixed
 (a configurable share of each) modes exist. Nothing is sent anywhere; the
 library ships as a generated TypeScript file.
@@ -22,36 +22,33 @@ Moving parts:
 ## Mission library data model
 
 `LibraryMission` (`src/data/missionLibrary/types.ts`): `id`, `source`, `code`
-(e.g. `WM12`, `Kvm10`), `title`, `author?`, `difficulty` (+ original label),
+(e.g. `WM12`, `OM07`), `title`, `author?`, `difficulty` (+ original label),
 `survivors {min,max} | null` (null = any group size), `durationMin/Max`,
 `materials` (expansion ids from `tileExpansion()`: `base/zc/fh/rio/pariz/cbe2/sg`),
 `intro`, `objectives: string[]`, `objectivesOrdered`, `specialRules[]`,
 `tiles[] {tileName, gridX, gridY, rotation, confidence}`, `mapReady`, `tags`,
-`arc? {id, part}` (multi-part story arcs), `mapLabel?` + `extraMaps?` (second printed map(s), see "Extra maps" below), `reference? {url, version, note?}` (adapted missions only).
+`arc? {id, part}` (multi-part story arcs), `mapLabel?` + `extraMaps?` (second printed map(s), see "Extra maps" below), `reference? {url, version, note?}` (for adapted missions; no current mission has one).
 
 Sources (`LibrarySource`):
 
 - `wm` - official weekly missions (50)
-- `kvm` - Kvm fan missions (19)
-- `kvmgn` - Kvm Gaming Nights (9; arcs `kvmgn-on-the-road`, `kvmgn-switch-city`)
 - `dd` - DD missions (4), by Doug Dinneen (@dumbdiety)
-- `udo` - adapted missions: our own rewrites of sheets from Udo's 3D World Zombicide Mission Generator Hall of Fame (8; see "Adapted missions (`udo`)" at the end; wizard default ON)
-- `fanmade` - (kept in the type for compatibility, but not offered by the wizard and dropped from stored settings by `migrateSettings`) a compilation that is **all duplicates** of the above. It is never
-  emitted into the library (the wizard still lists the source, count 0); it is
-  only used by the build script to cross-check/rebuild kvm/kvmgn/dd records.
+- `original` - missions written for this app on maps from its own generator (50; see "Original missions" below; wizard default ON)
+- `fanmade` - (kept in the type for compatibility, not offered by the wizard and dropped from stored settings by `migrateSettings`) a compilation that duplicates other sources. It is never
+  emitted into the library; the build script only uses `fanmade-29..32` to rebuild the dd records.
 
-Arcs currently: `a-new-dawn` (wm-19/20/21/30/31/32), `kvm-haunted-house`
-(kvm-11/19), and the two kvmgn arcs. Tags are derived (origin-story, solo, duo,
+Arcs currently: `a-new-dawn` (wm-19/20/21/30/31/32), `lighthouse-signal` (orig-07..09), `night-market` (orig-19/20) and `dry-season`
+(orig-23..25). Tags are derived (origin-story, solo, duo,
 seasonal, long, short, multi-board, ...).
 
 `libraryMissionToMission` (`librarySelector.ts`) turns a library entry into an
-editable `Mission`: description = just `lm.intro` (NO source line is printed in the booklet); provenance is stored on `Mission.source` (`{ libraryId, code, author?, reference? }`, reference = `{ url, version, note? }` for adapted `udo` missions) for future display. `librarySourceLine()` is still exported (compact `Source: UDO-01 v1 - adapted from <author> (Hall of Fame sheet <number>)`) but unused,
+editable `Mission`: description = just `lm.intro` (NO source line is printed in the booklet); provenance is stored on `Mission.source` (`{ libraryId, code, author?, reference? }`, reference = `{ url, version, note? }` for adapted missions) for future display. `librarySourceLine()` is still exported but unused,
 survivors clamped to the mission's range, duration = mean of min/max,
 tokens empty unless `includeTokens` (the wizard passes `settings.libraryTokens` from `planCampaign`/`rerollSlot`), tiles get fresh nanoid ids.
 
 ### Extra maps (`LibraryMission.extraMaps`)
 
-Missions printed with a second map (wm-28, wm-30, wm-47 - the only three; they are the only raw records with `extraBoards`)
+Missions with a second map (wm-28, wm-30, wm-47, the only raw records with `extraBoards`, and orig-16 / orig-34, whose JSON has `extraMaps`)
 store the MAIN map in `tiles`/`tokens` and every further map in `extraMaps: { label, tiles, tokens?, mapReady }[]`
 (each map has its own local origin: its tile bounding box starts at gridX/gridY 0, tokens in the same local world px), plus `mapLabel`
 (caption of the main map). They become `Mission.extraMaps` (`extra-maps.md`); the app has no floor concept, so a printed second "floor" board is just an
@@ -73,11 +70,11 @@ PDFs are untrusted: always run Python isolated (`-I`). Needs Python 3 with
 PyMuPDF, numpy, Pillow, opencv-python. Source PDFs live in the git-ignored
 `references/missions/<source>/<id>/mission.pdf` (copied from `D:/MEGAsync/Personal/Juegos/Zombicide Compilation` by
 `scripts/references/build-references.py`; see `references/README.md`). When the file is named `mission.pdf`, `extract.py`
-takes the filename-derived code from the parent folder (`wm-04`, `kvm-01`...); the id is otherwise still read from the PDF text.
+takes the filename-derived code from the parent folder (`wm-04`, `dd-04`...); the id is otherwise still read from the PDF text.
 
 ```bash
 R=references/missions   # mirror of the source PDFs: python -I scripts/references/build-references.py (see references/README.md)
-python -I scripts/missions/extract.py $R/wm/*/mission.pdf $R/kvm/*/mission.pdf $R/dd/dd-04/mission.pdf   # text, tile diagram, map renders (~2 min, --no-render to skip PNGs)
+python -I scripts/missions/extract.py $R/wm/*/mission.pdf $R/dd/dd-04/mission.pdf   # text, tile diagram, map renders (~2 min, --no-render to skip PNGs)
 python -I scripts/missions/detect-rotation.py --debug [id ...]   # rotation / R-V face per tile, written into raw/*.json
 python -I scripts/missions/report.py                              # -> scripts/missions/report.md (human summary)
 npm run missions:build                                            # raw/*.json + overrides.json -> missionLibrary.generated.ts + review.md
@@ -85,7 +82,7 @@ npm run missions:credits                                          # missionLibra
 ```
 
 `extract.py` overwrites `raw/<id>.json`, so rotations must be re-detected
-afterwards. Both Python scripts only touch ids starting `wm-`, `kvm-`, `dd-`;
+afterwards. Both Python scripts only touch ids starting `wm-`, `dd-`;
 hand-transcribed records in `raw/` are left alone. `work/` (map crops, page
 renders, rotation debug images) is git-ignored. Full details of the raw JSON
 schema and extraction quirks: `scripts/missions/README.md`.
@@ -98,7 +95,7 @@ file. Its rules:
   board (or across boards), no shared cell, and the tile list equals the PDF's
   "Tiles needed". Anything else is `mapReady: false` and is listed in
   `review.md`. The wizard's "Only missions with complete maps" filter (default off) uses it; partial maps (`!mapReady` or 0 tiles) are included by default and the Preview badges them "Map needs review".
-  Currently 71 of 82 are map-ready.
+  All 104 library missions are currently map-ready.
 - **overrides.json** (keyed by id): any `LibraryMission` field (replaces; `null`
   deletes), `addTags`/`removeTags`, `raw` (merged into the raw record before
   mapping - used to transcribe image-only wm-09), `textFixes` (`[from, to]`
@@ -120,16 +117,13 @@ file. Its rules:
   `python -I scripts/missions/detect-tokens.py --no-report wm-30` (~2 min per board at the default threshold). Raising sensitivity (`--thresh 0.6`)
   recovers the half-clipped wm-30 spawn cards but also ~20 false Survivor Starting Zones, so wm-30's six spawns are in `tokensAdd` instead.
 - wm-47 was text-only (1R conf 0.10, 31V 0.35, tile list != "Tiles needed" because 32V/33V are explorable Catacomb tiles drawn from the deck). After a
-  by-eye and correlation check (9V 270, 35V 180, 2R 180, 1R 90, 31V 0) it is map-ready via overrides; 71 of 82 missions are map-ready now.
+  by-eye and correlation check (9V 270, 35V 180, 2R 180, 1R 90, 31V 0) it is map-ready via overrides.
 
 Gotchas:
 
-- **dd-01..03 and kvmgn-* raw files were rebuilt from the `fanmade-*` copies**:
+- **dd-01..03 raw files were rebuilt from the `fanmade-*` copies**:
   those PDFs are image-only and cannot go through `extract.py`; `dd-04`'s text
-  comes from `dd-04.json` and its tiles from `fanmade-32`. kvm tiles are
-  cross-checked against `fanmade-01..19` (agreement on name+cell+rotation lifts
-  confidence to >= 0.9; a disagreement keeps the higher-confidence read and is
-  reported in `review.md`).
+  comes from `dd-04.json` and its tiles from `fanmade-32`.
 - **Unknown tiles are dropped** from `tiles` (Into the Shadows `F*`, Mall
   `1M-4M`, `36-39`) and the mission becomes `mapReady: false`; no material ids
   are invented for them, so the mission is still selectable as text-only.
@@ -140,9 +134,6 @@ Gotchas:
 - If a book's tile diagram was rotated/flipped versus the printed map,
   `detect-rotation.py` rewrites gridX/gridY to the map's orientation (original
   kept in `diagramTiles`).
-- Some maps are only approximate (kvm-07 irregular overlaps; kvm-17 has three
-  floors laid out with gap rows, floors 2-3 rotations unverified) - see
-  overrides + `review.md`.
 
 ## Generator core
 
@@ -450,8 +441,7 @@ gate is `MIN_RING_SAT = 0.15` (real frames measure 0.19-0.5 - thin frames on sma
 template. Templates `Door-Closed-{Red,Green,Blue}`, `Door-Open-Red`, `Door-Open-Blue` (harvested from the wm-18/wm-32
 legends, `_harvest/t015`, `t134`) and `Door-Open_Green` (the blue one hue-shifted; no green open door was found on any
 map) all have the bar at the bottom; emitted names are the app's exact `Door-Open-Red`/`Door-Open-Blue`/
-`Door-Open_Green` (underscore). kvm maps carry open doors only (their closed doors print as unframed tile art,
-undetected). No neutral/grey door token exists on these maps (grey door hits were unframed tile art, dropped by
+`Door-Open_Green` (underscore). No neutral/grey door token exists on these maps (grey door hits were unframed tile art, dropped by
 the saturation gate); the 2E catalog has no neutral door either (only other games' `*-Door-Neutral`).
 
 **Statistics**: `src/generator/__analysis__/tokenStats.analysis.test.ts` (skipped unless `ZCB_ANALYSIS=1`; run
@@ -469,7 +459,7 @@ closed and open doors, plus objectives/crates only with score >= 0.9. Coordinate
 to library space (subtract the board's tile min, add the extra-board x offset); tokens outside every tile are
 dropped with a review warning. Door art is rotated by +270 degrees (our Door-Closed art has its bar on the left at
 rotation 0, the templates at the bottom). Printed sizes match `defaultTokenScale` closely (checked by overlay for
-wm-05, wm-20, kvm-08), so no `scale` is set. `overrides.json` may carry `tokens` (replace, library coords),
+wm-05, wm-20), so no `scale` is set. `overrides.json` may carry `tokens` (replace, library coords),
 `tokensDrop: true` (no tokens) or `tokensDrop: [indexes into tokens/<id>.json]`.
 `libraryMissionToMission(lm, survivors, { includeTokens })` creates the PlacedTokens (default off; the wizard
 toggle `libraryTokens` is default ON, persisted in settings - old saved settings get the default; Preview rows of curated
@@ -477,16 +467,14 @@ missions with tokens show a "partial tokens" hint).
 
 ### Token clamping and the dd-04 mall map
 
-**Token clamping (final pass of `build-library.mjs`, `clampTokens`).** After every token source (detector, vision, `tokensAdd`, Classic fixes, reviews) and the
+**Token clamping (final pass of `build-library.mjs`, `clampTokens`).** After every token source (detector, vision, `tokensAdd`, reviews) and the
 extra-map split, each map-ready mission's tokens are checked per map (main + every `extraMaps` entry, local coordinates). Footprint
 (`scripts/missions/token-footprint.mjs`, mirrors `useFabricCanvas.ts` and `MapDiagramView.tsx`): the art's natural PNG size (header of the file in
 `public/images/{tokens,objectives,survivors,zombies}`) x `token.scale ?? defaultTokenScale(name)` (assetManifest.ts overrides / generated scale / Car 0.35 /
 Zombie 0.55 / 0.7, re-read by regex because plain Node cannot import the TS), centred on x/y, rotated clockwise, so the half extents are the rotated AABB
 `(w|cos|+h|sin|)/2`, `(w|sin|+h|cos|)/2`; library world = 128 per tile. The footprint must lie inside the bounding box of the map's tiles AND the centre
 must be on a tile (L shapes / holes: the nearest covered cell, clamped to the allowed range, is used). A token that sticks out is shifted by the minimum
-amount; tokens already inside are untouched. Every move is a line in review.md "Token clamping". First run: 450 tokens moved, max 50.7 px (classic-a49's
-Observation Tower / Extra Zone, which the detector placed outside the left edge), the rest 0.1-16 px; no systematic offset (overflow on all four sides in every
-source - printed spawns/exits are centred on a board edge, so about half of them hang a few px over). Spawns on a board edge now sit exactly flush. A re-run
+amount; tokens already inside are untouched. Every move is a line in review.md "Token clamping". (Printed spawns and exits are centred on a board edge, so about half of them hang a few px over.) Spawns on a board edge now sit exactly flush. A re-run
 reports zero overflow; if you change the detector or add fixes, the pass keeps the guarantee. `librarySelector.test.ts`'s detection round-trip allows 6 px for this.
 
 **dd-04 "A Shopping Experience" is map-ready.** `aliasTileName` (build-library.mjs) maps the printed Toxic City Mall codes `1M`..`8M` of 2E-box missions to the catalog
@@ -498,21 +486,14 @@ transcription (`fanmade-32`) had the mall row in numeric order with no rotation;
 `classic-` tiles (`connections`, `annotationJoins`, `edgeBuildingRule`, `mapGenerator`, `shapes`).
 
 **Community missions had no tokens (fixed)**: the converter and the wizard were fine - the *data* was missing. `detect-tokens.py`
-only runs on `raw/<id>.json` records that have `tiles` + `mapFile` (a cropped `work/<id>/map.png`), and only wm-* / kvm-*
-had one. The 12 community missions rebuilt from the fan-made transcriptions (`dd-01..03`, `kvmgn-2a..2c`, `kvmgn-3a..3f`:
-`extract.py` cannot read DD1-3 and handles one mission per PDF) had no map picture, so no `tokens/<id>.json`, so
-`build-library.mjs` emitted no `tokens` for them: with `libraryTokens` on, kvm (16 missions) got tokens, kvmgn (9) and
-dd (3 of 4 map-ready) did not. Fix: `scripts/missions/extract-community-maps.py` crops each mission's map from its PDF page (same
-candidate search as `extract.py`) into `work/<id>/map.png` and writes `raw/<id>.json` = the *fan-made tiles the library
-uses* + `mapFile/mapGrid/mapRect` (build-library never reads those raw files for tiles, only `boardFrames` for the
-coordinate shift; `detect-rotation.py` now also accepts `kvmgn-*` and agreed with all 61 transcribed rotations), then
-`ZCB_FAMILY_CAP=80 python -I scripts/missions/detect-tokens.py --no-report <ids>` and `npm run missions:build`.
+only runs on `raw/<id>.json` records that have `tiles` + `mapFile` (a cropped `work/<id>/map.png`), and `dd-01..03` (rebuilt from the
+fan-made transcriptions) had no map picture. Fix: `scripts/missions/extract-community-maps.py` crops each mission's map from its PDF page
+(same candidate search as `extract.py`) into `work/<id>/map.png` and writes `raw/<id>.json` = the *fan-made tiles the library uses* +
+`mapFile/mapGrid/mapRect`, then `ZCB_FAMILY_CAP=80 python -I scripts/missions/detect-tokens.py --no-report <ids>` and `npm run missions:build`.
 **Do not run `extract.py` on DD1-3**: it would overwrite `raw/dd-01..03.json` with an empty-tile record.
 `ZCB_FAMILY_CAP` (default 20): the number of stage-1 candidates kept per token family before the expensive full-resolution
-pass. The faded DD maps lost half their doors at 20 (junk hits outranked the real, washed-out doors in the top 20), so the
-community runs use 80; the committed wm/kvm detections were produced at 20 and left alone. Still without tokens: kvm-09 /
-kvm-09 / wm-09 style `mapReady: false` missions (text-only, no placeable map). Tests: `librarySelector.test.ts`
-("community library missions carry tokens") fails if any map-ready kvm/kvmgn/dd mission loses its tokens.
+pass. The faded DD maps lost half their doors at 20 (junk hits outranked the real, washed-out doors), so those runs use 80; the committed
+wm detections were produced at 20 and left alone. Tests: `librarySelector.test.ts` ("community library missions carry tokens").
 
 **Tile annotations**: faces with *approved* polygon annotations (`tile-annotations.md`) override the 3x3 data in
 `edgesCompatible`, `doorSpots` and the token placer's objective/crate/start spots, via `src/generator/annotations.ts`;
@@ -661,8 +642,7 @@ Machinery: `ObjectiveTemplate.colors: 2` consumes two colours (`TemplateParams.c
   `white-space: pre-line`), so imported "- item" lists run together inline.
 - Remaining text-only / approximate missions and cross-check disagreements are
   enumerated in `scripts/missions/review.md` (regenerated by
-  `npm run missions:build`): wm-17/18/32/45/46/47/50/52, kvm-09, dd-04 are not
-  map-ready; kvm-07 and kvm-17 are approximate.
+  `npm run missions:build`): it records which missions needed overrides.
 - Library tests live in `src/data/missionLibrary.test.ts`; generator tests are
   the `src/generator/*.test.ts` files.
 
@@ -675,7 +655,8 @@ Machinery: `ObjectiveTemplate.colors: 2` consumes two colours (`TemplateParams.c
   on each `generate()`); the wizard reads it at open as `previousSeed` and the
   dice/"Previous seed" buttons swap it with the current seed.
 - **Settings versioning**: the stored blob carries `settingsVersion`
-  (`SETTINGS_VERSION`, now 3). Below 3 a stored `mapShape` becomes `irregularShare` (`rectangular` 0, `irregular` 1, `any`/missing/invalid the 0.7 default). Below 2, a window still exactly 30-60 becomes
+  (`SETTINGS_VERSION`, now 8: below 8 `original` is appended to a stored `sources` list; the removed `kvm`/`kvmgn`/`udo`/`classic` are
+  stripped whatever the version, and a list holding only those falls back to the defaults). Below 3 a stored `mapShape` becomes `irregularShare` (`rectangular` 0, `irregular` 1, `any`/missing/invalid the 0.7 default). Below 2, a window still exactly 30-60 becomes
   the new default 30-120 (custom values untouched) and `'fanmade'` is filtered
   out of `sources`. `mapReadyOnly` already defaulted to off, so no migration.
 - **Durations**: `composeProceduralMissionDetailed` takes `minMinutes`/
@@ -712,7 +693,7 @@ Machinery: `ObjectiveTemplate.colors: 2` consumes two colours (`TemplateParams.c
   or crate hidden under a sector overlay or another token (e.g. one crate bottom-left on wm-45), tokens printed as tile art.
   A tile-level read of the detector cost: ~70 s per mission single-threaded; 12 in parallel for the whole set ~45 min.
 - **Proposals/reviews**: `scripts/missions/review/` + `src/data/missionReview/*` + annotator mission mode (see
-  `tile-annotations.md`, "Mission mode") + `review/AGENT.md`. `build-library.mjs` order: raw -> cross-check -> overrides ->
+  `tile-annotations.md`, "Mission mode") + `review/AGENT.md`. `build-library.mjs` order: raw -> overrides ->
   detected tokens (`libraryTokens`) -> **approved mission reviews** (`applyMissionReviews`, highest priority; `--include-reviewed`
   also takes `reviewed`) -> proposals writer (`--proposals`). An applied reconstruction sets `mapReady`, `tokensPartial: false`, confidence 1,
   re-derives `materials`; invalid or stale ones are only reported (`review.md`, "Mission reviews applied" section appears only when
@@ -720,8 +701,8 @@ Machinery: `ObjectiveTemplate.colors: 2` consumes two colours (`TemplateParams.c
   Half-cell tile offsets are allowed in reconstructions (`LibraryTile.gridX` is already a plain number) but the generator's
   grid code has only been exercised with whole cells for library missions - check a half-offset mission in the wizard when the first one is approved.
 - **AI pass on the 12 text-only missions** (all proposals `proposed`, nothing approved): wm-17 mislabelled tile fixed (3R -> 4V rot 0),
-  wm-52 1R -> 1V, wm-47 1R rot 90 -> 270 (unsure), wm-18/32/45/46 and kvm-07 confirmed as they are (kvm-07 now a full 9-tile pyramid),
-  kvm-17 floors 2/3 unverified, wm-50 (map-ready since the Squid Game tiles were added), kvm-09 (Into the Shadows F tiles) and dd-04 (Mall 1M-4M exist only
+  wm-52 1R -> 1V, wm-47 1R rot 90 -> 270 (unsure), wm-18/32/45/46 confirmed as they are,
+  wm-50 (map-ready since the Squid Game tiles were added) and dd-04 (Mall 1M-4M exist only
   in the multi-game manifest as `classic-toxic-city-mall-*`) cannot be reconstructed with the 2E tile names. Details are in each proposal's `notes`.
 
 ## Exterior / interior doors (token placement)
@@ -757,20 +738,18 @@ score's door terms are unchanged (comment explains the new meaning); recalibrati
 
 ## Vision-read tokens and the text-only missions (token completeness pass)
 
-Complaint: curated missions (Kvm07, WM9...) lacked tokens printed on the official map. Causes: the detector only knows its
+Complaint: curated missions (WM9...) lacked tokens printed on the official map. Causes: the detector only knows its
 templates (no free-angle cars, ringed zombie markers, faded DD prints) and build-library keeps objectives/crates only at score
->= 0.82; wm-09's PDF is one raster (no map crop, detector never ran); kvm-07 and others were `mapReady:false`.
+>= 0.82; wm-09's PDF is one raster (no map crop, detector never ran); others were `mapReady:false`.
 
 Fix = reviewable data, not hand-edited output: `scripts/missions/tokens-vision/<id>.json` (tokens read by eye from `token-grid.py`
 overlays; format and merge rule in `tokens-vision/README.md`, merge = `mergeVision` in `build-library.mjs`, dedupe within 0.3 tile
 of a same-kind token). New overrides: `tileFixes` (per-tile name/rotation/confidence/faceMismatch + `why`, applied to raw tiles before
-the map-ready checks, used after `tile-correlate.py`/overlay verification) and `skipFanmade` (kvm-17). `build-library.mjs --geometry`
-writes work/geometry.json for the overlay tools; `extract-wm09-map.py`, `extract-kvm17-floors.py` crop the missing maps. Library tokens
+the map-ready checks, used after `tile-correlate.py`/overlay verification). `build-library.mjs --geometry`
+writes work/geometry.json for the overlay tools; `extract-wm09-map.py` crops the missing map. Library tokens
 now also include `Zombie-*` markers and `Surprise Spawns`.
 
-Outcome: only kvm-09 (F tiles) stays text-only (dd-04 became map-ready later, see "Token clamping and the dd-04 mall map"). wm-17
-(3R was really 4V r0), wm-18, wm-32, wm-45, wm-46, wm-52, kvm-07 (AI-verified, user-approved) and kvm-17 (3 boards, floors 2-3 as
-`extraMaps`) are now map-ready. `missionLibrary.tokens.test.ts` asserts start + spawn and coloured objectives per map-ready mission
+Outcome: wm-17 (3R was really 4V r0), wm-18, wm-32, wm-45, wm-46 and wm-52 are now map-ready. `missionLibrary.tokens.test.ts` asserts start + spawn and coloured objectives per map-ready mission
 (documented art-only exception lists). Caveats: zombie-marker types guessed from ring colour (noted per file); wm-46's open-field joins
 fail the connector/building rules (listed as known in those tests); shapes.ts gained wm-17/18/52.
 
@@ -784,157 +763,25 @@ wm-50 is map-ready (tiles 8V r180, 5V, 36V, 37R, 38V, 39R; `overrides.json` `til
 `sg` appears in the wizard's expansion list because a library mission needs it; WM50 is only selectable when `sg` is owned. The sg
 tile faces are `LIBRARY_ONLY_TILES` (not in the procedural pool).
 
-## Adapted missions (`udo`)
+## Original missions (`original`)
 
-Source `udo` holds missions adapted from the 542 sheets of Udo's 3D World Zombicide Mission Generator Hall of Fame
-(https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/). The app is open source and non-commercial; each adapted mission keeps the
-original's map and idea and credits the sheet, but the text is our own rewrite (setup the sheet left implicit, explicit counts, car rules, ordered
-objectives, survivors, difficulty, duration). Nothing of Udo's is committed: no sheet images and no raw extracted text (those stay in the
-git-ignored `scripts/hof/`, see its README); the committed data are our transcription of the map (tile cell + rotation, token positions) and our text.
+50 missions (`orig-01`..`orig-50`, codes `OM01`..`OM50`) written for this app. The maps and tokens come from the app's own procedural generator
+(`scripts/missions/original/generate.mjs`, one recorded seed per mission); every text is written by hand. Labelled "inspired by community
+missions": the ideas are of the genre, nothing is copied. All use 2nd edition tiles; at least 20 need the core box only.
 
-* Data: `scripts/missions/adapted/udo-NN.json` (`id`, `code` `UDO-NN vN`, `title`, `author` "Udo's 3D World Zombicide Mission Generator", difficulty,
-  survivors, duration, intro, objectives, specialRules, `tags`, `reference {url (original sheet jpg), version, note}`, `map.tiles[] {tileName, col, row,
-  rotation, score}` (score = correlation with the sheet, provenance only) and `tokens[] {tokenName, x, y, rotation, scale?}` where x/y are in tile units of the
-  whole map, 0,0 = top-left corner, so library px = unit x 128 and rotation is the app's own clockwise token angle - no door/car offsets).
-* `build-library.mjs` (block "adapted missions", after the extra-map split) validates (catalog tiles, one box per physical tile number, no shared cell,
-  tokens on a tile, known token names; a failure is a `review.md` warning and the mission is skipped) and emits `source: 'udo'`, `mapReady: true`,
-  `tokensPartial: true`, materials from `tileExpansion`, tags `adapted` + motif and the `reference`. They have no review proposals
-  (`missionReview.test.ts` counts the non-udo missions) and are skipped by the "official joins" statistics.
-* Versioning: `code` carries the adaptation version (`UDO-01 v1`) and `reference.version` the same; bump both when the rules or map of an adapted mission
-  change. The sheet URL is the only link to the original.
-* Map transcription (`scripts/hof/map-from-sheet.py`): sheets draw the official tile art at 250 px per tile starting under the title, so the map rect is
-  found as the non-white block, cut into 250 px cells and each cell correlated (inner 60 %, grey, 96 px, like `tile-correlate.py`) against all 2E faces
-  (1R-35V) in 4 clockwise rotations with a one-box-per-tile-number assignment. Scores are 0.75-1.00 (0.38-0.67 on a few dark or faded cells), margins to the
-  runner-up 0.22-0.74; cross-checked against the sheet by eye and its "Needed Tiles" list.
-* Tokens (`scripts/hof/sheet-tokens.py`, `sheet-grid.py`): the sheet prints the app's own token art 1:1, so template matching at scale 1 in 4 rotations
-  finds spawns/start/exit/objectives/cars (0.9-0.99) and doors (0.72-0.74, per-kind cut-off); every sheet was checked on a coordinate overlay and doors hidden
-  under cars or panels were added by hand. Survivor/zombie icons and items drawn only as tile art are not placed.
-* Interpretation: red-dashed black tokens = Objective-Red (survivor spots / building materials), coloured dashes = Objective-Blue/Green, red squares =
-  Door-Closed-Red, the numbered red skull = Spawn-StartingSpawn, cyan skulls = Spawn-Blue (inactive until a rule activates it). The sheets' "hidden spawn
-  cards on unrevealed tiles" mechanic is dropped: all printed tiles are on the table, every red spawn is active, only blue ones wait for a trigger.
-* Known caveats: the generator that made the sheets does not check street/building seams, so udo-02 (23V|2R, 24R|3V) and udo-07 (17R|16R) have joins the
-  connector rule rejects (listed in `connections.test.ts` `KNOWN_BAD`; `annotationJoins.test.ts` / `edgeBuildingRule.test.ts` skip `udo`). The barricade
-  missions (udo-03, udo-08) define the entrances as the doors / open doorways of the building with the green marker (udo-08: the 5 door tokens of the two joined
-  buildings); for udo-03 the doorway list was not derivable from the tokens alone. udo-05 has no start token on the sheet where a portrait sits half hidden
-  under the blue spawn panel; a Survivor Starting Zone was placed there. The map of udo-05 and udo-08 comes from faded sheet renders.
-* Wizard: 5th entry in `SOURCES`, default ON (`DEFAULT_GENERATOR_SETTINGS.sources`); `SETTINGS_VERSION` 7 appends `udo` to a stored `sources` list from an
-  older blob (version < 7); a later untick persists because the blob is then saved as v7. Labels `generator.source.udo` (en/es/fr).
-* Skipped candidates: "Last Family" (20260814065156163997) lists 2e-7R twice (impossible with one box); near-duplicate "A new / Our last Family" rescue
-  sheets; "The end of our Journey" (dogs as survivors: no dog tokens); no "food" motif exists among the supported-tile sheets.
+* Data: `scripts/missions/original/orig-NN.json` (see that folder's `README.md`). `build-library.mjs` validates tiles, cells, token names and
+  positions and emits `source: 'original'`, `mapReady: true`, `tokensPartial: false`. They have no review proposals and are left out of the
+  de-hyphenation corpus and of the statistics over transcribed ("official") boards.
+* Tests: `src/data/originalMissions.test.ts` (ids, distribution, token/text consistency, keys outside their locks, no shared title, board or
+  8-word run with any other library mission). `scripts/missions/original/check-originality.mjs` compares against the removed missions too
+  (needs the local archive).
 
-## Classic missions (`classic`)
+## Removed sources and the local archive
 
-152 community-made (fan) missions for Zombicide 1st edition ("Classic"), collected on boardgamecompendium.com and credited to their designers (the site's own "Official" tag / `is_official` flag is not authoritative and is ignored), are
-imported as source `classic`. Third-party files: they live in the git-ignored `references/missions/classic/<box>/classic-<id>/{mission.pdf,page-N.webp,meta.json}`
-(see `references/README.md`) and are only read by the offline scripts (always `python -I`). Nothing of them is committed except the derived `raw/classic-*.json`
-and the generated library. Wizard source `classic`: **default OFF**; its missions are only admitted when the Classic boxes are owned (see "App side").
-
-### Pipeline
-
-```bash
-python -I scripts/missions/extract-classic.py            # text -> scripts/missions/raw/classic-<id>.json (+ classic-manual.json)
-python -I scripts/missions/classic-map.py [--debug] [--dry] [classic-a09 ...]   # tiles -> same raw record; --debug writes scripts/missions/work/classic/<id>/{debug,map}.png
-npm run missions:build                                    # raw + overrides -> missionLibrary.generated.ts + review.md
-```
-
-* `extract-classic.py` (PyMuPDF): reads text lines with font information. Roles: heading fonts (`OBJECTIVES` / `SPECIAL RULES`), `GorriSans` = intro, bold
-  run after a bullet = rule title, `1–` numbered lines = ordered objectives, `Tiles needed: 1B, 2C & 5C (x2)` (also the "You will need the following tiles..." form) ->
-  `tilesNeeded` (+ `tilesCounts` for `(xN)`), legend/condensed fonts ignored. Survivors/duration come from the printed header line (`6+ SURVIVORS` ->
-  min 6, max 6; `4+` -> 4..6), the title/difficulty label/designer from `meta.json`. U+FFFD, ligatures and soft hyphens are repaired. Some rules are printed without a
-  bold name: they get an empty title (the booklet prints only the description).
-* `classic-manual.json` holds hand transcriptions: the 12 PDFs without a text layer (a01-a08, a16, c06, c07, c18) are **blank** (only `page-N.webp`
-  carries the mission), so text was transcribed from the page images and the map rectangle (`mapRect` = `[page, x0, y0, x1, y1]` in webp pixels) was measured by
-  hand; e08, e12 and ce05 are text-layer PDFs whose layout the parser cannot read (patched, `transcribed` note in the raw record).
-  **`verifiedMap`** (29 missions: a23 a24 a32 a38 a39 a40 a43 a44 a46 a49 a52 c04 c36 c40 c45 c46 c47 c54 c61 ce01 ce04 ce05 cp-sc cp-tlw e03 e08 e11 xh01 zf07) is the
-  hand-verified map override: `{page, rect:[x0,y0,x1,y1] (page-N.webp px), grid:[cols,rows], cells:[[code,col,row(,rotation)]], render:'pdf'|'webp', boards:[{page,rect,grid,at}]}`.
-  The human reads the map block, the grid and the tile of every cell from the page picture + the printed tile-id diagram (the map may sit on ANY page - ce05 p2, ce01 p2,
-  cp-sc p8 - and the diagram may be rotated/flipped against the map, a44 = 180 degrees, zf07 left board = 90 degrees); `classic-map.py` then only measures the rotation per
-  cell (4 clockwise rotations, optional 4th cell element forces one) and writes the tiles with `confidence: 1`, `verified: true` (real score kept in `score`). `build-library.mjs`
-  exempts such a record from the 0.6 floor and from the printed-list equality / no-list checks (the physical-tile, shared-cell and catalog checks still apply). Several
-  `boards` (c04 two floors on two pages, ce04 two floors on one page) are cropped separately and pasted side by side with one empty column between them (`at`), exactly like the
-  library's extra-board convention; the token detector reads the same stitched picture (`classic-map.py stitch()`), so token coordinates equal tile coordinates. Corrections
-  found this way (the printed list was wrong or incomplete): ce01 prints 1P but the map has 11P; e03 prints 2B but the map has 6B; e08 prints 4D but the map has 4B; c36 adds 18P,
-  c40 adds 16P, cp-sc adds 7B, cp-tlw adds 5C/5E/7B; ce05's diagram "5P" is the base tile 5F; a46 (5R/7V separate board) and zf07 (two missions joined) are laid out as one grid (gap < 0.1 tile).
-  To fix a Classic map: edit its `verifiedMap`, then `extract-classic.py classic-<id>`, `classic-map.py --debug classic-<id>`, `detect-classic-tokens.py --debug classic-<id>`, `npm run missions:build`.
-* `classic-map.py`: map blocks = the page's big raster images (and unions of touching images: some maps are stitched from pieces), clipped to the page. For each
-  block and each grid hypothesis (cols x rows, square cells, `cols*rows` = number of printed tiles .. +4 holes) the block is rendered at 250 px per tile and
-  every cell is scored against every printed face in 4 clockwise rotations. The score is a **patch-wise trimmed correlation** (4x4 grey patches of the inner area,
-  mean of the best 65 % of the textured patches) after a small offset search (`matchTemplate`, +-28 % of a tile): a plain whole-tile correlation drops to 0.2-0.3 as soon as a car, door
-  or objective token covers part of a tile, the trimmed one stays at 0.85-0.99. A second pass (only when the best fit is < 0.8 or a tile < 0.6) re-scores the three best-looking blocks with
-  the art allowed 0.87/1.15/1.3 x the cell pitch (a few maps draw the tiles larger than the grid). The Hungarian algorithm assigns every printed tile to one cell; a grid cell left over
-  is checked against all other faces of the mission's boxes (accepted at >= 0.75, flagged `tilesNotPrinted`, so the library tile-list check fails). Output tiles carry
-  `score` (raw), `margin` (to the runner-up rotation / face) and `confidence` = score; `mapDetection` the mean.
-* `build-library.mjs`: `TILE_NAMES` also takes the generated `classic-<expansion>-<code>` ids, read as text from `src/data/gameManifest.generated.ts` (codes are unique
-  across the five boxes, so printed `2B` -> `classic-base-2B` is never ambiguous; an ambiguity throws). `materials` = `classic-base | classic-prison-outbreak |
-  classic-toxic-city-mall | classic-rue-morgue | classic-angry-neighbors` (`tileExpansion()`), derived from the printed tile list (also for text-only missions), else from
-  the "required boxes", else `classic-base`. mapReady = the usual rules, **confidence >= 0.6** (raw correlation: wrong faces score <= ~0.4), the physical-tile rule below and the tile list equal to
-  "Tiles needed" (a mission without a printed list is never map-ready). Verbatim text is kept like the kvm fan missions. Tag `classic`. Arcs: Bob's Campaign (a42-a44,
-  `classic-bobs-campaign`) and A Taxi Saga (a49-a51, `classic-taxi-saga`); the other `is_campaign` pages (Gaming Nights, Arson, Boomtown, Switch City...) are stand-alone single missions.
-
-### Tokens (`detect-classic-tokens.py`)
-
-All 152 Classic missions are map-ready and carry tokens (none is text-only). Sibling of `detect-tokens.py`, but the Classic pages print the **same art the app ships**
-as Classic token art, so the templates are `public/images/{tokens,objectives}/classic-*.png` themselves (no legend harvesting) and the best match's rotation is directly
-`PlacedToken.rotation` (no door/car offsets as for 2E).
-
-* **Names (decision)**: Classic missions use the **Classic token names** (`classic-base-Spawn-Point-Red/Blue`, `classic-extras-Starting-Area`, `classic-base-Exit`,
-  `classic-base-Door-{Neutral,Blue,Green}[-Open]`, `classic-base-Objective-{Red,Blue,Green}`, `classic-base-Car-{Police,Pimpmobile}`; prison/rue-morgue/toxic art for their
-  expansion tokens: Spawn-Point-{Green,Violet,White,Yellow}, Door-{Violet,White,Yellow}[-Open], Objective-{Violet,White,Yellow}, Switch-*, Car-{Taxi,Hippiemobile,Muscle-Car},
-  `Spawn-Locator-1..6`, `Event-Trigger-Question`, `Door-Pink`, `Objective-Pink`, `Barricade-Complete`, `Mall-Door-Closed`). Reason: the booklet legend (`TokenLegendBox`) shows the token's
-  own image + its `tokens.names.*` label, so the legend icons are exactly the ones printed on the Classic page (a 2E `Spawn-Red` or `Survivor Starting Zone` would show different art on a
-  Classic map); all these ids exist in `GENERATED_TOKENS` / `tokens.names` (en/es/fr) and `tokenImageUrl` resolves their folders. The only 2E-free gap is the green zombie spawn: the sole
-  Classic green art is the prison one, used on every box. Expansion art is only matched on missions whose tiles come from that box (`allowed()`).
-* Matching: map block rendered at 400 px/tile (PDF) or native (blank-PDF webp missions) **plus a 0.25 tile margin** (start areas / spawns print on the border); per-page token-size factor `g`
-  (`calibrate()`: printed tokens are not the same fraction of a tile on every page, a41 is 1.25x) then multi-scale / 4-rotation (cars 15 degree) normalised correlation per kind with floors
-  (spawn .62, start/exit .70, door .76 / open .72, objective .74, car .61, mall door .66, switch .74, locator/trigger .72, barricade .80), a mean-colour guard, a bright-ring guard for white
-  doors, and NMS where a token printed ON a car or pile does not suppress the car. Border slivers (spawn zones cut in half by the picture edge) are found by a colour-run pass
-  (`sliver_spawns`, score 0.6, rejected next to objective piles) and small start areas by a second scale search.
-* Output `tokens/classic-<id>.json` (board frame, 128 px/tile, `score`, `kind`, `sizeFrac`, `scale`); `build-library.mjs` reads it through the normal `libraryTokens` path (`classic-` names are always kept, no
-  rotation offsets, edge tokens get a 0.12 tile slack in the on-a-tile check). **Scale = the printed size** (`scale` in the file; spawn ~0.18, door ~0.15, objective ~0.18, start ~0.135, car ~0.2)
-  rather than the manifest default, which is ~1.5-2.3x larger than the printed tokens; change `scale` in the detector if the map looks too fine. Rotation of spawns/doors follows the print (0/90/180/270).
-* Full run ~30 min (`--debug` overlays in `work/classic/<id>/tokens-debug.png`); `--patch` re-does only the cheap extras, `--only=car,door` re-does kinds.
-* Result: door 906 (Neutral 660 + Open 115, Blue 38, Green 35, ...), objective 667 (Red 555, Blue 45, Green 37, prison/pink 30), spawn 515 (Red 416, Blue 59, prison colours 40) + 66 locators, start 124, exit 78, car 104,
-  mall door 53, event trigger 31, switch 32, barricade 12. Every map-ready mission has tokens; start area missing only on a17, a23 (rule: no starting area on the map), c23, c35, ce03 (none printed on the map, checked by eye) and no spawn on a02, a40 (numbered
-  spawn markers only); 46 missions print no exit. Tests (`classicMissions.test.ts`): tokens present, start + spawn (with those exception lists), names in the Classic manifest, inside the map +-0.2 tile.
-* Accuracy: all 104 car hits and the 48 lowest-scoring spawn/exit/start and 64 lowest-scoring objective/door/switch hits were viewed on contact sheets (no false positive left after the fixes below);
-  full overlays viewed on a03 a09 a12 a15 a21 a28 a41 c02 c07 c14 c20 c23 c35 c37 c41 c42 c43 c52 ce03 cp-gn3 e04 r01 xh02. Fixed during review: spawn slivers on objective piles (cp-gn3), white-door junk on grey
-  road (ring guard), Mall-Door-Open matching cell doors (template dropped), cars hidden by NMS under objectives.
-
-* **Hand fixes (`scripts/missions/token-fixes/classic-<id>.json`)**: the detector is never edited by hand; corrections are `add` / `remove` / `replace` lists applied by `build-library.mjs`
-  (`applyClassicFixes`, end of `libraryTokens`, after tokens/vision/overrides) so they survive detector re-runs. Units = library world units (128 per tile, origin = top-left of tile (0,0),
-  the `x`/`y` of `tokens` in the generated library; multi-board `verifiedMap` missions use the same stitched frame). `remove`/`replace.from` match the nearest token of that name within 0.3 tile
-  and the **build throws if nothing matches** (stale fix), as it does for unknown token names or an add outside the tiles; missing `scale` = median detector scale of that token name. Fixed tokens have
-  confidence 1. Format, valid names and what they look like: `scripts/missions/token-fixes/README.md`. Review tool: `python -I scripts/missions/token-review.py classic-a03 ...` writes
-  `work/token-review/<id>.png` (page map left, app tile-art render with the current final tokens right, grid in tiles/units) and prints the token list; rebuild with `npm run missions:build` first. Test:
-  `classicMissions.test.ts` (fix files reference known missions / token names). Reviewed so far: a03 (second car added), a40 (note only).
-
-### Physical-tile rule (derived from the data)
-
-Printed lists show which faces never share a mission; as a perfect matching it gives:
-
-* **Zombicide (base)**: nine double-sided boards `1B/3B`, `1C/3C`, `2B/6B`, `2C/6C`, `4B/5B`, `4C/5C`, `4D/5D`, `4E/5E`, `5F/7B`. B/C are *not* faces of one board (A1 prints 1B and 1C together).
-* **Rue Morgue / Angry Neighbors**: double-sided by number like 2E (`3R`/`3V` = one board).
-* **Prison Outbreak (1P-18P) and Toxic City Mall (1M-8M)**: single-sided, every code is its own board (no co-occurrence matching exists).
-* A tile printed `(x2)` (E6: 2M, 8M; XH2: 6P, 11P) really appears twice and is allowed to repeat. Tiles listed twice in a malformed list (A38 "8V 7V") are deduplicated.
-
-### App side
-
-* `LibrarySource` has `'classic'`; `src/generator/expansions.ts` `CLASSIC_EXPANSIONS` (ids above, labels reuse `games.classic.expansions.*`). The Collection step lists a
-  separate "Zombicide 1st edition (Classic) boxes" group (only when the library has missions for them), not owned by default and untouched by the Core/All presets; `filterLibrary` needs
-  every material owned, so Classic missions need the right boxes ticked. `SOURCES` has `classic`; `DEFAULT_GENERATOR_SETTINGS.sources` is unchanged and `migrateSettings` keeps it when stored.
-  Locale keys `generator.source.classic`, `generator.collection.classic(Help)` (en/es/fr).
-* The procedural generator stays 2E only (`TILE_ZONES` has no Classic data; `eligibleProceduralTiles` ignores the Classic ids). `libraryMissionToMission` works unchanged: Classic ids render in the editor through `tileImageUrl`.
-* Tests: `src/data/classicMissions.test.ts` (also the printed tokens).
-
-### Result
-
-152 raw records (140 text-layer PDFs, 12 transcribed from page images). **All 152 map-ready, 0 text-only**: 123 by tile-art correlation (102 with every tile >= 0.8, 25 in 0.6-0.8 - checked by eye on a05, c03, a18, e10: layouts right, low scores come from police cars / doors covering the tile) and 29 hand-verified (`verifiedMap`, see above; they were rejected by the automatic read because of wrong map blocks on multi-page / multi-board / rotated-diagram pages, tiles under tokens or rubble scoring < 0.6, or a printed list that does not match the map). Verified tiles under big tokens still score low (a40 9V, a46 9R, c47/c54 8M, e11 3C, xh01 4D, zf07 5P ~ 0.2-0.5): their rotation was checked against the other three rotations and the street edges. Six missions print no
-duration ("Special") and default to 60/60 min with a review warning. `review.md` lists every reason.
-
-### Known gaps
-
-* Printed tokens that have no Classic art or no detector yet: prison cell doors (neutral/green striped strips), Toxic City Mall double doors / rubble / toxic zombie standees, tents, helicopters, noise, observation tower, the faded striped "zone" areas, and the orange numbered circles (spawn order, custom rules). Cars sitting under an objective token can score below the car floor (a03 finds 1 of 2).
-* Classic maps that do not fit a regular grid would be marked `mapReady: false`; none is left (multi-board pages are stitched via `verifiedMap.boards`).
+Earlier versions also shipped other fan-made sources (`kvm`, `kvmgn`, `udo`, `classic`). They were removed from the library together with
+their import scripts and data; a local, git-ignored copy sits in `archive/` (see the README in each subfolder). Their board outlines remain in
+`src/generator/shapes.ts` so that random maps are unchanged. Classic (1st edition) tiles, tokens and boxes are still part of the editor;
+`CLASSIC_EXPANSIONS` in `src/generator/expansions.ts` lets a user own the Toxic City Mall box that `dd-04` needs.
 
 ## Shortened texts (`scripts/missions/shortened.json`)
 
@@ -947,11 +794,7 @@ stays verbatim, so a re-extract never loses or silently reverts the shortening; 
 rules (the campaign-chapter PDFs repeat "Each Objective gives 5 experience points" and the car rules per stage) and removes parser
 debris (truncated rules, stray tile lists). Edit this file, not the generated TS.
 
-Measured on the Classic source (the only one that overflowed at the default settings, A4, 1 column pair): `classic-a06`, `c50`, and the
-campaign chapters `cp-ars`, `cp-bt`, `cp-gn1..5`, `cp-sc`, `cp-tlw` and the tank supplement `zf07` (12 missions, 1-3 continuation pages
-each). All wm/kvm/kvmgn/dd/udo/fanmade missions already fit. After shortening no mission has a continuation page; they all keep
-their map on its own page (the page is full of text), a handful of the biggest ones (`zf07`, `cp-bt`, `cp-tlw`) sit within a few
-percent of the limit, so adding text to them brings the continuation page back.
+No current mission needs an entry. The original missions are kept within 1500 characters by `originalMissions.test.ts`.
 
 **Re-measuring** (`scripts/missions/measure-pages.mjs`, needs the dev server and a temporary `npm i --no-save playwright`): it loads
 every library mission into campaigns of 25 via `window.__campaignStore`, waits for the text flow and prints the ids whose
@@ -962,7 +805,7 @@ many short rules cost more than one long one), always re-measure.
 
 ## Text review (`scripts/missions/text-review.json`)
 
-Corrections found by comparing every library mission's text with its source sheet (70 missions). Keyed by mission id:
+Corrections found by comparing every transcribed mission's text with its source sheet. Keyed by mission id:
 `{ why, intro?, objectives?, objectivesOrdered?, specialRules? }` plus a top-level `_comment`. Every present field is the **full
 final value** for that mission (not a patch): `intro` / `objectives` / `objectivesOrdered` are replaced, `specialRules` is replaced
 wholesale (titles pass through `tidyRuleTitle`, so no final period). Apply order in `build-library.mjs`: raw -> text clean-up ->
@@ -977,23 +820,21 @@ shows; rules parsed as objectives (and objectives as rules); truncated sentences
 icons vanish from the text layer, so the numbers were rewritten in words); and "do these in any order, then exit" objectives, which are
 expressed in the objective wording because `objectivesOrdered` is per mission, not per objective.
 
-Entries must still fit ONE booklet page (see "Shortened texts" for re-measuring). After this pass `classic-zf07` overflowed and was
-condensed in the review entry itself (the `Targeting` rule was merged into `Tank Shells`); all 76 measured missions (the 70 reviewed plus
-the 12 condensed ones) have no continuation page, the tightest sitting at `sum` ~1760-1810 (`cp-bt`, `cp-gn1`, `zf07`, `c54`, `cp-tlw`, `cp-gn5`).
+Entries must still fit ONE booklet page (see "Shortened texts" for re-measuring).
 
 ## De-hyphenation (final text pass)
 
 PDF line-break hyphens ("Objec-tive", "Zom-bies") and ligature gaps ("fi rst", "seri ous") survive in `raw/*.json`. The last text step in
 `build-library.mjs` (apply order: raw -> text clean-up -> `overrides.json` -> `shortened.json` -> `text-review.json` -> de-hyphenation, over
-intro, objectives and rule title + description of every mission incl. adapted ones) joins `word-frag` / `word- frag` when the joined word occurs as
+intro, objectives and rule title + description of every transcribed mission) joins `word-frag` / `word- frag` when the joined word occurs as
 a standalone word elsewhere in the corpus or in `DEHYPHEN_ALLOW`, unless the hyphenated form is in `DEHYPHEN_DENY` (real compounds such as `re-roll`,
 `ka-boom`); `SPLIT_PAIRS` lists known ligature gaps. Every change is listed in `review.md` ("De-hyphenation"); audit it after adding missions
 and extend the deny/allow lists instead of hand-editing generated text. Joining only shortens text, so page-fit is unaffected.
 
 ## Mission Library modal
 
-`src/components/library/MissionLibraryModal.tsx`, opened from the sidebar's **Mission Library** button (`AppShell` -> `Toolbar.onOpenLibrary`, second button after Campaign Generator). It loads the lazy chunk via `loadMissionLibrary()` (never import `missionLibrary.generated` statically) and lists only `OFFERED_SOURCES` (exported from `generator/librarySelector.ts`, shared with the wizard's source checkboxes; `fanmade` is never shown). Filters: text (title/code/tags), source, difficulty, and an "Include map tokens" checkbox (default on) that is passed to `libraryMissionToMission(lm, undefined, { includeTokens })`. Cards mount `MapThumbnail` only after an `IntersectionObserver` (rootMargin 200px; renders immediately if IO is missing) reports them near the viewport, because there are ~240 missions; the thumbnail click opens the wizard's `.gen-lightbox` (560px; Escape closes the lightbox first, then the modal). **Add to campaign** appends a fresh `libraryMissionToMission` result named `M<count+1> - <title>` (same convention as `slotsToMissions`), keeps the modal open, flashes "Added" for 1.5s, and cards whose `lm.id` equals any campaign mission's `source.libraryId` show an "In campaign" badge. Adding the same mission twice is allowed. CSS is the `.library-*` block at the end of `styles/generator.css`.
+`src/components/library/MissionLibraryModal.tsx`, opened from the sidebar's **Mission Library** button (`AppShell` -> `Toolbar.onOpenLibrary`, second button after Campaign Generator). It loads the lazy chunk via `loadMissionLibrary()` (never import `missionLibrary.generated` statically) and lists only `OFFERED_SOURCES` (exported from `generator/librarySelector.ts`, shared with the wizard's source checkboxes; `fanmade` is never shown). Filters: text (title/code/tags), source, difficulty, and an "Include map tokens" checkbox (default on) that is passed to `libraryMissionToMission(lm, undefined, { includeTokens })`. Cards mount `MapThumbnail` only after an `IntersectionObserver` (rootMargin 200px; renders immediately if IO is missing) reports them near the viewport, because there are over 100 missions; the thumbnail click opens the wizard's `.gen-lightbox` (560px; Escape closes the lightbox first, then the modal). **Add to campaign** appends a fresh `libraryMissionToMission` result named `M<count+1> - <title>` (same convention as `slotsToMissions`), keeps the modal open, flashes "Added" for 1.5s, and cards whose `lm.id` equals any campaign mission's `source.libraryId` show an "In campaign" badge. Adding the same mission twice is allowed. CSS is the `.library-*` block at the end of `styles/generator.css`.
 
 ## Credits (License dialog)
 
-`scripts/missions/build-credits.mjs` derives `src/data/missionCredits.generated.ts` from the library `author` fields. Corrections made: the DD missions (dd-01..04) are by Doug Dinneen (`authorDefault` in build-library.mjs and the `author` of raw fanmade-29..32), not KristovM; classic authors come from the sheet text (`cleanClassicAuthor(raw.credits)`) and are fixed per mission via `overrides.json` `"author"` (classic-e11 was truncated to "Jean Le", now "Jean-Philippe Guillemain & Jean Le Bail"); `split()` now also splits non-wm authors on " & " (but never " and ", which is a couple in classic-c50). Spellings printed on the sheets win over meta.json designers (c14 Le Jeune, c22/c23 Alley, c59 Fisher, a08 Raoult). dd-04 raw text had stray mid-sentence newlines, removed in raw/dd-04.json.
+`scripts/missions/build-credits.mjs` derives `src/data/missionCredits.generated.ts` from the library `author` fields. The DD missions (dd-01..04) are by Doug Dinneen (`authorDefault` in build-library.mjs and the `author` of raw fanmade-29..32). dd-04 raw text had stray mid-sentence newlines, removed in raw/dd-04.json.

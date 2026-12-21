@@ -33,15 +33,12 @@ scripts/missions/__pycache__/
 # tile annotator build output (dev tool, never shipped)
 dist-annotator/
 
-# Udo Hall of Fame working data (third-party sheets and raw extractions stay local; see scripts/hof/README.md)
-scripts/hof/images/
-scripts/hof/extracted/
-scripts/hof/*.log
-scripts/hof/__pycache__/
-
 # source mission pdfs/images (third-party, local only; see references/README.md)
 references/missions/
 scripts/references/__pycache__/
 
 # local handover / implementation plans
 docs/plans/
+
+# local archive of missions removed from the library (not tracked; see the README.md in each archive/ subfolder)
+archive/

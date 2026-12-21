@@ -1,7 +1,0 @@
-{
-  "add": [
-    { "tokenName": "classic-prison-outbreak-Observation-Tower", "x": 64, "y": 327, "rotation": 0, "scale": 0.145 },
-    { "tokenName": "classic-prison-outbreak-Observation-Tower", "x": 192, "y": 327, "rotation": 0, "scale": 0.145 }
-  ],
-  "note": "Added the 2 observation towers. Abomination silhouettes skipped."
-}

@@ -5,7 +5,7 @@ Usage:  python -I scripts/missions/detect-tokens.py [--debug] [--all] [--thresh 
 
 Inputs : raw/<id>.json (tiles with rotation/confidence, mapFile, extraBoards, rotationDetection.inset),
          work/<id>/map.png (+ extra board images), public/images/tokens/*.png (2E token art),
-         src/data/missionLibrary.generated.ts (to find the mapReady ids; --all = every raw wm/kvm/dd json
+         src/data/missionLibrary.generated.ts (to find the mapReady ids; --all = every raw wm/dd json
          whose tiles all have confidence >= 0.5).
 Outputs: tokens/<id>.json            [{tokenName,x,y,rotation,score,board,tile{..},local{fx,fy,row,col},
                                       onBoardEdge,edge?, sizePx, scaleRel}]
@@ -58,7 +58,7 @@ def factors_for(name):
 # per-type minimum final score (flat-interior templates give spurious high scores)
 MIN_SCORE = {"Car": 0.86, "Noise": 0.86, "Door": 0.88, "Door-Open": 0.85, "Objective": 0.82, "Pimweapon": 0.82, "Exploration": 0.85, "Trapdoor": 0.85, "unknown": 0.8}
 def min_score(name, thresh):
-    # most specific prefix wins (Door-Open is a little lower than Door: the low-res kvm open doors score 0.86-0.90)
+    # most specific prefix wins (Door-Open is a little lower than Door: low-res open doors score 0.86-0.90)
     ks = [k for k in MIN_SCORE if name.startswith(k)]
     return max(thresh, MIN_SCORE[max(ks, key=len)] if ks else 0)
 DEFAULT_THRESH = 0.72

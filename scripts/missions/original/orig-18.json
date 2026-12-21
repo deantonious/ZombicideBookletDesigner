@@ -1,0 +1,265 @@
+{
+ "id": "orig-18",
+ "code": "OM18",
+ "title": "Closing Time",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 75,
+ "durationMax": 90,
+ "tags": [
+  "timed",
+  "hold"
+ ],
+ "intro": "The museum doors are on a timer that nobody can override. When the steel shutters fall at midnight, whatever is inside stays there for good, including you.",
+ "objectives": [
+  "Recover 6 Red Objectives, the exhibits.",
+  "Every Survivor must leave via the Exit Zone before time runs out."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Line up at the Survivor Starting Zone and set 12 spare tokens aside as a countdown. Any open doors are jammed that way."
+  },
+  {
+   "title": "Midnight",
+   "description": "Remove one countdown token in each End Phase. When none remain, the shutters close and any Survivor still on the map is lost."
+  },
+  {
+   "title": "Curator",
+   "description": "Each exhibit gives 5 AP and allows the holder to stretch the deadline once by returning 1 token to the countdown."
+  },
+  {
+   "title": "Gift shop",
+   "description": "The Pimpweapon Crate holds a single Pimpweapon."
+  }
+ ],
+ "generator": {
+  "seed": "original-18",
+  "expansions": [
+   "base",
+   "zc"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 4,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 6
+      }
+     ],
+     "exit": true,
+     "crates": 1,
+     "cars": 0,
+     "doors": true,
+     "openDoors": 2
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "4R",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "9V",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "1V",
+    "col": 2,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "3V",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "8V",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "5V",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "2V",
+    "col": 0,
+    "row": 2,
+    "rotation": 90
+   },
+   {
+    "tileName": "6V",
+    "col": 1,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "12R",
+    "col": 2,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.425,
+   "y": 2.562,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.674,
+   "y": 2.085,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.624,
+   "y": 2.474,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.469,
+   "y": 1.92,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.914,
+   "y": 0.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.3,
+   "y": 0.731,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.259,
+   "y": 1.71,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 2.604,
+   "y": 1.11,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 0.6,
+   "y": 0.391,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.5,
+   "y": 0.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.167,
+   "y": 2.833,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.845,
+   "y": 1.478,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.833,
+   "y": 1.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.778,
+   "y": 1.715,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.445,
+   "y": 0.478,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.485,
+   "y": 0.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.5,
+   "y": 2.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.52,
+   "y": 2.35,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.158,
+   "y": 0.502,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 1.773,
+   "y": 2.78,
+   "rotation": 0
+  }
+ ]
+}

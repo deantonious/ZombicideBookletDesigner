@@ -1,0 +1,194 @@
+{
+ "id": "orig-10",
+ "code": "OM10",
+ "title": "Canned Laughter",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "collect",
+  "stash"
+ ],
+ "intro": "A sitcom studio stocked its set kitchens with real food. The laugh track still plays from a backup battery, which is the worst possible thing for your nerves.",
+ "objectives": [
+  "Fill the crate: collect at least 4 of the 5 Red Objectives.",
+  "Haul the food out through the Exit Zone with all Survivors."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Your crew walks in from the Survivor Starting Zone. Nobody can shut the open doors: they are wedged."
+  },
+  {
+   "title": "Rations",
+   "description": "Each Red Objective is worth 5 AP and takes one inventory slot, which can be traded like Equipment."
+  },
+  {
+   "title": "Applause sign",
+   "description": "Whenever a Survivor takes a Red Objective indoors, spawn a Walker in the Starting Spawn Zone."
+  }
+ ],
+ "generator": {
+  "seed": "original-10",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "L5",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 5
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "openDoors": 2
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7V",
+    "col": 3,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "9V",
+    "col": 0,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "1R",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "5R",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "6R",
+    "col": 3,
+    "row": 1,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.5,
+   "y": 1.599,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.914,
+   "y": 1.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.13,
+   "y": 1.386,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 3.48,
+   "y": 0.604,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 3.142,
+   "y": 0.605,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Open-Red",
+   "x": 1.16,
+   "y": 1.599,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 1.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2,
+   "y": 1.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 2.505,
+   "y": 1.845,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 1.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 3.502,
+   "y": 0.15,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 3.5,
+   "y": 1.165,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.515,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.495,
+   "y": 1.842,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.505,
+   "y": 1.512,
+   "rotation": 0
+  }
+ ]
+}

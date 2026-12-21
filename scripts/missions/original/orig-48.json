@@ -1,0 +1,195 @@
+{
+ "id": "orig-48",
+ "code": "OM48",
+ "title": "Relay Race",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 75,
+ "durationMax": 90,
+ "tags": [
+  "collect"
+ ],
+ "intro": "Fort command left a sealed order split into relay batons for security. Nobody told them the runners would be the ones chasing you.",
+ "objectives": [
+  "Hand off 4 batons: take each Red Objective with a different Survivor.",
+  "Open the order: take the Blue Objective.",
+  "Depart through the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Runners line up on the Survivor Starting Zone. Any door carrying a token is shut."
+  },
+  {
+   "title": "No solo sprint",
+   "description": "A Survivor holding a baton cannot take another. Each Objective gives 5 AP."
+  },
+  {
+   "title": "Sealed order",
+   "description": "The Blue Objective can only be taken when 4 different Survivors hold a baton. Then the Blue Spawn Zone activates."
+  }
+ ],
+ "generator": {
+  "seed": "original-48",
+  "expansions": [
+   "base",
+   "fh"
+  ],
+  "maps": [
+   {
+    "shape": "L6",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Blue"
+     ],
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "9R",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "3R",
+    "col": 1,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "18R",
+    "col": 2,
+    "row": 0,
+    "rotation": 180
+   },
+   {
+    "tileName": "16R",
+    "col": 3,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "20V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "6V",
+    "col": 0,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.255,
+   "y": 1.464,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.433,
+   "y": 0.229,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 3.786,
+   "y": 0.498,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 3.844,
+   "y": 0.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Blue",
+   "x": 1.156,
+   "y": 0.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.844,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 3.5,
+   "y": 0.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2,
+   "y": 0.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 2.35,
+   "y": 0.85,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.725,
+   "y": 1.775,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.5,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.78,
+   "y": 2.227,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.497,
+   "y": 0.708,
+   "rotation": 0
+  }
+ ]
+}

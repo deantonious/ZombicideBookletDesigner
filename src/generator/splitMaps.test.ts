@@ -147,7 +147,7 @@ describe('separate maps (split group)', () => {
 describe('settings migration (separate maps)', () => {
   const base = { ...DEFAULT_GENERATOR_SETTINGS, seed: 'x' };
   it('defaults and clamps', () => {
-    expect(SETTINGS_VERSION).toBe(7);
+    expect(SETTINGS_VERSION).toBe(8);
     expect(base).toMatchObject({ splitShare: 0, splitMaps: 2 });
     expect(migrateSettings({ survivors: 3, settingsVersion: 4 }, base)).toMatchObject({ splitShare: 0, splitMaps: 2 });
     expect(migrateSettings({ splitShare: 0.5, splitMaps: 3 }, base)).toMatchObject({ splitShare: 0.5, splitMaps: 3 });

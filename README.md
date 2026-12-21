@@ -12,7 +12,7 @@
 
 </div>
 
-Zombicide Campaign Builder lets you lay out whole campaigns of missions that look like the official booklets: a tile and token map editor, objectives and special rules, blood stains and item artwork, an auto-generated token legend and a printable page layout. There is also a random campaign generator and a library of 240+ published and fan-made missions to start from.
+Zombicide Campaign Builder lets you lay out whole campaigns of missions that look like the official booklets: a tile and token map editor, objectives and special rules, blood stains and item artwork, an auto-generated token legend and a printable page layout. There is also a random campaign generator and a library of 100+ official, fan-made and original missions to start from.
 
 ## Table of contents
 
@@ -72,7 +72,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 - **New Campaign** and **Load Example** create new entries in the library without overwriting your current campaign.
 
 ### Mission Library and Campaign Generator
-- **Mission Library**: browse and search 240+ missions with map previews and add any of them to your campaign.
+- **Mission Library**: browse and search 100+ missions with map previews and add any of them to your campaign.
 - **Campaign Generator**: a five-step wizard that builds a whole campaign from the expansions you own, survivors, length, difficulty curve and style (library missions, random maps, or a mix), with presets, house rules, seeds and per-mission rerolls. See the [generator user guide](docs/random-campaign-generator.md).
 
 ### Card Studio
@@ -99,7 +99,7 @@ Zombicide Campaign Builder lets you lay out whole campaigns of missions that loo
 | ![Objective Cards, Notes and Info box](docs/screenshots/18-cards-notes-infobox.png) | ![Artwork and Blood Stains](docs/screenshots/02-mission-page.png) |
 | Objective Cards, Notes & Info box | Artwork and Blood Stains sidebar |
 | ![Mission Library](docs/screenshots/19-mission-library.png) | ![Generator](docs/screenshots/10-generator-step1.png) |
-| Mission Library (240+ missions) | Campaign Generator, step 1 |
+| Mission Library | Campaign Generator, step 1 |
 | ![Generator preview](docs/screenshots/13-generator-preview.png) | ![Generated mission](docs/screenshots/14-generated-mission.png) |
 | Generator preview | A generated mission |
 | ![Extra map page](docs/screenshots/17-extra-map-page.png) | ![License and credits](docs/screenshots/16-license-credits.png) |
@@ -143,16 +143,15 @@ Type these tokens in descriptions, objectives and special rules (lowercase, in s
 
 ## 📚 Mission sources and credits
 
-Every mission in the Mission Library and the Campaign Generator was designed by someone else. Thank you to all of them. The same list is in the app under **License & Credits**.
+Thank you to everyone whose work is behind the missions of the Mission Library and the Campaign Generator. The same list is in the app under **License & Credits**.
 
 | Source | Missions | Notes |
 |---|---|---|
 | Official weekly missions | 50 | Published by CMON / Guillotine Games (Zombicide 2nd edition). Missions without a named designer are credited to the publisher. |
-| KristovM fan missions | 19 | Fan missions by KristovM, shared with the community. |
-| KristovM Gaming Nights | 9 | Gaming-night mission arcs by KristovM. |
 | Doug Dinneen DD missions | 4 | Fan missions by Doug Dinneen (@dumbdiety). |
-| [Udo's Hall of Fame (adapted)](https://udos3dworld.com/ZombicideMissionGenerator/HallOfFame/) | 8 | Maps and ideas from Udo's 3D World Zombicide Mission Generator Hall of Fame; the text was rewritten for this tool. |
-| Classic fan missions (1st edition) | 152 | Collected on [Board Game Compendium](https://boardgamecompendium.com/). Rights belong to their designers (and to Guillotine Games / Edge Entertainment for their published missions). |
+| Original missions | 50 | Written for this app, on maps from its generator, inspired by community missions. |
+
+Thanks also to KristovM, to Udo's 3D World and to the Classic fan mission designers ([boardgamecompendium.com](https://boardgamecompendium.com/)), whose missions were part of earlier versions of this library.
 
 <details>
 <summary>Official weekly mission designers</summary>
@@ -161,14 +160,7 @@ Henrique Garrigós, Keli L. Cruz, Ken Kelvin Oliveira, Rodrigo Sonnesso, Toi Von
 
 </details>
 
-<details>
-<summary>Classic fan mission designers (67)</summary>
-
-Aaron Lococo, Adam Decker, Alvaro Royo Andreu, Andrea Marcone, Arnd Felten, Artur Rymanowski, Billy Hayes, Bryan Sharkey, Caroline and Gareth Brough, Céline Egel, Céline Mathieu, Charlène Chacha, Charlène Daubelcour, Christophe Müller de Schongor, Claudiu Gîlmeanu, Clay Marcum, Daniel Winterhalter, Dorian Daubet-Lajus, Duncan Callander, Erik Yaple, Fábio M. Roncaratti, Geoffrey Fosseux, Hervé Fortin, Ian Summerfield, James Cachia-Garrett, Jason Mac Dougall, Jason Wilkins, Jean-Philippe Guillemain & Jean Le, Jeffrey Alley, Jerry Biolchini, John Holt, Julien Le Jeune, Justin Graves, Kevin Fisher, Lachlan Abrahams, Lucas McDaniel, Marc Declais, Marc Raps, Marcelo 'Groo', Marcus Polhmann, Mark Broadbridge, MarsEye, Mathieu Hanquer, Matt Hibbard, Matt Turnbull, Michael Baxter, Nicolas Raoult, Paul Cooper, Paul Murray, Rafael Roca, Regis Lutter, Ron Price, Samuel Udd, Scott Hill, Scott LeBlanc, Sean McDonald, Sergio Bac, Simone Burgio, Stanislas Gayot, Stéphane Blanc-Santelli, Stephen D. Forchielli, Sven Christian Plangger, Tim Thorson, Tim White, Toma LaLiada, Troy Mackaway, Xavier Hernandez.
-
-</details>
-
-## 💾 Data and persistence
+## 💾 Data and persistence## 💾 Data and persistence
 
 - Campaigns **auto-save to the browser's IndexedDB** in a multi-campaign library (`zc-campaign:<id>` + `zc-campaign-index` + `zc-active-campaign`). This is per site and per browser, so it is tied to the domain or subdirectory you deployed to, and clearing site data removes it.
 - **Export / Import** backs up one campaign or the whole library (`Export All`) to JSON, or moves campaigns to another browser or device. Importing accepts multiple files at once and preserves existing campaigns.

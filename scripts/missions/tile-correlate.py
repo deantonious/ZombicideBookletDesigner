@@ -6,7 +6,7 @@
 `tileName-in-library` selects the cell (tile as laid out in work/geometry.json, see token-grid.py); candidates default to
 the tile itself plus its other face. Prints the normalised correlation (inner 60% of the cell, grey, 96 px) of every
 candidate in the 4 clockwise rotations, best first. Scores: right tile ~0.55-0.9, wrong ~0.0-0.3 (tokens, sectors and
-the legend lower them). Used to verify low-confidence tiles (wm-17/18/32/45/46/52) and kvm-17 floors.
+the legend lower them). Used to verify low-confidence tiles (wm-17/18/32/45/46/52).
 """
 import json
 import os

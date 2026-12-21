@@ -1,9 +1,9 @@
 import type { Difficulty, TileRotation } from '../types';
 
-/** Where a curated library mission comes from (official lines + fan-made). */
-export type LibrarySource = 'wm' | 'kvm' | 'kvmgn' | 'dd' | 'fanmade' | 'udo' | 'classic';
+/** Where a curated library mission comes from: official weekly, Doug Dinneen's, or written for this app. */
+export type LibrarySource = 'wm' | 'dd' | 'fanmade' | 'original';
 
-/** The original a library mission was adapted from (`udo` source): a versioned pointer, not a copy. */
+/** A versioned pointer to an adapted mission's original, not a copy. No current library mission has one. */
 export interface LibraryReference {
   /** Public page / image of the original (e.g. the Hall of Fame sheet). */
   url: string;
@@ -35,8 +35,8 @@ export interface LibraryMission {
   durationMin: number;
   durationMax: number;
   /**
-   * Expansion ids as returned by `tileExpansion()`: 'base','zc','fh','rio','pariz','cbe2','sg'. Classic (1st edition) missions use the
-   * `CLASSIC_EXPANSIONS` ids ('classic-base', 'classic-prison-outbreak', ...) so a 2E collection never admits them.
+   * Expansion ids as returned by `tileExpansion()`: 'base','zc','fh','rio','pariz','cbe2','sg', plus the
+   * `CLASSIC_EXPANSIONS` ids for missions printed with 1st edition tiles (DD4 uses the Toxic City Mall ones).
    */
   materials: string[];
   intro: string;
@@ -54,7 +54,7 @@ export interface LibraryMission {
   tokens?: LibraryToken[];
   /** Always true when `tokens` is present: objectives/crates drawn as art are missing. */
   tokensPartial?: boolean;
-  /** Set for adapted missions (`source: 'udo'`): where the original came from. Carried into the created Mission's description. */
+  /** Set for adapted missions: where the original came from. No current library mission has one. */
   reference?: LibraryReference;
   /** Caption of the main map when the mission has extra maps (e.g. 'Map 1', 'Bastille'); default is the app's own caption. */
   mapLabel?: string;

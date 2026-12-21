@@ -3,7 +3,7 @@
 
 Usage:  python -I scripts/missions/report.py
 
-Only files produced by extract.py (ids starting wm-/kvm-/dd-) are covered.
+Only files produced by extract.py (ids starting wm-/dd-) are covered.
 Low-confidence tile = rotation confidence < LOW_CONF or best score < LOW_SCORE.
 """
 import glob
@@ -19,9 +19,11 @@ def load():
     out = []
     for f in sorted(glob.glob(os.path.join(HERE, "raw", "*.json"))):
         base = os.path.basename(f)[:-5]
-        if base.split("-")[0] not in ("wm", "kvm", "dd"):
+        if base.split("-")[0] not in ("wm", "dd"):
             continue
-        out.append(json.load(open(f, encoding="utf8")))
+        rec = json.load(open(f, encoding="utf8"))
+        if rec.get("source") != "community-map":  # map-crop records of extract-community-maps.py carry no text
+            out.append(rec)
     return out
 
 

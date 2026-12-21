@@ -1,6 +1,0 @@
-{
-  "replace": [
-    { "from": { "tokenName": "classic-base-Spawn-Point-Blue", "x": 248.3, "y": 16 }, "to": { "tokenName": "classic-prison-outbreak-Spawn-Point-Green", "scale": 0.178 } }
-  ],
-  "note": "Top-right Spawn Zone is green on the page (detected as blue)."
-}

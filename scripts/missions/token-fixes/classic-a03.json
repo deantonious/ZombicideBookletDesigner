@@ -1,8 +1,0 @@
-{
-  "add": [
-    { "tokenName": "classic-base-Car-Pimpmobile", "x": 256, "y": 198, "rotation": 352 }
-  ],
-  "remove": [],
-  "replace": [],
-  "note": "Second car (lower right of tile 5B/6C, nose to the left) hidden under the objective pile, missed by the detector."
-}

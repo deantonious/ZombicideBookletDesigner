@@ -7,7 +7,7 @@ import type { PlacedTile, TileRotation } from '../data/types';
 import { LIBRARY_ONLY_TILES } from '../data/tileZones';
 
 // The Squid Game faces (wm-50) are indoor-to-indoor joins that the street/building join rule does not model.
-const READY = MISSION_LIBRARY.filter((m) => m.mapReady && m.source !== 'classic' && !m.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName) || t.tileName.startsWith('classic-')));
+const READY = MISSION_LIBRARY.filter((m) => m.mapReady && !m.tiles.some((t) => LIBRARY_ONLY_TILES.has(t.tileName) || t.tileName.startsWith('classic-')));
 
 /** Adjacencies suspected of being rotation errors in the library (none found). */
 const KNOWN_BAD = new Set<string>([
@@ -18,11 +18,7 @@ const KNOWN_BAD = new Set<string>([
   'wm-46 26V@270 bottom / 27V@270',
   'wm-46 25V@90 bottom / 23V@0',
   'wm-46 27V@270 bottom / 7R@270',
-  // udo-*: faithful transcriptions of Hall-of-Fame sheets, whose generator places tiles without checking street/building seams.
   // Rotations were verified by correlation (>= 0.95 on both tiles); the printed seam is the mismatch.
-  'udo-02 23V@180 right / 2R@90',
-  'udo-02 24R@90 right / 3V@270',
-  'udo-07 17R@180 right / 16R@270',
 ]);
 
 describe('edgesCompatible', () => {

@@ -1,0 +1,157 @@
+{
+ "id": "orig-28",
+ "code": "OM28",
+ "title": "Parcel for Sector Seven",
+ "difficulty": "medium",
+ "difficultyLabel": "Medium",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "key",
+  "exit"
+ ],
+ "intro": "A courier contract does not end just because civilisation did. The parcel is addressed, stamped and paid for, and the depot that should have delivered it is locked.",
+ "objectives": [
+  "Find the depot key: take the Blue Objective.",
+  "Hand the parcel over to the recipient, who waits at the Red Objective.",
+  "With the signature in your pocket, head for the Exit Zone."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Signed for",
+   "description": "The Blue door of the depot is barred until the Blue Objective has been taken, and the first Survivor through it draws 1 Equipment card. Each Objective gives 5 AP. One Survivor carries the parcel from the start and hands it over by taking the Red Objective."
+  },
+  {
+   "title": "Fragile",
+   "description": "If the parcel bearer is eliminated, the parcel stays in that Zone and anyone may pick it up for 1 Action."
+  }
+ ],
+ "generator": {
+  "seed": "original-28",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "S4",
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 1
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "doorColors": [
+      "Blue"
+     ]
+    },
+    "lock": {
+     "door": "Blue",
+     "objective": "Blue"
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "1R",
+    "col": 0,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "8R",
+    "col": 0,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "4V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 2,
+    "rotation": 270
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Blue",
+   "x": 1.1,
+   "y": 2.386,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 0.599,
+   "y": 0.5,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 2.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.844,
+   "y": 0.833,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.475,
+   "y": 1.845,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1.156,
+   "y": 2.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.518,
+   "y": 2.827,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 0.495,
+   "y": 0.85,
+   "rotation": 0
+  }
+ ]
+}

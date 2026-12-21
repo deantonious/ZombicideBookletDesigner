@@ -65,7 +65,8 @@ describe('shapesInRange', () => {
 describe('official shapes', () => {
   it('match the non-rectangular boards of the map-ready library, and nothing else is irregular', () => {
     const found = new Set<string>();
-    for (const m of MISSION_LIBRARY.filter((x) => x.mapReady && x.source !== 'classic' && !x.tiles.some((t) => t.tileName.startsWith('classic-')))) { // Classic boards (a39 is L-shaped) never feed the 2E procedural shape catalogue
+    // the original missions are built from the catalogue, so only transcribed boards feed it
+    for (const m of MISSION_LIBRARY.filter((x) => x.source !== 'original' && x.mapReady && !x.tiles.some((t) => t.tileName.startsWith('classic-')))) {
      for (const t of [m.tiles, ...(m.extraMaps ?? []).map((e) => e.tiles)]) {
       const par = t.map((_, i) => i);
       const f = (x: number): number => (par[x] === x ? x : (par[x] = f(par[x])));
@@ -79,7 +80,7 @@ describe('official shapes', () => {
         const w = Math.max(...cells.map((c) => c[0])) / 2 + 1;
         const h = Math.max(...cells.map((c) => c[1])) / 2 + 1;
         if (cells.length === w * h && Number.isInteger(w) && Number.isInteger(h)) continue;
-        if (w > 4 || h > 4) continue; // kvm-07's 5x3 pyramid is wider than the generator's 4x4 shape catalogue
+        if (w > 4 || h > 4) continue; // a 5-wide board is wider than the generator's 4x4 shape catalogue
         const key = cells
           .map((c) => c.join(','))
           .sort()
@@ -88,16 +89,18 @@ describe('official shapes', () => {
       }
      }
     }
-    const listed = new Set(
-      OFFICIAL_SHAPES.map(
-        (s) =>
-          `${s.source}|${s.cells
-            .map((c) => c.join(','))
-            .sort()
-            .join(';')}`,
-      ),
+    // The catalogue also keeps the outlines of removed library missions, so that random maps do not change.
+    const cellsOf = (key: string) => key.slice(key.indexOf('|') + 1);
+    const listed = OFFICIAL_SHAPES.map(
+      (s) =>
+        `${s.source}|${s.cells
+          .map((c) => c.join(','))
+          .sort()
+          .join(';')}`,
     );
-    expect(found).toEqual(listed);
+    expect([...found].map(cellsOf).filter((c) => !listed.map(cellsOf).includes(c))).toEqual([]);
+    const ids = new Set(MISSION_LIBRARY.map((m) => m.id));
+    expect(listed.filter((k) => ids.has(k.split('|')[0]) && !found.has(k))).toEqual([]);
   });
 
   it('are present in the catalogue with their source id', () => {

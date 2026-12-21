@@ -1,0 +1,201 @@
+{
+ "id": "orig-15",
+ "code": "OM15",
+ "title": "Understudy",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 60,
+ "durationMax": 75,
+ "tags": [
+  "boss"
+ ],
+ "intro": "The theatre company is rehearsing still, in its own shambling way. Their leading man has grown enormous and unbearably committed to the role.",
+ "objectives": [
+  "Steal the script: take all 3 Red Objectives.",
+  "Lower the curtain: take the Green Objective to reveal the way out.",
+  "Exit, pursued by a monster."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "The group enters by the Survivor Starting Zone. Dressing room doors are closed. Treat the Abomination on the map as dormant scenery for now."
+  },
+  {
+   "title": "Places, everyone",
+   "description": "Each Red Objective gives 5 AP. When the third is taken, the Abomination wakes and the Green Spawn Zone becomes active."
+  },
+  {
+   "title": "Curtain call",
+   "description": "The Exit Zone is closed until the Green Objective is taken. No Survivor needs to fight the Abomination."
+  }
+ ],
+ "generator": {
+  "seed": "original-15",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "staircase6",
+    "plan": {
+     "spawns": 3,
+     "spawnColors": [
+      "Green"
+     ],
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": true,
+     "abominations": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "7R",
+    "col": 2,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "5R",
+    "col": 3,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "6R",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "9R",
+    "col": 2,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "8V",
+    "col": 0,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "2R",
+    "col": 1,
+    "row": 2,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.786,
+   "y": 2.51,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.58,
+   "y": 1.756,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 1.5,
+   "y": 1.914,
+   "rotation": 270
+  },
+  {
+   "tokenName": "Door-Closed-Red",
+   "x": 2.249,
+   "y": 0.588,
+   "rotation": 180
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 3.844,
+   "y": 0.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.156,
+   "y": 0.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.844,
+   "y": 2.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Green",
+   "x": 3.844,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 3.155,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1.844,
+   "y": 2.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 1.45,
+   "y": 2.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.512,
+   "y": 0.545,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.45,
+   "y": 1.485,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.5,
+   "y": 1.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Zombie-Abomination",
+   "x": 2.95,
+   "y": 1.95,
+   "rotation": 0
+  }
+ ]
+}

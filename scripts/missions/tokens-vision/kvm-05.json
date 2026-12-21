@@ -1,8 +1,0 @@
-{
-  "id": "kvm-05",
-  "source": "vision",
-  "note": "Detector tokens are right (car, exit, starting spawn, 3 spawns, start). Added the green-framed Objective (the radio transmitter) in the middle of 9R. The six yellow-ringed bearded portraits are the Companions ('Place the Companions as shown'); there is no companion token in the 2E catalog that matches, so they are not placed.",
-  "tokens": [
-    { "tokenName": "Objective-Green", "tile": "9R", "at": [0.59, 0.39] }
-  ]
-}

@@ -1,0 +1,133 @@
+{
+ "id": "orig-01",
+ "code": "OM01",
+ "title": "Dead Batteries",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "collect",
+  "exit"
+ ],
+ "intro": "Your radio died halfway through the evacuation broadcast. Somewhere on this block there are cells that still hold a charge, and the next bulletin goes out soon.",
+ "objectives": [
+  "Collect all 3 Red Objectives. Each one is a battery pack.",
+  "Get every Survivor to the Exit Zone and leave from there while no Zombie stands in it."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone with their usual starting gear. The radio stays with whoever the players choose."
+  },
+  {
+   "title": "Weak signal",
+   "description": "Taking a Red Objective is worth 5 AP. The radio crackles as you do: put a Noise token in that Zone until the End Phase."
+  },
+  {
+   "title": "Last bulletin",
+   "description": "Once the third battery is in, the broadcast names the way out. Until then the Exit Zone cannot be used."
+  }
+ ],
+ "generator": {
+  "seed": "original-1",
+  "expansions": [
+   "base"
+  ],
+  "maps": [
+   {
+    "shape": "2x2",
+    "plan": {
+     "spawns": 1,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "1R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "8R",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "6R",
+    "col": 0,
+    "row": 1,
+    "rotation": 270
+   },
+   {
+    "tileName": "5R",
+    "col": 1,
+    "row": 1,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 1.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 0.167,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 0.85,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.545,
+   "y": 0.488,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.505,
+   "y": 1.167,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.505,
+   "y": 0.495,
+   "rotation": 0
+  }
+ ]
+}

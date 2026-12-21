@@ -1,0 +1,142 @@
+{
+ "id": "orig-33",
+ "code": "OM33",
+ "title": "Night Swim",
+ "difficulty": "easy",
+ "difficultyLabel": "Easy",
+ "survivors": {
+  "min": 3,
+  "max": 4
+ },
+ "durationMin": 30,
+ "durationMax": 45,
+ "tags": [
+  "collect"
+ ],
+ "intro": "The hotel pool filter hides a waterproof bag full of antibiotics. Someone clever stashed it there. Someone hungry has been circling the deck ever since.",
+ "objectives": [
+  "Collect 3 Red Objectives, the pieces of the combination.",
+  "Make for the Exit Zone with all Survivors."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Survivors begin on the Survivor Starting Zone."
+  },
+  {
+   "title": "Soaked",
+   "description": "Each Red Objective gives 5 AP. The holder cannot use firearms until their next activation ends."
+  },
+  {
+   "title": "Moonlight",
+   "description": "Ranged attacks have Range reduced by 1, to a minimum of 0, until the second Red Objective is taken."
+  }
+ ],
+ "generator": {
+  "seed": "original-33",
+  "expansions": [
+   "base",
+   "rio"
+  ],
+  "maps": [
+   {
+    "shape": "L4",
+    "include": [
+     "22V"
+    ],
+    "plan": {
+     "spawns": 2,
+     "objectives": [
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "22V",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "8R",
+    "col": 1,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "3R",
+    "col": 2,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "7R",
+    "col": 2,
+    "row": 1,
+    "rotation": 180
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1.844,
+   "y": 0.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1,
+   "y": 0.844,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.495,
+   "y": 0.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.505,
+   "y": 1.512,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.497,
+   "y": 0.708,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.495,
+   "y": 0.833,
+   "rotation": 0
+  }
+ ]
+}

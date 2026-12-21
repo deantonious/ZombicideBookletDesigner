@@ -79,16 +79,9 @@ function unrotate(v: [number, number], rot: number): [number, number] {
 }
 /** Detected doors that do not match an annotated doorway (documented known mismatches), as `<tile>@fx,fy`. */
 const EXCEPTIONS = new Set<string>([
-  // open-door detections (kvm-06 / wm-03) that sit on a street-side wall with no annotated doorway on that face;
-  // the printed tokens are real, the face annotation (or the detected tile rotation) is the uncertain part
-  '3R@0.497,0.275',
-  '3R@0.505,0.263', // kvm-07 (same wall; that map is the irregular one)
+  // open-door detection (wm-03) on a street-side wall with no annotated doorway on that face; the printed token is real, the face
+  // annotation (or the detected tile rotation) is the uncertain part
   '9V@0.451,0.943',
-  // kvmgn-3d / kvmgn-3f open doors (checked on tokens-debug.png: real printed tokens on room walls the face annotation lacks)
-  '9R@0.712,0.492',
-  '5R@0.487,0.272',
-  '1V@0.492,0.275',
-  '5R@0.274,0.496',
 ]);
 
 describe('official door detections vs TILE_DOORS', () => {

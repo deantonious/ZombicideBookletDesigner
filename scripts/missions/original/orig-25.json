@@ -1,0 +1,236 @@
+{
+ "id": "orig-25",
+ "code": "OM25",
+ "title": "Dry Season: Rain Dance",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 5,
+  "max": 6
+ },
+ "durationMin": 90,
+ "durationMax": 120,
+ "tags": [
+  "boss",
+  "hold"
+ ],
+ "arc": {
+  "id": "dry-season",
+  "part": 3
+ },
+ "intro": "Someone at the shelter swears the old cloud-seeding rig can still fire. The herd thinks it is a dinner bell, and one very large guest has already arrived.",
+ "objectives": [
+  "Load the rockets: take all 4 Red Objectives.",
+  "Arm the rig: take the Blue Objective and then the Green Objective.",
+  "Run for the Exit Zone before the storm arrives."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Muster at the Survivor Starting Zone. The Abomination is in play before the first Turn."
+  },
+  {
+   "title": "Fuses",
+   "description": "Each Objective gives 5 AP. The Green Objective cannot be taken before the Blue Objective."
+  },
+  {
+   "title": "Cloudburst",
+   "description": "After the Green Objective is taken, every Survivor still on the map takes 1 Wound in each End Phase from hail."
+  },
+  {
+   "title": "Armed for bad weather",
+   "description": "Open a Pimpweapon Crate to receive one random Pimpweapon."
+  }
+ ],
+ "generator": {
+  "seed": "original-25",
+  "expansions": [
+   "base",
+   "fh"
+  ],
+  "maps": [
+   {
+    "shape": "3x3",
+    "plan": {
+     "spawns": 4,
+     "objectives": [
+      {
+       "color": "Blue",
+       "count": 1
+      },
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 4
+      }
+     ],
+     "exit": true,
+     "crates": 2,
+     "cars": 0,
+     "doors": false,
+     "abominations": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "8R",
+    "col": 0,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "7R",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "1R",
+    "col": 2,
+    "row": 0,
+    "rotation": 90
+   },
+   {
+    "tileName": "9R",
+    "col": 0,
+    "row": 1,
+    "rotation": 180
+   },
+   {
+    "tileName": "6R",
+    "col": 1,
+    "row": 1,
+    "rotation": 90
+   },
+   {
+    "tileName": "3R",
+    "col": 2,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "21R",
+    "col": 0,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "19R",
+    "col": 1,
+    "row": 2,
+    "rotation": 0
+   },
+   {
+    "tileName": "18R",
+    "col": 2,
+    "row": 2,
+    "rotation": 90
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 2.844,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2.844,
+   "y": 2.844,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 2,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.155,
+   "y": 0.505,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 2.844,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Blue",
+   "x": 1.485,
+   "y": 1.55,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 2.505,
+   "y": 0.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.49,
+   "y": 2.635,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.497,
+   "y": 2.303,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 2.15,
+   "y": 2.35,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.505,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 2.158,
+   "y": 1.502,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Pimweapon Crate",
+   "x": 0.167,
+   "y": 0.495,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Zombie-Abomination",
+   "x": 0.05,
+   "y": 0.95,
+   "rotation": 0
+  }
+ ]
+}

@@ -1,8 +1,0 @@
-{
-  "id": "kvmgn-3a",
-  "source": "vision",
-  "note": "Spot check. Detector tokens are right (2 police cars, 2 exits, crate, spawns, start). Missed: the Pimpmobile under the crate at the 2V/4V seam (the rule says to put a Pimpweapon Crate on top of it).",
-  "tokens": [
-    { "tokenName": "Car-PimpMobile", "tile": "2V", "at": [0.92, 0.87], "rotation": 0 }
-  ]
-}

@@ -36,4 +36,4 @@ Accepts 42% of all right-left pairings over 58 non-mansion faces (plain strip-eq
 
 ## Shapes
 
-Official non-rectangular boards: kvm-12 plus, wm-30 two L-trominoes, wm-48 half-offset diagonal (wm-28 is a filled rectangle + separate board). See `src/generator/shapes.ts`.
+Official non-rectangular boards: a plus (from a removed mission), wm-30 two L-trominoes, wm-48 half-offset diagonal (wm-28 is a filled rectangle + separate board). See `src/generator/shapes.ts`.

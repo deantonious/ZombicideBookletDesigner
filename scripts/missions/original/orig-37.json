@@ -1,0 +1,175 @@
+{
+ "id": "orig-37",
+ "code": "OM37",
+ "title": "Smoke Signals",
+ "difficulty": "hard",
+ "difficultyLabel": "Hard",
+ "survivors": {
+  "min": 1,
+  "max": 2
+ },
+ "durationMin": 45,
+ "durationMax": 60,
+ "tags": [
+  "exit"
+ ],
+ "intro": "The helicopter will only come down for coloured smoke. The flares are in the old mess hall, the barracks and a tent you would prefer not to think about.",
+ "objectives": [
+  "Collect 3 Red Objectives, the flares.",
+  "Fire the signal at the Green Objective.",
+  "Wait in the Exit Zone for the lift out."
+ ],
+ "objectivesOrdered": true,
+ "specialRules": [
+  {
+   "title": "Setup",
+   "description": "Deploy at the Survivor Starting Zone. The Noise token is an old generator, still chugging."
+  },
+  {
+   "title": "Flares",
+   "description": "Each Red Objective gives 5 AP. You may not take the Green Objective without all 3 flares."
+  },
+  {
+   "title": "Inbound",
+   "description": "Once the signal is fired, the Starting Spawn Zone draws 2 Zombie cards per Zombie Phase instead of 1."
+  }
+ ],
+ "generator": {
+  "seed": "original-37",
+  "expansions": [
+   "base",
+   "fh"
+  ],
+  "maps": [
+   {
+    "shape": "2x3",
+    "plan": {
+     "spawns": 3,
+     "objectives": [
+      {
+       "color": "Green",
+       "count": 1
+      },
+      {
+       "color": "Red",
+       "count": 3
+      }
+     ],
+     "exit": true,
+     "crates": 0,
+     "cars": 0,
+     "doors": false,
+     "noise": 1
+    }
+   }
+  ]
+ },
+ "map": {
+  "tiles": [
+   {
+    "tileName": "16R",
+    "col": 0,
+    "row": 0,
+    "rotation": 0
+   },
+   {
+    "tileName": "17V",
+    "col": 1,
+    "row": 0,
+    "rotation": 270
+   },
+   {
+    "tileName": "9V",
+    "col": 0,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "7V",
+    "col": 1,
+    "row": 1,
+    "rotation": 0
+   },
+   {
+    "tileName": "1V",
+    "col": 0,
+    "row": 2,
+    "rotation": 180
+   },
+   {
+    "tileName": "3V",
+    "col": 1,
+    "row": 2,
+    "rotation": 0
+   }
+  ]
+ },
+ "tokens": [
+  {
+   "tokenName": "Spawn-StartingSpawn",
+   "x": 1.844,
+   "y": 1,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 2,
+   "rotation": 90
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 0.156,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Spawn-Red",
+   "x": 1,
+   "y": 0.156,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Survivor Starting Zone",
+   "x": 1.495,
+   "y": 1.155,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Exit",
+   "x": 0.156,
+   "y": 1,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Green",
+   "x": 0.15,
+   "y": 1.5,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.573,
+   "y": 2.173,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 0.432,
+   "y": 2.177,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Objective-Red",
+   "x": 1.4,
+   "y": 0.6,
+   "rotation": 0
+  },
+  {
+   "tokenName": "Noise Token",
+   "x": 1,
+   "y": 2.845,
+   "rotation": 0
+  }
+ ]
+}
