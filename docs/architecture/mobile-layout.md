@@ -7,7 +7,7 @@ Smartphones and narrow viewports use a responsive shell (after optionally passin
 ## Desktop recommendation screen (`useIsPhone`, `DesktopOnlyScreen`)
 
 - `PHONE_QUERY = 'screen and ((pointer: coarse) and (max-width: 1024px)), screen and (max-width: 600px)'` in `src/hooks/useIsPhone.ts` (`useIsPhone()`). Distinct from `useIsNarrow.ts` (`<=768px` layout breakpoint): a merely narrowed desktop window with a fine pointer above 600px gets no warning, and the `screen` guard prevents print media from ever matching.
-- `App.tsx` gates before `MainApp` loads the campaign store/autosave: when `isPhone && !override`, it renders `DesktopOnlyScreen` (`src/components/layout/DesktopOnlyScreen.tsx`), whose continue button (`min-height: 40px`) sets `sessionStorage` key `zcb-allow-small-screen` to `'1'` (`readOverride` / `writeOverride`) so reloads in the same tab skip the notice while a new tab shows it again.
+- `App.tsx` evaluates `isPhoneViewport()` once on initial mount (rather than reacting to live resizes mid-session) before `MainApp` loads the campaign store/autosave: when `isPhoneViewport() && !readOverride()`, it renders `DesktopOnlyScreen` (`src/components/layout/DesktopOnlyScreen.tsx`), whose continue button (`min-height: 40px`) sets `sessionStorage` key `zcb-allow-small-screen` to `'1'` (`readOverride` / `writeOverride`) so reloads in the same tab skip the notice while a new tab shows it again. `MainApp`'s hydration effect is also guarded by a module-level `appHydrated` flag so remounts cannot reload stale IndexedDB state over in-memory edits.
 
 ## Breakpoint and drawer (`<=768px`)
 

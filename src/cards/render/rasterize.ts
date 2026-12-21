@@ -12,7 +12,7 @@ const MM_PER_INCH = 25.4;
 const imageDataUrlCache = new Map<string, Promise<string | null>>();
 let fontCssCache: Promise<string> | null = null;
 
-interface FontFaceSpec {
+export interface FontFaceSpec {
   family: string;
   path: string;
   format: string;
@@ -20,7 +20,7 @@ interface FontFaceSpec {
   style: string;
 }
 
-const CARD_FONT_SPECS: FontFaceSpec[] = [
+export const CARD_FONT_SPECS: FontFaceSpec[] = [
   {
     family: 'CardCondensed',
     path: 'fonts/CardCondensed/Oswald-Variable.ttf',
@@ -44,21 +44,21 @@ const CARD_FONT_SPECS: FontFaceSpec[] = [
   },
   {
     family: 'Interstate',
-    path: 'fonts/Interstate/InterstateRegularCondense.otf',
+    path: 'fonts/Interstate/InterstateRegular.otf',
     format: 'opentype',
     weight: '400',
     style: 'normal',
   },
   {
     family: 'Interstate',
-    path: 'fonts/Interstate/InterstateBoldCondensed.otf',
+    path: 'fonts/Interstate/InterstateBold.otf',
     format: 'opentype',
     weight: '700',
     style: 'normal',
   },
   {
     family: 'Interstate',
-    path: 'fonts/Interstate/InterstateBlackCondensed.otf',
+    path: 'fonts/Interstate/InterstateBlack.otf',
     format: 'opentype',
     weight: '900',
     style: 'normal',

@@ -14,6 +14,7 @@ import {
 import { useCardLibraryStore } from '../../store/cardLibraryStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { useCardDraftImages } from './CardDraftImageContext';
 import { ImageTransformControls } from './ImageTransformControls';
 
 type ArtTab = 'uploaded' | 'samples';
@@ -30,6 +31,7 @@ export function ImageField({
   allowClear?: boolean;
 }) {
   const { t } = useTranslation();
+  const draftCtx = useCardDraftImages();
   const fileRef = useRef<HTMLInputElement>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [tab, setTab] = useState<ArtTab>('samples');
@@ -76,7 +78,10 @@ export function ImageField({
 
   async function handleDeleteUpload(entry: UploadedCardImageEntry) {
     const libraryRefs = new Set(collectCardImageIds(useCardLibraryStore.getState().cards));
-    const inUse = value.imageId === entry.imageId || libraryRefs.has(entry.imageId);
+    const inUse =
+      value.imageId === entry.imageId ||
+      libraryRefs.has(entry.imageId) ||
+      (draftCtx?.draftImageIds.has(entry.imageId) ?? false);
     if (inUse) {
       const ok = await useDialogStore.getState().confirm({
         title: t('cards.image.deleteTitle'),
@@ -86,7 +91,9 @@ export function ImageField({
       });
       if (!ok) return;
     }
-    if (value.imageId === entry.imageId) {
+    if (draftCtx) {
+      draftCtx.clearDraftImageId(entry.imageId);
+    } else if (value.imageId === entry.imageId) {
       onChange(emptyImageRef(''));
     }
     await deleteCardImage(entry.imageId);

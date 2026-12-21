@@ -5,8 +5,12 @@ import { useEffect, useState } from 'react';
 // `screen` guards keep print media from ever matching.
 export const PHONE_QUERY = 'screen and ((pointer: coarse) and (max-width: 1024px)), screen and (max-width: 600px)';
 
+export function isPhoneViewport(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches;
+}
+
 export function useIsPhone(): boolean {
-  const [match, setMatch] = useState(() => typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches);
+  const [match, setMatch] = useState(isPhoneViewport);
   useEffect(() => {
     const mq = window.matchMedia(PHONE_QUERY);
     const update = () => setMatch(mq.matches);

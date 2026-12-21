@@ -17,6 +17,20 @@ export async function loadPersistedCards(): Promise<StudioCard[]> {
 }
 
 let autosaveUnsubscribe: (() => void) | null = null;
+let autosaveTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingWrite: Promise<void> | null = null;
+
+function writeCardsNow(cards: StudioCard[]): Promise<void> {
+  const write = idbSet(STORAGE_KEY, cards)
+    .catch((err) => {
+      console.error('Failed to autosave card library to IndexedDB', err);
+    })
+    .finally(() => {
+      if (pendingWrite === write) pendingWrite = null;
+    });
+  pendingWrite = write;
+  return write;
+}
 
 /**
  * Starts debounced autosave for the global card library.
@@ -24,19 +38,34 @@ let autosaveUnsubscribe: (() => void) | null = null;
  */
 export function startCardAutosave(): void {
   if (autosaveUnsubscribe) return;
-  let timer: ReturnType<typeof setTimeout> | null = null;
 
   autosaveUnsubscribe = useCardLibraryStore.subscribe((state) => {
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(() => {
-      idbSet(STORAGE_KEY, state.cards).catch((err) => {
-        console.error('Failed to autosave card library to IndexedDB', err);
-      });
+    if (autosaveTimer) clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(() => {
+      autosaveTimer = null;
+      writeCardsNow(state.cards);
     }, AUTOSAVE_DEBOUNCE_MS);
   });
 }
 
+/** Immediately writes any pending debounced card-library edit and awaits in-flight saves. */
+export async function flushCardAutosave(): Promise<void> {
+  if (autosaveTimer) {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = null;
+    await writeCardsNow(useCardLibraryStore.getState().cards);
+    return;
+  }
+  if (pendingWrite) {
+    await pendingWrite;
+  }
+}
+
 export function stopCardAutosave(): void {
+  if (autosaveTimer) {
+    clearTimeout(autosaveTimer);
+    autosaveTimer = null;
+  }
   autosaveUnsubscribe?.();
   autosaveUnsubscribe = null;
 }

@@ -1,12 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CardFace, type CardSide } from '../../cards/render/CardFace';
 import { downloadPngBlob, rasterizeCardFaceOffscreen, rasterizeCardSvg } from '../../cards/render/rasterize';
+import { clearCardImageId, collectCardImageIds } from '../../data/cards/imageRefs';
 import { downloadCardJson } from '../../data/cards/importExport';
 import { CARD_DIMENSIONS, type CardBloodStain, type ImageRef, type StudioCard } from '../../data/cards/types';
 import { useCardLibraryStore } from '../../store/cardLibraryStore';
 import { useCardModalStore } from '../../store/cardModalStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { CardDraftImageContext } from './CardDraftImageContext';
 import { CharacterCardForm } from './CharacterCardForm';
 import { ItemCardForm } from './ItemCardForm';
 import { NoteCardForm } from './NoteCardForm';
@@ -377,6 +379,14 @@ export function CardDesignerModal({
       ? { maxWidth: '100%', width: draft.type === 'character' ? '330px' : '260px' }
       : { width: `${Math.round((dim.trimWidthMm + 2 * dim.bleedMm) * 3.7795 * zoom)}px` };
 
+  const draftImageContext = useMemo(
+    () => ({
+      draftImageIds: new Set(collectCardImageIds([draft])),
+      clearDraftImageId: (imageId: string) => setDraft((prev) => clearCardImageId(prev, imageId)),
+    }),
+    [draft],
+  );
+
   return (
     <div className="modal-overlay no-print" onClick={handleClose}>
       <div
@@ -397,22 +407,24 @@ export function CardDesignerModal({
         <div className="modal-body card-designer-body">
           <div className={`card-designer-layout${previewMode === 'both' ? ' is-both' : ''}`}>
             <div className="card-designer-form-pane">
-              {draft.type === 'character' && (
-                <CharacterCardForm card={draft} onChange={setDraft} />
-              )}
-              {draft.type === 'item' && <ItemCardForm card={draft} onChange={setDraft} />}
-              {draft.type === 'spawn' && <SpawnCardForm card={draft} onChange={setDraft} />}
-              {draft.type === 'note' && (
-                <NoteCardForm
-                  card={draft}
-                  onChange={setDraft}
-                  selectedStainId={selectedStainId}
-                  onSelectStain={setSelectedStainId}
-                />
-              )}
-              {draft.type === 'objective' && (
-                <ObjectiveCardForm card={draft} onChange={setDraft} />
-              )}
+              <CardDraftImageContext.Provider value={draftImageContext}>
+                {draft.type === 'character' && (
+                  <CharacterCardForm card={draft} onChange={setDraft} />
+                )}
+                {draft.type === 'item' && <ItemCardForm card={draft} onChange={setDraft} />}
+                {draft.type === 'spawn' && <SpawnCardForm card={draft} onChange={setDraft} />}
+                {draft.type === 'note' && (
+                  <NoteCardForm
+                    card={draft}
+                    onChange={setDraft}
+                    selectedStainId={selectedStainId}
+                    onSelectStain={setSelectedStainId}
+                  />
+                )}
+                {draft.type === 'objective' && (
+                  <ObjectiveCardForm card={draft} onChange={setDraft} />
+                )}
+              </CardDraftImageContext.Provider>
             </div>
 
             <div className="card-designer-preview-pane">
