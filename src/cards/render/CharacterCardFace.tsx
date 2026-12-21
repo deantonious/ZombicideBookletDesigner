@@ -16,6 +16,8 @@ import { fitText } from './fitText';
 import { wrapSvgText } from './wrapText';
 
 const TPL = CARD_TEMPLATES.character;
+const BAR_PAD_MM = 2.4;
+const BAR_CAP_MM = 1.6;
 const FONT_COND = 'CardCondensed, Interstate, Arial, sans-serif';
 const FONT_BODY = 'Interstate, Overpass, Arial, sans-serif';
 
@@ -221,19 +223,59 @@ function CharacterFront({ card }: { card: CharacterCard }) {
               letterSpacingEm: 0.01,
             })
           : null;
+        const textX = TPL.skillBarTextLeftMm + 1.1;
+        const barW =
+          label && fitted
+            ? Math.min(spriteW, Math.max(textX + 6, textX + fitted.measuredWidthMm + BAR_PAD_MM))
+            : spriteW;
+        const barHref = assetUrl(BAR_IMAGES[entry.level]);
+        const barY = y - 0.35;
+        const bodyId = `skill-${uid}-${i}-body`;
+        const capId = `skill-${uid}-${i}-cap`;
         return (
           <g key={i}>
-            <image
-              href={assetUrl(BAR_IMAGES[entry.level])}
-              x={0}
-              y={y - 0.35}
-              width={spriteW}
-              height={spriteH}
-              preserveAspectRatio="none"
-            />
+            {barW >= spriteW ? (
+              <image
+                href={barHref}
+                x={0}
+                y={barY}
+                width={spriteW}
+                height={spriteH}
+                preserveAspectRatio="none"
+              />
+            ) : (
+              <>
+                <defs>
+                  <clipPath id={bodyId}>
+                    <rect x={0} y={barY} width={barW - BAR_CAP_MM + 0.02} height={spriteH} />
+                  </clipPath>
+                  <clipPath id={capId}>
+                    <rect x={barW - BAR_CAP_MM} y={barY} width={BAR_CAP_MM} height={spriteH} />
+                  </clipPath>
+                </defs>
+                <image
+                  href={barHref}
+                  x={0}
+                  y={barY}
+                  width={spriteW}
+                  height={spriteH}
+                  preserveAspectRatio="none"
+                  clipPath={`url(#${bodyId})`}
+                />
+                <image
+                  href={barHref}
+                  x={barW - spriteW}
+                  y={barY}
+                  width={spriteW}
+                  height={spriteH}
+                  preserveAspectRatio="none"
+                  clipPath={`url(#${capId})`}
+                />
+              </>
+            )}
             {label && fitted && (
               <text
-                x={TPL.skillBarTextLeftMm + 1.1}
+                x={textX}
                 y={y + barH * 0.5 + fitted.fontSizeMm * 0.34}
                 fill="#141414"
                 fontFamily={FONT_COND}
