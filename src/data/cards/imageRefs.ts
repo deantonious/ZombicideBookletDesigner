@@ -16,9 +16,10 @@ export function collectCardImageIds(cards: StudioCard[]): string[] {
     } else if (card.type === 'item' || card.type === 'spawn') {
       add(card.art);
       if (typeof card.back === 'object') add(card.back.customImage);
-    } else if (card.type === 'objective') {
+    } else if (card.type === 'note') {
       add(card.frontBg);
     }
+    // Objective cards use `tile:` refs only, never `idb:` blobs.
   }
   return Array.from(ids);
 }

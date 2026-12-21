@@ -3,8 +3,10 @@ import { CARD_DIMENSIONS, type StudioCard } from '../../data/cards/types';
 import { CardGuides } from './CardGuides';
 import { CharacterCardFace } from './CharacterCardFace';
 import { clearFitTextCache } from './fitText';
+import { type CardStainEditorProps } from './cardSvgParts';
 import { ItemCardFace } from './ItemCardFace';
-import { ObjectiveCardFace, type ObjectiveStainEditorProps } from './ObjectiveCardFace';
+import { NoteCardFace } from './NoteCardFace';
+import { ObjectiveCardFace } from './ObjectiveCardFace';
 import { SpawnCardFace } from './SpawnCardFace';
 
 export type CardSide = 'front' | 'back';
@@ -14,7 +16,7 @@ export interface CardFaceProps {
   side: CardSide;
   showGuides?: boolean;
   className?: string;
-  stainEditor?: ObjectiveStainEditorProps;
+  stainEditor?: CardStainEditorProps;
 }
 
 // Module-level font-load listener so mounting many thumbnails does not clear
@@ -75,6 +77,9 @@ export const CardFace = forwardRef<SVGSVGElement, CardFaceProps>(function CardFa
       {card.type === 'character' && <CharacterCardFace card={card} side={side} />}
       {card.type === 'item' && <ItemCardFace card={card} side={side} />}
       {card.type === 'spawn' && <SpawnCardFace card={card} side={side} />}
+      {card.type === 'note' && (
+        <NoteCardFace card={card} side={side} stainEditor={side === 'front' ? stainEditor : undefined} />
+      )}
       {card.type === 'objective' && (
         <ObjectiveCardFace card={card} side={side} stainEditor={side === 'front' ? stainEditor : undefined} />
       )}

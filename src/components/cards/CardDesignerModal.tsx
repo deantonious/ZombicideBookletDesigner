@@ -9,8 +9,13 @@ import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { CharacterCardForm } from './CharacterCardForm';
 import { ItemCardForm } from './ItemCardForm';
+import { NoteCardForm } from './NoteCardForm';
 import { ObjectiveCardForm } from './ObjectiveCardForm';
 import { SpawnCardForm } from './SpawnCardForm';
+
+function supportsStains(card: StudioCard): card is Extract<StudioCard, { type: 'note' | 'objective' }> {
+  return card.type === 'note' || card.type === 'objective';
+}
 
 type ZoomMode = 'fit' | 1 | 1.5 | 2;
 type PreviewMode = 'front' | 'back' | 'both';
@@ -36,7 +41,7 @@ export function CardDesignerModal({
   const [savedOnce, setSavedOnce] = useState(mode === 'edit');
   const [previewMode, setPreviewMode] = useState<PreviewMode>('front');
   const [selectedStainId, setSelectedStainId] = useState<string | null>(
-    initialCard.type === 'objective' ? (initialCard.bloodStains?.[0]?.id ?? null) : null,
+    supportsStains(initialCard) ? (initialCard.bloodStains?.[0]?.id ?? null) : null,
   );
   const [zoom, setZoom] = useState<ZoomMode>('fit');
   const [showGuides, setShowGuides] = useState(true);
@@ -94,10 +99,10 @@ export function CardDesignerModal({
         const target = e.target as HTMLElement | null;
         const tag = target?.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return;
-        if (draft.type === 'objective' && selectedStainId && previewMode !== 'back') {
+        if (supportsStains(draft) && selectedStainId && previewMode !== 'back') {
           e.preventDefault();
           setDraft((prev) => {
-            if (prev.type !== 'objective') return prev;
+            if (!supportsStains(prev)) return prev;
             const next = (prev.bloodStains ?? []).filter((s) => s.id !== selectedStainId);
             return { ...prev, bloodStains: next.length > 0 ? next : undefined };
           });
@@ -145,8 +150,11 @@ export function CardDesignerModal({
       if (typeof draft.back === 'object') return draft.back.customImage;
       return null;
     }
-    if (draft.type === 'objective' && targetSide === 'front' && draft.frontBg?.imageId) {
+    if (draft.type === 'note' && targetSide === 'front' && draft.frontBg?.imageId) {
       return draft.frontBg;
+    }
+    if (draft.type === 'objective') {
+      return targetSide === 'front' ? draft.art : draft.backArt;
     }
     return null;
   }
@@ -169,8 +177,13 @@ export function CardDesignerModal({
           return { ...prev, back: { customImage: { ...prev.back.customImage, ...patch } } };
         }
       }
-      if (prev.type === 'objective' && targetSide === 'front' && prev.frontBg?.imageId) {
+      if (prev.type === 'note' && targetSide === 'front' && prev.frontBg?.imageId) {
         return { ...prev, frontBg: { ...prev.frontBg, ...patch } };
+      }
+      if (prev.type === 'objective') {
+        return targetSide === 'front'
+          ? { ...prev, art: { ...prev.art, ...patch } }
+          : { ...prev, backArt: { ...prev.backArt, ...patch } };
       }
       return prev;
     });
@@ -178,7 +191,7 @@ export function CardDesignerModal({
 
   function patchStain(stainId: string, patch: Partial<CardBloodStain>) {
     setDraft((prev) => {
-      if (prev.type !== 'objective') return prev;
+      if (!supportsStains(prev)) return prev;
       const list = prev.bloodStains ?? [];
       return {
         ...prev,
@@ -192,7 +205,7 @@ export function CardDesignerModal({
     stainId: string,
     mode: 'move' | 'resize' | 'rotate',
   ) {
-    if (draft.type !== 'objective' || !frontSvgRef.current) return;
+    if (!supportsStains(draft) || !frontSvgRef.current) return;
     e.preventDefault();
     window.getSelection()?.removeAllRanges();
     const stain = (draft.bloodStains ?? []).find((s) => s.id === stainId);
@@ -258,7 +271,7 @@ export function CardDesignerModal({
   }, []);
 
   const stainEditorProps =
-    draft.type === 'objective'
+    supportsStains(draft)
       ? {
           selectedStainId,
           onSelectStain: setSelectedStainId,
@@ -269,7 +282,7 @@ export function CardDesignerModal({
   function handlePointerDown(e: React.PointerEvent<HTMLDivElement>, targetSide: CardSide) {
     e.preventDefault();
     window.getSelection()?.removeAllRanges();
-    if (draft.type === 'objective' && targetSide === 'front') {
+    if (supportsStains(draft) && targetSide === 'front') {
       setSelectedStainId(null);
     }
     const ref = getActiveImageRef(targetSide);
@@ -303,7 +316,7 @@ export function CardDesignerModal({
     if (!ref?.imageId) return;
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.06 : 1 / 1.06;
-    const nextScale = Math.max(0.2, Math.min(3, Math.round(ref.scale * factor * 100) / 100));
+    const nextScale = Math.max(0.2, Math.min(5, Math.round(ref.scale * factor * 100) / 100));
     patchActiveImageRef(targetSide, { scale: nextScale });
   };
 
@@ -389,13 +402,16 @@ export function CardDesignerModal({
               )}
               {draft.type === 'item' && <ItemCardForm card={draft} onChange={setDraft} />}
               {draft.type === 'spawn' && <SpawnCardForm card={draft} onChange={setDraft} />}
-              {draft.type === 'objective' && (
-                <ObjectiveCardForm
+              {draft.type === 'note' && (
+                <NoteCardForm
                   card={draft}
                   onChange={setDraft}
                   selectedStainId={selectedStainId}
                   onSelectStain={setSelectedStainId}
                 />
+              )}
+              {draft.type === 'objective' && (
+                <ObjectiveCardForm card={draft} onChange={setDraft} />
               )}
             </div>
 

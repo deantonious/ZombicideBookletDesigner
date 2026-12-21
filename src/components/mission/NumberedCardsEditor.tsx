@@ -2,7 +2,8 @@ import { useRef } from 'react';
 import { useCampaignStore } from '../../store/campaignStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import type { NumberedCardList } from '../../data/types';
-import { createObjectiveCard } from '../../data/cards/types';
+import { createNoteCard, createObjectiveCard } from '../../data/cards/types';
+import { isKnownTileName } from '../../data/cards/tileArt';
 import { useCardModalStore } from '../../store/cardModalStore';
 import { SymbolPicker } from './SymbolPicker';
 import { RepeatableListEditor } from './RepeatableListEditor';
@@ -45,6 +46,8 @@ export function NumberedCardsEditor({ missionId, list }: { missionId: string; li
   if (!mission) return null;
   const items = mission[list] ?? [];
   const isNote = list === 'notes';
+  const firstTileName =
+    mission.map?.tiles?.find((tile) => isKnownTileName(tile.tileName))?.tileName ?? '1R';
 
   return (
     <RepeatableListEditor
@@ -74,6 +77,7 @@ export function NumberedCardsEditor({ missionId, list }: { missionId: string; li
                         name: `${t(`${list}.numberLabel`)} ${index + 1}`,
                         story: card.story,
                         effect: card.text,
+                        tileName: firstTileName,
                       }),
                       'create',
                     )
@@ -90,7 +94,27 @@ export function NumberedCardsEditor({ missionId, list }: { missionId: string; li
               />
             </>
           )}
-          {isNote && <span className="numbered-card-label note">{t('notes.label', { n: index + 1 })}</span>}
+          {isNote && (
+            <div className="numbered-card-header-row">
+              <span className="numbered-card-label note">{t('notes.label', { n: index + 1 })}</span>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() =>
+                  useCardModalStore.getState().openDesigner(
+                    createNoteCard({
+                      number: index + 1,
+                      name: t('notes.label', { n: index + 1 }),
+                      effect: card.text,
+                    }),
+                    'create',
+                  )
+                }
+              >
+                {t('cards.note.designFromMission')}
+              </button>
+            </div>
+          )}
           <CardField
             className="repeatable-textarea"
             value={card.text}

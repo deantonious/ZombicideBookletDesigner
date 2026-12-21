@@ -10,6 +10,16 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.28.0',
+    date: '2026-12-21',
+    changes: [
+      'Split the Note and Objective card designers into two separate Card Studio types: **Note** (`note`, unchanged look and behaviour) and a new **Objective** (`objective`) card framed by a straight yellow-and-black hazard border with overlapping black stripe tips, built-in board tile artwork (any game/expansion, vivid or faded, independent uncropped pan/zoom/rotate for front and back up to 5× zoom), auto-expanding story & effect boxes, toggleable corner `#` / tile-ID badges, and auto-resizing back code/name labels.',
+      'Bumped Card Studio schema to v2 with automatic migration of existing v1 Objective cards to Note cards on IndexedDB load and JSON import (note: v2 exports opened in older app versions will skip `note` cards).',
+      'Mission Objective Cards "Design card" now opens the Objective designer pre-filled with the mission\'s first map tile, and mission Notes gained a "Design card" button opening the Note designer.',
+      'Compacted image transform controls across all card editors into two tight rows (`X`/`Y`/`Rotate` and inline `Scale` + `Flip X`/`Reset`).',
+    ],
+  },
+  {
     version: '1.27.0',
     date: '2026-12-21',
     changes: [

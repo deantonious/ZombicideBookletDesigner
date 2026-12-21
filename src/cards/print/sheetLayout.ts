@@ -228,6 +228,7 @@ const TYPE_ORDER: Record<CardType, number> = {
   item: 1,
   spawn: 2,
   objective: 3,
+  note: 4,
 };
 
 /** Groups cards by trim size (expanding printQty) so mixed sizes get separate sheets. */

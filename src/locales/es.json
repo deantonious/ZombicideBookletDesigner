@@ -1114,7 +1114,8 @@
       "character": "Superviviente",
       "item": "Equipo",
       "spawn": "Aparición",
-      "objective": "Objetivo"
+      "objective": "Objetivo",
+      "note": "Nota"
     },
     "common": {
       "name": "Nombre",
@@ -1259,7 +1260,7 @@
       "underline": "Subrayado (Ctrl+U)",
       "bullet": "Lista con viñetas"
     },
-    "objective": {
+    "note": {
       "number": "Número",
       "tag": "Etiqueta de misión",
       "story": "Historia",
@@ -1279,6 +1280,22 @@
       "duplicateStain": "Duplicar",
       "removeStain": "Quitar",
       "noteText": "Texto de nota (opcional)",
+      "designFromMission": "Diseñar carta"
+    },
+    "objective": {
+      "tile": "Baldosa de arte",
+      "tileColour": "Color de baldosa",
+      "colourVivid": "Intenso",
+      "colourFaded": "Desaturado",
+      "cropFront": "Recorte frontal",
+      "cropBack": "Recorte trasero",
+      "sameCropAsFront": "Igual que el frente",
+      "codeLabel": "Etiqueta de código (reverso)",
+      "nameLabel": "Etiqueta de nombre (reverso)",
+      "badges": "Insignias de esquina",
+      "badgeFrontNumber": "Número frontal",
+      "badgeBackNumber": "Número trasero",
+      "badgeBackTileId": "ID de baldosa trasera ({code})",
       "designFromMission": "Diseñar carta"
     },
     "library": {

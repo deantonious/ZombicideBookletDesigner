@@ -1,22 +1,21 @@
 import type { DragEvent } from 'react';
 import {
-  TILE_NAMES,
   TOKEN_CATEGORIES,
   TOKEN_EXPANSIONS,
   tileImageUrl,
   useTileColourMode,
   tokenImageUrl,
-  tileExpansion,
   defaultTokenScale,
   type Expansion,
 } from '../../data/assetManifest';
-import { GAMES, GENERATED_TILES, GENERATED_TOKENS, type TokenCategoryId } from '../../data/gameManifest.generated';
+import { GENERATED_TOKENS, type TokenCategoryId } from '../../data/gameManifest.generated';
 import { tileDisplayCode } from '../../data/tileDisplay';
 import { tileSizeRatio } from '../../data/tileShapeOverrides';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { tokenDisplayName } from '../../i18n/tokenNames';
+import { expansionTabsForGame, tileNamesForGameExpansion } from './tileCatalog';
 import { GRID_SIZE } from './useFabricCanvas';
-import { EXPANSION_TABS, type AnyGameId } from './useGameSelector';
+import { type AnyGameId } from './useGameSelector';
 
 /** Native HTML5 drag-and-drop payload dropped onto MapEditor's canvas -
  * placement is no longer click-to-add (see MapEditor's handleDrop), so this
@@ -113,8 +112,8 @@ export function TilePicker({
   const { t } = useTranslation();
   const tileColourMode = useTileColourMode();
 
-  const expansionTabs =
-    activeGame === 'zombicide2e' ? EXPANSION_TABS : GAMES.find((g) => g.id === activeGame)!.expansions;
+  const expansionTabs = expansionTabsForGame(activeGame);
+  const tileNames = tileNamesForGameExpansion(activeGame, activeExpansion);
 
   // Sections shown inside the active expansion tab: a 'tiles' section
   // first, then one per token category - only sections with at least one
@@ -128,7 +127,7 @@ export function TilePicker({
           {
             id: 'tiles',
             isTile: true,
-            names: TILE_NAMES.filter((name) => tileExpansion(name) === activeExpansion),
+            names: tileNames,
           },
           ...TOKEN_CATEGORIES.map((category) => ({
             id: category.id,
@@ -140,9 +139,7 @@ export function TilePicker({
           {
             id: 'tiles',
             isTile: true,
-            names: GENERATED_TILES.filter((tile) => tile.game === activeGame && tile.expansionId === activeExpansion).map(
-              (tile) => tile.id,
-            ),
+            names: tileNames,
           },
           ...TOKEN_CATEGORY_IDS.map((categoryId) => ({
             id: categoryId,

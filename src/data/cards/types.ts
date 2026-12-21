@@ -1,10 +1,14 @@
 import { nanoid } from 'nanoid';
+import { useAppSettingsStore } from '../../store/appSettingsStore';
 import { BLOOD_STAIN_GLYPHS } from '../assetManifest';
 import type { CharacterSkills, SkillNote } from './skills';
+import { tileImageId, type TileColour } from './tileArt';
 
-export const CARD_SCHEMA_VERSION = 1;
+export type { TileColour };
 
-export type CardType = 'character' | 'item' | 'spawn' | 'objective';
+export const CARD_SCHEMA_VERSION = 2;
+
+export type CardType = 'character' | 'item' | 'spawn' | 'note' | 'objective';
 export type CardLang = 'en' | 'es' | 'fr';
 
 export interface CardDimensions {
@@ -17,6 +21,7 @@ export const CARD_DIMENSIONS: Record<CardType, CardDimensions> = {
   character: { trimWidthMm: 88, trimHeightMm: 76, bleedMm: 3 },
   item: { trimWidthMm: 41.3, trimHeightMm: 63.5, bleedMm: 3 },
   spawn: { trimWidthMm: 41.3, trimHeightMm: 63.5, bleedMm: 3 },
+  note: { trimWidthMm: 63, trimHeightMm: 88, bleedMm: 3 },
   objective: { trimWidthMm: 63, trimHeightMm: 88, bleedMm: 3 },
 };
 
@@ -41,7 +46,7 @@ export function emptyImageRef(imageId = ''): ImageRef {
 export interface CardBase {
   id: string;
   type: CardType;
-  schemaVersion: 1;
+  schemaVersion: typeof CARD_SCHEMA_VERSION;
   name: string;
   createdAt: number;
   updatedAt: number;
@@ -223,8 +228,8 @@ export function createCardBloodStain(index = 0): CardBloodStain {
   };
 }
 
-export interface ObjectiveCard extends CardBase {
-  type: 'objective';
+export interface NoteCard extends CardBase {
+  type: 'note';
   number: number;
   story: string;
   effect: string;
@@ -239,7 +244,36 @@ export interface ObjectiveCard extends CardBase {
   };
 }
 
-export type StudioCard = CharacterCard | ItemCard | SpawnCard | ObjectiveCard;
+export interface ObjectiveBadges {
+  frontNumber: boolean;
+  backNumber: boolean;
+  backTileId: boolean;
+}
+
+export interface ObjectiveCard extends CardBase {
+  type: 'objective';
+  number: number;
+  story: string;
+  effect: string;
+  tileName: string;
+  tileColour: TileColour;
+  /** Front crop, imageId = tile:<colour>/<tileName>. */
+  art: ImageRef;
+  /** Back crop, same imageId. */
+  backArt: ImageRef;
+  /** Optional decorative blood-stain splatters (WC_Rhesus_B_Bta glyphs) on the front face. */
+  bloodStains?: CardBloodStain[];
+  back: {
+    /** White tag, dark condensed text (e.g. "XM1 – 7"). */
+    codeLabel: string;
+    /** White tag, red handwritten uppercase text, slight tilt (e.g. "SECURITY OFFICE"). */
+    nameLabel: string;
+  };
+  /** Badge visibility; all default to true. */
+  badges: ObjectiveBadges;
+}
+
+export type StudioCard = CharacterCard | ItemCard | SpawnCard | NoteCard | ObjectiveCard;
 
 function baseFields(type: CardType, name: string, lang: CardLang = 'en'): CardBase {
   const now = Date.now();
@@ -346,9 +380,9 @@ export function createSpawnCard(overrides: Partial<SpawnCard> = {}): SpawnCard {
   };
 }
 
-export function createObjectiveCard(overrides: Partial<ObjectiveCard> = {}): ObjectiveCard {
+export function createNoteCard(overrides: Partial<NoteCard> = {}): NoteCard {
   const num = overrides.number ?? 1;
-  const base = baseFields('objective', overrides.name ?? `Objective #${num}`, overrides.lang ?? 'en');
+  const base = baseFields('note', overrides.name ?? `Note #${num}`, overrides.lang ?? 'en');
   return {
     ...base,
     number: num,
@@ -358,6 +392,36 @@ export function createObjectiveCard(overrides: Partial<ObjectiveCard> = {}): Obj
     back: {
       kind: 'note',
       text: '',
+    },
+    ...overrides,
+    type: 'note',
+    schemaVersion: CARD_SCHEMA_VERSION,
+  };
+}
+
+export function createObjectiveCard(overrides: Partial<ObjectiveCard> = {}): ObjectiveCard {
+  const num = overrides.number ?? 1;
+  const base = baseFields('objective', overrides.name ?? `Objective #${num}`, overrides.lang ?? 'en');
+  const tileName = overrides.tileName ?? '1R';
+  const tileColour: TileColour = overrides.tileColour ?? useAppSettingsStore.getState().tileColourMode;
+  const imgId = tileImageId(tileColour, tileName);
+  return {
+    ...base,
+    number: num,
+    story: '',
+    effect: '',
+    tileName,
+    tileColour,
+    art: overrides.art ?? emptyImageRef(imgId),
+    backArt: overrides.backArt ?? emptyImageRef(imgId),
+    back: {
+      codeLabel: '',
+      nameLabel: '',
+    },
+    badges: {
+      frontNumber: true,
+      backNumber: true,
+      backTileId: true,
     },
     ...overrides,
     type: 'objective',
@@ -373,6 +437,8 @@ export function createCardByType(type: CardType): StudioCard {
       return createItemCard();
     case 'spawn':
       return createSpawnCard();
+    case 'note':
+      return createNoteCard();
     case 'objective':
       return createObjectiveCard();
   }

@@ -1114,7 +1114,8 @@
       "character": "Survivant",
       "item": "Équipement",
       "spawn": "Invasion",
-      "objective": "Objectif"
+      "objective": "Objectif",
+      "note": "Note"
     },
     "common": {
       "name": "Nom",
@@ -1259,7 +1260,7 @@
       "underline": "Souligné (Ctrl+U)",
       "bullet": "Liste à puces"
     },
-    "objective": {
+    "note": {
       "number": "Numéro",
       "tag": "Étiquette mission",
       "story": "Histoire",
@@ -1279,6 +1280,22 @@
       "duplicateStain": "Dupliquer",
       "removeStain": "Supprimer",
       "noteText": "Texte de note (optionnel)",
+      "designFromMission": "Créer la carte"
+    },
+    "objective": {
+      "tile": "Tuile d'illustration",
+      "tileColour": "Couleur de tuile",
+      "colourVivid": "Vif",
+      "colourFaded": "Atténué",
+      "cropFront": "Cadrage recto",
+      "cropBack": "Cadrage verso",
+      "sameCropAsFront": "Même cadrage que le recto",
+      "codeLabel": "Étiquette code (verso)",
+      "nameLabel": "Étiquette nom (verso)",
+      "badges": "Badges de coin",
+      "badgeFrontNumber": "Numéro recto",
+      "badgeBackNumber": "Numéro verso",
+      "badgeBackTileId": "ID de tuile verso ({code})",
       "designFromMission": "Créer la carte"
     },
     "library": {

@@ -887,11 +887,11 @@
 /* ---------- Image field & built-in picker ---------- */
 .card-image-field {
     border: 1px solid #ccc;
-    padding: 8px;
+    padding: 6px;
     background: #fafafa;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
 }
 
 .card-image-header {
@@ -909,13 +909,13 @@
 
 .card-image-transform {
     display: flex;
-    gap: 8px;
-    align-items: flex-start;
+    gap: 6px;
+    align-items: center;
 }
 
 .card-image-thumb {
-    width: 58px;
-    height: 58px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
     background: #e9e9e9;
     border: 1px solid #999;
@@ -924,28 +924,108 @@
 
 .card-transform-controls {
     flex: 1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px 8px;
-    font-size: 8pt;
-}
-
-.card-transform-controls label {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 4px;
+    font-size: 7.5pt;
+}
+
+.card-transform-row-nums {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 6px;
+}
+
+.card-transform-row-nums label {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.1;
+    font-weight: bold;
+    min-width: 0;
+}
+
+.card-transform-row-nums input[type='number'] {
+    height: 21px;
+    padding: 0 4px;
+    font-size: 8.5pt;
+    min-width: 0;
+}
+
+.card-transform-row-scale {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.card-scale-inline {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 130px;
+    min-width: 0;
     font-weight: bold;
 }
 
-.card-transform-controls input[type='number'] {
-    height: 24px;
+.card-scale-inline input[type='range'] {
+    flex: 1;
+    min-width: 46px;
+    height: 16px;
+    margin: 0;
+}
+
+.card-scale-num {
+    width: 46px;
+    height: 21px;
+    padding: 0 3px;
+    font-size: 8.5pt;
+    text-align: center;
+    flex: none;
 }
 
 .card-transform-actions {
-    grid-column: 1 / -1;
     display: flex;
     gap: 4px;
-    margin-top: 2px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 0;
+}
+
+.card-transform-actions .btn {
+    height: 21px;
+    padding: 0 6px;
+    font-size: 7.5pt;
+}
+
+.card-crop-subblock {
+    border-top: 1px solid #d4d4d4;
+    padding-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.card-crop-subhead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.card-crop-subhead .btn {
+    height: 20px;
+    padding: 0 6px;
+    font-size: 7.5pt;
+}
+
+.card-crop-sublabel {
+    font-size: 7.5pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #444;
 }
 
 .card-builtin-picker {
@@ -1126,27 +1206,6 @@
     gap: 8px;
 }
 
-.card-scale-field {
-    min-width: 140px;
-}
-
-.card-scale-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.card-scale-row input[type="range"] {
-    flex: 1;
-    min-width: 60px;
-}
-
-.card-scale-num {
-    width: 54px;
-    flex: none;
-    text-align: center;
-}
-
 /* ---------- Objective card blood stains ---------- */
 .card-stain-actions {
     display: flex;
@@ -1266,4 +1325,59 @@
     font-size: 8.5pt;
     margin-right: auto;
     cursor: pointer;
+}
+
+/* Objective Card tile picker & badge controls */
+.card-tile-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-tile-picker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.card-tile-current-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+}
+
+.card-tile-current-thumb {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.card-tile-picker-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.card-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+}
+
+.card-objective-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
 }

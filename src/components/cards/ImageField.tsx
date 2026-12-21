@@ -14,6 +14,7 @@ import {
 import { useCardLibraryStore } from '../../store/cardLibraryStore';
 import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
+import { ImageTransformControls } from './ImageTransformControls';
 
 type ArtTab = 'uploaded' | 'samples';
 
@@ -213,81 +214,7 @@ export function ImageField({
       )}
 
       {value.imageId && (
-        <div className="card-image-transform">
-          {previewSrc && <img className="card-image-thumb" src={previewSrc} alt="" />}
-          <div className="card-transform-controls">
-            <label>
-              <span>{t('cards.image.posX')}</span>
-              <input
-                type="number"
-                step={0.5}
-                value={Number(value.x.toFixed(1))}
-                onChange={(e) => onChange({ ...value, x: Number(e.target.value) || 0 })}
-              />
-            </label>
-            <label>
-              <span>{t('cards.image.posY')}</span>
-              <input
-                type="number"
-                step={0.5}
-                value={Number(value.y.toFixed(1))}
-                onChange={(e) => onChange({ ...value, y: Number(e.target.value) || 0 })}
-              />
-            </label>
-            <label className="card-scale-field">
-              <span>{t('cards.image.scale')}</span>
-              <div className="card-scale-row">
-                <input
-                  type="range"
-                  min={0.2}
-                  max={3}
-                  step={0.05}
-                  value={value.scale}
-                  onChange={(e) => onChange({ ...value, scale: Number(e.target.value) })}
-                />
-                <input
-                  type="number"
-                  className="card-scale-num"
-                  min={0.2}
-                  max={3}
-                  step={0.05}
-                  value={Number(value.scale.toFixed(2))}
-                  onChange={(e) => {
-                    const num = Number(e.target.value);
-                    if (Number.isFinite(num)) {
-                      onChange({ ...value, scale: Math.max(0.2, Math.min(3, num)) });
-                    }
-                  }}
-                />
-              </div>
-            </label>
-            <label>
-              <span>{t('cards.image.rotate')}</span>
-              <input
-                type="number"
-                step={5}
-                value={value.rotate}
-                onChange={(e) => onChange({ ...value, rotate: Number(e.target.value) || 0 })}
-              />
-            </label>
-            <div className="card-transform-actions">
-              <button
-                type="button"
-                className={`btn btn-sm${value.flipX ? ' is-active' : ''}`}
-                onClick={() => onChange({ ...value, flipX: !value.flipX })}
-              >
-                {t('cards.image.flipX')}
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => onChange({ ...value, x: 0, y: 0, scale: 1, rotate: 0, flipX: false })}
-              >
-                {t('common.reset')}
-              </button>
-            </div>
-          </div>
-        </div>
+        <ImageTransformControls value={value} onChange={onChange} previewSrc={previewSrc} />
       )}
     </div>
   );

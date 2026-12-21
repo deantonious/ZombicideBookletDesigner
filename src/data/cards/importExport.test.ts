@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { CardImportError, collectCardImageIds, normalizeStoredCards, parseCardJson } from './importExport';
-import { createCharacterCard, createItemCard, createObjectiveCard, createSpawnCard } from './types';
+import {
+  CARD_SCHEMA_VERSION,
+  createCharacterCard,
+  createItemCard,
+  createNoteCard,
+  createObjectiveCard,
+  createSpawnCard,
+} from './types';
 
 describe('parseCardJson', () => {
   it('round-trips a single-card envelope', () => {
@@ -35,15 +42,16 @@ describe('parseCardJson', () => {
     expect(parsed.cards[0].id).not.toBe(parsed.cards[1].id);
   });
 
-  it('tolerates missing optional fields, migrates legacy title/back.kind, and normalizes defaults', () => {
+  it('migrates legacy v1 objective cards to note cards and normalizes defaults', () => {
     const parsed = parseCardJson({
       kind: 'zc-card',
       schemaVersion: 1,
       card: { type: 'objective', title: 'Secret File', back: { kind: 'default', text: 'Read aloud' } },
     });
     const card = parsed.cards[0];
-    expect(card.type).toBe('objective');
-    if (card.type === 'objective') {
+    expect(card.type).toBe('note');
+    expect(card.schemaVersion).toBe(CARD_SCHEMA_VERSION);
+    if (card.type === 'note') {
       expect(card.number).toBe(1);
       expect(card.name).toBe('Secret File');
       expect(card.printQty).toBe(1);
@@ -54,16 +62,17 @@ describe('parseCardJson', () => {
     }
   });
 
-  it('preserves valid objective card fields and back.kind round-trip', () => {
-    const obj = createObjectiveCard({
+  it('preserves valid note card fields and back.kind round-trip', () => {
+    const note = createNoteCard({
       number: 4,
       name: 'Exit Key',
       story: 'Found it.',
       effect: '+1 VP.',
       back: { kind: 'note', text: 'Flip after Mission 3' },
     });
-    const parsed = parseCardJson({ kind: 'zc-card', schemaVersion: 1, card: obj, images: {} });
+    const parsed = parseCardJson({ kind: 'zc-card', schemaVersion: 2, card: note, images: {} });
     expect(parsed.cards[0]).toMatchObject({
+      type: 'note',
       number: 4,
       name: 'Exit Key',
       story: 'Found it.',
@@ -214,8 +223,8 @@ describe('parseCardJson', () => {
     }
   });
 
-  it('round-trips objective frontBg and bloodStains and collects frontBg image id', () => {
-    const obj = createObjectiveCard({
+  it('round-trips note frontBg and bloodStains and collects frontBg image id', () => {
+    const note = createNoteCard({
       number: 7,
       name: 'Bloody Note',
       frontBg: { imageId: 'idb:deadbeef1234', x: 2.5, y: -1, scale: 1.2, rotate: 5, flipX: true },
@@ -226,17 +235,72 @@ describe('parseCardJson', () => {
     });
     const parsed = parseCardJson({
       kind: 'zc-card',
-      schemaVersion: 1,
-      card: obj,
+      schemaVersion: 2,
+      card: note,
       images: { 'idb:deadbeef1234': 'data:image/png;base64,AAAA' },
     });
     const card = parsed.cards[0];
-    expect(card.type).toBe('objective');
-    if (card.type === 'objective') {
-      expect(card.frontBg).toEqual(obj.frontBg);
-      expect(card.bloodStains).toEqual(obj.bloodStains);
+    expect(card.type).toBe('note');
+    if (card.type === 'note') {
+      expect(card.frontBg).toEqual(note.frontBg);
+      expect(card.bloodStains).toEqual(note.bloodStains);
       expect(collectCardImageIds([card])).toEqual(['idb:deadbeef1234']);
     }
+  });
+
+  it('round-trips v2 objective cards, falls back unknown tileName to 1R, and strips idb: art refs', () => {
+    const obj = createObjectiveCard({
+      number: 9,
+      name: 'Keys',
+      tileName: '7R',
+      tileColour: 'vivid',
+      story: 'A ring of keys.',
+      effect: '+5 AP.',
+      back: { codeLabel: 'XM1 – 7', nameLabel: 'SECURITY OFFICE' },
+      badges: { frontNumber: true, backNumber: false, backTileId: true },
+    });
+    const parsed = parseCardJson({ kind: 'zc-card', schemaVersion: 2, card: obj, images: {} });
+    const roundTripped = parsed.cards[0];
+    expect(roundTripped.type).toBe('objective');
+    expect(collectCardImageIds([roundTripped])).toEqual([]);
+    if (roundTripped.type === 'objective') {
+      expect(roundTripped.tileName).toBe('7R');
+      expect(roundTripped.tileColour).toBe('vivid');
+      expect(roundTripped.art.imageId).toBe('tile:vivid/7R');
+      expect(roundTripped.backArt.imageId).toBe('tile:vivid/7R');
+      expect(roundTripped.back).toEqual({ codeLabel: 'XM1 – 7', nameLabel: 'SECURITY OFFICE' });
+      expect(roundTripped.badges).toEqual({ frontNumber: true, backNumber: false, backTileId: true });
+    }
+
+    const tampered = parseCardJson({
+      kind: 'zc-card',
+      schemaVersion: 2,
+      card: {
+        ...obj,
+        tileName: 'does-not-exist-tile',
+        art: { imageId: 'idb:deadbeef', x: 5, y: 5, scale: 2, rotate: 15, flipX: true },
+        backArt: { imageId: 'data:image/png;base64,AAAA', x: 3, y: 3, scale: 1.5, rotate: 0, flipX: false },
+      },
+    });
+    const cleaned = tampered.cards[0];
+    expect(cleaned.type).toBe('objective');
+    if (cleaned.type === 'objective') {
+      expect(cleaned.tileName).toBe('1R');
+      expect(cleaned.art).toEqual({ imageId: 'tile:vivid/1R', x: 0, y: 0, scale: 1, rotate: 0, flipX: false });
+      expect(cleaned.backArt).toEqual({ imageId: 'tile:vivid/1R', x: 0, y: 0, scale: 1, rotate: 0, flipX: false });
+    }
+  });
+
+  it('round-trips a library containing both note and objective cards', () => {
+    const note = createNoteCard({ number: 2, name: 'Note #2' });
+    const obj = createObjectiveCard({ number: 5, name: 'Objective #5', tileName: '2R' });
+    const parsed = parseCardJson({
+      kind: 'zc-card-library',
+      schemaVersion: 2,
+      cards: [note, obj],
+      images: {},
+    });
+    expect(parsed.cards.map((c) => c.type)).toEqual(['note', 'objective']);
   });
 });
 

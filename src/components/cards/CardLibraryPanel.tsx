@@ -10,7 +10,7 @@ import { useDialogStore } from '../../store/dialogStore';
 import { useTranslation } from '../../i18n/LocaleContext';
 import { PanelSection } from '../layout/PanelSection';
 
-const CARD_TYPES: CardType[] = ['character', 'item', 'spawn', 'objective'];
+const CARD_TYPES: CardType[] = ['character', 'item', 'spawn', 'objective', 'note'];
 
 // Module-level thumbnail cache keyed by card.id so old object URLs are revoked on update/delete
 const thumbCache = new Map<string, { updatedAt: number; url: string }>();

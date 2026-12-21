@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { del as idbDel, get as idbGet, keys as idbKeys, set as idbSet } from 'idb-keyval';
-import { assetUrl } from '../data/assetManifest';
+import { assetUrl, tileImageUrl } from '../data/assetManifest';
+import { isTileImageId, parseTileImageId } from '../data/cards/tileArt';
 
 const KEY_PREFIX = 'zc-card-img:';
 const META_PREFIX = 'zc-card-img-meta:';
@@ -233,6 +234,18 @@ export async function getCardImageDataUrl(imageId: string): Promise<string | nul
   if (!imageId) return null;
   if (dataUrlCache.has(imageId)) return dataUrlCache.get(imageId)!;
 
+  if (isTileImageId(imageId)) {
+    const parsed = parseTileImageId(imageId);
+    if (!parsed) return null;
+    const url = tileImageUrl(parsed.name, parsed.colour);
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    const dataUrl = await blobToDataUrl(blob);
+    dataUrlCache.set(imageId, dataUrl);
+    return dataUrl;
+  }
+
   if (isBuiltinImageId(imageId)) {
     const url = assetUrl(imageId.slice(BUILTIN_PREFIX.length));
     const res = await fetch(url);
@@ -260,6 +273,10 @@ export async function getCardImageDataUrl(imageId: string): Promise<string | nul
 
 export async function resolveCardImageSrc(imageId: string): Promise<string | null> {
   if (!imageId) return null;
+  if (isTileImageId(imageId)) {
+    const parsed = parseTileImageId(imageId);
+    return parsed ? tileImageUrl(parsed.name, parsed.colour) : null;
+  }
   if (isBuiltinImageId(imageId)) {
     return assetUrl(imageId.slice(BUILTIN_PREFIX.length));
   }
@@ -280,14 +297,16 @@ export async function resolveCardImageSrc(imageId: string): Promise<string | nul
 
 /** React hook resolving any ImageRef.imageId to a browser-loadable src URL. */
 export function useCardImageSrc(imageId: string | undefined): string | null {
-  const syncSrc =
-    !imageId
-      ? null
-      : isBuiltinImageId(imageId)
-        ? assetUrl(imageId.slice(BUILTIN_PREFIX.length))
-        : imageId.startsWith('data:') || imageId.startsWith('blob:')
-          ? imageId
-          : blobUrlCache.get(imageId) ?? null;
+  const syncSrc = (() => {
+    if (!imageId) return null;
+    if (isTileImageId(imageId)) {
+      const parsed = parseTileImageId(imageId);
+      return parsed ? tileImageUrl(parsed.name, parsed.colour) : null;
+    }
+    if (isBuiltinImageId(imageId)) return assetUrl(imageId.slice(BUILTIN_PREFIX.length));
+    if (imageId.startsWith('data:') || imageId.startsWith('blob:')) return imageId;
+    return blobUrlCache.get(imageId) ?? null;
+  })();
 
   const [asyncSrc, setAsyncSrc] = useState<{ id: string; src: string | null } | null>(null);
 

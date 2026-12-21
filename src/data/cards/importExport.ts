@@ -3,6 +3,7 @@ import {
   CARD_SCHEMA_VERSION,
   createCharacterCard,
   createItemCard,
+  createNoteCard,
   createObjectiveCard,
   createSpawnCard,
   DEFAULT_ADULT_LIVES,
@@ -17,10 +18,12 @@ import {
   type CharacterCard,
   type ImageRef,
   type ItemCard,
+  type NoteCard,
   type ObjectiveCard,
   type SpawnCard,
   type StudioCard,
 } from './types';
+import { isKnownTileName, parseTileImageId, tileImageId, type TileColour } from './tileArt';
 import { downloadText } from './downloadBlob';
 import { collectCardImageIds } from './imageRefs';
 import { getCardImageDataUrl, saveDataUrlCardImage } from '../../store/cardImageStore';
@@ -31,19 +34,19 @@ export class CardImportError extends Error {}
 
 export interface CardExportEnvelope {
   kind: 'zc-card';
-  schemaVersion: 1;
+  schemaVersion: typeof CARD_SCHEMA_VERSION;
   card: StudioCard;
   images: Record<string, string>;
 }
 
 export interface CardLibraryExportEnvelope {
   kind: 'zc-card-library';
-  schemaVersion: 1;
+  schemaVersion: typeof CARD_SCHEMA_VERSION;
   cards: StudioCard[];
   images: Record<string, string>;
 }
 
-const VALID_TYPES = new Set<CardType>(['character', 'item', 'spawn', 'objective']);
+const VALID_TYPES = new Set<CardType>(['character', 'item', 'spawn', 'note', 'objective']);
 const VALID_LANGS = new Set<CardLang>(['en', 'es', 'fr']);
 
 function clampInt(val: unknown, min: number, max: number, fallback: number): number {
@@ -100,7 +103,7 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
 
   const base = {
     id,
-    schemaVersion: CARD_SCHEMA_VERSION as 1,
+    schemaVersion: CARD_SCHEMA_VERSION as typeof CARD_SCHEMA_VERSION,
     name: typeof c.name === 'string' ? c.name : '',
     createdAt,
     updatedAt,
@@ -270,13 +273,13 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
     return card;
   }
 
-  // Objective card
-  const d = createObjectiveCard();
+  // Note card (including v1 'objective' cards migrated to 'note')
   const rawBack = (c.back ?? {}) as Record<string, unknown>;
-  const num =
-    typeof c.number === 'number' && Number.isFinite(c.number) ? Math.max(1, Math.round(c.number)) : 1;
-  const normFrontBg = c.frontBg ? normalizeImageRef(c.frontBg, '') : undefined;
-  const bloodStains = Array.isArray(c.bloodStains)
+  const isLegacyObjectiveAsNote =
+    type === 'objective' &&
+    (typeof c.schemaVersion !== 'number' || c.schemaVersion < 2 || rawBack.kind === 'note');
+
+  const normBloodStains = Array.isArray(c.bloodStains)
     ? c.bloodStains
         .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
         .map((s) => ({
@@ -292,21 +295,73 @@ function normalizeSingleCard(raw: unknown, usedIds: Set<string>): StudioCard {
           behindBoxes: Boolean(s.behindBoxes),
         }))
     : undefined;
-  const legacyTitle = typeof c.title === 'string' && c.title.trim() ? c.title.trim() : '';
+
+  if (type === 'note' || isLegacyObjectiveAsNote) {
+    const d = createNoteCard();
+    const num =
+      typeof c.number === 'number' && Number.isFinite(c.number) ? Math.max(1, Math.round(c.number)) : 1;
+    const normFrontBg = c.frontBg ? normalizeImageRef(c.frontBg, '') : undefined;
+    const legacyTitle = typeof c.title === 'string' && c.title.trim() ? c.title.trim() : '';
+    const card: NoteCard = {
+      ...d,
+      ...base,
+      type: 'note',
+      number: num,
+      name: base.name || legacyTitle || `Note #${num}`,
+      story: typeof c.story === 'string' ? c.story : '',
+      effect: typeof c.effect === 'string' ? c.effect : '',
+      tag: typeof c.tag === 'string' ? c.tag : '',
+      ...(normFrontBg && normFrontBg.imageId ? { frontBg: normFrontBg } : {}),
+      ...(normBloodStains && normBloodStains.length > 0 ? { bloodStains: normBloodStains } : {}),
+      back: {
+        kind: 'note',
+        text: typeof rawBack.text === 'string' ? rawBack.text : '',
+      },
+    };
+    return card;
+  }
+
+  // v2 Objective card (tile-art card)
+  const d = createObjectiveCard();
+  const num =
+    typeof c.number === 'number' && Number.isFinite(c.number) ? Math.max(1, Math.round(c.number)) : 1;
+  const tileColour: TileColour = c.tileColour === 'vivid' || c.tileColour === 'faded' ? c.tileColour : d.tileColour;
+  const tileName =
+    typeof c.tileName === 'string' && isKnownTileName(c.tileName) ? c.tileName : '1R';
+  const expectedImageId = tileImageId(tileColour, tileName);
+
+  const normalizeTileArtRef = (raw: unknown): ImageRef => {
+    const ref = normalizeImageRef(raw, expectedImageId);
+    const parsed = parseTileImageId(ref.imageId);
+    if (!parsed || !isKnownTileName(parsed.name)) {
+      // Strip non-tile (idb:/data:/builtin:) or unknown tile refs
+      return emptyImageRef(expectedImageId);
+    }
+    return { ...ref, imageId: expectedImageId };
+  };
+
+  const rawBadges = (c.badges ?? {}) as Record<string, unknown>;
   const card: ObjectiveCard = {
     ...d,
     ...base,
     type: 'objective',
     number: num,
-    name: base.name || legacyTitle || `Objective #${num}`,
+    name: base.name || `Objective #${num}`,
     story: typeof c.story === 'string' ? c.story : '',
     effect: typeof c.effect === 'string' ? c.effect : '',
-    tag: typeof c.tag === 'string' ? c.tag : '',
-    ...(normFrontBg && normFrontBg.imageId ? { frontBg: normFrontBg } : {}),
-    ...(bloodStains && bloodStains.length > 0 ? { bloodStains } : {}),
+    tileName,
+    tileColour,
+    art: normalizeTileArtRef(c.art),
+    backArt: normalizeTileArtRef(c.backArt),
+    ...(normBloodStains && normBloodStains.length > 0 ? { bloodStains: normBloodStains } : {}),
     back: {
-      kind: 'note',
-      text: typeof rawBack.text === 'string' ? rawBack.text : '',
+      codeLabel: typeof rawBack.codeLabel === 'string' ? rawBack.codeLabel : '',
+      nameLabel: typeof rawBack.nameLabel === 'string' ? rawBack.nameLabel : '',
+    },
+    badges: {
+      frontNumber: typeof rawBadges.frontNumber === 'boolean' ? rawBadges.frontNumber : true,
+      backNumber: typeof rawBadges.backNumber === 'boolean' ? rawBadges.backNumber : true,
+      backTileId: typeof rawBadges.backTileId === 'boolean' ? rawBadges.backTileId : true,
     },
   };
   return card;

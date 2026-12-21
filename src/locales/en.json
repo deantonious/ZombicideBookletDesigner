@@ -1114,7 +1114,8 @@
       "character": "Survivor ID",
       "item": "Equipment",
       "spawn": "Spawn",
-      "objective": "Objective"
+      "objective": "Objective",
+      "note": "Note"
     },
     "common": {
       "name": "Name",
@@ -1259,7 +1260,7 @@
       "underline": "Underline (Ctrl+U)",
       "bullet": "Bullet list"
     },
-    "objective": {
+    "note": {
       "number": "Number",
       "tag": "Mission Tag",
       "story": "Story Text",
@@ -1279,6 +1280,22 @@
       "duplicateStain": "Duplicate",
       "removeStain": "Remove",
       "noteText": "Note Text (optional)",
+      "designFromMission": "Design card"
+    },
+    "objective": {
+      "tile": "Tile Artwork",
+      "tileColour": "Tile Colour",
+      "colourVivid": "Vivid",
+      "colourFaded": "Faded",
+      "cropFront": "Front Crop",
+      "cropBack": "Back Crop",
+      "sameCropAsFront": "Same crop as front",
+      "codeLabel": "Code Label (back)",
+      "nameLabel": "Name Label (back)",
+      "badges": "Corner Badges",
+      "badgeFrontNumber": "Front number",
+      "badgeBackNumber": "Back number",
+      "badgeBackTileId": "Back tile id ({code})",
       "designFromMission": "Design card"
     },
     "library": {
