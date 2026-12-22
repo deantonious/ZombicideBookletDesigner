@@ -10,6 +10,14 @@ export interface ChangelogEntry {
 // together with adding a new entry here.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.30.0',
+    date: '2026-12-22',
+    changes: [
+      'Card Studio Survivor card backs now carry the large, pale biohazard watermark from the page background: behind the text on **skills** and **bio** backs, and centred over the name wall on **plain** backs. Custom-image backs are unchanged.',
+      'Card Studio Note card backs use a newly drawn worn-stamp lettering for "NOTE #N" that is closer to the official card, with sizes and spacing adjusted to match.',
+    ],
+  },
+  {
     version: '1.29.0',
     date: '2026-12-22',
     changes: [

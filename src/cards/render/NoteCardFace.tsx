@@ -22,6 +22,10 @@ const FONT_BODY = 'Interstate, Overpass, Arial, sans-serif';
 
 const NOTE_BG_IMG = 'images/cards/objective/back-note-clean.png';
 const NOTE_SLANT_DEG = -4.45;
+/** Cap height of ZombicideNote.ttf per em (build-note-font.py). */
+const NOTE_CAP_EM = 0.72;
+/** Same size for both lines so letters and digits share a ~19.4 mm cap height. */
+const NOTE_SIZE_MM = 27;
 
 export function NoteCardFace({
   card,
@@ -67,21 +71,19 @@ export function NoteCardFace({
     const noteTitleFit = fitText({
       text: strings.noteTag,
       maxWidthMm: 53.5,
-      fontSizeMm: 38.0,
-      minFontSizeMm: 14,
+      fontSizeMm: NOTE_SIZE_MM,
+      minFontSizeMm: 12,
       fontFamily: FONT_NOTE,
       fontWeight: 400,
-      letterSpacingEm: 0.01,
     });
     const noteNumText = `#${card.number}`;
     const noteNumFit = fitText({
       text: noteNumText,
       maxWidthMm: 48.0,
-      fontSizeMm: 38.5,
-      minFontSizeMm: 14,
+      fontSizeMm: NOTE_SIZE_MM,
+      minFontSizeMm: 12,
       fontFamily: FONT_NOTE,
       fontWeight: 400,
-      letterSpacingEm: 0.01,
     });
 
     return (
@@ -129,12 +131,11 @@ export function NoteCardFace({
           </g>
         )}
 
-        <g transform={`translate(34.5 34.5) rotate(${NOTE_SLANT_DEG})`}>
+        <g transform={`translate(34.5 33.3) rotate(${NOTE_SLANT_DEG})`}>
           <text
             x={0}
-            y={0}
+            y={(noteTitleFit.fontSizeMm * NOTE_CAP_EM) / 2}
             textAnchor="middle"
-            dominantBaseline="central"
             fill="#eff2f5"
             fontFamily={FONT_NOTE}
             fontWeight={400}
@@ -145,12 +146,11 @@ export function NoteCardFace({
           </text>
         </g>
 
-        <g transform={`translate(34.5 62.5) rotate(${NOTE_SLANT_DEG})`}>
+        <g transform={`translate(34.5 60) rotate(${NOTE_SLANT_DEG})`}>
           <text
             x={0}
-            y={0}
+            y={(noteNumFit.fontSizeMm * NOTE_CAP_EM) / 2}
             textAnchor="middle"
-            dominantBaseline="central"
             fill="#eff2f5"
             fontFamily={FONT_NOTE}
             fontWeight={400}

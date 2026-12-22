@@ -50,7 +50,7 @@ function ensureMeasureNode(): SVGTextElement | null {
 
 function estimateWidthMm(text: string, fontSizeMm: number, letterSpacingEm: number, fontFamily: string): number {
   const isCondensed = /condensed|oswald|antonio|crackhouse/i.test(fontFamily);
-  const avgAdvance = /cardnotedisplay/i.test(fontFamily) ? 0.50 : isCondensed ? 0.48 : 0.56;
+  const avgAdvance = /cardnotedisplay/i.test(fontFamily) ? 0.45 : isCondensed ? 0.48 : 0.56;
   const charWidths = Array.from(text).reduce((sum, ch) => {
     if (ch === ' ') return sum + avgAdvance * 0.5;
     if ('ilI1!.,:;|'.includes(ch)) return sum + avgAdvance * 0.48;

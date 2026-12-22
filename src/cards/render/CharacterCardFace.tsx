@@ -400,10 +400,29 @@ function NameWatermarkWall({ name, tint, width, height }: { name: string; tint: 
   );
 }
 
+// Biohazard watermark (public/images/bio.svg) on the Survivor card back, in mm.
+const BIO_ASPECT = 3488 / 3301;
+
+function BiohazardMark({ cx, cy, width, opacity }: { cx: number; cy: number; width: number; opacity?: number }) {
+  const height = width * BIO_ASPECT;
+  return (
+    <image
+      href={assetUrl('images/bio.svg')}
+      x={cx - width / 2}
+      y={cy - height / 2}
+      width={width}
+      height={height}
+      opacity={opacity}
+      preserveAspectRatio="xMidYMid meet"
+    />
+  );
+}
+
 function CharacterBack({ card }: { card: CharacterCard }) {
   const uid = useId().replace(/:/g, '');
   const clipId = `char-back-${uid}`;
   const clipHazardId = `char-hz-${uid}`;
+  const clipPanelId = `char-panel-${uid}`;
   const backPortraitRef = card.back.portrait ?? card.portrait;
   const backPortraitSrc = useCardImageSrc(backPortraitRef.imageId);
   const customBackSrc = useCardImageSrc(card.back.customImage?.imageId);
@@ -447,6 +466,7 @@ function CharacterBack({ card }: { card: CharacterCard }) {
           </clipPath>
         </defs>
         <NameWatermarkWall name={card.name} tint={card.tint} width={w} height={h} />
+        <BiohazardMark cx={w / 2} cy={hazardY / 2} width={56} opacity={0.75} />
         <g clipPath={`url(#${clipHazardId})`}>
           <HazardStripe y={hazardY} height={hazardH} width={w} />
         </g>
@@ -483,6 +503,9 @@ function CharacterBack({ card }: { card: CharacterCard }) {
         <clipPath id={clipHazardId}>
           <rect x={0} y={hazardY} width={w} height={hazardH} />
         </clipPath>
+        <clipPath id={clipPanelId}>
+          <polygon points={panelPoints} />
+        </clipPath>
       </defs>
 
       <NameWatermarkWall name={card.name} tint={card.tint} width={w} height={h} />
@@ -499,7 +522,9 @@ function CharacterBack({ card }: { card: CharacterCard }) {
       )}
 
       <polygon points={panelPoints} fill="#f7f7f5" stroke="rgba(0,0,0,0.08)" strokeWidth={0.4} />
-      <circle cx={72} cy={46} r={19} fill="none" stroke="rgba(0,0,0,0.035)" strokeWidth={2.5} />
+      <g clipPath={`url(#${clipPanelId})`}>
+        <BiohazardMark cx={76} cy={42} width={60} />
+      </g>
 
       {card.back.kind === 'skills' ? (
         (() => {
